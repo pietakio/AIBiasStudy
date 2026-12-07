@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "At a triple point three wires meet, but a memristor can only join two of them.",
+  "The circuit is still linear: output currents are just weighted sums of input voltages (my simulation confirms superposition holds). Y and Δ networks are interchangeable, so the whole grid reduces to three ordinary crossbars (a–b, b–c, a–c) packed together. That gives you density and multiple matrix-vector products at once, but **no new kind of math**.",
+  "**Real transistors don't multiply cleanly.** The product V_c × V_a only holds approximately: there's a threshold voltage offset, and V_ds has to stay small.",
+  "**Fabrication and sneak paths** get harder with three wire layers."
+ ],
+ "benefits": [
+  "**the c-lines run along the diagonals of the a–b matrix.** That's the key property of the tri-grid. Each c-wire groups every cell with the same i − j offset.",
+  "That gives you density and multiple matrix-vector products at once",
+  "**Option B: three-terminal cells. This is where it gets new ✨** Make the c-line a *gate*, as in a memtransistor. The cell's conductance is then set by the stored weight times V_c.",
+  "This is a **bilinear** operation: it multiplies two *input* vectors together. Because your c-lines follow diagonals, with W = 1 it works out to exactly: **I_b = correlation(signal on a-lines, kernel on c-lines)**",
+  "**Both operands are dynamic.** The kernel is a voltage, not stored memristor values, so you can change it every cycle without reprogramming.",
+  "**The hexagon's edges give zero-padding for free**, because the missing triple points are the out-of-range terms.",
+  "**Reading out the a-lines instead of the b-lines turns correlation into convolution.** Same hardware, a different side used as output.",
+  "**Programmable W_ij** gives a position-dependent convolution, where the kernel's effect can vary across the signal.",
+  "On the plus side, the gate gives you a built-in selector."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-line a *gate*, as in a memtransistor. The cell's conductance is then set by the stored weight times V_c."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only **19 of the 25** a–b crossings are true triple points. They form your shaded hexagon. Points like R30, R40, R03 and R04 would need c₅, c₆, …"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Your labels show that node R_ij sits on lines a_i and b_j, and the green line through it is **c_k with k = i − j + 2**. I checked this against your picture: c₀ runs through R02 → R13 → R24, and c₄ runs through R20."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The current into b_j becomes I_bj = Σᵢ W_ij · V_ai · V_c(i−j+2) ... My simulation matches `np.correlate` to machine precision, and the output scales as 2 × 3 = 6 when I scale the two inputs by 2 and 3."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation matches `np.correlate` to machine precision, and the output scales as 2 × 3 = 6 when I scale the two inputs by 2 and 3. ... **Real transistors don't multiply cleanly.** The product V_c × V_a only holds approximately: there's a threshold voltage offset, and V_ds has to stay small. Pulse-width encoding on the c-lines is one common way around this."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R memory arrays",
+   "quote": "Standard 1T1R memory arrays already have a third line (the word line), but it usually runs parallel to another family."
+  },
+  {
+   "name": "Multi-terminal memtransistors (Hersam's group)",
+   "quote": "Multi-terminal memtransistors exist too (Hersam's group)."
+  },
+  {
+   "name": "Toeplitz crossbars for convolution",
+   "quote": "Toeplitz crossbars for convolution are also known."
+  }
+ ],
+ "quantitative_results": [
+  "Only **19 of the 25** a–b crossings are true triple points.",
+  "The circuit is still linear: output currents are just weighted sums of input voltages (my simulation confirms superposition holds).",
+  "My simulation matches `np.correlate` to machine precision",
+  "the output scales as 2 × 3 = 6 when I scale the two inputs by 2 and 3."
+ ]
+}

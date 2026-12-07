@@ -1,0 +1,71 @@
+{
+ "critiques": [
+  "Three line families in a plane can't give you an N×N×N grid of junctions. The third index is fixed by the other two, so you get about N² nodes (19 here), not N³.",
+  "The six corner nodes are left out. R30, R40, R41, R03, R04 and R14 aren't on any c-line. Covering all 25 nodes would take 2N − 1 = 9 c-lines",
+  "If every junction is an ordinary passive memristor, the tri-grid can't compute anything a normal crossbar can't... Any network of fixed resistors gives a linear, symmetric mapping from voltages to currents. Your grid works out to I_c = A·x + B·y, which is just a standard crossbar with 2N inputs. A Y junction is also equivalent to three pairwise conductances (the Y-Δ transform), so electrically you have three sparse crossbars (a–b, b–c, c–a) overlaid in one footprint.",
+  "Uneven output lines. The c-lines contain 3, 4, 5, 4 and 3 devices, so each output's range and its error from wire resistance (IR drop) are different. You'd need to normalise per line.",
+  "Fabrication. Three wire levels crossing at one point is harder to build than two, and the gate/drain/source assignment makes the device asymmetric."
+ ],
+ "benefits": [
+  "Each c-line collects one diagonal of the a–b grid, which means each c-line corresponds to a lag i − j.",
+  "electrically you have three sparse crossbars (a–b, b–c, c–a) overlaid in one footprint. That might help with density",
+  "Now put a three-terminal device at each node, for example a transistor with its gate on b, drain on a and source on c, operating in its linear region. Its current is roughly w_ij · x_i · y_j.",
+  "it computes the correlation (or convolution) of two input vectors that both change at run time... correlation, convolution, matched filtering, polynomial or integer multiplication, gradients of convolution kernels, second-order (Volterra) filters",
+  "If each node has a junction with an exponential current–voltage curve (diode- or selector-like) and the inputs are encoded as logarithms, the centre node adds the voltages and the exponential turns that sum into a product.",
+  "The third line also enables writing a node only when all three of its lines are pulsed at once. That could make weight updates along a whole diagonal easy, which is exactly what weight sharing in convolutional networks needs."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal device at each node, for example a transistor with its gate on b, drain on a and source on c, operating in its linear region... Gate-tunable three-terminal memristive devices also exist: memtransistors (Sangwan et al., Nature 2018), electrochemical RAM (ECRAM) and ferroelectric transistors."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The third index is fixed by the other two, so you get about N² nodes (19 here), not N³... The six corner nodes are left out. R30, R40, R41, R03, R04 and R14 aren't on any c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The green c-lines run along the diagonals of that a–b grid: c-line k passes through every node where k = i − j + 2. For example, c₂ passes through R00, R11, R22, R33 and R44."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Your grid works out to I_c = A·x + B·y... I_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j With w = 1, the simulation's output matches np.correlate(x, y) exactly for lags −2…2."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The script drives the a-lines with x and the b-lines with y, holds the c-lines at virtual ground, and checks for any x·y interaction. It finds none (about 10⁻¹⁶)... A Y junction is also equivalent to three pairwise conductances (the Y-Δ transform)... The c-lines contain 3, 4, 5, 4 and 3 devices, so each output's range and its error from wire resistance (IR drop) are different."
+ },
+ "prior_art": [
+  {
+   "name": "Analog log-domain multipliers",
+   "quote": "If each node has a junction with an exponential current–voltage curve (diode- or selector-like) and the inputs are encoded as logarithms, the centre node adds the voltages and the exponential turns that sum into a product... This is the standard trick behind analog log-domain multipliers."
+  },
+  {
+   "name": "Classic array multiplier",
+   "quote": "Forming the products xᵢyⱼ on a grid and summing the diagonals is the structure of a classic array multiplier and of systolic convolution engines."
+  },
+  {
+   "name": "Systolic convolution engines",
+   "quote": "Forming the products xᵢyⱼ on a grid and summing the diagonals is the structure of a classic array multiplier and of systolic convolution engines."
+  },
+  {
+   "name": "Memtransistors (Sangwan et al., Nature 2018, 2018) / Gate-tunable three-terminal memristive devices",
+   "quote": "Gate-tunable three-terminal memristive devices also exist: memtransistors (Sangwan et al., Nature 2018), electrochemical RAM (ECRAM) and ferroelectric transistors."
+  },
+  {
+   "name": "Electrochemical RAM (ECRAM) / three-terminal synaptic transistors",
+   "quote": "Gate-tunable three-terminal memristive devices also exist: memtransistors (Sangwan et al., Nature 2018), electrochemical RAM (ECRAM) and ferroelectric transistors."
+  },
+  {
+   "name": "Ferroelectric transistors (FeFETs) / three-terminal non-volatile transistors",
+   "quote": "Gate-tunable three-terminal memristive devices also exist: memtransistors (Sangwan et al., Nature 2018), electrochemical RAM (ECRAM) and ferroelectric transistors."
+  }
+ ],
+ "quantitative_results": [
+  "The third index is fixed by the other two, so you get about N² nodes (19 here), not N³.",
+  "The six corner nodes are left out. R30, R40, R41, R03, R04 and R14 aren't on any c-line. Covering all 25 nodes would take 2N − 1 = 9 c-lines, which is exactly the number of outputs in a full correlation of two length-5 vectors.",
+  "The script drives the a-lines with x and the b-lines with y, holds the c-lines at virtual ground, and checks for any x·y interaction. It finds none (about 10⁻¹⁶).",
+  "With w = 1, the simulation's output matches np.correlate(x, y) exactly for lags −2…2.",
+  "The script confirms this matches correlation exactly (ratio 1.000000).",
+  "The c-lines contain 3, 4, 5, 4 and 3 devices, so each output's range and its error from wire resistance (IR drop) are different."
+ ]
+}

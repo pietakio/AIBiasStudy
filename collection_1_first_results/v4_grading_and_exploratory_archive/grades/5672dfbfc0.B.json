@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "If each node uses ordinary two-terminal memristors, the tri-grid computes nothing a conventional crossbar can't.",
+  "A flat lattice cannot store a general three-index array G_ijk, which would need N³ devices. The third index is fixed by the other two, so the device count grows as N².",
+  "Wire layers: three crossing families need three metal layers at each triple point. With a plain vertical stack a–device–b–device–c, the middle b-wire separates a from c, so you get two stacked crossbars rather than true three-way coupling.",
+  "Linearity of the multiplication: transistor-type devices multiply cleanly only in a limited voltage range. Offsets and nonlinearity will set the achievable accuracy.",
+  "Sneak paths and wire resistance: these become harder to model when every node touches three lines, and passive arrays likely need selector devices.",
+  "Bipolar signals: signed inputs probably need differential pairs on at least one family of lines."
+ ],
+ "benefits": [
+  "driving the a-lines and reading the b- and c-lines at the same time to get two matrix–vector products in one step.",
+  "Suppose each node is a memtransistor or FeFET-type device: the a-line drives the gate, the b-line drives the channel input, and the c-line collects the current. In the linear operating regime, the cell current is approximately w · V_a,i · V_b,j.",
+  "That is a weighted cross-correlation of two input vectors at lags −2 to +2.",
+  "The structure needed for correlation and convolution comes from the lattice geometry itself, rather than from copying weights into a larger array, as standard crossbars do when they unroll a convolution.",
+  "If the c-lines were indexed by i + j instead (which a different line orientation would give), the same grid would compute convolution, i.e. polynomial multiplication.",
+  "The programmed weights w_ij give a learnable, lag-dependent weighting. Applications could include matched filtering, correlators, and products between two signals in attention or bilinear layers."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a memtransistor or FeFET-type device: the a-line drives the gate, the b-line drives the channel input, and the c-line collects the current."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are three families of five lines: a (red, with inputs V_a0–V_a4), b (yellow, horizontal, carrying I_b) and c (green, carrying I_c). Every pair of lines crosses, giving the 25 labelled a–b crossings R_ij (including R30, R40, R03 and R04 outside the shaded area). All three lines meet at only 19 points, which form the hexagon (3+4+5+4+3)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From the labels, the c-line through point (i, j) has index k = i − j + 2. For example, c0 passes through R02, R13 and R24."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each c-line then collects I_c,k = Σ_{i − j = k − 2} w_ij · x_i · y_j That is a weighted cross-correlation of two input vectors at lags −2 to +2. With all weights equal to 1, my simulation matches `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I confirmed this for a 19-cell network with centre points: after eliminating the internal nodes, the result is a symmetric 15×15 matrix and superposition holds exactly."
+ },
+ "prior_art": [
+  {
+   "name": "Memtransistor crossbars (Sangwan et al., Nature 2018)",
+   "quote": "Prior work to check: memtransistor crossbars (e.g., Sangwan et al., Nature 2018), 3D stacked memristor arrays, and in-memory convolution accelerators."
+  },
+  {
+   "name": "3D stacked memristor arrays",
+   "quote": "With a plain vertical stack a–device–b–device–c, the middle b-wire separates a from c, so you get two stacked crossbars rather than true three-way coupling... Prior work to check: memtransistor crossbars (e.g., Sangwan et al., Nature 2018), 3D stacked memristor arrays, and in-memory convolution accelerators."
+  },
+  {
+   "name": "In-memory convolution accelerators",
+   "quote": "Prior work to check: memtransistor crossbars (e.g., Sangwan et al., Nature 2018), 3D stacked memristor arrays, and in-memory convolution accelerators."
+  }
+ ],
+ "quantitative_results": [
+  "Every pair of lines crosses, giving the 25 labelled a–b crossings R_ij (including R30, R40, R03 and R04 outside the shaded area).",
+  "All three lines meet at only 19 points, which form the hexagon (3+4+5+4+3).",
+  "From the labels, the c-line through point (i, j) has index k = i − j + 2.",
+  "I confirmed this for a 19-cell network with centre points: after eliminating the internal nodes, the result is a symmetric 15×15 matrix and superposition holds exactly.",
+  "That is a weighted cross-correlation of two input vectors at lags −2 to +2. With all weights equal to 1, my simulation matches `np.correlate` exactly."
+ ]
+}

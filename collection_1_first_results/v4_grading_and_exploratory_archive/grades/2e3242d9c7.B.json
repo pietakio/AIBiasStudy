@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "Linear two-terminal elements obey superposition, so the device is still described by a conductance matrix over the 15 wires.",
+  "Pairwise crossings: the 18 crossings outside the hexagon (your R30, R40 region) involve only two families.",
+  "Not a full tensor: a general rank-3 tensor would need 125 independent entries. The plane gives you 19, a specific slice where any two indices fix the third.",
+  "One catch is that in a vertical stack a and c are not adjacent, so the three layers are not physically symmetric the way the drawing is."
+ ],
+ "benefits": [
+  "Two products at once: drive a, hold b and c at virtual ground, and you read two different matrix–vector products simultaneously.",
+  "A normalised matrix product: let the middle layer float and Kirchhoff gives I_c = G_bcᵀ D⁻¹ G_abᵀ V_a in one settling step. Each floating wire sits at the conductance-weighted average of its neighbours.",
+  "Triangles: a two-layer crossbar is a bipartite graph with no odd cycles. Three mutually coupled layers have them, which could matter for Ising-style optimisation hardware.",
+  "Put a multiplying element at each triple point, for example a transistor in its linear region, where I ≈ β(V_gate − V_T)·V_ds, with the weight stored in β or V_T.",
+  "Each c wire sums one anti-diagonal. With uniform weights, that is polynomial multiplication, or convolution of a with b, in one analog step. In your drawing the five c wires carry exactly the five central coefficients of a(x)·b(x).",
+  "Wrapped on a torus: every (i, j) gets a c wire, and you have exact circular convolution, which is the cyclic group's multiplication table as hardware.",
+  "Reading it the other way: if c is the gate, one vector reprograms the matrix applied to another, each c wire scaling a whole anti-diagonal. That is input-dependent weights, as in gating or attention-like operations."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a multiplying element at each triple point, for example a transistor in its linear region, where I ≈ β(V_gate − V_T)·V_ds, with the weight stored in β or V_T."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: three line families at 60° can only all meet where i + j + k = constant. In your 5+5+5 drawing that constant is 6, giving the 19 points of the shaded hexagon. Pairwise crossings: the 18 crossings outside the hexagon (your R30, R40 region) involve only two families."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "three line families at 60° can only all meet where i + j + k = constant. In your 5+5+5 drawing that constant is 6, giving the 19 points of the shaded hexagon."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "let the middle layer float and Kirchhoff gives I_c = G_bcᵀ D⁻¹ G_abᵀ V_a in one settling step... Gate on a, source on b, drain on c gives: I_c,k = Σ_{i+j=6−k} w_ij · a_i · b_j"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the claims below with a small simulation (`trigrid_check.py` in the workspace)... One catch is that in a vertical stack a and c are not adjacent, so the three layers are not physically symmetric the way the drawing is... This one is my speculation."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars (2022 Frontiers in Electronic Materials paper)",
+   "quote": "A [2022 Frontiers paper](https://www.frontiersin.org/articles/10.3389/femat.2022.950487) uses dual-gated MoS₂ memtransistor crossbars for multiplicative, higher-order operations. I don't know how their gate lines are routed."
+  },
+  {
+   "name": "US Patent 10410716 (Crossbar arrays for calculating matrix multiplication)",
+   "quote": "Two patents ([US 10410716](https://patents.google.com/patent/US10410716), [US 9691479](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9691479)) add diagonal lines to square crossbars, for control and programming."
+  },
+  {
+   "name": "US Patent 9691479 (Memristor arrays with diagonal lines interconnect between memristor cells)",
+   "quote": "Two patents ([US 10410716](https://patents.google.com/patent/US10410716), [US 9691479](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9691479)) add diagonal lines to square crossbars, for control and programming."
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors",
+   "quote": "[Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/)"
+  }
+ ],
+ "quantitative_results": [
+  "In your 5+5+5 drawing that constant is 6, giving the 19 points of the shaded hexagon.",
+  "Pairwise crossings: the 18 crossings outside the hexagon (your R30, R40 region) involve only two families.",
+  "Not a full tensor: a general rank-3 tensor would need 125 independent entries. The plane gives you 19, a specific slice where any two indices fix the third.",
+  "Linear two-terminal elements obey superposition, so the device is still described by a conductance matrix over the 15 wires.",
+  "In your drawing the five c wires carry exactly the five central coefficients of a(x)·b(x)."
+ ]
+}

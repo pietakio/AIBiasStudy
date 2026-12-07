@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "You get N² cells, not N³. Your 5+5+5 wires give 19 triple points (the shaded hexagon). The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire",
+  "Ordinary two-terminal memristors between each pair of layers. The network stays linear, so in the simplest mode it is three crossbars sharing wires.",
+  "Cost: sneak paths get worse. The shortest parasitic path between two wires is 2 devices in series instead of 3.",
+  "Caveat: this rests on an idealised linear gate response. Real devices would only approximate it over a limited range."
+ ],
+ "benefits": [
+  "All layers driven: one input vector on A gives two matrix-vector products at once, read out on B and C.",
+  "Middle layer B floating: the current into C becomes I_C = (G_AC^T + G_BC^T D⁻¹ G_AB^T) V_A where D is the total conductance on each B wire. That is a two-layer linear network with a normalised hidden layer plus a direct skip connection, settled in one step.",
+  "Possible direction (not checked): passive conductances all have the same sign, so a bipartite crossbar can never be frustrated, but triangles can. That might matter for Ising-type analog optimisers.",
+  "A gated, three-terminal cell (memtransistor-like). Suppose the C wire tunes the conductance of the a–b channel roughly linearly.",
+  "Stored × live × live. A standard crossbar multiplies a stored matrix by one live vector. This multiplies two live vectors together, weighted by the stored g.",
+  "Correlation falls out of the geometry. With uniform g, the output is exactly the cross-correlation of a and c at lag j − 2. The kernel is a voltage pattern rather than programmed conductances, so it can change at signal speed."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated, three-terminal cell (memtransistor-like). Suppose the C wire tunes the conductance of the a–b channel roughly linearly."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your 5+5+5 wires give 19 triple points (the shaded hexagon). The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire, just as you drew them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels, wire c_k passes through the crossing of a_i and b_j exactly when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_C = (G_AC^T + G_BC^T D⁻¹ G_AB^T) V_A ... I_j = Σ_i g_ij · a_i · c_(i−j+2) ... I checked the 19-point count, both linear formulas, the correlation identity and the sneak-path lengths numerically on your exact grid"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the 19-point count, both linear formulas, the correlation identity and the sneak-path lengths numerically on your exact grid; the script is `trigrid.py` in the working folder."
+ },
+ "prior_art": [
+  {
+   "name": "HP patent US 9,184,213 (Nanoscale switching device)",
+   "quote": "An HP patent has three wire layers, but two of them are parallel and the third is only a read line for memory: [Nanoscale switching device](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9184213)."
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (PMC12569200)",
+   "quote": "Gate-tunable cells exist in ordinary rectangular arrays: [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)."
+  },
+  {
+   "name": "Ising-type analog optimisers",
+   "quote": "passive conductances all have the same sign, so a bipartite crossbar can never be frustrated, but triangles can. That might matter for Ising-type analog optimisers."
+  }
+ ],
+ "quantitative_results": [
+  "Electrically, the grid is 15 nodes (the wires) joined by devices",
+  "Your 5+5+5 wires give 19 triple points (the shaded hexagon).",
+  "The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire",
+  "The shortest parasitic path between two wires is 2 devices in series instead of 3."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "any network of linear resistors is a linear map. Superposition holds no matter how clever the geometry, so with plain resistors you can never get products of two live inputs",
+  "Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9.",
+  "Honest caveat: with separate devices per node they'll still mismatch somewhat",
+  "The squares and linear terms are nuisance, but a four-measurement differential scheme... isolates the pure bilinear part... (residual error is the third-order term, shrinking as expected).",
+  "Triple junctions need devices, not shorts. If three bare wires touched, everything shorts.",
+  "Sneak paths get worse with three families, not better — the standard fix (virtual-ground readout on the sensed family, which I assumed above, plus selector devices) still applies.",
+  "add wire resistance to the model — the nodes then couple and we'd see how array size degrades the convolution fidelity"
+ ],
+ "benefits": [
+  "Driving a with x, c with y, and reading b at virtual ground gives I_{b,m} = \\sum_i A_{mi}\\,x_i + \\sum_k C_{mk}\\,y_k, a two-operand linear combine in one shot.",
+  "A native analog convolution with a programmed kernel — with the kernel's weight-sharing physically organized along the third wire family.",
+  "Drive the b-lines with a vector z and read the a-lines instead, and the same array computes the correlation I_{a,i} = \\sum_k \\gamma_k z_{i+k} — the transposed convolution",
+  "The third family gives you a natural programming axis: a pulse on c_k addresses all devices of tap k simultaneously, so all \"copies\" of a kernel weight update together.",
+  "With nonlinear nodes: multiplication of two live signals... it sums those products along anti-diagonals i + k = m, which is exactly I_{b,m} \\propto \\sum_{i+k=m} x_i y_k = (x * y)_m — convolution of two live inputs, i.e., analog polynomial multiplication.",
+  "your 5 horizontal lines for a 5×5 rhombus are tapping every other anti-diagonal, which computes a stride-2 convolution. (Arguably a feature! Strided convs are what CNNs use anyway.)"
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "With one star of three devices per triple point and the conductances tied along the c-direction... Simulated with a G_1 u + G_2 u^2 device"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your triangular grid, the three line families (your a-diagonals, horizontal b-lines, c-diagonals) all pass through shared triple points... Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "if node (i,k) is the crossing of a_i and c_k, then the horizontal line through it is forced to be j = i + k... the coefficient depends only on k = m - i"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "driving the a-lines with x and reading the b-lines at virtual ground gives exactly I_{b,m} = (\\gamma * x)_m, where the effective kernel is the current-divider expression \\gamma_k = \\frac{G^a_k G^b}{G^a_k + G^b + G^c}. The nodal analysis matches np.convolve to 10^{-16}."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Simulated with a G_1 u + G_2 u^2 device and full Newton solves per node: the extracted output matches \\mathrm{conv}(x,y) to ~0.4% at 100 mV drive, improving to 0.02% at 10 mV (residual error is the third-order term, shrinking as expected)."
+ },
+ "prior_art": [
+  {
+   "name": "Kung's systolic convolution arrays",
+   "quote": "the i+j+k=\\text{const} dataflow is the same structure as Kung's classic systolic convolution arrays from the 1980s"
+  },
+  {
+   "name": "3D crossbars / memristive convolution accelerators",
+   "quote": "Full 3D crossbar cube = 3-tensor: N^3 devices would realize an arbitrary trilinear form... and there's active work on memristive convolution accelerators and 3D crossbars."
+  }
+ ],
+ "quantitative_results": [
+  "Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9.",
+  "The nodal analysis matches np.convolve to 10^{-16}.",
+  "the extracted output matches \\mathrm{conv}(x,y) to ~0.4% at 100 mV drive, improving to 0.02% at 10 mV",
+  "your 5 horizontal lines for a 5×5 rhombus are tapping every other anti-diagonal, which computes a stride-2 convolution."
+ ]
+}

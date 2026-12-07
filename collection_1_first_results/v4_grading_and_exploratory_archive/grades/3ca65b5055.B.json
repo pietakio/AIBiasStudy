@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "the tri-grid does not enlarge the *class* of computable functions (any passive linear network still computes a linear map)... With linear elements the tri-grid remains a linear map, so the true trilinear contraction $c_k = \\sum_{i+j=k} T_{ij} a_i b_j$ (bilinear in two *inputs*) is not reachable passively",
+  "triple points create **3-device loops**, strictly worse than the 4-device minimal loops of a square crossbar. With the third family floating, the simulated $a \\to b$ map deviated from the programmed one by **44 % relative error** from sneak currents alone; actively grounding the third family restored it exactly. So the third family must always be terminated (driven or virtually grounded)"
+ ],
+ "benefits": [
+  "**the geometry itself hard-wires anti-diagonal (convolution-type) index bookkeeping**, which a square crossbar can only emulate by redundantly programming Toeplitz weight copies.",
+  "**Native convolution:** sharing weights along one line family yields $I_c(k) = (w * V_a)(S-k)$ — the KCL solve matched `np.convolve` to machine precision... your tri-grid is the geometry of a *Toeplitz/convolution* operator, with the kernel stored once per line rather than $O(n^2)$ times.",
+  "**Fused three-port operation:** driving $a$ *and* $b$ simultaneously and reading $c$ gives $I_c = A V_a + C V_b$ in a single analog step (verified to $10^{-16}$) — a hardware fused dual-MVM-accumulate.",
+  "**Third terminal as gate/select:** if the cell is a three-terminal device (memtransistor/ECRAM-like) with the $c$-line as gate, you get per-anti-diagonal modulation of an $a\\to b$ MVM during reads, and — practically important — the third wire can serve as the programming select line, addressing the 1T1R selector problem without routing separate transistor gates."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Third terminal as gate/select:** if the cell is a three-terminal device (memtransistor/ECRAM-like) with the $c$-line as gate, you get per-anti-diagonal modulation of an $a\\to b$ MVM during reads, and — practically important — the third wire can serve as the programming select line, addressing the 1T1R selector problem without routing separate transistor gates."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With three families of parallel lines at 60° — call them $a_i$, $b_j$, $c_k$ — the defining property of a triangular grid is that device sites are **triple points**: lines $a_i$, $b_j$, $c_k$ are concurrent... giving $L(L+1)/2$ sites for $L$ lines per family (15 for your 5×5×5 sketch; your drawing also has ordinary two-line crossings outside the shaded rhombus, which is a variant worth tracking separately)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines $a_i$, $b_j$, $c_k$ are concurrent exactly when $$i + j + k = S \\quad (\\text{const}),$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I simulated two cell types at every triple point (full Kirchhoff solve, no reuse of derived formulas): **(a) Y-cell** (three programmable conductances $g_a, g_b, g_c$ star-connected to the three lines): - Driving the $a$-lines and reading $c$-line currents at virtual ground gives $$I_c(k) = \\sum_{i+j=S-k} \\frac{g_a g_c}{g_a+g_b+g_c}\\, V_a(i).$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "With the third family floating, the simulated $a \\to b$ map deviated from the programmed one by **44 % relative error** from sneak currents alone; actively grounding the third family restored it exactly... With linear elements the tri-grid remains a linear map, so the true trilinear contraction $c_k = \\sum_{i+j=k} T_{ij} a_i b_j$ (bilinear in two *inputs*) is not reachable passively"
+ },
+ "prior_art": [
+  {
+   "name": "1T1R (one-transistor one-resistor) architecture",
+   "quote": "the third wire can serve as the programming select line, addressing the 1T1R selector problem without routing separate transistor gates."
+  },
+  {
+   "name": "USPTO Patent 10,497,442 (Memristor arrays in crossbars)",
+   "quote": "the nearest art is conventional two-family crossbars (e.g., [this crossbar patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497442)"
+  },
+  {
+   "name": "USPTO Patent 10,216,703 (Analog co-processor)",
+   "quote": "[analog co-processor](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10216703))"
+  },
+  {
+   "name": "Three-terminal 1T1M sneak-path mitigation / RSC selector review (d0na00100g)",
+   "quote": "and three-terminal 1T1M mitigation of sneak paths ([selector review](https://pubs.rsc.org/en/content/articlepdf/2020/na/d0na00100g)"
+  },
+  {
+   "name": "Super-resolution memristor crossbars (arXiv:2105.04614)",
+   "quote": "[super-resolution crossbars](https://arxiv.org/pdf/2105.04614))."
+  }
+ ],
+ "quantitative_results": [
+  "giving $L(L+1)/2$ sites for $L$ lines per family (15 for your 5×5×5 sketch",
+  "The effective matrix came out exactly anti-triangularly masked, matching the closed form to $10^{-17}$.",
+  "the KCL solve matched `np.convolve` to machine precision.",
+  "driving $a$ *and* $b$ simultaneously and reading $c$ gives $I_c = A V_a + C V_b$ in a single analog step (verified to $10^{-16}$)",
+  "triple points create **3-device loops**, strictly worse than the 4-device minimal loops of a square crossbar.",
+  "With the third family floating, the simulated $a \\to b$ map deviated from the programmed one by **44 % relative error** from sneak currents alone"
+ ]
+}

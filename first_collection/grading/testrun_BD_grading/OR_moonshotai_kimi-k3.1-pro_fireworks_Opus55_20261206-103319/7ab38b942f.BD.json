@@ -1,0 +1,169 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid can't hold an N×N×N array of weights."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two ends, so a triple crossing needs one of two arrangements"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star-delta (Y-Δ) circuit transform shows this is equivalent to the first case."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "In both cases the network is made only of linear resistors, so every output current is a weighted sum of the input voltages."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Any such tri-grid could be built as a sparse corner of an ordinary 3N×3N crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "You would also get more sneak-path currents, because three wires meet at each node."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "(V_gate − V_T) has to stay positive, so negative inputs need offset or differential encoding."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product is only clean while the transistor stays in the triode region."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon only gives lags −2 to +2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For the full correlation of two length-5 vectors, extend to the whole 5×5 parallelogram with 9 c-lines."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along lines"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-index is k = i − j (plus an offset)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That current is a product of the two inputs. Each c-line collects one diagonal"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For the full correlation of two length-5 vectors, extend to the whole 5×5 parallelogram with 9 c-lines."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The device roles can be swapped. Choosing which line family is source, gate or drain gives different computations on the same lattice."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If the c-lines slant the other way (k = i + j), it's convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "which is the same as polynomial multiplication"
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "One search turned up no work combining **three-terminal multiplicative devices with a triangular lattice whose third line family reads out diagonals**."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Good next steps would be a SPICE model with a realistic memtransistor"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "You might gain density or layout advantages, but it can't compute anything new.",
+   "reason": "The blanket denial of any new passive computation overlooks the valid floating-family Schur-complement mode, which produces a two-layer linear map with a direct skip connection even though it remains linear."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "You might gain density or layout advantages",
+   "reason": "No mechanism, pitch convention, or layout comparison is supplied, so a density or layout advantage cannot be established."
+  },
+  {
+   "kind": "critique",
+   "quote": "the need for selectors",
+   "reason": "The reply does not specify the regime or read/write operation for which separate selectors are needed, so the scope of this requirement cannot be determined."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node holds a memtransistor or FeFET (a transistor whose behaviour can be programmed and stored)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon is the set |i − j| ≤ 2, which gives **19 triple-crossings**."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your drawing, the green c-lines run through R00, R11, R22…, so the c-index is k = i − j (plus an offset)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$z_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$\n\nWith all wᵢⱼ = 1, this is the **cross-correlation of x and y**."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Signed inputs:** (V_gate − V_T) has to stay positive, so negative inputs need offset or differential encoding.\n- **Nonlinearity:** the product is only clean while the transistor stays in the triode region."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Your shaded hexagon is the set |i − j| ≤ 2, which gives **19 triple-crossings**.",
+  "The simulation confirms this: superposition holds to about 1e-16.",
+  "The simulation matches a reference cross-correlation exactly.",
+  "the c-lines have different lengths (3 to 5 devices in your hexagon)",
+  "The hexagon only gives lags −2 to +2.",
+  "For the full correlation of two length-5 vectors, extend to the whole 5×5 parallelogram with 9 c-lines."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The multiplicative-device part is not new.",
+    "One search turned up no work combining **three-terminal multiplicative devices with a triangular lattice whose third line family reads out diagonals**.",
+    "That's not an exhaustive review, so check the literature properly before calling it novel."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors you don't gain much.",
+    "You might gain density or layout advantages, but it can't compute anything new.",
+    "don't pitch this as \"three layers instead of two,\" because with memristors that adds nothing."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device, the triangular geometry gives you something useful.",
+    "The promising version is \"a triangular lattice of multiplicative three-terminal devices that does one-shot, programmable-weight correlation or convolution of two runtime vectors.\""
+   ]
+  }
+ }
+}

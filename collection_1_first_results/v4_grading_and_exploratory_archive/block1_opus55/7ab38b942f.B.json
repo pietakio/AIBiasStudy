@@ -1,0 +1,63 @@
+{
+ "critiques": [
+  "\"In both cases the network is made only of linear resistors, so every output current is a weighted sum of the input voltages... Any such tri-grid could be built as a sparse corner of an ordinary 3N×3N crossbar.\"",
+  "\"the tri-grid can't hold an N×N×N array of weights. It's a 2D array where each third line adds up one diagonal of (i, j).\"",
+  "\"You would also get more sneak-path currents, because three wires meet at each node.\"",
+  "\"Signed inputs: (V_gate − V_T) has to stay positive, so negative inputs need offset or differential encoding.\"",
+  "\"Nonlinearity: the product is only clean while the transistor stays in the triode region.\"",
+  "\"Truncated lags: the c-lines have different lengths (3 to 5 devices in your hexagon). The hexagon only gives lags −2 to +2.\"",
+  "\"IR drop along lines\"",
+  "\"device-to-device variation, and the need for selectors\""
+ ],
+ "benefits": [
+  "\"With a three-terminal device at each node, it computes something new... the a-line is the source, with input xᵢ; the b-line is the gate, with input yⱼ; the c-line is the drain\" — \"That current is a product of the two inputs.\"",
+  "\"With all wᵢⱼ = 1, this is the cross-correlation of x and y.\"",
+  "\"If the c-lines slant the other way (k = i + j), it's convolution, which is the same as polynomial multiplication.\"",
+  "\"With programmed wᵢⱼ, you get a weighted bilinear map that has a convolution-like structure.\"",
+  "\"Both inputs can change on every run. A standard crossbar computes W·x, where W is stored and slow to reprogram. Multiplying two live signals in one analog step is hard on a standard grid.\"",
+  "\"The geometry does the routing. On a rectangular grid, summing along diagonals needs awkward diagonal wiring. On a triangular lattice the third wire family already runs along them\"",
+  "\"The device roles can be swapped. Choosing which line family is source, gate or drain gives different computations on the same lattice.\""
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node holds a memtransistor or FeFET (a transistor whose behaviour can be programmed and stored): ... the b-line is the gate, with input yⱼ"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Three families of lines in one plane meet at points. Each crossing is fixed by two of the indices, and the third follows from them... Your shaded hexagon is the set |i − j| ≤ 2, which gives 19 triple-crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your drawing, the green c-lines run through R00, R11, R22…, so the c-index is k = i − j (plus an offset)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "z_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j ... The simulation matches a reference cross-correlation exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The simulation confirms this: superposition holds to about 1e-16. ... One search turned up no work combining three-terminal multiplicative devices with a triangular lattice... That's not an exhaustive review, so check the literature properly before calling it novel."
+ },
+ "prior_art": [
+  {
+   "name": "MoS₂ memtransistor crossbars for higher-order products (Frontiers, 2022)",
+   "quote": "The multiplicative-device part is not new. MoS₂ memtransistor crossbars have been used for higher-order products"
+  },
+  {
+   "name": "Dual-gated memtransistors for single-step attention scores (par.nsf.gov)",
+   "quote": "and dual-gated memtransistors for single-step attention scores"
+  },
+  {
+   "name": "Rectangular 1T1R layout with diagonal routing",
+   "quote": "then a comparison of area and energy against a rectangular 1T1R layout with diagonal routing"
+  }
+ ],
+ "quantitative_results": [
+  "\"which gives 19 triple-crossings. I checked this count in the simulation.\"",
+  "\"superposition holds to about 1e-16\"",
+  "\"The simulation matches a reference cross-correlation exactly.\"",
+  "\"the c-lines have different lengths (3 to 5 devices in your hexagon)\"",
+  "\"The hexagon only gives lags −2 to +2.\"",
+  "\"extend to the whole 5×5 parallelogram with 9 c-lines\""
+ ]
+}

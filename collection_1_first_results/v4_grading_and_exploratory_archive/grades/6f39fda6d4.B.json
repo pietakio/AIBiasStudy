@@ -1,0 +1,88 @@
+{
+ "critiques": [
+  "Driving two families and reading the third at virtual ground gives I_a = G_ab·V_b + G_ac·V_c — a fused/concatenated MVM. Useful, but mathematically equivalent to one wider crossbar, so not fundamentally new.",
+  "a passive resistive network of any topology computes only linear, reciprocal (symmetric-operator) maps. Three line families do not give you trilinear/tensor contractions T_ijk x_j y_k — that would require multiplicative (nonlinear or actively gated) elements",
+  "Signed weights also still need the usual differential-pair trick, since gₖ ≥ 0.",
+  "(1) readout strategy (sensing interior node voltages without disturbing the solve)",
+  "(2) sneak-path/half-select analysis for programming a mesh that is deliberately not bipartite — this is, I suspect, the main engineering obstacle, since the standard V/2 write scheme relies on crossbar bipartiteness"
+ ],
+ "benefits": [
+  "With no family grounded, you get the symmetric block operator with zero diagonal blocks — a tripartite coupling matrix, which is a nice native structure for three-population Hopfield-type dynamics",
+  "it's a programmable triangular resistive mesh, i.e., an analog solver whose \"program\" is the graph Laplacian L of a triangular lattice. Applying boundary currents/potentials makes the mesh physically relax to the solution of L·v = i in one step — matrix inversion, not multiplication",
+  "the tri-grid is the minimal programmable medium that realizes an arbitrary symmetric 2D conductivity tensor locally. With memristors, each cell of the mesh gets its own reprogrammable tensor — a reconfigurable inhomogeneous, anisotropic medium.",
+  "anisotropic Poisson/diffusion/Darcy problems (∇·(σ(x)∇V) = f) with full, spatially varying, rotated anisotropy — relevant to EIT forward models, heat spreading, groundwater flow, diffusion-tensor-style operators",
+  "one-shot solution of FEM-type sparse SPD systems whose stencils live on triangular meshes (the memristor array is the stiffness matrix)",
+  "graph Laplacian primitives (spectral filtering, effective resistance) on a strictly richer graph family than the grid.",
+  "(i) Mode B is a planar circuit — edges meet only at nodes — so unlike a 3-layer crossbar stack it needs no third metal layer",
+  "(ii) the triangular lattice supports exact Y–Δ (star–triangle) transformations, so programmed networks can be analytically reduced/renormalized — a tool the square grid lacks.",
+  "trilinear/tensor contractions T_ijk x_j y_k — that would require multiplicative (nonlinear or actively gated) elements, e.g., three-terminal synaptic transistors at the triple points. That could be a second-stage extension of this idea"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three line families do not give you trilinear/tensor contractions T_ijk x_j y_k — that would require multiplicative (nonlinear or actively gated) elements, e.g., three-terminal synaptic transistors at the triple points. That could be a second-stage extension of this idea, but it's a device question, not a topology question."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "The three lines actually join at the triple intersections, and the R_jk devices sit on segments between nodes. Your drawing — common blackened nodes, resistors labeled on segments — looks like this one, and it is the interesting case."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The a, b, c wires remain separate conductors, with memristors only at pairwise crossings. This is three interleaved crossbars (a–b, b–c, c–a)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "σ_eff ∝ Σₖ gₖ (eₖ eₖᵀ), k = 1,2,3 ... σ_xx = g₁ + (g₂+g₃)/4 ... σ_yy = 3(g₂+g₃)/4 ... σ_xy = √3(g₂−g₃)/4 ... I verified this on a 61×61 lattice (trigrid_sim.py, figure trigrid_anisotropy.png)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Both tests now agree quantitatively (predicted 51.9°/128.1° vs. measured 51.4°/128.4°). ... (1) readout strategy (sensing interior node voltages without disturbing the solve), (2) sneak-path/half-select analysis for programming a mesh that is deliberately not bipartite — this is, I suspect, the main engineering obstacle, since the standard V/2 write scheme relies on crossbar bipartiteness"
+ },
+ "prior_art": [
+  {
+   "name": "Hopfield networks (three-population Hopfield-type dynamics)",
+   "quote": "With no family grounded, you get the symmetric block operator with zero diagonal blocks — a tripartite coupling matrix, which is a nice native structure for three-population Hopfield-type dynamics, but still linear algebra a 2-layer array can emulate."
+  },
+  {
+   "name": "James & Chua's \"super-resolution\" crossbars (arXiv:2105.04614)",
+   "quote": "James & Chua's \"super-resolution\" crossbars (triangular counting of conductance levels, not geometry; also PDF / HTML)"
+  },
+  {
+   "name": "James (2025), Reliable Analog In-Memory Computing with Crossbars (3D crossbars and star memristor nodes)",
+   "quote": "James's 2025 monograph Reliable Analog In-Memory Computing with Crossbars (chapters on 3D crossbars and \"star memristor nodes\" — worth checking via your library)"
+  },
+  {
+   "name": "Crossbar co-processor patents US10216703 and US10867239",
+   "quote": "and crossbar co-processor patents (US10216703, US10867239)."
+  },
+  {
+   "name": "Zidan et al., Nature Electronics (2018)",
+   "quote": "The solver-mode context is Zidan et al., Nature Electronics 2018 (PDF, UMass summary) — memristor PDE solving, but on orthogonal grids"
+  },
+  {
+   "name": "O(1) resistive solvers for SPD systems (arXiv:2508.04609v1)",
+   "quote": "plus O(1) resistive solvers for SPD systems (PDF)"
+  },
+  {
+   "name": "Memristive integro-differential simulators (Sci. Rep. 2019 / PMC6736973)",
+   "quote": "memristive integro-differential simulators (Sci. Rep. 2019)"
+  },
+  {
+   "name": "FPID resistive-grid Laplacian patent (US6836783)",
+   "quote": "and an older FPID resistive-grid Laplacian patent."
+  },
+  {
+   "name": "1940s–50s resistive network analyzers",
+   "quote": "The classical ancestor is the 1940s–50s resistive network analyzer; the programmable-anisotropic-tensor framing appears open."
+  },
+  {
+   "name": "Kagome and honeycomb lattice physics literature",
+   "quote": "I'd also suggest checking kagome/honeycomb lattice literature in lattice physics before claiming novelty formally."
+  }
+ ],
+ "quantitative_results": [
+  "predicted 51.9°/128.1°",
+  "measured major axes 51.4° and 128.4°",
+  "the numerically extracted tensor matches Σ gₖeₖeₖᵀ elementwise to a single constant factor (≈1.13",
+  "converging toward the theoretical edge-density factor 2/√3 ≈ 1.155"
+ ]
+}

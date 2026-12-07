@@ -1,0 +1,70 @@
+{
+ "critiques": [
+  "Still linear: this is three crossbars (a–b, b–c, a–c) sharing one footprint, so currents are still a matrix times a voltage vector.",
+  "You get the middle 5 of the 9 product coefficients; all 9 would need 9 c-lines.",
+  "Device physics: a transistor only multiplies approximately, in its linear regime, with threshold offsets.",
+  "A gate also draws no current, so c can be the kernel but not the output.",
+  "Scope: this is 1D convolution; 2D images would need more thought."
+ ],
+ "benefits": [
+  "Floating middle layer: if you drive a, read c and leave b unconnected, the grid computes `I_c = (G_ac + G_ab·D_b⁻¹·G_bc)ᵀ·V_a`. That is a two-layer linear network with a skip connection and built-in normalisation, done passively.",
+  "Suppose a is the source, b the drain and c the gate, with current proportional to V_gate × V_source-drain.",
+  "Convolution by geometry: with all W equal, this matched `np.correlate(a, c, 'same')` exactly. That is a 1D convolutional layer (kernel size 5, same padding), with the weight sharing done by the wire itself.",
+  "Live kernel: the kernel is a voltage input rather than a stored weight, so the grid multiplies two signals instead of applying a fixed matrix.",
+  "Polynomial multiplication: numbering the c-lines backwards gives true convolution.",
+  "Stored weights on top: with memristive W, the result is a Toeplitz matrix (constant along each diagonal) set by c, multiplied element-wise by W. A general two-vector multiplier needs N³ weights; this gives a structured N² slice of that."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With a three-terminal device at each junction, it multiplies two vectors together with convolution built into the wiring, and that's the part I find exciting."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Using your labels (R_ij is where a-line i crosses b-line j), line c_k passes through R_ij exactly when **k = i − j + 2**. That gives 19 triple points, plus 6 corner crossings with no c-line (R30, R40, R41, R03, R04, R14), which matches your sketch."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Using your labels (R_ij is where a-line i crosses b-line j), line c_k passes through R_ij exactly when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "if you drive a, read c and leave b unconnected, the grid computes `I_c = (G_ac + G_ab·D_b⁻¹·G_bc)ᵀ·V_a` ... **I_b[j] = Σᵢ W_ij · c_(i−j+2) · a_i** ... with all W equal, this matched `np.correlate(a, c, 'same')` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "with all W equal, this matched `np.correlate(a, c, 'same')` exactly ... You get the middle 5 of the 9 product coefficients; all 9 would need 9 c-lines ... a transistor only multiplies approximately, in its linear regime, with threshold offsets. A gate also draws no current, so c can be the kernel but not the output ... Neither abstract mentions a 60° layout, and my search for three wire families at 60° turned up nothing, so the diagonal-sharing trick may be the new part."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-Gated MoS2 Memtransistor Crossbar Array (Hersam group, 2020 / US Patent 12183811) ",
+   "quote": "I found gated memtransistor crossbars ([Hersam group, 2020](https://eld.bl.uk/catalog/100113706196_0x000001))"
+  },
+  {
+   "name": "Higher order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars (Frontiers, 2022) ",
+   "quote": "and gate-modulated \"higher-order\" weights on them ([Frontiers, 2022](https://www.frontiersin.org/articles/10.3389/femat.2022.950487)). Neither abstract mentions a 60° layout, and my search for three wire families at 60° turned up nothing, so the diagonal-sharing trick may be the new part."
+  },
+  {
+   "name": "Memtransistor crossbars for kernel computation (arXiv:1903.12330) ",
+   "quote": "[Memtransistor crossbars for kernel computation (arXiv)](https://arxiv.org/pdf/1903.12330v2.pdf)"
+  },
+  {
+   "name": "Full-size convolution on memristor arrays (Springer, 2024) ",
+   "quote": "[Full-size convolution on memristor arrays (Springer, 2024)](https://link.springer.com/article/10.1007/s10462-024-10787-2)"
+  },
+  {
+   "name": "Crossbar circuits for performing convolution operations (US Patent 12040016) ",
+   "quote": "[Crossbar circuits for performing convolution operations (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016)"
+  },
+  {
+   "name": "Three-layer nanowire stacking patent (US7763978) ",
+   "quote": "[Three-layer nanowire stacking patent (US7763978)](https://patents.google.com/patent/US7763978)"
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points",
+  "plus 6 corner crossings with no c-line (R30, R40, R41, R03, R04, R14) ",
+  "with all W equal, this matched `np.correlate(a, c, 'same')` exactly. That is a 1D convolutional layer (kernel size 5, same padding) ",
+  "You get the middle 5 of the 9 product coefficients; all 9 would need 9 c-lines.",
+  "A general two-vector multiplier needs N³ weights; this gives a structured N² slice of that."
+ ]
+}

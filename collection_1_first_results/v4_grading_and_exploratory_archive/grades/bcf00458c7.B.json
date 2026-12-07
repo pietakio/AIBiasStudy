@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "One geometric bookkeeping note: to cover the full $N\\times N$ rhombus of nodes, the third family needs $2N-1$ lines (the anti-diagonals come in lengths $1,2,\\dots,N,\\dots,2,1$) — your drawing's five $c$-lines cover the central diagonals, which is fine, just worth knowing for a full design.",
+  "If you leave the third family **floating** during a read, current sneaks $a \\to b \\to c$ through the unused devices and corrupts the output by **~11%** of signal scale (red ×'s in Panel B). In a 2-layer crossbar every column can be virtually grounded; in your tri-grid the clamping discipline is mandatory and must be designed in — every non-driven, non-read line actively held at virtual ground.",
+  "Also: fabrication wants three metal layers at 60° with pairwise vias (doable — hexagonal routing exists)"
+ ],
+ "benefits": [
+  "So if you program the $a$→$c$ devices so the conductance at node $(i,j)$ depends only on $j$ — i.e. $G^{ac}_{ij} = h_j$ — then driving $V_a = x$ and reading currents on the $c$-lines gives $$I_c(k) = \\sum_{i+j=k} h_j\\, x_i = (h * x)(k)$$ **exact convolution, enforced by the wiring.** A normal crossbar can emulate this by programming a Toeplitz matrix, but here the Toeplitz structure is *physical*: one kernel update touches a line, not a diagonal, and drift/noise can never break the Toeplitz symmetry because geometry guarantees it.",
+  "But in your tri-grid, if the $a$–$b$ device at each node is a **memtransistor whose gate is tied to the third line** $c_{i+j}$ passing through that very node, with $G \\approx G_0(1+\\alpha V_c)$, then: $$I_b(j) \\propto \\sum_i x_i\\, c_{i+j} = \\mathrm{corr}(x, c)(j)$$ **The circuit correlates two live input signals against each other, in one shot, with no reprogramming**",
+  "With all three pairwise device families programmed ($G^{ab}, G^{bc}, G^{ca}$), you operate in three phases by cyclic rotation: drive one family, clamp one, read one. The same physical sheet holds **three independent linear operators**, each revealed by a different rotation of the drive pattern.",
+  "in the $a$-drive/$b$-drive/read-$c$ mode you get fused $z = Ax + By$ in a single readout — a hardware MAC across two input streams.",
+  "If instead of pairwise devices you *merge* all three wires at each node, you get a triangular resistive sheet — the lineage of Mead's silicon retina. I solved the Poisson Green's function on both lattices: the triangular grid's equipotentials are circular to **0.23%**, versus **3.2%** anisotropy for the square grid (Panel D — those are near-perfect circles). A memristive version would be a *programmable-coefficient* analog Poisson/diffusion solver with an order of magnitude better isotropy per node."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But in your tri-grid, if the $a$–$b$ device at each node is a **memtransistor whose gate is tied to the third line** $c_{i+j}$ passing through that very node, with $G \\approx G_0(1+\\alpha V_c)$, then: $$I_b(j) \\propto \\sum_i x_i\\, c_{i+j} = \\mathrm{corr}(x, c)(j)$$"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "One geometric bookkeeping note: to cover the full $N\\times N$ rhombus of nodes, the third family needs $2N-1$ lines (the anti-diagonals come in lengths $1,2,\\dots,N,\\dots,2,1$) — your drawing's five $c$-lines cover the central diagonals, which is fine, just worth knowing for a full design."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "But in your triangular grid, three lines $a_i$, $b_j$, $c_k$ meet at a **single point** only when the indices satisfy a linear constraint — for the isometric arrangement you drew, it's $$k = i + j \\quad (\\text{or } i+j+k = \\text{const, depending on orientation})$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Three lines $a_i, b_j, c_k$ meet at one point **iff** $k = i+j$. So if you program the $a$→$c$ devices so the conductance at node $(i,j)$ depends only on $j$ — i.e. $G^{ac}_{ij} = h_j$ — then driving $V_a = x$ and reading currents on the $c$-lines gives $$I_c(k) = \\sum_{i+j=k} h_j\\, x_i = (h * x)(k)$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "If you leave the third family **floating** during a read, current sneaks $a \\to b \\to c$ through the unused devices and corrupts the output by **~11%** of signal scale (red ×'s in Panel B). In a 2-layer crossbar every column can be virtually grounded; in your tri-grid the clamping discipline is mandatory and must be designed in — every non-driven, non-read line actively held at virtual ground."
+ },
+ "prior_art": [
+  {
+   "name": "CrossStack (3-D RRAM Crossbar, arXiv:2102.06536) ",
+   "quote": "The literature has 3D **stacked** crossbars ([CrossStack](https://arxiv.org/pdf/2102.06536) and similar), but those are just ordinary crossbars piled vertically — topologically nothing new. Your tri-grid is different in kind, because the three families are **co-planar and mutually concurrent**"
+  },
+  {
+   "name": "Mead's silicon retina",
+   "quote": "If instead of pairwise devices you *merge* all three wires at each node, you get a triangular resistive sheet — the lineage of Mead's silicon retina."
+  },
+  {
+   "name": "Crossbar circuits for convolution (US Patent 12,040,016) ",
+   "quote": "my search found convolution crossbars ([patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016), [full-parallel schemes](https://link.springer.com/article/10.1007/s10462-024-10787-2)) and [stacked 3D arrays](https://arxiv.org/pdf/2102.06536), but nothing exploiting planar triple concurrency."
+  },
+  {
+   "name": "Full-parallel memristor convolution schemes (Springer review 10.1007/s10462-024-10787-2) ",
+   "quote": "my search found convolution crossbars ([patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016), [full-parallel schemes](https://link.springer.com/article/10.1007/s10462-024-10787-2)) and [stacked 3D arrays](https://arxiv.org/pdf/2102.06536), but nothing exploiting planar triple concurrency."
+  }
+ ],
+ "quantitative_results": [
+  "Now it confirms the theory: **0.23% vs 3.16%** — the triangular lattice Laplacian is an order of magnitude more isotropic.",
+  "Panel B: circuit output sits exactly on `numpy.convolve` (error ~1e-17).",
+  "If you leave the third family **floating** during a read, current sneaks $a \\to b \\to c$ through the unused devices and corrupts the output by **~11%** of signal scale (red ×'s in Panel B).",
+  "to cover the full $N\\times N$ rhombus of nodes, the third family needs $2N-1$ lines (the anti-diagonals come in lengths $1,2,\\dots,N,\\dots,2,1$) — your drawing's five $c$-lines cover the central diagonals",
+  "The circuit correlates two live input signals against each other, in one shot, with no reprogramming (Panel C — exact match to `np.correlate`).",
+  "The same physical sheet holds **three independent linear operators**, each revealed by a different rotation of the drive pattern. (I confirmed all three retrievals are clean and independent.)"
+ ]
+}

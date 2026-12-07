@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors and every wire clamped, it reduces to conventional crossbars.",
+  "The array is thus a two-dimensional slice of a three-index tensor, not a general N×N×N tensor.",
+  "It is still linear in V_a, so it adds no expressivity as a map by itself.",
+  "With both b and c floating, the circuit performs a genuine linear solve, restricted to Laplacian-type matrices and with outputs bounded by the input range.",
+  "The limits are multiplier linearity and threshold mismatch.",
+  "Obstructed a–c devices: at a triple point, the b wire blocks a direct a–c device.",
+  "Sneak paths: the a–b–c triangles create two-device sneak paths, against three devices in a standard crossbar. This is harmless when all wires are clamped but makes write schemes harder."
+ ],
+ "benefits": [
+  "Driving a and grounding b and c gives two matrix–vector products from one input",
+  "With c floating, each c-wire settles to the conductance-weighted average of its neighbours, and the b-line currents become I_b = (G_ba + G_bc D_c⁻¹ G_ca) V_a, where D_c is the diagonal matrix of total conductance on each c-wire. This is a direct path plus a normalized two-hop path, set by Kirchhoff's laws in one settling step.",
+  "With a nonlinearity on the c-wires (diode clamps or device nonlinearity), c becomes a hidden layer with a skip connection. Such a network can be trained by local rules such as equilibrium propagation.",
+  "With both b and c floating, the circuit performs a genuine linear solve, restricted to Laplacian-type matrices",
+  "Take a memtransistor with its gate on a, source on b, and drain on c at virtual ground. Then I_c,k = Σ_{i+j=k+const} g_ij · x_i · y_j. With uniform g_ij, your hexagon is exactly the \"same\"-mode discrete convolution of the two input vectors, computed in one step. Reversing the c indexing gives correlation.",
+  "In a standard crossbar, a convolution kernel must be written N times as a banded matrix. Here the kernel is an applied voltage vector, and the weight sharing is done by the wiring.",
+  "Shifting the c family by half a pitch removes the triple points (a kagome arrangement) and frees all 3N² pairwise crossings. That gives N devices per wire, against N/2 for a crossbar."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Take a memtransistor with its gate on a, source on b, and drain on c at virtual ground. Then I_c,k = Σ_{i+j=k+const} g_ij · x_i · y_j."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The 5+5+5 wires therefore give 19 triple points, with 3, 4, 5, 4, 3 nodes along successive c-lines; the other 6 of the 25 a–b crossings fall outside the hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your layout, wires a_i, b_j and c_k meet only when i + j − k is a fixed constant."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = (G_ba + G_bc D_c⁻¹ G_ca) V_a, where D_c is the diagonal matrix of total conductance on each c-wire. ... I_c,k = Σ_{i+j=k+const} g_ij · x_i · y_j. ... I checked the node counts, the floating-layer formula and the convolution identity numerically for N = 5; the script is `trigrid.py` in the working directory."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the node counts, the floating-layer formula and the convolution identity numerically for N = 5; the script is `trigrid.py` in the working directory. ... Obstructed a–c devices: at a triple point, the b wire blocks a direct a–c device. ... Sneak paths: the a–b–c triangles create two-device sneak paths, against three devices in a standard crossbar. This is harmless when all wires are clamped but makes write schemes harder."
+ },
+ "prior_art": [
+  {
+   "name": "Three-dimensional stacked memristor crossbar arrays",
+   "quote": "Two quick searches found stacked 3D crossbars, memtransistor crossbar arrays, and a 60° hexagonal SRAM patent, but no three-orientation memristor array. ... [Three-dimensional crossbar arrays of self-rectifying Si/SiO2/Si memristors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5465358/)"
+  },
+  {
+   "name": "Three-terminal / dual-gated memtransistor crossbar arrays",
+   "quote": "Two quick searches found stacked 3D crossbars, memtransistor crossbar arrays, and a 60° hexagonal SRAM patent, but no three-orientation memristor array. ... [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) [Dual-gated memtransistor crossbar array (patent)](https://patents.justia.com/patent/12183811)"
+  },
+  {
+   "name": "Hexagonal SRAM architecture (US Patent 5,801,422, 60° hexagonal SRAM patent) ",
+   "quote": "Two quick searches found stacked 3D crossbars, memtransistor crossbar arrays, and a 60° hexagonal SRAM patent, but no three-orientation memristor array. ... [Hexagonal SRAM architecture (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5801422)"
+  },
+  {
+   "name": "Equilibrium Propagation (Kendall et al.)",
+   "quote": "Such a network can be trained by local rules such as equilibrium propagation. ... [Training End-to-End Analog Neural Networks with Equilibrium Propagation (Kendall et al.)](https://arxiv.org/pdf/2006.01981)"
+  }
+ ],
+ "quantitative_results": [
+  "The 5+5+5 wires therefore give 19 triple points",
+  "with 3, 4, 5, 4, 3 nodes along successive c-lines",
+  "the other 6 of the 25 a–b crossings fall outside the hexagon.",
+  "I checked the node counts, the floating-layer formula and the convolution identity numerically for N = 5; the script is `trigrid.py` in the working directory.",
+  "frees all 3N² pairwise crossings. That gives N devices per wire, against N/2 for a crossbar.",
+  "the a–b–c triangles create two-device sneak paths, against three devices in a standard crossbar."
+ ]
+}

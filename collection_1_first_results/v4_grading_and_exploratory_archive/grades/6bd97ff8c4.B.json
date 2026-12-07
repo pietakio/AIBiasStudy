@@ -1,0 +1,49 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors it mostly collapses back into block-matrix math.",
+  "Sneak paths get worse: every a–b device now has a two-hop a→c→b path in parallel, so reading or programming a single device needs selectors or careful biasing.",
+  "Fabrication: an a–c link has to get past the b layer. Nudging the c-wires half a step opens each triple point into a tiny triangle of three ordinary pairwise crossings.",
+  "Mode 3 is idealized: I assumed a perfectly multiplicative gate. Real devices are only roughly linear in gate voltage"
+ ],
+ "benefits": [
+  "Closed triangle: all three wire families cross each other. In a conventional stacked 3-layer crossbar, layers 1 and 3 run parallel and never meet, so you get a chain A–B–C; your 60° rotation makes it A–B–C–A.",
+  "Drive a and ground b and c, and you get two matrix-vector products at once, `I_b = G_abᵀ·V_a` and `I_c = G_acᵀ·V_a`. That is the same as one wider crossbar, though any family can play input or output.",
+  "Let one family float: this is mildly new. With a driven, c grounded and b floating, each b-wire settles to a conductance-weighted average of its neighbours, and the output is `I_c = (G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ) · V_a` That is a direct path plus a normalized two-hop path, physically a two-layer linear network with a skip connection.",
+  "A three-terminal device at each node (say, c gates the a–b channel): this is the new part. Each node now multiplies two signals, and the index rule turns the sum into `I_a[i] = Σ_j W_ij · x_b[j] · y_c[i − j + 2]`",
+  "With uniform weights this is exactly the discrete convolution of the two input vectors (it matches `np.convolve(x, y, 'same')`). Reading on b or c instead gives the cross-correlations. So the lattice does convolution, or polynomial multiplication, in one analog step, with the kernel as a live signal rather than stored weights."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal device at each node (say, c gates the a–b channel): this is the new part. Each node now multiplies two signals"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "your 5+5+5 wires give 19 triple points (the shaded hexagon) plus 6 a-b-only crossings (R30, R40, R41, R03, R04, R14), matching your sketch."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Index rule: the c-wire through R_ij is always c_k with k = i − j + 2. Three wires meet at a point only when their indices obey that rule."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ) · V_a ... I_a[i] = Σ_j W_ij · x_b[j] · y_c[i − j + 2] ... With uniform weights this is exactly the discrete convolution of the two input vectors (it matches np.convolve(x, y, 'same'))."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Sneak paths get worse: every a–b device now has a two-hop a→c→b path in parallel, so reading or programming a single device needs selectors or careful biasing. Fabrication: an a–c link has to get past the b layer. ... Mode 3 is idealized: I assumed a perfectly multiplicative gate. ... That is a shallow search, not a novelty claim."
+ },
+ "prior_art": [
+  {
+   "name": "CrossStack (3-D active memristor crossbar array) / conventional stacked 3-layer crossbar",
+   "quote": "three quick searches found stacked 3D crossbars (e.g. [CrossStack](https://arxiv.org/abs/2102.06536v1)) but nothing with three wire directions at 60°."
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays (2025) [PMC12569200]",
+   "quote": "gate-tunable memtransistor crossbars exist, but on square grids ([MoS₂ memtransistor arrays, 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/))."
+  }
+ ],
+ "quantitative_results": [
+  "your 5+5+5 wires give 19 triple points (the shaded hexagon) plus 6 a-b-only crossings (R30, R40, R41, R03, R04, R14), matching your sketch.",
+  "With uniform weights this is exactly the discrete convolution of the two input vectors (it matches `np.convolve(x, y, 'same')`)."
+ ]
+}

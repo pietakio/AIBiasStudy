@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "**Not a general 3-index tensor:** it reaches 19 of the 125 possible (i, j, k) entries.",
+  "**Two-terminal memristors between wire pairs (a-b, b-c, a-c).** Everything stays linear in the voltages. Driving a and reading b and c just gives two matrix products at once, which two ordinary crossbars could also do.",
+  "**Differential read needed:** with a realistic transistor model, the raw c-currents carry extra terms that depend only on V_b. Subtracting a second read with −V_a cancels them exactly in the model.",
+  "**Truncated output:** the hexagon gives only the middle 5 lags of the correlation, not all 9. More c-wires would cover the full rhombus.",
+  "**Stacking:** in a physical three-layer stack the middle wire sits between the other two at every triple point, so a-c contacts need vias or a slight offset of one layer."
+ ],
+ "benefits": [
+  "**Each c-wire is a diagonal:** it sums along one diagonal of the a-b matrix, and that is where the new behaviour comes from.",
+  "The interesting mode is letting the middle layer float. Then the network settles to: G_eff = G_ac + G_ab · D⁻¹ · G_bc Here D is the total conductance on each b-wire. That is a direct path plus a normalized matrix product through a hidden layer, like a linear skip connection. The sneak paths that are a nuisance in a normal crossbar become the computation.",
+  "**A three-terminal multiplying device (gate on a, channel between b and c).** Now each junction contributes a current proportional to V_a[i] · V_b[j], and each c-wire sums its diagonal",
+  "That is the cross-correlation of two live voltage vectors, weighted by the stored w_ij. Reverse the order of the b-wires and it becomes convolution, which is polynomial multiplication. A standard crossbar multiplies one live vector by stored weights; here both operands are signals."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**A three-terminal multiplying device (gate on a, channel between b and c).** Now each junction contributes a current proportional to V_a[i] · V_b[j], and each c-wire sums its diagonal"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The grid has 19 triple points (your shaded hexagon), plus 6 a-b crossings with no c-wire (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading the wires off your sketch, c0 passes through R02, R13, R24 and c4 through R20, R31, R42. So the c-wire at each junction is fixed by the other two: **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_eff = G_ac + G_ab · D⁻¹ · G_bc ... I_c[k] = Σ w_ij · V_a[i] · V_b[j], over i − j = k − 2 ... I checked both cases numerically on your exact 5+5+5 layout. The floating-layer formula matches a full circuit solve, and the multiplying case matches `np.correlate`."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked both cases numerically on your exact 5+5+5 layout. The floating-layer formula matches a full circuit solve, and the multiplying case matches `np.correlate`. ... **Differential read needed:** with a realistic transistor model, the raw c-currents carry extra terms that depend only on V_b. Subtracting a second read with −V_a cancels them exactly in the model. ... **Stacking:** in a physical three-layer stack the middle wire sits between the other two at every triple point, so a-c contacts need vias or a slight offset of one layer."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "three-terminal memtransistor crossbars exist ([MoS2 arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/))"
+  },
+  {
+   "name": "Monolithic 3D ReRAM crossbars for convolution",
+   "quote": "and so do [3D stacked crossbars used for convolution](https://arxiv.org/pdf/2004.00243)."
+  },
+  {
+   "name": "Transistor-plus-memristor (1T1R) arrays",
+   "quote": "As far as I know, in the usual transistor-plus-memristor arrays the third wire runs parallel to one of the other two, so it adds no new index. Your diagonal third family is what creates the i − j structure."
+  }
+ ],
+ "quantitative_results": [
+  "So the c-wire at each junction is fixed by the other two: **k = i − j + 2**.",
+  "The grid has 19 triple points (your shaded hexagon)",
+  "plus 6 a-b crossings with no c-wire (R03, R04, R14, R30, R40, R41).",
+  "it reaches 19 of the 125 possible (i, j, k) entries.",
+  "I checked both cases numerically on your exact 5+5+5 layout. The floating-layer formula matches a full circuit solve, and the multiplying case matches `np.correlate`.",
+  "Subtracting a second read with −V_a cancels them exactly in the model.",
+  "the hexagon gives only the middle 5 lags of the correlation, not all 9."
+ ]
+}

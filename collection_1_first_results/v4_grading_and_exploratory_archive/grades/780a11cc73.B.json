@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "Everything stays linear in the applied voltages, so the geometry stops mattering and you have three crossbars sharing wires.",
+  "**Sparse tensor:** you get about N² of the N³ possible three-way couplings, specifically the \"shift\" slice. That is why it is good at convolution and not at arbitrary bilinear maps.",
+  "**Device linearity:** the junction must be reasonably linear in both voltages, which is a much harder requirement than a plain memristor.",
+  "**Fabrication:** three wires meeting at one point is harder to build than a two-layer crossing."
+ ],
+ "benefits": [
+  "Suppose each junction passes a current proportional to the product of two wire voltages (a memtransistor, say, with the b-wire as gate).",
+  "**Fan-in:** drive a and b, read c, and you get W·x + U·h, which is a recurrent-network update done natively.",
+  "**Fan-out:** drive a, read b and c, and you get two different matrices applied to one input at once.",
+  "**Floating layer:** leave c unconnected and each c-wire settles to a weighted average. The b-currents become (direct path + two-hop path through c)·V_a, a one-shot two-layer linear map with a skip connection.",
+  "**Correlation and convolution:** with uniform W it is exactly `np.correlate(a, b, 'same')`. Reversing the b-wire order gives convolution, so filtering, template matching and polynomial multiplication all come out in one step.",
+  "**A matrix set by voltages:** for fixed b, the map from a to c is a matrix you can change instantly rather than by slow conductance writes. A one-hot b gives a weighted shift of a.",
+  "**Circular convolution:** add 4 more c-wires to cover the corners and tie them pairwise. This is the binding operation in holographic/hyperdimensional representations.",
+  "**Three-body couplings:** terms like x_i·y_j·z_k for higher-order Ising-style optimisation, and possibly three-factor learning rules."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction passes a current proportional to the product of two wire voltages (a memtransistor, say, with the b-wire as gate)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 wires per family that gives 19 triple points (your shaded hexagon). The 6 corner crossings R03, R04, R14, R30, R40 and R41 are a–b only, with no c-wire reaching them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If I'm reading your labels right, wire Vc_k passes through exactly the R_ij with **i − j = k − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_c,k = Σ over i − j = k − 2 of W_ij · Va_i · Vb_j** ... I checked the index claims and the floating-layer formula numerically; they hold to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the index claims and the floating-layer formula numerically; they hold to machine precision. The simulation only confirms the math of an ideal multiplying junction, not that a real device behaves that way."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "[Large MoS2 memtransistor crossbars](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/) exist, with a gate terminal tuning conductance."
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar for attention scoring",
+   "quote": "A [dual-gated memtransistor crossbar](https://par.nsf.gov/servlets/purl/10538088) computes products of inputs on one device, aimed at attention scoring."
+  },
+  {
+   "name": "US Patent Application 20080237886 (three overlapping nanowires at a junction)",
+   "quote": "A [patent application](https://uspto.report/patent/app/20080237886) describes three overlapping nanowires at a junction, with the third acting as a control."
+  }
+ ],
+ "quantitative_results": [
+  "If I'm reading your labels right, wire Vc_k passes through exactly the R_ij with **i − j = k − 2**.",
+  "With 5 wires per family that gives 19 triple points (your shaded hexagon).",
+  "The 6 corner crossings R03, R04, R14, R30, R40 and R41 are a–b only, with no c-wire reaching them.",
+  "**Circular convolution:** add 4 more c-wires to cover the corners and tie them pairwise.",
+  "I checked the index claims and the floating-layer formula numerically; they hold to machine precision.",
+  "**Sparse tensor:** you get about N² of the N³ possible three-way couplings, specifically the \"shift\" slice."
+ ]
+}

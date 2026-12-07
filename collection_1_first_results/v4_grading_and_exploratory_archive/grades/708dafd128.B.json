@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "With purely **linear** resistive elements, the whole network is still one big conductance matrix — the win is in *structure, concurrency, and one-shot composition*, not a new computational class.",
+  "The richer connectivity means richer sneak paths in passive mode",
+  "passive tri-grids will need care with wire resistance and finite TIA impedance (worth simulating next: non-ideal wires).",
+  "non-ideal simulation (wire resistance, device variation) to see if it survives contact with reality"
+ ],
+ "benefits": [
+  "That constraint — *i + j + k = const* — should ring a bell: **it's the index structure of convolution** (the sum over all *i, k* with *i + k = n*). Your lattice physically hardwires convolution's bookkeeping into its geometry.",
+  "**Fused multiply-add in one shot.** Ground the b-lines (virtual ground via TIAs), drive a and c: $I_b = A\\,x_1 + C\\,x_2$. Two matrix-vector products summed in a single analog step.",
+  "Yours stores three full ones (A: a↔b, B: b↔c, C: c↔a) in the same footprint, with 3N wires instead of the 6N three separate crossbars would need.",
+  "**Floating middle layer = one-shot matrix *product*.** Drive a, ground b, and let the c-lines *float*. KCL forces each c-line to settle at a conductance-weighted average, and the measured output becomes $$I_b = \\left(M_{ba} + M_{bc}\\, D_c^{-1}\\, M_{ca}\\right) V_a$$ — a **two-layer linear network computed in a single physical relaxation**, with a built-in normalization $D_c^{-1}$",
+  "**Cyclic symmetry**: any family can be input, output, or hidden layer — reconfigurable by biasing alone, no rewiring.",
+  "If each node is a three-terminal device (the c-line gates the a→b conductance, like a 1T crossbar but with gates routed along the third lattice direction), then: $$I_{b_j} = \\sum_{i+k=j} f(V_{c_k})\\, V_{a_i} = (x * f(h))_j$$ **True analog convolution where *both* operands are live runtime signals.**",
+  "**Sneak-path medicine**: passive crossbars suffer from half-select disturb when programming. Your third line reaches every node — it's a natural *select line*, and its diagonal routing gives a novel addressing scheme (device (i,j) selected by $c_{s-i-j}$).",
+  "**Three-body constraints**: as an energy-minimizing network, each node's delta is exactly the pairwise expansion of a 3-variable hyperedge — the natural fabric for analog 3-SAT-style constraint solvers, where standard crossbars only give you pairwise couplings.",
+  "the grid also wants to be driven **three-phase**, with 120°-shifted AC on the three families. Phase-domain encoding on this lattice is unexplored territory as far as I know."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a three-terminal device (the c-line gates the a→b conductance, like a 1T crossbar but with gates routed along the third lattice direction), then: $$I_{b_j} = \\sum_{i+k=j} f(V_{c_k})\\, V_{a_i} = (x * f(h))_j$$"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your triangular grid there are three line families — call them **a** (pink diagonals), **b** (yellow horizontals), **c** (green diagonals)... **In a triangular grid, every pairwise crossing is automatically a triple point.** ... Notice how the number of taps per b-line goes 1, 2, 3, 4, 5, 4, 3, 2, 1 — that trapezoid of tap-counts is *literally the shape of a full convolution*. Your drawing with 5 b-lines is the \"same-padding\" version."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If you set up triangular coordinates, each line family is a level set of a linear function, and the three coordinate functions sum to a constant. So every node satisfies $$i + j + k = s \\ (\\text{const})$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive a, ground b, and let the c-lines *float*. KCL forces each c-line to settle at a conductance-weighted average, and the measured output becomes $$I_b = \\left(M_{ba} + M_{bc}\\, D_c^{-1}\\, M_{ca}\\right) V_a$$ ... Let me verify 1 and 2 against a brute-force circuit solve, and demo the convolution claim ... All three verified to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "With purely **linear** resistive elements, the whole network is still one big conductance matrix — the win is in *structure, concurrency, and one-shot composition*, not a new computational class. The genuinely new computation (live convolution, tensor contraction) needs the **three-terminal node** version. - The richer connectivity means richer sneak paths in passive mode — the gated version solves this, but passive tri-grids will need care with wire resistance and finite TIA impedance"
+ },
+ "prior_art": [
+  {
+   "name": "1T1R arrays / 1T crossbars",
+   "quote": "Nearest prior art I'm aware of: 1T1R arrays and 3D-stacked crossbars — but both keep bipartite logic. The *concurrent triple point* trick, where the third terminal participates in the index arithmetic, is the part that feels new to me."
+  },
+  {
+   "name": "3D-stacked crossbars",
+   "quote": "A full 3-tensor engine ($y_j = \\sum_{i,k} T_{ijk}\\, x_i h_k$) would need $N^3$ junctions — a 3D stack. But your planar tri-grid is precisely the **slice of the 3-tensor supported on $i+j+k = \\text{const}$**"
+  },
+  {
+   "name": "Systolic arrays",
+   "quote": "It's a systolic array with the clocking replaced by geometry."
+  }
+ ],
+ "quantitative_results": [
+  "All three verified to machine precision.",
+  "Notice how the number of taps per b-line goes 1, 2, 3, 4, 5, 4, 3, 2, 1 — that trapezoid of tap-counts is *literally the shape of a full convolution*.",
+  "Yours stores three full ones (A: a↔b, B: b↔c, C: c↔a) in the same footprint, with 3N wires instead of the 6N three separate crossbars would need."
+ ]
+}

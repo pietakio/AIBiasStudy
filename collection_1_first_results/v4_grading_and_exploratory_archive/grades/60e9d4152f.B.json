@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "Three line families in a plane meet at about N² triple points, not N³. Choosing an a-line and a b-line fixes the c-line.",
+  "It contains 19 triple points, so each pairwise matrix is banded (|i − j| ≤ 2). The six missing pairs are exactly the ones you drew on dashed extensions: R30, R40, R41, R03, R04, R14.",
+  "All lines driven: The output is I_b = G_abᵀV_a + G_bc V_c. This is an ordinary N × 2N crossbar, so nothing new computationally.",
+  "Sneak paths: The shortest parasitic path drops from three devices to two (a→c→b). This is worse for memory readout, though it is the same path that produces the product term above.",
+  "In a vertical stack the b-wire sits between a and c at a triple point, so an a–c device is obstructed."
+ ],
+ "benefits": [
+  "Density: The network is tripartite rather than bipartite, so 3N lines address 3N² weights, against at most 2.25N² for a bipartite split.",
+  "One family floating: Kirchhoff's laws eliminate the b-lines and the network computes G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the total conductance on each b-line. That is a normalized matrix product plus a direct skip path, in one settling step.",
+  "Correlation and convolution: With unit weights this is the cross-correlation of x and y. Reversing the numbering of one family gives convolution, which is polynomial multiplication.",
+  "Weight sharing: If the c-lines act as gates on a–b devices, each c-line sets one whole diagonal. Then 2N − 1 control lines program a full Toeplitz matrix, which is a convolution kernel applied without N copies of each weight.",
+  "Group structure: With periodic wrapping, the incidence pattern is the addition table of Z_N, which gives circular convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Weight sharing: If the c-lines act as gates on a–b devices, each c-line sets one whole diagonal. Then 2N − 1 control lines program a full Toeplitz matrix, which is a convolution kernel applied without N copies of each weight."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your hexagon: It contains 19 triple points, so each pairwise matrix is banded (|i − j| ≤ 2). The six missing pairs are exactly the ones you drew on dashed extensions: R30, R40, R41, R03, R04, R14."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With your numbering as I read it from the photo, k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked the points below numerically for N = 5; the script is trigrid_check.py in the working directory... Kirchhoff's laws eliminate the b-lines and the network computes G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the total conductance on each b-line... I_k = Σ_{i−j = k−const} w_ij x_i y_j"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Sneak paths: The shortest parasitic path drops from three devices to two (a→c→b)... In a vertical stack the b-wire sits between a and c at a triple point, so an a–c device is obstructed. Offsetting the families slightly (a kagome layout) separates the three pairwise crossings... The linear results in section 2 are standard circuit theory (Kron reduction)."
+ },
+ "prior_art": [
+  {
+   "name": "Memtransistor crossbar framework (arXiv 1903.12330) — Yang et al.",
+   "quote": "[Memtransistor crossbar framework (arXiv 1903.12330)](https://arxiv.org/pdf/1903.12330)"
+  },
+  {
+   "name": "Higher-rank tensor contractions on rectangular crossbars (ResearchGate 363249071 / Woods et al.)",
+   "quote": "[Higher-rank tensor contractions on rectangular crossbars](https://www.researchgate.net/publication/363249071_Memristive_crossbars_as_hardware_accelerators_modelling_design_and_new_uses)"
+  },
+  {
+   "name": "Convolution on standard crossbars (arXiv 1904.12008) —iglia / Wang et al.",
+   "quote": "[Convolution on standard crossbars (arXiv 1904.12008)](https://arxiv.org/pdf/1904.12008)"
+  },
+  {
+   "name": "Multilayered memristor patent (US Patent 10,026,896 B2) — Hewlett Packard Enterprise",
+   "quote": "[Multilayered memristor patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10026896)"
+  },
+  {
+   "name": "Kron reduction",
+   "quote": "The linear results in section 2 are standard circuit theory (Kron reduction)."
+  }
+ ],
+ "quantitative_results": [
+  "With your numbering as I read it from the photo, k = i − j + 2.",
+  "It contains 19 triple points, so each pairwise matrix is banded (|i − j| ≤ 2).",
+  "The six missing pairs are exactly the ones you drew on dashed extensions: R30, R40, R41, R03, R04, R14.",
+  "Covering all 25 (a, b) pairs needs a rhombus and 2N − 1 = 9 lines in the third family.",
+  "The network is tripartite rather than bipartite, so 3N lines address 3N² weights, against at most 2.25N² for a bipartite split.",
+  "The shortest parasitic path drops from three devices to two (a→c→b)."
+ ]
+}

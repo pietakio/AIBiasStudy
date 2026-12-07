@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "Three families of lines in a plane can't give you a full 3D grid of N³ junctions. Each a-line crosses each b-line only once, so you can never have more than N² triple points. The third index is fixed by the other two.",
+  "Suppose you put plain two-terminal memristors at each junction, for example a star of three, one leg to each line. Then the whole thing is still a resistor network, and Kirchhoff's laws are linear. ... So a third passive layer gives you a weirder-shaped linear map, not a new kind of computation.",
+  "One catch: in a transistor the gate draws no current, so the device breaks that symmetry. Finding a device that's truly symmetric across its three terminals would be a lovely open problem.",
+  "How much do IR drop and the triode-region nonlinearity distort the products?",
+  "Could you go to true 3D? You'd need three families of *planes* to get N³ junctions, and keeping them from shorting each other is hard."
+ ],
+ "benefits": [
+  "Put a **multiplicative three-terminal device** at each junction. One example is a memtransistor or FeFET working in its linear (triode) region, where I ≈ w · V_gate · V_drain, and w is the stored analog weight.",
+  "Now the output on each c-line is **I_c[k] = Σ w_ij · x_i · y_j, summed over junctions with i − j = k − 2** **That's a cross-correlation, and if you read out on the a-lines instead, a convolution.**",
+  "**Both inputs can change on every run.** A standard crossbar multiplies a *live* vector by a *stored* matrix. Computing a product of two live signals in analog is a known hard problem (attention's Q·Kᵀ is the famous example). Your grid does that, with an optional stored weight w_ij on top, which makes it a *learnable* bilinear convolution.",
+  "**The structure comes from the geometry.** In ordinary crossbars, convolutions are usually \"unrolled\" into Toeplitz matrices, which wastes devices on repeated weights. Here the convolution structure comes free from how the lines are laid out.",
+  "**Three-way symmetry.** The geometry looks the same whichever family you treat as the output, like rotating a crystal. A square crossbar only has the transpose symmetry (which is what makes analog backprop work). For a trilinear form, the three ways of reading the grid are exactly the three gradients you'd need for training.",
+  "**Gating may help with sneak paths.** If the multiplying input switches devices off, stray current paths get suppressed, much like in the 1T1R arrays people already build."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **multiplicative three-terminal device** at each junction. One example is a memtransistor or FeFET working in its linear (triode) region, where I ≈ w · V_gate · V_drain, and w is the stored analog weight."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon has exactly **19 triple junctions**. The dashed bits you drew outside it (R30, R40, R41, R03, R04, R14) are the a–b crossings that no c-line reaches."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Line aᵢ, line bⱼ and line c_k all meet at one point only when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked this numerically: drive a and b, read currents on c, and you get **I_c = A·x + B·y** ... where I ≈ w · V_gate · V_drain, and w is the stored analog weight. Now the output on each c-line is **I_c[k] = Σ w_ij · x_i · y_j, summed over junctions with i − j = k − 2**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My checks: - Your hexagon with 5 c-lines gives exactly the central 5 lags of `np.correlate(x, y)` ✓ - Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1 ✓ ... One catch: in a transistor the gate draws no current, so the device breaks that symmetry. ... I'll flag that I haven't done a literature search, so I can't say whether someone has built exactly this."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R crossbar arrays",
+   "quote": "If the multiplying input switches devices off, stray current paths get suppressed, much like in the 1T1R arrays people already build."
+  },
+  {
+   "name": "3D NAND flash (gate-all-around geometry)](#",
+   "quote": "Stack three electrode layers and put a vertical pillar at each triple point. The middle layer wraps around the pillar as the gate, which is basically the gate-all-around geometry of 3D NAND flash."
+  }
+ ],
+ "quantitative_results": [
+  "Line aᵢ, line bⱼ and line c_k all meet at one point only when **k = i − j + 2**.",
+  "Your shaded hexagon has exactly **19 triple junctions**.",
+  "The dashed bits you drew outside it (R30, R40, R41, R03, R04, R14) are the a–b crossings that no c-line reaches.",
+  "Each a-line crosses each b-line only once, so you can never have more than N² triple points.",
+  "Your hexagon with 5 c-lines gives exactly the central 5 lags of `np.correlate(x, y)` ✓",
+  "Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1 ✓",
+  "Polynomial multiplication: (1+2t+3t²)(1+t) → [1, 3, 5, 3] in a single analog step ✓"
+ ]
+}

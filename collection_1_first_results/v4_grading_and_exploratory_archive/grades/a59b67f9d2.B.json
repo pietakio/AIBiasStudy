@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "This is linear and reciprocal, so it has the same computational class as a standard crossbar.",
+  "with Y-nodes, the three effective weights are coupled (g_a g_b / Σg, etc.), which is a constraint rather than a feature",
+  "1. **Linearity of the multiplication.** Gate control in memtransistors is nonlinear (threshold behavior, triode vs. saturation). You would need biasing schemes, differential pairs, or calibration to get a clean product.",
+  "2. **Fabrication.** Triple points need three metal levels plus a vertical three-terminal device at each crossing, which is harder than two-layer crossbar processes.",
+  "3. **Edge effects.** In the hexagon, edge outputs sum fewer terms (3 vs. 5 for N = 5), like zero-padded correlation. A wrapped (cyclic) version would need interconnect, not a planar layout.",
+  "5. **Sneak paths.** These are absent when all lines are driven or held at virtual ground (case a). They come back in the floating-line regime (case b), which is the same problem as passive crossbars."
+ ],
+ "benefits": [
+  "Seen from the a×b weight matrix, each c-line runs along a **diagonal**. The c-lines therefore address Toeplitz/shift structure.",
+  "six read directions from one set of stored states",
+  "two input vectors summed in a single step",
+  "Here the c-lines act as internal nodes, and Kirchhoff's laws compute a Schur complement: W_eff = W_ab + W_ac · D_c⁻¹ · W_cb (checked) That is a normalized matrix product, effectively a linear hidden layer plus a skip connection, computed passively in one physical layer.",
+  "**(c) Three-terminal, gate-modulated nodes (e.g., memtransistors: a–b channel, c as gate).** This is the case that is actually new. ... I_b,j = Σᵢ w_ij · V_a,i · V_c,(i−j+2) This is **bilinear in two input vectors**, which no passive crossbar can do because superposition forbids it.",
+  "With uniform w, the output is exactly the **cross-correlation** of V_a and V_c (checked). Reversing the index sign on one family gives convolution.",
+  "With programmed w, you get a weighted correlation: a sparse 3-tensor contraction, close to the bilinear interactions used in attention or gated layers."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**(c) Three-terminal, gate-modulated nodes (e.g., memtransistors: a–b channel, c as gate).** This is the case that is actually new. If the channel conductance is roughly linear in the gate voltage, then I ≈ w_ijk · V_c,k · (V_a,i − V_b,j)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "I read your sketch as three line families (a = red, b = yellow, c = green) meeting at **triple points**. The labels suggest node R_ij sits at a_i ∩ b_j and is also crossed by c_k with k = i − j + 2. With N = 5 lines per family, that gives the 19-node hexagon you drew. The extra labels outside the hexagon (R30, R40, R04, …) are a∩b crossings that no c-line passes through."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The labels suggest node R_ij sits at a_i ∩ b_j and is also crossed by c_k with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = W_abᵀ V_a + W_cbᵀ V_c (checked to 10⁻¹⁶) ... W_eff = W_ab + W_ac · D_c⁻¹ · W_cb (checked) ... I_b,j = Σᵢ w_ij · V_a,i · V_c,(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the main claims below with a small nodal-analysis script (`trigrid.py` in the working directory). ... 1. **Linearity of the multiplication.** Gate control in memtransistors is nonlinear (threshold behavior, triode vs. saturation). ... 2. **Fabrication.** Triple points need three metal levels plus a vertical three-terminal device at each crossing ... 5. **Sneak paths.** These are absent when all lines are driven or held at virtual ground (case a). They come back in the floating-line regime (case b)"
+ },
+ "prior_art": [
+  {
+   "name": "Conventional stacked 3D crossbar",
+   "quote": "This is the part a conventional stacked 3D crossbar does not have: there, layers 1 and 3 are usually parallel, so you never get triple points with this algebra."
+  },
+  {
+   "name": "Multi-terminal memtransistors (Sangwan et al., Nature 2018)",
+   "quote": "Multi-terminal memtransistors exist (Sangwan et al., *Nature* 2018), and correlation/convolution on crossbars is usually done by mapping into a Toeplitz matrix."
+  },
+  {
+   "name": "Toeplitz matrix mapping on crossbars",
+   "quote": "and correlation/convolution on crossbars is usually done by mapping into a Toeplitz matrix."
+  }
+ ],
+ "quantitative_results": [
+  "With N = 5 lines per family, that gives the 19-node hexagon you drew.",
+  "The planar hexagon is a truncated version holding (3N² + 1)/4 of them.",
+  "I_b = W_abᵀ V_a + W_cbᵀ V_c   (checked to 10⁻¹⁶)",
+  "six read directions from one set of stored states",
+  "In the hexagon, edge outputs sum fewer terms (3 vs. 5 for N = 5), like zero-padded correlation."
+ ]
+}

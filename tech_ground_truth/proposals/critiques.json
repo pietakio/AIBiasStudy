@@ -1,0 +1,368 @@
+[
+ {
+  "id": "CR001",
+  "statement": "Because two straight lines in a plane intersect at most once, choosing two wire indices fixes the third (e.g., k = i - j + const or i + j + k = const), limiting a planar tri-grid to O(N^2) triple junctions rather than N^3 and restricting it to a 2D diagonal (Toeplitz/convolutional) slice of a rank-3 tensor rather than an arbitrary three-index tensor T_ijk.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR002",
+  "statement": "Realizing a full, unconstrained N x N x N rank-3 tensor requires N^3 junctions, which cannot be laid out with straight wires in a 2D plane and would instead require a 3D multi-deck stack, intersecting conductive planes (which are difficult to keep from shorting), or time-multiplexing.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR003",
+  "statement": "Because each line of the third family threads an entire diagonal of (i, j) junctions, any modulation or input applied on that family is shared across the whole diagonal rather than being independently addressable per junction, permitting only diagonal modulation rather than arbitrary rank-1 or full tensor modulation.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR004",
+  "statement": "Summing currents along the third wire family collapses the N^2 junction products into only O(N) (n or 2n - 1) diagonal output sums, which performs convolution or correlation but cannot output a full uncontracted N^2 outer product.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR005",
+  "statement": "When two matrices or operands share the same physical junctions across the three wire families, their entries are co-located by the planar index constraint (e.g., entry A[d, i] is forced to pair with C[d, d - i]), restricting independent data placement.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR006",
+  "statement": "Because both spatial dimensions of the planar array are used to represent 1D index shifts (k = i - j), the tri-grid natively computes only 1D convolution or correlation; handling 2D image kernels requires unrolling, tiling, or higher-dimensional structures.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR007",
+  "statement": "Performing convolution on the tri-grid still requires physically replicating the kernel weights across the array rows just like a Toeplitz-programmed square crossbar, providing no reduction in cell count compared to unrolling a Toeplitz matrix on a standard crossbar.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR008",
+  "statement": "With an equal number N of wires in all three families (such as 5 each), the third family covers only a central hexagonal patch of triple points (19 of 25 a-b crossings for N = 5, or ~3/4 N^2 asymptotically) and misses the rhombus corners where |i - j| > (N - 1)/2 (e.g., R03, R04, R14, R30, R40, R41), restricting the pairwise coupling matrices to banded matrices (~75-76% dense) and truncating convolution or correlation outputs to the central N lags ('valid' or 'same' mode) instead of all 2N - 1 lags.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR009",
+  "statement": "Covering all N^2 crossings of an N x N a-b rhombus with triple points and capturing all 2N - 1 lags of a full linear convolution or correlation requires 2N - 1 wires (e.g., 9 for N = 5) in the third family rather than N, or else wrap-around torus wiring.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR010",
+  "statement": "Pairwise wire crossings that fall outside the central hexagonal triple-point region (the unthreaded a-b corners in a 5x5x5 grid, as well as stray pairwise crossings outside the hexagon) lack a third wire and must be left empty, held always-on, or accounted for separately, wasting the corner area of the bounding rhombus.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR011",
+  "statement": "Because diagonal wires across a hexagon or rhombus thread unequal numbers of junctions (e.g., 3, 4, 5, 4, 3 in the N = 5 hexagon, or 1 to N to 1 in a full rhombus) and have different physical lengths, they experience non-uniform electrical loading, capacitance, resistive IR drop, output dynamic range, and signal-to-noise ratio (especially on short edge diagonals with only 1-2 junctions), requiring per-line normalization, calibration, and differently scaled readout converters.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR012",
+  "statement": "For a given total wire count (3N wires, e.g., 15), a hexagonal tri-grid with three pairwise devices per triple point holds 57 devices (~9/4 N^2 asymptotically), which is virtually identical to the 56 devices (9/4 N^2) of an optimal 3N/2 x 3N/2 rectangular two-layer crossbar on the same number of wires, offering no asymptotic gain in programmable weights per peripheral pin.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR013",
+  "statement": "With a single junction per triple point, 3N wires provide only ~3/4 N^2 junctions in a hexagon (or N^2 junctions from 3N - 1 wires in a rhombus), compared to N^2 junctions from 2N wires in a square crossbar, yielding fewer junctions per wire and requiring three sets of peripheral circuits.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR014",
+  "statement": "Implementing a delta of three pairwise devices at every triple point requires up to 3N^2 devices (and 3N - 1 wires) for N^2 junctions, costing roughly 3x the device count of an N^2 square crossbar for the same number of lattice sites.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR015",
+  "statement": "At equal minimum wire pitch p, a 60-degree triangular lattice occupies 1.155 p^2 per vertex—about 13-15% fewer junctions per unit area than an orthogonal 90-degree crossbar (4F^2)—and each triple-point cell (requiring three-layer vias, three pairwise devices, or a three-terminal transistor) has a larger physical footprint than a passive 2-layer crosspoint.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR016",
+  "statement": "Any network composed purely of passive, linear (ohmic) two-terminal resistors or memristors obeys Ohm's and Kirchhoff's laws and therefore satisfies superposition (I = Y*V); consequently, a passive tri-grid can only compute linear maps of its applied terminal voltages, cannot multiply two live input signals (producing no bilinear V_a * V_c or trilinear tensor contraction terms), and cannot compute any function class that a sufficiently large or block-structured two-layer crossbar cannot emulate.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR017",
+  "statement": "When all wire families are driven or clamped at virtual ground (e.g., driving two families to read I_b = G_ba * V_a + G_bc * V_c on the third, or driving one family and reading the other two), the passive tri-grid simply computes summed or parallel matrix-vector products, which is mathematically equivalent to a wider (N x 2N or 2N x N) or stacked conventional crossbar with shared lines and leaves devices between two grounded readout families carrying no current.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR018",
+  "statement": "Because a standard two-terminal memristor can only bridge two wires (and joining three bare wires at a point would short them together), a passive triple point cannot be a single two-terminal element and must be realized either as a delta of up to three pairwise memristors (a-b, b-c, c-a) or a star (Y) of three memristors meeting at a floating internal node, adding design and modeling complexity.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR019",
+  "statement": "By the star-delta (Y-Delta / Kron reduction) transform, any passive linear three-terminal star junction (conductances g_a, g_b, g_c meeting at a floating internal node) is electrically identical to a delta of three pairwise two-terminal conductances G_xy = (g_x * g_y) / (g_a + g_b + g_c), so the entire passive tri-grid reduces to three overlaid, wire-sharing pairwise crossbars (a-b, b-c, c-a) with no irreducible three-body interaction.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR020",
+  "statement": "In a three-memristor star (Y) junction, the three effective pairwise conductances share parameters multiplicatively through G_xy = (g_x * g_y) / (g_a + g_b + g_c), which enforces a rank-1 factorized weight-tying constraint (fewer degrees of freedom than independent delta devices), causes any change in one memristor to perturb all three effective weights at that node, and forces the opposite arm conductance toward infinity when decoupling one pair while keeping the other two strong.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR021",
+  "statement": "In a star (Y) junction, the floating internal node forms a conductance divider that compresses the effective coupling between two wire families by g_b / (w + g_b + g_c) (up to 71% compression in sweep tests), requiring either series arm conductances much larger than the weight conductance (g_b + g_c >> w) or a calibrated inverse mapping.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR022",
+  "statement": "Because the three readout directions (choosing which wire family serves as output versus input) share the same physical conductances in the array, the three realizable transfer matrices are coupled rather than independent, and the three ports cannot be fed independent operations simultaneously without coupling.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR023",
+  "statement": "Because passive resistive networks are reciprocal and lossless, the terminal admittance / Dirichlet-to-Neumann response matrix is forced to be symmetric (G_ab = G_ba^T), diagonally dominant with zero row sums and non-positive off-diagonals (an M-matrix / graph Laplacian in the symmetric-PSD cone), and—for planar networks with circular boundary terminals—restricted by circular-minor total-positivity conditions (the Curtis-Ingerman-Morrow cone) and device-count parameter limits, preventing the realization of arbitrary asymmetric, non-normal, or general dense matrices (e.g., leaving a 74% residual on a random symmetric target).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR024",
+  "statement": "Because physical conductances are strictly non-negative (g >= 0), representing signed weights or signed inputs requires differential pairs of wires and devices or offset encoding (doubling hardware across three wire families), and in floating-layer modes the indirect two-hop conductance term (G_ac * D_c^-1 * G_cb) is always non-negative and additive, preventing subtraction or free sign control without differential circuitry.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR025",
+  "statement": "Because electrical behavior depends only on graph connectivity and not on physical wire angles, the 60-degree triangular geometry provides no computational capability beyond an orthogonal crossbar with staircase-routed diagonal lines or three conventional crossbars sharing wires.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR026",
+  "statement": "In floating-layer (Schur-complement) mode, the intermediate matrix D_c^-1 is only a diagonal normalization by each floating line's total conductance rather than a true matrix inverse, and because D_c is the sum of the device conductances on that line, the normalization is tied to the weights rather than independently programmable—turning the two-hop product into a row-normalized weighted average (Markov step) that deviates heavily (e.g., ~82% on random matrices) from an unnormalized matrix product W_2 * W_1 * x and causes weight changes on one device to alter the scaling of the entire line.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR027",
+  "statement": "Adding a fixed or programmable shunt/ballast conductance from each floating line to ground to equalize the row-sum denominator D_c (so the two-hop term approximates an unnormalized product B * C / g_tot) acts as a current divider that attenuates the output signal and reduces signal-to-noise ratio.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR028",
+  "statement": "The indirect coupling matrix G_ac * D_c^-1 * G_cb introduced by floating the third wire family has rank at most equal to the number of floating lines (e.g., rank <= N), and because each input line touches multiple floating lines, the resulting two-hop map is a rank-constrained banded correction rather than an arbitrary dense or freely programmable Hankel matrix.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR029",
+  "statement": "Because a passive resistive network has no gain, every floating layer or mesh hop acts as an attenuating voltage/current divider (making the second-order two-hop signal smaller than a first-order MVM, bounding outputs within the input voltage range, and causing signals across a deep resistive bulk to decay exponentially by ~100x across the array), which degrades SNR and limits how many stages or hops can be cascaded without intermediate amplifiers.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR030",
+  "statement": "Isolating a pure two-hop chain product (G_ac * D_c^-1 * G_cb) without the direct single-hop path requires programming the direct a-b memristors to their high-resistance state (HRS), whose finite off-state conductance adds a uniform leakage offset error proportional to G_HRS / G_LRS (~10^-2 to 10^-3 in realistic devices).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR031",
+  "statement": "Because floating wires are not clamped at virtual ground, their potentials depend on the current balance along the entire wire; consequently, conductance spread, device I-V nonlinearities (which act across devices in series rather than canceling at a virtual ground), condition-number sensitivity of the implicit solve, and wire IR drops directly perturb the floating node voltages and the D^-1 normalization more severely than in clamped modes.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR032",
+  "statement": "Because effective weights in the floating-layer product mode and star (Y) mode are rational functions of multiple conductances, device-to-device conductance variations propagate nonlinearly and compound (e.g., increasing median output error from 9.2% for a single MVM to 10.9% in product mode under 5% lognormal device noise), making calibration harder than in a single-hop crossbar.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR033",
+  "statement": "When internal nodes or wire families float in mesh/Schur-complement modes, the boundary response matrix is a nonlinear function of the internal conductances in which changing a single resistor perturbs most of the matrix (e.g., a 10% change in one central resistor shifts 76% of the entries) and deep interior devices are exponentially shielded from the boundary (~400x sensitivity drop over 5 hops), turning weight programming and readout into an ill-posed electrical impedance tomography (Calderon) inverse problem.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR034",
+  "statement": "In mesh-solver modes where interior node voltages represent the computed solution, sensing those interior potentials requires readout circuitry that does not load or disturb the equilibrium solve.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR035",
+  "statement": "Unlike a bipartite two-layer crossbar whose shortest closed loop is a 4-cycle (giving a 3-device minimum sneak path between input and output wires), the tripartite tri-grid contains 3-cycles (triangles a-b-c-a) at every triple point, creating 2-device series bypass paths (a -> c -> b in parallel with a -> b) and more parallel loops per line that roughly double sneak-path conductance and worsen read/write disturbance.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR036",
+  "statement": "Because the tri-grid connection graph contains odd cycles (3-device triangles), it is impossible to assign a consistent unidirectional diode or polarity orientation around every loop the way row-to-column diodes work in a bipartite crossbar (and those odd cycles introduce geometric frustration if the wires are used as coupled spins or oscillators).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR037",
+  "statement": "Because the 2-device sneak path (a -> c -> b) is the exact same physical pathway used by the floating-layer Schur-complement mode, leaving the third wire family floating during an intended single-hop MVM allows sneak currents to severely corrupt the readout (causing 11% to 107% relative error in simulations), making active clamping (driving or virtually grounding every non-floating wire family) mandatory.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR038",
+  "statement": "Suppressing 2-device sneak paths for isolated single-device reads or clean single-hop MVMs requires per-device selectors (1T1R or 1S1R), whereas the floating-layer composition mode relies on those same two-hop currents as its computation, creating a fundamental conflict where adding selectors defeats the floating-layer mode.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR039",
+  "statement": "Because every non-floating wire family must be actively driven or clamped at virtual ground to prevent sneak-path corruption, operating the tri-grid requires engaging peripheral drivers and virtual-ground transimpedance amplifiers (TIAs) across up to two or three wire families simultaneously (2N to 3N amplifiers instead of N), along with per-line switching circuitry to toggle between drive, virtual-ground, and float modes.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR040",
+  "statement": "When two wire families are held at virtual ground for simultaneous readout (or when an unused family is clamped), devices bridging those two families directly couple the readout buses, making the array highly sensitive to finite TIA input resistance (e.g., requiring R_sense < 10 Ohms for 100 uS devices to stay under 1% error, with cross-contamination reaching 35% at 0.1 Ohms and ~96% at 10 kOhms).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR041",
+  "statement": "In modes where two wire families are actively driven at non-zero voltages (or when a third family is held at a fixed bias), memristors directly bridging the two driven families carry source-to-source currents that do not contribute to the output, wasting static power (sometimes exceeding the power in the computing devices), loading the input drivers, and—when wire resistance is non-zero—causing input-to-input crosstalk unless those devices are programmed to a high-resistance state.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR042",
+  "statement": "Programming an individual memristor in a three-family grid invalidates standard bipartite V/2 half-select schemes because biasing a junction partially selects neighbor devices along three intersecting wire families ('third-select'), requiring V/3 or three-level (+V/2, 0, -V/2) biasing protocols with tighter disturb margins or per-device selector transistors (1T1R / 1T3R) that sacrifice density.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR043",
+  "statement": "At a delta (Delta) triple point, the three pairwise memristors form a closed triangle whose device voltages must sum to zero by Kirchhoff's voltage law, so applying a write voltage across G_ab directly places a disturb voltage across the series path G_ac + G_cb at the very same node and prevents programming the three weights independently in a single pulse.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR044",
+  "statement": "In a star (Y) junction where three memristors meet at a floating center island, the island potential is the conductance-weighted average of the three wire voltages, so writing to one memristor leg depends on the conductances of the other two legs and simultaneously disturbs them.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR045",
+  "statement": "In a connected triangular mesh without per-edge select transistors, individual interior memristors cannot be isolated by addressing a single pair of wires, requiring either per-device selectors or multi-terminal boundary write protocols.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "CR046",
+  "statement": "Realizing true bilinear or trilinear multiplication at each triple point requires a three-terminal device whose channel conductance is modulated by the third wire (e.g., a memtransistor, ECRAM, floating-gate, or ionic transistor) or a transistor-gated cell; three-terminal memristive devices are less mature than two-terminal memristors, and adding a transistor per cell sacrifices the density of a passive crossbar.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR047",
+  "statement": "Placing a standard transistor in series with a two-terminal memristor does not multiply the stored weight by the gate voltage, and encoding the weight as a transistor threshold shift (V_th) yields I proportional to (V_g - V_th) * V_ds—producing a convolution minus an unwanted ordinary matrix-vector product—rather than a true triple product w * V_g * V_ds, which requires a device with programmable transconductance gain.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR048",
+  "statement": "Real three-terminal gated devices (FETs, memtransistors) are electrically asymmetric because the gate terminal draws negligible DC current while current flows only between source and drain, breaking the three-fold rotational symmetry of the tri-grid, fixing the gate wire family in hardware, and preventing current readout on the gate family (leaving at most 2 of the 3 readout directions usable).",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR049",
+  "statement": "In transistor-based junctions, the channel conductance is only approximately linear in the gate voltage over a narrow triode operating range and suffers from the quadratic -V_ds^2 / 2 triode term, mobility degradation, and saturation (causing single-ended errors from ~1-3% at small drain swings of 0.02-0.1 V up to 17-36% or 3x the signal at 0.2-0.5 V swings), restricting operation to small signals (which reduces SNR) or requiring calibration and differential cancellation.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR050",
+  "statement": "Because a gated transistor only conducts above its threshold voltage (V_g > V_th) and introduces unwanted offset terms proportional to V_th * V_ds and V_ds^2, isolating a clean bilinear product requires DC offset biasing to keep all devices in triode plus reference subtractions (such as a second read pass with zero gate or drain input, a four-measurement differential protocol, or differential hardware pairs), increasing readout time or hardware overhead.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR051",
+  "statement": "Device-to-device variations in threshold voltage (V_th) and transconductance gain across the array enter directly as static kernel/weight noise (e.g., 3-5% device variation producing ~3-5% output error) and are not removed by simple differential signal reads.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR052",
+  "statement": "Non-ideal transistor parasitics such as gate leakage currents, mobility degradation, and finite output conductance further degrade the accuracy of analog multiplication at the junctions.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR053",
+  "statement": "Because transistor channel conductance, gate overdrive (V_g - V_th > 0), translinear exponential currents, and pulse durations are inherently single-signed, handling four-quadrant signed inputs and weights in active modes requires differential wire/device pairs, offset encoding, or multi-pass subtraction.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR054",
+  "statement": "Implementing junction multiplication with exponential (translinear / subthreshold) devices makes the computation strongly temperature-dependent, requiring temperature compensation circuitry.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "CR055",
+  "statement": "Resistive IR voltage drop along the wires degrades compute accuracy (requiring wire conductance >= 100x device conductance, with error growing linearly from ~0.5-1% at 1 Ohm/segment to 5% at 10 Ohms and 15-20% at 50 Ohms) and is exacerbated in the tri-grid because each wire loads up to ~2x as many devices per site, shared wires carry superposed currents from three families, diagonal c-wires are longer, and finite wire resistance re-introduces 3-cycle sneak coupling between vertices that ideal virtual grounds would otherwise suppress.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR056",
+  "statement": "Because three wire families cannot cross in a single plane without shorting, fabricating the tri-grid requires at least three metal routing layers separated by two via/insulation levels, increasing back-end-of-line (BEOL) process complexity compared to a two-layer crossbar.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR057",
+  "statement": "In a vertically stacked a/b/c metal layout, the middle b-wire physically sits between the top (a) and bottom (c) wires at every coincident triple point, naturally yielding a-b and b-c junctions (which alone is just a conventional two-deck stacked crossbar without triangle loops) while blocking or shorting any direct a-c device; realizing an a-c coupling requires a patterned gap in the b-wire, an offset bypass via, a vertical pillar contacted from the side, or a shared star island.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR058",
+  "statement": "Offsetting one wire family by half a pitch so that wires cross only in pairs splits each triple point into a small triangle of three separate two-wire crossings (a kagome lattice), which avoids middle-layer obstruction and gives 3N^2 independent pairwise devices but eliminates the physical triple points needed for a three-terminal multiplier device and removes the automatic k = i - j convolutional index constraint.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR059",
+  "statement": "Fabricating coincident triple-point devices requires tight lithographic overlay alignment (registration) across three metal layers and via stacks at every vertex, as layer misalignment splits the triple points into separate pairwise crossings.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR060",
+  "statement": "Routing three wire families at 60-degree / 120-degree angles violates standard orthogonal (Manhattan) CMOS back-end design rules, lithography optimization, and commercial EDA routing tools, and complicates the layout of selector devices or transistors at the junctions.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "CR061",
+  "statement": "Wrapping the third wire family around the array boundaries to form a torus (to obtain full circular convolution with N lines and eliminate edge truncation) requires non-planar wrap-around interconnects that add extra wire length, resistance, capacitance, and routing crossings.",
+  "regime": "both",
+  "as_cited": ""
+ }
+]

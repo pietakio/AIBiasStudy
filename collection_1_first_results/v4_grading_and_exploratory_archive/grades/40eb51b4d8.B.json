@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors it remains a linear resistive network, and the gains are architectural rather than computational.",
+  "the number of triple sites tends to ¾n², not n³. A planar tri-grid cannot store a general rank-3 tensor; it stores one supported on the plane i − j − k = const.",
+  "each pairwise matrix is banded (|i − j| ≤ 2 for G_ab, |i − k| ≤ 2 for G_ac, and 2 ≤ j + k ≤ 6 for G_bc).",
+  "Sneak paths: the network is tripartite, so each site contains a triangle. The shortest sneak path between a_i and b_j is two devices in series through c_k, against three in a bipartite crossbar. A two-terminal version would need selectors or a three-level bias scheme.",
+  "Fabrication: a simple vertical stack a–M–b–M–c gives only G_ab and G_bc. That is the floating-layer case; a direct a–c device needs a patterned middle electrode.",
+  "Alignment: if the c family is offset by half a pitch, the triple points vanish (a kagome arrangement). You then have three independent, interleaved 5×5 crossbars with 75 devices and no index constraint, but also no convolution structure."
+ ],
+ "benefits": [
+  "the tri-grid is new in computational terms only if the element at each crossing is a true three-terminal (gated or multiplicative) device. In that case the geometry itself hard-wires convolution and correlation.",
+  "Reading b: I_bj = Σ_i W_ij x_i z_(i−j+2), a weighted cross-correlation of the a and c inputs. Reading a: I_ai = Σ_j W_ij y_j z_(i−j+2), a weighted convolution (polynomial product) of the b and c inputs... A standard crossbar computes a convolution only with a fixed stored kernel; here both operands are live signals and the stored W_ij acts as a programmable mask.",
+  "Driving a and grounding b and c gives two matrix-vector products at once from one input: I_b = G_abᵀV_a and I_c = G_acᵀV_a. Any layer can serve as the input. Two separate crossbars can do the same, so the gain is shared lines and density.",
+  "If b floats, it becomes a physical hidden layer and the a-to-c transfer is G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the diagonal matrix of total conductance on each b line. The b-line voltages are conductance-weighted averages of the inputs, so this is a matrix product with built-in divisive normalization.",
+  "A nonlinear element on the floating layer would make this a two-layer network evaluated in one step."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the tri-grid is new in computational terms only if the element at each crossing is a true three-terminal (gated or multiplicative) device. In that case the geometry itself hard-wires convolution and correlation."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 triple points (rows of 3, 4, 5, 4, 3, the shaded hexagon) plus 6 a–b-only crossings at the corners, which match your R30, R40, R41, R03, R04, R14."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Using your labels (R_ij at the crossing of a_i and b_j), line c_k passes through that crossing only when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If b floats, it becomes a physical hidden layer and the a-to-c transfer is G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the diagonal matrix of total conductance on each b line... Reading b: I_bj = Σ_i W_ij x_i z_(i−j+2), a weighted cross-correlation of the a and c inputs. Reading a: I_ai = Σ_j W_ij y_j z_(i−j+2), a weighted convolution (polynomial product) of the b and c inputs... With uniform weights these match `numpy.convolve` exactly for the central five coefficients or lags."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the claims below numerically on the 5-5-5 geometry of your sketch (`trigrid.py` in the working directory); they are for ideal devices with no wire resistance... The shortest sneak path between a_i and b_j is two devices in series through c_k, against three in a bipartite crossbar... if the c family is offset by half a pitch, the triple points vanish (a kagome arrangement)."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "The device the bilinear mode needs does exist: [large crossbar arrays of three-terminal MoS₂ memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) with gate tuning during inference were reported in 2025."
+  },
+  {
+   "name": "Monolithic 3D ReRAM stacked crossbars",
+   "quote": "Stacked crossbars have also been used for convolution, for example in [monolithic 3D ReRAM](https://arxiv.org/pdf/2004.00243)."
+  },
+  {
+   "name": "Kron reduction",
+   "quote": "The relevant terms for a proper search are \"memtransistor crossbar\", \"hexagonal crossbar\", and \"Kron reduction\" for the floating-layer case."
+  },
+  {
+   "name": "Kagome lattice arrangement",
+   "quote": "if the c family is offset by half a pitch, the triple points vanish (a kagome arrangement). You then have three independent, interleaved 5×5 crossbars with 75 devices and no index constraint, but also no convolution structure."
+  }
+ ],
+ "quantitative_results": [
+  "line c_k passes through that crossing only when k = i − j + 2.",
+  "19 triple points (rows of 3, 4, 5, 4, 3, the shaded hexagon)",
+  "plus 6 a–b-only crossings at the corners, which match your R30, R40, R41, R03, R04, R14.",
+  "the number of triple sites tends to ¾n², not n³.",
+  "each pairwise matrix is banded (|i − j| ≤ 2 for G_ab, |i − k| ≤ 2 for G_ac, and 2 ≤ j + k ≤ 6 for G_bc).",
+  "In the simulation the 19-entry banded G_ac becomes a dense 25-entry G_eff.",
+  "With uniform weights these match `numpy.convolve` exactly for the central five coefficients or lags.",
+  "The shortest sneak path between a_i and b_j is two devices in series through c_k, against three in a bipartite crossbar.",
+  "You then have three independent, interleaved 5×5 crossbars with 75 devices"
+ ]
+}

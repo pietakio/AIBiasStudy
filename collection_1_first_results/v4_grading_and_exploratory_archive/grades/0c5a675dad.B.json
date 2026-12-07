@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "any resistive network, however exotic, is still linear — terminal currents are $I = G_{\\text{eff}} V$. So the tri-grid can't escape the class of linear maps (no direct $x_i \\cdot y_j$ multiplication of two *inputs*).",
+  "**Programming is an inverse problem.** Because of property 4, mapping a target matrix to device values means solving coupled nonlinear equations per node (doable — closed-form wye–delta inversion exists when the target is realizable, but realizability constraints appear: all-positive, normalization-coupled).",
+  "**Sneak paths** are worse than in 2D crossbars whenever any family is left undriven — floating-mode operation (property 3) is exactly a controlled use of sneak paths, but it makes half-select disturb during writes nastier.",
+  "Nonideal simulation: wire resistance along lines (lines stop being equipotential — in the tri-grid that actually adds *intra-line* Toeplitz coupling, possibly useful), device variation, finite TIA impedance."
+ ],
+ "benefits": [
+  "**1. Fused dual matrix-vector multiply (one shot, one readout).** Drive $V_a$ and $V_c$, hold the $b$-lines at virtual ground, and the collected currents are $$I_b = M_{ab}V_a + M_{cb}V_c$$",
+  "by symmetry you get **three cyclic operating modes** from the *same* stored devices — output on $a$, $b$, or $c$ — six operators total with transposes. That's a hardware form of weight tying a 2-layer crossbar doesn't have.",
+  "**2. The concurrency constraint is a built-in convolution.** Because $a_i$, $b_j$, $c_k$ only meet where $j = i+k$, summing onto $b$-lines is summing over anti-diagonals — the Cauchy product. Programming kernel $w_i$ along each $a$-diagonal and driving $x$ on the $c$-lines gives $I_b = w * x$ exactly",
+  "**3. Floating the third layer computes a Schur complement — implicit matrix inversion in physics.** ... leave the $b$-lines **floating** and Kirchhoff's laws eliminate them for you: $$M_{\\text{float}} = G_{ca} - G_{cb}\\,G_{bb}^{-1}\\,G_{ba}$$ ... the network solves a linear system as part of its readout.",
+  "**4. The star junction stores *factorized* weights.** Wye–delta gives $g^{\\text{eff}}_{ab} = g_a g_b / (g_a{+}g_b{+}g_c)$: effective weights are **products of stored parameters with built-in normalization**. ... a feature if you want multiplicative parameterization (rank-structured weights, or gating: crank $g_c$ up and it *shunts* the $a\\!\\to\\!b$ coupling down — a per-node attenuation knob controlled by the third layer).",
+  "**5. Pin efficiency.** $3N^2$ devices on $4N{-}1$ wires vs. $N^2$ on $2N$ — roughly **1.5× more devices per pin**",
+  "a diode-like element at the star node would make the triple point a genuine mixing site"
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "need nonlinear devices at the junctions (an avenue worth exploring — a diode-like element at the star node would make the triple point a genuine mixing site)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your triangular grid, each interior node is a *triple* point — one $a$-line, one $b$-line, one $c$-line meet there (a \"star\" junction with up to three devices feeding a shared node). ... $3N^2$ devices on $4N{-}1$ wires"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "**Incidence constraint:** lines $a_i$, $b_j$, $c_k$ only meet where $j = i + k$ (anti-diagonals)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "by Millman's theorem the floating center of each star sits at $v = \\frac{g_a V_a + g_b V_b + g_c V_c}{g_a+g_b+g_c}$ ... $I_b = M_{ab}V_a + M_{cb}V_c, \\qquad M_{ab}[j,i] = \\sum_{i+k=j}\\frac{g_a g_b}{g_a+g_b+g_c}\\Big|_{(i,k)}$ ... $M_{\\text{float}} = G_{ca} - G_{cb}\\,G_{bb}^{-1}\\,G_{ba}$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Everything checks out to machine precision. Full Kirchhoff solves confirm all the structural predictions ... The perturbation experiment makes it vivid: doubling **one** device changes **1** matrix entry in grounded mode but **all 25** in floating mode."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked dual crossbars (3D RRAM / X-point stacks)",
+   "quote": "electrically, pairwise-device versions of this resemble 3D *stacked* dual crossbars that share middle electrodes (those exist in the literature as 3D RRAM / X-point stacks)."
+  }
+ ],
+ "quantitative_results": [
+  "Two MVMs and their sum, computed simultaneously, read on one set of pins (error ~$10^{-16}$ in the sim).",
+  "by symmetry you get **three cyclic operating modes** from the *same* stored devices — output on $a$, $b$, or $c$ — six operators total with transposes.",
+  "Programming kernel $w_i$ along each $a$-diagonal and driving $x$ on the $c$-lines gives $I_b = w * x$ exactly (E3 matches `np.convolve` to $10^{-13}$).",
+  "verified against the explicit Schur complement to $10^{-16}$.",
+  "The perturbation experiment makes it vivid: doubling **one** device changes **1** matrix entry in grounded mode but **all 25** in floating mode.",
+  "$3N^2$ devices on $4N{-}1$ wires vs. $N^2$ on $2N$ — roughly **1.5× more devices per pin**"
+ ]
+}

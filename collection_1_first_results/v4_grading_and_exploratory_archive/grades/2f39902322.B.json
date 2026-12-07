@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "Once you pick an a-line and a b-line, the c-line through that point is already fixed. That leaves **19 devices, not 125**, so you can't store a general 3-index tensor this way.",
+  "All three wires meet at each junction, but a memristor only has two ends... A standard circuit identity (the star–mesh transform) says any passive network like this behaves the same as plain pairwise conductances between the three wires. The circuit stays perfectly linear... What you get is three ordinary crossbars (a–b, b–c, c–a) sharing wires and devices. That's handy and compact, but it's the same math as a normal crossbar.",
+  "Its unwanted extra terms (a y² term and a threshold-voltage term) go away if you read twice, once with the real gate signal and once with a fixed reference level, and subtract.",
+  "Because of the hexagon's shape, it returns the **middle 5 of the 9 convolution coefficients**, and the edge c-lines collect 3 junctions while the centre ones collect 5.",
+  "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy.",
+  "One practical note: chip layouts strongly prefer right-angle wiring, so 60° wires are awkward to make."
+ ],
+ "benefits": [
+  "The third family of lines physically adds up the diagonals of the matrix formed by the other two, and that turns the grid into a convolution engine.",
+  "What you get is three ordinary crossbars (a–b, b–c, c–a) sharing wires and devices. That's handy and compact",
+  "Option B: a three-terminal device at each junction, such as a memtransistor (a memristor-like transistor)... In its linear operating range, a transistor's current contains a product term, roughly w·x·y.",
+  "I_k = Σ_{i+j = 6−k} w_ij · x_i · y_j That's a **weighted convolution of two live signals**. With all weights set to 1, it's exactly polynomial multiplication... Both operands are live.",
+  "There's a free extra output. The b-lines carry the opposite current at the same time, which works out to y ⊙ (Wᵀx), an element-wise product of y with a matrix-vector product. That's a \"gated\" operation like the ones used in modern neural nets (GLU-style).",
+  "each of the three wire families sums the junction pattern along a different direction (0°, 60°, 120°). That's a 3-angle tomography scan of whatever is stored in the grid.",
+  "diodes at the junctions could turn the sums into maxima, which would make the grid do image dilation (max-plus or \"tropical\" math)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Option B: a three-terminal device at each junction, such as a memtransistor (a memristor-like transistor)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded region is a hexagon with 5 lines per family and rows of 3, 4, 5, 4, 3 junctions, so **19 junctions**."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If you label each junction by its three line indices (i, j, k), every one of them satisfies i + j + k = 6"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_k = Σ_{i+j = 6−k} w_ij · x_i · y_j ... I used a simple textbook transistor model. Its unwanted extra terms (a y² term and a threshold-voltage term) go away if you read twice, once with the real gate signal and once with a fixed reference level, and subtract. Results: - The readout matched the weighted-convolution formula to about 10⁻¹⁸."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked numerically, and the currents from two inputs applied together are exactly the sum of each input alone (error about 10⁻¹⁶)... To be clear, that agreement is exact only because the device model is so simple. Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+ },
+ "prior_art": [
+  {
+   "name": "HPE Patent US10410716B2 (diagonal control lines in a square crossbar)",
+   "quote": "HPE has a patent that adds **diagonal control lines** to a square crossbar, one per diagonal, and mentions convolution ([US10410716](https://patents.google.com/patent/US10410716)). The wiring is essentially the same as your c-lines, just drawn on a square grid."
+  },
+  {
+   "name": "Hersam, Sangwan and Trivedi group memtransistor crossbars (NSF PAR 10538088 / Frontiers in Electronics 2022)",
+   "quote": "Hersam, Sangwan and Trivedi's group have **memtransistor crossbars** that compute products of two inputs and apply them to attention ([NSF PAR paper](https://par.nsf.gov/servlets/purl/10538088), [Frontiers paper](https://www.frontiersin.org/articles/10.3389/felec.2022.877629))."
+  }
+ ],
+ "quantitative_results": [
+  "your drawing is a hexagon (centre at (2,2,2), so i+j+k = 6)",
+  "Your shaded region is a hexagon with 5 lines per family and rows of 3, 4, 5, 4, 3 junctions, so **19 junctions**... That leaves **19 devices, not 125**",
+  "I checked numerically, and the currents from two inputs applied together are exactly the sum of each input alone (error about 10⁻¹⁶).",
+  "The readout matched the weighted-convolution formula to about 10⁻¹⁸.",
+  "With w = 1, it matched `numpy.convolve` exactly. Because of the hexagon's shape, it returns the **middle 5 of the 9 convolution coefficients**, and the edge c-lines collect 3 junctions while the centre ones collect 5."
+ ]
+}

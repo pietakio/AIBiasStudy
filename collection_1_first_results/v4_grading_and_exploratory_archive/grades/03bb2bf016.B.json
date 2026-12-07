@@ -1,0 +1,63 @@
+{
+ "critiques": [
+  "triple intersections exist only where 0 ≤ k ≤ 4, i.e. |i − j| ≤ 2. That gives the 19 nodes you shaded. R30, R40, R41, R03, R04 and R14 fall outside it, as your drawing shows. So in the a–b view the stored matrix is **banded** (bandwidth 2).",
+  "if each node is a passive, linear two-terminal memristive element, the tri-grid can't compute anything a conventional crossbar can't.",
+  "for the same number of wires, the tri-grid has exactly one more pairwise device than the best rectangular crossbar (57 vs 56 for 15 wires; this holds for every hexagon size I checked). So it gives no asymptotic gain in weights per peripheral circuit.",
+  "In a vertical a/b/c stack the natural devices are a–b and b–c in series. A direct a–c device would have to pass through the b-wire at that same point, so you'd need either a shared central pad (the star) or offset lines, which turns the lattice into a kagome lattice.",
+  "In the star version they share parameters (weight tying through g_a, g_b, g_c), which may be useful or may be a constraint.",
+  "**Sneak paths:** an undriven third family creates extra parasitic paths (a → c → b). Each mode needs that family deliberately grounded or biased.",
+  "**Linearity range:** how linear the gated device is in V_c, and how much the error from that nonlinearity matters compared with ordinary crossbar errors (IR drop, device variation)."
+ ],
+ "benefits": [
+  "Now suppose the node is gated: the conductance between a_i and b_j is set by line c_k, for example with a memtransistor or FeFET, roughly G_ij·β·V_c,k in its linear regime.",
+  "Because the lattice enforces k = i − j + const, each output line computes the **cross-correlation of the two input vectors at one lag**. With G = 1 the simulation matches `np.correlate` exactly. Stored conductances G turn this into a weighted correlation, or a learnable kernel over lag.",
+  "In a gated tri-grid both operands are runtime voltages and the third operand is stored. Possible uses include matched filtering, delay estimation, polynomial multiplication (convolution) and correlation features.",
+  "**Three read-out views:** one programmed array can serve three different linear maps depending on which family you read out.",
+  "**Areal density:** at line pitch p, a triangular lattice has one node per 2p²/√3 ≈ 1.15 p². With three pairwise devices per node, that's about 2.6 devices per p², compared with 2 for a three-layer stacked orthogonal crossbar. That's a modest gain",
+  "More generally, devices that are nonlinear in all three terminals would give genuine three-body (hyperedge) interactions."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose the node is gated: the conductance between a_i and b_j is set by line c_k, for example with a memtransistor or FeFET, roughly G_ij·β·V_c,k in its linear regime."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "- **Three wire families:** *a* (red, running down to the right), *b* (yellow, horizontal) and *c* (green, running up to the right), with 5 lines each. - **The hexagon:** triple intersections exist only where 0 ≤ k ≤ 4, i.e. |i − j| ≤ 2. That gives the 19 nodes you shaded. R30, R40, R41, R03, R04 and R14 fall outside it, as your drawing shows."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "- **Index constraint:** if R_ij sits where a_i crosses b_j, the c-line through the same point is k = i − j + 2. Only two indices are free, because the third is fixed by the lattice."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I drove *a* and *c*, held *b* at virtual ground, and solved the full nodal equations. The result matched the following to machine precision (~10⁻¹⁶): I_b = G_ab·V_a + G_cb·V_c, where G_ab = g_a·g_b / (g_a + g_b + g_c), and so on... Then: I_b,j = Σ_i G_ij · x_i · y_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I drove *a* and *c*, held *b* at virtual ground, and solved the full nodal equations. The result matched the following to machine precision (~10⁻¹⁶)... for the same number of wires, the tri-grid has exactly one more pairwise device than the best rectangular crossbar (57 vs 56 for 15 wires; this holds for every hexagon size I checked)... With three pairwise devices per node, that's about 2.6 devices per p², compared with 2 for a three-layer stacked orthogonal crossbar."
+ },
+ "prior_art": [
+  {
+   "name": "MoS₂ memtransistors (Sangwan et al., Nature 2018, 2018-04-25T00:00:00Z / 2018) - Sangwan et al., Nature 2018",
+   "quote": "Relevant prior work: MoS₂ memtransistors (Sangwan et al., *Nature* 2018)"
+  },
+  {
+   "name": "3D stacked memristor crossbars (Lin et al., Nature Electronics 2020, three-layer stacked orthogonal crossbar) - Lin et al., Nature Electronics 2020",
+   "quote": "3D stacked memristor crossbars (Lin et al., *Nature Electronics* 2020)"
+  },
+  {
+   "name": "One-step matrix-equation solving with crosspoint arrays (Sun et al., PNAS 2019) - Sun et al., PNAS 2019",
+   "quote": "and one-step matrix-equation solving with crosspoint arrays (Sun et al., *PNAS* 2019)."
+  }
+ ],
+ "quantitative_results": [
+  "*a* (red, running down to the right), *b* (yellow, horizontal) and *c* (green, running up to the right), with 5 lines each.",
+  "triple intersections exist only where 0 ≤ k ≤ 4, i.e. |i − j| ≤ 2. That gives the 19 nodes you shaded. R30, R40, R41, R03, R04 and R14 fall outside it",
+  "So in the a–b view the stored matrix is **banded** (bandwidth 2).",
+  "The result matched the following to machine precision (~10⁻¹⁶):",
+  "for the same number of wires, the tri-grid has exactly one more pairwise device than the best rectangular crossbar (57 vs 56 for 15 wires; this holds for every hexagon size I checked).",
+  "at line pitch p, a triangular lattice has one node per 2p²/√3 ≈ 1.15 p². With three pairwise devices per node, that's about 2.6 devices per p², compared with 2 for a three-layer stacked orthogonal crossbar.",
+  "With G = 1 the simulation matches `np.correlate` exactly.",
+  "the hexagon gives 2n − 1 lags with 2n − 1 lines per family."
+ ]
+}

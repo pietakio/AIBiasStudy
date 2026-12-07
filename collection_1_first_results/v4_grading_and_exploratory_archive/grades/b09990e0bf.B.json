@@ -1,0 +1,63 @@
+{
+ "critiques": [
+  "a two-terminal memristor cannot terminate three wires, so each node must be either (a) a **Y-star of three memristors** meeting at an internal node, or (b) a genuine **three-terminal device**",
+  "with *fewer* realizable matrices than two separate crossbars, not more, because the Y-coupling ties M_a and M_c together (both inherit factors of g_b/(g_a+g_b+g_c) per node).",
+  "programming a *desired* operator becomes a nonlinear inverse problem",
+  "**Sneak paths** in passive mode (the lattice has odd cycles; virtual-grounding only one family leaves a–c leakage through every node).",
+  "**Fabrication:** three metal layers with two via/insulation levels instead of one",
+  "wire resistance on the long diagonal rails will cause position-dependent gain (the usual IR-drop problem, worse on c-lines of unequal length",
+  "note your sketch's 5 c-lines cover only 5 of the 9 diagonals of a 5×5 grid; full coverage needs 2N−1",
+  "**Multiplier linearity:** the bilinear mode needs g ∝ V_gate over a usable range; real memtransistor transfer curves will impose calibration."
+ ],
+ "benefits": [
+  "**(a) Geometry-native convolution/correlation.** The index constraint means output line j only receives contributions from pairs with i + j = k. If you make the effective weight uniform along each c-line — *one stored value per diagonal, h_k* — the operator collapses to  I_b[j] = Σᵢ h_{i+j} · V_a[i],  a Hankel (correlation) operator; relabel the c-lines in reverse to get Toeplitz (convolution).",
+  "**(b) The headline: bilinear signal×signal computation.** ... If the third wire family gates the node (memtransistor-style: g_ab(i,j) ∝ V_c[i+j]), the tri-grid computes  I_b[j] = β · Σᵢ V_a[i] · V_c[i+j]  — the **cross-correlation of two live signals in a single analog step**, no programming cycle in the loop.",
+  "**(c) Write selectivity.** Three-way coincidence addressing (pulse a_i and c_k simultaneously; only the node at (i, k−i, k) sees the full stress) gives you an extra degree of freedom against the half-select disturb problem that plagues two-rail programming",
+  "**(d) A different operating mode: mesh relaxation.** ... Physically, the network relaxes to the solution of a Kirchhoff system, i.e., it performs implicit linear-system solving / Laplacian inversion on a triangular mesh in one settling time."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third wire family gates the node (memtransistor-style: g_ab(i,j) ∝ V_c[i+j]), the tri-grid computes  I_b[j] = β · Σᵢ V_a[i] · V_c[i+j]"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your drawing, a node sits at the intersection of a-line *i* and b-line *j*, and each green c-line runs along a diagonal of that grid. That means the c-index is not free: a node touches lines (a_i, b_j, c_k) only when **i + j = k** ... note your sketch's 5 c-lines cover only 5 of the 9 diagonals of a 5×5 grid; full coverage needs 2N−1"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a node touches lines (a_i, b_j, c_k) only when **i + j = k** (the classic tri-coordinate concurrency condition of a triangular lattice — three families of parallel lines meet at a point iff their indices satisfy one linear constraint)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "solving the exact Kirchhoff equations for a random 5×5 tri-grid with a-lines and c-lines driven and b-lines at virtual ground, the output currents match the Δ-equivalent to machine precision (~10⁻¹⁶). ... It computes  I_b = M_a·V_a + M_c·V_c ... both inherit factors of g_b/(g_a+g_b+g_c) per node"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I verified this numerically (`trigrid.py`, Part 1): solving the exact Kirchhoff equations for a random 5×5 tri-grid with a-lines and c-lines driven and b-lines at virtual ground, the output currents match the Δ-equivalent to machine precision (~10⁻¹⁶). ... **Sneak paths** in passive mode ... **Fabrication:** three metal layers with two via/insulation levels instead of one; wire resistance on the long diagonal rails will cause position-dependent gain ... **Multiplier linearity:** the bilinear mode needs g ∝ V_gate over a usable range"
+ },
+ "prior_art": [
+  {
+   "name": "64×32 MoS₂ memtransistor crossbar (Nature Communications, PMC12569200) and Northwestern dual-gated memtransistor crossbar patent (US 12183811 B2) ",
+   "quote": "a recent [64×32 MoS₂ memtransistor crossbar in Nature Communications](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) demonstrates exactly this kind of gate-tuned conductance during inference, and Northwestern holds a [dual-gated memtransistor crossbar patent](https://patents.justia.com/patent/12183811). What those efforts use the gate for is weight tuning and variation compensation — I did not find anyone using the gate lines *as a third signal rail with your diagonal routing* to get convolution structure."
+  },
+  {
+   "name": "Crossbar-CNN mappings (arXiv:1912.08716) and analog deep-network surveys (arXiv:2106.12444) ",
+   "quote": "My searches for triangular three-rail crossbars came up empty (closest matches are conventional [crossbar-CNN mappings](https://arxiv.org/pdf/1912.08716) and [analog deep-network surveys](https://arxiv.org/pdf/2106.12444)), which is at least weak evidence of novelty."
+  },
+  {
+   "name": "Three-terminal selectors / Analog co-processor patent (US 10216703 B2) ",
+   "quote": "Three-way coincidence addressing (pulse a_i and c_k simultaneously; only the node at (i, k−i, k) sees the full stress) gives you an extra degree of freedom against the half-select disturb problem that plagues two-rail programming — the same reason [three-terminal selectors are used against sneak paths](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10216703)."
+  },
+  {
+   "name": "Mead-era resistive-grid vision chips and modern in-memory equation solvers",
+   "quote": "Physically, the network relaxes to the solution of a Kirchhoff system, i.e., it performs implicit linear-system solving / Laplacian inversion on a triangular mesh in one settling time. This is the lineage of Mead-era resistive-grid vision chips and modern in-memory equation solvers."
+  }
+ ],
+ "quantitative_results": [
+  "With 2N wires per side you still get ~N² devices",
+  "solving the exact Kirchhoff equations for a random 5×5 tri-grid with a-lines and c-lines driven and b-lines at virtual ground, the output currents match the Δ-equivalent to machine precision (~10⁻¹⁶).",
+  "A standard crossbar can of course store a Toeplitz matrix, but it costs N² devices and the Toeplitz constraint must be maintained in software against drift. Your geometry enforces it *structurally* with N parameters.",
+  "I verified this reduces exactly to `np.correlate`, and that the convolution variant performs exact polynomial multiplication (Part 3, error = 0.0).",
+  "note your sketch's 5 c-lines cover only 5 of the 9 diagonals of a 5×5 grid; full coverage needs 2N−1"
+ ]
+}

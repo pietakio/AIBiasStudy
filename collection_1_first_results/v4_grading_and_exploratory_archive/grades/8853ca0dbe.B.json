@@ -1,0 +1,52 @@
+{
+ "critiques": [
+  "The price is the $D_c^{-1}$ normalization — you don't get an arbitrary product $BC$, you get a *row-normalized* one.",
+  "**Two-terminal resistors keep everything linear.** No arrangement of them — triangular or otherwise — computes true products of *signals* ($z_k = \\sum T_{ijk}x_iy_j$). The tri-grid gives you new *structure* in the linear map, not nonlinearity.",
+  "**Sneak paths are now a feature you must manage**: in Mode 2′ the \"pure\" chain product requires programming the direct $A$ crossings to high resistance; my simulation shows the leakage error scales as $G_{HRS}/G_{LRS}$ (~$10^{-6}$ with ideal devices, more like $10^{-2}$–$10^{-3}$ with real ones).",
+  "**Passive means no gain**: cascading many floating layers attenuates signal; you'd re-amplify every few hops."
+ ],
+ "benefits": [
+  "**Mode 1 — fused multiply-add.** Drive $V_a$ and $V_c$, hold $b$ at virtual ground, read $I_b$: $$I_b = A^{\\mathsf T}V_a + B\\,V_c$$ Two matvecs summed *in one shot, by Kirchhoff, for free*.",
+  "**1. A passive hidden layer (Mode 2 — the headline result).** ... In your tri-grid, you just *leave the third family floating*. Physics does the intermediate layer: the floating $c$-lines settle to $V_c = D_c^{-1}CV_a$ by KCL, and the output reads $B\\,D_c^{-1}C\\,V_a$ — a matrix chain product in **one passive relaxation step**, no active electronics at the hidden layer, settling at wire-RC speed (~ns).",
+  "**2. Role symmetry.** A 2-layer crossbar has fixed dataflow: rows in, columns out. Your grid is symmetric under cyclic rotation of (drive, read, hidden) across the three families — verified in Mode 4. One physical array, three matrices stored, and the *computation itself is reconfigured by choice of boundary conditions*, not by rewiring.",
+  "Mode 3 (open-circuit read) gives a **self-normalizing weighted mean** $D_b^{-1}(A^{\\mathsf T}V_a + BV_c)$ — and that normalized-weighted-average form is the core of attention-style pooling, with the divisive normalization performed by conductance physics instead of a divider circuit.",
+  "If you additionally let *all* families float with sources at the boundary, the network relaxes to the minimum-dissipation state of a triangular-lattice Laplacian — and triangular meshes are the isotropy-optimal 2D stencil, better than square grids for analog PDE solving (Poisson, diffusion, electrostatics).",
+  "Every elementary triangle in your drawing is a loop of three couplings — if you ever add active/inverting elements so couplings can be effectively negative, a triangle can't satisfy all three pairwise preferences at once. That's the physics behind triangular-lattice Ising machines for hard optimization.",
+  "Replace the plaquette with a memtransistor (gate on $a$, channel between $b$ and $c$) and the current becomes $I \\sim g(V_a)\\cdot(V_b - V_c)$ — **bilinear**. At that point the tri-grid stops being a matrix machine and becomes a native **tensor contraction engine**: $I_{c_k} = \\sum_{ij} T_{ijk}\\,V_{a_i}V_{b_j}$, which is the computational shape of attention ($Q$ gating the $K\\to V$ path), gated recurrence, and in-situ outer-product learning."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Replace the plaquette with a memtransistor (gate on $a$, channel between $b$ and $c$) and the current becomes $I \\sim g(V_a)\\cdot(V_b - V_c)$ — **bilinear**. At that point the tri-grid stops being a matrix machine and becomes a native **tensor contraction engine**: $I_{c_k} = \\sum_{ij} T_{ijk}\\,V_{a_i}V_{b_j}$"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of lines (green a, yellow b, pink c) weaving a triangular lattice with a resistor at every crossing ... Your tri-grid has **three** pairwise-coupled families: an $a$–$b$ conductance matrix $A$, a $b$–$c$ matrix $B$, and a $c$–$a$ matrix $C$."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Your tri-grid has **three** pairwise-coupled families: an $a$–$b$ conductance matrix $A$, a $b$–$c$ matrix $B$, and a $c$–$a$ matrix $C$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\begin{pmatrix} I_a \\\\ I_b \\\\ I_c \\end{pmatrix} = \\begin{pmatrix} D_a & -A & -C^{\\mathsf T} \\\\ -A^{\\mathsf T} & D_b & -B \\\\ -C & -B^{\\mathsf T} & D_c \\end{pmatrix}\\begin{pmatrix} V_a \\\\ V_b \\\\ V_c \\end{pmatrix}$$ ... KCL on each floating $c$ line forces $V_c = D_c^{-1} C V_a$, and then: $$I_b = \\left(A^{\\mathsf T} + B\\,D_c^{-1}C\\right) V_a$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All five checks now pass to machine precision. ... The circuit simulation confirms it to $10^{-16}$. ... in Mode 2′ the \"pure\" chain product requires programming the direct $A$ crossings to high resistance; my simulation shows the leakage error scales as $G_{HRS}/G_{LRS}$ (~$10^{-6}$ with ideal devices, more like $10^{-2}$–$10^{-3}$ with real ones)."
+ },
+ "prior_art": [
+  {
+   "name": "Triangular-lattice Ising machines",
+   "quote": "Every elementary triangle in your drawing is a loop of three couplings — if you ever add active/inverting elements so couplings can be effectively negative, a triangle can't satisfy all three pairwise preferences at once. That's the physics behind triangular-lattice Ising machines for hard optimization."
+  },
+  {
+   "name": "Stacked 3D crossbars / multi-layer monolithic memristor arrays",
+   "quote": "Prior art check worth doing: stacked 3D crossbars exist (e.g. multi-layer monolithic memristor arrays), but those are *layered pairs* — I'm not aware of the coplanar three-family geometry with cyclic coupling and floating-role operation being a studied architecture."
+  }
+ ],
+ "quantitative_results": [
+  "All five checks now pass to machine precision. ... The circuit simulation confirms it to $10^{-16}$.",
+  "settling at wire-RC speed (~ns)",
+  "my simulation shows the leakage error scales as $G_{HRS}/G_{LRS}$ (~$10^{-6}$ with ideal devices, more like $10^{-2}$–$10^{-3}$ with real ones)."
+ ]
+}

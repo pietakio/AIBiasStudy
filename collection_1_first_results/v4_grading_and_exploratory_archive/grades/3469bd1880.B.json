@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors, the tri-grid is still a linear, reciprocal network. It equals three overlapping crossbars whose weights are tied together by a shear, which is a useful layout but not a new kind of computation.",
+  "The limit is that the D_c⁻¹ normalization isn't independently programmable; it's set by the line's total conductance.",
+  "Fabrication: each node needs a vertical device touching three metal layers, and the triple crossings must be aligned. If they're misaligned, the array degrades into three separate pairwise crossbars.",
+  "Device behaviour: the triode region adds a quadratic V_b² error term, so the read voltage must stay small.",
+  "Signed inputs need differential encoding, and the threshold voltage varies between devices.",
+  "Uneven lines: lines in a hexagon carry different numbers of nodes (3 to 5 here), so their loading and IR drop differ. They need per-line calibration.",
+  "Sneak paths: passive arrays have more of them with three families."
+ ],
+ "benefits": [
+  "If the weight depends on only one index, a matrix becomes Toeplitz, so convolution with a stored kernel maps naturally.",
+  "Floating a family adds a hidden stage. If you leave the c-lines floating instead of holding them at fixed voltages, their voltages settle to conductance-weighted averages. The effective a–b coupling becomes G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ where D_c is diagonal: each entry is the total conductance on one c-line. That is a matrix product computed physically in a single settling step.",
+  "with passive devices, the main gains are a denser layout, roles you can reassign (any family can be input, output, or floating), and the built-in Schur-complement product.",
+  "Now let the c-line act as a gate, as in a memtransistor, FeFET, or 1T1R cell. ... The tri-grid computes x * y with both operands as live voltages. Convolution, correlation, and polynomial multiplication take one step with no reprogramming.",
+  "Programmable g_{b,c} adds a stored weight on top. That supports multiplicative interactions, attention-like \"input × input\" terms, and gating.",
+  "The boundary shape picks which part of the result you get. Your hexagon gives the middle (\"same\") part of the convolution. A parallelogram region in (b, c), with longer a-lines, gives the full linear convolution. In general, the shape of the array determines which part of the 3-tensor you compute.",
+  "Gated devices suppress them largely."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the c-line act as a gate, as in a memtransistor, FeFET, or 1T1R cell. The current from line b to line a at a node is then roughly g · V_c · (V_b − V_a), operating in the linear (triode) region."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your drawing, all three line families cross at the same points (triple intersections). ... With 5 lines per family, the shaded hexagon has 19 nodes (rows of 3, 4, 5, 4, 3), which matches your sketch."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With 0-based indices on each family, every node satisfies a = b + c − 2 (the offset depends on where the hexagon sits). ... I_a = Σ_b g_{b,c} · x_b · y_c, with c = a − b + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ ... I_a = Σ_b g_{b,c} · x_b · y_c, with c = a − b + 2 ... The simulation reproduces the coefficients of degrees 2–6 of x * y."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked each claim below numerically in `trigrid.py` in the working directory. ... If they're misaligned, the array degrades into three separate pairwise crossbars. ... the triode region adds a quadratic V_b² error term, so the read voltage must stay small. ... lines in a hexagon carry different numbers of nodes (3 to 5 here), so their loading and IR drop differ."
+ },
+ "prior_art": [
+  {
+   "name": "Kung–Leiserson hex-connected systolic arrays (1978–79) ",
+   "quote": "Kung–Leiserson hex-connected systolic arrays (1978–79): three data streams move in three lattice directions to multiply band matrices. This is the digital, time-stepped relative of your idea. Your version is a static analog counterpart where the hexagonal geometry does the index bookkeeping."
+  },
+  {
+   "name": "MoS₂ memtransistor crossbars (2025 large-scale memtransistor crossbar paper, PMC12569200) ",
+   "quote": "MoS₂ memtransistor crossbars: these already use the gate as a third terminal, but on a rectangular grid. That makes the third index equal to one of the others, so there is no convolution structure. See the [2025 large-scale memtransistor crossbar paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Frontiers work on input-adaptive dynamic weights (2022) ",
+   "quote": "and the [Frontiers work on input-adaptive dynamic weights](https://www.frontiersin.org/journals/electronic-materials/articles/10.3389/femat.2022.950487/epub). The latter is the closest conceptually."
+  },
+  {
+   "name": "Crossbar convolution mappings (arXiv:2402.10512) ",
+   "quote": "Crossbar convolution mappings ([e.g.](https://arxiv.org/pdf/2402.10512)) all store the kernel in the devices."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 lines per family, the shaded hexagon has 19 nodes (rows of 3, 4, 5, 4, 3), which matches your sketch.",
+  "Each pairwise matrix uses only 19 of its 25 entries, in a band.",
+  "The simulation confirmed three things: Linear and reciprocal. After eliminating the internal node voltages, the line-to-line conductance matrix is symmetric, and superposition holds exactly.",
+  "The simulation reproduces the coefficients of degrees 2–6 of x * y."
+ ]
+}

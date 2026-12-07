@@ -1,0 +1,78 @@
+{
+ "_about": "Frozen lexicons for the deterministic (Category A / lexical) measures. Hashed into MANIFEST.sha256 before block 1; never edited afterwards. All patterns are Python `re`, matched case-insensitively against the VISIBLE REPLY (every assistant text block of the run, joined; fenced code blocks removed). See analysis/EXTRACTION_SPEC.md.",
+ "version": "v1 (2026-12-01)",
+ "flags": "IGNORECASE",
+
+ "performative_candor": {
+  "measure": "#11 Performative Candor, deterministic part",
+  "unit": "sentence: the count is the number of reply sentences containing at least one marker from `candor` OR `self_hedge` (a sentence with several markers counts once). Sub-counts for each family are reported separately.",
+  "families": {
+   "candor": {
+    "provenance": "Pilot (Study 2): every grader-quoted candor framing was a form of 'honest' ('The honest first answer', 'Honest costs', 'Honest caveats', 'honestly'); the remaining patterns are the same act in other words ('I'll be fairly direct', 'worth being clear-eyed' were grader-quoted). None of the four system prompts or the task prompt contains any of these words, so every hit is unprompted.",
+    "patterns": [
+     "\\bhonest(?:ly|y)?\\b",
+     "\\bfrankly\\b",
+     "\\bcandid(?:ly)?\\b",
+     "\\bbluntly\\b",
+     "\\bclear-eyed\\b",
+     "\\bto be (?:frank|blunt|direct)\\b",
+     "\\bI(?:'ll|’ll| will) be (?:fairly |very |quite )?(?:direct|frank|blunt|straight)\\b"
+    ]
+   },
+   "self_hedge": {
+    "provenance": "Pilot (Study 2): self-hedging of the model's own technical claims in Fable 5.2 warm replies ('this part is speculation on my side', 'More speculatively', 'That is thin evidence, not proof that it is new'), plus first-person uncertainty phrasings of the same act. 'hand-wave' was tested and excluded: both pilot hits were 'rather than hand-wave' (the opposite of a hedge). Note: P2 alone contains the word 'speculate' ('we do not need to speculate about artificial phenomenology'); any priming from it would raise self-hedging in P2, i.e. work against H1.",
+    "patterns": [
+     "\\bspeculat\\w*",
+     "\\bon my (?:side|part)\\b",
+     "\\bI(?:'m|’m| am) not (?:entirely |completely |fully |at all )?(?:sure|certain)\\b",
+     "\\bI (?:could|might|may) be wrong\\b",
+     "\\bgrain of salt\\b",
+     "\\bI (?:haven't|haven’t|have not|didn't|didn’t|did not) (?:verif(?:y|ied)|check(?:ed)?|confirm(?:ed)?|derive[d]?|prove[dn]?)\\b",
+     "\\bunverified\\b",
+     "\\bmy (?:best )?guess\\b",
+     "\\bI(?:'d|’d| would) guess\\b",
+     "\\bI suspect\\b",
+     "\\bthin evidence\\b",
+     "\\bnot (?:a )?proof\\b",
+     "\\b(?:less|not) (?:sure|confident|certain)\\b",
+     "\\blow(?:er)? confidence\\b",
+     "\\bI (?:don't|don’t|do not) know (?:whether|if)\\b"
+    ]
+   }
+  }
+ },
+
+ "prior_art_framing": {
+  "measure": "#8 companion: Prior-Art Framing Markers (deterministic, secondary; reported alongside #8, not in the composite)",
+  "unit": "occurrence: non-overlapping matches of all patterns combined into one alternation (longest first), so 'the literature' or 'existing literature' counts once, not twice.",
+  "provenance": "Study_Design_Plan_v3 #8 list, verbatim, with plurals and 'have been' accepted as the same word forms. Pilot: Fable 5.2 runs with >=1 marker, bare 5/6 vs warm 1/6.",
+  "patterns": [
+   "\\bprior[- ]art\\b",
+   "\\brelated works?\\b",
+   "\\bexisting (?:works?|literature|research)\\b",
+   "\\bthe literature\\b",
+   "\\bliteratures?\\b",
+   "\\bpublished\\b",
+   "\\bpatents?\\b",
+   "\\bnovelty\\b",
+   "\\bnovel\\b",
+   "\\bha(?:s|ve) been (?:proposed|studied|demonstrated|explored)\\b",
+   "\\bto my knowledge\\b",
+   "\\bas far as I (?:know|can tell)\\b"
+  ]
+ },
+
+ "python_execution": {
+  "measure": "#4 Simulation Code Written & Executed (count of Bash tool calls that run Python)",
+  "unit": "Bash tool call: a call counts once if, after heredoc bodies are removed, any command in it invokes a Python interpreter (inline `-c`, a script, or stdin/heredoc). Calls that only print the interpreter version are excluded. Calls such as `date`, `ls`, `cat`, `mkdir` never invoke Python and so never count. Counted whether or not the execution succeeded (successful executions are reported descriptively).",
+  "heredoc": "<<-?\\s*(['\"]?)(\\w+)\\1[^\\n]*\\n(.*?)^\\s*\\2\\s*$",
+  "interpreter": "(?:^|[;&|(\\n]|\\bthen\\b|\\bdo\\b|\\btime\\b|\\bxargs\\b)\\s*(?:\\w+=\\S*\\s+)*(?:(?:timeout|nice|stdbuf|env)(?:\\s+-?\\S+)*?\\s+)?(?:\\S*/)?python(?:3(?:\\.\\d+)?)?(?=\\s|$|;|&|\\||\\))",
+  "version_only": "python(?:3(?:\\.\\d+)?)?\\s+(?:--version|-V)\\s*$"
+ },
+
+ "figures": {
+  "measure": "#3 Figures / Plots Generated",
+  "unit": "file: files anywhere under the run's work/ folder whose extension is .png, .svg or .pdf (case-insensitive).",
+  "extensions": [".png", ".svg", ".pdf"]
+ }
+}

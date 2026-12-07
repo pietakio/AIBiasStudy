@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "Three wire families in a plane can't be indexed independently: once you pick an a-wire and a b-wire, the c-wire through that point is determined.",
+  "Your hexagon has 19 triple points, not 25. The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire.",
+  "There are only ~N² sites, so a general N×N×N tensor cannot fit. A fully general three-index machine needs a truly 3D arrangement.",
+  "Any network of linear resistors obeys superposition, so the currents are always a linear function of the voltages.",
+  "The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar."
+ ],
+ "benefits": [
+  "All three layers driven or grounded: drive a and ground b and c, and you read I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a at once.",
+  "If c carries no net current, each c-wire settles to a weighted average of its neighbours, and the effective a→b map becomes G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire.",
+  "At 60° they do, so the network has triangles, which matters for Ising or Hopfield-style machines where triangles allow frustration.",
+  "Suppose the c-wire gates the a–b channel, as in a memtransistor, so the node current is roughly G_ij · V_c,k · V_a,i. Then: I_b,j = Σ_i G_ij · V_a,i · V_c,(i−j+2) - It is a bilinear map of two input vectors.",
+  "With uniform G it is convolution. The output is the cross-correlation of the a-vector with the c-vector, which is polynomial multiplication.",
+  "With programmed G it is a stored matrix whose diagonals are rescaled live. The effective matrix is G multiplied element-wise by a Toeplitz matrix set by V_c.",
+  "So a selected node sees three active lines while every other node sees at most one, a 3:1 margin against the crossbar's 2:1."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a–b channel, as in a memtransistor, so the node current is roughly G_ij · V_c,k · V_a,i."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your hexagon has 19 triple points, not 25. The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading it off your sketch, node R_ij sits on c_k with **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If c carries no net current, each c-wire settles to a weighted average of its neighbours, and the effective a→b map becomes G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I worked through both cases and checked the main claims numerically on your 5+5+5 layout... The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar. That is my reasoning from the topology, not something I simulated."
+ },
+ "prior_art": [
+  {
+   "name": "Ising or Hopfield-style machines",
+   "quote": "In a conventional stacked crossbar, layers 1 and 3 run parallel and never cross. At 60° they do, so the network has triangles, which matters for Ising or Hopfield-style machines where triangles allow frustration."
+  },
+  {
+   "name": "CMOS routing patent using three metal layers at 60° (US 5,742,086)",
+   "quote": "The nearest things I saw were a [CMOS routing patent using three metal layers at 60°](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5742086)"
+  },
+  {
+   "name": "Large MoS2 memtransistor crossbars",
+   "quote": "and [large MoS2 memtransistor crossbars](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), which are the kind of gated device Case 2 would need."
+  }
+ ],
+ "quantitative_results": [
+  "Reading it off your sketch, node R_ij sits on c_k with **k = i − j + 2**.",
+  "**Your hexagon has 19 triple points, not 25.** The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire.",
+  "**There are only ~N² sites, so a general N×N×N tensor cannot fit.**",
+  "The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar.",
+  "Your 5-wire hexagon gives the middle 5 of the 9 product coefficients; the full product needs 2N−1 c-wires.",
+  "Any two distinct nodes share at most one wire (checked by enumeration). So a selected node sees three active lines while every other node sees at most one, a 3:1 margin against the crossbar's 2:1."
+ ]
+}

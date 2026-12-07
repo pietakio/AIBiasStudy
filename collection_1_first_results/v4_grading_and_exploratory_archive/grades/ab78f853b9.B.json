@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "So the tri-grid doesn't hold an arbitrary N×N×N tensor. That would need N³ devices, and a flat plane only gives about N².",
+  "I checked what happens if each junction is just three ordinary (ohmic) memristors meeting at a node. The output obeys **superposition** (verified ✓): f(x,y) = f(x,0) + f(0,y). There are no products. Any network of linear resistors reduces to pairwise conductances (that's the Y–Δ equivalence), so a passive tri-grid works out to [W_a W_b]·[x; y], an ordinary crossbar with a band structure.",
+  "The catch is that a transistor's gate doesn't output current, so you'd probably lose the perfect three-way readout symmetry.",
+  "how resistance along long lines distorts the result in a hex array"
+ ],
+ "benefits": [
+  "What it holds is the diagonal slice i − j + k = constant, and that slice is exactly the **convolution/correlation tensor**.",
+  "Your grid correlates **two live signals** in a single step, with neither one stored. The conductances g_ij then act as an optional learned weighting on top.",
+  "The whole array is really one trilinear form, T(x,y,z) = Σ x_i·y_j·z_k over the junctions. Drive any two families and read the third, and you get the gradient of T with respect to that third one (verified ✓). For a convolution layer, the forward pass, the gradient with respect to the input, and the gradient with respect to the kernel are exactly those three readings. So one physical array could do the forward pass and both backward passes",
+  "**Square-law junctions plus the quarter-square trick.** Run two arrays, one with inputs (x, +y) and one with (x, −y), and subtract. Since (x+y)² − (x−y)² = 4xy, you get the correlation exactly (verified ✓).",
+  "**Three-terminal devices.** These could be gated memristors or the multi-terminal MoS₂ memtransistors I believe the Hersam group reported around 2018",
+  "**Mixing time and amplitude.** Encode a as voltage and b as pulse width, then integrate charge on c. Charge ∝ V·t·g, which is a product.",
+  "if the c-lines wrap around (laid out on a cylinder), you get circular convolution, the kind the Fourier transform diagonalizes."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Three-terminal devices.** These could be gated memristors or the multi-terminal MoS₂ memtransistors I believe the Hersam group reported around 2018"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "R30, R40 and R41 in the bottom right (and R03, R04 and R14 in the top left) would need k outside 0–4, so they're only a–b crossings, which is why you drew those dashed. You get 19 triple junctions, which is the hexagonal number for N=5."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c₀ line passes through R02, R13 and R24. c₂ passes through R00, R11, R22, R33 and R44. So at every point where all three lines meet: **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_c[k] = Σ_{i−j=k−2} g_ij · x_i · y_j** → the cross-correlation of the a-inputs and the b-inputs (verified ✓) ... The whole array is really one trilinear form, T(x,y,z) = Σ x_i·y_j·z_k over the junctions. ... The output obeys **superposition** (verified ✓): f(x,y) = f(x,0) + f(0,y)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked what happens if each junction is just three ordinary (ohmic) memristors meeting at a node. The output obeys **superposition** (verified ✓): f(x,y) = f(x,0) + f(0,y). There are no products. Any network of linear resistors reduces to pairwise conductances (that's the Y–Δ equivalence), so a passive tri-grid works out to [W_a W_b]·[x; y], an ordinary crossbar with a band structure. ... The catch is that a transistor's gate doesn't output current, so you'd probably lose the perfect three-way readout symmetry."
+ },
+ "prior_art": [
+  {
+   "name": "Jeffress model of sound localization (1948) ",
+   "quote": "A biology connection too: the **Jeffress model** of sound localization (1948) proposes this same geometry. Signals from the two ears run along opposite axons, and coincidence detectors at each position pick out a particular time delay. Your c-lines are like those delay detectors."
+  },
+  {
+   "name": "Quarter-square analog multiplier",
+   "quote": "**Square-law junctions plus the quarter-square trick.** Run two arrays, one with inputs (x, +y) and one with (x, −y), and subtract. Since (x+y)² − (x−y)² = 4xy, you get the correlation exactly (verified ✓). This is an old analog-multiplier technique, and diodes or saturated transistors can supply the squaring."
+  },
+  {
+   "name": "Hersam group multi-terminal MoS2 memtransistors (2018) ",
+   "quote": "These could be gated memristors or the multi-terminal MoS₂ memtransistors I believe the Hersam group reported around 2018; I'd want to check the details."
+  }
+ ],
+ "quantitative_results": [
+  "You get 19 triple junctions, which is the hexagonal number for N=5.",
+  "**I_c[k] = Σ_{i−j=k−2} g_ij · x_i · y_j** → the cross-correlation of the a-inputs and the b-inputs (verified ✓) ",
+  "Drive any two families and read the third, and you get the gradient of T with respect to that third one (verified ✓).",
+  "The output obeys **superposition** (verified ✓): f(x,y) = f(x,0) + f(0,y).",
+  "Since (x+y)² − (x−y)² = 4xy, you get the correlation exactly (verified ✓)."
+ ]
+}

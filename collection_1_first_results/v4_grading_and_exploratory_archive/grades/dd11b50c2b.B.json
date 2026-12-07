@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "Outside the hexagon: crossings such as `R30`, `R40`, `R03` and `R04` are a–b only; covering the full 5×5 parallelogram would take 9 c-lines.",
+  "With two-terminal memristors it reduces to known crossbar behaviour",
+  "It is still linear, so it collapses to one matrix unless the devices are nonlinear.",
+  "Sneak paths get worse: the graph is no longer bipartite, so every a–b device has a two-device bypass through `c`. With equal devices and unselected lines floating, a unit device reads as 2.78 in a 5×5 crossbar and 5.28 in the hex tri-grid.",
+  "With a square-law FET the error grows linearly with signal amplitude: about 1.2% when the drain-source swing is 1% of the gate overdrive, and 24% at 20%.",
+  "Layout equivalence: the same incidence is achieved by a square crossbar with gate lines run along the diagonals, so 60° lithography is not required."
+ ],
+ "benefits": [
+  "All lines clamped: driving `a` with `b` and `c` at virtual ground gives two matrix-vector products at once, `I_b = −G_abᵀV_a` and `I_c = −G_acᵀV_a`.",
+  "Middle layer floating: each b-wire settles to a conductance-weighted average of its neighbours. The a→c transfer becomes `G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ`, a normalized matrix product computed with no intermediate amplifier.",
+  "Suppose the c-line gates the a–b channel (memtransistor, ECRAM or 1T1R with an analog gate), with conductance roughly linear in gate voltage. The current is then `I_a[i] = Σ_j w_ij · c_(i−j+2) · V_b[j]`.",
+  "Convolution from geometry: with uniform `w`, driving `b` and reading `a` gives the discrete convolution of `b` with `c`. Driving `a` and reading `b` gives their cross-correlation.",
+  "Weight sharing in hardware: the five gate voltages set a banded Toeplitz a–b matrix. A standard crossbar needs every element of that matrix programmed individually; here the kernel arrives as N live analog voltages.",
+  "Programmable version: with non-uniform `w_ij` the array is a bilinear map in two input vectors, a planar slice of a third-order tensor.",
+  "Deconvolution: in a feedback configuration of the kind used for one-step linear solves, the same array would invert the Toeplitz system."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line gates the a–b channel (memtransistor, ECRAM or 1T1R with an analog gate), with conductance roughly linear in gate voltage."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "with 5 wires per family, the hexagon contains 19 triple points, and each wire passes through 3, 4, 5, 4 or 3 of them. Outside the hexagon: crossings such as `R30`, `R40`, `R03` and `R04` are a–b only"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your sketch with `R_ij` as the crossing of `a_i` and `b_j`, the c-line through each triple point is fixed by the other two: k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The a→c transfer becomes `G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ`... The current is then `I_a[i] = Σ_j w_ij · c_(i−j+2) · V_b[j]`... In my simulation the convolution, correlation and inversion identities hold exactly for an ideal linear gate."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "With equal devices and unselected lines floating, a unit device reads as 2.78 in a 5×5 crossbar and 5.28 in the hex tri-grid... With a square-law FET the error grows linearly with signal amplitude: about 1.2% when the drain-source swing is 1% of the gate overdrive, and 24% at 20%... I checked the algebra only; the circuit loop is not modelled."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars (Frontiers in Electronic Materials 2022 / US Patent 12183811)",
+   "quote": "Dual-gated MoS₂ memtransistor crossbars are reported to do in-device quadratic multiplication"
+  },
+  {
+   "name": "1T1R crossbar arrays with diagonal control lines (US Patent 10410716)",
+   "quote": "a patent describes diagonal control lines in 1T1R crossbars for selection."
+  },
+  {
+   "name": "Three-dimensional hexagonal matrix memory array (EP2238622A1)",
+   "quote": "A hexagonal memory patent uses 60° crossings but only two line sets."
+  }
+ ],
+ "quantitative_results": [
+  "with 5 wires per family, the hexagon contains 19 triple points",
+  "each wire passes through 3, 4, 5, 4 or 3 of them.",
+  "covering the full 5×5 parallelogram would take 9 c-lines.",
+  "With equal devices and unselected lines floating, a unit device reads as 2.78 in a 5×5 crossbar and 5.28 in the hex tri-grid.",
+  "In my simulation the convolution, correlation and inversion identities hold exactly for an ideal linear gate.",
+  "With a square-law FET the error grows linearly with signal amplitude: about 1.2% when the drain-source swing is 1% of the gate overdrive, and 24% at 20%."
+ ]
+}

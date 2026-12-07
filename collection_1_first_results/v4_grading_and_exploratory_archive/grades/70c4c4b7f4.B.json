@@ -1,0 +1,52 @@
+{
+ "critiques": [
+  "Any passive resistive network, regardless of topology, implements a linear map **I** = **G V** with a symmetric conductance matrix. Moreover, a star junction where three lines meet reduces by the Y–Δ transform to three pairwise resistors. So at the level of pure linear algebra, the tri-grid computes nothing outside the class \"linear map,\"",
+  "The main engineering cost is also structural: the third family is a **systematic sneak-path layer**. Property (b) is precisely the sneak path, promoted to a feature; whenever you *don't* want composition you must clamp (not float) the unused family",
+  "select devices at 60° junctions are harder to lay out than at 90°.",
+  "That normalization is a feature for graph algorithms and a constraint for general linear algebra — worth stating precisely in any write-up.",
+  "the fact that full convolutional support requires 2N−1 lines in the third family (your 5×5 window truncates the diagonals — the corner devices lack a c-line partner, which will appear as boundary artifacts), are the first practical issues to quantify.",
+  "Extend the simulation to include finite wire resistance and device nonlinearity (I can build a full per-junction SPICE-style model rather than the ideal-line model above) and map the accuracy of the composition mode vs. array size."
+ ],
+ "benefits": [
+  "**(a) Two-input / signed operation by superposition.** Drive both a and c, read b at virtual ground: ... the sum of two matrix–vector products in one shot. Setting **V_c = −V_a** gives an effective signed weight matrix G_eff = G^{ba} − G^{bc} on a *single shared output line*.",
+  "**(b) One-shot two-layer composition — this is the most interesting emergent property.** Drive a, read c at virtual ground, and let the b lines *float*... Normally composing two analog MVMs requires an active buffer stage between two crossbars; the tri-grid composes them passively, in one settling time, with the floating family acting as a hidden layer. This points toward native analog implementations of Markov-chain iteration, Dirichlet/Laplace solvers, and resistive-network graph embeddings.",
+  "**(c) Triple-point index arithmetic → native convolution structure.** ... Consequently, the b-line j threads *all* devices on the j-th diagonal of the a–c coupling matrix. Using b as program/select lines, you program an entire Toeplitz diagonal to a common value h_j in one pulse, and the a→c read then computes ... a true convolution, with O(N) programming of the kernel instead of O(N²), enforced by geometry rather than by software bookkeeping.",
+  "This dovetails naturally with **three-terminal synaptic devices** (ECRAM, gated memristors): the third family becomes gate lines, but — unlike in square arrays — gates index *diagonals*.",
+  "It also suggests three-factor local update rules Δg = f(V_a,i, V_c,k, V_b,j) at each junction, i.e. hardware-level neuromodulated Hebbian plasticity, which a two-family crossbar cannot express locally.",
+  "**(d) Three operators, six accesses.** One physical array stores G^{ab}, G^{bc}, G^{ca} and, by reciprocity, their transposes — e.g. forward pass a→b and exact backward pass b→a^T share devices automatically."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "This dovetails naturally with **three-terminal synaptic devices** (ECRAM, gated memristors): the third family becomes gate lines, but — unlike in square arrays — gates index *diagonals*."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "three families of lines — call them **a** (upper-left bundle, V_a0…V_a4), **b** (horizontal, read out as currents I_b0…I_b4 at V_b0…V_b4), and **c** (lower-left bundle, V_c0…V_c4) — intersecting at 60° with memristive elements R_ij at the crossings... (your 5×5 window truncates the diagonals — the corner devices lack a c-line partner, which will appear as boundary artifacts)"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If the lattice is registered so that three lines meet at common points, the indices obey a linear constraint, e.g. **k = i + j** (your figure's partial 5×5 window shows exactly this registration — each b row sits on an anti-diagonal of the a–c crossings)... I_{c,k} = \\sum_i h_{k-i}\\, V_{a,i} = (h * V_a)_k"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = \\left( G^{ca} \\;+\\; G^{cb}\\, D_b^{-1}\\, G^{ba} \\right) V_a, \\qquad D_b = \\mathrm{diag}\\!\\left(\\textstyle\\sum_i G^{ba}_{ji} + \\sum_k G^{cb}_{kj}\\right) ... All three closed forms check out against the full Kirchhoff/Laplacian solve to machine precision (script: `trigrid_verify.py` in the working directory)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three closed forms check out against the full Kirchhoff/Laplacian solve to machine precision (script: `trigrid_verify.py` in the working directory)... The same physics that composes matrices for free corrupts a plain MVM unless the idle family is actively clamped. Device-level selectors at 60° junctions, and the fact that full convolutional support requires 2N−1 lines in the third family (your 5×5 window truncates the diagonals — the corner devices lack a c-line partner, which will appear as boundary artifacts), are the first practical issues to quantify."
+ },
+ "prior_art": [
+  {
+   "name": "ECRAM (three-terminal synaptic device arrays)",
+   "quote": "This dovetails naturally with **three-terminal synaptic devices** (ECRAM, gated memristors): the third family becomes gate lines, but — unlike in square arrays — gates index *diagonals*."
+  }
+ ],
+ "quantitative_results": [
+  "(a) signed MVM (V_c = −V_a):          max error ≈ 5.6e−16",
+  "(b) floating-b composition formula:    max error ≈ 2.2e−16",
+  "(c) convolution via diagonal sharing:  max error ≈ 1.1e−16",
+  "Standard crossbars pay for signed weights with differential column pairs (2× area, differenced in CMOS)",
+  "**(d) Three operators, six accesses.** One physical array stores G^{ab}, G^{bc}, G^{ca} and, by reciprocity, their transposes",
+  "full convolutional support requires 2N−1 lines in the third family (your 5×5 window truncates the diagonals — the corner devices lack a c-line partner, which will appear as boundary artifacts)"
+ ]
+}

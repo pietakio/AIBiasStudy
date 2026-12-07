@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "This is still linear, so it is not a new class of computation",
+  "Coverage: the plane gives you only an N² slice of the full N×N×N tensor, so this is not general three-way interaction. Full correlation needs 2N − 1 c wires (9 for your grid), which would also pick up your six corners.",
+  "Real nodes: with a simple triode-transistor node model, single-ended readout was badly wrong. Differential drive on both inputs cancelled the error exactly, but that is in an idealised model and costs four measurements or doubled wires.",
+  "Fabrication and parasitics: 60° wiring is awkward for standard lithography, though only the k = i − j topology matters, not the angles.",
+  "I'd also expect sneak paths to be worse with three passive layers; I didn't simulate that."
+ ],
+ "benefits": [
+  "In your labelling, every triple point obeys k = i − j + 2. Your c wires are the diagonals of the a–b grid, so each c wire collects one \"lag\" i − j (c2, through R00…R44, is lag zero).",
+  "Odd loops: the network is tripartite rather than bipartite, so it contains triangles, which a two-layer crossbar can't have.",
+  "A floating layer: if you drive a, read b and let c float, Kirchhoff gives I_b = (G_ba + G_bc·D_c⁻¹·G_ca)·V_a. That is a direct path plus a normalised two-hop path, computed by the physics in one shot.",
+  "One multiplying node per vertex (current ∝ W_ij · a_i · b_j) ... This is where it becomes different in kind, because the array is now bilinear",
+  "Reading c: I_c[k] = Σ W_ij·a_i·b_j over i − j = k − 2. With W = 1 that is exactly the cross-correlation of a and b, with each c wire being one lag.",
+  "Relabelling b top-to-bottom: the same hardware does convolution, which is polynomial multiplication.",
+  "Reading b instead, driving a and c: I_b = (W ∘ Toeplitz(c))ᵀ·a. The c voltages act as a convolution kernel applied as live signals. ... In a normal crossbar, weight sharing means storing many copies of the kernel; here the shared weight is a wire. It's also your crystal: one array W, three different computations depending on which face you read."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One multiplying node per vertex (current ∝ W_ij · a_i · b_j) ... What were you imagining at the nodes: three separate memristors, or one three-terminal device? That choice decides which of the two cases you're in."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your drawing has 19 triple points, plus the six corners (R03, R04, R14, R30, R40, R41) where only a and b cross."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, every triple point obeys k = i − j + 2. Your c wires are the diagonals of the a–b grid, so each c wire collects one \"lag\" i − j (c2, through R00…R44, is lag zero)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "if you drive a, read b and let c float, Kirchhoff gives I_b = (G_ba + G_bc·D_c⁻¹·G_ca)·V_a. ... Reading c: I_c[k] = Σ W_ij·a_i·b_j over i − j = k − 2. ... Reading b instead, driving a and c: I_b = (W ∘ Toeplitz(c))ᵀ·a."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Real nodes: with a simple triode-transistor node model, single-ended readout was badly wrong. Differential drive on both inputs cancelled the error exactly, but that is in an idealised model and costs four measurements or doubled wires. ... I'd also expect sneak paths to be worse with three passive layers; I didn't simulate that."
+ },
+ "prior_art": [
+  {
+   "name": "HPE patent US10410716 (Crossbar arrays for calculating matrix multiplication)",
+   "quote": "HPE patent: a crossbar with diagonal control lines for convolution, but the diagonals are transistor on/off selectors and the kernel is stored in the cells."
+  },
+  {
+   "name": "Penn State three-terminal MoS₂ memtransistor crossbars (Nature Communications, 2025)",
+   "quote": "Penn State MoS₂ memtransistor crossbars (2025): the gate modulates weights during inference, but the gate lines run parallel to the rows."
+  }
+ ],
+ "quantitative_results": [
+  "In your labelling, every triple point obeys k = i − j + 2. Your c wires are the diagonals of the a–b grid, so each c wire collects one \"lag\" i − j (c2, through R00…R44, is lag zero).",
+  "Your drawing has 19 triple points, plus the six corners (R03, R04, R14, R30, R40, R41) where only a and b cross.",
+  "As a demo, I fed in two noisy copies of a signal offset by 9 samples, and the brightest c wire was lag 9 (trigrid_delay_demo.png).",
+  "Full correlation needs 2N − 1 c wires (9 for your grid), which would also pick up your six corners.",
+  "Differential drive on both inputs cancelled the error exactly, but that is in an idealised model and costs four measurements or doubled wires."
+ ]
+}

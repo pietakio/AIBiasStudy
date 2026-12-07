@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "So a planar tri-grid **cannot** give you an arbitrary 3-index coupling $T_{ijk}$ (that would need $N^3$ junctions — a true 3D stack)... **Degrees of freedom don't increase.** You still have $O(N^2)$ junctions; for *general* matrix-vector multiply a plain crossbar is strictly better.",
+  "with 5 $c$-lines you can only cover the central diagonals $s \\in \\{2,\\dots,6\\}$ (the full set $s=0..8$ would need 9 $c$-lines).",
+  "**Linear resistors can't multiply two signals.** If every element is ohmic, the whole network obeys superposition, so outputs are always *linear* in $(V_a, V_b, V_c)$ jointly — you cannot get $I_c \\propto \\sum x_i y_j$ terms, i.e. no true data-×-data bilinear products, no matter the geometry.",
+  "**Sneak paths get worse, not better.** The triangular mesh has far more closed loops through devices than a rectangular crossbar, so passive readout is messier; you'd lean even harder on virtual-ground sensing and selectors.",
+  "**Noise/variability analysis** of the floating-$B$ Schur-complement mode — implicit solves are powerful but condition-number sensitive."
+ ],
+ "benefits": [
+  "Each $c$-line collects current from the anti-diagonal $\\{(i,j): i+j = s\\}$, so with $B$ grounded and junction weights programmed appropriately, the output is $$I_{c,s} = \\sum_{i} W_{i,\\,s-i}\\, V_{a,i} \\;=\\; (h * x)_s \\quad \\text{if } W_{ij} = h_j.$$ ... here convolution is enforced by the wiring geometry itself",
+  "**The weight is a normalized product** — divisive normalization is built into the device physics, for free. Networks of these junctions natively compute softmax-ish competitive interactions, which crossbars need extra circuitry for.",
+  "**The $b$-device is a gate.** With the $b$-line grounded, increasing $g_b$ shunts current away and divisively suppresses $a\\!\\to\\!c$ transmission... That's a *three-factor synapse*: transmission between two pathways modulated by a third",
+  "A practical bonus: programming a device by requiring *coincidence on three lines* instead of two gives you sharper selection — the classic \"half-select disturb\" problem of crossbar writing gets a third discriminating terminal.",
+  "If you drive $A$, read $C$, and leave the $b$-lines **floating**, they become hidden internal nodes. The transfer the network computes is then the Schur complement $$I_c = \\left[M_{ca} - M_{cb}\\, M_{bb}^{-1}\\, M_{ba}\\right] V_a,$$ which contains a **matrix inverse** — computed in one shot by Kirchhoff's laws, no iteration.",
+  "To get genuine voltage–voltage products on the convolution support ($z_k = \\sum_{i+j=s} x_i y_j$ — polynomial multiplication in hardware!) you'd need nonlinear junctions: the memristor's own nonlinearity, diodes, or a transistor per node whose gate is the $b$-line.",
+  "**The cyclic version**: wrap the $c$-lines around (fabricate on a band/annulus or just route the metal back) and $k = (i+j) \\bmod N$ gives you exact *circular* convolution — the grid becomes a DFT-friendly circulant operator."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "To get genuine voltage–voltage products on the convolution support ($z_k = \\sum_{i+j=s} x_i y_j$ — polynomial multiplication in hardware!) you'd need nonlinear junctions: the memristor's own nonlinearity, diodes, or a transistor per node whose gate is the $b$-line. That last option is, I think, the most promising concrete version of your idea."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "three families of five lines each — the $a$-lines coming down from the top ($V_{a0..4}$), the horizontal $b$-lines ($V_{b0..4}$, with currents $I_{b}$), and the $c$-lines coming up from the bottom ($V_{c0..4}$) — with resistors $R_{00}$ through $R_{44}$ at the 25 junctions, and the shaded triangular band in the middle where all three families overlap."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With the standard trilinear coordinates of a triangular lattice, that relation is $$i + j + k = \\text{const} \\quad\\text{(equivalently } k = s - i - j\\text{)}.$$ ... with 5 $c$-lines you can only cover the central diagonals $s \\in \\{2,\\dots,6\\}$ (the full set $s=0..8$ would need 9 $c$-lines)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c,s} = \\sum_{i} W_{i,\\,s-i}\\, V_{a,i} \\;=\\; (h * x)_s \\quad \\text{if } W_{ij} = h_j.$$ ... $$W_{\\text{eff}} = \\frac{g_a\\, g_c}{g_a + g_b + g_c}.$$ ... $$I_c = \\left[M_{ca} - M_{cb}\\, M_{bb}^{-1}\\, M_{ba}\\right] V_a,$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three predictions check out numerically to machine precision... Demo 2 shows the network sweeping from $W_{\\text{eff}} = 0.50$ down to $0.01$ as $g_b$ goes from 0.01 to 100, matching the formula exactly... If every element is ohmic, the whole network obeys superposition, so outputs are always *linear* in $(V_a, V_b, V_c)$ jointly"
+ },
+ "prior_art": [
+  {
+   "name": "3D crossbar stack",
+   "quote": "So a planar tri-grid **cannot** give you an arbitrary 3-index coupling $T_{ijk}$ (that would need $N^3$ junctions — a true 3D stack)."
+  },
+  {
+   "name": "Transfer-matrix analyses of crossbars with op-amps (arXiv:1004.0041)",
+   "quote": "the literature I found is all rectangular: standard [crossbar MAC architectures](https://arxiv.org/pdf/2105.04614.pdf), [transfer-matrix analyses of crossbars with op-amps](https://arxiv.org/pdf/1004.0041), [high-precision crossbar computation schemes](https://arxiv.org/pdf/1611.03264), and various patents ([1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11579677), [2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497442), [3](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11315009))."
+  },
+  {
+   "name": "Kagome resistive network",
+   "quote": "That's not proof of novelty — adjacent keywords like \"kagome resistive network\" or \"three-terminal crosspoint\" might surface something"
+  },
+  {
+   "name": "Three-terminal crosspoint",
+   "quote": "That's not proof of novelty — adjacent keywords like \"kagome resistive network\" or \"three-terminal crosspoint\" might surface something"
+  }
+ ],
+ "quantitative_results": [
+  "three families of five lines each ... with resistors $R_{00}$ through $R_{44}$ at the 25 junctions",
+  "In Demo 1 I programmed a kernel $h$ into the junctions, drove the $a$-lines with a random signal $x$, and the $c$-line currents matched `np.convolve(x, h)` to $10^{-16}$.",
+  "with 5 $c$-lines you can only cover the central diagonals $s \\in \\{2,\\dots,6\\}$ (the full set $s=0..8$ would need 9 $c$-lines).",
+  "Demo 2 shows the network sweeping from $W_{\\text{eff}} = 0.50$ down to $0.01$ as $g_b$ goes from 0.01 to 100, matching the formula exactly."
+ ]
+}

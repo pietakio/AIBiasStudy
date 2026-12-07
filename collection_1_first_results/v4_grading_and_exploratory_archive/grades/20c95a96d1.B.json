@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "Any network built purely from resistive (memristive) elements, regardless of geometry, computes \\mathbf{I} = L\\mathbf{V} where L is a symmetric, weighted graph Laplacian. So the tri-grid cannot escape linear algebra — no third-order tensor contraction y_k = \\sum_{ij} T_{ijk}\\,x_i z_j falls out of passive resistors, because that would be *bilinear* in applied voltages, and superposition forbids it.",
+  "There is also a subtler property of the wye: the three pairwise couplings at one node share parameters multiplicatively (w_{ab}w_{ac}w_{bc} \\propto products of the arm conductances), which amounts to hardware-level weight tying — a constrained, factorized parameterization.",
+  "**Sneak coupling is now first-class:** the b–c devices directly couple two output families unless both are held at virtual ground. Mode 3 turns this \"bug\" into the computation, but any mode with imperfect virtual grounds degrades faster than in a bipartite array.",
+  "**Programming/selection:** selecting one device for write now disturbs three line families; the select scheme (half-voltage or per-device selector) needs real thought.",
+  "**Layout:** three metal directions at 60° is non-Manhattan and fab-unfriendly, though the tripartite *connectivity* can be re-embedded in orthogonal routing — the graph, not the drawing angle, is what matters electrically."
+ ],
+ "benefits": [
+  "**Mode 1 — dual-output MVM.** Drive V_a; hold both b and c at virtual ground (TIAs). Then the b–c devices carry zero current (both ends at 0 V), and you get *two simultaneous matrix–vector products from one input broadcast*: I_b = A^{\\mathsf T}V_a, \\qquad I_c = C^{\\mathsf T}V_a",
+  "**Mode 2 — fused MVM.** Drive V_a and V_c, sense b at virtual ground: I_b = A^{\\mathsf T}V_a + B^{\\mathsf T}V_c That is a one-shot y = Wx + Uz — exactly the shape of a sensor-fusion step, a Kalman update, an RNN cell's pre-activation, or a residual connection.",
+  "**Mode 3 — the interesting one: float the c-lines.** Drive V_a, sense I_b, leave c electrically floating. KCL on each floating c_k makes the c-rail settle to a conductance-weighted average of its neighbors, and eliminating it (a Schur complement) gives: I_b = \\big(A^{\\mathsf T} + B^{\\mathsf T} D^{-1} C^{\\mathsf T}\\big)\\,V_a, \\qquad D = \\mathrm{diag}\\!\\Big(\\textstyle\\sum_i C_{ik} + \\sum_j B_{kj}\\Big) This is the result I'd highlight: **a passive, single-step product of two programmed matrices** (with a diagonal normalization), plus a skip term.",
+  "each c-line natively collects an **anti-diagonal sum** of the weighted array (verified in the last block of the script). If the weights are programmed separably, w_{ij} = u_i v_j, this is literally a correlation of (u \\odot x) with v in one step, with the \"shift\" wired into the geometry rather than into a Toeplitz programming pattern. A standard crossbar does convolution only by *programming* a Toeplitz matrix (N redundant copies of the kernel); here the geometry supplies the Toeplitz structure and the devices only store the kernel content.",
+  "**make the third family active rather than resistive.** If each node is a transistor-like three-terminal device with the c-line on the gate, the a→b channel conductance becomes a function of V_c, and the output is *bilinear*: I_{b,j} \\approx \\sum_{i,k} T_{ijk}\\, V_{a,i}\\, f(V_{c,k}). That is a true tensor contraction — multiplicative interaction of two live signals — which no passive array can do.",
+  "the gate rail could carry error signals for in-situ outer-product learning (\\Delta G_{ij} \\propto x_i \\delta_j via pulse coincidence) while a/b carry the forward pass, all three meeting at every device.",
+  "as a *mesh* rather than a *multiplier*, a triangular resistive lattice is the 6-neighbor discretization of the Laplacian, which is more rotationally isotropic than the square 4-neighbor stencil — relevant if you ever aim this at analog PDE solving or vision-chip diffusion networks"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**make the third family active rather than resistive.** If each node is a transistor-like three-terminal device with the c-line on the gate, the a→b channel conductance becomes a function of V_c, and the output is *bilinear*: I_{b,j} \\approx \\sum_{i,k} T_{ijk}\\, V_{a,i}\\, f(V_{c,k})."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "You have three families of lines instead of two: - **a-lines** (pink, driven from the top: V_{a0}\\dots V_{a4}) - **b-lines** (yellow, horizontal, sensed: I_{b0}\\dots I_{b4}) - **c-lines** (green, driven/sensed from bottom-left: V_{c0}\\dots V_{c4}) with memristive elements R_{ij} at the crossings... **(B) True triple junctions** (as your drawing appears to show): lines a_i, b_j, c_k meet at a single point only when i+j+k = \\text{const}."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If your drawing intends true triple points, then lines a_i, b_j, c_k only meet where i + j + k = \\text{const} — and that constraint is exactly the index structure of **convolution** (polynomial multiplication)... I_{c,k} = \\sum_{i+j \\,=\\, S-k} w_{ij}\\, x_i — each c-line natively collects an **anti-diagonal sum** of the weighted array"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL on each floating c_k makes the c-rail settle to a conductance-weighted average of its neighbors, and eliminating it (a Schur complement) gives: I_b = \\big(A^{\\mathsf T} + B^{\\mathsf T} D^{-1} C^{\\mathsf T}\\big)\\,V_a, \\qquad D = \\mathrm{diag}\\!\\Big(\\textstyle\\sum_i C_{ik} + \\sum_j B_{kj}\\Big) ... All three mode formulas check out against the exact network solve to machine precision (\\sim 10^{-16})."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three mode formulas check out against the exact network solve to machine precision (\\sim 10^{-16}). The script is saved as `trigrid_verify.py` in the working directory... **Sneak coupling is now first-class:** the b–c devices directly couple two output families unless both are held at virtual ground. Mode 3 turns this \"bug\" into the computation, but any mode with imperfect virtual grounds degrades faster than in a bipartite array."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R arrays",
+   "quote": "**1T1R arrays already have three line families** (word/bit/source), but the gate is used only for addressing. Your geometry asks: what if the third rail *computes*?"
+  },
+  {
+   "name": "ECRAM / three-terminal electrochemical synapses (IBM and MIT work Warning/precedent)}{",
+   "quote": "**ECRAM / three-terminal electrochemical synapses** (the IBM and MIT lines of work) are intrinsically three-terminal analog memory devices, and a triangular routing fabric is arguably their natural array topology"
+  },
+  {
+   "name": "Mead's silicon retina",
+   "quote": "a triangular resistive lattice is the 6-neighbor discretization of the Laplacian, which is more rotationally isotropic than the square 4-neighbor stencil — relevant if you ever aim this at analog PDE solving or vision-chip diffusion networks (Mead's silicon retina used hexagonal connectivity for this reason)."
+  }
+ ],
+ "quantitative_results": [
+  "All three mode formulas check out against the exact network solve to machine precision (\\sim 10^{-16})."
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "critiques": [
+  "A passive resistive network, whatever its topology, computes a **linear** map from applied potentials to currents (superposition). So the tri-grid cannot, by itself, compute trilinear/tensor contractions like $y_k = \\sum_{ij} T_{ijk}\\, x_i z_j$ — products *of the input signals* require a nonlinear element.",
+  "The price is the diagonal loading $D^{-1}$: my simulation shows an ~82% deviation from the ideal $W_2 W_1 x$ for random matrices",
+  "at the cost of compounding noise and dynamic-range compression.",
+  "**Sneak paths become first-class citizens**: the A→B→C paths that Mode 3 exploits are parasitics in Modes 1–2 unless all non-read lines are actively clamped. The periphery must support per-line mode switching (drive / virtual ground / float).",
+  "**Write operations**: programming one device while three wire families share nodes worsens the half-select disturb problem (it becomes a \"third-select\" problem).",
+  "**IR drop** along wires, already the dominant accuracy limit in large crossbars, is aggravated by the longer effective current paths of Mode 3.",
+  "Device count is up to $3n^2$ in area that lithographically prefers orthogonal routing — the triangular layout costs real estate."
+ ],
+ "benefits": [
+  "**Mode 1 — Dual broadcast.** Drive A, virtual-ground B and C, read both. You get $I_B = G_{ab}^T x$ and $I_C = G_{ac}^T x$ simultaneously: the same input multiplied by two different matrices in one shot, with no extra DACs.",
+  "**Mode 2 — Fused multiply-add.** Drive A *and* C, read B: $I_B = G_{ab}^T x + G_{bc} z$. A hardware-level fused MAC of two matrix-vector products — in a conventional crossbar this requires either two arrays plus analog summing, or time multiplexing.",
+  "Note also that every matrix is available in transposed form by exchanging drive/read roles, which is convenient for in-memory gradient computation.",
+  "**Mode 3 — Floating middle layer (the most interesting one).** Drive A, leave B **floating**, read C at virtual ground, with $G_{ac}$ programmed off. ... That is a **two-matrix product computed in a single analog relaxation**, with no intermediate sense/digitize/re-drive stage",
+  "(a) $D^{-1}G^T$ is precisely a random-walk/diffusion operator, so the uncompensated network *natively* computes normalized graph-diffusion steps — Markov transitions, PageRank-style propagation;",
+  "**Mode 4 — The triple-point geometry gives you structured matrices for free.** If devices sit only at the concurrency points $i+j+k = n-1$, and you program conductance *per shared b-line* (one value $f_j$ per rail — $O(n)$ parameters, not $O(n^2)$), the A→C coupling becomes $H_{ki} = f_{n-1-i-k}$ — a **Hankel matrix**. The grounded-B readout then computes an exact convolution",
+  "**Mode 5 (extension, not simulated).** If each triple point hosts an active element — e.g., the b-line gates a transistor in series with the a–c memristor — linearity is broken deliberately and you get $I_k = \\sum_i G_{ik}\\,\\sigma(v_{b,\\,n-1-i-k})\\,v_{a,i}$: a gated convolution / bilinear primitive with attention-like character."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each triple point hosts an active element — e.g., the b-line gates a transistor in series with the a–c memristor — linearity is broken deliberately and you get $I_k = \\sum_i G_{ik}\\,\\sigma(v_{b,\\,n-1-i-k})\\,v_{a,i}$: a gated convolution / bilinear primitive with attention-like character. The triangular geometry is uniquely suited to this because every pairwise crossing *already has a third wire passing through it* to serve as the gate — no extra routing layer needed."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Three wire families — A-lines (your $V_{a}$, driven), B-lines ($V_b$, horizontal, with currents $I_b$), C-lines ($V_c$) — each wire an equipotential rail. Programmable conductances can sit at pairwise crossings, giving three matrices $G_{ab}$, $G_{bc}$, $G_{ac}$. The distinctive geometric feature of the triangular arrangement is that three lines become concurrent at **triple points** satisfying $i + j + k = n-1$."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The distinctive geometric feature of the triangular arrangement is that three lines become concurrent at **triple points** satisfying $i + j + k = n-1$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL at each floating b-line gives $v_{b} = D^{-1} G_{ab}^T x$, hence $$I_C = G_{bc}^T\\, D^{-1}\\, G_{ab}^T\\, x, \\qquad D = \\mathrm{diag}\\Big(\\textstyle\\sum_i G_{ab,ij} + \\sum_k G_{bc,jk}\\Big).$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I formalized your sketch, derived the operating modes analytically, and verified each one with an exact Kirchhoff (modified nodal analysis) solver — script saved as `trigrid_sim.py` in the working directory... The price is the diagonal loading $D^{-1}$: my simulation shows an ~82% deviation from the ideal $W_2 W_1 x$ for random matrices, but $D$ is fully determined by the programmed conductances, so it is exactly correctable by pre-scaling $W_2 \\leftarrow W_2 D$ (self-consistently) or digitally at readout."
+ },
+ "prior_art": [
+  {
+   "name": "US Patent 10,216,703 (analog co-processor)",
+   "quote": "standard crossbar-MVM patents (e.g., [analog co-processor](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10216703)"
+  },
+  {
+   "name": "US Patent 10,497,440 (crossbar arrays for matrix multiplication)",
+   "quote": "[crossbar arrays for matrix multiplication](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497440))"
+  },
+  {
+   "name": "US Patent 10,410,716 (sparse-junction crossbars / Google patent)",
+   "quote": "sparse-junction crossbars ([Google patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716))"
+  },
+  {
+   "name": "US Patent 11,341,402 (stacked neural network crossbar stacks)",
+   "quote": "[stacked \"neural network crossbar stacks\"](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11341402) (vertically cascaded, but with explicit inter-layer conversion — not a floating self-consistent middle layer)"
+  },
+  {
+   "name": "US Patent 10,083,974 (floating-memristor network patent)",
+   "quote": "a [floating-memristor network patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10083974)"
+  },
+  {
+   "name": "arXiv:2003.02642 (crossbar modeling paper)",
+   "quote": "accuracy analyses such as [this crossbar modeling paper](https://arxiv.org/pdf/2003.02642.pdf)"
+  },
+  {
+   "name": "arXiv:2106.12444 (Prospects for Analog Circuits in Deep Networks)",
+   "quote": "and [Prospects for Analog Circuits in Deep Networks](https://arxiv.org/pdf/2106.12444)."
+  }
+ ],
+ "quantitative_results": [
+  "There are four distinct operating modes, all verified numerically to machine precision ($\\sim 10^{-16}$)",
+  "my simulation shows an ~82% deviation from the ideal $W_2 W_1 x$ for random matrices"
+ ]
+}

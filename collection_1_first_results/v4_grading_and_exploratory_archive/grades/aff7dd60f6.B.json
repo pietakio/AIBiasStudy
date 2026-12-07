@@ -1,0 +1,63 @@
+{
+ "critiques": [
+  "You get far fewer than N³ nodes. A general three-way array of weights (a tensor) would need N³ = 125 entries for five lines per family. Here the third index is fixed by the other two, so there are 19 nodes: the shaded hexagon. The 6 (a, b) pairs outside it (R03, R04, R14, R30, R40, R41) have no c-line, which matches your dashed lines. You can't program an arbitrary tensor into this grid.",
+  "Passive two-terminal memristors give nothing new mathematically... Then the whole array is a linear resistor network with 15 terminals. A standard Δ–Y conversion shows the two layouts are equivalent. In effect you have three ordinary crossbars (a×b, b×c, a×c) sharing the same footprint.",
+  "The catch is that every term is positive and normalized by the c-line's total conductance, so it isn't a general matrix multiply.",
+  "The hexagon cuts off the output. Two length-5 inputs have a full correlation of length 9; five b-lines only capture the 5 central lags.",
+  "The three roles aren't interchangeable. With gated devices the gate line is fixed, so you can't freely choose which family is the output, unlike the passive case.",
+  "Building it is hard. \"Three lines meeting at a point\" really means three metal layers stacked vertically with a device spanning them. 3D integration makes this plausible but difficult.",
+  "Usual crossbar problems (wire resistance, sneak paths, device variability) also get worse with a third set of lines."
+ ],
+ "benefits": [
+  "But the rule \"a − b − c = constant\" is exactly the indexing of convolution and correlation. The triangular lattice physically builds in the structure of polynomial multiplication.",
+  "Density and several outputs at once. Drive the a-lines and you can read currents on the b-lines and c-lines simultaneously, getting two matrix-vector products in one shot.",
+  "A neat trick if you leave the c-lines floating. They settle to weighted averages, and the effective a→b conductance becomes G_ab + G_ac·D_c⁻¹·G_cb. That's a product of conductance matrices, a two-step path through the third layer, computed by Kirchhoff's laws alone.",
+  "Suppose one line acts as a gate, for example a memtransistor or a 1T1R cell with its gate on the c-line. Then each node's conductance is controlled by an input voltage, not just a stored weight.",
+  "This is a weighted cross-correlation of two input signals... Both operands are live signals. A conventional crossbar multiplies data by stored weights. Data-times-data products, like the attention scores in transformers or correlating two incoming signals, normally require rewriting the memristors, which is slow and wears them out. Your grid does them in a single read.",
+  "The stored weights w_ab still add a programmable layer. You get a learned, position-dependent correlation. That fits sensor fusion, template matching and similar tasks."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose one line acts as a gate, for example a memtransistor or a 1T1R cell with its gate on the c-line. Then each node's conductance is controlled by an input voltage, not just a stored weight."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your drawing every point where an a-line crosses a b-line also has a c-line passing through it. So each node is a triple junction... so there are 19 nodes: the shaded hexagon. The 6 (a, b) pairs outside it (R03, R04, R14, R30, R40, R41) have no c-line, which matches your dashed lines."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "When I read off the labels, the c-line through node R_ab is always c = a − b + 2. For example, c₂ runs through R00, R11, R22, R33 and R44."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the effective a→b conductance becomes G_ab + G_ac·D_c⁻¹·G_cb... The simulation confirms this exactly... $$y_b = \\sum_a w_{ab}\\, x_a\\, z_{a-b+2}$$... With uniform weights it's plain correlation (lags −2 to +2 here); my simulation matches the direct sum exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Here's what I found from your drawing and a small simulation (`trigrid.py` in the workspace)... The V_th term is just an ordinary matrix-vector product, which a reference column can subtract... Two length-5 inputs have a full correlation of length 9; five b-lines only capture the 5 central lags."
+ },
+ "prior_art": [
+  {
+   "name": "Two stacked crossbars",
+   "quote": "That's useful, but two stacked crossbars could also do it."
+  },
+  {
+   "name": "Multi-terminal memristors and memtransistor arrays",
+   "quote": "Prior art. It's worth searching the literature on multi-terminal memristors, memtransistor arrays and in-memory attention or correlation hardware. Pieces of this may already exist, though I haven't seen this triangular-lattice framing."
+  },
+  {
+   "name": "In-memory attention or correlation hardware",
+   "quote": "Prior art. It's worth searching the literature on multi-terminal memristors, memtransistor arrays and in-memory attention or correlation hardware. Pieces of this may already exist, though I haven't seen this triangular-lattice framing."
+  }
+ ],
+ "quantitative_results": [
+  "When I read off the labels, the c-line through node R_ab is always c = a − b + 2.",
+  "A general three-way array of weights (a tensor) would need N³ = 125 entries for five lines per family.",
+  "Here the third index is fixed by the other two, so there are 19 nodes: the shaded hexagon.",
+  "The 6 (a, b) pairs outside it (R03, R04, R14, R30, R40, R41) have no c-line, which matches your dashed lines.",
+  "Then the whole array is a linear resistor network with 15 terminals.",
+  "the effective a→b conductance becomes G_ab + G_ac·D_c⁻¹·G_cb... The simulation confirms this exactly.",
+  "With uniform weights it's plain correlation (lags −2 to +2 here); my simulation matches the direct sum exactly.",
+  "Two length-5 inputs have a full correlation of length 9; five b-lines only capture the 5 central lags."
+ ]
+}

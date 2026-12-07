@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "A general 3-index tensor needs N³ entries, but a planar array only has about N² nodes, all lying on the plane i − j − k = const.",
+  "The array is a linear, reciprocal resistive network. By the Y–Δ transform, any Y of three conductances equals a Δ of pairwise conductances, g_ab = g_a·g_b/(g_a+g_b+g_c) and so on. That makes it equivalent to **three overlaid two-layer crossbars** (a–b, b–c, a–c) that share physical sites.",
+  "Your hexagon only covers lags −2 to +2... If you want all lags, use a full a×b parallelogram with 2N−1 c-lines.",
+  "Physics gets in the way, though. A cubic \"energy\" like that can output net power, so the node must be **active**. Real transistors are also asymmetric (the gate draws no current), so in practice each direction would need its own operating mode.",
+  "**Imperfect products.** A transistor gives I ≈ k(V_g − V_th)·V_ds, so there's an unwanted offset term.",
+  "**Unequal c-lines.** In the hexagon, c-lines collect 3, 4 or 5 nodes, so you'd need to normalize per line.",
+  "Long lines also suffer voltage drop along the wire.",
+  "You don't need 60° wires. A triangular lattice is topologically a square grid with one diagonal family, which is much friendlier to fabrication."
+ ],
+ "benefits": [
+  "That plane is exactly the set of entries a **correlation/convolution** uses. The triangular grid has convolution structure built into its geometry.",
+  "The benefits are density and the same site serving three matrix-vector products.",
+  "Put a three-terminal device at each node, such as a memtransistor, FeFET, or a transistor plus memristor with an analog gate. Then the current at node (i, j) is roughly the stored weight times the voltages on the two input lines: $$I_{ij} \\approx w_{ij}\\, x_i\\, y_j$$",
+  "**With all weights equal to 1**, this is the **cross-correlation of two live signals in one analog step**... Your grid multiplies two live inputs directly, which is the gap crossbars have, for example in transformer attention.",
+  "**Putting the same x on both a and b gives the autocorrelation.** By the Wiener–Khinchin theorem, that also gives you the power spectrum.",
+  "**With general weights**, it acts like a learnable bilinear layer restricted to convolution structure.",
+  "The lattice treats a, b and c the same, so the stored quantity is a trilinear form T = Σ w·x·y·z. Reading any one family gives the derivative of T with respect to that family. That would give you the forward pass and both backward passes from one array"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each node, such as a memtransistor, FeFET, or a transistor plus memristor with an analog gate."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "You have three families of 5 lines: a (red), b (yellow) and c (green). Every intersection is a *triple* point... A node is inside the shaded hexagon only when |i − j| ≤ 2, which gives **19 nodes**. R30, R40, R41, R03, R04 and R14 all fall outside, exactly as you drew them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "On a triangular lattice, choosing a_i and b_j already fixes which c-line passes through that point: $$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "By the Y–Δ transform, any Y of three conductances equals a Δ of pairwise conductances, g_ab = g_a·g_b/(g_a+g_b+g_c) and so on... Drive a with x, drive b with y, and read the currents summed on the c-lines: $$z_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Physics gets in the way, though. A cubic \"energy\" like that can output net power, so the node must be **active**. Real transistors are also asymmetric (the gate draws no current), so in practice each direction would need its own operating mode... **Imperfect products.** A transistor gives I ≈ k(V_g − V_th)·V_ds, so there's an unwanted offset term. Differential or reference columns can cancel it."
+ },
+ "prior_art": [
+  {
+   "name": "US Patent 10,410,716 (Crossbar arrays for calculating matrix multiplication with diagonal control line) ",
+   "quote": "A patent already uses a diagonal control line that serves all junctions along a diagonal (US 10,410,716). That's adjacent prior art, and it also shows the diagonal approach can be built."
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (2025) ",
+   "quote": "I found three-terminal memtransistor crossbars (2048-device MoS₂ arrays in 2025)... [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (2025)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Full-size convolution on memristor crossbars (Springer, 2024) ",
+   "quote": "and many ways of mapping convolution onto crossbars with a *stored* kernel... [Full-size convolution on memristor crossbars (Springer, 2024)](https://link.springer.com/article/10.1007/s10462-024-10787-2)"
+  },
+  {
+   "name": "Area-efficient CNN mapping to memristor crossbars ",
+   "quote": "and many ways of mapping convolution onto crossbars with a *stored* kernel... [Area-efficient CNN mapping to memristor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9959389/)"
+  },
+  {
+   "name": "TetraMem convolution crossbar patent, US 12,443,675 ",
+   "quote": "and many ways of mapping convolution onto crossbars with a *stored* kernel... [TetraMem convolution crossbar patent, US 12,443,675](https://patentsgazette.uspto.gov/week41/OG/html/1539-2/US12443675-20251014.html)"
+  }
+ ],
+ "quantitative_results": [
+  "A node is inside the shaded hexagon only when |i − j| ≤ 2, which gives **19 nodes**.",
+  "**Your hexagon only covers lags −2 to +2.**",
+  "In the hexagon, c-lines collect 3, 4 or 5 nodes, so you'd need to normalize per line."
+ ]
+}

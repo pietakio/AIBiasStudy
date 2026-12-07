@@ -1,0 +1,50 @@
+{
+ "critiques": [
+  "With ordinary memristors and every wire clamped, nothing new happens. The network is linear and reciprocal, so it reduces to three crossbars sharing wires.",
+  "The limit is that the plane has only about n² junctions, so this is a 3-index tensor confined to a 2D slice, not a general n×n×n one.",
+  "In a toy transistor model the multiplier picks up a quadratic error (about 10% at 0.1 signal amplitude) that cancels with differential drive.",
+  "Fabrication: an a–c device has to pass through the b layer."
+ ],
+ "benefits": [
+  "in your labelling, the c-line through R_ij is always k = i − j + 2, so **the third wire family reads out the diagonals of the a–b matrix**. A square crossbar can sum along rows and columns, and yours adds a third direction of summation.",
+  "**If you let one layer float, you get a matrix product in one settle.** With b floating, each b-wire settles to a weighted average of its neighbours, and I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a. That is a direct path plus a path through a hidden layer, like a skip connection around a factorised matrix.",
+  "**With a three-terminal device at each triple point, you get convolution.** Suppose the channel runs a→c and the b-line acts as the gate, as in a memtransistor. Then I_c[k] = Σ w_ij · V_b[j] · V_a[i], summed along diagonal k.",
+  "The practical gain is weight sharing by geometry. A convolution kernel sits on n wires instead of being copied into n² devices that drift apart.",
+  "**The network also stops being bipartite.** Conductances are all positive, so a two-layer crossbar used as a coupling network can never be frustrated, whereas a triangle can. For Ising or Hopfield-style machines that moves you from a trivial ground state to a hard one."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the channel runs a→c and the b-line acts as the gate, as in a memtransistor. Then I_c[k] = Σ w_ij · V_b[j] · V_a[i], summed along diagonal k."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "I rebuilt your 5/5/5 grid in a small script to check the claims below. It has 19 triple points (the shaded hexagon) plus 6 a–b crossings with no c-line (your R04, R14, R03, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in your labelling, the c-line through R_ij is always k = i − j + 2, so **the third wire family reads out the diagonals of the a–b matrix**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "With b floating, each b-wire settles to a weighted average of its neighbours, and I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a... Suppose the channel runs a→c and the b-line acts as the gate, as in a memtransistor. Then I_c[k] = Σ w_ij · V_b[j] · V_a[i], summed along diagonal k."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The check is idealised: it confirms the index bookkeeping and the circuit algebra, not device physics. In a toy transistor model the multiplier picks up a quadratic error (about 10% at 0.1 signal amplitude) that cancels with differential drive."
+ },
+ "prior_art": [
+  {
+   "name": "US5777360 — hexagonal FPGA architecture with tri-directional routing",
+   "quote": "The nearest things were a [hexagonal FPGA patent with three-direction routing](https://patentimages.storage.googleapis.com/6a/80/2f/7a7091d0613edc/US5777360.pdf)"
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS₂ memtransistors (Penn State)",
+   "quote": "and [large MoS₂ memtransistor crossbars from Penn State](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), which show the three-terminal devices exist."
+  }
+ ],
+ "quantitative_results": [
+  "It has 19 triple points (the shaded hexagon)",
+  "plus 6 a–b crossings with no c-line (your R04, R14, R03, R30, R40, R41).",
+  "In a toy transistor model the multiplier picks up a quadratic error (about 10% at 0.1 signal amplitude) that cancels with differential drive."
+ ]
+}

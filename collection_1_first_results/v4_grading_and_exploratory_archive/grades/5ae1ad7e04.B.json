@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "Memristors are 2-terminal so they can't do this alone, but ECRAM/floating-gate/ionic-transistor devices could.",
+  "Mode C's magic (division) comes from floating nodes, which also makes it sensitive to wire resistance and device nonlinearity — the normalization is exact only for ideal ohmic devices.",
+  "*Programming* gets harder: the standard V/2 write-disturb scheme must generalize to three families, and a–c devices see voltage during a–b writes. There's a real puzzle in designing the write protocol (maybe a V/3 scheme — I'd want to check disturb margins).",
+  "Physically, three wire layers at 120° is unusual for CMOS back-end (Manhattan routing), though 3D crossbar stacking research gets close in spirit."
+ ],
+ "benefits": [
+  "Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const... Your grid's geometry physically hardwires the convolution theorem.",
+  "Mode A — drive layer a, hold b and c at virtual ground. You get two matrix–vector products from one input simultaneously: I_b = G_ab·V_a and I_c = G_ac·V_a. Nice (free broadcast/fan-out)",
+  "Mode B — drive a and c, read b. Currents superpose: **I_b = G_ab·V_a + G_cb·V_c.** One shot gives you y = Mx + Nz. That's: built-in bias terms (affine maps, y = Wx + b), signed weights without differential pairs (use c as the \"negative\" input rail), residual connections, and complex matrix multiply (real/imag split across a and c).",
+  "Mode C — drive a and c, let b *float*... A **self-normalizing weighted average** — the circuit does *division* for free, which a 2-layer crossbar fundamentally cannot. That's Nadaraya–Watson kernel regression / attention-style readout in one passive step: program G_ab with similarity(query, key), drive values on a, read the normalized attention output on b. And the c-layer becomes a *prior*",
+  "Mode D — merge the wires at triple points (no devices, shared nodes). Now it's a resistive triangular mesh: the \"sneak paths\" that plague crossbars *become the computation*. You get a graph-Laplacian solve — inject currents, read V = L⁺I — i.e., one-shot Poisson/PDE solving on a nicely isotropic lattice.",
+  "Mode E — put three-terminal devices at the triple points. Then the current into c_k depends on products of a and b signals, and because triple points obey i+j+k = const, you natively compute z_k = Σ_{i+j=N−k} T_ijk·x_i·y_j — **tensor contraction and convolution/correlation, laid out by pure geometry**. Memristors are 2-terminal so they can't do this alone, but ECRAM/floating-gate/ionic-transistor devices could."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Mode E — put three-terminal devices at the triple points. Then the current into c_k depends on products of a and b signals, and because triple points obey i+j+k = const, you natively compute z_k = Σ_{i+j=N−k} T_ijk·x_i·y_j — **tensor contraction and convolution/correlation, laid out by pure geometry**. Memristors are 2-terminal so they can't do this alone, but ECRAM/floating-gate/ionic-transistor devices could."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Pick unit normals for your three line families; at 120° spacing they satisfy **n_a + n_b + n_c = 0**... **Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const.** Only ~N² of the N³ possible triples ever meet."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Write line *a_i* as n_a·r = i, etc. Then any point lying on both *a_i* and *b_j* automatically has n_c·r = −(i+j). So: **Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const.**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL at floating line b_j gives $$V_{b_j} = \\frac{\\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k}}{\\sum_i G^{ab}_{ij} + \\sum_k G^{cb}_{kj}}$$ ... Let me verify Modes B and C with a real nodal-analysis simulation (no formula shortcuts — full Kirchhoff solve)... All three claims verified to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**The results, in one place** (all verified by full circuit solve, errors ~10⁻¹⁶)... with no data nearby, the output gracefully relaxes to the c-layer's prior... Mode C's magic (division) comes from floating nodes, which also makes it sensitive to wire resistance and device nonlinearity... the standard V/2 write-disturb scheme must generalize to three families, and a–c devices see voltage during a–b writes."
+ },
+ "prior_art": [
+  {
+   "name": "3D crossbar stacking",
+   "quote": "Physically, three wire layers at 120° is unusual for CMOS back-end (Manhattan routing), though 3D crossbar stacking research gets close in spirit."
+  },
+  {
+   "name": "Analog crossbar inversion with op-amp feedback loops",
+   "quote": "One nugget from a quick mental literature check: people have done analog *inversion* with crossbars, but those use op-amp feedback loops — your Mode C gets a restricted form of it *passively*, which I haven't seen framed this way."
+  }
+ ],
+ "quantitative_results": [
+  "Only ~N² of the N³ possible triples ever meet.",
+  "All three claims verified to machine precision... (all verified by full circuit solve, errors ~10⁻¹⁶)",
+  "I verified that too — a device at each triple point reproduces `np.convolve` exactly."
+ ]
+}

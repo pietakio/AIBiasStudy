@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "Three wire families in a plane meet at only about N² triple points, not N³, so the array is not a general rank-3 tensor.",
+  "Clamped, two-terminal: any linear resistive network gives I = Y·V, so the outputs stay linear in the voltages. The b–c devices carry no current.",
+  "Floating b layer: the composition needs no intermediate amplifiers, but each V_b is a weighted average of its neighbours. It is therefore passive and attenuating, with no gain.",
+  "Stacking: in a vertical stack the middle wire shields a from c, so you get only a–b and b–c devices. Independent a–c devices need the families offset so that crossings are pairwise (a kagome layout).",
+  "Stray crossings: a and c wires also cross outside the hexagon and must be left open or accounted for.",
+  "Multiplication quality: the gated product is only linear for small drain bias, and conductance cannot go negative, so signed V_c needs differential pairs.",
+  "Edges: the correlation is truncated at the boundary; circular convolution would need wrap-around wiring, which is not planar."
+ ],
+ "benefits": [
+  "the tri-grid does not compute anything new with ordinary two-terminal memristors, but it does with a three-terminal (gated) device at each node, where it becomes a programmable correlator/convolver.",
+  "In your sketch, the wire c_k passes through exactly the sites with **k = i − j + 2**, so the third family is wired to the diagonals of the (a, b) matrix. ... Equivalently, I_b = M(V_c)·V_a with M = g ∘ Toeplitz(V_c), a stored matrix whose diagonals are rescaled in real time by the c lines.",
+  "With uniform g it is the cross-correlation of V_a and V_c, and mirroring the c indexing gives convolution (polynomial multiplication).",
+  "Two-terminal devices, b layer floating | I_c = (G_ac + G_ab D⁻¹ G_bc)ᵀ V_a, with D the total conductance on each b wire | Partly: two matrices composed in one pass"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the tri-grid does not compute anything new with ordinary two-terminal memristors, but it does with a three-terminal (gated) device at each node, where it becomes a programmable correlator/convolver."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "For your 5+5+5 layout this gives 19 triple points, (3N² + 1)/4 in general for odd N. Six a–b crossings have no c wire: R03, R04, R14, R30, R40, R41."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your sketch, the wire c_k passes through exactly the sites with **k = i − j + 2**, so the third family is wired to the diagonals of the (a, b) matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_ac + G_ab D⁻¹ G_bc)ᵀ V_a, with D the total conductance on each b wire ... I_b[j] = Σᵢ g_ij V_a[i] V_c[i − j + 2] ... I confirmed all three by nodal analysis on your geometry with random conductances."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Stacking: in a vertical stack the middle wire shields a from c, so you get only a–b and b–c devices. Independent a–c devices need the families offset so that crossings are pairwise (a kagome layout). ... Multiplication quality: the gated product is only linear for small drain bias, and conductance cannot go negative, so signed V_c needs differential pairs."
+ },
+ "prior_art": [
+  {
+   "name": "HP Patent US 7763978 (Wu, Williams, Snider et al., 2007)",
+   "quote": "An HP patent filed in 2007 (Wu, Williams, Snider et al.) describes a three-layer nanowire crossbar at about 60° with a junction \"at an intersection of three overlaying nanowires\", aimed at memory: [US 7763978](https://patents.google.com/patent/US7763978)."
+  },
+  {
+   "name": "Three-terminal memtransistor crossbars (Nature Communications 2025, PMC12569200)",
+   "quote": "Devices: three-terminal memtransistor crossbars with a gate bias applied during operation exist, used for vector-matrix multiplication: [Nature Communications 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)."
+  }
+ ],
+ "quantitative_results": [
+  "In your sketch, the wire c_k passes through exactly the sites with **k = i − j + 2**",
+  "For your 5+5+5 layout this gives 19 triple points, (3N² + 1)/4 in general for odd N.",
+  "Six a–b crossings have no c wire: R03, R04, R14, R30, R40, R41.",
+  "No: equivalent to one 5×10 crossbar",
+  "I confirmed all three by nodal analysis on your geometry with random conductances."
+ ]
+}

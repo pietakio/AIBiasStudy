@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "So the grid doesn't hold a full 3-way table of 5×5×5 = 125 values. It holds a flat slice of one, where the third index runs along the **diagonals** of the (i, j) grid.",
+  "With ordinary two-terminal memristors, the tri-grid can't do anything a normal crossbar can't... **Superposition holds.** Output currents are a fixed linear function of the line voltages, so you can never get a product of two input signals (checked numerically).",
+  "**Analog multiplication is imperfect.** Gate response is nonlinear and has a threshold offset.",
+  "**Limited capacity.** About N² devices can never store a full N³ tensor. Three-way products with full freedom would need real 3D stacking.",
+  "**Fabrication.** You'd need three metal layers meeting at each device, and longer wires mean more IR drop."
+ ],
+ "benefits": [
+  "Suppose each triple point is a **three-terminal device**, like a memtransistor: - the green line *c_k* is the gate, - the channel connects red *a_i* to yellow *b_j*, - the stored, programmable weight is *w_ij*. Then I ≈ w_ij · z_k · x_i.",
+  "In words: a stored matrix, multiplied entry by entry with a **Toeplitz matrix built on the fly from a second input**, then applied to the first input.",
+  "W = all ones | **cross-correlation of x and z**, both live inputs (matches `numpy.correlate`)... Normal crossbars do convolution only with a kernel stored in the devices, and rewriting memristors is slow and wears them out. Here **both operands are live voltages**, and the relative-offset (Toeplitz) structure comes from the geometry for free.",
+  "**Generalization:** the third wire family doesn't have to be straight. Its routing defines the index rule k = f(i, j). Wrap-around wiring gives f = (i − j) mod N, i.e. circular convolution. Other routings would give other \"group convolutions\".",
+  "If you leave one family (say the green lines) unconnected, those lines act as hidden internal nodes. The red–yellow response becomes a Schur complement (Kron reduction)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point is a **three-terminal device**, like a memtransistor: - the green line *c_k* is the gate, - the channel connects red *a_i* to yellow *b_j*, - the stored, programmable weight is *w_ij*."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon has exactly **19 triple points**. The six corners you labelled outside it (R03, R04, R14, R30, R40, R41) are exactly the red–yellow crossings that no green line reaches."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your geometry, the green line through the crossing of red line *a_i* and yellow line *b_j* is always $$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$y_j = \\sum_i w_{ij}\\, x_i\\, z_{i-j+2} \\quad\\Longleftrightarrow\\quad \\mathbf y = \\big(W \\circ \\mathrm{Toeplitz}(\\mathbf z)\\big)^{\\!T}\\mathbf x$$ ... Simulation and closed form agree."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**Analog multiplication is imperfect.** Gate response is nonlinear and has a threshold offset. A robust option is time encoding: z_k sets how long the gate pulse lasts and the output charge is collected, so the transistor only has to act as a clean on/off switch."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars (Rahimifard et al., 2022 / NSF PAR 10350571 & 10538088)}{\"quote\":\"Dual-gated MoS₂ memtransistor crossbars that multiply two live inputs exist ([Rahimifard et al., Frontiers in Electronic Materials 2022](https://www.frontiersin.org/articles/10.3389/femat.2022.950487); [NSF PAR copy](https://par.nsf.gov/servlets/purl/10350571)), including for attention scores ([NSF PAR](https://par.nsf.gov/servlets/purl/10538088)).\"}",
+   "quote": "Dual-gated MoS₂ memtransistor crossbars that multiply two live inputs exist ([Rahimifard et al., Frontiers in Electronic Materials 2022](https://www.frontiersin.org/articles/10.3389/femat.2022.950487); [NSF PAR copy](https://par.nsf.gov/servlets/purl/10350571)), including for attention scores ([NSF PAR](https://par.nsf.gov/servlets/purl/10538088))."
+  },
+  {
+   "name": "Standard 1T1R arrays",
+   "quote": "Standard 1T1R arrays also have three wires per cell. In all of those, though, the cells are still addressed by two indices."
+  },
+  {
+   "name": "US Patent 11,604,977 (USPTO 11604977)}{\"quote\":\"I found no prior work using a third line family at a third angle to give diagonal/Toeplitz addressing ([search results](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11604977) only turned up an unrelated patent with a diagonal control line).\"}",
+   "quote": "I found no prior work using a third line family at a third angle to give diagonal/Toeplitz addressing ([search results](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11604977) only turned up an unrelated patent with a diagonal control line)."
+  },
+  {
+   "name": "Resistor-network Schur complement / Kron reduction and Y-Δ transform",
+   "quote": "If you leave one family (say the green lines) unconnected, those lines act as hidden internal nodes. The red–yellow response becomes a Schur complement (Kron reduction). It's a cute effect, but still linear and symmetric, and well known from resistor-network theory."
+  }
+ ],
+ "quantitative_results": [
+  "Your shaded hexagon has exactly **19 triple points**.",
+  "The six corners you labelled outside it (R03, R04, R14, R30, R40, R41) are exactly the red–yellow crossings that no green line reaches.",
+  "So the grid doesn't hold a full 3-way table of 5×5×5 = 125 values.",
+  "If all 15 lines are held at fixed voltages, the device is just **three ordinary crossbars stacked on top of each other**: G_ab, G_bc and G_ac. In your hexagon, G_ab is banded (|i−j| ≤ 2).",
+  "Output currents are a fixed linear function of the line voltages, so you can never get a product of two input signals (checked numerically).",
+  "Simulation and closed form agree... W = all ones | **cross-correlation of x and z**, both live inputs (matches `numpy.correlate`)"
+ ]
+}

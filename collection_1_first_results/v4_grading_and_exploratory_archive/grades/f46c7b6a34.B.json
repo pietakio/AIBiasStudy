@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "**19 triple points, not 125.** The 5×5 a–b crossings give 25 sites, and the five c-wires thread 19 of them. The other six (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "**It cannot hold an arbitrary 3-index tensor.** A flat tri-grid has about N² sites, so it stores a tensor confined to the slice i − j − k = const.",
+  "It is still a linear network, so there is no tensor product",
+  "**The catch.** The transfer matrix is non-negative with rows summing to 1, so outputs are weighted averages of inputs (random-walk hitting probabilities). Signed weights still need differential pairs.",
+  "The patch only returns the central 5 of the 9 convolution terms. Getting all of them needs 2N−1 wires in one family.",
+  "The multiplicative assumption is an idealisation, though; real gated devices are only roughly bilinear over a limited range."
+ ],
+ "benefits": [
+  "**Float the middle layer.** Drive A, ground C, let B float, and the C currents are −(G_ca + G_bcᵀ D_b⁻¹ G_abᵀ)·V_a. That is a direct path plus a normalised two-hop path in one settle, like a linear skip connection.",
+  "**Float two layers.** The floating wires now connect to each other, so the network passively solves a coupled linear system.",
+  "Suppose the c-wire gates the a–b conductance, so I ≈ g·V_c·(V_a − V_b). Now the node multiplies, and the geometry becomes the math:",
+  "**Read on B:** I_j = Σ_i g_ij · a_i · c_(i−j+2), a weighted cross-correlation of the a and c vectors.",
+  "**Read on A:** with uniform g, you get the convolution of b and c, which is polynomial multiplication. In the simulation, (1+2x)·(x²+3x³) came out as the coefficients 1, 5, 6 directly.",
+  "**Another view:** each c-wire scales one diagonal of the a→b matrix, so the matrix is reprogrammed live by a third signal."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a–b conductance, so I ≈ g·V_c·(V_a − V_b). Now the node multiplies, and the geometry becomes the math:"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "**19 triple points, not 125.** The 5×5 a–b crossings give 25 sites, and the five c-wires thread 19 of them. The other six (your R30, R40, R41, R03, R04, R14) are a–b only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels, node R_ij sits on wire a_i, wire b_j and wire c_k with **k = i − j + 2**. Vc2 runs through R00, R11, R22, R33, R44, and Vc0 through R02, R13, R24."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive A, ground C, let B float, and the C currents are −(G_ca + G_bcᵀ D_b⁻¹ G_abᵀ)·V_a. ... Suppose the c-wire gates the a–b conductance, so I ≈ g·V_c·(V_a − V_b). ... I_j = Σ_i g_ij · a_i · c_(i−j+2) ... In the simulation, (1+2x)·(x²+3x³) came out as the coefficients 1, 5, 6 directly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All the numbered claims above were checked numerically on your exact 5+5+5 layout; the script is `trigrid.py` in the working folder. ... The patch only returns the central 5 of the 9 convolution terms. Getting all of them needs 2N−1 wires in one family. ... The multiplicative assumption is an idealisation, though; real gated devices are only roughly bilinear over a limited range."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbar array (Hersam/Sangwan group, US Patent 12183811) Also: [Dual-gated memtransistor crossbar array (patent)](https://patents.justia.com/patent/12183811) ",
+   "quote": "**Gated crossbars exist.** The Hersam/Sangwan group builds dual-gated MoS₂ memtransistor crossbars and uses the gate for in-device multiplication."
+  },
+  {
+   "name": "Higher order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars",
+   "quote": "[Higher order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars](https://www.frontiersin.org/articles/10.3389/femat.2022.950487)"
+  },
+  {
+   "name": "Monolithic 3D ReRAM Crossbar for Multi-Channel Convolution (arXiv:2004.00243) Also: [Efficient Implementation of Multi-Channel Convolution in Monolithic 3D ReRAM Crossbar](https://arxiv.org/pdf/2004.00243) ",
+   "quote": "**Stacked crossbars exist.** 3D ReRAM stacks with shared electrodes have been used for convolution."
+  },
+  {
+   "name": "INCA: 3D RRAM crossbar for convolution without unrolling",
+   "quote": "[INCA: 3D RRAM crossbar for convolution without unrolling](https://par.nsf.gov/servlets/purl/10440246)"
+  }
+ ],
+ "quantitative_results": [
+  "node R_ij sits on wire a_i, wire b_j and wire c_k with **k = i − j + 2**. Vc2 runs through R00, R11, R22, R33, R44, and Vc0 through R02, R13, R24.",
+  "**19 triple points, not 125.** The 5×5 a–b crossings give 25 sites, and the five c-wires thread 19 of them. The other six (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "A flat tri-grid has about N² sites",
+  "The transfer matrix is non-negative with rows summing to 1",
+  "In the simulation, (1+2x)·(x²+3x³) came out as the coefficients 1, 5, 6 directly.",
+  "The patch only returns the central 5 of the 9 convolution terms. Getting all of them needs 2N−1 wires in one family.",
+  "All the numbered claims above were checked numerically on your exact 5+5+5 layout; the script is `trigrid.py` in the working folder."
+ ]
+}

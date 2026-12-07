@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "No passive trilinear product. The tempting dream — three input vectors $a_i, b_j, c_k$ contracting against a 3-tensor $T_{ijk}$ — is impossible with passive resistive elements, full stop. Superposition forces $I = \\Lambda V$: linear in the voltages, always.",
+  "Reciprocity: $\\Lambda$ is symmetric. The map $a\\!\\to\\!b$ and $b\\!\\to\\!a$ are transposes of each other. A crossbar driven on rows escapes this constraint in practice; your tri-grid's richer connectivity binds the blocks together.",
+  "Not every matrix is reachable. This is a beautiful piece of math that applies directly to your drawing: for planar resistor networks with boundary terminals in circular order (exactly your figure), the realizable response matrices are fully characterized (Curtis–Ingerman–Morrow; Colin de Verdière, 1990s) — they must satisfy sign conditions on all \"circular minors\" (a total-positivity-like structure).",
+  "Attenuation. Signals crossing a deep resistive bulk decay roughly exponentially with distance (you can see it in the Schur matrix my sim printed — entries fall off by ~100× across the array). This caps useful depth at modest sizes, or demands careful conductance scaling.",
+  "Practical pain: write isolation. The crossbar's great virtue is that half-select voltage schemes let you program one device at a time. In a connected triangular mesh, sneak paths are everywhere — they're the computational feature in read mode, but they make selective writing genuinely hard."
+ ],
+ "benefits": [
+  "Mode 1 — fused dual MVM (nice, but incremental). Drive $V_a$ and $V_c$, hold the $b$-lines at virtual ground, read $I_b$: $$I_b = \\Lambda_{ba} V_a + \\Lambda_{bc} V_c$$ Two matrix-vector products with different matrices, summed by Kirchhoff's law in one shot, with shared wiring.",
+  "Mode 2 — the floating third family. This is the genuinely new thing. Drive $a$, ground $b$, and leave the c-lines floating. The floating lines must satisfy $I_c = 0$, which forces $V_c = -\\Lambda_{cc}^{-1}\\Lambda_{ca}V_a$, so the measured output becomes: $$I_b = \\left[\\Lambda_{ba} - \\Lambda_{bc}\\,\\Lambda_{cc}^{-1}\\,\\Lambda_{ca}\\right] V_a$$ That's a Schur complement — there is a matrix inversion inside, performed by passive physics in one settling time, no amplifiers, no iteration.",
+  "It's exact Gaussian inference. Marginalizing variables out of a Gaussian graphical model is a Schur complement of the precision matrix. Floating a line = marginalizing that variable; grounding it = conditioning it to zero. Your tri-grid is a physical Gaussian belief-propagation engine where the choice of which lines to float/ground/drive selects the inference query — at runtime, with no reprogramming.",
+  "Mode 3 — the connected interior makes it a PDE solver. Because your triangular mesh (unlike a crossbar) has a true 2-D resistive bulk, driving two sides and floating the third makes every floating node settle to the harmonic extension of the boundary data — the lattice physically solves the Laplace/Poisson equation (left panel of the figure). With memristive, programmable edge conductances, you get a Laplace solver with a programmable spatially-varying coefficient field — i.e., $\\nabla\\!\\cdot\\!(\\sigma(x)\\nabla u) = 0$ with reconfigurable $\\sigma$.",
+  "A crossbar has no natural \"third port\" for the nudge; your geometry provides it with full symmetry, and the roles (input / output / teacher) can rotate among $a$, $b$, $c$ cyclically."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "The tempting dream — three input vectors $a_i, b_j, c_k$ contracting against a 3-tensor $T_{ijk}$ — is impossible with passive resistive elements, full stop. Superposition forces $I = \\Lambda V$: linear in the voltages, always. (The escape hatch: use the memristor states as the third input — program one vector into the conductances, drive the other two."
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "three families of lines — $V_{a0..4}$ entering from the top-left (pink), $V_{b0..4}$ exiting right (yellow, with read currents $I_{b}$), $V_{c0..4}$ entering from bottom-left (green) — meeting in a triangular resistive lattice whose edges are the devices $R_{ij}$. So instead of a crossbar's bipartite \"rows × columns\" structure, you have a three-sided network with a connected 2-D interior."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Your tri-grid's $\\Lambda$ has a natural 3×3 block structure over the terminal families"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The floating lines must satisfy $I_c = 0$, which forces $V_c = -\\Lambda_{cc}^{-1}\\Lambda_{ca}V_a$, so the measured output becomes: $$I_b = \\left[\\Lambda_{ba} - \\Lambda_{bc}\\,\\Lambda_{cc}^{-1}\\,\\Lambda_{ca}\\right] V_a$$ ... I built your tri-grid in simulation (`tri_grid_sim.py`, figure saved as `tri_grid_modes.png`) and verified everything below to machine precision (~1e-16)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I built your tri-grid in simulation (`tri_grid_sim.py`, figure saved as `tri_grid_modes.png`) and verified everything below to machine precision (~1e-16). ... Signals crossing a deep resistive bulk decay roughly exponentially with distance (you can see it in the Schur matrix my sim printed — entries fall off by ~100× across the array). ... In a connected triangular mesh, sneak paths are everywhere — they're the computational feature in read mode, but they make selective writing genuinely hard."
+ },
+ "prior_art": [
+  {
+   "name": "Sun et al., PNAS 2019 (op-amp feedback crossbar matrix inversion)",
+   "quote": "Known circuits that invert matrices in one step (e.g. Sun et al., PNAS 2019) need op-amp feedback loops around a crossbar; here the inversion is free, by construction."
+  },
+  {
+   "name": "Curtis–Ingerman–Morrow and Colin de Verdière, 1990s (planar resistor network response matrix characterization)",
+   "quote": "for planar resistor networks with boundary terminals in circular order (exactly your figure), the realizable response matrices are fully characterized (Curtis–Ingerman–Morrow; Colin de Verdière, 1990s) — they must satisfy sign conditions on all \"circular minors\" (a total-positivity-like structure)."
+  },
+  {
+   "name": "Kendall et al. 2020 (Equilibrium Propagation in resistive networks)",
+   "quote": "That's a natural substrate for equilibrium-propagation-style learning (Kendall et al. 2020 showed resistive networks can be trained by physics alone)"
+  }
+ ],
+ "quantitative_results": [
+  "I built your tri-grid in simulation (`tri_grid_sim.py`, figure saved as `tri_grid_modes.png`) and verified everything below to machine precision (~1e-16).",
+  "Signals crossing a deep resistive bulk decay roughly exponentially with distance (you can see it in the Schur matrix my sim printed — entries fall off by ~100× across the array)."
+ ]
+}

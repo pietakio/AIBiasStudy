@@ -1,0 +1,45 @@
+{
+ "critiques": [
+  "A network of passive resistive devices computes **linear** maps, no matter how it's wired — Kirchhoff + Ohm can't escape linearity. So the tri-grid doesn't compute a new *class* of functions that a sufficiently large ordinary crossbar couldn't.",
+  "**Tensor ops don't come free.** The tantalizing idea \"three indices → compute with rank-3 tensors $T_{ijk}x_i z_k$\" needs a device whose response *multiplies two signals* — passive resistors can't, so that needs nonlinear/active cells",
+  "**Sneak paths get worse**, not better — three line families means more closed loops for parasitic currents, so selector devices become even more important."
+ ],
+ "benefits": [
+  "Two matrix-vector products **summed in the wire for free** — affine maps $Ax + b$ (hold the c-lines at fixed bias voltages!)",
+  "or duplex operation: read outputs on b *and* on c simultaneously, applying two different matrices to the same input without duplicating your DACs. You also get transpose access in three directions instead of two, which matters for backprop-style dataflow.",
+  "So a \"weight\" becomes a *triple of ordinary positive conductances*, and a circulant 3×3 cell acts on a three-phase-encoded signal exactly like multiplication by a complex number — same trick that makes three-phase AC power encode a rotating phasor. Negative and complex weights **without differential column pairs**: 3 devices per complex weight instead of the standard 4.",
+  "it becomes a one-step **implicit solver**. You drive the boundary, and the interior physically relaxes to the solution of $L\\mathbf{v} = \\mathbf{b}$, where $L$ is the Laplacian of a triangular mesh. And triangular meshes are *better* than square ones for this: the 6-neighbor stencil is more isotropic, so you'd get a nicer analog PDE solver (heat flow, electrostatics, image smoothing) than the classic square resistive grid.",
+  "With three terminals per cell neighborhood, you can dedicate a↔b to inference while the c-lines deliver programming pulses — outer-product weight updates (the core of gradient descent!) applied *while the dataflow keeps running*."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "needs a device whose response *multiplies two signals* — passive resistors can't, so that needs nonlinear/active cells (though memristive state dynamics can fake it in time-multiplexed fashion)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of wires instead of two — the `Va` lines coming down from the upper left (red-highlighted), the horizontal `Vb` lines (yellow), and the `Vc` lines rising from the lower left (green) — with resistors `R_ij` sprinkled over the triangular lattice where they weave together."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k}"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k} \\quad\\Rightarrow\\quad \\mathbf{y} = A^\\top \\mathbf{x} + C^\\top \\mathbf{z}"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "If they join, the interior nodes float, Kirchhoff imposes $\\sum G(V_\\text{node} - V_\\text{neighbor}) = 0$ everywhere, and the grid stops being a feedforward multiplier — it becomes a one-step **implicit solver**."
+ },
+ "prior_art": [
+  {
+   "name": "Classic square resistive grid (analog PDE / Laplacian solver natively smoothing images, electrostatics, heat flow) ",
+   "quote": "the 6-neighbor stencil is more isotropic, so you'd get a nicer analog PDE solver (heat flow, electrostatics, image smoothing) than the classic square resistive grid."
+  }
+ ],
+ "quantitative_results": [
+  "Negative and complex weights **without differential column pairs**: 3 devices per complex weight instead of the standard 4.",
+  "Both check out to machine precision 🎉 — arbitrary **complex** matrix-vector products built entirely from *nonnegative* conductances arranged in circulant 3-blocks, and the one-shot $A^\\top x + C^\\top z$ confirmed by a full Kirchhoff nodal solve.",
+  "the 6-neighbor stencil is more isotropic"
+ ]
+}

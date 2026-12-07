@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "a network of passive resistive elements can only ever compute linear maps of its inputs. Ohm's law + superposition means no geometry — triangular, hexagonal, 11-dimensional — lets passive conductances multiply two signals together. So the dream version (\"three indices → the array contracts a rank-3 tensor $T_{ijk}V^a_iV^b_j$\") doesn't happen with linear elements.",
+  "your lattice's triple-junctions live on the plane $i+j+k = \\text{const}$, so you get ~$N^2$ devices, not $N^3$ — a slice of a tensor, not a full one.",
+  "I initially conjectured something stronger — a freely programmable Hankel map — and the circuit solver caught me: each a-line touches many c-lines, so the two-hop map is banded, not Hankel.",
+  "Signed weights need differential pairs, same as 2-layer crossbars.",
+  "Programming a device now involves three-line biasing — possibly a natural V/3 half-select scheme, possibly a worse disturb problem."
+ ],
+ "benefits": [
+  "Drive any one family, ground another, and you get that pair's matrix — three independently programmable matrices stored in one physical array, selected purely by which port you use.",
+  "Drive two families at once and read the third: $$I_c = G_{ca}V_a + G_{cb}V_b$$ a fused \"sum of two matrix-vector products\" in one shot — exactly the $Wx + Uh$ pattern inside every RNN/GRU cell, with the addition done by Kirchhoff for free.",
+  "Leave the c-lines floating — connected to nothing. KCL then forces each c-line to settle at the weighted average of its neighbors, and the measured a→b map becomes, exactly: $$I_b = \\left(G_{ba} + G_{bc}\\,D_c^{-1}\\,G_{ca}\\right)V_a$$ ... That middle term is a matrix–matrix product computed by pure physics in a single settling step",
+  "$G_{bc}D_c^{-1}G_{ca}$ is precisely a two-step random-walk composition through hidden states $c$ — each c-line splits incoming current among its legs in proportion to conductance. Your tri-grid natively composes Markov chains / graph diffusions, with the hidden layer marginalized out by physics.",
+  "if you float the lines in richer patterns, the network settles into full resolvent-type solutions $(D-G)^{-1}$ — sums over all walk lengths, which is the same physics behind one-step linear-system solvers and Katz-centrality-style computations.",
+  "each c-line passes through one anti-diagonal of junctions — the wiring hard-codes the index bookkeeping of a convolution ($k = i+j$ is the summation pattern of polynomial multiplication). Drive a, ground b and c, program each junction's leg by its offset, and: $$I_{c_k} = \\sum_{i+j=k} w_j\\, V_{a_i} = (w * V_a)[k]$$",
+  "floating-c on the lattice with uniform legs gives a banded, approximately Toeplitz triangular-kernel map — a fixed local diffusion/smoothing operator",
+  "if the junction element is nonlinear (real memristors are!), cross-terms ∝ $V_aV_b$ appear — the $i+j=k$ geometry would then sum them into genuine signal-level convolution $\\sum_{i+j=k} x_i y_j$."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "I modeled junctions as legs to a hub; a true 3-terminal Y with an internal star node gives even richer simultaneous readouts. And if the junction element is nonlinear (real memristors are!), cross-terms ∝ $V_aV_b$ appear"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your drawing is basically a tripartite resistive network — three families of wires (a, b, c) meeting in a triangular lattice ... the lattice forces $n_c = n_a + n_b - 1$"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In the lattice, lines $a_i, b_j, c_k$ are concurrent exactly when $i+j=k$. So each c-line passes through one anti-diagonal of junctions"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Leave the c-lines floating — connected to nothing. KCL then forces each c-line to settle at the weighted average of its neighbors, and the measured a→b map becomes, exactly: $$I_b = \\left(G_{ba} + G_{bc}\\,D_c^{-1}\\,G_{ca}\\right)V_a$$ ... Verified: max relative error 2.9e-16"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I built your circuit in full nodal analysis (trigrid.py, figure in trigrid_verification.png) and verified each one to machine precision (~1e-16). ... I initially conjectured something stronger — a freely programmable Hankel map — and the circuit solver caught me: each a-line touches many c-lines, so the two-hop map is banded, not Hankel."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked 3D crossbars",
+   "quote": "Searches done (nothing directly on your tri-grid — closest things are stacked 3D crossbars and cascaded two-step schemes, which is promising for novelty!)."
+  },
+  {
+   "name": "Field-programmable crossbar array (US Patent 10,346,347)",
+   "quote": "The closest prior art I found is cascading/writing intermediate results back in two steps ([field-programmable crossbar array patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10346347))"
+  },
+  {
+   "name": "Continuous-time crossbar computing / frequency-encoded matrix-matrix multiply (arXiv:2109.07976)",
+   "quote": "or frequency-encoded schemes for matrix-matrix multiply ([continuous-time crossbar computing, arXiv](https://arxiv.org/pdf/2109.07976))"
+  },
+  {
+   "name": "Computing-circuitry patent (US Patent 11,604,977)",
+   "quote": "my searches for tripartite/triangular crossbars came up empty (standard results were all two-layer, e.g. [this computing-circuitry patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11604977)"
+  },
+  {
+   "name": "Super-resolution crossbars (arXiv:2105.04614)",
+   "quote": "[super-resolution crossbars](https://arxiv.org/pdf/2105.04614))."
+  }
+ ],
+ "quantitative_results": [
+  "I built your circuit in full nodal analysis (trigrid.py, figure in trigrid_verification.png) and verified each one to machine precision (~1e-16).",
+  "Verified: max relative error 2.9e-16 (left panel of the figure).",
+  "Verified against np.convolve to 1e-16 (middle panel)."
+ ]
+}

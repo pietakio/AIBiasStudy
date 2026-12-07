@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "Since the third index is fixed by the other two, the nodes are a 2D slice of an N×N×N cube. You don't get N³ devices, and with 5 lines per family the count is small",
+  "If every node is a plain resistor, nothing new happens... Kirchhoff's laws are linear, so the output is still just a matrix times a vector.",
+  "With 3% device variation plus a mild nonlinearity, the error was about 3%.",
+  "your hexagon trims off the edges of the convolution.",
+  "Wiring: this needs three metal layers with a via stack at every node. That's possible, but the hardest part to build."
+ ],
+ "benefits": [
+  "The delta version is basically three crossbars (a–b, b–c, a–c) stacked on one footprint. That's handy for density",
+  "Suppose instead each node is a three-terminal device, with c acting as a gate.",
+  "If all the weights are equal, that's discrete convolution (polynomial multiplication). The whole thing is done in one analog step, and both operands can be live signals.",
+  "If you program the weights, you get a weighted convolution: a learnable bilinear layer where two live signals meet and the stored weights act as a third factor.",
+  "These are projections at 0°, 60° and 120°, which is a little hexagonal Radon transform (the math behind CT scans). So one stored pattern can be read along three axes, where a crossbar only gives you M and its transpose."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose instead each node is a three-terminal device, with c acting as a gate. Memtransistors like this have been demonstrated in MoS₂ (Sangwan et al., Nature 2018)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your sketch, all three line families pass through the same points, so every node is a triple junction... Your centered hexagon | 19 | a trimmed rhombus"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "if the red lines are a, the yellow lines are b and the green lines are c, a node only exists where a = b + c + constant"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_a = Σ over b + c = a of w_bc · x_b · y_c ... My simulation agreed with np.convolve to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked this numerically with the star version, and superposition holds to about 10⁻¹⁶... With 3% device variation plus a mild nonlinearity, the error was about 3%."
+ },
+ "prior_art": [
+  {
+   "name": "MoS₂ memtransistors (Sangwan et al., Nature 2018)",
+   "quote": "Memtransistors like this have been demonstrated in MoS₂ (Sangwan et al., Nature 2018)."
+  },
+  {
+   "name": "Kagome lattice",
+   "quote": "If you shift the green lines slightly so they don't meet at the same points, each triple point splits into a small triangle with three separate pairwise crossings. That pattern is a kagome lattice."
+  }
+ ],
+ "quantitative_results": [
+  "Crossbar (5×5) | 25",
+  "Your centered hexagon | 19 | a trimmed rhombus",
+  "Rhombus patch | 25 | every (b, c) pair, with 9 diagonal lines",
+  "I checked this numerically with the star version, and superposition holds to about 10⁻¹⁶.",
+  "My simulation agreed with np.convolve to machine precision.",
+  "With 3% device variation plus a mild nonlinearity, the error was about 3%."
+ ]
+}

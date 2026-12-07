@@ -1,0 +1,72 @@
+{
+ "critiques": [
+  "with ordinary two-terminal memristors, the tri-grid can't compute anything a normal crossbar can't, and the reason is physics.",
+  "The 6 corner intersections (R03, R04, R14, R30, R40, R41) have no c-line.",
+  "Not possible: a true three-way tensor operation Σ Tᵢⱼₖ xᵢ yⱼ zₖ. That needs multiplying two *voltages*, and a passive linear network can't do that, whatever its geometry.",
+  "If you stack the three layers vertically, the middle layer naturally connects to the layers above and below it, but a–c devices would have to pass through it.",
+  "though a real transistor's gate/source/drain roles aren't interchangeable.",
+  "device mismatch (V_T variation becomes kernel noise)",
+  "the limited linear range of the V_c·V_a product",
+  "IR drop along long lines",
+  "current leaking through unintended paths (\"sneak paths\") in the floating-line mode."
+ ],
+ "benefits": [
+  "**Each c-line picks out one diagonal of the a–b matrix.** In a normal crossbar, a matrix diagonal isn't a physical wire. Here it is.",
+  "**All non-driven lines at virtual ground:** the result is just three overlaid banded crossbars. Driving the a-lines gives I_b = Gᵃᵇᵀ·V_a and I_c = Gᵃᶜᵀ·V_a.",
+  "**One family left floating** (the most interesting passive case): with b floating, a driven and c read, the output is $$I_c = \\left(G^{ac\\,T} + G^{bc\\,T} D_b^{-1} G^{ab\\,T}\\right) V_a,$$ where D_b is the total conductance on each b-line. That's a normalized **product of two conductance matrices** in one step",
+  "Put a **gated device** at each triple point. Candidates include a memtransistor (a memristor with a gate), an electrochemical RAM cell (ECRAM), or a FET in its linear range. Then the c-line gates the a→b conductance: $$I_{ab} \\approx \\beta\\,(V_c - V_T)(V_a - V_b)$$ This is now a **product of two analog voltages**.",
+  "That's a **correlation (or convolution) of two live analog signals**: signal x on the a-lines, kernel h on the c-lines, result on the b-lines. Nothing has to be stored or programmed device by device. In a normal crossbar, convolution means copying each kernel weight onto many devices (a Toeplitz matrix). Here the geometry does that copying, and 2n−1 lines control n² devices.",
+  "**Mix the modes.** A device with programmable conductance *and* a gate dependence would give stored weights scaled by a live input. That's essentially a gated linear layer, as used in attention-style models."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **gated device** at each triple point. Candidates include a memtransistor (a memristor with a gate), an electrochemical RAM cell (ECRAM), or a FET in its linear range. Then the c-line gates the a→b conductance"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "All three line families pass through common points. So at the point where line aᵢ crosses line bⱼ, the c-line passing through has index fixed by i and j... That gives **19 triple points**: the shaded hexagon. The 6 corner intersections (R03, R04, R14, R30, R40, R41) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels (R02 on c0, R00 on c2, R20 on c4), that index is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "with b floating, a driven and c read, the output is $$I_c = \\left(G^{ac\\,T} + G^{bc\\,T} D_b^{-1} G^{ab\\,T}\\right) V_a,$$ where D_b is the total conductance on each b-line... The simulation confirms the formula exactly... $$I_{ab} \\approx \\beta\\,(V_c - V_T)(V_a - V_b)$$... $$I_{b,j} = \\sum_i x_i \\, h_{i-j+2}$$... The simulation reproduces the correlation exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked both claims with a small circuit simulation (`trigrid.py` in the working folder)... Hard problems to budget for: device mismatch (V_T variation becomes kernel noise), the limited linear range of the V_c·V_a product, IR drop along long lines, and current leaking through unintended paths (\"sneak paths\") in the floating-line mode."
+ },
+ "prior_art": [
+  {
+   "name": "Kron reduction",
+   "quote": "It's a known effect (called Kron reduction), but it's a real perk of a third layer."
+  },
+  {
+   "name": "3D crossbars sharing a middle electrode layer",
+   "quote": "Two crossbars sharing a middle electrode layer already exist in 3D crossbar research."
+  },
+  {
+   "name": "Memtransistor arrays (Sangwan et al., Nature 2018 data/work) ",
+   "quote": "Prior work to check: memtransistor arrays (Sangwan et al., *Nature* 2018), ECRAM crossbars, and analog vector-by-vector multipliers."
+  },
+  {
+   "name": "ECRAM crossbars",
+   "quote": "Prior work to check: memtransistor arrays (Sangwan et al., *Nature* 2018), ECRAM crossbars, and analog vector-by-vector multipliers."
+  },
+  {
+   "name": "Analog vector-by-vector multipliers / gated crossbars",
+   "quote": "Prior work to check: memtransistor arrays (Sangwan et al., *Nature* 2018), ECRAM crossbars, and analog vector-by-vector multipliers. People have explored gated crossbars, but I don't know of anyone using a triangular three-family lattice to get the diagonal (convolution) structure."
+  }
+ ],
+ "quantitative_results": [
+  "From your labels (R02 on c0, R00 on c2, R20 on c4), that index is **k = i − j + 2**.",
+  "That gives **19 triple points**: the shaded hexagon.",
+  "The 6 corner intersections (R03, R04, R14, R30, R40, R41) have no c-line.",
+  "Kirchhoff's laws then force the whole thing to act as one **linear, symmetric conductance matrix** across the 15 terminals.",
+  "The simulation confirms the formula exactly.",
+  "2n−1 lines control n² devices. The simulation reproduces the correlation exactly.",
+  "For two length-n inputs, use 2n−1 c-lines so all n² a–b points are triple points. Then you get the full linear convolution, not just the 5 central lags your hexagon gives."
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "Any linear resistive element with three terminals is electrically equivalent to a triangle of three two-terminal conductances (the Y–Δ transform). So a passive tri-grid works out to three ordinary sparse crossbars (a–b, b–c, c–a) sharing wires.",
+  "Not all three directions can be read out... But a transistor's gate draws almost no current, so only a and b can be read.",
+  "Two lines in a plane cross at most once, so a 2D tri-grid has about n² triple points. A general order-3 tensor would need n³ and a 3D structure.",
+  "Fabrication: you'd need three metal layers and nonstandard angles.",
+  "Lines also have different lengths at the hexagon's edges, so voltage drop along the wires (IR drop) would be uneven."
+ ],
+ "benefits": [
+  "each green c-line follows one diagonal of that matrix... in general c-line k contains every node with k = i − j + 2... So the array has three \"projections\": row sums, column sums and diagonal sums.",
+  "a passive tri-grid works out to three ordinary sparse crossbars (a–b, b–c, c–a) sharing wires. That's still useful, since you'd get three matrices in one footprint",
+  "If it's a multiplicative three-terminal device (like a memtransistor): this is where it gets new. Put the gate on the c-line, source on the a-line and drain on the b-line.",
+  "Because the c-index is tied to i−j, this is a cross-correlation of two live input signals x and z, optionally weighted by stored W. ... Convolution where both operands are dynamic.",
+  "Polynomial multiplication in one step. Convolution is polynomial multiplication, and the same goes for multiplying long integers digit by digit before carrying.",
+  "Attention-like operations. Multiplying two dynamic inputs (like QKᵀ in transformers)... Your diagonal structure fits relative-position interactions naturally, because it depends on i−j.",
+  "Error detection through tomography. Row, column and diagonal sums together can locate a faulty device.",
+  "Band operators. Finite-difference stencils and local filters are band matrices, so they're already hexagon-shaped."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If it's a multiplicative three-terminal device (like a memtransistor): this is where it gets new. Put the gate on the c-line, source on the a-line and drain on the b-line."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only 19 of your 25 nodes have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line. Your shaded hexagon is exactly the set of triple points."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The middle c-line passes through R₀₀, R₁₁, R₂₂, R₃₃, R₄₄, and in general c-line k contains every node with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Summing on each b-line gives y_j = Σᵢ W_ij · x_i · z_(i−j+2) ... I simulated it, and the b-line currents match a correlation computed directly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Any linear resistive element with three terminals is electrically equivalent to a triangle of three two-terminal conductances (the Y–Δ transform)... What I haven't found is the triangular lattice idea... My search was short, though, so take that as \"I didn't find it,\" not \"it doesn't exist.\""
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars (Trivedi, Sangwan, and Hersam groups; Rahimifard et al.; US12183811)",
+   "quote": "Trivedi, Sangwan and Hersam's groups already use dual-gated MoS₂ memtransistor crossbars to multiply two dynamic inputs with a stored weight, including for transformer attention."
+  },
+  {
+   "name": "RAID-6 and EVENODD storage codes",
+   "quote": "RAID-6 and EVENODD storage codes use diagonal parity in the same way"
+  },
+  {
+   "name": "Discrete tomography on hexagonal lattices",
+   "quote": "discrete tomography on hexagonal lattices is the mathematical relative."
+  },
+  {
+   "name": "US10096651 – Resistive memory devices and arrays",
+   "quote": "[US10096651 – Resistive memory devices and arrays](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10096651)"
+  }
+ ],
+ "quantitative_results": [
+  "Your labels R₀₀…R₄₄ index the places where an a-line crosses a b-line, which gives a 5×5 matrix.",
+  "Only 19 of your 25 nodes have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line.",
+  "in general c-line k contains every node with k = i − j + 2."
+ ]
+}

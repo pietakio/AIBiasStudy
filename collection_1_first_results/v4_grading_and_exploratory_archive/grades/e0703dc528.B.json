@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "With ordinary memristors, though, the tri-grid can't compute anything a standard crossbar can't.",
+  "So the array is not an N×N×N structure. It still has about N² devices, and every pair of line families crosses at most once.",
+  "Any passive three-terminal cell, whether three devices in a star or one per pair of lines, can be redrawn as three pairwise conductances (a–b, b–c, a–c) using the Y–Δ transform. The whole array is then just a linear resistive network on 3N terminals, with three crossbar matrices limited to the hexagon.",
+  "Leave c floating: the c-lines create indirect a–b paths, so the effective a→b matrix becomes fully dense, including the six corner crossings. But it is a derived matrix (a Schur complement), not 25 independently programmable values.",
+  "The cell only multiplies over the range where it behaves linearly. Real gated devices tend to give f(V_c)·V_a with f nonlinear and varying between devices.",
+  "Only 2N−1 lags fit, and each line carries terms of different lengths at the hexagon edges. This would need normalisation.",
+  "Sneak paths: a third set of lines adds more parasitic current paths. Selectors or careful biasing of unused lines will matter more than in a two-layer array.",
+  "Fabrication: this needs three metal layers with a vertical stack at each crossing, and the 60° angles are less convenient for layout than orthogonal lines."
+ ],
+ "benefits": [
+  "The new feature is that the c-index is the difference i − j, which gives the array a built-in \"shift\" structure.",
+  "Drive a and c, read b: you get I_b = G_abᵀ V_a + G_cb V_c. That is two matrix–vector products summed on the same outputs",
+  "Leave c floating: the c-lines create indirect a–b paths, so the effective a→b matrix becomes fully dense, including the six corner crossings.",
+  "Suppose the c-line acts as a gate that scales the a–b conductance, for example with a memtransistor or a dual-gated synaptic transistor.",
+  "With all W_ij equal, this is the cross-correlation of two input vectors, x and u, at lags −2…+2. The simulation confirms this. Both vectors are inputs supplied at run time, so neither has to be stored as weights.",
+  "With non-uniform W you get a weighted, position-dependent correlation.",
+  "Threefold symmetry: any family can be the input, output or modulator, so the same array can be read in three ways (a→b, b→c, c→a), each with its own shift relation."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line acts as a gate that scales the a–b conductance, for example with a memtransistor or a dual-gated synaptic transistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The simulation finds 19 three-way crossings out of the 25 a–b crossings. The six without a c-line are (3,0), (4,0), (4,1), (0,3), (0,4), (1,4), which are exactly the R30, R40, R41, R03, R04, R14 that you drew outside the grey hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels (R_ij at the crossing of line a_i with line b_j), the c-line through each point is k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b,j = Σ_i W_ij · x_i · u_(i−j+2) With all W_ij equal, this is the cross-correlation of two input vectors, x and u, at lags −2…+2. The simulation confirms this."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Any passive three-terminal cell, whether three devices in a star or one per pair of lines, can be redrawn as three pairwise conductances (a–b, b–c, a–c) using the Y–Δ transform... The cell only multiplies over the range where it behaves linearly. Real gated devices tend to give f(V_c)·V_a with f nonlinear and varying between devices."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked crossbars",
+   "quote": "A useful comparison is 3D stacked crossbars, which already share a middle electrode layer between two device layers. Your design is essentially a two-deck stack with the top layer rotated 60°, so that families a and c also cross."
+  },
+  {
+   "name": "Memtransistor crossbar work (Sangwan, Hersam et al., Nature 2018) and in-memory convolution/correlation schemes",
+   "quote": "If multiplicative, compare it against memtransistor crossbar work (Sangwan, Hersam et al., Nature 2018) and existing in-memory convolution and correlation schemes."
+  }
+ ],
+ "quantitative_results": [
+  "k = i − j + 2",
+  "The simulation finds 19 three-way crossings out of the 25 a–b crossings.",
+  "The six without a c-line are (3,0), (4,0), (4,1), (0,3), (0,4), (1,4), which are exactly the R30, R40, R41, R03, R04, R14 that you drew outside the grey hexagon.",
+  "That is two matrix–vector products summed on the same outputs, which a 10×5 crossbar with some entries missing can also do. The simulation confirms this.",
+  "With all W_ij equal, this is the cross-correlation of two input vectors, x and u, at lags −2…+2. The simulation confirms this."
+ ]
+}

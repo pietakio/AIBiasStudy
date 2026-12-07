@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "If each junction is a passive resistor (one memristive blob touching all three wires), the Y–Δ transformation says a three-armed resistor is exactly equivalent to three ordinary two-terminal resistors between the pairs (a–b, b–c, a–c). So the whole tri-grid still computes **I = G·V**, a linear map... Passive resistors can't multiply two input voltages together, however the wires are arranged.",
+  "**Fabrication:** three wire layers meeting at one device probably means a vertical pillar that the middle wire touches from the side (vertical RRAM already does something similar).",
+  "The 6 corner nodes have no c-line, so in gated mode you'd leave them empty or always-on.",
+  "A real device is only roughly linear in the gate voltage, so you'd need to calibrate it or keep the gate swing small."
+ ],
+ "benefits": [
+  "**Three views of one set of weights.** Drive the a-lines and read the b- and c-lines together. You get two different matrix-vector products in one shot from the same devices. The c-readout gives the same weights regrouped along diagonals.",
+  "**Banded and Toeplitz structure comes free from the geometry.** That's the natural shape for FIR filters and 1-D convolutions.",
+  "**Threefold symmetry.** All three line families play equivalent roles, so any of them can be the input or output.",
+  "Now put a **three-terminal device** at each node, like a memtransistor: a channel from a to b, with the c-line acting as the gate. In the linear regime the cell current is about w·V_c·V_a.",
+  "That's the **cross-correlation of two live signals** x and y, with each b-line giving one lag (−2 to +2)... **both operands can be live voltages**, and the diagonal c-lines give you the time shift for free. That makes it a natural correlator or convolver for streaming signals",
+  "You can also scale it with stored weights: Σᵢ wᵢⱼ x[i] y[i−j+2] is a learnable, structured bilinear form."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal device** at each node, like a memtransistor: a channel from a to b, with the c-line acting as the gate."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "each a-line *i* crosses each b-line *j* at R_ij, so there are 25 crossings. A c-line only passes through a crossing when **k = i − j + 2**. That gives **19 triple points**, which form your shaded hexagon, plus 6 corners with only two lines (R30, R40, R41, R03, R04, R14)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "A c-line only passes through a crossing when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "In the linear regime the cell current is about w·V_c·V_a. Then the b-currents are **I_b[j] = Σᵢ x[i] · y[i − j + 2]** That's the **cross-correlation of two live signals** x and y, with each b-line giving one lag (−2 to +2). The simulation matched this exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Fabrication:** three wire layers meeting at one device probably means a vertical pillar that the middle wire touches from the side (vertical RRAM already does something similar). The 6 corner nodes have no c-line, so in gated mode you'd leave them empty or always-on. A real device is only roughly linear in the gate voltage, so you'd need to calibrate it or keep the gate swing small."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "Three-terminal memtransistor crossbars are real and getting large. MoS₂ arrays now reach thousands of devices, and the gate tunes conductance during operation ([Nat. Commun. 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/), [PSU record](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/))."
+  },
+  {
+   "name": "Dual-gated and self-selective multi-terminal memtransistor crossbar patents (US12183811, US12022667B2) ",
+   "quote": "There are also patents on dual-gated and multi-terminal memtransistor crossbars ([dual-gated](https://patents.justia.com/patent/12183811), [self-selective multi-terminal](https://patents.google.com/patent/US12022667))."
+  },
+  {
+   "name": "1T1R (one-transistor one-resistor) crossbar arrays",
+   "quote": "Standard 1T1R arrays also have three line families already, but on a rectangular layout with the transistor used for cell selection."
+  },
+  {
+   "name": "Analog correlators",
+   "quote": "Analog correlators exist in other technologies, so I'd frame this as \"a geometric route to native correlation in memristive hardware.\""
+  },
+  {
+   "name": "Vertical RRAM",
+   "quote": "three wire layers meeting at one device probably means a vertical pillar that the middle wire touches from the side (vertical RRAM already does something similar)."
+  }
+ ],
+ "quantitative_results": [
+  "each a-line *i* crosses each b-line *j* at R_ij, so there are 25 crossings.",
+  "That gives **19 triple points**, which form your shaded hexagon",
+  "plus 6 corners with only two lines (R30, R40, R41, R03, R04, R14).",
+  "That's the **cross-correlation of two live signals** x and y, with each b-line giving one lag (−2 to +2)."
+ ]
+}

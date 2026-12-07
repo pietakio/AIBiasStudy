@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "the third matrix G_cb directly couples your two readout buses, so this only stays clean if the virtual grounds are good. At R_tia = 10 mΩ the readout error was ~3×10⁻⁵; at 10 kΩ the b and c readouts contaminate each other almost completely (error ~0.96). That's the tri-grid's version of the sneak-path problem: your sketch has genuine *triangle loops* (a→c→b detours) at every cell, which a 2-grid doesn't. Virtual grounding kills them — but it's now a hard requirement, not a nicety.",
+  "With two-terminal resistors you can't quite get there (a resistor only sees two of the three wires).",
+  "Planar fabrication with three metal directions is unusual (though three layers with vias is standard practice, so it's plausible).",
+  "Wire resistance (IR drop) will have a different, probably messier pattern than in Manhattan grids — worth simulating next."
+ ],
+ "benefits": [
+  "In the tri-grid, if you drive the a-lines with vector v_a and hold *both* b-lines and c-lines at virtual ground with current readouts, you get, in the same instant: $$I_b = G_{ab}^T v_a \\qquad \\text{and} \\qquad I_c = G_{ac}^T v_a$$ Two different stored matrices applied to the same input in one shot — a native \"multi-head\" readout. And by rotating roles (drive b, read a and c, etc.) the same physical array gives you a 3-cycle of six different matrix operations, including transposes, without rewriting anything.",
+  "Bonus mode, also verified: drive a *and* c, read b, and you get the block operation $I_b = G_{ab}^T v_a + G_{cb}^T v_c$ — an affine/concatenated-input layer $[A^T\\ C^T]\\begin{bmatrix}v_a\\\\v_c\\end{bmatrix}$ in one shot, without doubling the array height.",
+  "Your geometry gets the Toeplitz structure *for free, from the physical layout*. One device per (i,k) pair, kernel programmed by touching N wires. The triangular lattice is, in a real sense, the shape of the convolution index diagram made physical.",
+  "Program every device along c-line k to conductance w_k (note: that's a *broadcast write along a single wire*, lovely for programming!) and you get $I_b(s) = \\sum_i w_{s-i} x_i = (x * w)_s$.",
+  "But with **three-terminal devices** at the triple points — memtransistors exist, with a gate terminal modulating a memristive channel — you'd put the c-line on the gate: - c-voltages then *dynamically scale* the a→b conductances, giving $I_b(s) = \\sum_i f(V_{c,s-i})\\, g_i\\, x_i$ — **convolution where both operands are live electrical signals**, no slow conductance writes.",
+  "In full generality, a device tensor T_ijk computes **bilinear forms**: $z_k = \\sum_{ij} T_{ijk}\\, x_i\\, y_j$. That's the natural home of complex and quaternion multiplication, polynomial products, and — tantalizingly — the matrix-multiplication tensor itself"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But with **three-terminal devices** at the triple points — memtransistors exist, with a gate terminal modulating a memristive channel — you'd put the c-line on the gate: - c-voltages then *dynamically scale* the a→b conductances, giving $I_b(s) = \\sum_i f(V_{c,s-i})\\, g_i\\, x_i$ — **convolution where both operands are live electrical signals**, no slow conductance writes."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your sketch has three wire bundles — the **a-lines** (pink, coming down from the top), **b-lines** (yellow, horizontal, with currents I_b flowing to the V_b terminals), and **c-lines** (green, rising from the bottom-left) — meeting in a triangular lattice with resistive devices R_ij at the junctions."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In a true triangular grid, lines a_i, b_j, c_k pass through a *common point* only when the indices satisfy a linear constraint like **i + k = s(j)** — each horizontal b-line in your drawing threads along one diagonal of the rhombic lattice. So if devices sit only at triple points, b-line s collects exactly the terms with i + k = s"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b(s) = \\sum_{i+k=s} g_{ik}\\, x_i$$ ... Program every device along c-line k to conductance w_k (note: that's a *broadcast write along a single wire*, lovely for programming!) and you get $I_b(s) = \\sum_i w_{s-i} x_i = (x * w)_s$. The simulation matches `np.convolve` to 5×10⁻²⁰ — machine epsilon."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My nodal-analysis sim confirms it, *and* found the key design constraint: the third matrix G_cb directly couples your two readout buses, so this only stays clean if the virtual grounds are good. At R_tia = 10 mΩ the readout error was ~3×10⁻⁵; at 10 kΩ the b and c readouts contaminate each other almost completely (error ~0.96)."
+ },
+ "prior_art": [
+  {
+   "name": "Dot-product engine crossbars (US Patent 10,216,703 B2)",
+   "quote": "On novelty: my search turned up only conventional two-direction designs — [dot-product engine crossbars](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10216703)"
+  },
+  {
+   "name": "Sneak-path mitigation patents (US Patent 10,482,940 B2)",
+   "quote": "[sneak-path mitigation patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10482940)"
+  },
+  {
+   "name": "Memristive transfer-matrix theory (arXiv:1004.0041)",
+   "quote": "and [memristive transfer-matrix theory](https://arxiv.org/pdf/1004.0041). Nothing on shared-wire three-direction fabrics."
+  },
+  {
+   "name": "3D stacked crossbars",
+   "quote": "3D *stacked* crossbars exist, but those are just 2-grids layered with vias — no wire sharing, which is your whole trick."
+  }
+ ],
+ "quantitative_results": [
+  "And by rotating roles (drive b, read a and c, etc.) the same physical array gives you a 3-cycle of six different matrix operations, including transposes, without rewriting anything.",
+  "At R_tia = 10 mΩ the readout error was ~3×10⁻⁵",
+  "at 10 kΩ the b and c readouts contaminate each other almost completely (error ~0.96).",
+  "The simulation matches `np.convolve` to 5×10⁻²⁰ — machine epsilon."
+ ]
+}

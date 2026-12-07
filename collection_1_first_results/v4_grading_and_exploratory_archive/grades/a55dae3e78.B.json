@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "In short, a flat three-family grid is **not** a 3-D tensor engine... On a flat triangular lattice, any two lines meet at most once. So the node count grows like N², not N³. The third family adds no new crossing points.",
+  "Either way, Ohm's and Kirchhoff's laws keep everything **linear**: I = L·V... Leaving one family floating changes the effective a–b weights in a way that depends nonlinearly on the conductances. The structure of that correction is limited, though: here it has rank ≤ 5.",
+  "Three metal layers are needed. A device connecting the top and bottom layers must pass through the middle one.",
+  "Making the multiplication accurate requires the transistor to stay in its linear region and its threshold-voltage offset to be cancelled.",
+  "Lines carry different numbers of devices (3 to 5), so line resistance (IR drop) and output gain will vary between lines.",
+  "In the passive version, current leaks through unselected devices (sneak paths)."
+ ],
+ "benefits": [
+  "If you shear the picture into a square grid, the *c*-lines are just the **diagonals** of an ordinary crossbar (all nodes where i − j is the same). A diagonal of a matrix is where a Toeplitz (convolution-type) matrix is constant. So the third family gives direct electrical access to convolution structure... **Programming a whole diagonal at once** through the *c*-lines, which would suit weight-shared (Toeplitz) layers.",
+  "**Two matrix-vector products summed in one read.** For example, the *c*-line currents equal (a–c weights)·Va + (b–c weights)·Vb.",
+  "**Any family can be the output.** You get three input/output configurations from one array.",
+  "**Leaving one family floating** changes the effective a–b weights in a way that depends nonlinearly on the conductances.",
+  "Suppose the node is something like a memtransistor or FeFET: the *c*-line acts as a gate on an a–b channel, so I ≈ w·Vc·(Va − Vb)... That is the **cross-correlation of x and y**. Numbering the *c*-lines in reverse makes it a convolution... **Both inputs can change on the fly.**",
+  "**The stored conductances add a weighting on top.** With non-uniform w you get a position-dependent (locally varying) convolution.",
+  "**Choosing the output family switches the operation.** Convolution and its two transposes come from the same array. These are exactly the forward pass and the two gradient computations of a convolution layer, much as a normal crossbar gives W·x and Wᵀ·δ by swapping rows and columns.",
+  "**The boundary shape sets the output length.** Your hexagon, with N *c*-lines, gives the central N outputs (\"same\"-mode convolution). Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution, also checked in the script. Wrapping the grid onto a torus would give circular convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the node is something like a memtransistor or FeFET: the *c*-line acts as a gate on an a–b channel, so I ≈ w·Vc·(Va − Vb)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Line families: *a* (red, Va0–Va4), *b* (yellow, horizontal, Vb0–Vb4) and *c* (green, Vc0–Vc4). There are 5 lines in each family... That rule allows 19 nodes, arranged 3–4–5–4–3 along the *b*-lines. A square 5×5 grid has 25. Your nodes R30, R40 and R41, which you drew outside the shading, are exactly the points with no *c*-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Each crossing point in the shaded hexagon also has one *c*-line running through it. The index of that line is fixed by the other two: **k = i − j + 2** (or its mirror image, depending on which way you number the *c*-lines)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Either way, Ohm's and Kirchhoff's laws keep everything **linear**: I = L·V, where L is a 15×15 conductance matrix built from three blocks (a–b, b–c, c–a). The superposition test in the script passes to about 10⁻¹⁹... I_b,j = Σᵢ w·xᵢ·y₍ᵢ₋ⱼ₊₂₎... Both checks match NumPy exactly in the script."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Each node could hold three memristors in a triangle (a–b, b–c, c–a) or in a star around a small floating pad. The two layouts are interchangeable by the standard star–triangle conversion... Making the multiplication accurate requires the transistor to stay in its linear region and its threshold-voltage offset to be cancelled. A differential pair is the usual fix. Lines carry different numbers of devices (3 to 5), so line resistance (IR drop) and output gain will vary between lines."
+ },
+ "prior_art": [
+  {
+   "name": "Sangwan, Hersam, Trivedi dual-gated memtransistor crossbars (NSF PAR 10538088, xᵀWy calculation in one step) ",
+   "quote": "The closest related work: dual-gated memtransistor crossbars that compute a vector–matrix–vector product, **xᵀWy**, in one step ([Sangwan, Hersam, Trivedi, NSF PAR](https://par.nsf.gov/servlets/purl/10538088)). That uses all N² weights but returns a single number. Your geometry returns a vector, but only along diagonals."
+  },
+  {
+   "name": "US 12512154 – Analog in-memory discrete signal processor",
+   "quote": "Convolution with a **stored** kernel already runs on square crossbars ([e.g., US 12512154](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12512154)). The case for your design has to rest on both operands being live, or on having all three port configurations in one array."
+  },
+  {
+   "name": "Standard 1T1R arrays",
+   "quote": "Standard 1T1R arrays already have three line families (word, bit and source lines). The new part here is routing the third family **diagonally**."
+  }
+ ],
+ "quantitative_results": [
+  "There are 5 lines in each family.",
+  "The index of that line is fixed by the other two: **k = i − j + 2**",
+  "That rule allows 19 nodes, arranged 3–4–5–4–3 along the *b*-lines. A square 5×5 grid has 25.",
+  "So the node count grows like N², not N³.",
+  "I = L·V, where L is a 15×15 conductance matrix built from three blocks (a–b, b–c, c–a).",
+  "The superposition test in the script passes to about 10⁻¹⁹.",
+  "The structure of that correction is limited, though: here it has rank ≤ 5.",
+  "Both checks match NumPy exactly in the script.",
+  "Your hexagon, with N *c*-lines, gives the central N outputs (\"same\"-mode convolution). Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution, also checked in the script."
+ ]
+}

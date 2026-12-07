@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "Also note the Y-Δ theorem: each star is equivalent to a triangle of pairwise devices, so Mode B is secretly a geometrically-constrained Mode A.",
+  "in Mode C the interior devices aren't addressable by picking two lines, so how do you *program* them from the boundary? Determining/controlling interior conductances from boundary measurements is exactly the **Calder3n problem** (the math behind electrical impedance tomography) — solvable in principle, famously ill-posed in practice.",
+  "what dense matrices are reachable as D2N maps (they're constrained: symmetric, diagonally dominant sign structure)?"
+ ],
+ "benefits": [
+  "So one settling time computes a **fused dual matrix-vector product** $y = Ax + Cz$. That buys you affine maps ($z$ = constant → bias term for free), complex-valued MVM (real/imaginary parts on the two input ports)",
+  "and a cyclic trick: by rotating which family is the sense port, one array holds three matrices and computes with any two \"for free\" — including transpose readout.",
+  "That index structure $k = i+j$ is the signature of **convolution**. The geometry *hardwires* Toeplitz/convolutional connectivity",
+  "with each tap weight tunable by three knobs (and the $g^b$ \"shunt\" knob lets you attenuate a weight without reprogramming the signal path — possibly nice for in-situ learning).",
+  "The map from boundary voltages to boundary currents is the **Dirichlet-to-Neumann map**, $\\Lambda = L_{bb} - L_{bi}L_{ii}^{-1}L_{ib}$ — a Schur complement. The physics applies a **matrix inverse** during settling.",
+  "Driven in reverse — inject currents, read voltages — it solves a dense linear system $\\Lambda v = i$ in one settle (residual ~$10^{-14}$).",
+  "**Your tri-grid is a programmable analog FEM engine** — the left panel shows it physically relaxing to the solution of a Laplace/Dirichlet problem. Programming the memristors = programming the conductivity field $\\sigma(x)$ of a synthetic material. That's a different computational class: Poisson/diffusion solvers, graph-Laplacian solves, random-walk absorption probabilities, preconditioners — all $O(1)$-time in the analog sense."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a triangular arrangement, lines $a_i$, $b_j$, $c_k$ are **concurrent only when $k = i + j$**... Your drawing shows the lines *fusing* at the black nodes, with $R_{ij}$ as the segments between them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In a triangular arrangement, lines $a_i$, $b_j$, $c_k$ are **concurrent only when $k = i + j$**. If you put a Y-junction (three memristors to a floating center node) at each triple point, ground the $b$ lines, and sense on $c$: output $c_k$ receives current *only* from input pairs on its anti-diagonal"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c_k} = \\sum_{i+j=k} \\frac{g^a_{ij}\\, g^c_{ij}}{g^a_{ij}+g^b_{ij}+g^c_{ij}}\\, V_{a_i}$$ ... The map from boundary voltages to boundary currents is the **Dirichlet-to-Neumann map**, $\\Lambda = L_{bb} - L_{bi}L_{ii}^{-1}L_{ib}$ — a Schur complement."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation: 385 devices on a 12\u0012 mesh produce a fully dense 44D effective operator (middle panel — every output terminal feels every input, through Green's-function coupling, while the *direct* device coupling $L_{bb}$ is only 7% dense). Driven in reverse — inject currents, read voltages — it solves a dense linear system $\\Lambda v = i$ in one settle (residual ~$10^{-14}$)."
+ },
+ "prior_art": [
+  {
+   "name": "Mead's silicon retina (1980s hexagonal resistive mesh)",
+   "quote": "resistive grids for Laplacian smoothing go back to Mead's silicon retina (hexagonal mesh, 1980s)"
+  },
+  {
+   "name": "Ielmini's group feedback crossbars (PNAS 2019)",
+   "quote": "and Ielmini's group showed feedback crossbars solving $Ax=b$ in one step (PNAS 2019)."
+  },
+  {
+   "name": "Classical resistor-network / Finite Element Method (FEM) equivalence",
+   "quote": "And there's a classical equivalence worth knowing: a resistor network on a triangulation reproduces exactly the finite-element stiffness matrix for piecewise-linear elements."
+  },
+  {
+   "name": "Calder3n problem / Electrical Impedance Tomography (EIT)",
+   "quote": "Determining/controlling interior conductances from boundary measurements is exactly the **Calder3n problem** (the math behind electrical impedance tomography) — solvable in principle, famously ill-posed in practice. Your hardware's training problem *is* EIT."
+  }
+ ],
+ "quantitative_results": [
+  "the simulation confirms to machine precision: $$I_b = (G^{ab})^\\top V_a + G^{bc}\\, V_c$$",
+  "the simulation confirms uniform devices give an exactly Toeplitz map (right panel of the figure).",
+  "My simulation: 385 devices on a 12\u0012 mesh produce a fully dense 44D effective operator",
+  "while the *direct* device coupling $L_{bb}$ is only 7% dense",
+  "it solves a dense linear system $\\Lambda v = i$ in one settle (residual ~$10^{-14}$)."
+ ]
+}

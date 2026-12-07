@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "\"three families create triangles, so the shortest sneak path is two devices instead of three. Selector-free operation gets harder.\"",
+  "\"Superposition still holds, so nothing trilinear can come out.\"",
+  "\"Not a rank-3 tensor: there are 19 triple points (the band |i − j| ≤ 2) plus 6 a–b-only crossings, not 125 independent entries.\"",
+  "\"That needed a reference subtraction to remove the gate-bias term, which real hardware would also need.\""
+ ],
+ "benefits": [
+  "\"Three coupled matrices: with a device between each wire pair at a node, wire currents are I = L·V, where L is the Laplacian of a three-family graph holding G_ab, G_ac and G_bc.\"",
+  "\"Fan-out in one shot: drive a and ground b and c, and you read G_abᵀ·V_a and G_acᵀ·V_a simultaneously.\"",
+  "\"A hidden layer for free: leave the c-wires floating and the effective a→b weights become G_abᵀ + G_bc·D_c⁻¹·G_acᵀ ... That is a matrix product computed physically\"",
+  "\"Suppose each node is a three-terminal device whose current into c_k is proportional to V_a,i × V_b,j (a memtransistor or a gated transistor cell)... That is a weighted cross-correlation of the two input vectors, one lag per c-wire, and convolution if you reverse one index order.\"",
+  "\"The three families give three projections of whatever happens at the nodes. In the 19-node layout, two simultaneous events were ambiguous in 58 of 171 cases with two projections and in none with three.\""
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "\"Suppose each node is a three-terminal device whose current into c_k is proportional to V_a,i × V_b,j (a memtransistor or a gated transistor cell).\" ... \"I'd pursue the gated version first, since that is where the tri-grid does something a square crossbar cannot.\""
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "\"there are 19 triple points (the band |i − j| ≤ 2) plus 6 a–b-only crossings\"; \"your shaded region is the slice i − j − k = −2 through the N×N×N index cube, and a cube cut that way gives a hexagon.\""
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "\"wire c_k passes through the a_i/b_j crossing only when k = i − j + 2. So the c-wires are the diagonals of the ordinary (i, j) matrix.\""
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "\"wire currents are I = L·V, where L is the Laplacian of a three-family graph\"; \"the effective a→b weights become G_abᵀ + G_bc·D_c⁻¹·G_acᵀ\"; \"I_c,k = Σ over i − j = k − 2 of w_ij · a_i · b_j\"; \"In a 65-wire simulation with a crude triode-transistor model and 5% device mismatch, the c-wire currents tracked the ideal correlation\""
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "\"I checked the claims below in a small simulation of your 5-wire layout (idealised devices, no wire resistance).\"; \"5% device mismatch ... That needed a reference subtraction to remove the gate-bias term\"; \"One quick search found no triangular or three-direction memristor crossbar; that is not a thorough novelty check.\"; \"I only saw the search summary and am not certain that link is the right paper.\""
+ },
+ "prior_art": [
+  {
+   "name": "Large MoS2 memtransistor arrays",
+   "quote": "\"Three-terminal crossbars: large MoS2 memtransistor arrays have been built.\""
+  },
+  {
+   "name": "Dual-gated memtransistor vector-matrix-vector product paper",
+   "quote": "\"A dual-gated memtransistor paper reportedly computes vector-matrix-vector products in one step\""
+  },
+  {
+   "name": "Sun & Ielmini one-step matrix equation solving",
+   "quote": "\"Sun and Ielmini's one-step matrix equation solving ... wire separate arrays together in ways a shared third layer might integrate.\""
+  },
+  {
+   "name": "Sun & Ielmini one-step regression",
+   "quote": "\"and one-step regression wire separate arrays together in ways a shared third layer might integrate.\""
+  }
+ ],
+ "quantitative_results": [
+  "\"there are 19 triple points\"",
+  "\"plus 6 a–b-only crossings\"",
+  "\"the c-wire currents tracked the ideal correlation and found a hidden delay of 11 correctly\"",
+  "\"two simultaneous events were ambiguous in 58 of 171 cases with two projections\"",
+  "\"and in none with three\"",
+  "\"For three events, it dropped from 567 of 969 to 28 of 969.\""
+ ]
+}

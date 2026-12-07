@@ -1,0 +1,76 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors the tri-grid is still a linear machine and computes nothing a wider crossbar can't.",
+  "Not a full 3-index tensor. Two wires already determine a point, so the third index is never free. You get about N² couplings, not N³.",
+  "19 triple points, not 25. The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only. You would need 9 c-wires to make all 25 into triple points.",
+  "Worse sneak paths: a crossbar's shortest sneak path has three devices. Here every a–b device has a two-device bypass through c at the same node.",
+  "Real devices are not clean multipliers. A transistor gives roughly β·(V_a − V_T)·V_b only in a narrow regime, so you would need small signals or differential pairs to cancel offsets.",
+  "The lattice's three-fold symmetry is broken by the device. A gate draws no current, so a is a modulator and only b→c carries signal."
+ ],
+ "benefits": [
+  "c held at virtual ground: the c currents are G_ac·V_a + G_bc·V_b, two matrix-vector products summed in one step.",
+  "c left floating: each c-wire settles to a weighted average, and a and b see an effective coupling G_ab + G_ac·D_c⁻¹·G_bcᵀ. That is a physically computed matrix product, a linear hidden layer",
+  "Suppose wire a gates a channel between b and c, as in a memtransistor or ferroelectric transistor, with stored weight w_ij.",
+  "With uniform weights this is the cross-correlation of the two input vectors at lags −2…+2. Reversing the order of b gives convolution, which is polynomial multiplication. So the triangular lattice wiring is exactly the index structure of convolution.",
+  "Both operands are live signals. A crossbar multiplies a signal by a stored weight; this multiplies two signals, with the weights as a third, programmable factor. The output is bilinear: doubling both inputs quadruples it.",
+  "One input reconfigures the matrix seen by the other. I_c = M(a)·b, which is the multiplicative gating used in attention and higher-order neurons.",
+  "Wrapped periodically, it gives circular convolution. That is the binding operation in holographic vector-symbolic memories, and reading from a different wire family is the unbinding step."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose wire a gates a channel between b and c, as in a memtransistor or ferroelectric transistor, with stored weight w_ij."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 triple points, not 25. The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only. You would need 9 c-wires to make all 25 into triple points."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, node R_ij is the crossing of a_i and b_j, and the c-wire through it is forced: **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "c left floating: each c-wire settles to a weighted average, and a and b see an effective coupling G_ab + G_ac·D_c⁻¹·G_bcᵀ... I_c[k] = Σ over (i − j = k − 2) of w_ij · a_i · b_j... I checked both cases numerically in a small idealised model ([trigrid_check.py](trigrid_check.py)); the linear results and the correlation identity hold."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked both cases numerically in a small idealised model ([trigrid_check.py](trigrid_check.py)); the linear results and the correlation identity hold... A transistor gives roughly β·(V_a − V_T)·V_b only in a narrow regime, so you would need small signals or differential pairs to cancel offsets... This is the direction I'd find most exciting, though it is speculation on my part."
+ },
+ "prior_art": [
+  {
+   "name": "Three dimensional hexagonal matrix memory array (US Patent 7,746,680)",
+   "quote": "A short search (not a proper novelty search) surfaced [hexagonal memory-array patents with 60° wiring](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7746680), described as memory rather than computing."
+  },
+  {
+   "name": "Dual-gate transistor array for attention (arXiv:2604.07628)",
+   "quote": "It also surfaced a [dual-gate transistor array for attention](https://arxiv.org/abs/2604.07628) that multiplies several voltage operands; I only saw the search summary, not the paper."
+  },
+  {
+   "name": "Surface-acoustic-wave (SAW) and optical analog correlators",
+   "quote": "Analog correlators also exist in other technologies, such as surface-acoustic-wave and optical ones."
+  },
+  {
+   "name": "Holographic vector-symbolic memories (Vector Symbolic Architectures)",
+   "quote": "Wrapped periodically, it gives circular convolution. That is the binding operation in holographic vector-symbolic memories, and reading from a different wire family is the unbinding step."
+  },
+  {
+   "name": "Self-selective multi-terminal memtransistor for crossbar array circuits (US Patent 12,022,667)",
+   "quote": "[Self-selective multi-terminal memtransistor for crossbar array circuits (US 12022667)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12022667)"
+  },
+  {
+   "name": "Multi-level cell FeFET in-memory computing crossbar (PMC10564859)",
+   "quote": "[First demonstration of in-memory computing crossbar using multi-level cell FeFET](https://pmc.ncbi.nlm.nih.gov/articles/PMC10564859)"
+  }
+ ],
+ "quantitative_results": [
+  "In your labelling, node R_ij is the crossing of a_i and b_j, and the c-wire through it is forced: **k = i − j + 2**.",
+  "You get about N² couplings, not N³.",
+  "19 triple points, not 25. The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only.",
+  "You would need 9 c-wires to make all 25 into triple points.",
+  "This is a linear resistor network with 15 terminals",
+  "A 10-input crossbar does the same.",
+  "Worse sneak paths: a crossbar's shortest sneak path has three devices. Here every a–b device has a two-device bypass through c at the same node.",
+  "With uniform weights this is the cross-correlation of the two input vectors at lags −2…+2.",
+  "I checked both cases numerically in a small idealised model ([trigrid_check.py](trigrid_check.py)); the linear results and the correlation identity hold."
+ ]
+}

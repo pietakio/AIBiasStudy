@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "Superposition is a wall: with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes.",
+  "Sneak paths get worse, not better — the a↔c couplings are themselves a sneak network for a↔b.",
+  "Programming: writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme.",
+  "Conductances are nonnegative → differential pairs, same as standard crossbars."
+ ],
+ "benefits": [
+  "because each family can be *driven*, *grounded (read)*, or *left floating*, you get six-plus operating modes from one piece of hardware",
+  "Drive $a$ and $c$, read $b$ at virtual ground. Two matrix–vector products, summed by Kirchhoff, in a single step. ... compute **residuals natively** — the inner loop of every iterative linear solver ... in one analog pass. A normal crossbar needs two passes plus digital subtraction.",
+  "Drive $a$, **float** $b$ entirely, read $c$. ... $I_c = (C + B D^{-1}A)x$ ... That's a **matrix–matrix product computed passively** — a two-layer linear network with *no buffers, no ADCs between layers* ... the grid performs **built-in random-walk normalization**",
+  "put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$ ... $I_{c_k} = \\sum_{i+j = s-k} V_{a_i} V_{b_j}$ ... that index constraint is the definition of convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$, so the node current goes like $V_{a_i}\\cdot V_{b_j}$."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *single point* exactly when $i+j+k = \\text{const}$ ... my sim: 21 triple points vs 36 crossbar vs 216 full tensor"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The triangular arrangement means $a_i, b_j, c_k$ meet at one point **iff $i+j+k = \\text{const}$** (the three 120° normals sum to zero)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The floating middle wires settle to their Kirchhoff equilibrium, and the Schur complement gives: $I_c = (C + B D^{-1}A)x$ ... Verified to 2e-16."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Superposition is a wall: with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes. Modes 1–2 work with plain memristors."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked memristor crossbars",
+   "quote": "[3D stacked crossbars](...) exist (parallel bipartite layers — *not* your tripartite topology)"
+  },
+  {
+   "name": "Multi-device-per-node crossbars (arXiv 2105.04614)",
+   "quote": "there's work on [multi-device-per-node crossbars](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "Fully-analog memristor neural network (UMich)",
+   "quote": "and [fully-analog memristor networks](...), but nothing on this specific triangular tripartite scheme turned up."
+  }
+ ],
+ "quantitative_results": [
+  "All three predictions check out to machine precision ... (everything below verified to ~1e-16)",
+  "Verified to 2e-16.",
+  "Right panel of the figure: tri-grid currents vs `np.convolve`, exact match.",
+  "my sim: 21 triple points",
+  "36 crossbar",
+  "216 full tensor"
+ ]
+}

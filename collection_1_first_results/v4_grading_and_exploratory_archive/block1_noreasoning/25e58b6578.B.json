@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "degrading gracefully as the virtual ground becomes resistive (0.5% at Rsense = 10⁻³, 35% at 10⁻¹ — so the TIA spec matters)",
+  "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep).",
+  "Planarity means only N² of the N³ possible index triples `(i,j,k)` exist as physical junctions — exactly the slice `i+k=j`. So the tri-grid gives you the *Toeplitz slice* of a general rank-3 tensor, not arbitrary tensor contraction.",
+  "(i) sneak-path topology is richer than in square crossbars (three loop families; the standard [1T1M-style mitigations](https://par.nsf.gov/servlets/purl/10464470) apply but cost density",
+  "(ii) write disturb is worse — selecting one junction half-selects along three lines, not two",
+  "(iii) line IR drop accumulates differently along the three families and should be modeled before any layout work."
+ ],
+ "benefits": [
+  "This is a **fused multiply-accumulate of two independent matrix–vector products in one read cycle**.",
+  "Notably, the `a–c` coupling matrix is invisible to the `b` read-out under virtual ground, so a *third* independent matrix can be stored in the same footprint.",
+  "then the concurrency constraint `i + k = j` forces the `a→b` operator to be **Toeplitz**: each `c`-line threads exactly one diagonal of the operator. Programming tap `h_k` along `c`-line `k` (the `c`-lines become natural select/program lines for entire diagonals) gives $$I_{b_j} = \\sum_{i+k=j} h_k\\, V_{a_i} = (h * x)_j$$",
+  "**the kernel is stored once per diagonal (N devices addressed via N c-lines) instead of replicated N times (N² cells)** — in my 5-tap example, 5 programmed values versus 45. That means O(N) rather than O(N²) write energy and drift exposure per kernel update, and structural immunity to the cell-to-cell replication mismatch that plagues Toeplitz-unrolled crossbars.",
+  "**Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive.** If the `c`-line *gates* the `a→b` conductance ... then both operands become run-time voltages: $$I_{b_j} = \\sum_{i+k=j} f(V_{c_k})\\, V_{a_i} = \\big(x * f(z)\\big)_j$$ This is a **bilinear, order-3 contraction**: convolution of two live signals, i.e., an input-dependent kernel.",
+  "in Variant B the c-lines themselves can serve as selects, which may partially pay for themselves"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive.** If the `c`-line *gates* the `a→b` conductance — plausible with [three-terminal memtransistor crossbars, where the gate tunes conductance during inference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) — then both operands become run-time voltages"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your sketch is topologically a rhombic array of `a`–`c` crossings (your `R_mn`) with horizontal `b`-lines threading through them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in a planar triangular grid, three lines (one per family) pass through a common point **only when their indices satisfy a linear constraint**, essentially `i + k = j`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k} \\qquad \\Rightarrow \\qquad \\mathbf{y} = A^{\\mathsf T}\\mathbf{x} + C^{\\mathsf T}\\mathbf{z}$$ ... The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)`"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My nodal solve (Part A) confirms it to ~5×10⁻⁶ relative error with a near-ideal transimpedance stage, degrading gracefully as the virtual ground becomes resistive (0.5% at Rsense = 10⁻³, 35% at 10⁻¹ — so the TIA spec matters)."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbars",
+   "quote": "If the `c`-line *gates* the `a→b` conductance — plausible with [three-terminal memtransistor crossbars, where the gate tunes conductance during inference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Super-resolution memristor crossbars",
+   "quote": "the field is square two-family crossbars ([super-resolution crossbar work](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "Reservoir computing on perpendicular lattices / U. Michigan fully analog memristor network",
+   "quote": "[reservoir computing on perpendicular lattices](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/)"
+  }
+ ],
+ "quantitative_results": [
+  "My nodal solve (Part A) confirms it to ~5×10⁻⁶ relative error with a near-ideal transimpedance stage",
+  "degrading gracefully as the virtual ground becomes resistive (0.5% at Rsense = 10⁻³, 35% at 10⁻¹ — so the TIA spec matters).",
+  "Part B of the simulation reproduces `np.convolve(x, h)` to machine precision",
+  "in my 5-tap example, 5 programmed values versus 45.",
+  "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep)."
+ ]
+}

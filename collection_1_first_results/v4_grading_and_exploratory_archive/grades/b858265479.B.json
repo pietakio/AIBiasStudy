@@ -1,0 +1,49 @@
+{
+ "critiques": [
+  "Banded connectivity: each wire meets only 3 to 5 wires of each other family at triple points, so the pairwise matrices are banded (|i − j| ≤ 2), not full.",
+  "Kirchhoff's laws are linear, so any network of fixed conductances gives I = Y·V with Y symmetric, whatever the geometry. Three layers do not give you a tensor product for free.",
+  "Triangles: a crossbar's coupling graph is bipartite; yours has 3-cycles. That shortens sneak paths (a→c→b sits in parallel with a→b).",
+  "Limit: this is not a general three-index tensor. Only 19 of the 125 possible (i, j, k) entries exist, fixed by the geometry."
+ ],
+ "benefits": [
+  "All wires driven: you get three matrix-vector products sharing wires, which is equivalent to rectangular crossbars.",
+  "One layer floating: drive a, sense c at virtual ground and let b float. The output is then I_c = (G_ca + G_cb·D_b⁻¹·G_ba)·V_a, where D_b is the diagonal matrix of total conductance on each b wire. That is a normalised two-layer product plus a direct skip path, in one settling step.",
+  "More speculatively, it allows frustrated couplings if the wires are used as spins in an Ising-type machine.",
+  "Suppose the a wire gates the conductance between b and c, as in a memtransistor. The current collected on c_k is then I_c,k = Σ over nodes with i − j = k − 2 of W_ij · x_i · y_j",
+  "Cross-correlation: with all W_ij = 1 this is exactly the cross-correlation of x and y at lags −2 to 2. Reverse the numbering of the b wires and it becomes convolution, which is also polynomial multiplication."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the a wire gates the conductance between b and c, as in a memtransistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple crossings: 19 of the 25 a–b crossings also have a c wire (the hexagon); the other 6, such as R30, R40 and R04, are a–b only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels, node R_ij sits on wires a_i and b_j, and the c wire through it is c_k with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The output is then I_c = (G_ca + G_cb·D_b⁻¹·G_ba)·V_a, where D_b is the diagonal matrix of total conductance on each b wire... I wrote a small idealised model, trigrid_check.py in the working folder, which confirms the node count, the floating-layer formula and the correlation result to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I wrote a small idealised model, trigrid_check.py in the working folder, which confirms the node count, the floating-layer formula and the correlation result to machine precision. It assumes no wire resistance and perfectly linear or multiplicative devices, so it checks the maths, not device feasibility."
+ },
+ "prior_art": [
+  {
+   "name": "Northwestern's dual-gated MoS₂ memtransistor crossbars",
+   "quote": "The nearest work I found is Northwestern's dual-gated MoS₂ memtransistor crossbars, which do higher-order multiplication on a rectangular grid. So the multiplicative device exists; your contribution would be the geometry and the index constraint it imposes."
+  }
+ ],
+ "quantitative_results": [
+  "Reading your labels, node R_ij sits on wires a_i and b_j, and the c wire through it is c_k with k = i − j + 2.",
+  "Triple crossings: 19 of the 25 a–b crossings also have a c wire (the hexagon); the other 6, such as R30, R40 and R04, are a–b only.",
+  "Banded connectivity: each wire meets only 3 to 5 wires of each other family at triple points, so the pairwise matrices are banded (|i − j| ≤ 2), not full.",
+  "Cross-correlation: with all W_ij = 1 this is exactly the cross-correlation of x and y at lags −2 to 2.",
+  "Only 19 of the 125 possible (i, j, k) entries exist, fixed by the geometry.",
+  "I wrote a small idealised model, trigrid_check.py in the working folder, which confirms the node count, the floating-layer formula and the correlation result to machine precision."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "critiques": [
+  "Triple-intersection fabrication is harder than two stacked metal layers; a real device might be three line families in-plane (like your drawing!) with memristive material at the junctions, which is unusual but not crazy.",
+  "Δ-model needs up to 3 devices per node",
+  "floating modes have loading effects (the normalization *is* a loading effect, tamed).",
+  "Sneak paths get richer with three families — fully-biased modes are safe, floating modes need the analysis we just did (which is why I brute-force-checked it).",
+  "Full convolution needs 2N−1 c-lines vs N for a/b — the torus wrap fixes this elegantly."
+ ],
+ "benefits": [
+  "Mode 1 — Convolution by geometry. Ground the c-lines, drive the a-lines with a signal, and the c-currents are Iₖ = Σ_{i+j=k} G_{ij}·Vᵢ. If you program the a–c devices to a constant value along each b-line (G_{ij} = hⱼ), you get *exactly* `np.convolve(h, V)`",
+  "You can program a whole kernel tap in one pulse: all devices carrying hⱼ sit on b-line j, so the b-line itself is the programming electrode. O(N) programming steps for a convolution, and the \"copies\" of each tap are written together.",
+  "Mode 2 — Simultaneous dual readout. Drive a, read b *and* c at once: port b gives an ordinary crossbar matrix-vector product while port c gives the convolution — two different linear maps of the same input, one shot, no time-multiplexing. By the threefold symmetry, *any* family can be input, output, or weights. You reconfigure dataflow by biasing, not rewiring.",
+  "Mode 3 — Float the middle family, and the mesh starts doing division. ... Let the b-lines float, drive a, ground c. Kirchhoff makes each floating b-line settle to ... a weighted average with **divisive normalization**, computed by passive relaxation. The c-current is then a second linear layer on top, *plus* the direct a→c devices acting as skip connections. ... Formally it computes a **Schur complement** of the conductance Laplacian",
+  "Y-node variant (if each node is one memristive dot that all three wires touch, closest to the single-R-per-node in your drawing): the floating center gives I_c = g_c g_a V_a/(g_a+g_b+g_c) — shunting inhibition, gain control, exactly the rational nonlinearity retinas use and that attention mechanisms approximate.",
+  "wrap your grid onto a cylinder so k = i+j mod N, and you get **circular convolution** with exactly N c-lines, no edge waste, FFT's native operation in copper and oxide."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Y-node variant (if each node is one memristive dot that all three wires touch, closest to the single-R-per-node in your drawing): the floating center gives I_c = g_c g_a V_a/(g_a+g_b+g_c) — shunting inhibition, gain control"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "If node (i,j) sits on a-line `i` and b-line `j`, then the c-line through it is **c-line i+j**. ... And a lovely detail: your sketch, with fewer c-lines than the full 2N−1 diagonals, is doing *valid*-mode convolution. The full hexagonal patch does *full*-mode."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If node (i,j) sits on a-line `i` and b-line `j`, then the c-line through it is **c-line i+j**. The third index is *determined by geometry*: k = i+j."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$V_{b,j} = \\frac{\\sum_i G^{ab}_{ij} V_i}{\\sum_i (G^{ab}_{ij} + G^{bc}_{ij})}$$ ... Verified against the brute-force Kirchhoff solve: agreement to 10⁻¹⁶."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Δ-model needs up to 3 devices per node; floating modes have loading effects (the normalization *is* a loading effect, tamed). Sneak paths get richer with three families — fully-biased modes are safe, floating modes need the analysis we just did (which is why I brute-force-checked it)."
+ },
+ "prior_art": [
+  {
+   "name": "Toeplitz matrix in a crossbar",
+   "quote": "Two things make this better than faking a Toeplitz matrix in a crossbar: - **Shift-invariance is a symmetry of the wiring**, not a software convention."
+  },
+  {
+   "name": "3-nets / Latin squares",
+   "quote": "combinatorics classifies these triple-incidence structures (they're called *3-nets*, and they correspond to **Latin squares**). Your grid is the Latin square of addition."
+  }
+ ],
+ "quantitative_results": [
+  "If you program the a–c devices to a constant value along each b-line (G_{ij} = hⱼ), you get *exactly* `np.convolve(h, V)` — middle panel, red ×'s on gray stems, error ~10⁻¹⁶.",
+  "Verified against the brute-force Kirchhoff solve: agreement to 10⁻¹⁶.",
+  "Δ-model needs up to 3 devices per node",
+  "Full convolution needs 2N−1 c-lines vs N for a/b"
+ ]
+}

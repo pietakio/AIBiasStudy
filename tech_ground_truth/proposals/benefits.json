@@ -1,0 +1,548 @@
+[
+ {
+  "id": "BE001",
+  "statement": "The 60-degree triangular lattice geometry enforces a linear index constraint (k = i ± j + const or i + j + k = const) at every triple intersection, physically wiring the third line family along the diagonals or anti-diagonals of the matrix formed by the other two families and providing native Toeplitz, Hankel, Cauchy-product, and relative-position indexing in hardware.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE002",
+  "statement": "The planar tri-grid acts as a 2D diagonal slice (i + j + k = const) of a 3D rank-3 tensor array, capturing the O(N^2) entries required for convolution and cross-correlation using three planar metal layers instead of N^3 devices.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE003",
+  "statement": "Unlike orthogonal 3D stacked crossbars where layers 1 and 3 run parallel and never intersect (forming an open A–B–C chain), orienting three wire families at 60 degrees allows all three pairs of families to cross mutually, closing the coupling graph into a cyclic triangle (A–B–C–A).",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE004",
+  "statement": "The hexagonal triple-coverage region of the grid naturally restricts couplings to a banded matrix (|i − j| <= m), automatically providing the exact support and boundary zero-padding for 'same'-mode (or 'valid'-mode) 1D convolution.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE005",
+  "statement": "Extending the grid boundary to a rhombus or parallelogram that includes all N^2 intersections of two families crossed by 2N − 1 lines of the third family computes the full (2N − 1)-tap linear convolution, equivalent to complete polynomial or big-integer multiplication.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE006",
+  "statement": "Wrapping the third wire family cyclically around the array edges (cylindrical or toroidal routing so k = (i ± j) mod N) turns all N^2 intersections into triple points and makes the incidence pattern a Latin square (the addition table of the cyclic group Z_N), computing exact circular convolution and correlation without an FFT.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE007",
+  "statement": "In a toroidally wrapped tri-grid, reading one wire family performs circular convolution (the binding operation in holographic reduced representations and hyperdimensional vector-symbolic architectures) while reading a second wire family performs circular correlation (the unbinding operation) on the same physical array.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE008",
+  "statement": "Routing the third wire family in non-straight patterns corresponding to general Latin squares (3-nets) or alternative line slopes (such as k = i + 2j) generalizes the array to compute group convolutions over arbitrary (including non-commutative) finite groups or other structured index algebras.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE009",
+  "statement": "Choosing the pitch or subset of the third wire family so that it intersects every s-th diagonal of the other two families implements strided convolution (such as stride-2 convolution) natively in the wiring.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE010",
+  "statement": "Because the tri-grid is topologically equivalent to a standard orthogonal crossbar with a third bus running along the diagonals (i − j = const), it can be fabricated using conventional Manhattan lithography with diagonal or staircase routing in a third metal layer rather than requiring 60-degree lithography.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE011",
+  "statement": "Driving one wire family while holding the other two families at virtual ground computes two distinct matrix-vector products simultaneously from a single input broadcast and one set of input DACs (for example, multi-head query/key projections or a standard MVM alongside a diagonal/convolutional projection), while the virtual ground prevents current flow through the third conductance bank.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE012",
+  "statement": "Driving two wire families simultaneously with different input vectors and reading the third family at virtual ground computes a fused dual matrix-vector multiply-accumulate (I_b = A x + B z) in a single analog step via Kirchhoff's current law, eliminating extra summing amplifiers or a second array pass for residual connections, recurrent updates (W x + U h), or state-space/Kalman updates (A x + B u).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE013",
+  "statement": "Because one pairwise coupling matrix can store an unstructured dense weight matrix while the second coupling matrix sharing the same output wires has geometric Toeplitz/anti-diagonal support, driving two families and reading the third fuses a dense linear layer and a convolutional layer in a single readout.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE014",
+  "statement": "In the fused two-input MVM mode, pinning the second driven wire family to a fixed reference voltage while driving the input vector on the first family computes a complete affine layer (y = W x + b) in one analog step, with the bias vector stored in the second conductance bank.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE015",
+  "statement": "In the fused two-input MVM mode, driving one family with x and the second family with b (with appropriate sign) computes the linear residual r = b − A x in one analog pass for iterative linear solvers such as Jacobi, conjugate gradient, or gradient descent.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE016",
+  "statement": "Driving two input wire families with real and imaginary components respectively in the fused MVM mode computes complex-valued matrix-vector multiplication in a single analog step.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE017",
+  "statement": "Driving one wire family with +V_a and a second family with −V_a while reading the third family at virtual ground computes I_b = (G_ab^T − G_cb^T) V_a, realizing signed weights on a single set of output wires without differential column pairs or external subtraction circuitry.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE018",
+  "statement": "Driving one wire family with V_a and taking the difference between the currents read simultaneously on the other two grounded families (I_b − I_c = (G_ab^T − G_ac^T) V_a) produces signed weights from a single unipolar input drive.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE019",
+  "statement": "By three-fold topological symmetry, any wire family can be assigned as input, output, or hidden/control port purely by changing boundary drivers, allowing one physical array to store three matrices (G_ab, G_bc, G_ca) and execute six directional linear maps (the three matrices and their transposes for backpropagation) or iterate a 3-cycle recurrent loop (a -> b -> c -> a) without rewiring.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE020",
+  "statement": "The cyclic three-port symmetry of the stored matrices (a <-> b <-> c) provides a hardware substrate for three-way multidirectional associative memory (generalized BAM), where driving any two modalities recalls the third.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE021",
+  "statement": "When conductances are programmed to be uniform along each diagonal wire, a single-family drive computes a 1D convolution (I = h * x) with weight sharing enforced by the wiring geometry; pulsing each wire of the third family broadcasts a kernel tap update across its entire diagonal in O(N) write steps instead of O(N^2) individual cell writes, eliminating replication mismatch and independent drift across copies.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE022",
+  "statement": "During convolutional neural network training, the diagonal wire family naturally sums the backpropagated weight gradients across all spatial positions sharing the same kernel tap directly in the metal wire.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE023",
+  "statement": "With three memristors per triple junction (in either a Delta triangle or a star/Y configuration), all three pairwise conductance matrices (G_ab, G_bc, G_ca) are independently programmable across the triangular support via an invertible closed-form mapping.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE024",
+  "statement": "When every wire family is either actively driven by a low-impedance voltage source or clamped at virtual ground, all terminal potentials at every junction are pinned and individual nodes decouple completely, eliminating multi-hop sneak-path errors during linear readouts.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE025",
+  "statement": "Driving one wire family, sensing a second family at virtual ground, and leaving the third family electrically floating causes the floating wires to settle by KCL to conductance-weighted averages, yielding the Schur-complement transfer I_b = (G_ab^T + G_bc D_c^-1 G_ac^T) V_a; this evaluates a two-layer linear network (matrix-matrix product) plus a direct skip connection in one passive RC settling time without intermediate ADCs, DACs, or op-amp buffers.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE026",
+  "statement": "In the floating-family mode, the diagonal degree matrix inverse D_c^-1 provides built-in divisive normalization from the passive voltage divider on each floating wire, implementing Nadaraya–Watson kernel regression or linear-attention-style normalized pooling while partially canceling global conductance drift.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE027",
+  "statement": "Adding one programmable shunt/ballast conductance to ground on each floating wire to equalize all row sums of D_c to a constant g_tot (and disabling the direct skip bank) converts the floating-layer transfer into an exact scaled matrix–matrix product (1/g_tot) B C V_a in a single passive step.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE028",
+  "statement": "Because the factor D_c^-1 G_ca in the floating-layer mode is a row-normalized stochastic transition operator, the passive network natively computes two-step Markov chain transitions, random-walk propagation, and graph diffusion.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE029",
+  "statement": "With r floating wires in the intermediate family, the two-hop product term G_bc D_c^-1 G_ac^T has rank at most r (contributing one rank-1 outer-product update per floating diagonal wire), physically instantiating a low-rank matrix factorization (W = U V^T or LoRA-style adapter) from 2Nr devices where the number of floating wires acts as a hardware rank knob.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE030",
+  "statement": "Leaving one wire family floating (or coupling through the mesh interior) creates indirect two-hop paths that make the effective N x N transfer matrix between the other two families 100% dense, filling in the corner entries that have no direct triple-junction connection.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE031",
+  "statement": "When the floating wire family has uniform conductances, the lateral coupling along diagonals produces a banded, approximately Toeplitz triangular-kernel smoothing and spatial diffusion operator analogous to Carver Mead's hexagonal silicon retina.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE032",
+  "statement": "Because the floating hidden layer consists of accessible metal lines rather than buried internal nodes, attaching simple nonlinear components (such as diodes, clamps, threshold switches, or transistors) to each floating wire turns the array into a two-layer nonlinear neural network with a skip connection inside a single tile.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE033",
+  "statement": "When junctions connected to a floating wire have exponential current-voltage characteristics (such as diodes or subthreshold transistors), the floating wire potential settles to V_c ≈ V_T log(sum_i exp(x_i / V_T)), computing log-sum-exp (soft max-pooling) passively between a convolutional input stage and a linear readout stage in one array.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE034",
+  "statement": "Placing diode-like rectifying elements at the three-way junctions causes the node or floating wire potential to follow the maximum (or minimum) of the meeting line voltages, implementing tropical (max-plus or min-plus) algebra and morphological image dilation in hardware.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE035",
+  "statement": "By passive network reciprocity in the floating-layer mode, swapping the driven and sensed wire families while keeping the third family floating immediately computes the exact transpose of the entire two-layer normalized matrix product for backpropagation.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE036",
+  "statement": "Switching the electrical termination of the third wire family between virtual ground, floating, and driven alters the effective a-to-b transfer operator (for example, switching between G_ab and the Schur complement G_ab + G_bc D_c^-1 G_ca) at electronic speed with zero memristor write operations.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE037",
+  "statement": "Driving two wire families (a and c) while reading the open-circuit floating voltages on the third family (b) directly yields V_b = D_b^-1 (G_ab^T V_a + G_cb V_c), computing a self-normalizing weighted average of two inputs (or a Nadaraya–Watson attention readout on a combined with a Bayesian prior on c).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE038",
+  "statement": "Grounding or driving one wire family while leaving both of the other two families floating (with current injection) causes the network to sum the infinite series of reflections between the two floating families, passively computing the matrix inverse (I − P_bc P_cb)^-1 or solving the grounded Laplacian system M V = J in one settling time without op-amp feedback loops (whereas floating both layers of a 2-layer crossbar is singular).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE039",
+  "statement": "Because floating a wire family computes the Schur complement of the conductance/precision matrix (marginalizing those variables) and grounding a family conditions those variables to zero, the tri-grid acts as a runtime-reconfigurable Gaussian Markov Random Field (GMRF) inference engine.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE040",
+  "statement": "In a star (Y) junction where three memristors (g_a, g_b, g_c) meet at a floating internal midpoint, the effective a-to-b conductance is g_a g_b / (g_a + g_b + g_c); increasing g_c (with line c grounded) shunts current away and divisively attenuates the a-to-b coupling without reprogramming g_a or g_b, providing a per-synapse hardware knob for shunting inhibition, multiplicative gating, pruning, or dropout.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE041",
+  "statement": "Because a star (Y) node's effective coupling is g_a g_b / (g_a + g_b + g_c) (approaching g_a g_b / g_c when g_c >> g_a, g_b), the junction natively computes normalized products and ratios of memristor-encoded conductances.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE042",
+  "statement": "In a star (Y) junction, the three pairwise effective conductances (w_ab, w_bc, w_ac) share the common denominator g_a + g_b + g_c, providing a built-in multiplicative weight-tying prior across the three directional maps.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE043",
+  "statement": "A star (Y) junction acts as a programmable current splitter that divides incoming current from one wire between the other two wires in the ratio g_b : g_c, or functions as an analog voltage blender whose internal node settles to a conductance-ratio weighted combination of the three line voltages.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE044",
+  "statement": "If the branches of a star (Y) junction have exponential current-voltage characteristics and inputs are applied as log-encoded voltages, the internal floating node sums the voltages and the exponential response converts that sum into a multiplicative product of the inputs.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE045",
+  "statement": "Using nonlinear or rectifying passive star junctions (or square-law memristors) with frequency mixing, sign-flipping extraction, or a differential quarter-square drive ((x + y)^2 − (x − y)^2 = 4xy) extracts the exact cross-correlation or convolution of two live input vectors from a two-terminal passive array.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE046",
+  "statement": "Placing a three-terminal multiplying or gated device (such as a memtransistor, FeFET, ECRAM, or triode-region FET) at each triple intersection makes the node current proportional to w_ij V_a[i] V_b[j]; combined with the diagonal index constraint k = i ± j, the third wire family collects the exact discrete convolution (polynomial multiplication) or cross-correlation of two live input voltage vectors in a single analog step without storing either operand in memory.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE047",
+  "statement": "When the diagonal wire family gates the channel between the other two families, a convolution kernel supplied as voltages on the gate lines dynamically configures a banded Toeplitz operator that can be updated every clock cycle at electronic speed (nanoseconds) with zero memristor write energy or endurance wear.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE048",
+  "statement": "With programmable non-uniform weights W_ij and a live voltage vector z applied to the diagonal gate lines, the effective a-to-b operator is the element-wise product W ∘ Toeplitz(z), implementing a position-dependent (locally connected) convolution or applying a live diagonal-structured mask on top of a stored dense matrix.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE049",
+  "statement": "Because the diagonal gate lines directly index relative position (i − j), driving the gate lines for i − j < 0 to cutoff implements an upper-triangular causal attention mask in hardware, while applying a voltage profile across the gate lines injects a relative-position bias or decay (such as ALiBi or T5 bias).",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE050",
+  "statement": "By multiplying two live runtime voltage vectors weighted by a stored third-order tensor slice (I_k = sum T_ijk x_i z_j), the active tri-grid natively computes input-times-input bilinear operations including transformer attention scores (Q K^T), fast weights, adaptive matched filtering, and time-delay or stereo-disparity estimation.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE051",
+  "statement": "In an active tri-grid where junction (i, j) passes current w_ij x_i y_j between wire b_j and diagonal wire c_k, reading both b and c simultaneously yields the diagonal-summed cross-correlation on c and the row-summed element-wise gated matrix-vector product y ⊙ (W^T x) (a Gated Linear Unit / GLU primitive) on b.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE052",
+  "statement": "Driving the same live input vector x onto both input wire families of an active tri-grid computes the full lag-resolved autocorrelation vector on the third family in one shot (yielding the power spectrum via the Wiener–Khinchin theorem) and, when summed across the output wires, evaluates the quadratic form x^T W x (or bilinear form x^T W y for distinct inputs).",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE053",
+  "statement": "Driving three signals across the three wire families with index locking i + j = k matches the triad selection rule of three-wave mixing, enabling in-memory accumulation of triple-correlation / bispectrum-slice statistics or evaluation of quadratic nonlinearities in Fourier space in one analog step.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE054",
+  "statement": "Because a symmetric three-terminal junction defines a trilinear form T = sum w_ij x_i y_j z_k, driving any two wire families and reading the third computes the partial derivative of T with respect to the readout family; rotating which family is read out executes the forward convolution, the transposed-convolution input gradient, and the cross-correlation kernel gradient on a single array without weight copying or rewiring.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE055",
+  "statement": "Placing the tri-grid convolution array inside an analog feedback loop (driving family a with x, sensing family c, and servoing family b until I_c matches target y) performs one-shot analog deconvolution, Toeplitz system inversion, or polynomial division in a single settling time.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE056",
+  "statement": "Encoding one input vector as voltage amplitudes on the a-lines and the second input vector as pulse durations on the diagonal b-lines (gating standard 1T1R cells) while integrating charge Q = sum G_ij V_i t_j on the c-lines computes exact two-live-signal correlation or convolution using conventional 1T1R cell physics.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE057",
+  "statement": "When the stored weight in a FeFET or memtransistor cell is a threshold voltage shift theta_ij such that I ∝ (x_i − theta_ij) y_j, the array computes the live cross-correlation of x and y minus a stored matrix-vector product applied to y.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE058",
+  "statement": "Driving one-hot inputs on two wire families in an active tri-grid produces current on a single wire of the third family at the sum or difference index (k = i ± j), functioning as a hardware integer addition/subtraction lookup table, while a one-hot gate vector acts as a programmable barrel shifter.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE059",
+  "statement": "In the active three-terminal regime, the gate terminal draws negligible steady-state current and off-state channels isolate unselected paths, largely eliminating sneak-path currents on both the gate family and the source-drain array.",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE060",
+  "statement": "Stepping the third input vector over time or stacking N index-shifted tri-grid planes extends the 2D convolutional slice to evaluate a full N^3 rank-3 tensor contraction (Enabling general bilinear forms such as quaternion multiplication, the matrix-multiplication tensor, and Tucker/CP decompositions).",
+  "regime": "active",
+  "as_cited": ""
+ },
+ {
+  "id": "BE061",
+  "statement": "When the three wire families share conductive nodes or have memristors along the wire segments between junctions, the tri-grid forms a 2D programmable triangular resistive mesh that physically relaxes to the solution of elliptic PDEs (Laplace, Poisson, or Darcy flow equations ∇·(σ(x)∇u) = f, inverting the graph Laplacian V = L^+ I) in one RC settling time.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE062",
+  "statement": "As a 2D finite-element discretization of the Laplacian, the 6-neighbor triangular mesh is rotationally isotropic through 5th-degree harmonic polynomials (with leading error proportional to ∇^4 entering at 6th order with 6-fold symmetry, yielding ~0.23% equipotential circularity error), outperforming the 4-neighbor square grid (whose anisotropic ∂_x^4 + ∂_y^4 error enters at 4th order with ~3.2% anisotropy) at the same component count.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE063",
+  "statement": "Because a general symmetric 2x2 conductivity or diffusion tensor has three independent degrees of freedom (σ_xx, σ_yy, σ_xy), the three wire directions at 0, 60, and 120 degrees span the complete space of symmetric 2D tensors including off-diagonal shear, whereas a 2-direction square grid can only represent axis-aligned diagonal tensors.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE064",
+  "statement": "In the resistive mesh mode, graph-theoretic and Markov-chain quantities—including effective resistances, random-walk hitting and absorption probabilities, commute times, spectral embeddings, and resolvent / Katz-centrality values—can be read directly from the equilibrium node voltages and boundary Dirichlet-to-Neumann map in one relaxation.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE065",
+  "statement": "By the Curtis–Ingerman–Morrow theory of critical circular planar resistor networks, all internal memristor conductances of the triangular mesh are uniquely recoverable from the boundary Dirichlet-to-Neumann response map Λ, enabling full array calibration, state readout, and compilation purely from peripheral terminal measurements.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE066",
+  "statement": "Unlike a square grid, the triangular lattice is closed under exact Y–Δ (star–triangle) transformations, allowing programmed networks to be analytically reduced, renormalized, or mapped to a dual hexagonal three-terminal lattice.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE067",
+  "statement": "In the connected mesh mode, the terminal current response is a smooth saturating rational (Möbius) function (a g + b)/(c g + 1) of each internal conductance rather than a linear function, distributing current across multiple paths and conferring intrinsic robustness against single-device drift and stuck-at faults.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE068",
+  "statement": "Because the passive triangular mesh provides strictly symmetric couplings (L = L^T) by construction, minimizes dissipated power by Thomson's principle, offers 50% more trainable edges per node than a square mesh (6 vs. 4), and exhibits locally measurable rank-1 weight sensitivities (∂Λ/∂g_e ∝ (ΔV_e)^2), it is a natural substrate for physical Contrastive / Coupled Learning and Equilibrium Propagation with the three ports serving as input, output, and teacher/nudge terminals.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE069",
+  "statement": "Unlike a bipartite two-layer crossbar which contains only even cycles, the tripartite coupling graph of the tri-grid contains odd 3-cycles (triangles a -> b -> c -> a), enabling native hardware embedding of geometrically frustrated, glassy energy landscapes for Ising machines, coupled-oscillator optimizers, 3-coloring, and Max-Cut problems without minor-embedding overhead.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE070",
+  "statement": "With no wire family grounded, the tri-grid's symmetric tripartite block conductance matrix natively instantiates a three-layer energy-based model (such as a visible–hidden–label Boltzmann machine or 3-population Hopfield network) in which each layer can be updated in parallel given the other two, providing 3N^2 couplings among 3N nodes (two-thirds of all-to-all connectivity versus one-half for a bipartite crossbar).",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE071",
+  "statement": "With multiplicative three-terminal junctions (or Delta plaquettes), each triple intersection realizes a native 3-body interaction term T_ijk s_i s_j s_k (a 3-variable hyperedge), supporting higher-order Ising machines, native analog 3-SAT solvers, and dense associative memories (higher-order Hopfield networks) with O(N^2) capacity scaling.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE072",
+  "statement": "In a passive memristive tri-grid, circulating currents around the elementary 3-cycles (triangles) produce coupled state-dependent plasticity across triples of devices that bipartite crossbars cannot express structurally.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE073",
+  "statement": "Exploiting the 120-degree Z_3 symmetry by driving balanced three-phase signals (V_a + V_b + V_c = 0, corresponding to cube roots of unity 1, ω, ω^2) across circulant conductance triples (g_0, g_1, g_2) represents any complex weight z = g_0 + g_1 ω + g_2 ω^2—including negative real numbers—using strictly non-negative conductances, eliminating the 2x differential-pair tax for signed weights and requiring 3 devices per complex weight instead of 4.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE074",
+  "statement": "Because the symmetric three-port Laplacian of the a, b, and c wire families matches the admittance matrix structure of a three-phase AC electrical network, the passive tri-grid can serve as a direct analog emulator for three-phase power-flow studies.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE075",
+  "statement": "Because three independent wires physically meet at every synapse without parallel-routing congestion, a thresholded or gated junction pulsed on all three lines natively implements a local three-factor Hebbian plasticity rule (ΔG_ij ∝ pre(a_i) × post(b_j) × modulator(c_k)), or a global neuromodulator when all c-lines are tied together.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE076",
+  "statement": "Because every node receives two input signals and a third control/output signal simultaneously, outer-product Hebbian weight updates (ΔW_ij ∝ x_i z_j) can be executed in place in a single step without row serialization or complex pulse-timing tricks.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE077",
+  "statement": "With three wire families meeting at every junction, two families can continuously execute forward inference while the third family delivers programming pulses for in-situ outer-product weight updates, decoupling read and write paths to avoid time-multiplexing stalls.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE078",
+  "statement": "Because any two wires uniquely identify a node and no two distinct triple junctions share more than one wire of the three, a triple-coincidence (1/3-select) write scheme gives a 3:1 selection ratio where unselected cells see at most V/3 instead of V/2 (or the third wire acts as an inhibit/spectator bias), reducing half-select write disturb without adding a transistor per cell.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE079",
+  "statement": "Reading line-sum currents along all three wire families at 0, 60, and 120 degrees computes a three-angle discrete Radon transform (tomographic projection) of the 2D array state, which—like a three-plane particle wire chamber—eliminates the 'ghost' ambiguities of two-axis row/column readout when localizing sparse events or active states.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE080",
+  "statement": "Hexagonal / triangular sampling of 2D spatial or image fields on the 60-degree lattice provides higher directional isotropy than orthogonal square sampling.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE081",
+  "statement": "During an ordinary a-to-b crossbar operation, the third wire family passively collects diagonal checksums (complemented by the global KCL conservation identity sum(I_a) + sum(I_b) + sum(I_c) = 0), providing built-in algorithm-based fault tolerance (ABFT) and three-direction parity checking that can detect and locate a single drifted or faulty device in hardware.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE082",
+  "statement": "Because every junction lies on three wires and any two of those wires uniquely identify and address the node, a single broken wire does not orphan any node.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE083",
+  "statement": "Driving all input lines with equal voltages causes the central diagonal wire (c_2) to directly read out the trace of the stored matrix while the remaining c-wires read out the off-diagonal sums in a single step.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE084",
+  "statement": "At a given wire pitch p, triangular lattice packing (~15% more nodes per unit area than a square grid) combined with three pairwise devices per node yields 3 sin(60°)/p^2 ≈ 2.6 (up to ~3.5x nominal) devices per p^2, compared to 1 for a single crossbar or 2 for an orthogonal 3-layer stack.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE085",
+  "statement": "A tripartite grid with 3N total wires (and 3N peripheral DAC/ADC terminations) addresses up to 3N^2 pairwise couplings (three N x N matrices sharing one footprint), compared to at most 2.25N^2 devices for a bipartite split of 3N wires or 6N terminals for three separate crossbars—amortizing each peripheral converter across two matrices and yielding ~33%–50% more devices per pin.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE086",
+  "statement": "Shifting one wire family by half a pitch removes the triple intersections to form a kagome lattice where all 3N^2 pairwise crossings (75 crossings for five lines per family) are physically distinct and independently programmable on 3N wires, giving N devices per wire versus N/2 in a standard crossbar.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE087",
+  "statement": "The 60-degree triangular geometry provides shorter average current path lengths per unit area for a given number of junctions, partially offsetting peripheral termination overhead.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE088",
+  "statement": "When operated in the shared-node resistive mesh mode, all three wire families meet at common conductive junctions in a single plane without insulated crossovers, requiring only one conductive layer rather than a three-layer metal stack.",
+  "regime": "passive",
+  "as_cited": ""
+ },
+ {
+  "id": "BE089",
+  "statement": "Because conventional 1T1R arrays already route three wire families (word, bit, and source/gate lines), routing the third line family diagonally (at 60 degrees or in a staircase pattern) repurposes standard 1T1R and crossbar fabrication processes without requiring new device physics.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE090",
+  "statement": "The hexagonal tri-grid serves as the resistive in-memory analog realization of classic hexagonal systolic arrays (Kung & Leiserson) and optical triple-product processors, computing in one passive/analog settling time what systolic arrays step through over multiple clock cycles.",
+  "regime": "both",
+  "as_cited": ""
+ },
+ {
+  "id": "BE091",
+  "statement": "While 60-degree three-wire memory layouts (such as 2007 patent filings that are expired or near expiry) and diagonal select lines exist in prior art for storage addressing, using the diagonal wire family as an active analog compute/signal port—for one-shot live two-signal convolution/correlation, simultaneous multi-projection readout, three-phase Z_3 complex encoding, or floating-layer Schur-complement matrix products—appears unclaimed in prior art.",
+  "regime": "both",
+  "as_cited": ""
+ }
+]

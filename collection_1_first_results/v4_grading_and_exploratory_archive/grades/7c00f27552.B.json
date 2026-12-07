@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "If every node just holds ordinary memristors (two-terminal, passive), then Kirchhoff + Ohm means **superposition holds** — the simulation confirms it to machine precision (~10⁻²⁰)... a big enough ordinary crossbar could emulate it with the block matrix `[A | C]`. So topology alone, with linear devices, doesn't leave linear algebra.",
+  "The a–c memristors (your grid has them!) create direct input-input sneak coupling; they're a feature for programming but a parasitic load during compute — you'd want them in a high-resistance state during inference, or use genuinely gated (no DC gate current) devices.",
+  "The b-line count grows: N a-lines × N c-lines wants 2N−1 b-lines for full convolution (your drawing's 5 horizontal lines capture the central band — which is exactly \"valid-mode\" convolution, also fine).",
+  "Analog multiplication via transistor transconductance is only linear over a limited voltage range; real designs would use translinear or floating-gate tricks."
+ ],
+ "benefits": [
+  "That's `I_b = A·Va + C·Vc` — a sum of two matrix-vector products in one shot.",
+  "The concurrency constraint **forces a banded, convolution-shaped support**. The tri-grid is a hardware prior: it can *only* express local, shift-structured couplings. That's the analog equivalent of baking convolutional inductive bias into the silicon instead of the software.",
+  "so the natural device isn't a resistor, it's a **three-terminal element** (transistor, memtransistor, gated memristor): current flows a→b, conductance controlled by c. Then: `I_b[k] = β · Σ_{i+j=k} Va_i · Vc_j  =  β · (Va ⊛ Vc)[k]` ... A standard crossbar can only convolve a live signal with *stored* weights; yours convolves **two live signals with each other**.",
+  "The third family as a built-in select/program layer. ... Drive a_i and c_j to select, and only the node where they concur sees full programming voltage — and notice that if you program the a–c devices with voltage products, you get **Hebbian outer-product weight updates in-place**, read out later on b.",
+  "If instead you treat the wire *segments* as the resistive elements, the tri-grid is a triangular resistive lattice — which solves the discrete Laplace equation with **6-fold symmetry**, much more isotropic than a square-grid analog PDE solver."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "so the natural device isn't a resistor, it's a **three-terminal element** (transistor, memtransistor, gated memristor): current flows a→b, conductance controlled by c."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "You have three families of wires: the **a-lines** (Va0–Va4, running down-left), the **c-lines** (Vc0–Vc4, running down-right), and the **b-lines** (Vb0–Vb4, horizontal, yellow). In a triangular grid, three lines — one from each family — meet at a *single point* only when their indices satisfy a linear constraint ... N a-lines × N c-lines wants 2N−1 b-lines for full convolution (your drawing's 5 horizontal lines capture the central band — which is exactly \"valid-mode\" convolution, also fine)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a_i, c_j, b_k  concur  ⟺  k = i + j"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b[k] = Σ_{i+j=k} ( g_ab(i,j)·Va_i + g_cb(i,j)·Vc_j ) ... I_b[k] = β · Σ_{i+j=k} Va_i · Vc_j  =  β · (Va ⊛ Vc)[k]"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "If every node just holds ordinary memristors (two-terminal, passive), then Kirchhoff + Ohm means **superposition holds** — the simulation confirms it to machine precision (~10⁻²⁰). ... The a–c memristors (your grid has them!) create direct input-input sneak coupling; they're a feature for programming but a parasitic load during compute ... Analog multiplication via transistor transconductance is only linear over a limited voltage range"
+ },
+ "prior_art": [
+  {
+   "name": "Triangular resistive lattice / square-grid analog PDE solver",
+   "quote": "If instead you treat the wire *segments* as the resistive elements, the tri-grid is a triangular resistive lattice — which solves the discrete Laplace equation with **6-fold symmetry**, much more isotropic than a square-grid analog PDE solver."
+  },
+  {
+   "name": "Translinear and floating-gate analog multipliers",
+   "quote": "Analog multiplication via transistor transconductance is only linear over a limited voltage range; real designs would use translinear or floating-gate tricks. Solvable, known art — the topology is the new part."
+  }
+ ],
+ "quantitative_results": [
+  "the simulation confirms it to machine precision (~10⁻²⁰).",
+  "look what the geometry does to A's sparsity pattern (from the actual run): k=0  x.... k=1  xx... k=2  xxx.. k=3  xxxx. k=4  xxxxx k=5  .xxxx",
+  "put the coefficients of (1+x)² on the a-lines *and* the c-lines, and the b-lines hand you back **1, 4, 6, 4, 1** — the circuit multiplied two polynomials in one physical instant.",
+  "The b-line count grows: N a-lines × N c-lines wants 2N−1 b-lines for full convolution (your drawing's 5 horizontal lines capture the central band — which is exactly \"valid-mode\" convolution, also fine)."
+ ]
+}

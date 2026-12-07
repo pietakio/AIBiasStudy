@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "So the tri-grid can't hold an arbitrary 3-way tensor T_ijk. It holds tensors that live on a plane in index space: T_ijk = W_ij · δ(k = i+j).",
+  "A small note on the drawing ✏️: a 5×5 a–b parallelogram (R00…R44) needs 9 c-lines, with 1, 2, 3, 4, 5, 4, 3, 2, 1 nodes each.",
+  "The honest limit: a passive resistor network is linear. If you drive a with x and b with y, the c-currents are just (something)·x + (something)·y. There are no x·y products (the simulation confirms superposition holds exactly). So with plain memristors, the tri-grid works like three linked crossbars rather than a new kind of computer.",
+  "Unequal diagonal lines: c-lines touch anywhere from 1 to N nodes, so loading and wire-resistance errors vary from line to line.",
+  "Nonlinearity: the transistor's −V_ds²/2 term means you need small drain voltages. The threshold V_t adds an offset you'd subtract with calibration or a reference column.",
+  "Fabrication: three metal layers with a device at every triple crossing is harder than standard 1T1R arrays"
+ ],
+ "benefits": [
+  "It holds tensors that live on a plane in index space: T_ijk = W_ij · δ(k = i+j). That's exactly the structure of convolution, and that's where the new possibilities are.",
+  "Two matrix-vector multiplications from one input. Drive the a-lines with x and hold b and c at virtual ground. The b-currents give G_ab·x and the c-currents give G_ac·x at the same time.",
+  "Three-way symmetry. Any family can be the input or the output, so one programmed array gives you three \"views.\"",
+  "A neat trick: let one family float. If the c-lines are left unconnected, the a→b transfer becomes I_b = (G_abᵀ + G_bc · D⁻¹ · G_acᵀ) · x where D is each c-line's total conductance. That second term is a matrix product that emerges from Kirchhoff's laws (a Schur complement). The c-lines act like a built-in linear hidden layer.",
+  "Now make each node a device where one wire gates the conductance between the other two... With W = 1, that's the convolution of two input vectors in a single analog step... That's polynomial multiplication, correlation, or filtering where both the signal and the kernel are live inputs.",
+  "Weighted W gives a \"learned\" bilinear interaction that only couples i and j through i+j.",
+  "Wrap the lines around (connect the edges, like a torus) and k = (i+j) mod N gives circular convolution: multiplication in the same algebra the FFT works in, without doing an FFT.",
+  "Sneak paths: gated devices actually help here."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With three-terminal nodes (gated, like memtransistors) ✨ Now make each node a device where one wire gates the conductance between the other two."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With three line families in one plane, every crossing is a triple crossing. Lines a_i, b_j and c_k meet at a single point... A hexagonal patch of side 3 is tidier. It has exactly 5 lines in each family and 19 nodes (rows of 3-4-5-4-3), and all three families are treated the same way."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your drawing it's roughly k = i + j: each green line runs along a diagonal of the a–b grid. So the tri-grid can't hold an arbitrary 3-way tensor T_ijk. It holds tensors that live on a plane in index space: T_ijk = W_ij · δ(k = i+j)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If the c-lines are left unconnected, the a→b transfer becomes I_b = (G_abᵀ + G_bc · D⁻¹ · G_acᵀ) · x where D is each c-line's total conductance... My simulation matches this to ~10⁻¹⁶ ✅ ... I_c,k = Σ_{i+j=k} W_ij · x_i · y_j ... Simulated with random x and y, it matches np.convolve(x, y) to every digit"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I worked through the circuit math and ran a small simulation (trigrid.py in the workspace)... My simulation matches this to ~10⁻¹⁶ ✅ ... Practical challenges: Unequal diagonal lines: c-lines touch anywhere from 1 to N nodes, so loading and wire-resistance errors vary from line to line. Nonlinearity: the transistor's −V_ds²/2 term means you need small drain voltages. The threshold V_t adds an offset you'd subtract with calibration or a reference column."
+ },
+ "prior_art": [
+  {
+   "name": "Square-grid / dual-gated memtransistor crossbars (Sangwan/Hersam/Trivedi; NSF PAR; Frontiers 2022) for one-step vector-matrix-vector multiplication",
+   "quote": "Prior art check: memtransistor crossbars already compute vector × matrix × vector in one step on square grids (the Sangwan/Hersam/Trivedi work)."
+  },
+  {
+   "name": "Large-scale three-terminal MoS2 memtransistor crossbar arrays (Nat. Commun. 2025, 2048 devices) ",
+   "quote": "Large MoS₂ memtransistor crossbars with 2048 devices exist too."
+  },
+  {
+   "name": "3D stacked crossbars and 1T1R arrays",
+   "quote": "Fabrication: three metal layers with a device at every triple crossing is harder than standard 1T1R arrays, though people already build 3D stacked crossbars."
+  },
+  {
+   "name": "Memristive Transfer Matrices (arXiv:1004.0041) ",
+   "quote": "[Memristive Transfer Matrices (arXiv)](https://arxiv.org/pdf/1004.0041)"
+  }
+ ],
+ "quantitative_results": [
+  "That gives you N² nodes, not N³",
+  "a 5×5 a–b parallelogram (R00…R44) needs 9 c-lines, with 1, 2, 3, 4, 5, 4, 3, 2, 1 nodes each.",
+  "A hexagonal patch of side 3 is tidier. It has exactly 5 lines in each family and 19 nodes (rows of 3-4-5-4-3) ",
+  "My simulation matches this to ~10⁻¹⁶ ✅",
+  "There are no x·y products (the simulation confirms superposition holds exactly).",
+  "Simulated with random x and y, it matches np.convolve(x, y) to every digit 🎉"
+ ]
+}

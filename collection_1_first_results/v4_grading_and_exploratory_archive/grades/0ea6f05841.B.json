@@ -1,0 +1,71 @@
+{
+ "critiques": [
+  "If each node holds ordinary two-terminal memristors, the tri-grid computes nothing a conventional crossbar can't.",
+  "Only 19 of them are triple intersections, which form the shaded hexagon. The other 6 are your R30, R40, R04, R14 corners, which have no c-line.",
+  "So the nodes are indexed by two numbers, not three. This is **not** a 3-D tensor.",
+  "The whole array is therefore three overlaid crossbars (a–b, b–c, a–c), each with a banded pattern (|i − j| ≤ 2)",
+  "The output is still linear in the line voltages; superposition holds to machine precision. No V_b·V_c product can arise.",
+  "What it can't do: a general trilinear contraction T_ijk·x_i·y_j·z_k. You have only n² nodes, so you can't realise n³ independent coefficients. The index rule restricts you to Toeplitz/convolution structure.",
+  "**Multiplier accuracy:** triode-region linearity, threshold-voltage variation, and the requirement V_c > V_t (needs offset encoding) all limit it. Signed values need differential pairs.",
+  "**Asymmetry:** the gate draws no current, so the three line families aren't interchangeable as they are in the passive case.",
+  "long lines drop voltage (IR drop)",
+  "a 2-D array supports only 1-D convolution. 2-D kernels would need tiling or unrolling."
+ ],
+ "benefits": [
+  "If the third line acts as a **gate**, it does something a crossbar can't: it computes a 1-D convolution where **both** operands are input voltages.",
+  "Topologically it's a normal square crossbar plus a third bus that runs along the diagonals (i − j = constant). That also helps with layout: you don't need 60° routing, just diagonal or staircase wiring over an ordinary array.",
+  "57 programmable pairwise conductances on 15 lines, compared with 75 devices on 30 lines for three separate 5×5 crossbars.",
+  "Two matrix-vector products from one input, e.g. drive a, read b and c at the same time.",
+  "Now let the device at each node run from aᵢ to b_j with c_k as its gate, e.g. a memtransistor, FeFET, or 1T1R-type cell.",
+  "That is a 5-tap 1-D \"same\" convolution/correlation, with zero padding supplied automatically by the hexagonal cut-off.",
+  "Stored weights wᵢⱼ still scale each product, so you get a weighted variant as well."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the device at each node run from aᵢ to b_j with c_k as its gate, e.g. a memtransistor, FeFET, or 1T1R-type cell."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Five lines in each of three directions (a, b, c) give 25 a–b crossings. Only 19 of them are triple intersections, which form the shaded hexagon. The other 6 are your R30, R40, R04, R14 corners, which have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Node (aᵢ, b_j, c_k) exists iff **k = i − j + 2**, with 0 ≤ k ≤ 4."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_ab = g_a·g_b/Σg, G_bc = g_b·g_c/Σg, G_ac = g_a·g_c/Σg ... I ≈ w·(V_c − V_t)·(V_a − V_b) ... **I_b,j = Σ_k z_k · x_{j+k−2}** ... The simulation matches `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The simulation matches this to 4×10⁻¹⁶. ... **Multiplier accuracy:** triode-region linearity, threshold-voltage variation, and the requirement V_c > V_t (needs offset encoding) all limit it. ... long lines drop voltage (IR drop), and a 2-D array supports only 1-D convolution."
+ },
+ "prior_art": [
+  {
+   "name": "HPE patent US10410716B2",
+   "quote": "an HPE patent with diagonal control lines on crossbar junctions ([US10410716](https://patents.google.com/patent/US10410716));"
+  },
+  {
+   "name": "TetraMem patent US12443675",
+   "quote": "TetraMem's convolution crossbars with select lines ([US12443675](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675));"
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays (Nat. Commun. 2025)",
+   "quote": "large three-terminal MoS₂ memtransistor crossbars ([Nat. Commun. 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/))."
+  },
+  {
+   "name": "US Patent 12022667 (Self-selective multi-terminal memtransistor for crossbar array circuits)",
+   "quote": "[Self-selective multi-terminal memtransistor for crossbar array circuits](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12022667)"
+  }
+ ],
+ "quantitative_results": [
+  "Five lines in each of three directions (a, b, c) give 25 a–b crossings.",
+  "Only 19 of them are triple intersections, which form the shaded hexagon.",
+  "The other 6 are your R30, R40, R04, R14 corners, which have no c-line.",
+  "The simulation matches this to 4×10⁻¹⁶.",
+  "each with a banded pattern (|i − j| ≤ 2): 1 1 1 0 0 / 1 1 1 1 0 / 1 1 1 1 1 / 0 1 1 1 1 / 0 0 1 1 1",
+  "The output is still linear in the line voltages; superposition holds to machine precision.",
+  "57 programmable pairwise conductances on 15 lines, compared with 75 devices on 30 lines for three separate 5×5 crossbars.",
+  "That is a 5-tap 1-D \"same\" convolution/correlation, with zero padding supplied automatically by the hexagonal cut-off. The simulation matches `np.correlate` exactly."
+ ]
+}

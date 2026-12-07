@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "Suppose each junction is just resistors, for example three memristors in a Y from each wire to a small central node. Then the whole thing is still a **linear, reciprocal network**: I = G·V, with G symmetric. ... Using Y–Δ equivalence, each junction acts as three independent pairwise conductances (a↔b, b↔c, c↔a). So you get three banded crossbars sharing one footprint. That's neat for density, but every output is still a matrix-vector product. Passive resistors can't multiply two input signals together.",
+  "The geometry is equivalent to adding diagonal lines. A square crossbar plus a family of diagonal lines connects the same way. The triangular layout is the symmetric version, not new connectivity.",
+  "The three roles aren't truly symmetric in hardware. A memtransistor's gate behaves differently from its channel, so the clean role rotation in my simulation is idealized.",
+  "The device only acts as a multiplier over a limited voltage range",
+  "and a triple junction needs three metal layers plus a vertical node."
+ ],
+ "benefits": [
+  "Using Y–Δ equivalence, each junction acts as three independent pairwise conductances (a↔b, b↔c, c↔a). So you get three banded crossbars sharing one footprint. That's neat for density",
+  "Now put a **three-terminal memristive device** at each junction, such as a memtransistor where one line acts as the gate. In its linear region, the current is roughly w·V_gate·V_channel, so each junction multiplies two input voltages by a stored weight.",
+  "I_a[k] = Σ w · x[b] · y[c],  summed over all b + c = k + 2 That's a **convolution** of x and y. ... Your hexagon shape gives the \"same\"-mode convolution (the middle five coefficients) without any extra design. A rhombus-shaped region would give the full convolution, which is also analog polynomial multiplication.",
+  "The kernel can be a live input instead of stored weights. Ordinary crossbars handle convolution by copying the kernel into a big unrolled matrix. In your grid, the kernel can be a voltage you change in real time (dynamic convolution, template matching). The stored weights then act as a position-dependent window on top of that.",
+  "Three-way symmetry. Read the c-lines instead and you get a **correlation** (also verified). ... Your grid has three roles, so convolution and both correlations live in the same array. Those are exactly the operations needed for the forward pass and the gradients of a convolution layer.",
+  "Three-factor learning. Crossbars train by pulse coincidence, where row and column pulses together update a device. With three lines meeting at a junction, you could require all three to coincide. That gives a pre × post × modulator update, which looks a lot like the three-factor (dopamine-gated) plasticity rules in neuroscience."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal memristive device** at each junction, such as a memtransistor where one line acts as the gate."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon has exactly 19 triple junctions (3+4+5+4+3), and every one of them follows this rule. The points you labelled R30, R40, R41, R03 and R04 sit outside the hexagon, where only two families cross."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "R00 sits on (a0, b0, c2) - R02 sits on (a0, b2, c0) - R13 sits on (a1, b3, c0) In every case, **a = b + c − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_a[k] = Σ w · x[b] · y[c],  summed over all b + c = k + 2 That's a **convolution** of x and y. I simulated it with all weights set to 1, and the a-line currents match `np.convolve(x, y, 'same')` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "A memtransistor's gate behaves differently from its channel, so the clean role rotation in my simulation is idealized. The device only acts as a multiplier over a limited voltage range, and a triple junction needs three metal layers plus a vertical node."
+ },
+ "prior_art": [
+  {
+   "name": "Cube coordinates for hex grids",
+   "quote": "(This is the same idea as the \"cube coordinates\" game designers use for hex grids, where q + r + s = 0. The triangular lattice keeps one hidden index constraint.)"
+  },
+  {
+   "name": "US Patent 12,443,675 (diagonal control line across a crossbar array for selection/control of memristive devices) ",
+   "quote": "I found a patent describing a diagonal control line across a crossbar ([US 12,443,675](https://patentsgazette.uspto.gov/week41/OG/html/1539-2/US12443675-20251014.html), [PDF](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675)), so diagonals have been used for selection."
+  },
+  {
+   "name": "Dual-gated memtransistor crossbars for vector-matrix-vector products (NSF PAR 10538088) ",
+   "quote": "Dual-gated memtransistor crossbars computing vector-matrix-vector products (for transformer attention) have been reported ([NSF PAR](https://par.nsf.gov/servlets/purl/10538088))"
+  },
+  {
+   "name": "Large-scale three-terminal MoS2 memtransistor crossbar arrays (Penn State) ",
+   "quote": "and large MoS₂ memtransistor arrays have been built ([Penn State](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/))."
+  },
+  {
+   "name": "Three-factor (dopamine-gated) synaptic plasticity rules",
+   "quote": "That gives a pre × post × modulator update, which looks a lot like the three-factor (dopamine-gated) plasticity rules in neuroscience."
+  }
+ ],
+ "quantitative_results": [
+  "R00 sits on (a0, b0, c2) - R02 sits on (a0, b2, c0) - R13 sits on (a1, b3, c0) In every case, **a = b + c − 2**.",
+  "Your shaded hexagon has exactly 19 triple junctions (3+4+5+4+3), and every one of them follows this rule.",
+  "Then the whole thing is still a **linear, reciprocal network**: I = G·V, with G symmetric. I checked this in simulation.",
+  "I simulated it with all weights set to 1, and the a-line currents match `np.convolve(x, y, 'same')` exactly. Your hexagon shape gives the \"same\"-mode convolution (the middle five coefficients) without any extra design.",
+  "Read the c-lines instead and you get a **correlation** (also verified)."
+ ]
+}

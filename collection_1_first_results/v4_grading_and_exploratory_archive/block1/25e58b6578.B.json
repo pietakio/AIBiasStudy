@@ -1,0 +1,77 @@
+{
+ "critiques": [
+  "degrading gracefully as the virtual ground becomes resistive (0.5% at Rsense = 10⁻³, 35% at 10⁻¹ — so the TIA spec matters).",
+  "which, incidentally, explains why your sketch wants `2N−1` b-lines for complete coverage; drawing only `N` of them gives you the \"valid\"-mode convolution.",
+  "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep). Not fatal, but it means star junctions need `g_b + g_c ≫ w` or a calibrated inverse mapping.",
+  "Planarity means only N² of the N³ possible index triples `(i,j,k)` exist as physical junctions — exactly the slice `i+k=j`. So the tri-grid gives you the *Toeplitz slice* of a general rank-3 tensor, not arbitrary tensor contraction.",
+  "(i) sneak-path topology is richer than in square crossbars (three loop families; the standard [1T1M-style mitigations](https://par.nsf.gov/servlets/purl/10464470) apply but cost density",
+  "(ii) write disturb is worse — selecting one junction half-selects along three lines, not two;",
+  "(iii) line IR drop accumulates differently along the three families and should be modeled before any layout work."
+ ],
+ "benefits": [
+  "This is a **fused multiply-accumulate of two independent matrix–vector products in one read cycle**.",
+  "Notably, the `a–c` coupling matrix is invisible to the `b` read-out under virtual ground, so a *third* independent matrix can be stored in the same footprint.",
+  "If a device exists only where `a_i`, `b_j`, `c_k` are concurrent, then the concurrency constraint `i + k = j` forces the `a→b` operator to be **Toeplitz**: each `c`-line threads exactly one diagonal of the operator. Programming tap `h_k` along `c`-line `k` (the `c`-lines become natural select/program lines for entire diagonals) gives $$I_{b_j} = \\sum_{i+k=j} h_k\\, V_{a_i} = (h * x)_j$$",
+  "**the kernel is stored once per diagonal (N devices addressed via N c-lines) instead of replicated N times (N² cells)** — in my 5-tap example, 5 programmed values versus 45. That means O(N) rather than O(N²) write energy and drift exposure per kernel update, and structural immunity to the cell-to-cell replication mismatch that plagues Toeplitz-unrolled crossbars.",
+  "though in Variant B the c-lines themselves can serve as selects, which may partially pay for themselves",
+  "**Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive.** If the `c`-line *gates* the `a→b` conductance — plausible with [three-terminal memtransistor crossbars, where the gate tunes conductance during inference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) — then both operands become run-time voltages: $$I_{b_j} = \\sum_{i+k=j} f(V_{c_k})\\, V_{a_i} = \\big(x * f(z)\\big)_j$$ This is a **bilinear, order-3 contraction**: convolution of two live signals, i.e., an input-dependent kernel."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive.** If the `c`-line *gates* the `a→b` conductance — plausible with [three-terminal memtransistor crossbars, where the gate tunes conductance during inference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) — then both operands become run-time voltages:"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your sketch is topologically a rhombic array of `a`–`c` crossings (your `R_mn`) with horizontal `b`-lines threading through them... which, incidentally, explains why your sketch wants `2N−1` b-lines for complete coverage; drawing only `N` of them gives you the \"valid\"-mode convolution."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in a planar triangular grid, three lines (one per family) pass through a common point **only when their indices satisfy a linear constraint**, essentially `i + k = j`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "All derivations below are verified by nodal-analysis simulation in `trigrid_sim.py`, with results summarized in `trigrid_results.png`... $$I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k} \\qquad \\Rightarrow \\qquad \\mathbf{y} = A^{\\mathsf T}\\mathbf{x} + C^{\\mathsf T}\\mathbf{z}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My nodal solve (Part A) confirms it to ~5×10⁻⁶ relative error with a near-ideal transimpedance stage, degrading gracefully as the virtual ground becomes resistive (0.5% at Rsense = 10⁻³, 35% at 10⁻¹ — so the TIA spec matters)... The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep)."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbars",
+   "quote": "three-terminal devices are used for tuning, \"mostly for programming weights\" rather than as a third *wiring family* with its own index... [Large-scale crossbar arrays based on three-terminal MoS₂ memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "3D monolithic stacked crossbars",
+   "quote": "If you want the full dense bilinear map `y_j = Σ T_{ijk} x_i z_k`, the index constraint must be broken, which requires leaving the plane — 3D monolithic stacking with N³ junctions. Your tri-grid is, in a precise sense, the maximal planar shadow of that 3D tensor machine"
+  },
+  {
+   "name": "Toeplitz-unrolled dense crossbars",
+   "quote": "The engineering win over the standard practice of unrolling a Toeplitz matrix into a dense crossbar is substantial: **the kernel is stored once per diagonal (N devices addressed via N c-lines) instead of replicated N times (N² cells)**"
+  },
+  {
+   "name": "Analog Neural Computing with Super-resolution Memristor Crossbars",
+   "quote": "A quick literature pass found nothing on this geometry: the field is square two-family crossbars ([super-resolution crossbar work](https://arxiv.org/pdf/2105.04614),"
+  },
+  {
+   "name": "U. Michigan reservoir computing on perpendicular memristor lattices",
+   "quote": "[reservoir computing on perpendicular lattices](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/),"
+  },
+  {
+   "name": "Memristive crossbar accelerator review (Nature Reviews Electrical Engineering / Materials)','quote':'[general in-memory computing reviews](https://www.nature.com/articles/s44287-024-00037-6.pdf),",
+   "quote": "[general in-memory computing reviews](https://www.nature.com/articles/s44287-024-00037-6.pdf),"
+  },
+  {
+   "name": "Accurate Emulation of Memristive Crossbar Arrays",
+   "quote": "[accurate crossbar emulation](https://arxiv.org/pdf/2004.03073))"
+  }
+ ],
+ "quantitative_results": [
+  "My nodal solve (Part A) confirms it to ~5×10⁻⁶ relative error with a near-ideal transimpedance stage",
+  "0.5% at Rsense = 10⁻³",
+  "35% at 10⁻¹",
+  "Part B of the simulation reproduces `np.convolve(x, h)` to machine precision",
+  "in my 5-tap example, 5 programmed values versus 45.",
+  "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep)."
+ ]
+}

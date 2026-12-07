@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "A memristor has two terminals, so a three-wire junction needs a small Y-shaped cell: three resistors meeting at a floating center point. I simulated that with full nodal analysis: - **It's still completely linear.** The superposition error came out at about 10⁻¹⁶. Any passive resistor network gives outputs that are linear in the input voltages. It can multiply *stored conductance × applied voltage*, but it can never multiply two applied inputs together.",
+  "**Watch out for sneak paths:** a third family gives current more ways to leak around, so every unused line has to be held at a defined voltage.",
+  "**You don't need actual 60° wires.** Only the topology matters: a c-line just has to connect the nodes with equal i−j, so it could be a staircase on a third metal layer over an ordinary square grid. That's much friendlier for chip fabrication.",
+  "A full correlation of two length-N vectors needs 2N−1 output lines, which suggests a parallelogram patch for that mode and a hexagon for the symmetric one.",
+  "**Reality check:** analog noise, wire IR drop, and device variation all still apply."
+ ],
+ "benefits": [
+  "That means **each c-line runs along a diagonal of the a×b matrix.** ... So your hexagon stores a **banded (pentadiagonal) 5×5 matrix**, and the c-lines are its 5 diagonals. It's also 3-fold symmetric: from any of the three directions, the same 19 devices look like a banded matrix.",
+  "**Drive two families and read the third** to get two banded matrix-vector products summed: `I_c = G_ac·V_a + G_bc·V_b`.",
+  "**Leave one family floating** and those lines settle to weighted averages of their neighbors. The effective a→b matrix then becomes a Schur complement, `G_ab + G_ac·D_c⁻¹·G_cb`.",
+  "Now put a gated cell at each node, such as a 1T1R cell or a **memtransistor**... Apply x on the a-lines, gate with y on the b-lines, and collect current on the c-lines. Each cell then contributes roughly `G_ij · x_i · y_j`.",
+  "With all G = 1, that's the **cross-correlation of two live input vectors in one step**... Feed y in reverse order and you get convolution, i.e. polynomial multiplication. With programmable G it becomes a *weighted* correlation.",
+  "In the tri-grid, the third direction makes each sum mix x and y indices, so y can't be factored out. Each output's bilinear form has **rank 3–5** in your hexagon instead of 1. Your geometry computes an index-shifted three-way tensor contraction, `T_ijk = G_ij·δ(k, i−j)`, which you only get from the extra direction."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated cell at each node, such as a 1T1R cell or a **memtransistor**... Apply x on the a-lines, gate with y on the b-lines, and collect current on the c-lines. Each cell then contributes roughly `G_ij · x_i · y_j`."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In a triangular lattice, all three line families pass through every vertex. So each crossing has an a-line `i` and a b-line `j`, and the c-line is fixed by those two... I rebuilt your shaded hexagon to check (`trigrid_layout.png`). It has exactly **19 nodes**, with R00/R10/R20 on the bottom row, R24/R34/R44 on top, and R02 and R42 at the left and right tips. The nodes you drew outside the hexagon (R30, R40, R04, R14, …) are the ones where |i−j| > 2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "For your orientation (b horizontal, a running down-right, c running up-right): **k = i − j + const**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The effective a→b matrix then becomes a Schur complement, `G_ab + G_ac·D_c⁻¹·G_cb`... Because the c-lines follow diagonals, you get: **z_k = Σ_i G_{i,i−k} · x_i · y_{i−k}** ... My simulation matched `np.correlate` to every printed digit."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated that with full nodal analysis: - **It's still completely linear.** The superposition error came out at about 10⁻¹⁶... **Watch out for sneak paths:** a third family gives current more ways to leak around, so every unused line has to be held at a defined voltage... Only the topology matters: a c-line just has to connect the nodes with equal i−j, so it could be a staircase on a third metal layer over an ordinary square grid. That's much friendlier for chip fabrication."
+ },
+ "prior_art": [
+  {
+   "name": "Self-Selective Multi-Terminal Memtransistor Crossbar Array for In-Memory Computing (ACS Nano) / multi-terminal MoS2 memtransistors",
+   "quote": "Now put a gated cell at each node, such as a 1T1R cell or a **memtransistor**. Those are real devices, including multi-terminal MoS₂ ones and self-selecting crossbar arrays of them... [Self-Selective Multi-Terminal Memtransistor Crossbar Array for In-Memory Computing (ACS Nano)]... [Multi-Terminal Memtransistors from Polycrystalline Monolayer MoS2 (arXiv)]"
+  },
+  {
+   "name": "Standard / Dual-gated memtransistor crossbar arrays (Frontiers, 2022) and US Patent 8,431,921 (Memristor having a triangular shaped electrode)",
+   "quote": "In a standard array, the gate lines run parallel to one of the other families, so each output is `z_j = y_j · Σ_i G_ij·x_i`... On prior art: my quick searches found triangular *electrodes* and memtransistor crossbars, but nothing with three line families and diagonal readout... [Dual-gated memtransistor crossbar processing (Frontiers, 2022)]... [Memristor having a triangular shaped electrode (patent)]"
+  },
+  {
+   "name": "Configurable crossbar convolution (Advanced Intelligent Systems, Nov 2025) & Crossbar arrays for calculating matrix multiplication (US Patent 10,410,716)",
+   "quote": "[Crossbar arrays for calculating matrix multiplication (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716) - [Advanced Intelligent Systems, Nov 2025 (configurable crossbar convolution)](https://doaj.org/article/11b3571ea9ef44f08f4d7e3be7e5fb77)"
+  }
+ ],
+ "quantitative_results": [
+  "It has exactly **19 nodes**, with R00/R10/R20 on the bottom row, R24/R34/R44 on top, and R02 and R42 at the left and right tips.",
+  "The nodes you drew outside the hexagon (R30, R40, R04, R14, …) are the ones where |i−j| > 2. So your hexagon stores a **banded (pentadiagonal) 5×5 matrix**, and the c-lines are its 5 diagonals.",
+  "The superposition error came out at about 10⁻¹⁶.",
+  "My simulation matched `np.correlate` to every printed digit.",
+  "Each output's bilinear form has **rank 3–5** in your hexagon instead of 1.",
+  "**Size:** a hexagon of side s has 2s−1 lines per family and 3s²−3s+1 nodes. A full correlation of two length-N vectors needs 2N−1 output lines"
+ ]
+}

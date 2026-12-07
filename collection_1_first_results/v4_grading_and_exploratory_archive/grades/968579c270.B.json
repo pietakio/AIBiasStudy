@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "by superposition **everything is still linear**. A resistive network, no matter the geometry, computes \\mathbf{y} = M\\mathbf{x} for some matrix M. So the tri-grid does not unlock a new *class* of functions — no multiplication of two signal vectors, nothing nonlinear.",
+  "So the three effective matrices G^{ab}, G^{ac}, G^{bc} are **not independent** — they're built from shared factors, like a hardware-enforced weight factorization. Programming one leg coherently modifies two coupling matrices at once. Whether that's a bug or a feature depends on your algorithm: it's a bug for arbitrary MVM",
+  "in bipartite crossbars you fight sneak paths by putting a selector/diode in every cell, all oriented row→column. Around a triangle there is *no consistent orientation* — you provably cannot alternate polarity around an odd cycle. Sneak-path engineering gets fundamentally harder.",
+  "**sneak paths during programming.** Reading is clean (virtual grounds, as simulated), but writing one device while three wire families interconnect every cell through odd cycles is where this will live or die — the standard V/2 or V/3 write schemes assume bipartite structure"
+ ],
+ "benefits": [
+  "Drive the a-lines with \\mathbf{x}, virtual-ground both b and c. The two output families decouple perfectly and you read **two different MVMs at once from one set of input DACs**",
+  "the b-line indexed k collects current from every junction with i + j = k. That's a sum along anti-diagonals. If you program every device sitting on c-line j to the same value h_j ... **The yellow wires natively output the convolution of the input with the programmed kernel.**",
+  "if the b-lines pierce every *other* diagonal, you get a **stride-2 convolution** natively. Line pitch = stride.",
+  "If instead each triple-point is a Y-junction with legs g_a, g_b, g_c, the internal node floats and a quick nodal analysis gives the effective pairwise coupling: G^{ab}_{\\text{eff}} = \\frac{g_a\\, g_b}{g_a + g_b + g_c} ... it's exactly the structure of tied/factorized weight schemes.",
+  "three-terminal memristive devices actually exist — *memtransistors*, e.g. the MoS₂ devices from the Northwestern/Hersam group — and your tri-grid is arguably the natural array topology for them",
+  "odd cycles are precisely what you need for **geometric frustration**. ... If you use this grid as the coupling fabric of an analog Ising machine or coupled-oscillator solver, frustrated problem graphs embed natively instead of requiring costly minor-embedding.",
+  "as a relaxation network, Kirchhoff's laws on your lattice solve \\nabla \\cdot (\\sigma \\nabla u) = f on a **triangular mesh** — which is exactly the mesh of 2D finite-element methods. ... A tri-grid is a natural single-shot analog Poisson/FEM solver",
+  "the tri-grid has a natural 3-cycle of operating modes (drive a → read b,c; drive b → read c,a; drive c → read a,b), which is a nice fit for iterative/recurrent algorithms."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal memristive devices actually exist — *memtransistors*, e.g. the MoS₂ devices from the Northwestern/Hersam group — and your tri-grid is arguably the natural array topology for them, which nobody really has a canonical array for yet."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "You have three families of wires — the a-lines, b-lines (yellow), and c-lines (green) — at 60° to each other, forming a triangular lattice. ... a full N \\times N rhombus has 2N{-}1 diagonals, but you drew only N yellow lines"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "I^c_j = \\sum_i G^{ac}_{ij}\\, x_i, \\qquad I^b_k = \\sum_{i+j=k} G^{ab}_{ij}\\, x_i ... the b-line indexed k collects current from every junction with i + j = k. That's a sum along anti-diagonals."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I^b_k = \\sum_j h_j\\, x_{k-j} = (\\mathbf{h} * \\mathbf{x})_k ... G^{ab}_{\\text{eff}} = \\frac{g_a\\, g_b}{g_a + g_b + g_c} ... Let me actually build this circuit numerically — full nodal analysis, not just the algebra — to check the dual-MVM decoupling, the convolution claim, and the star-junction factorization formula."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Everything checks out. The simulation (`tri_grid_sim.py`, plot in `tri_grid_results.png`) confirms ... Around a triangle there is *no consistent orientation* — you provably cannot alternate polarity around an odd cycle. ... writing one device while three wire families interconnect every cell through odd cycles is where this will live or die"
+ },
+ "prior_art": [
+  {
+   "name": "MoS2 memtransistors (Northwestern/Hersam group)",
+   "quote": "three-terminal memristive devices actually exist — *memtransistors*, e.g. the MoS₂ devices from the Northwestern/Hersam group — and your tri-grid is arguably the natural array topology for them, which nobody really has a canonical array for yet."
+  },
+  {
+   "name": "Analog Ising machines / coupled-oscillator solvers",
+   "quote": "The triangular-lattice antiferromagnet is *the* canonical frustrated system. If you use this grid as the coupling fabric of an analog Ising machine or coupled-oscillator solver, frustrated problem graphs embed natively instead of requiring costly minor-embedding."
+  },
+  {
+   "name": "Analog Poisson / 2D Finite-Element Method (FEM) relaxation networks",
+   "quote": "as a relaxation network, Kirchhoff's laws on your lattice solve \\nabla \\cdot (\\sigma \\nabla u) = f on a **triangular mesh** — which is exactly the mesh of 2D finite-element methods. Programmable memristors = spatially varying material coefficient \\sigma(x,y). A tri-grid is a natural single-shot analog Poisson/FEM solver"
+  }
+ ],
+ "quantitative_results": [
+  "**Dual MVM**: with b and c at virtual ground, the two output families decouple exactly — one input vector, two matrix products, simultaneously.",
+  "**Convolution**: the b-line currents exactly reproduce `np.convolve(x, h)` when devices are programmed per-c-line — and taking every other b-line gives exact stride-2 convolution.",
+  "**Star junctions**: the full nodal solve matches G_{\\text{eff}} = g_a g_b / (g_a + g_b + g_c), confirming that Y-junction cells implement *factorized* coupling matrices with hardware-enforced weight sharing."
+ ]
+}

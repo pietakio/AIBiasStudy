@@ -1,0 +1,47 @@
+{
+ "critiques": [
+  "So a planar tri-grid does *not* give you a general 3-index tensor T_ijk (there aren't enough points in a plane — a true 3-tensor engine would need a 3D stack of layers). What it gives you is the *slice* of a 3-tensor where k = i + j.",
+  "With **1 Ω per wire segment**: 0.5% error. With **10 Ω**: 5% error. So IR drop degrades it at about the same rate as a square crossbar of similar size",
+  "It's not \"more computation per device\" in the linear regime. A 2-crossbar of the same device count can emulate Mode 1 by Toeplitz-replication.",
+  "Device programming in Mode 2 needs care: selecting one device at a fused node means half-selecting its two neighbors at the same node."
+ ],
+ "benefits": [
+  "Mode 1: One-shot analog convolution / polynomial multiplier. ... That's the full coefficient set of the polynomial product p(x)·q(x), all 2N−1 coefficients in one shot.",
+  "In your grid, weight-sharing is enforced by the wiring itself: the b-line physically strings together all the devices that must share the value q_j, so one programming pulse down a b-line updates an entire kernel coefficient everywhere at once.",
+  "Mode 2: Fused triple nodes → divisive normalization (nonlinearity for free). ... This is no longer a linear matrix operation — it's a rational function of the stored conductances. Each node is a programmable analog blender: u = αV_a + βV_c with α, β set by conductance ratios.",
+  "Bonus property: because each fused node touches each line through exactly one device, the nodes decouple and there are no sneak paths at all in this mode — arguably better than a square crossbar.",
+  "Mode 3: Three-port symmetry. The grid has a built-in ℤ₃ symmetry: any family can play input, output, or program/select. Drive a, read b; or drive b, read c; same stored state, three different linear maps — including transpose-like access without rebuilding anything."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Put a memristor between the a-line and c-line at each triple point, and use the third (b) line to *tie together* all devices along one b-line to a common conductance q_j. ... If instead each triple point is a floating node connected to *all three* lines through its own memristor"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your triangular grid, something special happens: three lines a_i, b_j, c_k all pass through the *same point* only when their indices satisfy a linear relation — with natural labeling, **k = i + j**. ... That's the full coefficient set of the polynomial product p(x)·q(x), all 2N−1 coefficients in one shot."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "three lines a_i, b_j, c_k all pass through the *same point* only when their indices satisfy a linear relation — with natural labeling, **k = i + j**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$u_{ij} = \\frac{G_a V_{a_i} + G_c V_{c_{i+j}}}{G_a + G_b + G_c}, \\qquad I_{b_j} = \\sum_i G_b\\, u_{ij}$$ ... I built the full circuit (MNA solve, all three families, resistive wires, memristors at 1–20 kΩ) rather than trusting the ideal formulas"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I built the full circuit (MNA solve, all three families, resistive wires, memristors at 1–20 kΩ) rather than trusting the ideal formulas: - With ideal wires, the closed-form expressions above are exact (deviation ~10⁻⁹, numerical noise). - With **1 Ω per wire segment**: 0.5% error. With **10 Ω**: 5% error."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R crossbar arrays (word/bit/select lines) and cited crossbar literature (arXiv:2105.04614, US Patent 10,497,442, U. Michigan report)*",
+   "quote": "Interestingly, industry already sneaks a third line family into crossbars (word/bit/select lines in 1T1R arrays) — but only as a *select* mechanism, never as a computational port with this concurrency geometry. Your version promotes the third wire to a full participant."
+  }
+ ],
+ "quantitative_results": [
+  "I verified this numerically — the tri-grid currents exactly match `np.convolve`",
+  "With ideal wires, the closed-form expressions above are exact (deviation ~10⁻⁹, numerical noise).",
+  "With **1 Ω per wire segment**: 0.5% error.",
+  "With **10 Ω**: 5% error."
+ ]
+}

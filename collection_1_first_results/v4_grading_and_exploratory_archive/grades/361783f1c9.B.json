@@ -1,0 +1,72 @@
+{
+ "critiques": [
+  "In a triangular lattice the three line families are three directions across one 2D sheet, so you still get about N² devices, not N³. It isn't a 3D tensor.",
+  "The trouble is the Y-Δ transform (a standard circuit identity that converts a star of three resistors into a triangle of three, or back). Any passive linear three-terminal node behaves exactly like three pairwise conductances, G_ab, G_bc and G_ca.",
+  "Making three lines meet at exactly one point is hard. In practice the three pairwise crossings would separate into a tiny triangle, giving a kagome pattern (triangles and hexagons), with three metal layers.",
+  "Sneak currents (leakage through unselected cells) get worse with three lines at each node, so you'd probably need selector devices.",
+  "The gate response g(V_c) is only roughly linear over a small range.",
+  "Each line now has more devices attached, so voltage drop along the wires gets worse."
+ ],
+ "benefits": [
+  "Any two lines from different families cross exactly once. So every device can be addressed by any pair of its three lines.",
+  "One input gives two outputs at once. Drive the a-lines and you get row sums on the b-lines and diagonal sums on the c-lines in the same step. That's like getting two X-ray projections of the same current pattern, the idea behind discrete tomography.",
+  "Each vertex can hold three weights.",
+  "Now let the third line act as a **gate**, so V_c changes the a→b conductance instead of carrying its own current. Devices like this exist: three-terminal memtransistors.",
+  "The kernel is set by voltages, not by stored conductance. It can change every cycle with no slow, wear-inducing reprogramming of devices.",
+  "The diagonal routing produces the convolution structure. Because a value on green line k only sees pairs with the same offset i − j, the grid has a \"relative position\" structure built in, the same structure used by long-convolution and Toeplitz-style neural nets. Your hexagon is a 5-wide sliding window, and a triangular half of it would make the window causal.",
+  "With non-uniform stored weights W, you get a stored matrix multiplied element by element by a live, position-shifted kernel. That's a three-way interaction, and it's what I'd call the genuinely new thing."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the third line act as a **gate**, so V_c changes the a→b conductance instead of carrying its own current. Devices like this exist: three-terminal memtransistors."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Cutting the grid to a hexagon keeps exactly the devices with |i − j| ≤ 2. That's 19 vertices, which I checked in code."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Ic0 goes through R02, R13 and R24. Ic2 goes through R00, R11, R22, R33 and R44. So the green line through device R_ij is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b,j = Σ_i W_ij · h_(i−j+2) · x_i where x is the a-line voltages and h is the c-line voltages. If all the stored weights are equal, **the b-line output is a correlation of x with h**, which is a convolution with the kernel flipped. I checked this numerically, and it matches exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated this, and the output currents match two ordinary crossbar matrix-vector products exactly. **A linear passive tri-grid equals three crossbars that share nodes.** ... On novelty: gated memtransistor crossbars have been built, but the gates there run along rows or columns. I couldn't find anyone routing gate lines **along the diagonals** at 120°. That was a quick search, not a full literature review, so I'd call it \"promising, check further,\" not \"definitely new.\""
+ },
+ "prior_art": [
+  {
+   "name": "Discrete tomography",
+   "quote": "That's like getting two X-ray projections of the same current pattern, the idea behind discrete tomography."
+  },
+  {
+   "name": "Kagome lattice",
+   "quote": "In practice the three pairwise crossings would separate into a tiny triangle, giving a kagome pattern (triangles and hexagons), with three metal layers."
+  },
+  {
+   "name": "Long-convolution and Toeplitz-style neural networks",
+   "quote": "Because a value on green line k only sees pairs with the same offset i − j, the grid has a \"relative position\" structure built in, the same structure used by long-convolution and Toeplitz-style neural nets."
+  },
+  {
+   "name": "Multi-terminal MoS2 memtransistor crossbar arrays (ACS / Penn State / US Patent 12022667 cited in sources and prose natively compared to tri-grid)','quote':'On novelty: gated memtransistor crossbars have been built, but the gates there run along rows or columns. I couldn't find anyone routing gate lines **along the diagonals** at 120°.'},{",
+   "quote": "On novelty: gated memtransistor crossbars have been built, but the gates there run along rows or columns. I couldn't find anyone routing gate lines **along the diagonals** at 120°."
+  },
+  {
+   "name": "US8431921B2: Memristor having a triangular shaped electrode",
+   "quote": "[US8431921B2: Memristor having a triangular shaped electrode](https://patents.google.com/patent/US8431921)"
+  },
+  {
+   "name": "Memristive, Spintronic, and 2D-Materials-Based Devices review (arXiv 2203.06147)','quote':'[Memristive, Spintronic, and 2D-Materials-Based Devices review (arXiv 2203.06147)](https://arxiv.org/pdf/2203.06147)''",
+   "quote": "[Memristive, Spintronic, and 2D-Materials-Based Devices review (arXiv 2203.06147)](https://arxiv.org/pdf/2203.06147)"
+  }
+ ],
+ "quantitative_results": [
+  "So the green line through device R_ij is **k = i − j + 2**.",
+  "Cutting the grid to a hexagon keeps exactly the devices with |i − j| ≤ 2. That's 19 vertices, which I checked in code.",
+  "I simulated this, and the output currents match two ordinary crossbar matrix-vector products exactly.",
+  "If all the stored weights are equal, **the b-line output is a correlation of x with h**, which is a convolution with the kernel flipped. I checked this numerically, and it matches exactly.",
+  "Your hexagon is a 5-wide sliding window, and a triangular half of it would make the window causal."
+ ]
+}

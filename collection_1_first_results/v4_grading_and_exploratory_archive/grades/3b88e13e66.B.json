@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "The dream version of this idea would be: third wire family ⇒ third tensor index ⇒ the grid computes a **bilinear form** `z_k = Σ T_ijk x_i y_j`, the way a crossbar computes a matvec. I have to tell you straight: **passive resistors can't do that.** Any network of linear resistors, no matter the topology, gives currents that are *linear* in all applied voltages — superposition forbids the product `x_i·y_j` from ever forming. Geometry alone can't buy multiplication."
+ ],
+ "benefits": [
+  "Mode B in the simulation: drive the a-wires with your input `x`, read currents on the c-wires at virtual ground, and **leave the b-wires floating**... That's a **two-layer linear network — a normalized matrix-matrix product plus a skip connection — computed in one passive step, at the speed of RC settling, with zero switching energy for the intermediate result.**",
+  "Which means: a tri-grid is a natural **analog convolution engine where the geometry itself enforces weight sharing** — one stored weight per c-line instead of N copies per diagonal, and the c-wires double as programming lines for whole diagonals at once.",
+  "Mode A: ground the b's, drive a and c, and you get `I_b = G_{ab}^\\top x + G_{bc} z` — a fused sum of two matvecs in one shot.",
+  "And by the three-fold symmetry you can *rotate roles*: (drive a, read b), (drive b, read c), (drive c, read a) — **three different stored matrices time-shared in one array**, with the unused family's clamping/floating state as a mode selector.",
+  "a triangular resistive mesh is also the finite-element discretization of the 2D Laplacian with much better isotropy than a square grid — Carver Mead's silicon retinas used exactly this for analog smoothing/PDE solving. Your grid moonlights as a physics emulator.",
+  "If you want the true tensor machine from Face 1, the fix is to make the junction a **three-terminal state-dependent device**: the c-line voltage *gates* the a–b conductance. Then `I ∝ G(V_c)·(V_a − V_b)` and you really do get `T_ijk x_i y_j` — multiplicative three-way interactions... The payoff would be analog **gating/attention-like operations** and **higher-order Hopfield networks** (three-body synapses → capacity scaling like N² instead of N)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you want the true tensor machine from Face 1, the fix is to make the junction a **three-terminal state-dependent device**: the c-line voltage *gates* the a–b conductance. Then `I ∝ G(V_c)·(V_a − V_b)` and you really do get `T_ijk x_i y_j` — multiplicative three-way interactions. This is physically real: **memtransistors** (Hersam's group at Northwestern, MoS₂ devices) are exactly three-terminal memristive elements"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your tri-grid is a **tripartite graph**: three wire families a, b, c, with conductances at crossings... In your triangular lattice, the three line families satisfy a constraint: the (a_i, b_j) crossing lies *on* c-line `k = i + j`"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your triangular lattice, the three line families satisfy a constraint: the (a_i, b_j) crossing lies *on* c-line `k = i + j` (triangular/tri-axial coordinates — the third index is the anti-diagonal, like hex-board coordinates). So if the junction device at each point is addressed or set *via the c-line that passes through it*, then `G_ab[i,j] = g[i+j]` automatically — a **Hankel matrix**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The full Kirchhoff description is a block Laplacian: I_a [ D_a −G_ab −G_ac ] [V_a] I_b = [ −G_abᵀ D_b −G_bc ] [V_b] I_c [ −G_acᵀ −G_bcᵀ D_c ] [V_c] ... $$I_c = \\left(G_{ac}^\\top + G_{bc}^\\top\\, D_b^{-1}\\, G_{ab}^\\top\\right) x$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three predictions verified to machine precision (`~1e-16`)... Any network of linear resistors, no matter the topology, gives currents that are *linear* in all applied voltages — superposition forbids the product `x_i·y_j` from ever forming... In a 2D crossbar you'd have to replicate the kernel N times and keep the copies consistent despite device drift. Here, a shared diagonal is *one physical object*."
+ },
+ "prior_art": [
+  {
+   "name": "Carver Mead's silicon retinas",
+   "quote": "a triangular resistive mesh is also the finite-element discretization of the 2D Laplacian with much better isotropy than a square grid — Carver Mead's silicon retinas used exactly this for analog smoothing/PDE solving. Your grid moonlights as a physics emulator."
+  },
+  {
+   "name": "Memtransistors (Hersam's group at Northwestern, MoS2 devices )",
+   "quote": "This is physically real: **memtransistors** (Hersam's group at Northwestern, MoS₂ devices) are exactly three-terminal memristive elements, and your triangular wiring is, as far as I know, a natural array topology for them that nobody has drawn quite like this."
+  },
+  {
+   "name": "Higher-order Hopfield networks",
+   "quote": "The payoff would be analog **gating/attention-like operations** and **higher-order Hopfield networks** (three-body synapses → capacity scaling like N² instead of N)."
+  },
+  {
+   "name": "Vertically stacked 3D crossbars",
+   "quote": "The nearest existing work is vertically *stacked* 3D crossbars for matrix chains — but stacking keeps the layers bipartite-in-sequence; your in-plane tripartite weave with its role symmetry and geometric weight-sharing is a different animal."
+  }
+ ],
+ "quantitative_results": [
+  "All three predictions verified to machine precision (`~1e-16`)."
+ ]
+}

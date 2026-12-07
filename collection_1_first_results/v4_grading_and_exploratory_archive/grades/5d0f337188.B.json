@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "Either way, a network of fixed conductances is still linear (a Y-Δ transform shows the two wirings are equivalent). You get three banded crossbars woven into one surface. That's useful: you can drive one family of lines and read the other two at once. But it can't compute anything a big enough ordinary crossbar can't.",
+  "The catch is that real three-terminal devices aren't symmetric: a gate behaves differently from a source or drain.",
+  "Fabrication: you need three metal layers, or stacked devices sharing the middle line.",
+  "Sneak paths are more complicated than in a two-layer crossbar.",
+  "Uneven lines: edge lines touch 3 nodes and middle lines touch 5, so IR drop and loading vary from line to line, much like boundary effects in a \"valid\"-mode convolution."
+ ],
+ "benefits": [
+  "The c-lines then run along its diagonals, and the shaded hexagon is exactly the band of the matrix where |i − j| ≤ 2. That's why R30, R40 and R41 sit outside it with no green line passing through them. You drew a banded matrix with a hardware readout for each diagonal.",
+  "You get three banded crossbars woven into one surface. That's useful: you can drive one family of lines and read the other two at once.",
+  "Case 2: three-terminal multiplying nodes. This is where it becomes new. Say the b-line acts as a gate, for example with a memtransistor (Sangwan et al., Nature 2018), or with a plain 1T1R cell where the b-line is the word line. Then each node's current is about G_ij · x_i · y_j",
+  "With uniform G, that's the cross-correlation of two vectors that are both live inputs, computed in one analog step. I checked this numerically (trigrid.py in the workspace). The hexagon has 19 nodes, and the c-line outputs match np.correlate at lags −2 to +2 exactly. With programmable G, you get a weighted correlation, which is a learnable bilinear map.",
+  "encode x as voltage amplitude on the a-lines, y as pulse duration on the b-lines (driving 1T1R gates), and integrate charge on the c-lines. Charge = G · V · t, so the product is real, and no new device physics is needed.",
+  "A tri-grid built from a device whose behaviour is symmetric across its three terminals would give you all three convolution operations from one array, just by choosing which line family is the output."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Say the b-line acts as a gate, for example with a memtransistor (Sangwan et al., Nature 2018), or with a plain 1T1R cell where the b-line is the word line."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That means your a- and b-lines form an ordinary 5×5 crossbar, drawn sheared. The c-lines then run along its diagonals, and the shaded hexagon is exactly the band of the matrix where |i − j| ≤ 2. That's why R30, R40 and R41 sit outside it with no green line passing through them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Vc2 passes R00, R11, R22, R33, R44, and Vc3 passes R10, R21, R32, R43. So k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_k = Σ G_ij · x_i · y_j, summed over the nodes on diagonal k. With uniform G, that's the cross-correlation of two vectors that are both live inputs, computed in one analog step. I checked this numerically (trigrid.py in the workspace). The hexagon has 19 nodes, and the c-line outputs match np.correlate at lags −2 to +2 exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The catch is that real three-terminal devices aren't symmetric: a gate behaves differently from a source or drain. ... Uneven lines: edge lines touch 3 nodes and middle lines touch 5, so IR drop and loading vary from line to line, much like boundary effects in a \"valid\"-mode convolution."
+ },
+ "prior_art": [
+  {
+   "name": "Memtransistors (Sangwan et al., Nature 2018)",
+   "quote": "Say the b-line acts as a gate, for example with a memtransistor (Sangwan et al., Nature 2018), or with a plain 1T1R cell where the b-line is the word line."
+  },
+  {
+   "name": "In-memory convolution architectures",
+   "quote": "In-memory convolution has a lot of prior work, though I don't know of this triangular three-line form."
+  }
+ ],
+ "quantitative_results": [
+  "That means your a- and b-lines form an ordinary 5×5 crossbar, drawn sheared.",
+  "the shaded hexagon is exactly the band of the matrix where |i − j| ≤ 2.",
+  "The hexagon has 19 nodes",
+  "the c-line outputs match np.correlate at lags −2 to +2 exactly.",
+  "edge lines touch 3 nodes and middle lines touch 5, so IR drop and loading vary from line to line"
+ ]
+}

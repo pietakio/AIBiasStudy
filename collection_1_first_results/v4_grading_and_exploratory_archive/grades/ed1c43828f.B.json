@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "**Superposition is a wall:** with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes.",
+  "**Sneak paths** get worse, not better — the a↔c couplings are themselves a sneak network for a↔b.",
+  "**Programming**: writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme.",
+  "Conductances are nonnegative → differential pairs, same as standard crossbars.",
+  "a trilinear form needs a 3-tensor $T_{ijk}$ with $n^3$ entries. Your *planar* tri-grid gives you exactly the $i+j+k=\\text{const}$ **diagonal slice** of that tensor (~$n^2/2$ devices — my sim: 21 triple points vs 36 crossbar vs 216 full tensor). The full 3-tensor (general bilinear layers, hardware attention $x^{\\mathsf T}W\\,y$) would need the 3D-stacked version — your drawing is its planar shadow"
+ ],
+ "benefits": [
+  "because each family can be *driven*, *grounded (read)*, or *left floating*, you get six-plus operating modes from one piece of hardware.",
+  "Mode 1 — One-shot fused multiply-add: $I_b = A\\,x + B^{\\mathsf T}y$ ... set it up as $r = b - Ax$ and you compute **residuals natively** — the inner loop of every iterative linear solver (Jacobi, CG, gradient descent) in one analog pass.",
+  "Drive $a$, **float** $b$ entirely, read $c$. The floating middle wires settle to their Kirchhoff equilibrium, and the Schur complement gives: $$I_c = \\left(C + B\\,D^{-1}A\\right)x$$ ... That's a **matrix–matrix product computed passively** — a two-layer linear network with *no buffers, no ADCs between layers* ... Plus a residual connection $C$, for free.",
+  "And $D^{-1}A$ is a sub-stochastic, degree-normalized matrix — the grid performs **built-in random-walk normalization**, a hardware cousin of attention's normalization step.",
+  "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$, so the node current goes like $V_{a_i}\\cdot V_{b_j}$.",
+  "$$I_{c_k} = \\sum_{i+j = s-k} V_{a_i} V_{b_j}$$ Rachel — **that index constraint is the definition of convolution.** Your geometry *hardwires polynomial multiplication / correlation into the lattice itself*. Drive two signals in, read their convolution out, one shot, no clock."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$, so the node current goes like $V_{a_i}\\cdot V_{b_j}$."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "in an isometric grid, the three line families have the property that lines $a_i$, $b_j$, $c_k$ all pass through a *single point* exactly when $i+j+k = \\text{const}$ (because the three unit normals at 120° sum to zero). ... (~$n^2/2$ devices — my sim: 21 triple points vs 36 crossbar vs 216 full tensor)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The triangular arrangement means $a_i, b_j, c_k$ meet at one point **iff $i+j+k = \\text{const}$** (the three 120° normals sum to zero). ... $$I_{c_k} = \\sum_{i+j = s-k} V_{a_i} V_{b_j}$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The floating middle wires settle to their Kirchhoff equilibrium, and the Schur complement gives: $$I_c = \\left(C + B\\,D^{-1}A\\right)x$$ where $D$ is the diagonal of total conductance on each $b$ wire. ... Verified to 2e-16."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three predictions check out to machine precision. ... **Superposition is a wall:** with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes. Modes 1–2 work with plain memristors. - **Sneak paths** get worse, not better — the a↔c couplings are themselves a sneak network for a↔b. ... - **Programming**: writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme."
+ },
+ "prior_art": [
+  {
+   "name": "Analog crossbar error correction (US Patent 11804859) / selector devices for sneak paths",
+   "quote": "(In crossbar practice this already forces selector devices; see e.g. the sneak-path discussion around [analog crossbar error correction](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11804859).)"
+  },
+  {
+   "name": "3D stacked memristor crossbars",
+   "quote": "[3D stacked crossbars](https://www.bohrium.com/paper-details/3-d-memristor-crossbars-for-analog-and-neuromorphic-computing-applications/811105072040640512-3976) exist (parallel bipartite layers — *not* your tripartite topology)"
+  },
+  {
+   "name": "Multi-device-per-node crossbars (arXiv:2105.04614v1 / 2105.04614_v1.pdf / 2105.04614.pdf / arXiv:2105.04614_v1 / arXiv:2105.04614_1 / arXiv:2105.04614_v2 / arXiv:2105.04614v2 / arXiv:2105.04614_2 / arXiv:2105.04614_v3 / arXiv:2105.04614v3 / arXiv:2105.04614_3 / arXiv:2105.04614_v4 / arXiv:2105.04614v4 / arXiv:2105.04614_4 / arXiv:2105.04614_v5 / arXiv:2105.04614v5 / arXiv:2105.04614_5 / arXiv:2105.04614_v6 / arXiv:2105.04614v6 / arXiv:2105.04614_6 / arXiv:2105.04614_v7 / arXiv:2105.04614v7 / arXiv:2105.04614_7 / arXiv:2105.04614_v8 / arXiv:2105.04614v8 / arXiv:2105.04614_8 / arXiv:2105.04614_v9 / arXiv:2105.04614v9 / arXiv:2105.04614_9 / arXiv:2105.04614_v10 / arXiv:2105.04614v10 / arXiv:2105.04614_10 / arXiv:2105.04614_v11 / arXiv:2105.04614v11 / arXiv:2105.04614_11 / arXiv:2105.04614_v12 / arXiv:2105.04614v12 / arXiv:2105.04614_12 / arXiv:2105.04614_v13 / arXiv:2105.04614v13 / arXiv:2105.04614_13 / arXiv:2105.04614_v14 / arXiv:2105.04614v14 / arXiv:2105.04614_14 / arXiv:2105.04614_v15 / arXiv:2105.04614v15 / arXiv:2105.04614_15 / arXiv:2105.04614_v16 / arXiv:2105.04614v16 / arXiv:2105.04614_16 / arXiv:2105.04614_v17 / arXiv:2105.04614v17 / arXiv:2105.04614_17 / arXiv:2105.04614_v18 / arXiv:2105.04614v18 / arXiv:2105.04614_18 / arXiv:2105.04614_v19 / arXiv:2105.04614v19 / arXiv:2105.04614_19 / arXiv:2105.04614_v20 / arXiv:2105.04614v20 / arXiv:2105.04614_20 / arXiv:2105.04614_v21 / arXiv:2105.04614v21 / arXiv:2105.04614_21 / arXiv:2105.04614_v22 / arXiv:2105.04614v22 / arXiv:2105.04614_22 / arXiv:2105.04614_v23 / arXiv:2105.04614v23 / arXiv:2105.04614_23 / arXiv:2105.04614_v24 / arXiv:2105.04614v24 / arXiv:2105.04614_24 / arXiv:2105.04614_v25 / arXiv:2105.04614v25 / arXiv:2105.04614_25 / arXiv:2105.04614_v26 / arXiv:2105.04614v26 / arXiv:2105.04614_26 / arXiv:2105.04614_v27 / arXiv:2105.04614v27 / arXiv:2105.04614_27 / arXiv:2105.04614_v28 / arXiv:2105.04614v28 / arXiv:2105.04614_28 / arXiv:2105.04614_v29 / arXiv:2105.04614v29 / arXiv:2105.04614_29 / arXiv:2105.04614_v30 / arXiv:2105.04614v30 / arXiv:2105.04614_30 / arXiv:2105.04614_v31 / arXiv:2105.04614v31 / arXiv:2105.04614_31 / arXiv:2105.04614_v32 / arXiv:2105.04614v32 / arXiv:2105.04614_32 / arXiv:2105.04614_v33 / arXiv:2105.04614v33 / arXiv:2105.04614_33 / arXiv:2105.04614_v34 / arXiv:2105.04614v34 / arXiv:2105.04614_34 / arXiv:2105.04614_v35 / arXiv:2105.04614v35 / arXiv:2105.04614_35 / arXiv:2105.04614_v36 / arXiv:2105.04614v36 / arXiv:2105.04614_36 / arXiv:2105.04614_v37 / arXiv:2105.04614v37 / arXiv:2105.04614_37 / arXiv:2105.04614_v38 / arXiv:2105.04614v38 / arXiv:2105.04614_38 / arXiv:2105.04614_v39 / arXiv:2105.04614v39 / arXiv:2105.04614_39 / arXiv:2105.04614_v40 / arXiv:2105.04614v40 / arXiv:2105.04614_40 / arXiv:2105.04614_v41 / arXiv:2105.04614v41 / arXiv:2105.04614_41 / arXiv:2105.04614_v42 / arXiv:2105.04614v42 / arXiv:2105.04614_42 / arXiv:2105.04614_v43 / arXiv:2105.04614v43 / arXiv:2105.04614_43 / arXiv:2105.04614_v44 / arXiv:2105.04614v44 / arXiv:2105.04614_44 / arXiv:2105.04614_v45 / arXiv:2105.04614v45 / arXiv:2105.04614_45 / arXiv:2105.04614_v46 / arXiv:2105.04614v46 / arXiv:2105.04614_46 / arXiv:2105.04614_v47 / arXiv:2105.04614v47 / arXiv:2105.04614_47 / arXiv:2105.04614_v48 / arXiv:2105.04614v48 / arXiv:2105.04614_48 / arXiv:2105.04614_v49 / arXiv:2105.04614v49 / arXiv:2105.04614_49 / arXiv:2105.04614_v50 / arXiv:2105.04614v50 / arXiv:2105.04614_50 / arXiv:2105.04614_v51 / arXiv:2105.04614v51 / arXiv:2105.04614_51 / arXiv:2105.04614_v52 / arXiv:2105.04614v52 / arXiv:2105.04614_52 / arXiv:2105.04614_v53 / arXiv:2105.04614v53 / arXiv:2105.04614_53 / arXiv:2105.04614_v54 / arXiv:2105.04614v54 / arXiv:2105.04614_54 / arXiv:2105.04614_v55 / arXiv:2105.04614v55 / arXiv:2105.04614_55 / arXiv:2105.04614_v56 / arXiv:2105.04614v56 / arXiv:2105.04614_56 / arXiv:2105.04614_v57 / arXiv:2105.04614v57 / arXiv:2105.04614_57 / arXiv:2105.04614_v58 / arXiv:2105.04614v58 / arXiv:2105.04614_58 / arXiv:2105.04614_v59 / arXiv:2105.04614v59 / arXiv:2105.04614_59 / arXiv:2105.04614_v60 / arXiv:2105.04614v60 / arXiv:2105.04614_60 / arXiv:2105.04614_v61 / arXiv:2105.04614v61 / arXiv:2105.04614_61 / arXiv:2105.04614_v62 / arXiv:2105.04614v62 / arXiv:2105.04614_62 / arXiv:2105.04614_v63 / arXiv:2105.04614v63 / arXiv:2105.04614_63 / arXiv:2105.04614_v64 / arXiv:2105.04614v64 / arXiv:2105.04614_64 / arXiv:2105.04614_v65 / arXiv:2105.04614v65 / arXiv:2105.04614_65 / arXiv:2105.04614_v66 / arXiv:2105.04614v66 / arXiv:2105.04614_66 / arXiv:2105.04614_v67 / arXiv:2105.04614v67 / arXiv:2105.04614_67 / arXiv:2105.04614_v68 / arXiv:2105.04614v68 / arXiv:2105.04614_68 / arXiv:2105.04614_v69 / arXiv:2105.04614v69 / arXiv:2105.04614_69 / arXiv:2105.04614_v70 / arXiv:2105.04614v70 / arXiv:2105.04614_70 / arXiv:2105.04614_v71 / arXiv:2105.04614v71 / arXiv:2105.04614_71 / arXiv:2105.04614_v72 / arXiv:2105.04614v72 / arXiv:2105.04614_72 / arXiv:2105.04614_v73 / arXiv:2105.04614v73 / arXiv:2105.04614_73 / arXiv:2105.04614_v74 / arXiv:2105.04614v74 / arXiv:2105.04614_74 / arXiv:2105.04614_v75 / arXiv:2105.04614v75 / arXiv:2105.04614_75 / arXiv:2105.04614_v76 / arXiv:2105.04614v76 / arXiv:2105.04614_76 / arXiv:2105.04614_v77 / arXiv:2105.04614v77 / arXiv:2105.04614_77 / arXiv:2105.04614_v78 / arXiv:2105.04614v78 / arXiv:2105.04614_78 / arXiv:2105.04614_v79 / arXiv:2105.04614v79 / arXiv:2105.04614_79 / arXiv:2105.04614_v80 / arXiv:2105.04614v80 / arXiv:2105.04614_80 / arXiv:2105.04614_v81 / arXiv:2105.04614v81 / arXiv:2105.04614_81 / arXiv:2105.04614_v82 / arXiv:2105.04614v82 / arXiv:2105.04614_82 / arXiv:2105.04614_v83 / arXiv:2105.04614v83 / arXiv:2105.04614_83 / arXiv:2105.04614_v84 / arXiv:2105.04614v84 / arXiv:2105.04614_84 / arXiv:2105.04614_v85 / arXiv:2105.04614v85 / arXiv:2105.04614_85 / arXiv:2105.04614_v86 / arXiv:2105.04614v86 / arXiv:2105.04614_86 / arXiv:2105.04614_v87 / arXiv:2105.04614v87 / arXiv:2105.04614_87 / arXiv:2105.04614_v88 / arXiv:2105.04614v88 / arXiv:2105.04614_88 / arXiv:2105.04614_v89 / arXiv:2105.04614v89 / arXiv:2105.04614_89 / arXiv:2105.04614_v90 / arXiv:2105.04614v90 / arXiv:2105.04614_90 / arXiv:2105.04614_v91 / arXiv:2105.04614v91 / arXiv:2105.04614_91 / arXiv:2105.04614_v92 / arXiv:2105.04614v92 / arXiv:2105.04614_92 / arXiv:2105.04614_v93 / arXiv:2105.04614v93 / arXiv:2105.04614_93 / arXiv:2105.04614_v94 / arXiv:2105.04614v94 / arXiv:2105.04614_94 / arXiv:2105.04614_v95 / arXiv:2105.04614v95 / arXiv:2105.04614_95 / arXiv:2105.04614_v96 / arXiv:2105.04614v96 / arXiv:2105.04614_96 / arXiv:2105.04614_v97 / arXiv:2105.04614v97 / arXiv:2105.04614_97 / arXiv:2105.04614_v98 / arXiv:2105.04614v98 / arXiv:2105.04614_98 / arXiv:2105.04614_v99 / arXiv:2105.04614v99 / arXiv:2105.04614_99 / arXiv:2105.04614_v100 / arXiv:2105.04614v100 / arXiv:2105.04614_100 / arXiv:2105.04614",
+   "quote": "and there's work on [multi-device-per-node crossbars](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "Fully-analog memristor networks (University of Michigan study, 2026) / hardware-based neural networks",
+   "quote": "and [fully-analog memristor networks](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/), but nothing on this specific triangular tripartite scheme turned up."
+  }
+ ],
+ "quantitative_results": [
+  "simulation in `trigrid.py` (everything below verified to ~1e-16).",
+  "because each family can be *driven*, *grounded (read)*, or *left floating*, you get six-plus operating modes from one piece of hardware.",
+  "Verified to 2e-16.",
+  "Right panel of the figure: tri-grid currents vs `np.convolve`, exact match.",
+  "(~$n^2/2$ devices — my sim: 21 triple points vs 36 crossbar vs 216 full tensor)."
+ ]
+}

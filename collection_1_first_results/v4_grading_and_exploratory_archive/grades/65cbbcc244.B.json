@@ -1,0 +1,67 @@
+{
+ "critiques": [
+  "With pure resistors, outputs are always linear in inputs (superposition — no way around it).",
+  "Sneak paths get worse, not better — three families mean more loops. The fix is discipline: every non-floating line must be driven or held at virtual ground, which costs ~2N amplifiers instead of N.",
+  "Write disturb within a junction: programming $G^{ab}$ puts roughly half the write voltage across the series path $G^{ac}\\!+\\!G^{cb}$ at the *same* junction.",
+  "IR drop scales like any crossbar (top-right panel: error grows roughly linearly with wire resistance, ~1% at 1 Ω/segment for N=8)",
+  "the triangular routing needs three metal layers at 60°, which is unusual"
+ ],
+ "benefits": [
+  "At each node, three wires meet, so you can place up to **three memristors in a Δ (triangle)**: $G^{ab}_{ij}$, $G^{ac}_{ij}$, $G^{bc}_{ij}$ — three programmable matrices sharing one footprint.",
+  "**Mode 1 — Fused multiply-add.** Drive $a$ with $x$, drive $c$ with $z$, read $b$ at virtual ground: $I_b = A^\\top x + C^\\top z$ in one shot. That's exactly the shape of a recurrent/state-space update $h' = Ah + Bu$ — one array does a whole SSM step.",
+  "**Mode 2 — Dual readout.** Drive $a$ only, read $b$ *and* $c$ simultaneously: two different matrix products of the same input, one pass.",
+  "**Mode 3 — Floating third rail (the surprise).** Leave $c$ floating. KCL on each floating $c$-line gives $V_{c,k} = \\frac{1}{D_k}\\sum_{i+j=k} G^{ac}_{ij} x_i$, and then that feeds into $b$: $$I_b = \\left(A^\\top + Q^\\top D^{-1} P^\\top\\right) x$$ — a **product of two stored matrices with a normalization in the middle**, computed passively, in one settling time. The floating c-lines act as a hidden layer.",
+  "**Mode 4 — Native convolution addressing.** Because $k=i+j$, a Toeplitz operator ($G^{ab}_{ij}=w_{i+j}$) is constant along each c-line — so the c-wire is a physical *weight-sharing bus*: one programming pulse per kernel tap updates an entire diagonal.",
+  "But put a *three-terminal* device at each junction (gate on $a$, channel between $b$ and $c$), and you get $I_{c,k} = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$ — a **product of two live input vectors**, i.e., polynomial multiplication of two signals, computed by geometry.",
+  "a triangular lattice with three independently programmable edge conductances per site is exactly a P1 finite-element discretization of $\\nabla\\!\\cdot\\!(\\sigma\\nabla u) = f$ — and here's a lovely coincidence: a symmetric 2D conductivity tensor $\\sigma$ has exactly **three** degrees of freedom, matching your three edge directions. A square grid can only represent diagonal $\\sigma$; your tri-grid represents fully anisotropic media, including shear terms."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But put a *three-terminal* device at each junction (gate on $a$, channel between $b$ and $c$), and you get $I_{c,k} = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$ — a **product of two live input vectors**"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "If node $(i,j)$ sits on $a$-line $i$ and $b$-line $j$, then the $c$-line through it has index $$k = i + j \\pmod N$$ (the mod giving \"wrapped\" diagonals, which matches how you can only draw $N$ c-lines over an $N\\times N$ rhombus)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in a triangular grid, the three line indices are linearly dependent — the c-line through junction $(i,j)$ is $k = i+j$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL on each floating $c$-line gives $V_{c,k} = \\frac{1}{D_k}\\sum_{i+j=k} G^{ac}_{ij} x_i$, and then that feeds into $b$: $$I_b = \\left(A^\\top + Q^\\top D^{-1} P^\\top\\right) x$$ ... Let me verify all of this with an honest MNA (modified nodal analysis) simulation including finite wire resistance"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Everything checks out — all four operating modes confirmed by the full Kirchhoff solve, with errors at the 10⁻⁴ level for good wires. ... I verified via Schur complement that the output differs from plain $A^\\top x$ by 42% in my random test, and the two-layer formula matches the circuit to 3×10⁻⁴."
+ },
+ "prior_art": [
+  {
+   "name": "Monolithic 3D ReRAM with shared word/bit-lines across layers (arXiv:2004.00243)",
+   "quote": "[monolithic 3D ReRAM with shared word/bit-lines across layers](https://arxiv.org/pdf/2004.00243)"
+  },
+  {
+   "name": "US Patent US10410716 (diagonal control lines in crossbars)",
+   "quote": "a [patent using diagonal control lines to save driver area](https://patents.google.com/patent/US10410716)"
+  },
+  {
+   "name": "Toeplitz mappings of convolution onto crossbars (arXiv:1912.08716)",
+   "quote": "[Toeplitz mappings of convolution onto crossbars](https://arxiv.org/pdf/1912.08716)"
+  },
+  {
+   "name": "Hexagonal systolic arrays of Kung & Leiserson",
+   "quote": "the classic *hexagonal systolic arrays* of Kung & Leiserson (your tri-grid is arguably their resistive-network continuum limit)"
+  },
+  {
+   "name": "US Patent 12040016 (convolution crossbar circuits)",
+   "quote": "[convolution crossbar circuits](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016) for context."
+  }
+ ],
+ "quantitative_results": [
+  "all four operating modes confirmed by the full Kirchhoff solve, with errors at the 10⁻⁴ level for good wires.",
+  "I verified via Schur complement that the output differs from plain $A^\\top x$ by 42% in my random test",
+  "the two-layer formula matches the circuit to 3×10⁻⁴.",
+  "I ran a 60-step damped-oscillator SSM *through the physical array solver* (with 1 Ω/segment wire resistance and differential conductance pairs for signed weights) and the trajectory tracks the exact recursion to ~10⁻³",
+  "top-right panel: error grows roughly linearly with wire resistance, ~1% at 1 Ω/segment for N=8"
+ ]
+}

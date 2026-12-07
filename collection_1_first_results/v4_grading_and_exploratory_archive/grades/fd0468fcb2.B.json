@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "Kirchhoff's laws stay linear, so the grid can only compute linear maps. A single three-legged linear device at each node is equivalent to three pairwise memristors (star–delta), so it adds nothing either.",
+  "The catch: none of this needs the 60° geometry. Stacked orthogonal crossbars with a shared middle layer do the same, minus the direct A–C term.",
+  "The simulation is ideal: no wire resistance, and a perfect multiplier in case 2. Real gated devices are only approximately multiplicative.",
+  "True triple points need the third layer aligned to the crossings. If it is offset, each triple point splits into three pairwise crossings, which is case 1."
+ ],
+ "benefits": [
+  "driving A with B and C grounded gives two matrix-vector products at once. Driving A and B and sensing C gives a sum of two products, W₁x + W₂y.",
+  "with B floating, the C currents follow I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a, where D_b is the diagonal matrix of total conductance on each B wire. That is a normalised matrix product plus a direct skip path, settled in one step.",
+  "Suppose the b wire gates the conductance between a and c, as in a memtransistor or floating-gate device. Then each node contributes w_ij · x_i · y_j to wire c_k, and the constraint k = i − j + 2 does the routing.",
+  "the five c-currents are the cross-correlation of x and y at lags −2 to +2. Numbering the b wires backwards gives the convolution instead, which is polynomial multiplication.",
+  "Programmable weights: you get a weighted correlation, a bilinear map that a two-layer crossbar cannot produce in a single settling step.",
+  "Addressing: a selected node gets all three of its wires, and every other node gets at most one. That is a 3:1 select margin against 2:1 in a crossbar, which helps with half-select and sneak-path problems.",
+  "Readout: the three wire families give three projections of the node pattern instead of two."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the b wire gates the conductance between a and c, as in a memtransistor or floating-gate device."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "only 19 of the 25 a–b crossings are triple points. The six you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) are two-wire crossings only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in your labelling, node R_ij sits on wires a_i and b_j, and the third wire is forced to be c_k with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "with B floating, the C currents follow I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a, where D_b is the diagonal matrix of total conductance on each B wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "That is a 3:1 select margin against 2:1 in a crossbar, which helps with half-select and sneak-path problems... True triple points need the third layer aligned to the crossings. If it is offset, each triple point splits into three pairwise crossings, which is case 1."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked orthogonal crossbars with a shared middle layer",
+   "quote": "Stacked orthogonal crossbars with a shared middle layer do the same, minus the direct A–C term."
+  },
+  {
+   "name": "Particle detectors (three-coordinate wire readouts)",
+   "quote": "Particle detectors use three-coordinate wire readouts for this reason, to remove ghost hits."
+  }
+ ],
+ "quantitative_results": [
+  "only 19 of the 25 a–b crossings are triple points. The six you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) are two-wire crossings only.",
+  "the five c-currents are the cross-correlation of x and y at lags −2 to +2.",
+  "That is a 3:1 select margin against 2:1 in a crossbar",
+  "| 2 | 66.1% | 100% |",
+  "| 3 | 41.5% | 97.1% |",
+  "| 4 | 26.9% | 89.8% |"
+ ]
+}

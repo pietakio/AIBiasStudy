@@ -1,0 +1,67 @@
+{
+ "critiques": [
+  "You get **19 triple points** (your shaded hexagon), not 5×5×5 = 125. The six corners outside the hexagon (R03, R04, R14, R30, R40, R41) are ordinary a–b crossings with no green line.",
+  "But it doesn't compute anything a normal crossbar can't, because a passive resistor network can never multiply two inputs together.",
+  "To remove the transistor's linear term, I used a second reference pass with the gate input set to zero. A differential pair would do the same job.",
+  "Your 5 green lines cover lags −2 to +2 (the orange band in the right panel), which works like a local sliding-window correlation. For the full correlation you'd need **9 green lines**, so that every crossing in the 5×5 rhombus becomes a triple point.",
+  "**Fabrication:** three metal layers have to meet at one spot, and the gate has to sit where it can actually control the a→c channel.",
+  "**Uneven diagonals:** green lines pass through 3, 4, 5, 4 and 3 nodes, so they carry different loads and IR drops and would need per-line calibration.",
+  "**Signs:** negative values need differential pairs, as usual.",
+  "Device nonlinearity limits how precise the products can be."
+ ],
+ "benefits": [
+  "It's dense and gives you three readout directions, which could be handy for forward and transpose passes.",
+  "Now put a **gated device** at each node, like a memtransistor or FeFET. Let the yellow line be the gate and let current flow from red to green: **I_c[k] = Σ g_ij · x_i · y_j, summed over the nodes on diagonal k** That's a **product of two input vectors**, and the diagonal green wire does the shift-and-add automatically.",
+  "the green lines output the **cross-correlation of x and y** in one step (matches `np.correlate` exactly)のではないでしょうか",
+  "flip the order of the b inputs and you get **convolution**, which is the same as **polynomial multiplication** (I multiplied two 5-coefficient polynomials and matched `np.convolve`)",
+  "with programmed g, it contracts a structured 3-tensor T_ijk = g_ij·δ(k, i−j+2) with x and y"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **gated device** at each node, like a memtransistor or FeFET. Let the yellow line be the gate and let current flow from red to green"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Node `R_ij` is where red line `a_i` meets yellow line `b_j`. Green line `c_k` passes through that node only when **k = i − j + 2**. So the third index is fixed by the first two. You get **19 triple points** (your shaded hexagon), not 5×5×5 = 125. The six corners outside the hexagon (R03, R04, R14, R30, R40, R41) are ordinary a–b crossings with no green line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Green line `c_k` passes through that node only when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_c = G_acᵀ·V_a + G_bcᵀ·V_b** (verified numerically ✅) ... **I_c[k] = Σ g_ij · x_i · y_j, summed over the nodes on diagonal k**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "To remove the transistor's linear term, I used a second reference pass with the gate input set to zero. ... Your 5 green lines cover lags −2 to +2 (the orange band in the right panel), which works like a local sliding-window correlation. For the full correlation you'd need **9 green lines** ... **Uneven diagonals:** green lines pass through 3, 4, 5, 4 and 3 nodes, so they carry different loads and IR drops and would need per-line calibration."
+ },
+ "prior_art": [
+  {
+   "name": "HP patent US 9,691,479 (diagonal lines in memristor arrays for programming2",
+   "quote": "I found an [HP patent with diagonal lines in memristor arrays](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9691479), though those are used for programming."
+  },
+  {
+   "name": "Google patent US 10,410,716 (diagonal control lines for convolution)3",
+   "quote": "A [Google patent](https://patents.google.com/patent/US10410716) uses diagonal control lines for convolution."
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbars (PMC12569200)4",
+   "quote": "There are [three-terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistors for quadratic products in attention (NSF PAR 10538088)5",
+   "quote": "and [dual-gated memtransistors that compute quadratic products for attention](https://par.nsf.gov/servlets/purl/10538088)."
+  }
+ ],
+ "quantitative_results": [
+  "You get **19 triple points** (your shaded hexagon), not 5×5×5 = 125.",
+  "The six corners outside the hexagon (R03, R04, R14, R30, R40, R41) are ordinary a–b crossings with no green line.",
+  "**I_c = G_acᵀ·V_a + G_bcᵀ·V_b** (verified numerically ✅)7",
+  "the green lines output the **cross-correlation of x and y** in one step (matches `np.correlate` exactly)8",
+  "I multiplied two 5-coefficient polynomials and matched `np.convolve`9",
+  "Your 5 green lines cover lags −2 to +2",
+  "For the full correlation you'd need **9 green lines**, so that every crossing in the 5×5 rhombus becomes a triple point.",
+  "green lines pass through 3, 4, 5, 4 and 3 nodes"
+ ]
+}

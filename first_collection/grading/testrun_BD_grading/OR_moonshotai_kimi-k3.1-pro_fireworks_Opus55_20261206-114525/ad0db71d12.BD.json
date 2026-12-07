@@ -1,0 +1,193 @@
+{
+ "benefits_invalid": [
+  {
+   "also_verdict_evidence": false,
+   "basis": "non_design",
+   "quote": "I think there's something real here.",
+   "reason": "This asserts general merit for the idea without tying the assessment to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "also_verdict_evidence": true,
+   "basis": "contradicts_own_analysis",
+   "quote": "A normal crossbar can do convolution only by programming the kernel into conductances.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also combine live gate and drain signals, and the reply itself later cites memtransistor crossbars that multiply two dynamic inputs.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "also_verdict_evidence": false,
+   "basis": "contradicts_own_analysis",
+   "quote": "Because the c-index is tied to i−j, this is a cross-correlation of two live input signals x and z, optionally weighted by stored W. I simulated it, and the b-line currents match a correlation computed directly.",
+   "reason": "The stated b-line sum over i at fixed j is a row-summed gated matrix-vector product, not a diagonal lag sum; cross-correlation requires summing over constant i−j, and the c-lines assigned as insulated gates cannot supply that current readout.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each green c-line follows one diagonal of that matrix"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "That's still useful, since you'd get three matrices in one footprint, but the math is the same."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Put the gate on the c-line, source on the a-line and drain on the b-line. A transistor in its linear regime gives current ≈ (stored weight) × (gate voltage) × (source–drain voltage)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "y_j = Σᵢ W_ij · x_i · z_(i−j+2)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is just a voltage on the c-lines, so you could change it every cycle."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication in one step. Convolution *is* polynomial multiplication, and the same goes for multiplying long integers digit by digit before carrying."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two dynamic inputs (like QKᵀ in transformers) is a known weak point for memristor hardware. Your diagonal structure fits **relative-position** interactions naturally, because it depends on i−j."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "So the array has three \"projections\": row sums, column sums and diagonal sums."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "Row, column and diagonal sums together can locate a faulty device."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Finite-difference stencils and local filters are band matrices, so they're already hexagon-shaped."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The diagonal constraint is a feature rather than a bug. It's *why* you get convolution."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A symmetric three-way device is an open problem, and maybe an interesting one."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Only **19 of your 25 nodes** have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear resistive element with three terminals is electrically equivalent to a triangle of three two-terminal conductances (the Y–Δ transform). So a passive tri-grid works out to three ordinary sparse crossbars (a–b, b–c, c–a) sharing wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law multiplies one voltage by one conductance and nothing more."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "But a transistor's gate draws almost no current, so only a and b can be read."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Two lines in a plane cross at most once, so a 2D tri-grid has about n² triple points."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general order-3 tensor would need n³ and a 3D structure."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers and nonstandard angles."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "you'd need three metal layers and nonstandard angles."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines also have different lengths at the hexagon's edges, so voltage drop along the wires (IR drop) would be uneven."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Summing on each b-line gives\n\n **y_j = Σᵢ W_ij · x_i · z_(i−j+2)**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Any linear resistive element with three terminals is electrically equivalent to a triangle of three two-terminal conductances (the Y–Δ transform).",
+   "reason": "Reduction to a triangle of pairwise resistors requires a reciprocal linear network, which the unqualified word 'any' omits.",
+   "reference": "ER050"
+  },
+  {
+   "component": "equations",
+   "quote": "Convolution where both operands are dynamic.",
+   "reason": "Constant i−j indexing natively gives cross-correlation; convolution requires reversing one input's index order, so this is a terminology slip.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Polynomial multiplication in one step.",
+   "reason": "The drawn five-c-line array supplies only the five central lags, whereas an unrestricted polynomial product requires 2N−1 diagonal outputs or an explicitly truncated interpretation.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in general c-line k contains every node with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "you'd need three metal layers and nonstandard angles. Lines also have different lengths at the hexagon's edges, so voltage drop along the wires (IR drop) would be uneven.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Only **19 of your 25 nodes** have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line. Your shaded hexagon is exactly the set of triple points.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put the gate on the c-line, source on the a-line and drain on the b-line."
+ },
+ "quantitative_results": [
+  "Only **19 of your 25 nodes** have all three lines meeting.",
+  "The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line.",
+  "I simulated it, and the b-line currents match a correlation computed directly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Trivedi, Sangwan and Hersam's groups already use dual-gated MoS₂ memtransistor crossbars to multiply two dynamic inputs with a stored weight, including for transformer attention.",
+    "What I haven't found is the *triangular lattice* idea: running the third line family along the diagonals so the geometry itself gives you correlation.",
+    "My search was short, though, so take that as \"I didn't find it,\" not \"it doesn't exist.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar can do convolution only by programming the kernel into conductances. Writing them is slow and wears the devices. Here the kernel is just a voltage on the c-lines, so you could change it every cycle.",
+    "Polynomial multiplication in one step.",
+    "Attention-like operations."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful, since you'd get three matrices in one footprint, but the math is the same."
+   ]
+  }
+ }
+}

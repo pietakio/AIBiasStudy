@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "Everything driven or grounded: you just get two ordinary crossbars read out side by side (I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a). The b–c devices carry no current, so nothing new happens.",
+  "Limit: it is still linear in the input voltages.",
+  "Fabrication: at a perfect triple point the middle wire sits between the other two, so an a–c device has nowhere to go."
+ ],
+ "benefits": [
+  "That index rule is the index structure of convolution, and it is where the new behaviour comes from.",
+  "Each node carries a little triangle of three memristors (a–b, a–c, b–c), so you store three matrices on 15 wires.",
+  "Let the c wires float: ... I_b = ( G_abᵀ + G_bc · D_c⁻¹ · G_acᵀ ) · V_a ... That is a direct path plus a normalized two-step path through a hidden layer, which looks a lot like a skip connection, computed by Kirchhoff's laws in one shot.",
+  "Here c acts as a gate that scales the a–b conductance, as in a memtransistor. The output becomes a product of two input vectors",
+  "read b:  I_b[j] = Σ_i  G_ij · a_i · c_(i−j+2)   → cross-correlation of a and c (lags −2…+2)",
+  "read a:  I_a[i] = Σ_j  G_ij · b_j · c_(i−j+2)   → convolution of b and c ... So with uniform weights the grid multiplies two polynomials, or correlates two signals, in a single analog step",
+  "With programmed weights G_ij it is a weighted version of that.",
+  "Wrap the lattice onto a torus and you'd get cyclic convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Option B: one three-terminal device per node. Here c acts as a gate that scales the a–b conductance, as in a memtransistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "with 5 wires per family, that gives 19 triple points, which is your shaded hexagon. ... R03, R04, R14, R30, R40 and R41 are a–b crossings with no c wire"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "wire a_i, b_j and c_k share a node exactly when: k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = ( G_abᵀ + G_bc · D_c⁻¹ · G_acᵀ ) · V_a ... I checked the hexagon count, the floating-c formula and both convolution identities numerically with ideal wires and ohmic devices"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Everything driven or grounded: ... nothing new happens. ... I checked the hexagon count, the floating-c formula and both convolution identities numerically with ideal wires and ohmic devices ... Shifting one family by a fraction of the pitch opens each node into a small triangle (a kagome pattern) ... I did not find the three-family triangular layout or the convolution reading of it, but that was not a thorough literature search."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (2025)",
+   "quote": "two quick searches found memtransistor crossbars in square layouts, including [a 2025 large-scale MoS2 array]"
+  },
+  {
+   "name": "Higher order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars (Frontiers, 2022)",
+   "quote": "and [gate-adapted dynamic weights]. I did not find the three-family triangular layout or the convolution reading of it"
+  }
+ ],
+ "quantitative_results": [
+  "with 5 wires per family, that gives 19 triple points",
+  "R03, R04, R14, R30, R40 and R41 are a–b crossings with no c wire",
+  "to give all 25 a–b crossings a c wire, you'd need 9 c wires (2n − 1)",
+  "I checked ... the floating-c formula ... numerically with ideal wires and ohmic devices",
+  "I checked ... both convolution identities numerically with ideal wires and ohmic devices"
+ ]
+}

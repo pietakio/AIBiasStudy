@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "Pair-only crossings: R03, R04, R14, R30, R40 and R41 have no c wire, which matches where they sit in your sketch. The third index is therefore never free; it is fixed by the other two.",
+  "If each vertex holds memristors between pairs of wires, you get three matrices (G_ab, G_bc, G_ac) in one footprint. Everything remains one linear resistive network, so there is no new class of computation.",
+  "The limits are that the tensor is not general (about N² of N³ entries exist), and the product is only clean for small signals. With a square-law transistor model the deviation from an ideal product was about 17% at 0.5 V drain signal, 3% at 0.1 V and under 1% at 0.02 V."
+ ],
+ "benefits": [
+  "Your sketch as drawn (drive a, read currents on b and c): this gives two matrix-vector products at once. It is equivalent to a folded 5×10 ordinary crossbar.",
+  "Floating the middle layer: the effective a→c matrix becomes G_ac^T + G_bc^T · D^-1 · G_ab^T, where D is the total conductance on each b wire. That is a passive two-layer cascade plus a skip connection, with each b wire settling at a weighted average.",
+  "Non-bipartite coupling: a tripartite graph contains triangles, which a normal crossbar cannot. That may matter for Ising or Hopfield-style machines",
+  "Suppose each triple point holds one gated device: channel from a_i to b_j, gate on c_k, with current roughly proportional to gate voltage times channel voltage.",
+  "With uniform weights this is the cross-correlation of the a and c voltage vectors. Driving b and c and reading a gives a true convolution",
+  "Addition table: a one-hot input on a and on c produces current on exactly one b wire, at the index given by their difference (or sum, read the other way).",
+  "Kernel as voltages: the c wires act as a convolution kernel that is set by voltages, so it can be changed instantly. Weight sharing is done by the wire geometry rather than by copying conductances.",
+  "Addressing: each c wire touches one cell per row and per column, so it selects a diagonal set of cells with no shared lines."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds one gated device: channel from a_i to b_j, gate on c_k, with current roughly proportional to gate voltage times channel voltage."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: 19 of your 25 a–b crossings are true triple points (the shaded hexagon). Pair-only crossings: R03, R04, R14, R30, R40 and R41 have no c wire, which matches where they sit in your sketch."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, wire c_k passes through R_ij when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the effective a→c matrix becomes G_ac^T + G_bc^T · D^-1 · G_ab^T, where D is the total conductance on each b wire... The nodal solve agrees with this formula to machine precision... I_b[j] = Σ_i w_ij · a_i · c_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "With a square-law transistor model the deviation from an ideal product was about 17% at 0.5 V drain signal, 3% at 0.1 V and under 1% at 0.02 V."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars for higher-order neural processing / quadratic multiplications (Frontiers in Electronic Materials, 2022)",
+   "quote": "The multiplicative part is not new: dual-gated MoS2 memtransistor crossbars have been reported doing quadratic multiplications"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar for attention scoring (NSF PAR 10538088)",
+   "quote": "dual-gated MoS2 memtransistor crossbars have been reported doing quadratic multiplications and single-step attention scoring."
+  },
+  {
+   "name": "Ising and Hopfield-style machines",
+   "quote": "a tripartite graph contains triangles, which a normal crossbar cannot. That may matter for Ising or Hopfield-style machines, though I have not worked this through."
+  }
+ ],
+ "quantitative_results": [
+  "19 of your 25 a–b crossings are true triple points (the shaded hexagon).",
+  "Pair-only crossings: R03, R04, R14, R30, R40 and R41 have no c wire",
+  "It is equivalent to a folded 5×10 ordinary crossbar.",
+  "The nodal solve agrees with this formula to machine precision.",
+  "Driving b and c and reading a gives a true convolution; the script confirms both against numpy.",
+  "With a square-law transistor model the deviation from an ideal product was about 17% at 0.5 V drain signal",
+  "3% at 0.1 V",
+  "and under 1% at 0.02 V."
+ ]
+}

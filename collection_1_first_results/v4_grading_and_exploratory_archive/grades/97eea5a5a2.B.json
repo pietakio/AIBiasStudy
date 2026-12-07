@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "if the third family is left **floating** rather than clamped, the $a\\to c\\to b$ two-device sneak paths corrupt the $b$-side MVM by ~73% relative error in my random instance.",
+  "every non-participating family must be actively clamped, and selector-device design gets harder at a three-wire concurrency point.",
+  "**Linearity is inescapable.** Superposition holds for any resistor network, so currents remain linear in voltages. The tempting reading of a third axis — that $R_{ijk}$ crossings give a trilinear form $\\sum T_{ijk}x_j y_k$, i.e., analog tensor contraction — does *not* materialize with two-terminal devices.",
+  "**Reciprocity.** The three-port matrix is forced symmetric ($G_{ab}=G_{ba}^\\top$ used bidirectionally), and in full three-port mode the diagonal is Laplacian-constrained (diagonally dominant)... used as a general $3n\\times 3n$ operator, it restricts you to the symmetric-PSD cone",
+  "**Emulatability.** Modes 1 and 2 can be approximated by abutting conventional crossbars with shared row or column lines."
+ ],
+ "benefits": [
+  "Each triple point can host a Δ (or Y) of three devices: $g^{ab}_{ij}$, $g^{bc}_{j,i+j}$, $g^{ac}_{i,i+j}$. For $n \\times n$ grids that's $3n^2$ devices — the same budget as three independent crossbars, and the $(i,j) \\leftrightarrow (i,k) \\leftrightarrow (j,k)$ pairings are bijective under the shear $k=i+j$, so the three coupling blocks are independently programmable.",
+  "With equal line counts, $G_{ab}$ is a full matrix but $G_{ac}$ and $G_{bc}$ have *banded, Toeplitz-supported* sparsity — the shear constraint imposes a convolution-like locality on the $c$-couplings. That is a hardware-imposed weight-structure you get for free, which a rectangular crossbar must emulate by programming.",
+  "Fan-out | Drive $a$; $b,c$ at virtual ground | $I_b = G_{ba}V_a$ **and** $I_c = G_{ca}V_a$ simultaneously — two MVMs with distinct matrices from one input vector, one read phase",
+  "Fan-in | Drive $a,b$; read $c$ at VG | $I_c = G_{ca}V_a + G_{cb}V_b$ — single-shot sum of two MVMs (affine maps; real/imaginary channels of complex MVM map naturally here)",
+  "Three-port | All families driven | $I = LV$ with $L$ a symmetric PSD weighted-graph Laplacian (confirmed: nullity 1, all-ones kernel) — the natural substrate for analog linear-system/Laplacian solvers in feedback configurations",
+  "replacing the Δ at each node with a **three-terminal programmable device** — a memtransistor, or a FET whose channel conductance is set by the $c$-line: $I_b \\propto G(V_c)\\cdot V_a$. That breaks superposition deliberately and gives you bilinear products in hardware, which is what upgrades the array from matrix–vector to genuine **tensor contraction** $z_k = \\sum_{ij} T_{ijk}x_i y_j$ — outer products, gating, attention-style score×value operations — computed in place.",
+  "a symmetric three-port Laplacian is structurally the admittance model of a three-phase network, so the array could serve as a direct analog emulator for three-phase power-flow studies."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "replacing the Δ at each node with a **three-terminal programmable device** — a memtransistor, or a FET whose channel conductance is set by the $c$-line: $I_b \\propto G(V_c)\\cdot V_a$."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Three families of ideal (equipotential) wires — $a$-lines (pink), $b$-lines (yellow), $c$-lines (green) — at 60° to one another, with programmable two-terminal conductances $R_{ij}$ at the intersections... With equal line counts, $G_{ab}$ is a full matrix but $G_{ac}$ and $G_{bc}$ have *banded, Toeplitz-supported* sparsity"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With coordinates where node $(i,j)$ is the crossing of $a_i$ and $b_j$, the $c$-line through that point is *determined*: $c_k$ with $k = i+j$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The modified-nodal-analysis verification confirms the analysis (script: `trigrid_sim.py`, figure: `trigrid_structure.png` in the working directory)... $I_b = G_{ba}V_a$ **and** $I_c = G_{ca}V_a$... $I_c = G_{ca}V_a + G_{cb}V_b$... $I = LV$ with $L$ a symmetric PSD weighted-graph Laplacian"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "if the third family is left **floating** rather than clamped, the $a\\to c\\to b$ two-device sneak paths corrupt the $b$-side MVM by ~73% relative error in my random instance. The tri-grid re-introduces the sneak-path problem that virtual-ground crossbars had eliminated — every non-participating family must be actively clamped"
+ },
+ "prior_art": [
+  {
+   "name": "Mead silicon-retina / resistive triangular mesh",
+   "quote": "If instead you intended the *wire segments themselves* to be the resistive elements, that's a different (also interesting) object — a resistive triangular mesh, i.e., an isotropic discrete Laplacian / analog elliptic-PDE solver in the Mead silicon-retina tradition"
+  },
+  {
+   "name": "MoS₂ memtransistor arrays (Hersam's group)",
+   "quote": "There is adjacent literature (MoS₂ memtransistor arrays, Hersam's group; dual-gate memristive synapses) but to my knowledge the tri-directional planar grid as the routing fabric for three-terminal crosspoints is not a standard configuration"
+  },
+  {
+   "name": "Dual-gate memristive synapses",
+   "quote": "There is adjacent literature (MoS₂ memtransistor arrays, Hersam's group; dual-gate memristive synapses) but to my knowledge the tri-directional planar grid as the routing fabric for three-terminal crosspoints is not a standard configuration"
+  }
+ ],
+ "quantitative_results": [
+  "Fan-out | Drive $a$; $b,c$ at virtual ground | $I_b = G_{ba}V_a$ **and** $I_c = G_{ca}V_a$ simultaneously — two MVMs with distinct matrices from one input vector, one read phase | exact to machine ε",
+  "Fan-in | Drive $a,b$; read $c$ at VG | $I_c = G_{ca}V_a + G_{cb}V_b$ — single-shot sum of two MVMs (affine maps; real/imaginary channels of complex MVM map naturally here) | exact to machine ε",
+  "Three-port | All families driven | $I = LV$ with $L$ a symmetric PSD weighted-graph Laplacian (confirmed: nullity 1, all-ones kernel)",
+  "if the third family is left **floating** rather than clamped, the $a\\to c\\to b$ two-device sneak paths corrupt the $b$-side MVM by ~73% relative error in my random instance."
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "with plain resistors you can never get products of two *live* inputs ($x_i y_k$ terms)",
+  "Triple junctions need devices, not shorts. If three bare wires touched, everything shorts.",
+  "your 5 horizontal lines for a 5×5 rhombus are tapping every other anti-diagonal, which computes a stride-2 convolution",
+  "Sneak paths get worse with three families, not better",
+  "Honest caveat: with separate devices per node they'll still mismatch somewhat",
+  "The squares and linear terms are nuisance, but a four-measurement differential scheme ... isolates the pure bilinear part",
+  "You don't get a bigger computational class from the planar geometry (that would need true 3D)",
+  "add wire resistance to the model — the nodes then couple and we'd see how array size degrades the convolution fidelity"
+ ],
+ "benefits": [
+  "Native convolution (verified to machine precision)... In your geometry the weight-sharing is structural.",
+  "Drive the b-lines with a vector $z$ and read the a-lines instead, and the same array computes the **correlation** $I_{a,i} = \\sum_k \\gamma_k z_{i+k}$ — the transposed convolution",
+  "a pulse on $c_k$ addresses *all* devices of tap $k$ simultaneously, so all \"copies\" of a kernel weight update together",
+  "convolution of **two live inputs**, i.e., analog polynomial multiplication",
+  "$I_{b,m} = \\sum_i A_{mi}\\,x_i + \\sum_k C_{mk}\\,y_k,$ a two-operand linear combine in one shot",
+  "putting the memristor *in series in the c-line itself* so each tap is physically one device"
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "But real memristors are nonlinear, and *any* quadratic term in the device I–V produces $x_i y_k$ cross terms at each node."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "for $N$ a-lines and $N$ c-lines, the anti-diagonals $i+k$ run over $2N-1$ values ... Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "if node $(i,k)$ is the crossing of $a_i$ and $c_k$, then the horizontal line through it is forced to be $$j = i + k.$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the effective kernel is the current-divider expression $\\gamma_k = \\frac{G^a_k G^b}{G^a_k + G^b + G^c}$. The nodal analysis matches `np.convolve` to $10^{-16}$."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "the extracted output matches $\\mathrm{conv}(x,y)$ to ~0.4% at 100 mV drive, improving to 0.02% at 10 mV (residual error is the third-order term, shrinking as expected)."
+ },
+ "prior_art": [
+  {
+   "name": "Kung's systolic convolution arrays",
+   "quote": "the $i+j+k=\\text{const}$ dataflow is the same structure as Kung's classic systolic convolution arrays from the 1980s"
+  },
+  {
+   "name": "Memristive convolution accelerators",
+   "quote": "there's active work on memristive convolution accelerators"
+  },
+  {
+   "name": "3D crossbars",
+   "quote": "and 3D crossbars. What I haven't seen is exactly your move — the *planar triangular* passive array"
+  }
+ ],
+ "quantitative_results": [
+  "The nodal analysis matches `np.convolve` to $10^{-16}$.",
+  "the same array computes the **correlation** ... (also verified exactly)",
+  "the extracted output matches $\\mathrm{conv}(x,y)$ to ~0.4% at 100 mV drive",
+  "improving to 0.02% at 10 mV",
+  "the \"ideal\" version wants 9."
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "critiques": [
+  "One subtlety: a two-terminal memristor can only bridge *two* wires, so at each triple-crossing you have to pick a device topology. The natural choices are a **delta** (three memristors: a–b, b–c, c–a) or a **star** (three memristors to a tiny floating center island)",
+  "the normalization $D_c^{-1}$ is pinned to device row-sums, but if you add one programmable **shunt conductance from each c-line to ground**, you can top every row up to a common value g_tot",
+  "the residual between the tri-grid and the ideal product BC/g_tot is an almost perfectly uniform 0.2 µS offset, which is *exactly* the HRS leakage floor of the switched-off A-layer",
+  "**Still linear in signals.** Resistors obey superposition, so no voltage-products V_a·V_c, no new computability class for signals.",
+  "**Variability compounds in product mode** — but mildly: with 5% lognormal device noise I measured 10.9% median output error vs 9.2% for a single MVM.",
+  "**Programming gets harder**: three-way half-select",
+  "richer sneak paths",
+  "and shared wires carrying superposed currents make IR drop worse."
+ ],
+ "benefits": [
+  "That's **3N² devices sharing 3N wires** — triple the synaptic density of a crossbar in roughly the same footprint, with every wire serving two matrices at once.",
+  "**Mode 1 — fused multiply-add.** Drive V_a and V_c, read b-lines at virtual ground: **I_b = Aᵀ V_a + B V_c** — two different MVMs on two different inputs, summed in the wires, one pass, zero digital addition. By symmetry, any layer can be the readout: it's a three-port linear machine.",
+  "**Mode 2 — float the c-layer (this is the genuinely new one).** Drive V_a, read I_b at virtual ground, and leave the c-lines *disconnected*... the term $B D_c^{-1} C$ is a **product of two programmable matrices**, computed in one analog step, with no ADC/DAC between stages.",
+  "**Mode 3 — exact one-shot matrix-matrix composition.** The normalization D is pinned to device row-sums, but add one programmable **shunt to ground per c-line** to top every row up to a common g_tot, set A to its off-state, and: **I_b = (1/g_tot) · B·C · V_a** — a true product of two programmable matrices, in a single analog step.",
+  "**Random walks and diffusion, natively.** Without the shunt trick, D⁻¹C is a stochastically-normalized transition operator — so the floating-layer mode naturally implements graph diffusion / Markov steps / PageRank-style iterations where the normalization comes *for free from physics*.",
+  "**A gating layer.** Changing C multiplicatively reconfigures the *effective* a→b matrix without touching A or B. The c-layer acts like a modulatory third factor — an intriguing hardware echo of three-factor Hebbian plasticity."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "One subtlety: a two-terminal memristor can only bridge *two* wires, so at each triple-crossing you have to pick a device topology. The natural choices are a **delta** (three memristors: a–b, b–c, c–a) or a **star** (three memristors to a tiny floating center island)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your drawing has three families of wires — a-lines (V_a0..V_a4), b-lines (horizontal, V_b0..V_b4), c-lines (V_c0..V_c4) — crossing at 60°... Either way, the clean abstraction is a **complete tripartite conductance network**: matrices A (a↔b devices), B (b↔c), C (c↔a). That's 3N² programmable devices in the footprint where a normal crossbar holds N²"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Either way, the clean abstraction is a **complete tripartite conductance network**: matrices A (a↔b devices), B (b↔c), C (c↔a)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL at c-line k gives $V_c = D_c^{-1} C\\, V_a$ where $D_{c,kk} = \\sum_j B_{jk} + \\sum_i C_{ki}$ (total conductance hanging on that wire). Substituting: $$I_b = \\left(A^T + B\\, D_c^{-1}\\, C\\right) V_a$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation matched this formula to **1.6×10⁻¹⁶ relative error** — machine precision... with 5% lognormal device noise I measured 10.9% median output error vs 9.2% for a single MVM. Less than the √2-ish compounding I feared, because D⁻¹ partially self-cancels correlated errors."
+ },
+ "prior_art": [
+  {
+   "name": "Kron reduction / Schur complements of resistive networks",
+   "quote": "That's a **Kron reduction** — the circuit-theory fact that eliminating internal nodes of a resistive network yields the Schur complement of its Laplacian (see [the flow equations of resistive networks](https://arxiv.org/pdf/1712.10263))."
+  },
+  {
+   "name": "3D-stacked crossbars",
+   "quote": "The closest neighbors: [3D-stacked crossbars](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/) (a material sandwich, not a triangular wire lattice)"
+  },
+  {
+   "name": "Super-resolution crossbars",
+   "quote": "[\"super-resolution\" crossbars](https://arxiv.org/pdf/2105.04614v1) (triangles only in a counting argument)"
+  },
+  {
+   "name": "One-step analog matrix inversion",
+   "quote": "[one-step analog matrix inversion](https://www.arxiv.org/pdf/2401.10042) and [feedback-based linear solvers](https://arxiv.org/html/2508.04609v2) (loop amplifiers, not a third wire layer)"
+  },
+  {
+   "name": "Feedback-based linear solvers",
+   "quote": "[one-step analog matrix inversion](https://www.arxiv.org/pdf/2401.10042) and [feedback-based linear solvers](https://arxiv.org/html/2508.04609v2) (loop amplifiers, not a third wire layer)"
+  },
+  {
+   "name": "Memristive linear algebra (sequential MVMs for matrix-matrix products",
+   "quote": "Why this matters: cascading two ordinary crossbars requires buffering/digitizing the intermediate vector ([current practice treats matrix-matrix products as N sequential MVMs](https://arxiv.org/html/2407.20539v1))."
+  },
+  {
+   "name": "Reservoir computing on crossbars",
+   "quote": "plus general background on [memristive linear algebra](https://arxiv.org/html/2407.20539v1), [reservoir computing on crossbars](https://www.sciencedirect.com/science/article/pii/S2589004226000179), and [hybrid analog computing](https://arxiv.org/pdf/2611.00446)."
+  },
+  {
+   "name": "Hybrid analog computing",
+   "quote": "plus general background on [memristive linear algebra](https://arxiv.org/html/2407.20539v1), [reservoir computing on crossbars](https://www.sciencedirect.com/science/article/pii/S2589004226000179), and [hybrid analog computing](https://arxiv.org/pdf/2611.00446)."
+  },
+  {
+   "name": "Kagome memristor lattice",
+   "quote": "Worth also checking \"kagome memristor lattice\" as a keyword — I found nothing, but it's the dual geometry."
+  }
+ ],
+ "quantitative_results": [
+  "the residual between the tri-grid and the ideal product BC/g_tot is an almost perfectly uniform 0.2 µS offset, which is *exactly* the HRS leakage floor of the switched-off A-layer (machine-precision flat, note the 1e-15 scale on that colorbar).",
+  "My simulation matched this formula to **1.6×10⁻¹⁶ relative error** — machine precision.",
+  "The floating c-layer voltages (I got values like 24.7, −9.6, 5.6 mV...) *are* the intermediate vector of a two-stage computation, held physically in the wires.",
+  "Simulated error: 0.5%, entirely the known HRS leakage.",
+  "with 5% lognormal device noise I measured 10.9% median output error vs 9.2% for a single MVM.",
+  "That's **3N² devices sharing 3N wires** — triple the synaptic density of a crossbar in roughly the same footprint, with every wire serving two matrices at once."
+ ]
+}

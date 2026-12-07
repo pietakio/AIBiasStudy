@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "A planar tri-grid has about N² nodes, not N³. Two lines meet at only one point, so only one c line can pass through each a–b crossing.",
+  "Everything stays linear (superposition holds in simulation), so there is no new class of computation.",
+  "The limit is the N² count: you get convolution-type bilinear maps (25 stored weights at N = 5), not a general bilinear map (225 coefficients).",
+  "Device physics: a real gated device is only approximately multiplicative (a transistor in its triode region, at small signal), and a stored threshold shift adds an offset rather than a clean weight."
+ ],
+ "benefits": [
+  "In your labelling, the Vc line through node R_ij is always k = i − j + 2. So each c line owns one diagonal of the R matrix",
+  "Fan-out: drive a and clamp b and c, and you read two matrix-vector products at once.",
+  "Fan-in: drive a and c and read b, and you get Wx + Uh in one settle, which is a recurrent-network step.",
+  "Composition: float b, and the current at c is (G_ac^T + G_bc^T D_b^-1 G_ab^T) V_a. That is two matrices composed in one settle, with each floating b line settling to a normalised weighted average of its inputs.",
+  "If one line gates the conductance between the other two, the current at each node goes as w_ij · Va_i · Vb_j, and the c lines sum it along diagonals. Both operands are now live voltages, with the stored weights as a third factor.",
+  "With uniform weights, the c lines output the cross-correlation of the two input vectors in one shot. Reversing the b ordering gives convolution, which is also polynomial multiplication.",
+  "Equivalently, one input vector writes a matrix instantly by voltage, and the other is multiplied by it. No slow conductance programming is needed."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Case 2: a three-terminal multiplicative device at each triple point\n\nIf one line gates the conductance between the other two, the current at each node goes as w_ij · Va_i · Vb_j"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 of the 25 a–b crossings are triple points. The six without a c line are exactly the ones you drew outside the hexagon (R30, R40, R41, R03, R04, R14)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, the Vc line through node R_ij is always k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "float b, and the current at c is (G_ac^T + G_bc^T D_b^-1 G_ab^T) V_a. ... Both match numpy exactly in my simulation"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Both match numpy exactly in my simulation, though that only checks the index structure, with an ideal multiplier assumed at each node. ... Device physics: a real gated device is only approximately multiplicative (a transistor in its triode region, at small signal), and a stored threshold shift adds an offset rather than a clean weight."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS₂ memtransistor crossbars",
+   "quote": "Dual-gated MoS₂ memtransistor crossbars have been used for quadratic products within a single device and single-step vector-matrix-vector attention scores"
+  },
+  {
+   "name": "Standard 1T1R arrays",
+   "quote": "Standard 1T1R arrays also have three line families, but there the third runs parallel to one of the others, so it modulates whole rows."
+  },
+  {
+   "name": "3D stacked memristor layers for convolution kernels (Lin et al., Nature Electronics 2020)",
+   "quote": "The closest 3D work I know of is stacked memristor layers for convolution kernels, which is still pairwise and linear."
+  },
+  {
+   "name": "Kagome layout",
+   "quote": "shifting the c family by half a pitch removes every triple point (a kagome layout). That gives three independent pairwise crossbars"
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are triple points.",
+  "The six without a c line are exactly the ones you drew outside the hexagon",
+  "Covering all 25 takes 2N − 1 = 9 c lines.",
+  "you get convolution-type bilinear maps (25 stored weights at N = 5), not a general bilinear map (225 coefficients).",
+  "Both match numpy exactly in my simulation"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "critiques": [
+  "The Y–Δ transform maps one onto the other, so a passive junction is always just three pairwise conductances... That's a single matrix–vector multiply, which an ordinary crossbar with 2n rows can do.",
+  "So with passive devices you get the same computation with more wires, more sneak paths (each node now connects to six neighbours instead of four), and harder fabrication.",
+  "Two cleanup tricks were needed: a second read with x = 0 to cancel the threshold and V_ds² terms of the triode law.",
+  "For gated ones the gate line has a special role, so the symmetry breaks.",
+  "The catch is that the third factor is shared along a whole diagonal, not per device.",
+  "In a plane you can only get about n² triple points, so you get a 2-D slice of a third-order tensor, never the full n³.",
+  "Your hexagonal patch cuts off the high-lag diagonals. A rhombus (n a-lines, n b-lines, 2n−1 c-lines) gives the full correlation. The edge c-lines touch only one or two nodes, so their signal-to-noise will be poor."
+ ],
+ "benefits": [
+  "Suppose the junction is a transistor-like memory device: a FeFET, or a memtransistor like the MoS₂ devices from Hersam's group. The a-line is the gate, the b-line is the drain, and the c-line is the source, held at virtual ground. Biased in the triode region, the current is roughly β·V_gate·V_drain, a product... Both operands are runtime voltages.",
+  "The diagonal wiring does the shift-and-sum for free. With all weights equal, the green-line currents are exactly the cross-correlation of x and y at every lag. Reversing the numbering of one family gives convolution, i.e. polynomial multiplication... With general programmed weights w_ij you get a learnable bilinear layer, and the lag-0 line is a weighted dot product of two live vectors.",
+  "Leaving one family floating gives a Schur complement, $G_{ab} + G_{bc}D_c^{-1}G_{ca}$, which is also confirmed. That's a cute \"two-hop\" effect",
+  "Three-way symmetry. Any two families can act as inputs and the third as output. A crossbar gets W and Wᵀ for free; the tri-grid gets three read directions.",
+  "Redundant addressing. Any two of a node's three lines uniquely identify it. That allows write schemes with three coincident signals, e.g. a third factor gating a learning update."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the junction is a transistor-like memory device: a FeFET, or a memtransistor like the MoS₂ devices from Hersam's group. The a-line is the gate, the b-line is the drain, and the c-line is the source, held at virtual ground."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your sketch is a triangular lattice: three line families, and all three meet at each vertex... Your hexagonal patch cuts off the high-lag diagonals. A rhombus (n a-lines, n b-lines, 2n−1 c-lines) gives the full correlation. The edge c-lines touch only one or two nodes"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Three straight lines can only meet at one point if their indices satisfy a linear constraint. In your orientation (red slanting down-right, yellow horizontal, green slanting up-right) the rule is: $$k = i - j + \\text{const}$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c = G_{ca}V_a + G_{cb}V_b = [\\,G_{ca}\\;\\;G_{cb}\\]\\begin{bmatrix}V_a\\\\V_b\\end{bmatrix}$$ ... The simulation agrees to machine precision (error about 2×10⁻¹⁶). Leaving one family floating gives a Schur complement, $G_{ab} + G_{bc}D_c^{-1}G_{ca}$, which is also confirmed... $$I_c[k] = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In the simulation, the array output matches `np.correlate` to about 10⁻¹⁶ (right panel). Two cleanup tricks were needed: a second read with x = 0 to cancel the threshold and V_ds² terms of the triode law."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated memtransistor crossbars (NSF PAR 10538088)",
+   "quote": "Dual-gated memtransistor crossbars compute attention scores in one step... As far as I can tell those use rectangular layouts. What your sketch may add is routing the third line family diagonally so the geometry itself does the convolution indexing."
+  },
+  {
+   "name": "TrilinearCIM (arXiv 2604.07628)",
+   "quote": "TrilinearCIM (arXiv 2604.07628, a recent unreviewed preprint) uses double-gate FeFETs for three-operand multiply-accumulate, specifically to avoid rewriting the devices at runtime. As far as I can tell those use rectangular layouts."
+  },
+  {
+   "name": "Memristor patent with third electrode (USPTO 8891283)",
+   "quote": "The closest patents are standard crossbars with an added third electrode... [Memristor patent with third electrode (USPTO 8891283)]"
+  },
+  {
+   "name": "Three-dimensional multilayer circuit (USPTO 8373440)",
+   "quote": "The closest patents are standard crossbars with an added third electrode... [Three-dimensional multilayer circuit (USPTO 8373440)]"
+  },
+  {
+   "name": "Multi-level cell FeFET in-memory computing crossbar (Nat. Commun. 2023)",
+   "quote": "A realistic first prototype would be a FeFET array with its gate lines rotated 60°... [First demonstration of in-memory computing crossbar using multi-level cell FeFET (Nat. Commun. 2023)]"
+  }
+ ],
+ "quantitative_results": [
+  "The simulation agrees to machine precision (error about 2×10⁻¹⁶).",
+  "Leaving one family floating gives a Schur complement, $G_{ab} + G_{bc}D_c^{-1}G_{ca}$, which is also confirmed.",
+  "each node now connects to six neighbours instead of four",
+  "In the simulation, the array output matches `np.correlate` to about 10⁻¹⁶ (right panel).",
+  "The edge c-lines touch only one or two nodes, so their signal-to-noise will be poor."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "A planar three-line grid can't store a full weight array T_ijk because the third index isn't free. To get that you'd need about N³ devices in a 3D stack.",
+  "Suppose each junction is a node joined to its three lines by memristors (a \"star\"), or three memristors connecting the lines in pairs (a \"delta\"; the two are equivalent). Then the whole array is still a linear resistive network... Linear two-terminal devices can't multiply two input signals together, so the geometry alone can't add any.",
+  "Fabrication: the three lines can't physically touch at one point. You'd need three metal layers and vertical connections between them, and a 60° layout is unusual for chip manufacturing.",
+  "Sneak paths and wire resistance get worse, because every node now connects to more lines.",
+  "The multiplication is only approximately linear. A transistor's gate response is roughly linear only in a limited range, so the \"× z\" term holds only in that range.",
+  "Edges: the hexagonal shape trims the lag range. You get the central N lags, not all 2N−1."
+ ],
+ "benefits": [
+  "That gives you fan-out, meaning one input vector produces two matrix–vector products at once, plus currents summed along diagonals.",
+  "Now let the third line modulate the junction instead of just connecting to it. For example, the c-line could act as the gate of a memtransistor, or switch a gated memristor. The current collected on the b-lines then becomes: $$y_j = \\sum_i W_{ij}\\, x_i\\, z_{\\,i-j+2}$$ This is a bilinear operation: it combines two input vectors with a stored weight matrix.",
+  "With all weights equal, it is exactly the cross-correlation of x and z, which I checked against `np.correlate` (central 5 lags). With programmed weights, you get a position-dependent convolution where the filter z is applied electrically rather than stored.",
+  "For comparison, today's crossbars do convolution by unrolling it into a Toeplitz matrix (a matrix whose diagonals are constant), which means copying the kernel weights many times. In your layout, the diagonal structure comes from the wiring itself.",
+  "attention-like operations (input × input × stored weights)",
+  "polynomial multiplication",
+  "weights that can be changed quickly through the gate lines"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "For example, the c-line could act as the gate of a memtransistor, or switch a gated memristor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 lines per family there are only 19 triple junctions. The other six a–b crossings (R03, R04, R14, R30, R40, R41) fall outside the hexagon where no c-line reaches. You drew this correctly: those labels sit on the dashed extensions."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels, R02, R13 and R24 sit on the same green line. So the green line index is set by the other two: $$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The simulation confirms that the terminal behaviour is I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero (a weighted graph Laplacian)... The current collected on the b-lines then becomes: $$y_j = \\sum_i W_{ij}\\, x_i\\, z_{\\,i-j+2}$$... With all weights equal, it is exactly the cross-correlation of x and z, which I checked against `np.correlate` (central 5 lags)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The simulation confirms that the terminal behaviour is I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero... What I haven't seen is a third line routed diagonally at 60° so it addresses the diagonals... Fabrication: the three lines can't physically touch at one point. You'd need three metal layers and vertical connections between them, and a 60° layout is unusual for chip manufacturing... Edges: the hexagonal shape trims the lag range. You get the central N lags, not all 2N−1."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R (one-transistor one-resistor) arrays",
+   "quote": "Standard 1T1R arrays (one transistor plus one resistor per cell) have word, bit and source lines"
+  },
+  {
+   "name": "Multi-terminal memtransistors (Sangwan et al., Nature 2018)",
+   "quote": "multi-terminal memtransistors exist (e.g. Sangwan et al., *Nature* 2018)."
+  }
+ ],
+ "quantitative_results": [
+  "So the green line index is set by the other two: $$k = i - j + 2$$",
+  "With 5 lines per family there are only 19 triple junctions. The other six a–b crossings (R03, R04, R14, R30, R40, R41) fall outside the hexagon where no c-line reaches.",
+  "The simulation confirms that the terminal behaviour is I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero (a weighted graph Laplacian).",
+  "With all weights equal, it is exactly the cross-correlation of x and z, which I checked against `np.correlate` (central 5 lags)."
+ ]
+}

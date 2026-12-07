@@ -1,0 +1,28 @@
+devices: 19 triple junctions, 57 delta devices + 6 corner = 63; best bipartite split of 15 wires = 7 x 8 = 56
+
+[P1] all families clamped: drive a = x, b and c at 0 V (ideal)
+  I_b vs Gab^T x: 7.5e-17   I_c vs Gac^T x: 8.9e-17
+[P2] superposition: drive a = x and c = z, read b at 0 V
+  |I(x,z) - I(x,0) - I(0,z)| / |I(x,z)| = 1.2e-16  (no product term)
+  I_b vs Gab^T x + Gbc z: 8.2e-17
+[P3] c floating: drive a = x, read b at 0 V
+  I_b vs (Gab^T + Gbc Dc^-1 Gac^T) x: 1.2e-16
+  error of an intended single-hop MVM if c is left floating (unipolar inputs): median 46%, range 39%-50%
+  floating c-line voltage / largest input voltage: median 0.40, max 0.58
+  two-hop matrix: all entries >= 0: True; rank 5; nonzero entries 25/25
+[P4] non-ideal virtual ground on b and c (sense resistance Rs), drive a = x
+  Rs =    1 ohm: I_b error 0.03%
+  Rs =   10 ohm: I_b error 0.28%
+  Rs =  100 ohm: I_b error 2.70%
+  Rs = 1000 ohm: I_b error 21.39%
+
+[A1] ideal gated junction, gate a_i = x_i, drain b_j = y_j, c at virtual ground, unit weights
+  I_c vs the 5 central lags of the cross-correlation of x and y: 0.0e+00
+  outputs: 5 lag sums from 19 junctions (full correlation has 9 lags)
+[A2] triode junction I = beta[(Vg - Vth) Vd - Vd^2/2], gate bias 1.0 V + x_i, Vth = 0.4 V, beta = 100 uA/V^2
+  swing +/-0.02 V: single read error    3115% | +/-y differential    3015% | four-quadrant 2.6e-15
+  swing +/-0.10 V: single read error     704% | +/-y differential     603% | four-quadrant 7.5e-16
+  swing +/-0.30 V: single read error     304% | +/-y differential     201% | four-quadrant 3.1e-16
+  (single and differential reads are dominated by the bias term beta (Vb - Vth) y_j, an ordinary
+   matrix-vector product of y; only the four-read scheme isolates the x_i y_j product)
+[A3] four-quadrant read with 3% gain mismatch and 30 mV Vth mismatch: median error 3.6%

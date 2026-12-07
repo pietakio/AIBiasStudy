@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "\"Triangles are sneak paths.** The bipartite crossbar's saving grace is that every loop is long (≥4 devices). Your grid has 3-device loops *everywhere* ... crosstalk is structural, not incidental.\"",
+  "\"Programming is harder.** The standard half-select scheme exploits bipartiteness (rows high, columns low). With three families, any two-level bias fully stresses one family-pair. You'd likely need three-level biasing ... or per-device selectors (1S1R), and the write-disturb analysis is genuinely trickier.\"",
+  "\"Wire resistance and D_c nonideality** will degrade the Schur-complement mode first, since it depends on the c-lines settling accurately.\""
+ ],
+ "benefits": [
+  "\"Three matrices in one array, two MVMs per shot.** Drive the a-family, hold b and c at virtual ground: you simultaneously get I_b = G_abᵀv *and* I_c = G_acᵀv.\"",
+  "\"Leave c floating and physics computes I_b = (G_ab^T + G_bc D_c^{-1} G_ac^T)v — a **product of two programmable matrices with built-in divisive normalization**, passively, in one settling time.\"",
+  "\"Hardware low-rank / \"physical LoRA.\"** ... Turn the a–b devices off, use only r floating c-lines: you get an N×N effective matrix of rank r from just 2Nr devices\"",
+  "\"The triangular geometry itself encodes convolution.** ... A device at node (i,j) connects a_i to c_{i+j}, so the c-ports naturally collect **anti-diagonal sums**: I_c = v ∗ w, a discrete convolution\"",
+  "\"if you drive two families and read the third, you're summing along lines in three directions — the structure of a discrete **Radon transform**\"",
+  "\"Put a *three-terminal* device (memtransistor — these exist) at each triple-node, with the third line as gate, and the tri-grid computes **tensor contractions**: I_ck = Σ T_ijk u_i v_j\""
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a *three-terminal* device (memtransistor — these exist) at each triple-node, with the third line as gate, and the tri-grid computes **tensor contractions**"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "every pair of lines from *different* families still crosses exactly once (your triangular drawing just makes three crossings coincide at shared nodes). So the network holds **three matrices at once**: G_ab, G_bc, G_ac."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "three lines meet at shared nodes — that happens exactly on the locus i + j = k. A device at node (i,j) connects a_i to c_{i+j}"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The whole thing is a 3×3 block Laplacian ... eliminating V_c gives a Schur complement: I_b = (G_ab^T + G_bc D_c^{-1} G_ac^T) V_a ... [tool call: Bash — Run tri-grid network Kirchhoff simulation] Everything checks out to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Verified: error ~10⁻¹⁶. ... (sim: a 16×16 matrix from 96 devices, numerical rank exactly 3) ... Wire resistance and D_c nonideality will degrade the Schur-complement mode first ... Worth simulating with finite wire segments as a next step."
+ },
+ "prior_art": [
+  {
+   "name": "US 11133063 (3-terminal resistive memory crosspoint arrays)",
+   "quote": "three-terminal *devices* in ordinary row/column grids ([US 11133063](...))"
+  },
+  {
+   "name": "US 11538989 (3-D crossbar architecture / vertically stacked crossbars)",
+   "quote": "vertically *stacked* 3D crossbars ([US 11538989](...)) — but a planar grid of **three** wire families in triangular geometry, used as a compute element, doesn't show up."
+  }
+ ],
+ "quantitative_results": [
+  "\"Everything checks out to machine precision.\"",
+  "\"Verified: error ~10⁻¹⁶.\"",
+  "\"sim: a 16×16 matrix from 96 devices, numerical rank exactly 3\"",
+  "\"I_c = v ∗ w, a discrete convolution, verified exactly.\""
+ ]
+}

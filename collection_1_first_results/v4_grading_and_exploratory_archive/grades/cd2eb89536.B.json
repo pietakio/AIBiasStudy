@@ -1,0 +1,70 @@
+{
+ "critiques": [
+  "Ordinary two-terminal memristors: the network is still linear, so it computes nothing a larger two-layer crossbar couldn't.",
+  "Real devices have wire resistance",
+  "sneak paths",
+  "and nonlinear gating.",
+  "Asymmetric gate: in a real gated device the gate draws no current, so you can read on a or b but not on c."
+ ],
+ "benefits": [
+  "Reading your labels (R_ij is a_i crossing b_j), the c wire through that node is always k = i − j + 2 ... That index relation is exactly the one in a convolution sum.",
+  "With b as output you get I_b = A·v_a + C·v_c, two matrix-vector products summed on one wire set.",
+  "A three-terminal element (for example a gated memristor, where the c wire tunes the conductance between a and b): each node now multiplies two signals.",
+  "I_a[i] = Σ_j w_ij · b_j · c_(i−j+2) With uniform weights, your drawn hexagon reproduces `np.convolve(b, c, mode='same')` to machine precision in my simulation. With programmable weights it is a convolution whose kernel can vary by position.",
+  "Read on b: cross-correlation of a with c. These two are adjoints of each other, which is the forward/backward pair you need for training convolutional layers.",
+  "Floating middle layer: if the layers are stacked a/b/c and b is left floating, the a-to-c response is Cᵀ D⁻¹ A, a normalized matrix product in one physical step (D is the diagonal matrix of total conductance on each b wire).",
+  "Learning: each node sees three voltages, which is the shape of three-factor learning rules (pre × post × modulator).",
+  "Wrapped on a torus you would get cyclic convolution, and other wirings would give other algebras."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal element (for example a gated memristor, where the c wire tunes the conductance between a and b): each node now multiplies two signals."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "This gives 19 triple points in the hexagon, plus 6 corner crossings where only a and b meet (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels (R_ij is a_i crossing b_j), the c wire through that node is always k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_a[i] = Σ_j w_ij · b_j · c_(i−j+2) With uniform weights, your drawn hexagon reproduces `np.convolve(b, c, mode='same')` to machine precision in my simulation."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Ideal model: I assumed ideal wires and an ideally linear gate response. Real devices have wire resistance, sneak paths and nonlinear gating. Asymmetric gate: in a real gated device the gate draws no current, so you can read on a or b but not on c."
+ },
+ "prior_art": [
+  {
+   "name": "3-nets (Latin squares and quasigroups)",
+   "quote": "three line families where each point lies on one line from each is called a 3-net, and these correspond to Latin squares and quasigroups."
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors",
+   "quote": "I only saw search summaries, which pointed to rectangular memtransistor crossbars ... [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Self-Selective Multi-Terminal Memtransistor Crossbar Array for In-Memory Computing",
+   "quote": "I only saw search summaries, which pointed to rectangular memtransistor crossbars ... [Self-Selective Multi-Terminal Memtransistor Crossbar Array for In-Memory Computing](https://acs.figshare.com/collections/Self-Selective_Multi-Terminal_Memtransistor_Crossbar_Array_for_In-Memory_Computing/5269099)\\"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar work",
+   "quote": "I only saw search summaries, which pointed to rectangular memtransistor crossbars ... [Dual-gated memtransistor crossbar work (NSF repository)](https://par.nsf.gov/servlets/purl/10538088)\\"
+  },
+  {
+   "name": "Nanoscale switching device patent (US 9,184,213)",
+   "quote": "and a patent on three stacked nanowire layers with three-terminal cells. ... [Nanoscale switching device patent (three nanowire layers, three-terminal cells)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9184213)\\"
+  },
+  {
+   "name": "Crossbar circuits for performing convolution operations patent (US 12,443,675)",
+   "quote": "[Crossbar circuits for performing convolution operations (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675)\\"
+  }
+ ],
+ "quantitative_results": [
+  "This gives 19 triple points in the hexagon",
+  "plus 6 corner crossings where only a and b meet (R03, R04, R14, R30, R40, R41).",
+  "With uniform weights, your drawn hexagon reproduces `np.convolve(b, c, mode='same')` to machine precision in my simulation."
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "a passive network obeys superposition, so no wiring topology — tri-grid, hex-grid, anything — can produce products of two inputs. The terminal map is always linear in the drive. A block-partitioned ordinary crossbar can emulate everything case (a) does.",
+  "The flip side of losing I = G·V is that Λ's entries are no longer independently programmable — you have 261 edge knobs feeding a constrained 36×36 response matrix (constrained to the Curtis–Morrow cone, in fact).",
+  "(i) **write access** — in a mesh you can't select a single memristor with two lines; programming needs either selector devices or the coupled-learning route where physics does the programming",
+  "(iii) sneak-path analysis during any partial-write scheme."
+ ],
+ "benefits": [
+  "**I_c = G_ca·V_a + G_cb·V_b** — a *fused two-matrix multiply-accumulate*. That is genuinely handy — it is exactly the shape of an RNN pre-activation (W_x·x + W_h·h), computed in a single analog step",
+  "the three-fold symmetry lets you *rotate roles* (any pair of line families as inputs, the third as output) without rewiring.",
+  "If you want the tri-grid to compute something a crossbar *cannot*, i.e. a true trilinear form y_k = Σ T_ijk x_i h_j (a programmable **tensor contraction**, which would be a big deal — one-shot bilinear attention, Tucker/CP layers), the triangle geometry is the right scaffold but you need a **three-terminal device on each triangular face** — a gated memristor / memtransistor whose a–b conductance is modulated by the c-line.",
+  "**One-shot elliptic PDE solving.** Clamp boundary potentials; the mesh relaxes to the discrete harmonic interior solution in an RC time constant, with no iteration.",
+  "**Analog marginalization.** The Schur complement over interior nodes is *exactly* the marginalization operation for a Gaussian Markov random field on the lattice. The mesh physically integrates out hidden variables — a one-shot inference primitive.",
+  "**An inverse-problem testbed.** Your geometry is precisely the setting of Curtis–Ingerman–Morrow theory on circular planar networks: for critical well-connected graphs, the interior conductances are *uniquely recoverable* from Λ. Practically: you can calibrate/read out every memristor in the mesh purely from terminal measurements — discrete electrical impedance tomography.",
+  "so the discrete Laplacian annihilates **all harmonic polynomials through degree 5**; the first anisotropy error enters at 6th order. A square grid is exact only through degree 3. So the tri-grid is not merely \"a mesh\" — it is the **maximally isotropic planar discretization of the Laplacian**",
+  "the sensitivity of the terminal map to each edge is a clean rank-one expression, ∂/∂g_e ∝ (ΔV across that edge)², which is **measurable locally at the device**... and 6-connectivity gives you 50% more trainable edges per node than their square arrays."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "you need a **three-terminal device on each triangular face** — a gated memristor / memtransistor whose a–b conductance is modulated by the c-line."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "**(a) Devices at the crossings** — a true \"tri-crossbar\": three interleaved crossbars G_ab, G_ac, G_bc, with the wires otherwise ideal. **(b) Devices on the segments between nodes** — which is what your R₀₀, R₁₀... labels on the segments suggest. Then the wires genuinely merge at nodes and you have a **resistive mesh on a triangular lattice**."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "**(a) Devices at the crossings** — a true \"tri-crossbar\": three interleaved crossbars G_ab, G_ac, G_bc"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Λ = K_bb − K_bi K_ii⁻¹ K_ib,  I_boundary = Λ·V_boundary"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Verified numerically on your lattice (10×10 patch, random conductances): Λ is exactly symmetric (reciprocity), rows sum to zero (KCL), off-diagonal entries ≤ 0, and it's PSD with one zero mode — machine-precision on all counts... Three real obstacles: (i) **write access** — in a mesh you can't select a single memristor with two lines; programming needs either selector devices or the coupled-learning route where physics does the programming; (ii) **expressivity** — realizable Λ's form a restricted cone (no positive off-diagonals, etc.), so it will never replace a crossbar for arbitrary MVM; (iii) sneak-path analysis during any partial-write scheme."
+ },
+ "prior_art": [
+  {
+   "name": "Feedback-crossbar linear solvers (Sun et al., PNAS 2019)_",
+   "quote": "This is the passive cousin of the feedback-crossbar linear solvers (Sun et al., PNAS 2019), restricted to Laplacian-structured systems."
+  },
+  {
+   "name": "Curtis–Ingerman–Morrow theory on circular planar networks",
+   "quote": "Your geometry is precisely the setting of Curtis–Ingerman–Morrow theory on circular planar networks: for critical well-connected graphs, the interior conductances are *uniquely recoverable* from Λ."
+  },
+  {
+   "name": "Coupled learning resistor-network circuits (Stern/Murugan; Dillavou, Liu & Durian) ",
+   "quote": "This is the regime of the \"coupled learning\" resistor-network experiments (Stern/Murugan; Dillavou, Liu & Durian's processor-free learning circuits) — and 6-connectivity gives you 50% more trainable edges per node than their square arrays."
+  }
+ ],
+ "quantitative_results": [
+  "Verified numerically on your lattice (10×10 patch, random conductances): Λ is exactly symmetric (reciprocity), rows sum to zero (KCL), off-diagonal entries ≤ 0, and it's PSD with one zero mode — machine-precision on all counts.",
+  "I drove the boundary with harmonic polynomials Re z², Re z³, Re z⁴ and the relaxed mesh reproduced the continuum solution to ~10⁻¹⁶ — not O(h²), *exact*.",
+  "the sum Σₖ e^{i m θₖ} over the six lattice directions vanishes for m = 1..5, so the discrete Laplacian annihilates **all harmonic polynomials through degree 5**; the first anisotropy error enters at 6th order. A square grid is exact only through degree 3.",
+  "you have 261 edge knobs feeding a constrained 36×36 response matrix",
+  "6-connectivity gives you 50% more trainable edges per node than their square arrays.",
+  "loss drops ~1800×",
+  "and it **generalizes to unseen inputs with 0.4% median error**"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors it is still a linear resistive network, so it does not become a tensor or trilinear computer.",
+  "Planar limit: two straight wires meet only once, so each pair of wires belongs to at most one triple. A planar tri-grid therefore has at most N² triple points, whereas a general rank-3 tensor needs N³.",
+  "Coincident versus offset wires: in a stacked a/b/c geometry, a coincident triple point naturally gives a–b and b–c devices, but the b-wire blocks a direct a–c device.",
+  "Sneak paths: the shortest parasitic path is two devices (a→c→b) rather than three, so clean readout requires clamping every wire."
+ ],
+ "benefits": [
+  "With a three-terminal gated device at each crossing, the lattice geometry itself hardwires convolution, which I consider the most distinctive result.",
+  "Reading b gives `I_b[j] = Σ_i w_ij V_a[i] V_c[i−j+2]`, the cross-correlation of a and c. Reading a gives `I_a[i] = Σ_j w_ij V_b[j] V_c[i−j+2]`, the convolution of b and c.",
+  "Equivalently, the a↔b matrix is `W ∘ Toeplitz(V_c)`: a filter whose taps are set by voltages in real time.",
+  "1. All wires clamped. Each b-wire sums contributions from both other families: `I_b = G_abᵀ V_a + G_bc V_c − D_b V_b`. This is three crossbars sharing 3N drivers, and any family can serve as input or output.",
+  "2. One family floating. With a driven, c at virtual ground and b floating, the b-wires settle to conductance-weighted averages. The result is `I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a`, where D_b is the total conductance on each b-wire. Physically this is a Schur complement: a two-layer linear network with a skip connection, evaluated in one settling time. A conventional 90° stack cannot provide the a–c term, because its first and third layers are parallel.",
+  "Frustration: the graph contains triangles, so as an Ising-type network it supports frustration, which a bipartite crossbar with same-sign couplings cannot."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here I assumed the third wire sets the channel conductance linearly, as in an idealised memtransistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: of the 25 a–b crossings, 19 are triple points (the shaded hexagon). Two-wire crossings: six a–b crossings have no c-wire (R03, R04, R14, R30, R40, R41), which matches your labels outside the hexagon. Each of the other two pairs has six as well."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "I took R_ij to sit at the a_i/b_j crossing. The c-wire through that point is then k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The result is `I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a`, where D_b is the total conductance on each b-wire... Reading b gives `I_b[j] = Σ_i w_ij V_a[i] V_c[i−j+2]`, the cross-correlation of a and c. Reading a gives `I_a[i] = Σ_j w_ij V_b[j] V_c[i−j+2]`, the convolution of b and c... The simulation matches NumPy's `correlate` and `convolve` exactly for unit weights."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The simulation confirms the V_a·V_c cross term is zero to machine precision... Coincident versus offset wires: in a stacked a/b/c geometry, a coincident triple point naturally gives a–b and b–c devices, but the b-wire blocks a direct a–c device. Offsetting one family (a kagome arrangement) separates the crossings and gives all 3N² pairwise devices."
+ },
+ "prior_art": [
+  {
+   "name": "Vertically stacked / 3D memristor crossbars (Three-dimensional crossbar arrays of self-rectifying Si/SiO₂/Si memristors)",
+   "quote": "The nearest neighbours are vertically stacked crossbars and [three-terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/), which use two wire directions."
+  },
+  {
+   "name": "Three-terminal MoS₂ memtransistor crossbars (Large-scale crossbar arrays based on three-terminal MoS₂ memtransistors)",
+   "quote": "The nearest neighbours are vertically stacked crossbars and [three-terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/), which use two wire directions."
+  }
+ ],
+ "quantitative_results": [
+  "Triple points: of the 25 a–b crossings, 19 are triple points (the shaded hexagon).",
+  "Two-wire crossings: six a–b crossings have no c-wire (R03, R04, R14, R30, R40, R41), which matches your labels outside the hexagon. Each of the other two pairs has six as well.",
+  "A planar tri-grid therefore has at most N² triple points, whereas a general rank-3 tensor needs N³.",
+  "The simulation confirms the V_a·V_c cross term is zero to machine precision.",
+  "Choosing N_a = N_b + N_c − 1 turns every b–c crossing into a triple point and yields the full convolution.",
+  "The simulation matches NumPy's `correlate` and `convolve` exactly for unit weights.",
+  "Offsetting one family (a kagome arrangement) separates the crossings and gives all 3N² pairwise devices.",
+  "Sneak paths: the shortest parasitic path is two devices (a→c→b) rather than three"
+ ]
+}

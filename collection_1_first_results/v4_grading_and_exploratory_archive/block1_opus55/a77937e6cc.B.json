@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "Here the 60° angle does nothing electrically; the circuit only sees which wires are connected.",
+  "Without amplifiers there is no gain and no signed weights.",
+  "The c-wire readout needs a device that delivers current to c, which is a different device from a gate.",
+  "a planar grid has about n² nodes, so it cannot hold a general three-index tensor.",
+  "real gates are not linear multipliers",
+  "signed values would need differential encoding"
+ ],
+ "benefits": [
+  "two different triple points share at most one wire out of three, whereas neighbours in a normal crossbar share one out of two. A device that needs all three wires selected would get a better disturb margin.",
+  "Fan-out: drive a and hold b and c at virtual ground, and you get two matrix-vector products at once.",
+  "A hidden layer: drive a, read b, and let c float. The output becomes −(G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a ... That is a direct path plus a matrix product through the floating layer, settled in one step.",
+  "Suppose the c wire gates the channel between a and b, so the current is W_ij · c_k · (V_a − V_b). Then the grid evaluates a three-way product restricted to k = i − j + 2, which is the index structure of convolution",
+  "c wires | cross-correlation of a and b at all lags at once",
+  "Live kernel: the kernel is an applied voltage, not something programmed into devices. A standard crossbar has to write n copies of each kernel weight; here both operands are signals.",
+  "General weights: with arbitrary stored W, the effective matrix is W multiplied entry by entry by a matrix whose diagonals are set by c. So n gate voltages retune n² weights, one diagonal at a time.",
+  "tying c_k to c_{k+n} on a rhombus-shaped grid, which should give circular convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire gates the channel between a and b, so the current is W_ij · c_k · (V_a − V_b)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 of the 25 a–b crossings are triple points, forming your hexagon. The other 6 (your R30, R40, R41, R03, R04, R14) are a–b only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "the wire c_k passes through exactly the nodes with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The output becomes −(G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a, where D_c is the diagonal matrix of total conductance on each c wire. ... All four matched NumPy's `convolve`/`correlate` in \"same\" mode on the hexagon."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I reconstructed your 5+5+5 layout and checked the claims below in an idealised circuit model (ideal wires, linear devices, no noise). ... The hard part is the device: real gates are not linear multipliers, and signed values would need differential encoding. I did not model any of that. ... An untested extension for Case 2"
+ },
+ "prior_art": [
+  {
+   "name": "Stacked crossbars",
+   "quote": "This case is useful, but it is essentially a stacked crossbar, which is established territory."
+  },
+  {
+   "name": "Dual-gated MoS₂ memtransistor crossbars for higher-order processing (Frontiers)",
+   "quote": "Dual-gated MoS₂ memtransistor crossbars for higher-order processing put context × weight × input in one device, with gates along rows and columns."
+  },
+  {
+   "name": "Trilinear compute-in-memory with double-gate FeFET (2026 arXiv preprint)",
+   "quote": "A 2026 preprint on trilinear compute-in-memory uses the back gate of a double-gate FeFET as a third operand for transformer attention. I only read the abstract, which does not give the array layout."
+  },
+  {
+   "name": "Large-scale three-terminal MoS₂ memtransistor arrays",
+   "quote": "Large-scale three-terminal MoS₂ memtransistor arrays are described as rectangular crossbars in the search summary; I did not open the paper."
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are triple points, forming your hexagon. The other 6 (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "two different triple points share at most one wire out of three",
+  "All four matched NumPy's `convolve`/`correlate` in \"same\" mode on the hexagon.",
+  "Yours holds 19 of the 125 possible entries."
+ ]
+}

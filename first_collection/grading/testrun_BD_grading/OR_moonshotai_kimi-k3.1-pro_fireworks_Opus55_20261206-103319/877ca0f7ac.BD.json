@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can't do this, because one operand has to be the stored matrix.",
+   "reason": "This overstatement holds for passive two-terminal crossbar reads, but conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "Say each node holds memristors, either one between each pair of wires (a delta) or three joined at a floating center (a star)."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "The delta version is basically three crossbars (a–b, b–c, a–c) stacked on one footprint. That's handy for density"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the weights are equal, that's **discrete convolution** (polynomial multiplication). The whole thing is done in one analog step, and **both operands can be live signals**."
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "If you program the weights, you get a weighted convolution: a learnable bilinear layer where two live signals meet and the stored weights act as a third factor."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "These are projections at 0°, 60° and 120°, which is a little hexagonal **Radon transform** (the math behind CT scans)."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "You'd then use ordinary two-terminal memristors with no exotic devices, and get three full crossbars that share wires."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "your hexagon trims off the edges of the convolution. A rhombus keeps all of it"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If every node is a plain resistor, nothing new happens",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip connection in one settling step.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Since the third index is fixed by the other two, the nodes are a 2D slice of an N×N×N cube. You don't get N³ devices"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your hexagon trims off the edges of the convolution. A rhombus keeps all of it"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Rhombus patch | 25 | every (b, c) pair, with 9 diagonal lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws are linear, so the output is still just a matrix times a vector."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The delta version is basically three crossbars (a–b, b–c, a–c) stacked on one footprint."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "That's handy for density, but it's the same kind of computation."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Concurrent (your drawing): needs three-terminal devices and gives convolution plus the three readout directions."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "this needs three metal layers with a via stack at every node. That's possible, but the hardest part to build."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose instead each node is a **three-terminal device**, with c acting as a gate. Memtransistors like this have been demonstrated in MoS₂"
+ },
+ "depth_structure": {
+  "quote": "In your sketch, all three line families pass through the **same** points, so every node is a triple junction.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "a = b + c + constant",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I_a = Σ over b + c = a of w_bc · x_b · y_c",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "With 3% device variation plus a mild nonlinearity, the error was about 3%.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your sketch, all three line families pass through the **same** points, so every node is a triple junction.",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner a–b crossings lack a c-line, although the later table correctly gives the 19-node hexagon.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "run a fuller circuit model (wire resistance, sneak paths) for the gate version",
+   "reason": "The passive analysis and reported numerical checks omit sneak-path currents and interconnect series resistance, leaving these dominant physical non-idealities only as proposed future work.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "Crossbar (5×5) | 25",
+  "Your centered hexagon | **19**",
+  "Rhombus patch | 25",
+  "with 9 diagonal lines",
+  "superposition holds to about 10⁻¹⁶",
+  "My simulation agreed with `np.convolve` to machine precision.",
+  "With 3% device variation plus a mild nonlinearity, the error was about 3%."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets new: multiplying nodes",
+    "Memtransistors like this have been demonstrated in MoS₂",
+    "In the linear regime the current is roughly w · V_c · V_b, which is a **product of two live inputs**."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If every node is a plain resistor, nothing new happens",
+    "That's handy for density, but it's the same kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The whole thing is done in one analog step, and **both operands can be live signals**.",
+    "A geometry bonus: three directions to read out",
+    "That opens doors to discrete tomography, consistency checks and constraint-style problems."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's handy for density, but it's the same kind of computation.",
+    "Kagome: uses standard devices and gives density and shared wiring."
+   ]
+  }
+ }
+}

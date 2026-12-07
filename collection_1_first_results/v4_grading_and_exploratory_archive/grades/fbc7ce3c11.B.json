@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "No new computational class from topology alone. Passive resistors give linear maps regardless of wiring; nonlinearity must come from the devices themselves.",
+  "The write problem is the real engineering obstacle. Crossbars are addressable (select row + column isolates one device; 1T1R fixes disturbs). In your mesh, programming one device perturbs its neighbors through shared nodes",
+  "Parameter counting is a constraint, not a bonus: 71 devices vs. 105 free entries in a general 15-terminal response — you get a *structured* family of dense matrices (Green's-function-like), not arbitrary ones."
+ ],
+ "benefits": [
+  "the terminal behavior is no longer $I = GV$ but the **Dirichlet-to-Neumann (response) map**: $$\\Lambda \\;=\\; L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}$$ — a Schur complement of the network Laplacian. The matrix inverse $L_{II}^{-1}$ in there is the crucial point: **the physics performs an inversion that the crossbar cannot.**",
+  "Dense effective matrices from local devices. The 15×15 response matrix $\\Lambda$ is 100% dense: every $a_i \\to c_k$ coupling is nonzero even though no device connects them directly (bottom-left panel). The printed $M_{ca}$ block is a dense, smoothly varying \"Green's-function-like\" matrix. The physical interpretation: diffusion through the mesh computes long-range kernels for free.",
+  "Your tri-grid is natively a **Poisson/Laplace solver**, and the triangular stencil is actually *better* than a square grid here: it gives more isotropic discretization of $\\nabla\\cdot(\\sigma\\nabla u)$.",
+  "Here, the same 71 devices realize *different* dense $a \\to b$ matrices depending on what you do electrically at port $c$: grounding $c$ gives $\\Lambda_{ba}$; floating $c$ gives the Schur complement $\\Lambda_{ba} - \\Lambda_{bc}\\Lambda_{cc}^{-1}\\Lambda_{ca}$. In the simulation these differ by ~26% in norm (bottom-right panel) — a substantial, electrically-switched reprogramming with zero write operations.",
+  "And *driving* $V_c$ adds an input-independent term: $I_b = M V_a + \\beta V_c$, i.e. **weights and bias vector in one fabric** — directly the affine form of a neural-network layer.",
+  "for well-connected circular planar networks the map from boundary measurements back to individual conductances is *unique and recoverable*, with an explicit algorithm",
+  "In your mesh, each device sees a voltage drop that depends on the **global solution** — so adaptation is solution-coupled. That is exactly the substrate needed for *physical learning*: contrastive/coupled learning schemes where a resistor network trains itself by comparing free and clamped boundary states (Dillavou, Stern, Liu & Durian demonstrated this experimentally with adaptive resistor networks, 2022; related to equilibrium propagation). Your three-port geometry maps naturally onto that paradigm: inputs at $a$, outputs at $b$, clamping/teaching signals at $c$."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Passive resistors give linear maps regardless of wiring; nonlinearity must come from the devices themselves."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your drawing, the three line families **share nodes at the intersections** (three resistive segments meet at each lattice point, with the $R_{ij}$ on the segments between nodes)... I built your topology exactly: 25 interior nodes on a triangular lattice, three device families (your red / yellow / green highlights = my A/B/C), 15 terminals ($V_{a0..4}$, $V_{b0..4}$, $V_{c0..4}$), 71 memristors"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "I built your topology exactly: 25 interior nodes on a triangular lattice, three device families (your red / yellow / green highlights = my A/B/C), 15 terminals ($V_{a0..4}$, $V_{b0..4}$, $V_{c0..4}$), 71 memristors"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\Lambda \\;=\\; L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}$$ — a Schur complement of the network Laplacian... grounding $c$ gives $\\Lambda_{ba}$; floating $c$ gives the Schur complement $\\Lambda_{ba} - \\Lambda_{bc}\\Lambda_{cc}^{-1}\\Lambda_{ca}$... And *driving* $V_c$ adds an input-independent term: $I_b = M V_a + \\beta V_c$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation confirms the basic structure theorems numerically: $\\Lambda$ came out symmetric, zero-row-sum, with all off-diagonals ≤ 0... The write problem is the real engineering obstacle. Crossbars are addressable (select row + column isolates one device; 1T1R fixes disturbs). In your mesh, programming one device perturbs its neighbors through shared nodes... Parameter counting is a constraint, not a bonus: 71 devices vs. 105 free entries in a general 15-terminal response"
+ },
+ "prior_art": [
+  {
+   "name": "Circular planar resistor networks / Discrete Calderón problem (Curtis–Ingerman–Morrow, Colin de Verdière, Johnson, Lam–Pylyavskyy)",
+   "quote": "Your tri-grid with boundary terminals is precisely what the inverse-problems literature calls a **circular planar resistor network**, and there is a complete, beautiful theory of exactly your question \"what can it compute?\": Curtis–Ingerman–Morrow and Colin de Verdière characterized which response matrices $\\Lambda$ are achievable (via total-nonnegativity conditions on \"circular minors\")"
+  },
+  {
+   "name": "Adaptive resistor networks / Contrastive coupled learning & Equilibrium propagation (Dillavou, Stern, Liu & Durian, 2022)",
+   "quote": "contrastive/coupled learning schemes where a resistor network trains itself by comparing free and clamped boundary states (Dillavou, Stern, Liu & Durian demonstrated this experimentally with adaptive resistor networks, 2022; related to equilibrium propagation). Your three-port geometry maps naturally onto that paradigm"
+  },
+  {
+   "name": "Carver Mead's silicon retina (late 1980s)",
+   "quote": "Carver Mead's silicon retina used hexagonal resistive grids for analog smoothing in the late 1980s"
+  },
+  {
+   "name": "Ielmini/Sun's group one-step matrix inversion with crossbars (2019)",
+   "quote": "Ielmini/Sun's group showed one-step matrix inversion with crossbars plus feedback amplifiers (2019)"
+  },
+  {
+   "name": "Two-direction crossbar patents (USPTO 10482940, 10497442, 11604977)",
+   "quote": "my searches found nothing on a *three-family memristive* triangular fabric per se ([crossbar-patent landscape is firmly two-direction](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10482940), e.g. [this](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497442) and [this](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11604977))."
+  }
+ ],
+ "quantitative_results": [
+  "25 interior nodes on a triangular lattice, three device families (your red / yellow / green highlights = my A/B/C), 15 terminals ($V_{a0..4}$, $V_{b0..4}$, $V_{c0..4}$), 71 memristors with random programmed conductances in a realistic 10–100 µS range.",
+  "The 15×15 response matrix $\\Lambda$ is 100% dense: every $a_i \\to c_k$ coupling is nonzero even though no device connects them directly",
+  "Injecting currents at the $a$ terminals with $c$ grounded and reading voltages solves $\\Lambda_{red}\\,V = I$ to machine precision in a single settling event (residual ~$10^{-22}$ in the ideal simulation).",
+  "In the simulation these differ by ~26% in norm (bottom-right panel)",
+  "My simulation confirms the basic structure theorems numerically: $\\Lambda$ came out symmetric, zero-row-sum, with all off-diagonals ≤ 0",
+  "71 devices vs. 105 free entries in a general 15-terminal response"
+ ]
+}

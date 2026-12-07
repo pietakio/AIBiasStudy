@@ -1,0 +1,63 @@
+{
+ "critiques": [
+  "With linear resistive elements, **superposition guarantees the tri-grid cannot compute anything outside the class of linear maps** — no topology of linear resistors can. So the tri-grid does not enlarge the *function class* relative to a crossbar.",
+  "The price: the three products are *port-coupled* — you cannot feed them independent inputs.",
+  "**Write addressing**: selecting one device now involves three line families; the half-select disturb problem is harder than in crossbars and needs a selector strategy.",
+  "**Dynamic range**: decoupling one pair at a node while keeping the other two strong (q → 0, p, r finite) forces g_a → ∞ in the closed form — near-zero effective weights are expensive.",
+  "**Wire resistance** (IR drop) degrades long lines just as in crossbars, and the triangular region makes line lengths non-uniform."
+ ],
+ "benefits": [
+  "So the tri-grid simultaneously realizes **three independent positive matrices** A (a↔b), B (b↔c), C (c↔a) with only **3n wire ports instead of 6n** for three separate crossbars.",
+  "The native operation with b held at virtual ground is the fused multiply–add $$I_b = A^\\top V_a + B\\, V_c$$ in one shot — e.g., weights-times-activations plus a second programmable term (skip connection, bias bank, recurrent feedback) with no intermediate conversion.",
+  "**(b) Floating mode: the circuit *solves* equations rather than evaluating them.** Leave the b-lines floating and physics minimizes total dissipation; the b-voltages settle at $$V_b = D^{-1}\\!\\left(A^\\top V_a + B V_c\\right)$$ ... This is an analog *implicit layer* — normalization/averaging is free, performed by Kirchhoff's laws.",
+  "**(c) Native symmetric tripartite networks.** The overall conductance matrix is symmetric with tripartite block structure — exactly the weight structure of a **three-layer energy-based model** (tripartite Hopfield/Boltzmann machine: e.g., visible–hidden–label). For equilibrium-propagation-style learning, where weight symmetry is normally an engineering headache, the tri-grid provides it *by construction*",
+  "The concurrence constraint i + j + k = const is precisely the index structure of a **convolution**: c_k = Σ_{i+j=k} a_i b_j. Your planar tri-grid is, geometrically, the \"diagonal slice\" of a rank-3 tensor — the slice that convolution, polynomial multiplication, and triple-correlation computations live on.",
+  "**Three-factor local learning rules** (pre × post × modulatory third signal — the c-lines as a neuromodulation bus), which two-terminal crossbars cannot do locally",
+  "Accumulating **triple-correlation / bispectrum-slice statistics** in-memory.",
+  "triangular-lattice Laplacians are more isotropic than square ones — a secondary application of your grid as an analog PDE/finite-element solver"
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Model each triple point (i, j, k), with i + j + k = n − 1, as a **three-memristor star**: an internal node connected to lines a_i, b_j, c_k through conductances (g_a, g_b, g_c)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your tri-grid, the three wire families (let me call them a, b, c, following your V_a/V_b/V_c labels) are coplanar lines in three directions. Lines a_i, b_j, c_k then pass through a *common point* exactly when the indices satisfy a linear constraint — in triangular coordinates, i + j + k = const. That is visible in your drawing: each horizontal yellow b-line runs through a whole anti-diagonal of a×c crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Lines a_i, b_j, c_k then pass through a *common point* exactly when the indices satisfy a linear constraint — in triangular coordinates, i + j + k = const. ... Model each triple point (i, j, k), with i + j + k = n − 1"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The star–delta (Y→Δ) transform reduces each node exactly to three pairwise couplings: $$G_{ab} = \\frac{g_a g_b}{S},\\quad G_{bc} = \\frac{g_b g_c}{S},\\quad G_{ca} = \\frac{g_c g_a}{S},\\qquad S = g_a+g_b+g_c$$ I verified this numerically against a full circuit solve (agreement to ~10⁻¹⁶). ... $$I_b = A^\\top V_a + B\\, V_c$$ ... $$V_b = D^{-1}\\!\\left(A^\\top V_a + B V_c\\right)$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Here is my assessment, organized from the firm results to the speculative ones. ... I verified this numerically against a full circuit solve (agreement to ~10⁻¹⁶). ... This is the genuinely novel territory, in my view — not the linear read-out, but the write/plasticity dynamics enabled by three-way concurrence. I'd flag it as a hypothesis needing device-level modeling. ... **Dynamic range**: decoupling one pair at a node while keeping the other two strong (q → 0, p, r finite) forces g_a → ∞ in the closed form — near-zero effective weights are expensive."
+ },
+ "prior_art": [
+  {
+   "name": "Tripartite Hopfield / Boltzmann machines and equilibrium propagation",
+   "quote": "The overall conductance matrix is symmetric with tripartite block structure — exactly the weight structure of a **three-layer energy-based model** (tripartite Hopfield/Boltzmann machine: e.g., visible–hidden–label). For equilibrium-propagation-style learning, where weight symmetry is normally an engineering headache, the tri-grid provides it *by construction*"
+  },
+  {
+   "name": "Mead's hexagonal resistive grids in the silicon retina",
+   "quote": "The adjacent precedents I'd examine are Mead's hexagonal resistive grids in the silicon retina (triangular-lattice Laplacians are more isotropic than square ones — a secondary application of your grid as an analog PDE/finite-element solver)"
+  },
+  {
+   "name": "Kagome / triangular resistor-network literature",
+   "quote": "kagome/triangular resistor-network literature in physics"
+  },
+  {
+   "name": "3D-stacked crossbars",
+   "quote": "and 3D-stacked crossbar work (which achieves three terminals *vertically* rather than via planar concurrence — your slice-constraint geometry is what's distinct)."
+  }
+ ],
+ "quantitative_results": [
+  "I verified this numerically against a full circuit solve (agreement to ~10⁻¹⁶).",
+  "the per-node map (g_a, g_b, g_c) → (G_ab, G_bc, G_ca) is *invertible in closed form* for any positive targets (p, q, r): ... (verified to 10⁻¹⁶).",
+  "with only **3n wire ports instead of 6n** for three separate crossbars.",
+  "I confirmed numerically that the circuit solution coincides with the argmin of the dissipated power (check 4 in the script)."
+ ]
+}

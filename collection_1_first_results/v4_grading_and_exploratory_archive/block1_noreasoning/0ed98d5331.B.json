@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "Suppose each vertex holds only passive linear parts, like three memristors running from a central node out to the three lines (a Y), or three memristors joining the lines in pairs (a Δ). The Y-Δ transform says these two are equivalent. So the whole array becomes three ordinary crossbars stacked on each other (a×b, b×c, c×a)... Any linear passive circuit only gives pairwise interactions.",
+  "One practical problem: a real memtransistor has distinct gate, source and drain terminals, so it breaks the three-fold symmetry.",
+  "Full correlation needs a different shape: to get every lag from N signals, you need 2N − 1 c-lines.",
+  "Three metal layers meeting at one point means 3D integration and vias at every vertex.",
+  "Sneak currents along the extra paths.",
+  "Uneven edge effects at the hexagon boundary.",
+  "Device nonlinearity: a memtransistor's current is only roughly proportional to gate voltage."
+ ],
+ "benefits": [
+  "So every point where all three lines cross follows k = i − j + 2... The 60° geometry builds integer addition into the hardware.",
+  "That still has some uses: you get three weight matrices in about the space of one, and banded matrices are what local operators like finite differences and short filters need.",
+  "Now put a three-terminal multiplying device at each vertex, such as a memtransistor or a ferroelectric FET. One line drives the gate, one drives the channel, and the third collects the current.",
+  "With all weights equal to 1, this is the cross-correlation of two signals that are both live inputs, computed in one analog step.",
+  "The rule i = j + k − 2 reads differently depending on which line family you use as the output... c-lines: correlation of a and b; b-lines: correlation of a and c; a-lines: convolution of b and c",
+  "Programmable weights on top of the geometry: with stored w_ij, you get a learnable three-way operation whose support is the plane i − j − k = const.",
+  "Cyclic convolution: if the c-lines wrap around (in the routing, like a torus), the indices are taken mod N, which gives circular convolution with no FFT."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal multiplying device at each vertex, such as a memtransistor or a ferroelectric FET. One line drives the gate, one drives the channel, and the third collects the current."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That's also why the shaded region is a hexagon. It holds 19 triple crossings. R30, R40, R03, R04 and R41 sit outside it, where only an a-line and a b-line cross, and your drawing already shows that."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "So every point where all three lines cross follows k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Each vertex then gives roughly I = w_ij · x_i · y_j, and that current flows onto line c_{i−j+2}. Summed along each c-line: $$I_{c_k} = \\sum_{i-j = k-2} w_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Suppose each vertex holds only passive linear parts, like three memristors running from a central node out to the three lines (a Y), or three memristors joining the lines in pairs (a Δ). The Y-Δ transform says these two are equivalent. So the whole array becomes three ordinary crossbars stacked on each other (a×b, b×c, c×a)."
+ },
+ "prior_art": [
+  {
+   "name": "2025 Nature Communications paper on large-scale three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "A 2025 Nature Communications paper (PSU record) built arrays of up to 2048 devices and used the gate to adjust weights on the fly... In both, though, the gate lines run parallel to an existing family, so there's no third direction and no index-arithmetic summing."
+  },
+  {
+   "name": "2022 Frontiers in Electronic Materials paper on three-terminal memtransistor crossbars",
+   "quote": "A 2022 Frontiers paper notes that two-terminal crossbars can only handle two operands, and uses the gate for a third. In both, though, the gate lines run parallel to an existing family, so there's no third direction and no index-arithmetic summing."
+  }
+ ],
+ "quantitative_results": [
+  "It holds 19 triple crossings.",
+  "Each one is a banded matrix, because only pairs with |i − j| ≤ 2 ever meet.",
+  "to get every lag from N signals, you need 2N − 1 c-lines."
+ ]
+}

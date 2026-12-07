@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors it stays a linear machine.",
+  "**Not a rank-3 tensor:** there are 19 triple points (the band |i − j| ≤ 2) plus 6 a–b-only crossings, not 125 independent entries.",
+  "**A cost:** three families create triangles, so the shortest sneak path is two devices instead of three. Selector-free operation gets harder.",
+  "That needed a reference subtraction to remove the gate-bias term, which real hardware would also need."
+ ],
+ "benefits": [
+  "**Three coupled matrices:** with a device between each wire pair at a node, wire currents are I = L·V, where L is the Laplacian of a three-family graph holding G_ab, G_ac and G_bc. Each matrix is banded in this layout.",
+  "**Fan-out in one shot:** drive a and ground b and c, and you read G_abᵀ·V_a and G_acᵀ·V_a simultaneously.",
+  "**A hidden layer for free:** leave the c-wires floating and the effective a→b weights become G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire. That is a matrix product computed physically, with each c-wire sitting at a weighted average of its neighbours.",
+  "Suppose each node is a three-terminal device whose current into c_k is proportional to V_a,i × V_b,j (a memtransistor or a gated transistor cell).",
+  "That is a weighted cross-correlation of the two input vectors, one lag per c-wire, and convolution if you reverse one index order. An ordinary crossbar has no wire that sums diagonals, so it cannot do this natively.",
+  "The three families give three projections of whatever happens at the nodes. In the 19-node layout, two simultaneous events were ambiguous in 58 of 171 cases with two projections and in none with three."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a three-terminal device whose current into c_k is proportional to V_a,i × V_b,j (a memtransistor or a gated transistor cell)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "there are 19 triple points (the band |i − j| ≤ 2) plus 6 a–b-only crossings, not 125 independent entries. - **Why a hexagon:** your shaded region is the slice i − j − k = −2 through the N×N×N index cube, and a cube cut that way gives a hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels, wire c_k passes through the a_i/b_j crossing only when **k = i − j + 2**. So the c-wires are the diagonals of the ordinary (i, j) matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "leave the c-wires floating and the effective a→b weights become G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In a 65-wire simulation with a crude triode-transistor model and 5% device mismatch, the c-wire currents tracked the ideal correlation and found a hidden delay of 11 correctly. That needed a reference subtraction to remove the gate-bias term, which real hardware would also need."
+ },
+ "prior_art": [
+  {
+   "name": "Large MoS2 memtransistor crossbar arrays",
+   "quote": "**Three-terminal crossbars:** [large MoS2 memtransistor arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) have been built."
+  },
+  {
+   "name": "Dual-gated memtransistor array for vector-matrix-vector products",
+   "quote": "A [dual-gated memtransistor paper](https://par.nsf.gov/servlets/purl/10538088) reportedly computes vector-matrix-vector products in one step, though I only saw the search summary and am not certain that link is the right paper."
+  },
+  {
+   "name": "Sun and Ielmini feedback crossbars (one-step matrix equation solving and one-step regression)",
+   "quote": "**Feedback crossbars:** Sun and Ielmini's [one-step matrix equation solving](https://pubmed.ncbi.nlm.nih.gov/30782810) and [one-step regression](https://pmc.ncbi.nlm.nih.gov/articles/PMC6994204) wire separate arrays together in ways a shared third layer might integrate."
+  }
+ ],
+ "quantitative_results": [
+  "there are 19 triple points (the band |i − j| ≤ 2) plus 6 a–b-only crossings, not 125 independent entries.",
+  "three families create triangles, so the shortest sneak path is two devices instead of three.",
+  "In a 65-wire simulation with a crude triode-transistor model and 5% device mismatch, the c-wire currents tracked the ideal correlation and found a hidden delay of 11 correctly.",
+  "In the 19-node layout, two simultaneous events were ambiguous in 58 of 171 cases with two projections and in none with three.",
+  "For three events, it dropped from 567 of 969 to 28 of 969."
+ ]
+}

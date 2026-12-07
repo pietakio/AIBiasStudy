@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "Suppose each node has two‑terminal resistive elements, either a star of three arms or a triangle (delta) between the three lines; for fixed conductances the two are interchangeable. Then the whole array is still a linear passive network... That is two matrix–vector multiplies summed, with **no x·z product term**. It is equivalent to an ordinary 2N × N crossbar fed with the stacked input [x; z].",
+  "The extra wiring also makes programming each device individually harder.",
+  "Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V.",
+  "Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop.",
+  "**No general three‑way tensor.** The array has N² devices, so at most N² parameters. A general trilinear form T_ijk needs N³ and would require a 3D volume.",
+  "**The hexagon truncates the result.** With five c‑lines you only get lags −2 to +2. Full linear correlation needs a parallelogram layout with 2N − 1 c‑lines.",
+  "The c‑line gate value z must keep every device on and in triode.",
+  "Signed operands need offsets or differential pairs.",
+  "Three metal layers have to meet at every node, and in a vertical stack the middle line shields the top and bottom lines from each other."
+ ],
+ "benefits": [
+  "So c₂ runs through R00, R11, R22, R33, R44: **each c‑line picks out one diagonal of the a–b matrix.**",
+  "The possible gains are density (up to three weight blocks per crossing) and flexible routing.",
+  "Now put a transistor‑like device at each node, such as a memtransistor, FeFET or ECRAM cell. The channel connects a to b, and the c‑line drives the gate.",
+  "With uniform W, this is the **cross‑correlation (or convolution, if you reverse an index) of two vectors that are both supplied at run time**, computed in a single read. A standard crossbar has to store one operand as conductances. Doing a correlation there means programming the kernel as a Toeplitz matrix, which is slow and wears out the devices."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a transistor‑like device at each node, such as a memtransistor, FeFET or ECRAM cell. The channel connects a to b, and the c‑line drives the gate."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Node (i, j) is where a‑line i crosses b‑line j, and the green c‑line through it has **k = i − j + 2**... Inside the hexagon that leaves 19 of the 25 a–b crossings (|i − j| ≤ 2)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Node (i, j) is where a‑line i crosses b‑line j, and the green c‑line through it has **k = i − j + 2**. So c₂ runs through R00, R11, R22, R33, R44: **each c‑line picks out one diagonal of the a–b matrix.**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "In the triode region the cell current is roughly W_ij·(V₀ − V_t + z_k)·x_i, so: I_b,j ∝ Σᵢ W_ij · x_i · z_{i−j+N−1} (plus an offset term that does not depend on z)... The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted. Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V. In this idealized model the subtraction cancels the term exactly. Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop."
+ },
+ "prior_art": [
+  {
+   "name": "HP US 7,763,978 (Three-dimensional crossbar array / three-nanowire junctions) ",
+   "quote": "**Three‑nanowire junctions:** HP's [US 7,763,978](https://patents.google.com/patent/US7763978) places a junction where three overlaid nanowires cross. Its purpose is stacked memory addressing, not triangular routing for computation."
+  },
+  {
+   "name": "Large-scale three-terminal MoS2 memtransistor crossbars (Nat. Commun. 2025) ",
+   "quote": "**Gated crossbar arrays:** [Large‑scale three‑terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (Nat. Commun. 2025) already use the gate to adjust conductance during inference."
+  }
+ ],
+ "quantitative_results": [
+  "Inside the hexagon that leaves 19 of the 25 a–b crossings (|i − j| ≤ 2).",
+  "With finite wire resistance included, the 19‑terminal conductance matrix comes out symmetric and positive semidefinite, and superposition holds exactly.",
+  "The possible gains are density (up to three weight blocks per crossing) and flexible routing.",
+  "The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted.",
+  "Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V.",
+  "With five c‑lines you only get lags −2 to +2. Full linear correlation needs a parallelogram layout with 2N − 1 c‑lines."
+ ]
+}

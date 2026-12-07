@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "(Fun theorem: if you instead imagine one three-terminal \"star\" device joining all three wires at a node, the Y–Δ transform says a *linear* star is electrically identical to three pairwise devices — so for linear elements these two pictures are the same machine.)",
+  "and note the $a\\!-\\!b$ devices don't pollute the output at all (with ideal sources), they only load the drivers.",
+  "**Fabrication is the boss fight.** Three metal layers, and the $a\\!-\\!c$ device at each node must connect *top to bottom* right where the middle wire passes — you'd need slightly offset vias or a split-node layout. Three device stacks per node is ambitious",
+  "**Sneak paths get richer**: unlike the bipartite crossbar, your lattice has genuine 3-cycles ($a_i \\to b_j \\to c_k \\to a_i$). Virtual-ground readout kills them in the ideal limit (that's why the sim stays clean), but wire resistance re-awakens them — that's exactly the error growth in my sweep. Selector devices would matter even more here than usual.",
+  "**Writing weights** needs a half-select scheme across three families instead of two — solvable, but the V/2 scheme becomes a V/3-ish scheme with more disturb exposure."
+ ],
+ "benefits": [
+  "**1. Fused two-operand ops in one shot.** Drive $x$ on the $a$ lines, $y$ on the $b$ lines, hold the $c$ lines at virtual ground: $$I^c_k \\;=\\; \\underbrace{\\sum_{i} G^{ac}_{i,k-i}\\,x_i}_{A x} \\;+\\; \\underbrace{\\sum_{j} G^{bc}_{k-j,j}\\,y_j}_{B y}$$ So you get $z = Ax + By$ in a single analog step",
+  "**2. Banded / convolutional structure for free.** Because device $(i,j)$ couples $a_i$ to $c_{i+j}$, the effective matrix $A[k,i] = G^{ac}_{i,k-i}$ has **anti-diagonal (Toeplitz-support) banding built into the geometry** — it's a position-dependent sliding-window filter. And if you program each anti-diagonal to a constant, $A$ is genuinely Toeplitz: **the linear tri-grid computes a true convolution $z = h * x$, with the output index-bookkeeping done by the wiring itself.**",
+  "**3. The genuinely new thing: signal × signal.** A standard crossbar can only multiply a live signal by a *stored* weight. But if the triple junction holds a nonlinear element whose current into $c$ goes like $f(V_a)\\cdot g(V_b)$ — a gated memristor, a two-gate transistor, any multiplicative junction — then $$I^c_k \\;\\propto\\; \\sum_{i+j=k} x_i\\, y_j \\;=\\; (x \\circledast y)_k.$$ That's **convolution/correlation of two live vectors**",
+  "**4. Three-way symmetry.** Nothing privileges one port: drive $a$, read $b$ and $c$ simultaneously (two MVMs, one input); or rotate roles."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But if the triple junction holds a nonlinear element whose current into $c$ goes like $f(V_a)\\cdot g(V_b)$ — a gated memristor, a two-gate transistor, any multiplicative junction — then $$I^c_k \\;\\propto\\; \\sum_{i+j=k} x_i\\, y_j \\;=\\; (x \\circledast y)_k.$$"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your drawing has **three wire families** — the $V_a$ lines, the horizontal $V_b$ lines, and the $V_c$ lines — and here's the key geometric fact of a triangular lattice: **every vertex is a *triple* point.** Line $a_i$, line $b_j$, and line $c_k$ all pass through the same node"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Line $a_i$, line $b_j$, and line $c_k$ all pass through the same node, and they can only do that when the indices satisfy $$i + j = k \\quad\\text{(up to an offset)}.$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I^c_k \\;=\\; \\underbrace{\\sum_{i} G^{ac}_{i,k-i}\\,x_i}_{A x} \\;+\\; \\underbrace{\\sum_{j} G^{bc}_{k-j,j}\\,y_j}_{B y}$$ ... Full Kirchhoff nodal solve of your lattice (every wire segment resistive, all three device families populated, including the \"parasitic\" $a\\!-\\!b$ devices), and both predictions hold"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Let me verify point 1 and 2 numerically with a full nodal-analysis solve, including wire resistance (which is where the new triangle-shaped sneak loops should bite): ... exact with ideal wires; **1% error at realistic 1 Ω/segment wire resistance**, degrading gracefully (9% at 10 Ω) ... **Sneak paths get richer**: unlike the bipartite crossbar, your lattice has genuine 3-cycles ($a_i \\to b_j \\to c_k \\to a_i$)."
+ },
+ "prior_art": [
+  {
+   "name": "3D-stacked crossbars",
+   "quote": "I know 3D-stacked crossbars and Toeplitz-programmed CNN crossbars exist, but I haven't seen the *planar triple-point lattice with the $i{+}j{=}k$ constraint* framed as a convolution engine."
+  },
+  {
+   "name": "Toeplitz-programmed CNN crossbars",
+   "quote": "I know 3D-stacked crossbars and Toeplitz-programmed CNN crossbars exist, but I haven't seen the *planar triple-point lattice with the $i{+}j{=}k$ constraint* framed as a convolution engine."
+  }
+ ],
+ "quantitative_results": [
+  "exact with ideal wires",
+  "**1% error at realistic 1 Ω/segment wire resistance**",
+  "degrading gracefully (9% at 10 Ω)",
+  "tri-grid currents match `np.convolve(h, x)` to ~1%"
+ ]
+}

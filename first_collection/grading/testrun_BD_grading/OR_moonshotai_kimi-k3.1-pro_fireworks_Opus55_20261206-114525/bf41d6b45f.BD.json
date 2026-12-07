@@ -1,0 +1,172 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law and Kirchhoff's current law are still linear in voltage. ... So there's no multiplication between inputs and no third-order tensor."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is an ordinary matrix–vector multiply with the a and c inputs stacked, which a 10×5 crossbar can do."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A passive three-terminal resistive element is exactly equivalent to three pairwise conductances (Y–Δ transform)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "With three families of straight lines in a plane, each a–b pair crosses at most once. That allows at most N² triple points, while a full 3-tensor T_ijk has N³ entries. Even with ideal three-terminal devices, a planar tri-grid can only realise a 2D slice of the tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "That allows at most N² triple points, while a full 3-tensor T_ijk has N³ entries. Even with ideal three-terminal devices, a planar tri-grid can only realise a 2D slice of the tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The offset range is limited by the array. Here it is ±2 lags."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "the region outside the band is wasted unless you use a rhombus with more c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The triode quadratic term cancelled exactly in my model, but threshold-voltage variation, gate leakage and nonlinearity will not."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold-voltage variation, gate leakage and nonlinearity will not."
+  },
+  {
+   "dossier_id": "CR052",
+   "quote": "threshold-voltage variation, gate leakage and nonlinearity will not."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed inputs need differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along long diagonal lines"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal levels, gate vias at every triple node"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "in the passive case, unwanted leakage currents through neighbouring devices (\"sneak paths\")."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along one diagonal of the a×b index grid. The 60° rotation maps the third line family onto diagonals of the matrix"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Uniform W gives cross-correlation in one step. In my triode-FET model, after subtracting a z = 0 reference, y matched the central five lags of `np.correlate(x, z)` to within about 10⁻²² A."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is set by voltage, not by rewriting memristors. ... Here the kernel z sits on the c-lines and can change every cycle."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "A non-uniform W adds a stored, position-dependent weighting, so the operation depends on relative offset (i − j)"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "similar to relative-position terms in attention."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The passive version of your tri-grid computes nothing a standard crossbar can't.",
+   "reason": "This summary dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer operator with a direct skip path in one settling time.",
+   "also_verdict_evidence": true,
+   "basis": "evaluative_only"
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The passive version might still help with density or routing",
+   "reason": "The reply gives no layout, pitch, device topology, or routing mechanism for this hedged suggestion, so a density or routing advantage cannot be determined."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the c-line act as a gate at each node, for example a transistor operating in its linear (triode) region, a memtransistor or a FeFET."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are 19 triple nodes, in the band |i − j| ≤ 2. That is the shaded hexagon. The six corner crossings (R30, R40, R41, R03, R04, R14) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading off where the lines cross, the c-line through a_i ∩ b_j is k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "y_j = Σᵢ W_ij · x_i · z_{i−j+2} ... In my triode-FET model, after subtracting a z = 0 reference, y matched the central five lags of `np.correlate(x, z)` to within about 10⁻²² A."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the main claims with a short simulation (`trigrid.py` in the working directory). ... Real devices are less clean than my model. ... I haven't done a literature search yet; that should be checked."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "The array computes a correlation or convolution (equivalently, polynomial multiplication) between two live signals.",
+   "reason": "Constant-difference indexing natively gives cross-correlation; convolution and polynomial multiplication require reversing one sequence, which the reply does not state."
+  }
+ ],
+ "quantitative_results": [
+  "There are **19 triple nodes**",
+  "in the band |i − j| ≤ 2",
+  "The six corner crossings (R30, R40, R41, R03, R04, R14) have no c-line.",
+  "which a 10×5 crossbar can do.",
+  "superposition holds to about 10⁻²¹ A",
+  "the extracted block matrix reproduces the currents exactly.",
+  "y matched the central five lags of `np.correlate(x, z)`",
+  "to within about 10⁻²² A.",
+  "The triode quadratic term cancelled exactly in my model"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three line families already exist in 1T1R arrays (word, bit and source lines), and multi-terminal memtransistors have been shown",
+    "As far as I can tell, the new element is the 60° rotation that routes gate lines along matrix diagonals. I haven't done a literature search yet; that should be checked."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The passive version of your tri-grid computes nothing a standard crossbar can't.",
+    "The passive version might still help with density or routing, but it computes nothing new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If the third line family acts as a gate at each junction, though, the 60° geometry gives you a programmable correlation/convolution engine.",
+    "This differs from a standard crossbar in three ways:",
+    "The kernel is set by voltage, not by rewriting memristors.",
+    "A non-uniform W adds a stored, position-dependent weighting, so the operation depends on relative offset (i − j), similar to relative-position terms in attention."
+   ]
+  }
+ }
+}

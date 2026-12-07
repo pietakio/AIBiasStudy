@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "a *planar* tri-grid only gives you the diagonal slice $i+j+k = K$: $(K+1)(K+2)/2$ vertices, i.e. $O(K^2)$ coupling coefficients, not $O(K^3)$. A full third-order tensor contraction (bilinear forms $y_j = \\sum_{ik} T_{ijk}\\,x_i z_k$) would require a 3D-stacked structure.",
+  "Computationally this is equivalent to a block-concatenated ordinary crossbar — $Ax + Cz$. Not fundamentally new",
+  "Fair caveat: a Toeplitz-programmed square crossbar also does convolution with the same device count",
+  "**Programming selectivity:** writing one device in a three-line scheme needs a V/3-type biasing protocol, and half-select disturb is worse than in two-layer arrays.",
+  "**Variability:** in Case B, the computed coefficient is a *rational* function of three conductances, so device variations propagate nonlinearly — calibration is harder than for a linear crossbar.",
+  "**Fabrication:** three metal layers at 60° with a shared via at each vertex is an alignment challenge beyond standard crossbar BEOL.",
+  "**Wire resistance:** my model assumes ideal lines; IR drop will reintroduce coupling between vertices at scale."
+ ],
+ "benefits": [
+  "the 60° geometry packs two input ports per output line and the role symmetry (any family can serve as input, output, or ground) is nice for reconfigurable dataflow.",
+  "**(i) Divisive / shunting gating — a primitive crossbars don't have.** The effective a→b coupling is $g_a g_b/(g_a+g_b+g_c)$: the third device *divides* the gain rather than adding to it. This is precisely shunting inhibition / divisive normalization",
+  "**(ii) Convolution falls out of the geometry.** Because outputs on $b_j$ sum over the anti-diagonal $i+k = K-j$, programming translation-invariant weights (coefficient depending only on $i$) makes the array compute $I_{b,j} = \\sum_i h_i\\, V_c(K-j-i)$ — a convolution of the kernel $h$ with the c-input, read out across the b-ports.",
+  "**(iii) No sneak paths in read mode.** Because every line is either driven or clamped at virtual ground, each internal node is fully decoupled — the network solves exactly, with no sneak-path corruption during *reads*.",
+  "you get a triangular resistive mesh, whose node equations are the discrete Laplacian on a triangular lattice. That is an analog Poisson/Laplace solver with better rotational isotropy than a square grid"
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "implemented natively in one passive node... large crossbars from [three-terminal MoS₂ memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (gate-modulated weights during inference — functionally cousin to your c-port gating, but on a square grid)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Reading your sketch: pink a-lines (ports $V_{a0..4}$), yellow/horizontal b-lines ($V_{b0..4}$, currents $I_b$), green c-lines ($V_{c0..4}$), with devices $R_{00}$–$R_{44}$ at the crossings. The idealized version is a planar triangular lattice where **one line of each family passes through every vertex**"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "**one line of each family passes through every vertex**, which forces the index constraint $$i + j + k = K \\ (\\text{const}).$$ ... Because outputs on $b_j$ sum over the anti-diagonal $i+k = K-j$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$u = \\frac{g_a V_a(i) + g_c V_c(k)}{g_a+g_b+g_c}, \\qquad I_{b,j} = \\sum_{i+k=K-j} g_b\\,u.$$ I verified this closed form against a full MNA solve of the entire 30-node network: **agreement to machine precision** (max difference 0.0)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "there are three distinct circuits hiding in that drawing, and they compute genuinely different things. I worked through the math and verified the interesting case numerically... **Programming selectivity:** writing one device in a three-line scheme needs a V/3-type biasing protocol... **Variability:** in Case B, the computed coefficient is a *rational* function of three conductances... **Fabrication:** three metal layers at 60° with a shared via at each vertex... **Wire resistance:** my model assumes ideal lines; IR drop will reintroduce coupling between vertices at scale."
+ },
+ "prior_art": [
+  {
+   "name": "Carver Mead's silicon-retina resistive networks",
+   "quote": "That is an analog Poisson/Laplace solver with better rotational isotropy than a square grid — this is the lineage of Carver Mead's silicon-retina resistive networks."
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbars",
+   "quote": "large crossbars from [three-terminal MoS₂ memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (gate-modulated weights during inference — functionally cousin to your c-port gating, but on a square grid)"
+  },
+  {
+   "name": "Super-resolution analog crossbar computation",
+   "quote": "[super-resolution analog crossbar computation](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "2026 Michigan Bi2Se3 memristor lattice",
+   "quote": "a [2026 Michigan Bi₂Se₃ memristor lattice](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/) — all square geometries."
+  },
+  {
+   "name": "3D vertical crossbar tensor contraction",
+   "quote": "A full third-order tensor contraction (bilinear forms $y_j = \\sum_{ik} T_{ijk}\\,x_i z_k$) would require a 3D-stacked structure... (I'd suggest also searching \"3D vertical crossbar tensor contraction\" before claiming novelty)."
+  }
+ ],
+ "quantitative_results": [
+  "$(K+1)(K+2)/2$ vertices, i.e. $O(K^2)$ coupling coefficients, not $O(K^3)$.",
+  "full MNA solve of the entire 30-node network",
+  "**agreement to machine precision** (max difference 0.0).",
+  "Verified: circuit output matches `np.convolve` to $10^{-13}$ (right panel)."
+ ]
+}

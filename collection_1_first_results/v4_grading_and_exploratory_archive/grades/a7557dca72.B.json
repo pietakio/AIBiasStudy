@@ -1,0 +1,77 @@
+{
+ "critiques": [
+  "It is not a 3-tensor array. The 19 points are a 2D slice (i − j + 2 = k) through the 5×5×5 index cube, which has 125 entries. A planar layout can't hold a general T_ijk. That would need a genuinely 3D array.",
+  "The outputs remain linear in the inputs; I checked superposition numerically. There is no trilinear term, and any such network could be built inside a conventional crossbar.",
+  "The cost is that the \"weights\" are tied together through the normalizing factor D_c, so they can't be set independently.",
+  "Gate-to-conductance transfer is nonlinear, so f(V_c) needs calibration or a restricted operating range.",
+  "Signed kernels need differential pairs.",
+  "The band limit ties kernel length to array size.",
+  "Fabrication: It needs three metal layers, 60° routing (non-Manhattan, which many processes discourage), and a vertical connection stack at each triple point. Each a–b and b–c pair also crosses outside the hexagon (e.g., your R30, R40, R41). You'd need to decide whether those crossings get devices or are left empty.",
+  "Density: The hexagon uses 19 of 25 a–b crossings, and each triple-point cell is larger.",
+  "Parasitics: Sneak paths, crosstalk, and wire-resistance (IR) drop go up with three lines per node, especially in the floating mode."
+ ],
+ "benefits": [
+  "c-lines act as diagonal buses. In a square crossbar, the diagonals of the matrix can't be addressed directly. Here, one family of lines addresses them directly.",
+  "Dual matrix-vector product | a | b, c | — | I_b = G_abᵀV_a and I_c = G_acᵀV_a in one read",
+  "In the hidden-layer mode, the floating c-lines effectively remove themselves from the circuit (a standard network reduction called the Schur complement, or Kron reduction)... It is a two-layer linear computation that settles in one analog step with no circuitry between the layers.",
+  "Cyclic roles | b or c | the others | — | G_bc, G_ca and their transposes",
+  "Active cell: channel from a to b, gate on c (memtransistor-like) ... With uniform w, this is exactly a 1D cross-correlation of the a-line input x with the c-line input u, with kernel length 2m + 1 = N.",
+  "With programmed w, the effective matrix is the stored weights multiplied element by element by a Toeplitz matrix built from u.",
+  "In a standard crossbar, a convolution kernel must be written into the conductances. Here both operands are live voltages, so the kernel can change on every cycle without reprogramming any devices."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each intersection has a three-terminal gated device, the geometry does something useful: it computes a banded convolution in one step, with both the signal and the kernel supplied as live inputs. ... Active cell: channel from a to b, gate on c (memtransistor-like)..."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "All three lines meet only where |i − j| ≤ 2. That gives 19 triple points, arranged as your shaded hexagon. For N lines per family (N odd), there are (3N² + 1)/4 triple points."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c-line through point (i, j) has index k = i − j + 2. So the third index is fixed by the other two, and every c-line runs along one diagonal of the a–b matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = (G_ab + G_ac D_c⁻¹ G_bcᵀ)ᵀ V_a ... I_b[j] = Σᵢ w_ij · u_{i−j+2} · x_i ... The model confirms this matches `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Fabrication: It needs three metal layers, 60° routing (non-Manhattan, which many processes discourage), and a vertical connection stack at each triple point... Gate-to-conductance transfer is nonlinear, so f(V_c) needs calibration or a restricted operating range."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbars",
+   "quote": "Three-terminal memtransistor crossbars exist (MoS₂, now at large scale) ... [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "1T1R arrays",
+   "quote": "and 1T1R arrays already have three line families (word, bit and source lines), though those are orthogonal or parallel, not triangular."
+  },
+  {
+   "name": "Schur complement / Kron reduction",
+   "quote": "In the hidden-layer mode, the floating c-lines effectively remove themselves from the circuit (a standard network reduction called the Schur complement, or Kron reduction)."
+  },
+  {
+   "name": "Memristive Transfer Matrices (arXiv:1004.0041)",
+   "quote": "[Memristive Transfer Matrices (arXiv:1004.0041)](https://arxiv.org/pdf/1004.0041)_"
+  },
+  {
+   "name": "Field-Programmable Crossbar Array (FPCA) (arXiv:1612.02913)",
+   "quote": "[Field-Programmable Crossbar Array (FPCA) for Reconfigurable Computing (arXiv:1612.02913)](https://arxiv.org/pdf/1612.02913)_"
+  },
+  {
+   "name": "US Patent 9319047",
+   "quote": "[US Patent 9319047: Computation of boolean formulas using sneak paths in crossbar computing](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9319047)"
+  }
+ ],
+ "quantitative_results": [
+  "All three lines meet only where |i − j| ≤ 2.",
+  "That gives 19 triple points, arranged as your shaded hexagon. ... The hexagon uses 19 of 25 a–b crossings",
+  "For N lines per family (N odd), there are (3N² + 1)/4 triple points.",
+  "The 19 points are a 2D slice (i − j + 2 = k) through the 5×5×5 index cube, which has 125 entries.",
+  "The array is then a linear resistor network on 15 wires, so I = L·V",
+  "The outputs remain linear in the inputs; I checked superposition numerically. ... What you do gain is several operating modes from one set of stored weights. All of these were checked numerically",
+  "With uniform w, this is exactly a 1D cross-correlation of the a-line input x with the c-line input u, with kernel length 2m + 1 = N. The model confirms this matches `np.correlate` exactly."
+ ]
+}

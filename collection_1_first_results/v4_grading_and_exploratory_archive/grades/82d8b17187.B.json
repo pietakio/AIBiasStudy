@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "A flat layout gives you about N² meeting points, not N³. You can't get a full three-way table of weights in 2D. Two non-parallel straight lines cross at most once, so 2D limits you to a \"slice\" of a 3D table.",
+  "Plain two-terminal memristors (between each pair of lines, or wired as a Y): I'll be straight with you here. Ohm's law and Kirchhoff's laws are linear, so the outputs are still just weighted sums of the inputs. You'd get several matrix-vector multiplies at once, with unusual banded patterns. That's useful, but it's not a new kind of computing.",
+  "Fabrication: you'd need three metal layers meeting at each point, plus a transistor per cell.",
+  "Negative values: pulse lengths can't be negative, so signed inputs need two passes subtracted from each other.",
+  "Real-world electrical effects: wire resistance (IR drop), the transistor's nonlinear response, and the extra wire length for wrap-around would all cost accuracy.",
+  "Your hexagon shape: it gives \"trimmed\" convolutions with the edges cut off."
+ ],
+ "benefits": [
+  "The slice your triangle grid picks is the addition table. If you lean the triangle grid over into a square (middle panel), it's just an ordinary crossbar with extra wires running along the diagonals. Each green line joins every cell where a − b is the same, so it labels the *difference* between the other two numbers.",
+  "You'd get several matrix-vector multiplies at once, with unusual banded patterns.",
+  "A gated device (the third line acts as a switch or gate): this is where it gets new. Picture a memristor between the red and yellow lines, with a transistor gated by the green line. Put voltages on the yellow lines, put pulse lengths on the green lines, and collect charge on the red lines.",
+  "Read on red (a): Qₐ = Σ G · x_b · y_c, summed over b + c = a + 2. That's convolution of two input vectors that both change at run time.",
+  "Read on yellow (b): you get correlation, from the same physical array.",
+  "With programmed weights G: for a fixed green input y, the array applies (G ∘ Toeplitz(y))·x. That's your stored weights reshaped by a pattern that depends only on the relative position of a and b.",
+  "If every family wraps around like that, the grid becomes a torus, and the rule becomes a = b + c (mod N). That gives circular convolution, which is the \"binding\" step in hyperdimensional computing (Plate's holographic reduced representations). Unbinding is circular correlation. On your grid, binding and unbinding are the same array read out on different lines."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated device (the third line acts as a switch or gate): this is where it gets new. Picture a memristor between the red and yellow lines, with a transistor gated by the green line."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In a flat triangular grid, three lines can't meet at just any combination. A red, yellow and green line only meet at a point if their numbers fit one rule... Every yellow row has the R labels you wrote, and the shaded hexagon has exactly 19 triple points."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a = b + c − 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Read on red (a): Qₐ = Σ G · x_b · y_c, summed over b + c = a + 2... With programmed weights G: for a fixed green input y, the array applies (G ∘ Toeplitz(y))·x... I simulated it (trigrid/trigrid.py) with N = 256: The array's output matches an FFT circular convolution to about 10⁻¹⁶."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated it (trigrid/trigrid.py) with N = 256: The array's output matches an FFT circular convolution to about 10⁻¹⁶. I bound 4 key–value pairs, added them together, then unbound with key 2. The recovered vector's similarity to value 2 was 0.56, against ≤0.15 for the others... With 5% random variation in device conductance it barely changed (0.558)."
+ },
+ "prior_art": [
+  {
+   "name": "Sangwan, Hersam and colleagues (memtransistor crossbars for transformer attention)",
+   "quote": "Closest existing work: Sangwan, Hersam and colleagues built memtransistor crossbars that compute vector × matrix × vector in one step, for transformer attention scores ([NSF PAR](https://par.nsf.gov/servlets/purl/10538088)). Their gates run parallel to an existing line family, so the result is a scalar-type score. Putting the gates on the *diagonal* makes the result a vector indexed by relative position, and that's the part that seems new to me."
+  },
+  {
+   "name": "Plate's Holographic Reduced Representations (hyperdimensional computing)",
+   "quote": "That gives circular convolution, which is the \"binding\" step in hyperdimensional computing (Plate's holographic reduced representations). Unbinding is circular correlation. On your grid, binding and unbinding are the same array read out on different lines."
+  }
+ ],
+ "quantitative_results": [
+  "the shaded hexagon has exactly 19 triple points.",
+  "I simulated it (trigrid/trigrid.py) with N = 256: The array's output matches an FFT circular convolution to about 10⁻¹⁶.",
+  "I bound 4 key–value pairs, added them together, then unbound with key 2. The recovered vector's similarity to value 2 was 0.56, against ≤0.15 for the others.",
+  "With 5% random variation in device conductance it barely changed (0.558)."
+ ]
+}

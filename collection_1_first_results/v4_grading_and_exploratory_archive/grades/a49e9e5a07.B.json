@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors the tri-grid is still a linear machine, equivalent to three crossbars sharing wires.",
+  "So the third index is not free: you get about N² sites, not an N×N×N tensor.",
+  "Two limits: five c-lines only capture lags −2 to 2 (all lags need 2N−1 lines)",
+  "real gated devices are only approximately linear in gate voltage."
+ ],
+ "benefits": [
+  "**Drive A, hold B and C at virtual ground:** you get two matrix-vector products at once, `I_b = G_ba·V_a` and `I_c = G_ca·V_a`.",
+  "**Drive A, read C, let B float:** the b-lines settle to weighted averages and you get `I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a` where D is the diagonal matrix of total conductance on each b-line. That is a product of two stored matrices, normalised, plus a direct \"skip\" term, in one settling step.",
+  "Suppose the b-line is a gate and the a–c path is a channel whose conductance is proportional to gate voltage. Then each site multiplies two inputs, and the c-lines sum along the diagonals",
+  "**Uniform weights:** this is the cross-correlation of the two input vectors, computed in one shot. Reversing the numbering of one family gives convolution, which is polynomial multiplication.",
+  "**Hold b fixed:** the a-inputs see a convolution kernel set by N voltages at electrical speed, instead of N² programmed devices. The weight sharing is built into the wiring."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the b-line is a gate and the a–c path is a channel whose conductance is proportional to gate voltage. Then each site multiplies two inputs, and the c-lines sum along the diagonals"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 lines per family there are 25 a–b crossings, 19 of which are triple points (your shaded hexagon). The other 6 (R03, R04, R14, R30, R40, R41) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your sketch, the c-line through R_ij is always number k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a ... I_c[k] = Σ over (i − j = k − 2) of  w_ij · Va[i] · Vb[j] ... I checked the hexagon count, the floating-B formula and the correlation result numerically; all three agree to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Two limits: five c-lines only capture lags −2 to 2 (all lags need 2N−1 lines), and real gated devices are only approximately linear in gate voltage. ... Three quick searches turned up no crossbar with three wire directions. That is not an exhaustive search, so treat \"new\" as plausible, not established. I checked the hexagon count, the floating-B formula and the correlation result numerically; all three agree to machine precision."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors",
+   "quote": "Gated crossbars already exist, for example [large MoS2 memtransistor arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) and a [dual-gated memtransistor crossbar patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12183811), but those are on rectangular grids. There the third line runs parallel to one of the other two, so it adds no index relation."
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar array (US Patent 12183811)",
+   "quote": "a [dual-gated memtransistor crossbar patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12183811), but those are on rectangular grids. There the third line runs parallel to one of the other two, so it adds no index relation."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 lines per family there are 25 a–b crossings, 19 of which are triple points (your shaded hexagon).",
+  "The other 6 (R03, R04, R14, R30, R40, R41) have no c-line.",
+  "five c-lines only capture lags −2 to 2 (all lags need 2N−1 lines)",
+  "I checked the hexagon count, the floating-B formula and the correlation result numerically; all three agree to machine precision."
+ ]
+}

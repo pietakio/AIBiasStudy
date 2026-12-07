@@ -1,0 +1,53 @@
+{
+ "critiques": [
+  "N wires per family give at most N² triple points, not N³... the grid cannot hold a general 3-index tensor. It holds one confined to the slice `i + j + k = const`",
+  "With ordinary two-terminal memristors it stays a linear machine... This is still a linear resistor network, so it computes nothing a block-structured ordinary crossbar could not.",
+  "Device linearity: real gated devices are not clean multipliers; the gate response is nonlinear and has a threshold.",
+  "Fabrication: three wires at one point means three metal layers, and the a-to-c connection has to get past b.",
+  "Sneak paths: a third layer adds more unintended current paths."
+ ],
+ "benefits": [
+  "What you gain is three independent N×N matrices (G_ab, G_bc, G_ca) in one footprint... Fan-out: drive a and ground b and c, and you get two matrix-vector products at once.",
+  "Fused sum: drive a and b and read c, and you get `G_ca·V_a + G_cb·V_b` in one step, which is the shape of a recurrent-network update (Wx + Uh).",
+  "Floating layer: leave c unconnected and Kirchhoff's law solves for it. Each c-wire settles to a normalized weighted average of its inputs, and the a-to-b response becomes `G_ab + G_ac·D_c⁻¹·G_cb`, where D_c is the diagonal matrix of total conductance on each c-wire. That is a direct path plus a physically computed matrix product, like a skip connection around a hidden linear layer.",
+  "Suppose the c-wire gates the a-to-b conductance, as in a memtransistor, and the gating is roughly linear. Then the b-wire currents are `I_j = Σ_i W_ij · a_i · c_(n−i−j)` - Two voltage vectors get multiplied.",
+  "Uniform weights give exact convolution. With all W equal, the output is the discrete convolution of a and c (polynomial multiplication) in one step.",
+  "The kernel is a signal. It arrives as voltages, so it can change at electronic speed with no memristor rewriting.",
+  "Programmable weights give a bilinear layer. It has N² parameters and could serve multiplicative operations such as gating, attention-style products and second-order filters."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a-to-b conductance, as in a memtransistor, and the gating is roughly linear."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your sketch has 19 triple points, plus 6 pair-only crossings per pair of families outside the hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "On a triangular grid, an a-wire, b-wire and c-wire meet at one point only when their indices satisfy `i + j + k = constant`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each c-wire settles to a normalized weighted average of its inputs, and the a-to-b response becomes `G_ab + G_ac·D_c⁻¹·G_cb`, where D_c is the diagonal matrix of total conductance on each c-wire... `I_j = Σ_i W_ij · a_i · c_(n−i−j)`... I checked the claims below with a small simulation (`trigrid_check.py` in the working directory); all of them held for your 5-wires-per-family layout."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the claims below with a small simulation (`trigrid_check.py` in the working directory); all of them held for your 5-wires-per-family layout... Device linearity: real gated devices are not clean multipliers; the gate response is nonlinear and has a threshold. Fabrication: three wires at one point means three metal layers, and the a-to-c connection has to get past b."
+ },
+ "prior_art": [
+  {
+   "name": "Kagome lattice / pattern",
+   "quote": "For this case you would not actually want triple coincidences. Shifting one family by half a period (a kagome pattern) makes every crossing pairwise, which is much easier to build."
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays (PMC12569200)",
+   "quote": "Memtransistor crossbars on ordinary grids do exist, including [a 2025 paper with arrays of up to 2048 MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) that uses the gate to tune weights during inference."
+  }
+ ],
+ "quantitative_results": [
+  "Your sketch has 19 triple points",
+  "plus 6 pair-only crossings per pair of families outside the hexagon.",
+  "I checked the claims below with a small simulation (`trigrid_check.py` in the working directory); all of them held for your 5-wires-per-family layout... The simulation matches `np.convolve`."
+ ]
+}

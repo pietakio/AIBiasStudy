@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "It is still linear, though, and the triangular layout is only packing here; any wiring with the same connections computes the same thing. So this case is dense and elegant, but not a new kind of computation.",
+  "This assumes an ideal multiplier; a real transistor only approximates that over a limited voltage range.",
+  "Stacking: at a true triple point the b-wire sits between a and c, so a direct a–c device is blocked.",
+  "60° wiring is non-standard lithography",
+  "sneak paths and wire resistance get worse with a third family."
+ ],
+ "benefits": [
+  "If you drive a, ground c and let b float: I_c = ( G_acᵀ + G_bcᵀ · D⁻¹ · G_abᵀ ) · V_a ... That is a physical matrix product through a hidden layer, with a built-in normalisation and a skip connection.",
+  "Suppose wire a gates the conductance between b and c (a memtransistor, for example).",
+  "Correlation in one step: with uniform weights, the c-currents are exactly the cross-correlation of the two input vectors (np.correlate(a, b, 'same'), verified). Reverse one index and it is convolution, i.e. polynomial multiplication.",
+  "A tensor, not a matrix: a square crossbar contracts a two-index object. This contracts a slice of a three-index one, and the lattice itself enforces the index constraint.",
+  "Fast reprogramming: the a-voltages set a Hankel-structured b→c matrix at electrical speed, with no memristor writes.",
+  "Trace wire: with all inputs equal, c₂ reads the trace of the stored matrix, and the other c-wires read the off-diagonal sums.",
+  "Addressing: if you select one wire from each family, the target site sees 3 active wires and every other site sees 1 or 0, never 2. A square crossbar gives 2 versus 1.",
+  "Three projections: the wire currents are sums along three directions instead of two. That is the same reason particle-physics wire chambers use three wire planes at 60°: the third plane resolves ghost hits."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose wire a gates the conductance between b and c (a memtransistor, for example)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 wires per family there are 19 triple points (your hexagon) and 18 two-wire crossings in the star's corners. Your R30, R40, R04 and R14 are among those."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, c-wire k passes through R_ij exactly when k = i − j + 2. So the c-wires run along the diagonals of your a–b matrix, and c₂ is the main diagonal (R00, R11, R22, R33, R44)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = ( G_acᵀ + G_bcᵀ · D⁻¹ · G_abᵀ ) · V_a, D_j = Σ_i G_ab[i,j] + Σ_k G_bc[j,k] ... I checked the formula against a full circuit solve and it matches to machine precision. ... I_c[k] = Σ_{i−j = k−2}  T_ij · a_i · b_j"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the formula against a full circuit solve and it matches to machine precision. ... This assumes an ideal multiplier; a real transistor only approximates that over a limited voltage range. ... Stacking: at a true triple point the b-wire sits between a and c, so a direct a–c device is blocked. Shifting one family by half a pitch gives a kagome layout with only pairwise crossings, which suits Case 1; triple points suit Case 2."
+ },
+ "prior_art": [
+  {
+   "name": "Particle-physics wire chambers",
+   "quote": "That is the same reason particle-physics wire chambers use three wire planes at 60°: the third plane resolves ghost hits."
+  },
+  {
+   "name": "Large MoS₂ memtransistor crossbar arrays (PMC12569200)",
+   "quote": "The closest hits were memtransistor crossbars in rectangular layouts, such as [large MoS₂ arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistor design for attention scores (NSF PAR 10538088)",
+   "quote": "and a [dual-gated design for attention scores](https://par.nsf.gov/servlets/purl/10538088) (I only saw the search summary of that one)."
+  }
+ ],
+ "quantitative_results": [
+  "In your labelling, c-wire k passes through R_ij exactly when k = i − j + 2.",
+  "With 5 wires per family there are 19 triple points (your hexagon)",
+  "and 18 two-wire crossings in the star's corners.",
+  "I checked the formula against a full circuit solve and it matches to machine precision.",
+  "with uniform weights, the c-currents are exactly the cross-correlation of the two input vectors (np.correlate(a, b, 'same'), verified).",
+  "if you select one wire from each family, the target site sees 3 active wires and every other site sees 1 or 0, never 2. A square crossbar gives 2 versus 1."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "Resistors are linear, so a passive tri-grid can't multiply two *live* signals.",
+  "A full unconstrained 3-tensor would need $N^3$ crossing points, i.e., three orthogonal wire families in genuine 3D",
+  "sneak paths get *richer* (tripartite graph → odd cycles, unlike the bipartite crossbar)",
+  "wiring at three angles is unfriendly to standard CMOS metal layers",
+  "my sim assumes ideal wires — finite wire resistance is the next thing to model."
+ ],
+ "benefits": [
+  "The anti-diagonal summation that software has to do for convolutions, your geometry does with Kirchhoff's current law, for free.",
+  "**Fused two-matrix MAC in one step:** drive A with $x$, B with $y$, read C → $z = Ax + By$ in a single analog pass.",
+  "**Affine maps with built-in bias:** hold the C lines at a reference voltage and read B → $z = Wx + b$, with the bias vector living in the b↔c devices.",
+  "**O(N) kernel programming:** to make the a→c map a true convolution with kernel $h$, you program devices *constant along b-lines* — and the b-wires are physically there to broadcast exactly that. Updating a filter touches $N$ lines, not $N^2$ cells.",
+  "**A native select/gate line:** sneak paths and half-select disturb are the classic crossbar headaches. Every device in your grid has a third wire passing through its neighborhood — a free addressing/compensation rail, similar in spirit to 1T1R cells but from pure geometry.",
+  "if the device at each node is **gated** — conductance between $a$ and $c$ modulated by the $b$ voltage (a memtransistor) — the node computes $\\sim x_i y_j$, and the C-line summation gives $$z_k = \\sum_{i+j=k} x_i\\, y_j$$ …which is **polynomial multiplication / convolution of two live vectors in one shot**."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the device at each node is **gated** — conductance between $a$ and $c$ modulated by the $b$ voltage (a memtransistor) — the node computes $\\sim x_i y_j$"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "you have three wire families — the black diagonals (the $V_a$ port), the yellow horizontals (the $V_b$ port), and the green/pink diagonals (the $V_c$ port). In a triangular grid, three lines $a_i$, $b_j$, $c_k$ pass through a common region only when the indices satisfy $$i + j + k = \\text{const}$$ ... And notice your C port naturally has $2N-1$ lines"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your lattice, the node where $a_i$ crosses $b_j$ lies **on** the green line $c_{i+j}$. So the third index is never free — it's locked to $k = i+j$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the C-line summation gives $$z_k = \\sum_{i+j=k} x_i\\, y_j$$ …which is **polynomial multiplication / convolution of two live vectors in one shot**. Demo 3 confirmed it: circuit readout matches `np.convolve(x,y)` to $3\\times10^{-15}$. ... More generally, with per-node gain $T_{ij}$ you get the bilinear form $z_k = \\sum_{i+j=k} T_{ij} x_i y_j$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Honest caveats: sneak paths get *richer* (tripartite graph → odd cycles, unlike the bipartite crossbar), wiring at three angles is unfriendly to standard CMOS metal layers (though 3D ReRAM stacking could emulate the topology), and my sim assumes ideal wires — finite wire resistance is the next thing to model."
+ },
+ "prior_art": [
+  {
+   "name": "Crossbar convolution circuits (US Patent 12040016)",
+   "quote": "and [crossbar convolution circuits](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016) that map convolutions onto *rectangular* arrays in software. So the \"convolution as a hardware symmetry\" angle looks fresh."
+  },
+  {
+   "name": "Large-scale MoS2 memtransistor crossbars (2025, Nature Communications)",
+   "quote": "The device you'd need exists: [large-scale MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (2025, Nature Comms) use the gate to tune conductance *during inference* — exactly the gated-node behavior Demo 3 assumes, though they used it for classification, not convolution."
+  }
+ ],
+ "quantitative_results": [
+  "Verified numerically (all `True` to machine precision)",
+  "Demo 3 confirmed it: circuit readout matches `np.convolve(x,y)` to $3\\times10^{-15}$."
+ ]
+}

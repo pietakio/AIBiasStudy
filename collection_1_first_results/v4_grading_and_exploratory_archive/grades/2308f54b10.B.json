@@ -1,0 +1,54 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors and every wire driven or read, it computes nothing that a wider two-layer crossbar cannot.",
+  "On a triangular lattice that forces the wire indices to satisfy i + j + k = s (a constant), so the third index is never independent... the array therefore cannot hold a general N×N×N tensor, only the slice on that plane, with roughly N² free weights.",
+  "The map is still linear in V_a and all entries are non-negative unless you use differential pairs.",
+  "Stacking: at a triple point the middle wire sits between the outer two, so there is no direct a–c device. You get a standard two-deck stacked crossbar with the top deck rotated 60°. Offsetting one family by half a pitch gives three independent pairwise crossbars, but removes the index constraint.",
+  "Multiplication: a transistor in series with a memristor does not give a product of weight and gate voltage. A programmable-threshold transistor gives convolution minus an ordinary matrix-vector term (also checked). A true weighted product needs a device whose gain itself is programmable."
+ ],
+ "benefits": [
+  "Floating layer. The network performs a matrix product plus a direct \"skip\" term in one settling step (a Schur complement).",
+  "Three-terminal device, c acting as gate | a driven, b read | I_b[j] = Σ_i g_ij · a_i · c_(s−i−j) ... Gated device. The output is bilinear in the two input vectors",
+  "and the lattice geometry makes it a convolution. With uniform weights, the b wires return the central N terms of a∗c, which is polynomial multiplication. This is the most distinctive property, because a square crossbar has no geometric counterpart to the i + j + k constraint.",
+  "Addressing: any two wires select a node, so the third is redundant. That could help with selection or sneak-path suppression, but I have not analysed it."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal device, c acting as gate | a driven, b read | I_b[j] = Σ_i g_ij · a_i · c_(s−i−j)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your sketch, three wires meet at every node... Node count: N wires per family give (3N² + 1)/4 triple points in the hexagon, which is 19 for your N = 5, against 25 for a square crossbar."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "On a triangular lattice that forces the wire indices to satisfy i + j + k = s (a constant), so the third index is never independent."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = G_ba·V_a + G_bc·V_c ... I_b = (G_ba + G_bc·D_c⁻¹·G_ca)·V_a ... I_b[j] = Σ_i g_ij · a_i · c_(s−i−j) ... I verified all three rows numerically for N = 5; they agree to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I verified all three rows numerically for N = 5; they agree to machine precision... Stacking: at a triple point the middle wire sits between the outer two, so there is no direct a–c device... A programmable-threshold transistor gives convolution minus an ordinary matrix-vector term (also checked). A true weighted product needs a device whose gain itself is programmable."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated memtransistor crossbars",
+   "quote": "[Dual-gated memtransistor crossbars](https://par.nsf.gov/servlets/purl/10538088) are reported to compute vector-matrix-vector products in one step."
+  },
+  {
+   "name": "Three-terminal MoS2 memtransistor arrays",
+   "quote": "[Large three-terminal MoS₂ memtransistor arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) have been fabricated at up to 2048 devices."
+  },
+  {
+   "name": "Strukov and Williams (PNAS 2009) stacked multilayer crossbar addressing and related patent",
+   "quote": "[Strukov and Williams (PNAS 2009)](https://web.ece.ucsb.edu/~strukov/papers/2009/PNAS2009.pdf) treat stacked multilayer crossbar addressing; a related patent describes varying the wire direction between layers."
+  }
+ ],
+ "quantitative_results": [
+  "Node count: N wires per family give (3N² + 1)/4 triple points in the hexagon, which is 19 for your N = 5, against 25 for a square crossbar.",
+  "I verified all three rows numerically for N = 5; they agree to machine precision.",
+  "A programmable-threshold transistor gives convolution minus an ordinary matrix-vector term (also checked)."
+ ]
+}

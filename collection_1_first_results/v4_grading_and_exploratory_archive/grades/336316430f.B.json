@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "Drive a and c, read b | I_b = G_ba·V_a + G_bc·V_c | No, this is a folded crossbar.",
+  "Linearity: with purely linear devices, two layers collapse into one matrix, so there is no gain in expressive power.",
+  "Your hexagon returns the 5 central terms of the 9-term convolution; a parallelogram or wrapped layout would give all of them.",
+  "Stacking: in a vertical stack, the middle wire shields top from bottom at a triple point. You naturally get G_ab and G_bc but not G_ac.",
+  "Sneak paths: these are shorter than in a crossbar (two devices instead of three), so selectors matter more."
+ ],
+ "benefits": [
+  "In your grid, three wires pass through each node, and that only happens when the indices satisfy i + j + k = constant ... So the lattice is a physical addition table.",
+  "Drive a, float b, read c | I_c = (G_ca + G_cb·D_b⁻¹·G_ba)·V_a | Yes: a two-layer product plus a skip connection, in one settling step.",
+  "Drive a, float b and c | The network settles to the solution of a coupled linear system. | Partly: it is an equilibrium network with input injection and no op-amps.",
+  "Triangles are the smallest unit of frustration, so the tri-grid can host problems of the Ising or max-cut kind that are trivial on a crossbar.",
+  "Suppose each node holds a gated device, such as a memtransistor, where one wire modulates the conductance between the other two. Then the current on wire c_k is I_c[k] = Σ over i + j = S − k of g_ij · V_a[i] · V_b[j] With uniform weights, that is the discrete convolution of the two input vectors, which is also polynomial multiplication, computed in one step by the geometry alone. ... With programmable g_ij it becomes a weighted bilinear map."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node holds a gated device, such as a memtransistor, where one wire modulates the conductance between the other two."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "For your 5+5+5 wires, that gives 19 triple points in the hexagon. Each pair of families also has 6 crossings with no third wire, which are the ones you labelled out in the star tips, like R30 and R40."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your grid, three wires pass through each node, and that only happens when the indices satisfy i + j + k = constant"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_ca + G_cb·D_b⁻¹·G_ba)·V_a ... Here D_b is the diagonal matrix of total conductance on each b wire ... I_c[k] = Σ over i + j = S − k of g_ij · V_a[i] · V_b[j]"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Stacking: in a vertical stack, the middle wire shields top from bottom at a triple point. You naturally get G_ab and G_bc but not G_ac. ... Sneak paths: these are shorter than in a crossbar (two devices instead of three), so selectors matter more."
+ },
+ "prior_art": [
+  {
+   "name": "Equilibrium propagation networks",
+   "quote": "Then you have a hidden layer with residual connections, which is the kind of network equilibrium propagation trains."
+  },
+  {
+   "name": "3D stacked RRAM arrays with three orthogonal line directions",
+   "quote": "Nearby work includes [3D stacked RRAM arrays with three orthogonal line directions](https://par.nsf.gov/servlets/purl/10300960)"
+  },
+  {
+   "name": "Crossbars of three-terminal MoS2 memtransistors",
+   "quote": "[crossbars of three-terminal MoS₂ memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) on a square layout"
+  },
+  {
+   "name": "Crossbar convolution patents (US 12,443,675) and prior art",
+   "quote": "and [crossbar convolution patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675) that map kernels onto ordinary cross-points."
+  }
+ ],
+ "quantitative_results": [
+  "For your 5+5+5 wires, that gives 19 triple points in the hexagon.",
+  "Each pair of families also has 6 crossings with no third wire, which are the ones you labelled out in the star tips, like R30 and R40.",
+  "Your hexagon returns the 5 central terms of the 9-term convolution",
+  "Sneak paths: these are shorter than in a crossbar (two devices instead of three)"
+ ]
+}

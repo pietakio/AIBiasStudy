@@ -1,0 +1,58 @@
+{
+ "critiques": [
+  "Agreement to ~0.1% (the residual is just IR drop in the wires).",
+  "A full $n^3$ tensor needs $n^3$ junctions, which doesn't fit in a plane ($n^2$ crossings).",
+  "Fabrication: three metal layers at 60° rotations; the three pairwise devices at each \"point\" would really sit at three slightly offset vias — a woven structure. Doable, but it's three masks and the delta-junction density is high.",
+  "Sneak paths: the delta of three devices per node looks scary"
+ ],
+ "benefits": [
+  "1. Convolution by geometry alone. Put input voltages $x_i$ on the $a$-lines, program the memristors so each $c$-aligned line of devices holds kernel value $h_k$, read currents on the $b$-lines. Each $b_j$ physically collects exactly the nodes with $i+k=j$",
+  "2. Two linear maps from one input, simultaneously. Drive the $a$-lines; read the $c$-lines and the $b$-lines at once. The $c$ currents give you the ordinary matrix product $G_{ac}^{\\mathsf T}x$; the $b$ currents give the anti-diagonal projection through $G_{ab}$.",
+  "3. The one I think is deepest — bilinear mode. Make the $b$-line the gate of a transistor at each node (standard 1T1R cell, but with the gate line running along the lattice diagonal). Then the effective $a\\!\\to\\!c$ conductance at node $(i,k)$ is modulated by $y_{i+k}$",
+  "wrap the indices cyclically, $i+k \\equiv j \\pmod n$, which turns convolution into circulant multiplication — one Fourier-diagonalizable step from an analog spectral transform. Also very pretty for three-phase power signals, where the three families beg to carry phases summing to zero.",
+  "The gate-line variant (mode 3) also solves write selectivity: $b$-lines address anti-diagonals during programming.",
+  "as a passive resistive mesh, a triangular lattice is the most isotropic planar discretization of the Laplacian — so the same hardware is a natural analog Poisson/finite-element solver (FEM meshes are triangular for a reason)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the $b$-line the *gate* of a transistor at each node (standard 1T1R cell, but with the gate line running along the lattice diagonal). Then the effective $a\\!\\to\\!c$ conductance at node $(i,k)$ is modulated by $y_{i+k}$"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In a triangular grid with three line families $a_i$, $b_j$, $c_k$, three lines pass through a common point **if and only if their indices satisfy $i + k = j$** (trilinear coordinates — you can check it on your own drawing: follow any yellow $b$ line and the red/green indices it crosses always sum to the same value)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "three lines pass through a common point **if and only if their indices satisfy $i + k = j$**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$(x * h)_j = \\sum_{i+k=j} x_i\\, h_k$$ ... $$I_{c_k} = \\sum_i x_i \\, y_{i+k} \\,g_{ik}$$ ... The gold bars are the simulated currents $I_{b_j}$ from Kirchhoff's laws; blue is `np.convolve(x, h)`. Agreement to ~0.1%"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "So here's the headline, verified against a full resistive-network solve (finite wire resistance, delta junctions at nodes, virtual-ground readout — not just idealized algebra) ... Fabrication: three metal layers at 60° rotations; the three pairwise devices at each \"point\" would really sit at three slightly offset vias — a woven structure. ... Sneak paths: the delta of three devices per node looks scary, but virtual-ground readout on two families tames it completely"
+ },
+ "prior_art": [
+  {
+   "name": "Nature Electronics memristor crossbar signal processing (s41928-017-0002-z)",
+   "quote": "Sources from my prior-art check: [Nature Electronics memristor crossbar signal processing](https://www.nature.com/articles/s41928-017-0002-z.pdf), [Analog Neural Computing with Super-resolution Memristor Crossbars](https://arxiv.org/pdf/2105.04614), [high-precision crossbar computation](https://arxiv.org/pdf/1611.03264) — all two-family geometries."
+  },
+  {
+   "name": "Analog Neural Computing with Super-resolution Memristor Crossbars (arXiv:2105.04614)",
+   "quote": "[Analog Neural Computing with Super-resolution Memristor Crossbars](https://arxiv.org/pdf/2105.04614) ... — all two-family geometries. I found nothing on a three-family triangular wire lattice for computing."
+  },
+  {
+   "name": "High-precision crossbar computation (arXiv:1611.03264)",
+   "quote": "[high-precision crossbar computation](https://arxiv.org/pdf/1611.03264) — all two-family geometries. I found nothing on a three-family triangular wire lattice for computing."
+  },
+  {
+   "name": "Triangular resistive mesh analog Poisson / finite-element (FEM) solvers",
+   "quote": "as a passive resistive mesh, a triangular lattice is the most isotropic planar discretization of the Laplacian — so the same hardware is a natural analog Poisson/finite-element solver (FEM meshes are triangular for a reason)."
+  }
+ ],
+ "quantitative_results": [
+  "All three demos pass against a *full* Kirchhoff solve with realistic wire resistance (errors ~0.1%, just IR drop).",
+  "Verified in simulation (max error $10^{-3}$)."
+ ]
+}

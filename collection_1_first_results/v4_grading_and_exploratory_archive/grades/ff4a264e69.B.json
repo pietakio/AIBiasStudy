@@ -1,0 +1,52 @@
+{
+ "critiques": [
+  "in your sketch, wire c_k passes through node R_ij exactly when k = i − j + 2. The third index is never free.",
+  "This is computationally nothing new, and the a–c and b–c matrices are banded.",
+  "Limit: it is still linear in the voltages.",
+  "At a true triple point, an a–c memristor would have to pass through the b wire."
+ ],
+ "benefits": [
+  "drive a, hold b and c at virtual ground, and you get two matrix-vector products at once, I_b = G_abᵀV_a and I_c = G_acᵀV_a.",
+  "let b float and read c, and you get I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D_j is the total conductance on wire b_j. That is a two-layer linear network with a normalised hidden layer and a skip connection, settled in one shot.",
+  "At 60° every pair of layers crosses, which is where the skip path comes from. It also gives loops of three, which a two-layer crossbar cannot have.",
+  "If c acts as a gate that scales the a–b conductance, then: I_b,j = Σ_i g_ij · V_a,i · V_c,(i−j+2) - Signal times signal: this is bilinear, which a standard crossbar cannot do (it only multiplies a signal by a stored weight).",
+  "Convolution: with uniform g, the b-wire currents match `np.convolve` of the two input vectors, with c's wire order reversed (as drawn it is their cross-correlation)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If c acts as a gate that scales the a–b conductance, then: I_b,j = Σ_i g_ij · V_a,i · V_c,(i−j+2)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Node count: that gives 19 triple points, plus the 6 a–b-only crossings you drew outside the hexagon (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Index lock: in your sketch, wire c_k passes through node R_ij exactly when k = i − j + 2. The third index is never free."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "let b float and read c, and you get I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D_j is the total conductance on wire b_j... If c acts as a gate that scales the a–b conductance, then: I_b,j = Σ_i g_ij · V_a,i · V_c,(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the circuit claims below numerically in `trigrid.py`... At a true triple point, an a–c memristor would have to pass through the b wire. So triple points suit Reading 2. For Reading 1, shifting the c wires half a pitch would let each pair cross separately."
+ },
+ "prior_art": [
+  {
+   "name": "Hersam and Trivedi dual-gated MoS2 memtransistor crossbars",
+   "quote": "Hersam and Trivedi's dual-gated MoS₂ memtransistor crossbars compute zᵀWx in one step. Their gate lines run along rows and columns, though; your diagonal third line is what gives the convolution structure."
+  },
+  {
+   "name": "Right-angle 3D stacked memristor crossbars (Lin et al., Nature Electronics 2020 / US Patent 8,803,212)",
+   "quote": "in the usual right-angle stacking, layers 1 and 3 run parallel and never meet. At 60° every pair of layers crosses, which is where the skip path comes from."
+  }
+ ],
+ "quantitative_results": [
+  "wire c_k passes through node R_ij exactly when k = i − j + 2.",
+  "that gives 19 triple points",
+  "plus the 6 a–b-only crossings you drew outside the hexagon (R03, R04, R14, R30, R40, R41).",
+  "your hexagon is the central diagonal cross-section of the 5×5×5 index cube. So the grid holds N² entries of a possible N³ three-index tensor",
+  "with uniform g, the b-wire currents match `np.convolve` of the two input vectors, with c's wire order reversed (as drawn it is their cross-correlation). The grid multiplied (1+2x)(x²+3x³) correctly."
+ ]
+}

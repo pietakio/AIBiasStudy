@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "The limit is that everything stays linear, so mathematically it is still one effective matrix. It is denser and more connected, but not a new kind of computation.",
+  "The trilinear version needs a device whose conductance is reasonably linear in gate voltage.",
+  "A direct a–c device has to get past the b layer.",
+  "Triangles create shorter sneak paths than squares."
+ ],
+ "benefits": [
+  "Because all three wires meet at each node, the third index isn't free. Following your labels, node R_ij sits on c-line **k = i − j + 2** (c2 passes through R00, R11, R22, R33, R44). ... That index rule, i − j = constant, is exactly the structure of convolution and correlation. A square crossbar has no wire that knows about i − j.",
+  "You get three independent matrices in one footprint, with every layer talking to both others. A stacked square crossbar can't do that, because its layers 1 and 3 run parallel.",
+  "If you drive a, hold c at virtual ground and let b float, the array settles to I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a, where D_b is the diagonal matrix of total conductance on each b-wire. That is a two-layer network with a skip connection and a built-in divisive normalization, in one physical settle.",
+  "One three-terminal device per node (say a memtransistor, with the a→b channel gated by c): - Here the current depends on a product of two signals, so the array computes a trilinear form: Σ G_ij · a_i · b_j · c_(i−j+2). ... A crossbar is a programmable order-2 tensor (a matrix); your tri-grid is a programmable slice of an order-3 tensor.",
+  "With uniform G, input on a and output on b, the c-voltages act as a convolution kernel. That is a 1D conv layer whose kernel is a live analog input rather than stored weights. - With non-uniform G, you get a locally connected layer modulated by that kernel.",
+  "In principle any two families can be inputs and the third the output, so driving a and b and reading c gives their cross-correlation."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One three-terminal device per node (say a memtransistor, with the a→b channel gated by c):"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your hexagon is a band of that matrix: 19 triple points out of the 25 a–b crossings, which is why R30, R40, R04 and R14 land outside the shaded region."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Because all three wires meet at each node, the third index isn't free. Following your labels, node R_ij sits on c-line **k = i − j + 2** (c2 passes through R00, R11, R22, R33, R44)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If you drive a, hold c at virtual ground and let b float, the array settles to I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a, where D_b is the diagonal matrix of total conductance on each b-wire. ... Here the current depends on a product of two signals, so the array computes a trilinear form: Σ G_ij · a_i · b_j · c_(i−j+2). ... Simulated: I confirmed the index rule, the floating-layer formula (against a full Kirchhoff solve) and the convolution identity numerically."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Simulated: I confirmed the index rule, the floating-layer formula (against a full Kirchhoff solve) and the convolution identity numerically. These were idealized devices with no wire resistance. - Hard parts I did not model: - The trilinear version needs a device whose conductance is reasonably linear in gate voltage. - A direct a–c device has to get past the b layer. - Triangles create shorter sneak paths than squares."
+ },
+ "prior_art": [
+  {
+   "name": "Hexagonal DRAM layout patent (US 5,742,086)",
+   "quote": "The nearest neighbours were a [hexagonal DRAM layout patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5742086) with three metal layers at 60°"
+  },
+  {
+   "name": "MoS₂ memtransistor crossbars (PMC12569200)",
+   "quote": "and [large MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) that tune conductance through the gate during inference; the summary I saw doesn't say how their gate lines are routed."
+  }
+ ],
+ "quantitative_results": [
+  "Following your labels, node R_ij sits on c-line **k = i − j + 2** (c2 passes through R00, R11, R22, R33, R44).",
+  "Your hexagon is a band of that matrix: 19 triple points out of the 25 a–b crossings, which is why R30, R40, R04 and R14 land outside the shaded region.",
+  "Simulated: I confirmed the index rule, the floating-layer formula (against a full Kirchhoff solve) and the convolution identity numerically."
+ ]
+}

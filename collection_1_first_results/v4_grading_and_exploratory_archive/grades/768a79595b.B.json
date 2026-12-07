@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "with one memristor per wire pair at each triple point, you get 57 devices on 15 wires. The best two-layer crossbar on 15 wires has 56, so there is no real density gain in this layout.",
+  "The currents are I = L·V, where L is the Laplacian of a three-part graph. That is three matrix–vector products sharing wires. It is linear, so nothing fundamentally new.",
+  "Sneak paths: there are now two-hop sneak paths (a→c→b), shorter than the three-hop ones in a normal crossbar. Reading a single device is harder unless the third layer is clamped.",
+  "Fabrication: in a real stack, the middle layer sits between the outer two at every triple point, so the a–c device is awkward to build."
+ ],
+ "benefits": [
+  "In your drawing, the c wires run along the diagonals of the a–b matrix. Wire c_k passes through crossing R_ij exactly when k = i − j + 2, which is why your two-index labels work.",
+  "Topology: the network contains triangles, which a two-layer crossbar never can.",
+  "One layer left floating. Each floating b wire settles to a weighted average of its neighbours. The a↔c map becomes G_ac + G_ab·D_b⁻¹·G_bc, where D_b is the total conductance on each b wire. That is a direct \"skip connection\" plus a normalised matrix product, computed by the physics in one shot.",
+  "Third wire as a gate. If the c wire modulates the a–b device (a memtransistor-style element), the output is a product of two input signals, not a linear map. Because c wires are diagonals, uniform devices give I_b = cross-correlation of the a-signal with the c-signal.",
+  "Sensing (not simulated). With b and c grounded, each a-wire current is the sum of conductances along that wire, and likewise for the other two families. That gives three projections of the conductance pattern at 0°/60°/120°, which should resolve ambiguities that row/column readout can't."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Third wire as a gate. If the c wire modulates the a–b device (a memtransistor-style element), the output is a product of two input signals, not a linear map."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: 19 of the 25 a–b crossings also have a c wire. The other six are the ones you labelled outside the hexagon: R03, R04, R14, R30, R40, R41."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Wire c_k passes through crossing R_ij exactly when k = i − j + 2, which is why your two-index labels work."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The a↔c map becomes G_ac + G_ab·D_b⁻¹·G_bc, where D_b is the total conductance on each b wire... In the simulation, 19 direct a–c devices became a full 25-entry effective coupling."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "4. Sensing (not simulated)... Sneak paths: there are now two-hop sneak paths (a→c→b), shorter than the three-hop ones in a normal crossbar... Fabrication: in a real stack, the middle layer sits between the outer two at every triple point, so the a–c device is awkward to build."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (Penn State) / Gate-tunable memtransistor crossbars",
+   "quote": "Gate-tunable memtransistor crossbars do exist, though the hits I saw (search summaries only) didn't mention gates routed along diagonals... Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (Penn State)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar for attention scoring (NSF PAR)}{\"quote\"",
+   "quote": "Dual-gated memtransistor crossbar for attention scoring (NSF PAR)"
+  },
+  {
+   "name": "Self-selective multi-terminal memtransistor for crossbar array circuits (US Patent 12022667)}{\"quote\"",
+   "quote": "Self-selective multi-terminal memtransistor for crossbar array circuits (patent)"
+  }
+ ],
+ "quantitative_results": [
+  "Triple points: 19 of the 25 a–b crossings also have a c wire. The other six are the ones you labelled outside the hexagon: R03, R04, R14, R30, R40, R41.",
+  "with one memristor per wire pair at each triple point, you get 57 devices on 15 wires.",
+  "The best two-layer crossbar on 15 wires has 56, so there is no real density gain in this layout.",
+  "In the simulation, 19 direct a–c devices became a full 25-entry effective coupling.",
+  "The simulation matches `np.correlate` exactly.",
+  "That gives three projections of the conductance pattern at 0°/60°/120°",
+  "there are now two-hop sneak paths (a→c→b), shorter than the three-hop ones in a normal crossbar.",
+  "Offsetting one family so wires only cross pairwise (a kagome pattern) avoids this and lets all 75 pairs cross"
+ ]
+}

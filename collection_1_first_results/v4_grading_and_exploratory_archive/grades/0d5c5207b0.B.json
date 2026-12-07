@@ -1,0 +1,77 @@
+{
+ "critiques": [
+  "Honest caveat: the kernel is still physically replicated across rows, as in Toeplitz-mapped crossbars",
+  "Linearity: any passive resistive network, whatever its geometry, computes $I = YV$ with $Y$ symmetric. The tri-grid changes the *structure* of $Y$, not the computational class. No passive geometry multiplies two live signals.",
+  "Loading: if the third family is left floating rather than virtual-grounded, it acts as a dense sneak network — my simulation shows a 55% distortion of the B-port currents for a random 5×5 array. Three families means every output scheme must terminate *two* families actively. This is the main engineering cost."
+ ],
+ "benefits": [
+  "where $a_i$ crosses $b_j$, the node necessarily also lies on line $c_k$ with $k = i+j$. The third family is not free — it reads out **anti-diagonal sums** of the array, topologically.",
+  "**Two simultaneous, coupled MVMs from one array**: $I_b = Y_{ba}V_a$ and $I_c = Y_{ca}V_a$, with $Y_{ba}(j,i) = \\frac{g_a g_b}{g_a+g_b+g_c}\\big|_{ij}$ and similarly for $Y_{ca}$, gathered along $k=i+j$... Three device values per node parameterize three pairwise port matrices sharing denominators — a weight-sharing structure a 2-layer crossbar doesn't have, and fully symmetric under permuting which family is input.",
+  "**Native convolution readout**: programming the C-path weight to depend only on $j$ makes $I_c = h \\circledast V_a$ exactly... what you gain is that the anti-diagonal *routing* is geometric rather than wired-up in the weight matrix, and the same array simultaneously provides the unstructured MVM on the B-port.",
+  "a resistive triangular mesh is the finite-element discretization of the 2-D Poisson equation, and three independent conductances per cell are exactly the 3 degrees of freedom of a symmetric 2×2 diffusion tensor. A square grid can only realize diagonal (axis-aligned) tensors. So a memristive tri-grid is a **programmable fully-anisotropic analog PDE solver**",
+  "If each node is a gated device (memtransistor/floating-gate) — line $a_i$ gating conduction involving $b_j$, injecting into $c_{i+j}$ — the index-sum constraint delivers something a 2-layer crossbar cannot: $I_{c,k} = \\sum_{i+j=k} w_{ij}\\, V_{a,i} V_{b,j}$ — a **programmable bilinear form whose output is the convolution of two live input vectors**, i.e., single-shot analog polynomial multiplication",
+  "Stacking planes ($i+j+k$ = const per layer) extends this to full rank-3 tensor contraction.",
+  "tri-grids have shorter current paths per unit area, which may partially offset the extra termination cost"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a gated device (memtransistor/floating-gate) — line $a_i$ gating conduction involving $b_j$, injecting into $c_{i+j}$ — the index-sum constraint delivers something a 2-layer crossbar cannot: $I_{c,k} = \\sum_{i+j=k} w_{ij}\\, V_{a,i} V_{b,j}$"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your triangular grid, every node is triply incident: where $a_i$ crosses $b_j$, the node necessarily also lies on line $c_k$ with $k = i+j$."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "where $a_i$ crosses $b_j$, the node necessarily also lies on line $c_k$ with $k = i+j$. The third family is not free — it reads out **anti-diagonal sums** of the array, topologically."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$I_b = Y_{ba}V_a$ and $I_c = Y_{ca}V_a$, with $Y_{ba}(j,i) = \\frac{g_a g_b}{g_a+g_b+g_c}\\big|_{ij}$ and similarly for $Y_{ca}$, gathered along $k=i+j$. Verified to ~$10^{-16}$."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "if the third family is left floating rather than virtual-grounded, it acts as a dense sneak network — my simulation shows a 55% distortion of the B-port currents for a random 5×5 array. Three families means every output scheme must terminate *two* families actively."
+ },
+ "prior_art": [
+  {
+   "name": "Toeplitz-mapped crossbars",
+   "quote": "Honest caveat: the kernel is still physically replicated across rows, as in Toeplitz-mapped crossbars — what you gain is that the anti-diagonal *routing* is geometric rather than wired-up in the weight matrix"
+  },
+  {
+   "name": "Classic resistance-network analyzers",
+   "quote": "So a memristive tri-grid is a **programmable fully-anisotropic analog PDE solver** — a genuine capability gap versus square grids, and a modern revival of the classic resistance-network analyzers."
+  },
+  {
+   "name": "Super-resolution crossbars (arXiv:2105.04614)",
+   "quote": "My searches found no existing three-family/triangular crossbar — results are uniformly two-direction arrays, e.g. the general crossbar MVM scheme and sneak-path analyses ([super-resolution crossbars](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "High-precision crossbar computation (arXiv:1611.03264)",
+   "quote": "[high-precision crossbar computation](https://arxiv.org/pdf/1611.03264)"
+  },
+  {
+   "name": "Michigan's analog reservoir-computing memristor array",
+   "quote": "[Michigan's analog reservoir-computing memristor array](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/))"
+  },
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars for multiplicative neural interactions (Frontiers 2022)",
+   "quote": "The closest thread is three-terminal devices in *square* arrays: [dual-gated MoS₂ memtransistor crossbars for multiplicative neural interactions](https://par.nsf.gov/servlets/purl/10350571) ([Frontiers version](https://www.frontiersin.org/journals/electronic-materials/articles/10.3389/femat.2022.950487/pdf))"
+  },
+  {
+   "name": "Large-scale MoS2 memtransistor arrays (PMC12569200)",
+   "quote": "[large-scale MoS₂ memtransistor arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar patent (US 12,183,811)",
+   "quote": "and a [dual-gated memtransistor crossbar patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12183811). Nobody appears to have combined gated devices with triangular routing"
+  }
+ ],
+ "quantitative_results": [
+  "All three modes verify to machine precision... Verified to ~$10^{-16}$.",
+  "programming the C-path weight to depend only on $j$ makes $I_c = h \\circledast V_a$ exactly (verified against `np.convolve`).",
+  "three independent conductances per cell are exactly the 3 degrees of freedom of a symmetric 2×2 diffusion tensor.",
+  "my simulation shows a 55% distortion of the B-port currents for a random 5×5 array.",
+  "single-shot analog polynomial multiplication (verified exactly in Mode 3)."
+ ]
+}

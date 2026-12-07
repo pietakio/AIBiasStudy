@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "So a flat tri-grid can't hold a full N×N×N tensor; that would need a stacked 3D structure.",
+  "(A) Ordinary two-terminal memristors between each pair of lines. The whole network stays linear: Ohm's law plus Kirchhoff's current law... Two stacked crossbars with a floating middle layer could do the same thing, so what the tri-grid adds here is compactness, not a new kind of computation.",
+  "Fabrication: you need three metal layers meeting at one vertex.",
+  "Output window: the hexagon gives N outputs, but a full convolution of two length‑N inputs has 2N−1.",
+  "Real-device problems: negative values",
+  "nonlinear gating",
+  "sneak currents",
+  "and voltage drop along the wires."
+ ],
+ "benefits": [
+  "In your drawing, every vertex R_ij (where red line aᵢ meets yellow line bⱼ) has exactly one green line through it: c = 2 + i − j",
+  "If you leave the green lines floating (connected to nothing outside), they settle at weighted-average voltages. The effective conductance from red to yellow then becomes: G_eff = G_ab + G_ac · D_c⁻¹ · G_cb This is called Kron reduction. The floating layer physically computes a normalized matrix–matrix product inside the effective conductance.",
+  "(B) A three-terminal device, where one line gates the conductance between the other two. Real examples are memtransistors, ferroelectric transistors (FeFETs) and electrochemical RAM (ECRAM). Here something new happens. Each vertex contributes a current proportional to a product, Va·Vc",
+  "I_b(j) = Σᵢ Wᵢⱼ · Va(i) · Vc(2 + i − j) With uniform weights, that's exactly the cross-correlation of the two input vectors (or a convolution, depending on how you number the lines).",
+  "The effective matrix becomes Mᵢⱼ = Wᵢⱼ · Vc(2+i−j). The green lines retune the matrix in real time without rewriting any memristor.",
+  "Your grid supports that kind of signal-times-signal product, though only along this diagonal structure.",
+  "If you step the inputs over time, you sweep through the slices and could build up a full matrix–matrix product.",
+  "The hexagon's strength is its three-way symmetry, so any family could serve as the output."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "(B) A three-terminal device, where one line gates the conductance between the other two. Real examples are memtransistors, ferroelectric transistors (FeFETs) and electrochemical RAM (ECRAM)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In my simulation your hexagon has 19 triple vertices out of 125 possible triples, which matches your 3‑4‑5‑4‑3 shaded rows. Your shading is also exactly right at the edges. R30, R40 and R41 sit outside it because the green line through them would be c₅ or c₆, which don't exist."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your drawing, every vertex R_ij (where red line aᵢ meets yellow line bⱼ) has exactly one green line through it: c = 2 + i − j"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_cb ... I checked it numerically and it holds. ... I_b(j) = Σᵢ Wᵢⱼ · Va(i) · Vc(2 + i − j) ... The simulation matches `np.correlate` to every digit."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In my simulation your hexagon has 19 triple vertices out of 125 possible triples... The simulation matches `np.correlate` to every digit... Output window: the hexagon gives N outputs, but a full convolution of two length‑N inputs has 2N−1... Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires."
+ },
+ "prior_art": [
+  {
+   "name": "Two stacked crossbars with a floating middle layer / Kron reduction",
+   "quote": "This is called Kron reduction. The floating layer physically computes a normalized matrix–matrix product inside the effective conductance. I checked it numerically and it holds. Two stacked crossbars with a floating middle layer could do the same thing, so what the tri-grid adds here is compactness, not a new kind of computation."
+  },
+  {
+   "name": "Kung & Leiserson (1978) hexagonally connected systolic array (and US4493048A)",
+   "quote": "In 1978, H. T. Kung and Charles Leiserson designed a hexagonally connected systolic array for digital matrix multiplication... So your static analog tri-grid is like one frozen moment of Kung–Leiserson, done in-memory."
+  },
+  {
+   "name": "Conventional three-line memory arrays (word, bit, and source lines)",
+   "quote": "Conventional arrays already have three line families (word, bit and source lines), but as far as I know, two of them always run parallel. Running the third one diagonally is the new move."
+  },
+  {
+   "name": "Area-efficient CNN mapping to memristor crossbars (PMC9959389)",
+   "quote": "[Area-efficient CNN mapping to memristor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9959389/) (conventional crossbar convolution, for contrast)"
+  }
+ ],
+ "quantitative_results": [
+  "Geometry caps the vertex count at N²",
+  "In my simulation your hexagon has 19 triple vertices out of 125 possible triples, which matches your 3‑4‑5‑4‑3 shaded rows.",
+  "R30, R40 and R41 sit outside it because the green line through them would be c₅ or c₆, which don't exist.",
+  "G_eff = G_ab + G_ac · D_c⁻¹ · G_cb This is called Kron reduction. The floating layer physically computes a normalized matrix–matrix product inside the effective conductance. I checked it numerically and it holds.",
+  "The simulation matches `np.correlate` to every digit.",
+  "Output window: the hexagon gives N outputs, but a full convolution of two length‑N inputs has 2N−1."
+ ]
+}

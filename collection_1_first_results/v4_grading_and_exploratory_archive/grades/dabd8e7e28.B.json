@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors between pairs of wires, the tri-grid is still a linear network and computes nothing a wider two-layer crossbar cannot.",
+  "A triple point is fixed by two indices, not three. The array holds on the order of N² triple points, so it cannot store a general N×N×N tensor; it can only reach entries on the \"plane\" k = i − j + const.",
+  "Shorter parasitic paths: With a floating layer, the shortest sneak path is two devices in series (a→c→b alongside a→b), versus three in a two-layer array.",
+  "The a–c device: In a vertical stack, a–b and b–c devices come naturally (this is the known stacked crossbar with a shared middle electrode). The a–c device has to pass the b-layer, which is the non-standard fabrication step.",
+  "Registration: Three wire families must meet at common points, which needs overlay alignment that a two-layer crossbar does not.",
+  "Multiplier quality: Case 2 rests on how linear the gate modulation is. Real devices have threshold offsets and a limited bilinear range.",
+  "a single shared memristive element contacting all three wires... The second is equivalent to Case 1 in the linear regime, but its three conductances are not independently programmable."
+ ],
+ "benefits": [
+  "Drive a; b and c at virtual ground | I_b = −G_abᵀ V_a and I_c = −G_acᵀ V_a simultaneously | Equivalent to one N×2N crossbar. Any family can serve as the input.",
+  "Drive a; c at virtual ground; b floating | I_c = −(G_ac + G_ab D_b⁻¹ G_bc)ᵀ V_a, with D_b the total conductance on each b-wire | A normalized matrix product plus a direct \"skip\" term, in one settling step.",
+  "Inject currents into b and c; a grounded | Voltages solve a symmetric positive-definite system built from G_bc with diagonal loading | A passive linear solve without op-amp feedback, but only for a restricted class of matrices.",
+  "Device density per wire: If every pairwise crossing is populated, M wires address M²/3 devices instead of M²/4, about 33% more.",
+  "Odd cycles: A two-layer crossbar is a bipartite coupling graph; the tri-grid contains triangles. For Ising-machine or Boltzmann-machine uses, this permits frustrated couplings and a three-group ring (a–b, b–c, c–a) that a bipartite array cannot represent.",
+  "With a gated three-terminal device at each triple point, the triangular geometry makes the array a native convolution/correlation engine",
+  "Weighted form: In general the array applies the matrix W ∘ Toeplitz(y) to x. The kernel y arrives as a live voltage vector, and the stored weights W modulate it position by position.",
+  "This is also polynomial multiplication, and it follows directly from the i − j = k constraint."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Assume a channel between a and b whose conductance is set by a stored weight w_ij and multiplied by the gate voltage on c (a memtransistor or a transistor in its triode region, idealized)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "This gives 19 triple points inside the hexagon and 6 a–b crossings outside it with no c-wire (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "R_ij sits on wire a_i and wire b_j, and the c-wires run along constant i − j, so c_k passes through R_ij only when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = −(G_ac + G_ab D_b⁻¹ G_bc)ᵀ V_a, with D_b the total conductance on each b-wire ... I_a,i = Σ_j w_ij x_j y_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the formulas below numerically for your 5+5+5 layout ... The a–c device has to pass the b-layer, which is the non-standard fabrication step. ... Real devices have threshold offsets and a limited bilinear range."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked 3D memristor crossbars (Adam et al., IEEE TED 2017; Lin et al., Nature Electronics 2020) ",
+   "quote": "Stacked crossbars: Three-dimensional memristor arrays with shared electrodes have been demonstrated (I recall Adam et al., IEEE TED 2017, and Lin et al., Nature Electronics 2020; I did not re-check these citations)."
+  },
+  {
+   "name": "Hersam group dual-gated MoS2 memtransistor crossbar (US Patent 12183811) ",
+   "quote": "Gated crossbars: The Hersam group's dual-gated MoS2 memtransistor crossbar, and a follow-up on \"higher-order neural processing with input-adaptive dynamic weights,\" use gate lines to modulate weights multiplicatively."
+  },
+  {
+   "name": "Higher-order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars",
+   "quote": "Higher-order neural processing with input-adaptive dynamic weights on MoS2 memtransistor crossbars"
+  },
+  {
+   "name": "Three-terminal resistive memory crosspoint arrays (US Patent 11133063) ",
+   "quote": "Three-terminal crosspoint arrays: At least one patent covers half-select programming in such arrays. ... Suppressing undesired programming at half-selected devices in a crosspoint array of 3-terminal resistive memory (US 11133063)"
+  }
+ ],
+ "quantitative_results": [
+  "19 triple points inside the hexagon",
+  "6 a–b crossings outside it with no c-wire (R03, R04, R14, R30, R40, R41).",
+  "M wires address M²/3 devices instead of M²/4, about 33% more.",
+  "For your sketch that is 75 devices",
+  "or 57 if only the hexagon is used.",
+  "the shortest sneak path is two devices in series (a→c→b alongside a→b), versus three in a two-layer array.",
+  "I checked the formulas below numerically for your 5+5+5 layout"
+ ]
+}

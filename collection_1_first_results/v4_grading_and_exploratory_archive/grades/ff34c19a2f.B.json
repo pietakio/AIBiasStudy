@@ -1,0 +1,67 @@
+{
+ "critiques": [
+  "with purely passive linear resistors/memristors, superposition rules. Currents are linear in applied voltages, so no passive wiring geometry — square, triangular, kagome — can compute anything beyond a linear map $y = Wx$.",
+  "Also, a planar tri-grid has only $N^2$ junctions, so it can't hold a full rank-3 tensor $T_{ijk}$ (that needs $N^3$ elements, i.e., a 3D stack).",
+  "(Your sketch shows 5 green lines on a 5×5 grid; a complete third family would have 9, the corner ones touching only 1–4 junctions each.)",
+  "Kirchhoff, 1 kΩ junctions / 0.5 Ω wire:      err ≈ 15–19%  (IR drop — too aggressive)"
+ ],
+ "benefits": [
+  "lines $a_i$, $b_j$, $c_k$ all pass through a **common point if and only if $i + j = k$** (up to an offset)... Now compare with the definition of convolution/correlation: $y_j = \\sum_i x_i\\, h_{i+j}$ — output $j$ couples input $i$ to kernel tap $i+j$. **Identical index structure.**",
+  "**Dual-input accumulate:** drive $V_a$ and $V_c$, read $I_b$: you get $y = A x_1 + B x_2$ in one shot — two matrix products summed for free by Kirchhoff's current law (residual connections, complex arithmetic via real/imag pairs).",
+  "**Role rotation:** the three families are symmetric, so one array serves three maps. I verified numerically: drive $b$, read $a$, and you get exactly $W^T\\delta$ — the backprop pass. Forward on one face, backward on another, and the third rail free for the weight *update*.",
+  "**Select/program lines:** the third rail solves the crossbar's classic plague — sneak paths and selective programming — natively, without adding a transistor per cell.",
+  "Put a **three-terminal element** at each junction — channel between $a$ and $b$, gate driven by the $c$-line (these exist: MoS₂ *memtransistors*... The convolution kernel becomes a live signal... Your tri-grid changes the kernel by applying $2N-1$ voltages: nanoseconds, infinitely repeatable.",
+  "**You can multiply two *dynamic* vectors.** Drive $a$ with signal $x$ and $c$ with signal $h$ and you compute their correlation on the fly — matched filtering, adaptive equalization, and an attention-flavored operation (products of two *activations*, which static-weight crossbars fundamentally can't do).",
+  "If you instead treat the tri-grid as a plain resistive *mesh* (all three wires coupled at nodes), you inherit a known gem: the discrete Laplacian on a triangular lattice is **isotropic to higher order** than on a square grid... so a triangular analog PDE solver smooths equally in all directions where a square one secretly prefers its axes."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **three-terminal element** at each junction — channel between $a$ and $b$, gate driven by the $c$-line (these exist: MoS₂ *memtransistors*"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "So every junction is a *triple* junction, indexed by $(i,j)$, threaded by c-line $k = i+j$... (Your sketch shows 5 green lines on a 5×5 grid; a complete third family would have 9, the corner ones touching only 1–4 junctions each.)"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a **common point if and only if $i + j = k$** (up to an offset). So every junction is a *triple* junction, indexed by $(i,j)$, threaded by c-line $k = i+j$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{b,j} = \\sum_i x_i \\, g_0\\, \\sigma(V_{c,\\,i+j}) \\implies \\boxed{y = h \\star x}$$ ... I verified this end-to-end — not just the ideal sums, but a full nodal (Kirchhoff) solve of the physical circuit with wire resistance, source resistance, and sense resistance (2,048 circuit nodes, $N=32$)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "ideal grid vs numpy correlate:               max rel err ≈ 1e-16  (exact) / Kirchhoff, 1 kΩ junctions / 0.5 Ω wire:      err ≈ 15–19%  (IR drop — too aggressive) / Kirchhoff, 5 kΩ junctions / 0.2 Ω wire:      err ≈ 1.4–1.8%  ✓"
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale MoS2 memtransistor crossbars (Nature Communications 2025 / PSU) ",
+   "quote": "a [2025 Nature Communications paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) demonstrated 2,048-device crossbars and even used gates during inference — but with conventional geometry, not your triangular one"
+  },
+  {
+   "name": "Mead-era silicon retina / Hexagonal analog Gaussian convolution networks (Kobayashi et al.)",
+   "quote": "Analog resistive grids solve Poisson-type equations (the Mead-era silicon-retina lineage — e.g., [hexagonal analog Gaussian convolution networks](https://kobaweb.ei.st.gunma-u.ac.jp/news/pdf/0216koba.pdf) and [hexagonal resistive retina models](https://rd.springer.com/chapter/10.1007/978-3-0348-8619-2_16)), so a triangular analog PDE solver smooths equally in all directions"
+  },
+  {
+   "name": "Hexagonal resistive retina models (Springer) ",
+   "quote": "[hexagonal resistive retina models](https://rd.springer.com/chapter/10.1007/978-3-0348-8619-2_16) ... The closest things are hexagonal resistive meshes from the 90s, which are diffusion networks, not programmable correlators."
+  },
+  {
+   "name": "Dual-gated memtransistor array patent (US Patent 12,183,811) ",
+   "quote": "The ingredients exist separately — [three-terminal memtransistor crossbars](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), a [dual-gated memtransistor array patent](https://patents.justia.com/patent/12183811), [crossbar convolution circuits](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675) — but I found **nothing combining them into your in-plane triangular geometry**"
+  },
+  {
+   "name": "Crossbar convolution circuits patent (US Patent 12,443,675) ",
+   "quote": "[crossbar convolution circuits](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675) — but I found **nothing combining them into your in-plane triangular geometry**"
+  }
+ ],
+ "quantitative_results": [
+  "(Your sketch shows 5 green lines on a 5×5 grid; a complete third family would have 9, the corner ones touching only 1–4 junctions each.)",
+  "I verified numerically: drive $b$, read $a$, and you get exactly $W^T\\delta$ — the backprop pass.",
+  "a full nodal (Kirchhoff) solve of the physical circuit with wire resistance, source resistance, and sense resistance (2,048 circuit nodes, $N=32$).",
+  "ideal grid vs numpy correlate:               max rel err ≈ 1e-16  (exact)",
+  "Kirchhoff, 1 kΩ junctions / 0.5 Ω wire:      err ≈ 15–19%  (IR drop — too aggressive)",
+  "Kirchhoff, 5 kΩ junctions / 0.2 Ω wire:      err ≈ 1.4–1.8%  ✓"
+ ]
+}

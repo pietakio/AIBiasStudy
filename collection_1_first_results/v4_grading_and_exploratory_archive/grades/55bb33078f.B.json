@@ -1,0 +1,51 @@
+{
+ "critiques": [
+  "the a–c sneak devices carry current *source-to-source*, so they waste power (~20 units in my run)"
+ ],
+ "benefits": [
+  "Drive the a-wires with x, the c-wires with z, hold b at virtual ground and read currents: $$I_{b} = G_{ab}^{\\mathsf T}\\,x + G_{bc}\\,z$$ That's **y = Ax + Bz in a single analog step**"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "and the c-wire literally threads through all the \"tap j\" devices, giving you a physical wire to program or gate each tap!"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "three wire families instead of two — the **Va** lines coming down from the top, the **Vb** lines running horizontally (yellow), and the **Vc** lines rising from the bottom-left (green/pink highlights), with resistors R_ij at the lattice nodes of the shaded rhombus. And the geometry is doing something sneaky-beautiful: in a triangular grid, line *a_i*, line *c_j*, and the horizontal line *b_k* all pass through the *same node* exactly when **i + j = k** (up to a constant)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in a triangular grid, line *a_i*, line *c_j*, and the horizontal line *b_k* all pass through the *same node* exactly when **i + j = k** (up to a constant)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b = G_{bc}\\,D^{-1}\\,G_{ac}^{\\mathsf T}\\,x, \\qquad D_k = \\textstyle\\sum_i G^{ac}_{ik} + \\sum_j G^{bc}_{jk}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Here's what the math says — I verified each claim numerically (`tri_grid_sim.py`, figure in `tri_grid_modes.png`)."
+ },
+ "prior_art": [
+  {
+   "name": "Analog matrix computing tutorial (Sun & Ielmini, 2022) — arXiv:2205.05853",
+   "quote": "standard two-family crossbars dominate everything I found — e.g. the [analog matrix computing tutorial by Sun & Ielmini](https://arxiv.org/pdf/2205.05853)"
+  },
+  {
+   "name": "Super-resolution memristor crossbars (James & Chua, 2021) — arXiv:2105.04614",
+   "quote": "and [super-resolution crossbars (James & Chua)](https://arxiv.org/pdf/2105.04614)."
+  },
+  {
+   "name": "One-step linear-system solvers with feedback memristor circuits (Sun et al., PNAS 2019) — PMC6410822",
+   "quote": "One-shot matrix *math* beyond MVM exists via feedback circuits ([linear-system solvers, PNAS 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6410822))"
+  },
+  {
+   "name": "Neuromorphic computing roadmap (2024) — arXiv:2407.02353 (matrix-matrix-vector scheme using conductance compensation) ",
+   "quote": "and the [neuromorphic roadmap](https://arxiv.org/pdf/2407.02353) mentions a matrix-matrix-vector scheme using conductance compensation — but I found **nothing on a triangular three-family lattice**, and nothing doing the product via a passive floating layer."
+  }
+ ],
+ "quantitative_results": [
+  "the a–c sneak devices carry current *source-to-source*, so they waste power (~20 units in my run) but **don't corrupt the output at all** as long as b is virtually grounded.",
+  "Simulation matched the closed form to 2×10⁻¹⁶.",
+  "Verified against `np.convolve` to machine zero."
+ ]
+}

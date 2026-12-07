@@ -1,0 +1,66 @@
+{
+ "critiques": [
+  "Any network of passive linear resistors — whatever the topology — computes a *linear* map: **I** = Y**V**, with Y the symmetric admittance matrix. So the tri-grid can't give us products of two *input signals* (no bilinear V_a·V_c terms) the way a true rank-3 tensor contraction would; superposition forbids it.",
+  "The D_b⁻¹ loading means you get *normalized* products, not arbitrary ones, unless you add ballast devices per b-line (fixable, but real).",
+  "More wire crossings per unit area → parasitics and IR drop bite harder;",
+  "the floating layer amplifies sensitivity to variation (it's in a matrix inverse)."
+ ],
+ "benefits": [
+  "choose the mode: **drive a, read c at virtual ground, and let the b-lines float.** KCL at each floating b-node forces it to settle at the conductance-weighted average of its neighbors — the network physically solves for the interior layer. The effective a→c map is the Schur complement: $$M = G_{ca} + G_{cb}\\,D_b^{-1}\\,G_{ba}, \\qquad D_b = \\text{diag(total conductance on each b-line)}$$ That's a **product of two independently programmable matrices**, computed passively, in one settling time, with no ADC/DAC stage between them.",
+  "So if you program each a–b device to a value determined by *which c-line passes through it*, the coupling matrix is automatically **Hankel**: g[i,j] = h[i+j], and the readout is a correlation/convolution of the input with kernel h (Demo 2: exact match with `np.convolve`). The practical gem: **one c-wire = one kernel tap.** ... weight sharing is *enforced by the wiring* — pulse a single c-line and you update that tap in every copy simultaneously, broadcast-style.",
+  "**Three-phase encoding.** ... Balanced triples with V_a+V_b+V_c = 0 form a 2D representation space: drive the grid with three-phase signals and you can encode **complex numbers** natively (120° = multiplication by e^(2πi/3)). Complex-valued MVM — for Fourier-domain work — normally costs 2–4 real crossbars; the tri-grid's symmetry group is the natural home for it.",
+  "**PDE solving.** A resistive triangular mesh is literally a finite-element discretization of ∇·(σ∇φ) = 0 — and triangular meshes are the FEM gold standard because they're more isotropic than square grids (6 neighbor directions vs 4). Programmable memristors = programmable σ(x): an analog Darcy-flow/electrostatics solver.",
+  "**Selection and programming.** The third family can serve as select lines: 2-layer crossbars fight the half-select problem with V/2 schemes; a third terminal per junction gives finer-grained addressing. And requiring *three-line coincidence* to program a device is exactly the structure of **three-factor learning rules** (pre-synaptic × post-synaptic × neuromodulator) from neuroscience — the b-family as modulator layer.",
+  "**Odd cycles.** Bipartite crossbars have only even loops; your tripartite grid has triangles. With memristive (state-dependent) elements, circulating currents around triangle motifs give coupled plasticity that bipartite arrays structurally cannot express."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Any network of passive linear resistors — whatever the topology — computes a *linear* map: **I** = Y**V**, with Y the symmetric admittance matrix. ... Still linear in inputs — for signal-times-signal you'd need the memristor nonlinearity itself, used deliberately."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "you have three families of wires instead of two — the **a-lines** (pink, driven by Va0–Va4), the **b-lines** (yellow, horizontal, with currents I_b0–I_b4 read out at Vb0–Vb4), and the **c-lines** (green, Vc0–Vc4) — arranged so they cross in a triangular lattice, with resistors R₀₀–R₄₄ at the junctions. A tripartite crossbar instead of a bipartite one."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "In a true tri-grid, three lines a_i, b_j, c_k pass through a common point only when **i + j + k = const** — the same zero-sum condition as cube coordinates on a hex lattice. That means the c-line through any a–b junction is indexed by i + j. So if you program each a–b device to a value determined by *which c-line passes through it*, the coupling matrix is automatically **Hankel**: g[i,j] = h[i+j]"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The effective a→c map is the Schur complement: $$M = G_{ca} + G_{cb}\\,D_b^{-1}\\,G_{ba}, \\qquad D_b = \\text{diag(total conductance on each b-line)}$$ ... The full brute-force KCL solve of your 15-node tri-grid exactly matches the Schur-complement formula, and M_eff comes out non-symmetric"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The D_b⁻¹ loading means you get *normalized* products, not arbitrary ones, unless you add ballast devices per b-line (fixable, but real). More wire crossings per unit area → parasitics and IR drop bite harder; the floating layer amplifies sensitivity to variation (it's in a matrix inverse)."
+ },
+ "prior_art": [
+  {
+   "name": "1T1R crossbar patents (US Patent 11,579,677, \"Memristor crossbar array\")",
+   "quote": "I searched for prior work: results were all standard two-family crossbars and the usual sneak-path mitigation ([1T1R patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11579677), [super-resolution crossbars](https://ar5iv.labs.arxiv.org/html/2105.04614))"
+  },
+  {
+   "name": "Super-resolution memristor crossbars (arXiv:2105.04614, \"Super-resolution memristor crossbar arrays\")",
+   "quote": "results were all standard two-family crossbars and the usual sneak-path mitigation ([1T1R patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11579677), [super-resolution crossbars](https://ar5iv.labs.arxiv.org/html/2105.04614))"
+  },
+  {
+   "name": "Matrix-matrix multiplication via reshaping into repeated vector ops (US Patent 10,410,716, \"Memristor crossbar array for matrix multiplication\")",
+   "quote": "and matrix–matrix products done by [reshaping into repeated vector ops](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716) or [block partitioning](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11132423) — nothing on a concurrent three-family planar grid or a floating-layer Schur-complement mode."
+  },
+  {
+   "name": "Matrix-matrix multiplication via block partitioning (US Patent 11,132,423, \"Performing matrix multiplication in a crossbar array\")",
+   "quote": "and matrix–matrix products done by [reshaping into repeated vector ops](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716) or [block partitioning](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11132423) — nothing on a concurrent three-family planar grid or a floating-layer Schur-complement mode."
+  },
+  {
+   "name": "Sun & Ielmini feedback crossbars for one-shot matrix inversion",
+   "quote": "Closest known cousins from my training: Sun & Ielmini's feedback crossbars for one-shot matrix *inversion*, and 3D stacked crossbars (which are layered bipartite, not concurrent-tripartite)."
+  },
+  {
+   "name": "3D stacked crossbars",
+   "quote": "Closest known cousins from my training: Sun & Ielmini's feedback crossbars for one-shot matrix *inversion*, and 3D stacked crossbars (which are layered bipartite, not concurrent-tripartite)."
+  }
+ ],
+ "quantitative_results": [
+  "Both claims check out to machine precision — plot saved as `trigrid_verification.png`. The full brute-force KCL solve of your 15-node tri-grid exactly matches the Schur-complement formula, and M_eff comes out non-symmetric",
+  "the coupling matrix is automatically **Hankel**: g[i,j] = h[i+j], and the readout is a correlation/convolution of the input with kernel h (Demo 2: exact match with `np.convolve`)."
+ ]
+}

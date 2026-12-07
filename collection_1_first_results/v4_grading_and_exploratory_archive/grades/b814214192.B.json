@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "If the nodes are ordinary two-terminal memristors, the tri-grid computes nothing a normal crossbar can't, which is less than you were hoping for.",
+  "Three line families does **not** give you a 3D tensor (5×5×5 = 125 cells). You get a flat 2D slice of that cube, the plane where i − j − k is constant.",
+  "**How accurate the multiplication is.** Triode current is really (V_g − V_T)·V_ds − V_ds²/2. The V_ds² term spoils the clean product unless y stays small or you use differential pairs.",
+  "**Uneven line loading.** c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line.",
+  "**Fabrication.** Three lines meeting at one point need three metal layers plus vias in each cell. The cell gets bigger and the shaded corners of the hexagon are wasted area.",
+  "**Device variation.** Spread in V_T between devices acts directly as a stored error term."
+ ],
+ "benefits": [
+  "So the **third family of lines collects the diagonals of the ordinary a×b crossbar.**",
+  "One modest benefit: you can drive any two families and read the third, so there are three read directions instead of the usual forward and transpose.",
+  "Put a transistor-like device at each node: - gate on a_i, - drain on b_j, - source on c_k, held at virtual ground. In its linear (triode) region, such a device passes a current I ≈ w_ij · x_i · y_j, the product of the two input voltages times a stored weight.",
+  "With all weights equal to 1, **the c-line currents equal the cross-correlation of the two input vectors at lags −2…+2.** ... **Both operands are live signals.** A normal memristor crossbar multiplies a live vector by *stored* weights. Products of two live signals, such as the attention step in transformers or matched filtering against a changing template, are a known weak spot because the array has to be rewritten. Here x and y are both just voltages.",
+  "**Programmable weights give windowed or weighted correlation.** If the stored weight is a threshold shift, as in a ferroelectric FET (FeFET) or memtransistor, then I ∝ (x_i − θ_ij)·y_j. The output becomes the correlation minus a stored matrix applied to y."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a transistor-like device at each node: - gate on a_i, - drain on b_j, - source on c_k, held at virtual ground. ... If the stored weight is a threshold shift, as in a ferroelectric FET (FeFET) or memtransistor, then I ∝ (x_i − θ_ij)·y_j."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "This explains your hexagon: 5 c-lines cover only the middle 5 of the 9 diagonals. That leaves 19 triple nodes out of the 25 crossings, and R30, R40, R03 and R04 sit outside the shaded region."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "c-line k passes through exactly the nodes where i − j = k − 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each c-line then sums its own diagonal: $$I_{c_k} = \\sum_{i-j=k-2} w_{ij}\\,x_i\\,y_j$$ With all weights equal to 1, **the c-line currents equal the cross-correlation of the two input vectors at lags −2…+2.** The simulation matches `np.correlate` to every printed digit."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I drove the a and b lines and held the c lines at 0 V while reading their currents. The output obeys superposition exactly (error about 4×10⁻¹⁶). ... Triode current is really (V_g − V_T)·V_ds − V_ds²/2. The V_ds² term spoils the clean product unless y stays small or you use differential pairs. ... c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line."
+ },
+ "prior_art": [
+  {
+   "name": "Hexagonal systolic arrays (Kung & Leiserson, 1978)",
+   "quote": "**Hexagonal systolic arrays** (Kung & Leiserson, about 1978; this is from my memory, not from the search) use three data streams at 120° to multiply banded matrices. Each cell does c += a·b. Your drawing looks like a static, analog version of that geometry, which is a good sign it's a natural structure."
+  },
+  {
+   "name": "HPE patents on diagonal control lines in 1T1R crossbars (US 10410716 / US 10497440)",
+   "quote": "**Diagonal lines in 1T1R crossbars:** an HPE patent describes [diagonal control lines coupled to all junctions on a diagonal](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716) ([related](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497440)). Your geometry is close to existing one-transistor-one-memristor (1T1R) arrays, which already have three line families (word, bit and source lines). The new step would be running one of them diagonally and using it as the summed output."
+  },
+  {
+   "name": "Crossbar convolution via input unrolling and frequency-encoded convolution",
+   "quote": "I found no hexagonal or triangular memristor array in a quick search. Crossbar convolution is usually done by unrolling the input instead ([Springer review](https://link.springer.com/article/10.1007/s10462-024-10787-2), [frequency-encoded convolution](https://arxiv.org/pdf/1904.12008))."
+  }
+ ],
+ "quantitative_results": [
+  "5 c-lines cover only the middle 5 of the 9 diagonals. That leaves 19 triple nodes out of the 25 crossings",
+  "Three line families does **not** give you a 3D tensor (5×5×5 = 125 cells).",
+  "The output obeys superposition exactly (error about 4×10⁻¹⁶).",
+  "With all weights equal to 1, **the c-line currents equal the cross-correlation of the two input vectors at lags −2…+2.** The simulation matches `np.correlate` to every printed digit.",
+  "For the full correlation (all 9 lags), use 2N−1 c-lines.",
+  "c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line."
+ ]
+}

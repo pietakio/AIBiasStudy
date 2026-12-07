@@ -1,0 +1,67 @@
+{
+ "critiques": [
+  "only 19 of the 25 a–b crossings have a c wire through them. R03, R04, R14, R30, R40 and R41 are plain two-wire crossings; covering all 25 would take 9 c wires (2n − 1).",
+  "Fusion is the least novel: a 10×5 rectangular crossbar does the same job.",
+  "It only works for the diagonally dominant matrices a resistor network can represent.",
+  "Triangle constraint: at every triple point the three device voltages sum to zero. So you can't program the three memristors fully independently in one pulse",
+  "every device has a two-device bypass at its own vertex. Sneak paths are shorter than in a square crossbar (two devices instead of three).",
+  "As long as the devices are linear and every wire is driven, it is still one big linear map."
+ ],
+ "benefits": [
+  "Fan-out | Drive A; B and C at virtual ground | Two matrix-vector products at once: G_abᵀ·V_a and G_acᵀ·V_a",
+  "Fusion | Drive A and B; read C | G_acᵀ·V_a + G_bcᵀ·V_b in one shot",
+  "Hidden layer | Drive A; read C; float B | (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a",
+  "Passive solve | Drive A; float B and C | Voltages settle to the solution of a linear system",
+  "Because k = i − j + 2, each c wire collects exactly one diagonal of the a–b matrix.",
+  "But suppose each vertex held one three-terminal multiplying element (a memtransistor, say: gate on a, source on b, drain on c). Then: I_c[k] = Σ w_ij · a_i · b_j over all vertices with i − j = k − 2 That is the weighted cross-correlation of the two input vectors, at lags −2 to +2, in one step. Flip the numbering on one family and it becomes convolution, or polynomial multiplication.",
+  "Odd cycles: triangles permit frustration, so as a coupling network for Ising or oscillator machines it maps naturally onto three-state problems such as 3-colouring."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But suppose each vertex held one three-terminal multiplying element (a memtransistor, say: gate on a, source on b, drain on c)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Each vertex R_ij sits on wire a_i, wire b_j, and a c wire with index k = i − j + 2. I assumed three ordinary two-terminal memristors at each triple point (a–b, b–c, c–a). Triple points: only 19 of the 25 a–b crossings have a c wire through them. R03, R04, R14, R30, R40 and R41 are plain two-wire crossings"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Each vertex R_ij sits on wire a_i, wire b_j, and a c wire with index k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Hidden layer | Drive A; read C; float B | (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a ... I_c[k] = Σ w_ij · a_i · b_j over all vertices with i − j = k − 2 ... I simulated your exact 5+5+5 layout to check each claim, and all of them held up numerically."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "at every triple point the three device voltages sum to zero. So you can't program the three memristors fully independently in one pulse, and every device has a two-device bypass at its own vertex. Sneak paths are shorter than in a square crossbar (two devices instead of three). ... This one is speculation; I haven't tested it."
+ },
+ "prior_art": [
+  {
+   "name": "Adam et al. 2017 (3D stacked memristor crossbar)",
+   "quote": "Square stacks with shared middle electrodes: [Adam et al. 2017](https://web.ece.ucsb.edu/~strukov/papers/2017/3dmemristor2017.pdf)"
+  },
+  {
+   "name": "CrossStack",
+   "quote": "[CrossStack](https://deepai.org/publication/crossstack-a-3-d-reconfigurable-rram-crossbar-inference-engine), which has a \"deep-net mode\" that sounds close to the floating-layer idea."
+  },
+  {
+   "name": "MoS2 memtransistor crossbars",
+   "quote": "Three-terminal device arrays: [MoS2 memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/), now at 2048 devices, which could be the multiplying element."
+  },
+  {
+   "name": "Ising or oscillator machines",
+   "quote": "as a coupling network for Ising or oscillator machines it maps naturally onto three-state problems such as 3-colouring."
+  }
+ ],
+ "quantitative_results": [
+  "I simulated your exact 5+5+5 layout to check each claim, and all of them held up numerically.",
+  "only 19 of the 25 a–b crossings have a c wire through them. R03, R04, R14, R30, R40 and R41 are plain two-wire crossings",
+  "covering all 25 would take 9 c wires (2n − 1).",
+  "that gives 57 memristors on 15 wires, versus 25 on 10 for a 5×5 crossbar.",
+  "a 10×5 rectangular crossbar does the same job.",
+  "In my run the direct a→c matrix had 19 nonzeros and the effective one had all 25",
+  "That is the weighted cross-correlation of the two input vectors, at lags −2 to +2, in one step. ... I checked it against np.correlate and it matches.",
+  "Sneak paths are shorter than in a square crossbar (two devices instead of three)."
+ ]
+}

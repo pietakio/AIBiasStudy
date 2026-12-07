@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "Superposition is a wall: with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes.",
+  "**Sneak paths** get worse, not better — the a↔c couplings are themselves a sneak network for a↔b.",
+  "**Programming**: writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme.",
+  "Conductances are nonnegative → differential pairs, same as standard crossbars."
+ ],
+ "benefits": [
+  "Because each family can be *driven*, *grounded (read)*, or *left floating*, you get six-plus operating modes from one piece of hardware.",
+  "Mode 1 — One-shot fused multiply-add: $I_b = A\\,x + B^{\\mathsf T}y$ ... Two matrix–vector products, summed by Kirchhoff, in a single step. The killer app: set it up as $r = b - Ax$ and you compute **residuals natively**",
+  "Drive $a$, **float** $b$ entirely, read $c$. The floating middle wires settle to their Kirchhoff equilibrium, and the Schur complement gives: $$I_c = \\left(C + B\\,D^{-1}A\\right)x$$ ... That's a **matrix–matrix product computed passively** — a two-layer linear network with *no buffers, no ADCs between layers*.",
+  "And $D^{-1}A$ is a sub-stochastic, degree-normalized matrix — the grid performs **built-in random-walk normalization**, a hardware cousin of attention's normalization step. Plus a residual connection $C$, for free.",
+  "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$, so the node current goes like $V_{a_i}\\cdot V_{b_j}$.",
+  "**that index constraint is the definition of convolution.** Your geometry *hardwires polynomial multiplication / correlation into the lattice itself*. Drive two signals in, read their convolution out, one shot, no clock."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$, so the node current goes like $V_{a_i}\\cdot V_{b_j}$."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your tri-grid is a **tripartite** graph. And the triangular geometry adds one crucial, beautiful twist: in an isometric grid, the three line families have the property that lines $a_i$, $b_j$, $c_k$ all pass through a *single point* ... (~$n^2/2$ devices — my sim: 21 triple points vs 36 crossbar vs 216 full tensor)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in an isometric grid, the three line families have the property that lines $a_i$, $b_j$, $c_k$ all pass through a *single point* exactly when $i+j+k = \\text{const}$ (because the three unit normals at 120° sum to zero)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The floating middle wires settle to their Kirchhoff equilibrium, and the Schur complement gives: $$I_c = \\left(C + B\\,D^{-1}A\\right)x$$ where $D$ is the diagonal of total conductance on each $b$ wire. ... Verified to 2e-16."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three predictions check out to machine precision. ... Superposition is a wall: with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes. ... **Sneak paths** get worse, not better — the a↔c couplings are themselves a sneak network for a↔b. ... **Programming**: writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked crossbars",
+   "quote": "[3D stacked crossbars](https://www.bohrium.com/paper-details/3-d-memristor-crossbars-for-analog-and-neuromorphic-computing-applications/811105072040640512-3976) exist (parallel bipartite layers — *not* your tripartite topology)"
+  },
+  {
+   "name": "Multi-device-per-node crossbars",
+   "quote": "there's work on [multi-device-per-node crossbars](https://arxiv.org/pdf/2105.04614)"
+  },
+  {
+   "name": "Fully-analog memristor networks",
+   "quote": "and [fully-analog memristor networks](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/), but nothing on this specific triangular tripartite scheme turned up."
+  }
+ ],
+ "quantitative_results": [
+  "everything below verified to ~1e-16",
+  "Verified to 2e-16.",
+  "my sim: 21 triple points vs 36 crossbar vs 216 full tensor"
+ ]
+}

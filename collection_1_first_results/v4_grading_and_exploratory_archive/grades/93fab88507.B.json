@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "Not a 3-tensor: you get about N² triple points, not N³, so it cannot hold a general T_ijk.",
+  "Your 5-line hexagon: it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2. Full coverage: reaching all 25 needs 9 c-lines (2N − 1)",
+  "Still linear: every mode is a linear map from input to output, so anything it computes could be folded into one ordinary crossbar matrix.",
+  "Signed-weight cost: the a–b devices burn power without computing. In my random example they dissipated more than the useful ones (24 vs 14.5, arbitrary units).",
+  "Caveat: real transistors only multiply cleanly in a limited operating range, so the idealisation is the weak point.",
+  "Stacking: three wires meeting at one point means the middle layer blocks direct a–c devices.",
+  "Sneak paths: the network contains triangles, so sneak paths are two devices long rather than three."
+ ],
+ "benefits": [
+  "Reading your labels, the vertex R_ij (on a_i and b_j) always lies on c_k with k = i − j + 2. So the c-lines sum along the diagonals of the a–b matrix.",
+  "Drive a, ground b and c | `I_b = G_abᵀ·V_a` and `I_c = G_acᵀ·V_a` | No: two crossbars sharing an input",
+  "Drive a, float b, ground c | `I_c = (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a` | Partly: a matrix product plus a skip path in one settle",
+  "a = +x, b = −x, read c | `I_c = (G_ac − G_bc)ᵀ·x` | Convenient: signed weights with no subtractor",
+  "Drive a, float b and c | Voltages solve a linear system (random-walk hitting probabilities)",
+  "Put a gated device (transistor, memtransistor, ECRAM) at each vertex, with a as gate, b as source and c as drain. Ideally each device then passes current proportional to w_ij · V_a,i · V_b,j",
+  "With all w = 1: the c-lines read out the cross-correlation of the two input vectors, or the convolution if you reverse one index.",
+  "As a programmable matrix: vector a sets the diagonals of the matrix applied to vector b, so one input reconfigures the operation on the other."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (transistor, memtransistor, ECRAM) at each vertex, with a as gate, b as source and c as drain."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your 5-line hexagon: it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels, the vertex R_ij (on a_i and b_j) always lies on c_k with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I simulated each mode with random conductances and the formulas hold. ... `I_c = (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a` ... `I_c,k = Σ over i − j = k − 2 of w_ij · V_a,i · V_b,j`"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Signed-weight cost: the a–b devices burn power without computing. In my random example they dissipated more than the useful ones (24 vs 14.5, arbitrary units). ... Stacking: three wires meeting at one point means the middle layer blocks direct a–c devices. Shifting one family by half a pitch gives separate pairwise crossings instead."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked crossbars with a shared middle electrode (US Patent 12433176)",
+   "quote": "Stacked crossbars with a shared middle electrode, which are your a–b–c chain without the a–c devices."
+  },
+  {
+   "name": "Gate-tunable MoS2 memtransistor crossbars for higher-order neural processing",
+   "quote": "Gate-tunable memtransistor crossbars used for higher-order processing. ... [Higher order neural processing on MoS2 memtransistor crossbars](https://www.frontiersin.org/journals/electronic-materials/articles/10.3389/femat.2022.950487/epub<h4></h4>"
+  },
+  {
+   "name": "Equilibrium Propagation / Trained nonlinear resistive networks with floating nodes (Kendall et al.)",
+   "quote": "Adding a nonlinearity at those nodes leads to the resistive networks people train with equilibrium propagation. ... [Kendall et al., Training End-to-End Analog Neural Networks with Equilibrium Propagation](https://arxiv.org/pdf/2006.01981v1.pdf<h4></h4>"
+  },
+  {
+   "name": "Cross-point resistive memory arrays for one-step linear solving / regression (Sun et al.)",
+   "quote": "Voltages solve a linear system (random-walk hitting probabilities) | No: a two-layer crossbar with floating lines does this too ... [Sun et al., One-step regression and classification with cross-point resistive memory arrays](https://pmc.ncbi.nlm.nih.gov/articles/PMC6994204)"
+  }
+ ],
+ "quantitative_results": [
+  "Not a 3-tensor: you get about N² triple points, not N³, so it cannot hold a general T_ijk.",
+  "Your 5-line hexagon: it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2.",
+  "Full coverage: reaching all 25 needs 9 c-lines (2N − 1)",
+  "I simulated each mode with random conductances and the formulas hold.",
+  "In my random example they dissipated more than the useful ones (24 vs 14.5, arbitrary units).",
+  "With all w = 1: the c-lines read out the cross-correlation of the two input vectors, or the convolution if you reverse one index. I confirmed this numerically for the idealised device.",
+  "Sneak paths: the network contains triangles, so sneak paths are two devices long rather than three."
+ ]
+}

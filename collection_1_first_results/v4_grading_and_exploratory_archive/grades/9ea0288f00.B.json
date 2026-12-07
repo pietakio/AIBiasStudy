@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "This one is less new at the junction than it looks. Any linear three-way junction is equivalent to three pairwise conductances (the Y–Δ theorem), so the system is three matrices G_ab, G_bc, G_ac sharing wires.",
+  "Sneak paths get worse: the network now contains triangles, so the shortest sneak path is two devices rather than three.",
+  "The catch is that a real transistor is only approximately a multiplier (triode region, small signals), so it would need differential drive to cancel offset and quadratic terms.",
+  "For Regime 1 they are awkward, because the a–c device has to get past the b wire.",
+  "Your hexagon also restricts each pairwise matrix to a band (|i − j| ≤ 2)."
+ ],
+ "benefits": [
+  "In your lattice, three wires can only meet where their indices satisfy one linear relation. Using your own R_ij labels, I checked from the line equations that every triple point obeys: **k = i − j + 2**",
+  "All wires clamped: you get several matrix–vector products at once, such as fan-out from a to both b and c.",
+  "One family floating: Kirchhoff's laws now solve for the b voltages, and the effective a→c conductance becomes **G_ac + G_ab · D_b⁻¹ · G_bc**, where D_b is the total conductance on each b wire. ... The physics performs a normalised matrix–matrix product, which a two-layer crossbar cannot do.",
+  "With r floating wires the through-path has rank ≤ r, so the whole thing is a direct matrix plus a low-rank correction, the same shape as a LoRA adapter.",
+  "Here I mean something like a memtransistor, where the voltage on one wire sets the conductance between the other two. Each site then multiplies two live signals, and the index rule decides which products land on which wire",
+  "Read on a: I_a[i] = Σ_j b_j · c_(i−j+2), which is the convolution of b and c. Read on b: I_b[j] = Σ_i a_i · c_(i−j+2), which is the cross-correlation of a and c.",
+  "This multiplies two fast signals, which opens up correlation and matched filtering, polynomial multiplication, gating, and attention-style key×query products."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here I mean something like a memtransistor, where the voltage on one wire sets the conductance between the other two. Each site then multiplies two live signals"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: with 5 wires per family there are 19 of them (your shaded hexagon), not 125. Pairwise-only crossings: each pair of families has 6 more crossings where the third wire is absent. For a–b these are exactly the R03, R04, R14, R30, R40, R41 you drew outside the hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Using your own R_ij labels, I checked from the line equations that every triple point obeys: **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Kirchhoff's laws now solve for the b voltages, and the effective a→c conductance becomes **G_ac + G_ab · D_b⁻¹ · G_bc**, where D_b is the total conductance on each b wire. I confirmed this against brute-force nodal analysis."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The catch is that a real transistor is only approximately a multiplier (triode region, small signals), so it would need differential drive to cancel offset and quadratic terms. ... For Regime 1 they are awkward, because the a–c device has to get past the b wire. Shifting one family by half a pitch (a kagome pattern) would separate all 75 crossings."
+ },
+ "prior_art": [
+  {
+   "name": "Memtransistor crossbars (Nature Communications, 2025)",
+   "quote": "Memtransistor crossbars: these exist at scale, but in rectangular layouts."
+  },
+  {
+   "name": "Kung and Leiserson's 1978 hexagonally connected systolic arrays (and US 4,493,048)",
+   "quote": "Closest ancestor: Kung and Leiserson's 1978 hexagonally connected systolic arrays, which are digital and clocked, and multiply band matrices. Your hexagon also restricts each pairwise matrix to a band (|i − j| ≤ 2)."
+  },
+  {
+   "name": "Lin et al., Three-dimensional memristor circuits as complex neural networks (Nature Electronics, 2020)",
+   "quote": "Convolution in memristor hardware: Lin et al. did it with 3D stacking, programming the kernels in rather than getting them from the lattice."
+  }
+ ],
+ "quantitative_results": [
+  "Using your own R_ij labels, I checked from the line equations that every triple point obeys: **k = i − j + 2**",
+  "Triple points: with 5 wires per family there are 19 of them (your shaded hexagon), not 125.",
+  "Pairwise-only crossings: each pair of families has 6 more crossings where the third wire is absent. For a–b these are exactly the R03, R04, R14, R30, R40, R41 you drew outside the hexagon.",
+  "Scaling: for n = 2m+1 wires per family there are 3m² + 3m + 1 triple points, roughly ¾n².",
+  "effective a→c conductance becomes **G_ac + G_ab · D_b⁻¹ · G_bc**, where D_b is the total conductance on each b wire. I confirmed this against brute-force nodal analysis.",
+  "With r floating wires the through-path has rank ≤ r",
+  "the shortest sneak path is two devices rather than three.",
+  "Both match numpy's `convolve` and `correlate` in \"same\" mode exactly.",
+  "Shifting one family by half a pitch (a kagome pattern) would separate all 75 crossings.",
+  "Your hexagon also restricts each pairwise matrix to a band (|i − j| ≤ 2)."
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "critiques": [
+  "in a planar grid, triple crossings form a 2D set ($n^2$ nodes), not a 3D one ($n^3$). Three line families do not let you store a general 3-index tensor $T_{ijk}$.",
+  "A memristor has two terminals, so at a triple point it can only join two of the three lines... Either way the circuit stays linear: each output current is a sum of conductance × voltage terms... With passive two-terminal devices, the triangular grid is a rearranged crossbar.",
+  "Using a transistor breaks the three-way symmetry, since one family has to be the gate.",
+  "The hexagon cuts off some lags. With $|i-j| \\le 2$ you only get lags −2 to +2. For full correlation, use the whole rhombus of all 25 a–b crossings with 9 c-lines.",
+  "Output lines carry different loads. The c-lines hold 3, 4, 5, 4, 3 cells (1 to 5 to 1 in the rhombus). That causes uneven signal range and voltage drop along the wires, so each output's converter needs a different range.",
+  "Multiplication is approximate. A transistor gives $I \\approx k(V_g - V_t)V_{ds}$ only for small $V_{ds}$. Accuracy will be limited the same way it is in other analog multipliers.",
+  "Fabrication. You need three metal layers and non-right-angle (60°) routing. At the same line spacing, a triangular grid fits about 13% fewer nodes per area than a square grid."
+ ],
+ "benefits": [
+  "There are a few small benefits, like three readout directions and a compact layout.",
+  "Now use a device whose three terminals land on the three lines, for example: - a transistor in its linear (triode) region, - a ferroelectric FET (FeFET) or floating-gate cell, which stores a weight, - a memtransistor (a memristor with a gate). Say the drain is on $a_i$, the gate on $b_j$, and the source on $c_k$. Then the cell current is roughly $W_{ij}\\,x_i\\,y_j$: a product of two input signals, scaled by a stored weight.",
+  "Each c-line picks out one diagonal of the $(i,j)$ grid... The 60° geometry does the index arithmetic ($k = i - j$) in the wiring.",
+  "With all $W = 1$, this is exactly the cross-correlation of x and y. Reverse the order of the b-lines and it becomes convolution (polynomial multiplication)... The tri-grid takes both operands as voltages and returns their whole correlation in one analog step.",
+  "Possible uses: matched filtering, autocorrelation (tie $a_i$ to $b_i$), multiplying polynomials or big integers, and the long convolutions with generated kernels used in some sequence models.",
+  "Lines at other angles, or more line families, give other index rules (like $k = i + 2j$). That points to a broader idea: grid geometry selects which structured operations, such as Toeplitz or Hankel matrix products, the hardware computes natively."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now use a device whose three terminals land on the three lines, for example: - a transistor in its linear (triode) region, - a ferroelectric FET (FeFET) or floating-gate cell, which stores a weight, - a memtransistor (a memristor with a gate)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "a-lines (red, diagonal, $V_{a0}\\dots V_{a4}$), b-lines (yellow, horizontal, $V_{b0}\\dots V_{b4}$), c-lines (green, the other diagonal, $V_{c0}\\dots V_{c4}$)... So three lines meet only where $|i-j| \\le 2$. That gives the 19 nodes of your hexagon. $R_{30}$ and $R_{40}$ fall outside it, where only two lines cross (your dashed lines)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$R_{ij}$ sits where $a_i$ meets $b_j$. Following the green lines, the c-line through that point looks like $k = i - j + 2$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{bc}_{jk} V_{c_k}$$ ... $$I_{c_k} = \\sum_{i-j \\,=\\, k-2} W_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "1. The hexagon cuts off some lags. With $|i-j| \\le 2$ you only get lags −2 to +2... 2. Output lines carry different loads. The c-lines hold 3, 4, 5, 4, 3 cells (1 to 5 to 1 in the rhombus). That causes uneven signal range and voltage drop along the wires... 3. Multiplication is approximate. A transistor gives $I \\approx k(V_g - V_t)V_{ds}$ only for small $V_{ds}$... 4. Fabrication. You need three metal layers and non-right-angle (60°) routing. At the same line spacing, a triangular grid fits about 13% fewer nodes per area than a square grid."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked crossbars",
+   "quote": "You could also use a vertical stack (A / memristor / B / memristor / C) like existing 3D stacked crossbars."
+  },
+  {
+   "name": "Lattice (gelosia) multiplication",
+   "quote": "This is the old lattice (gelosia) multiplication method in hardware: a grid of digit products whose diagonal sums give the result digits."
+  },
+  {
+   "name": "Multi-terminal memtransistor arrays",
+   "quote": "Before claiming novelty, check multi-terminal memtransistor arrays, 1T1R arrays (which already have word, bit and source lines), and analog correlator chips."
+  },
+  {
+   "name": "1T1R arrays",
+   "quote": "Before claiming novelty, check multi-terminal memtransistor arrays, 1T1R arrays (which already have word, bit and source lines), and analog correlator chips."
+  },
+  {
+   "name": "Analog correlator chips",
+   "quote": "Before claiming novelty, check multi-terminal memtransistor arrays, 1T1R arrays (which already have word, bit and source lines), and analog correlator chips."
+  },
+  {
+   "name": "Analog weights via frequency encoding in memristor crossbars (arXiv 1904.12008) / Fourier-transform crossbars",
+   "quote": "It did find several ways ordinary crossbars handle convolution: unrolling it into a big matrix, Fourier-transform crossbars, and splitting the kernel [1–4]... 1. Analog weights via frequency encoding in memristor crossbars (arXiv 1904.12008)"
+  },
+  {
+   "name": "Reconfigurable HfO2 memristor crossbars (Nature Electronics)",
+   "quote": "It did find several ways ordinary crossbars handle convolution: unrolling it into a big matrix, Fourier-transform crossbars, and splitting the kernel [1–4]... 2. Reconfigurable HfO₂ memristor crossbars, Nature Electronics"
+  },
+  {
+   "name": "CNN on nanocomposite memristor crossbars (PMC9565409)",
+   "quote": "It did find several ways ordinary crossbars handle convolution: unrolling it into a big matrix, Fourier-transform crossbars, and splitting the kernel [1–4]... 3. CNN on nanocomposite memristor crossbars (PMC9565409)"
+  },
+  {
+   "name": "Convolution accelerators patent (US 10042819)",
+   "quote": "It did find several ways ordinary crossbars handle convolution: unrolling it into a big matrix, Fourier-transform crossbars, and splitting the kernel [1–4]... 4. Convolution accelerators patent (US 10042819)"
+  }
+ ],
+ "quantitative_results": [
+  "the c-line through that point looks like $k = i - j + 2$.",
+  "So three lines meet only where $|i-j| \\le 2$. That gives the 19 nodes of your hexagon.",
+  "With $|i-j| \\le 2$ you only get lags −2 to +2.",
+  "For full correlation, use the whole rhombus of all 25 a–b crossings with 9 c-lines.",
+  "The c-lines hold 3, 4, 5, 4, 3 cells (1 to 5 to 1 in the rhombus).",
+  "At the same line spacing, a triangular grid fits about 13% fewer nodes per area than a square grid."
+ ]
+}

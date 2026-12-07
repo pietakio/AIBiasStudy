@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "Any network made of resistors/memristors is a **linear** circuit: outputs are always some matrix times the input voltages, no matter the topology. So a tri-grid can't compute a fundamentally richer *function class* than a crossbar — you can't escape `I = M·V` with passive resistive elements.",
+  "The constraint is that the A-entry and C-entry sharing a junction are co-located (entry $A[d,i]$ pairs with $C[d, d-i]$), which is a real but navigable restriction.",
+  "despite direct a↔c coupling through the stars — the coupling only loads the input drivers",
+  "**IR drop:** error grows linearly with wire resistance — ~0.5% at 1 Ω/segment with 1–5 kΩ devices, ~20% at 50 Ω.",
+  "**Costs:** 3N−1 wires and 3N² devices for N² junctions vs. 2N wires, N² devices for a crossbar — you pay ~3× device count for the fused/bilinear capability.",
+  "Negative weights still need differential pairs, as usual.",
+  "And the three operating modes (which family is the output) share the same physical conductances, so the three realizable matrices are coupled, not independent.",
+  "**Layout note:** planar triangular routing with three metal directions is unusual for fabs (Manhattan routing dominates)",
+  "(1) the bilinear mode with a realistic memtransistor I–V (nonlinearity will distort the product — how much, and can differential encoding cancel it?)"
+ ],
+ "benefits": [
+  "Each b-line collects exactly one anti-diagonal of the junction array, and each c-line touches exactly one diagonal of the a→b weight matrix. This `i + j = d` constraint is the *index structure of convolution* (the Cauchy product rule for multiplying polynomials: $c_d = \\sum_{i+j=d} a_i b_j$). Your geometry hard-wires convolution indexing into the metal.",
+  "So one tri-grid computes **y = A·x + C·h in a single analog step** — no digital adder, no second array pass. That's precisely the shape of a recurrent/state-space update ($W_x x + W_h h$), which normally takes two crossbars plus summation.",
+  "And there's a clean closed-form programming rule I derived and verified: to hit target entries $(p, q)$ at a junction, set $g_a = 2p,\\; g_c = 2q,\\; g_b = 2(p+q)$ — exact to machine precision in the sim.",
+  "In your tri-grid, **driving a single c-line biases every junction on one diagonal of the a→b matrix simultaneously** (Exp 5 prints the mask — it's a perfect diagonal). Consequences: - **One-pulse diagonal programming** — natural for Toeplitz matrices, where every diagonal is constant. Toeplitz MVM *is* convolution, so this is a convolution engine whose kernel you update with O(kernel length) pulses instead of O(N·kernel).",
+  "Runtime diagonal modulation if the devices have any third-terminal sensitivity.",
+  "Put a gated device (memtransistor — e.g., the MoS₂ memtransistor arrays that already exist) at each triple junction: a-line on the drain, b-line on the source, c-line on the *gate*. In the linear region, $I \\approx k\\,V_{gate}\\,V_{drain}$, so: $$I_b[d] = k\\sum_{i+j=d} V_{a,i}\\,V_{c,j} = k\\,(\\mathbf{v}_a * \\mathbf{v}_c)[d]$$ **That's the full convolution of two live analog signals in one shot** — polynomial multiplication, cross-correlation, matched filtering — where *both* operands enter at signal speed as voltages.",
+  "with b-lines at virtual ground, outputs stay *exact* despite direct a↔c coupling through the stars — the coupling only loads the input drivers (superposition verified to 10⁻²⁰).",
+  "(3) hexagonal boundary conditions — wrapping the three families gives *circular* convolution, which is the FFT's native operation."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (memtransistor — e.g., the MoS₂ memtransistor arrays that already exist) at each triple junction: a-line on the drain, b-line on the source, c-line on the *gate*."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Index the a-lines by `i`, c-lines by `j`, and look at where they cross. In a triangular grid, the horizontal b-line through junction `(i,j)` is the one with index **d = i + j**... A full grid needs N a-lines, N c-lines, and 2N−1 b-lines (your drawing has 5/5/5, which is a clipped version of this)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Index the a-lines by `i`, c-lines by `j`, and look at where they cross. In a triangular grid, the horizontal b-line through junction `(i,j)` is the one with index **d = i + j**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b[d] = \\sum_{i+j=d}\\left[\\frac{g_b g_a}{g_a+g_b+g_c}V_{a,i} + \\frac{g_b g_c}{g_a+g_b+g_c}V_{c,j}\\right] \\;\\;\\Rightarrow\\;\\; \\mathbf{I}_b = A\\,\\mathbf{v}_a + C\\,\\mathbf{v}_c$$ My simulation matches this to ~10⁻¹² relative error."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "- **Sneak paths / loading:** with b-lines at virtual ground, outputs stay *exact* despite direct a↔c coupling through the stars — the coupling only loads the input drivers (superposition verified to 10⁻²⁰). This is a nicer sneak-path story than I feared. - **IR drop:** error grows linearly with wire resistance — ~0.5% at 1 Ω/segment with 1–5 kΩ devices, ~20% at 50 Ω. Same scaling discipline as ordinary crossbars; the tri-grid isn't anomalously fragile. - **Costs:** 3N−1 wires and 3N² devices for N² junctions vs. 2N wires, N² devices for a crossbar — you pay ~3× device count for the fused/bilinear capability."
+ },
+ "prior_art": [
+  {
+   "name": "3D stacked crossbars",
+   "quote": "A quick literature check found standard rectangular crossbars, 3D *stacked* crossbars, and [MoS₂ memtransistor crossbar arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (which would be the ideal device for Property 3), plus a [Chua-group \"super-resolution\" crossbar paper](https://arxiv.org/pdf/2105.04614) that uses triangles only combinatorially — but **nothing on a planar three-wire-family triangular grid as a compute topology**."
+  },
+  {
+   "name": "MoS₂ memtransistor crossbar arrays (PMC12569200)",
+   "quote": "and [MoS₂ memtransistor crossbar arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (which would be the ideal device for Property 3)... The memtransistor people use their third terminal for programming, not for feeding a second live operand through diagonal-aligned gate lines."
+  },
+  {
+   "name": "Chua-group \"super-resolution\" crossbar paper (arXiv:2105.04614)",
+   "quote": "plus a [Chua-group \"super-resolution\" crossbar paper](https://arxiv.org/pdf/2105.04614) that uses triangles only combinatorially — but **nothing on a planar three-wire-family triangular grid as a compute topology**."
+  }
+ ],
+ "quantitative_results": [
+  "A full grid needs N a-lines, N c-lines, and 2N−1 b-lines (your drawing has 5/5/5, which is a clipped version of this).",
+  "My simulation matches this to ~10⁻¹² relative error.",
+  "to hit target entries $(p, q)$ at a junction, set $g_a = 2p,\\; g_c = 2q,\\; g_b = 2(p+q)$ — exact to machine precision in the sim.",
+  "this is a convolution engine whose kernel you update with O(kernel length) pulses instead of O(N·kernel).",
+  "I verified the behavioral model reproduces `np.convolve` exactly (bottom-right panel).",
+  "with b-lines at virtual ground, outputs stay *exact* despite direct a↔c coupling through the stars — the coupling only loads the input drivers (superposition verified to 10⁻²⁰).",
+  "**IR drop:** error grows linearly with wire resistance — ~0.5% at 1 Ω/segment with 1–5 kΩ devices",
+  "~20% at 50 Ω.",
+  "**Costs:** 3N−1 wires and 3N² devices for N² junctions vs. 2N wires, N² devices for a crossbar — you pay ~3× device count for the fused/bilinear capability."
+ ]
+}

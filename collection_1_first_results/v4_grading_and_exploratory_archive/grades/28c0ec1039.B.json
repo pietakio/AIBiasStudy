@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "If each triple point holds ordinary two-terminal memristors, the tri-grid is still a linear resistive network. It can be rewritten as a sparse, block-structured standard crossbar, so it does not compute anything a crossbar cannot.",
+  "It is still linear, and the D⁻¹ coupling makes it hard to program independently.",
+  "with 3n lines in total, the tri-grid has about 9n²/4 devices. A crossbar with 3n/2 lines per side has the same count (57 vs. 56 for n = 5; equal asymptotically). The geometry gives no density gain. It only replaces full bipartite connectivity with banded tripartite connectivity.",
+  "if a, b and c are stacked metal layers, an a–c device cannot sit exactly at a triple point because the b line lies between them. You would need to offset the families so they do not meet at one point. Each vertex then splits into three nearby pairwise crossings, which is a kagome pattern... Once the lines are offset, the triple-point structure has no electrical effect.",
+  "By the Y–Δ transform, this is equivalent to a delta with G_xy = g_x·g_y / Σg. That is one rank-1 coupling per vertex, nonlinear in the conductances but still linear in the voltages... Programming a single contact is harder, because the node floats.",
+  "a gate/channel device breaks the three-fold symmetry. You cannot freely choose which family is the output unless the device is symmetric under swapping its terminal roles.",
+  "you would need differential lines or offset subtraction for V_T and sign handling (four-quadrant operation). Triode linearity limits the usable input range.",
+  "IR drop along the lines still applies."
+ ],
+ "benefits": [
+  "Case C: a three-terminal multiplicative device per vertex (gate on a, channel b → c).",
+  "Summing on each c line gives I_k = Σᵢ w · xᵢ · y_{i−k+2}. With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2... Here both operands are input voltages. The stored weights w act as a window or taper, and the c lines collect the anti-diagonals.",
+  "If you use a rhombus instead of a hexagon (all n² a–b pairs, 2n−1 c lines along k = i + j), you get the full linear convolution, which is the same as polynomial multiplication.",
+  "Drive a, ground c, leave b floating: I_c = [G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ] x, where D is the total conductance on each b line. This is a Schur complement: a fixed matrix product, normalized by D, computed in one step.",
+  "With equal g per node, reading each family gives line sums of the stored pattern along 0°, 60° and 120°, i.e. three tomographic projections. A crossbar gives two. This is interesting but probably of limited use, though it could support three-direction parity checks.",
+  "Sneak paths are reduced by the transistor gating."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Case C: a three-terminal multiplicative device per vertex (gate on a, channel b → c)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Take red = aᵢ, yellow = bⱼ, green = c_k. Each vertex lies on exactly one line from each family, so a third index is fixed by the other two. That is why two-index labels like R_ij are enough. In your drawing it works out as: k = i − j + 2, and a vertex exists only when 0 ≤ k ≤ 4. That gives the shaded hexagon of 19 vertices; in general there are 3(n²−1)/4 + 1 for n lines per family."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k = i − j + 2, and a vertex exists only when 0 ≤ k ≤ 4."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive a, ground c, leave b floating: I_c = [G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ] x, where D is the total conductance on each b line... Summing on each c line gives I_k = Σᵢ w · xᵢ · y_{i−k+2}. With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2. The simulation confirms this."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "with 3n lines in total, the tri-grid has about 9n²/4 devices. A crossbar with 3n/2 lines per side has the same count (57 vs. 56 for n = 5; equal asymptotically)... if a, b and c are stacked metal layers, an a–c device cannot sit exactly at a triple point because the b line lies between them. You would need to offset the families so they do not meet at one point."
+ },
+ "prior_art": [
+  {
+   "name": "Dual-gated MoS2 memtransistor crossbars (Frontiers in Electronic Materials, 2022)",
+   "quote": "Dual-gated MoS₂ memtransistor crossbars already multiply input-dependent quantities within a single device (Frontiers in Electronic Materials, 2022)."
+  },
+  {
+   "name": "Crossbar circuits for performing convolution operations (US patent 12040016)",
+   "quote": "Existing crossbar convolution schemes store the kernel in the array... [Crossbar circuits for performing convolution operations (US patent 12040016)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016)"
+  },
+  {
+   "name": "Self-selective multi-terminal memtransistor for crossbar array circuits (US patent 12022667)",
+   "quote": "[Self-selective multi-terminal memtransistor for crossbar array circuits (US patent 12022667)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12022667)"
+  },
+  {
+   "name": "CrossStack: A 3-D Reconfigurable RRAM Crossbar Inference Engine (arXiv 2102.06536)",
+   "quote": "[CrossStack: A 3-D Reconfigurable RRAM Crossbar Inference Engine (arXiv 2102.06536)](https://arxiv.org/pdf/2102.06536)"
+  }
+ ],
+ "quantitative_results": [
+  "k = i − j + 2, and a vertex exists only when 0 ≤ k ≤ 4.",
+  "That gives the shaded hexagon of 19 vertices; in general there are 3(n²−1)/4 + 1 for n lines per family.",
+  "with 3n lines in total, the tri-grid has about 9n²/4 devices. A crossbar with 3n/2 lines per side has the same count (57 vs. 56 for n = 5; equal asymptotically).",
+  "With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2. The simulation confirms this.",
+  "If you use a rhombus instead of a hexagon (all n² a–b pairs, 2n−1 c lines along k = i + j), you get the full linear convolution, which is the same as polynomial multiplication. This is also confirmed numerically."
+ ]
+}

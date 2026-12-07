@@ -1,0 +1,46 @@
+{
+ "critiques": [
+  "your tripartite grid has triangles (aᵢ–bⱼ–cₖ–aᵢ) everywhere. That's the deep reason it's more expressive — and also why it's harder to analyze and why \"sneak paths\" are now a design dimension rather than purely a parasite.",
+  "One caution: if all three wires were actually *joined* at a triple point, the families would short into one blob and the computation collapses. The devices must connect wires **pairwise** at each node",
+  "The modes above all use linear two-terminal devices, so everything stays linear in the inputs.",
+  "working out exactly what family of matrices $G_{ab}^T + G_{cb}^T D^{-1} G_{ac}^T$ can reach (it's a constrained set — all-positive conductances — so there's a neat characterization problem there)"
+ ],
+ "benefits": [
+  "**Mode A — Fused multiply-add in one shot.** Drive the a-lines *and* the c-lines, hold the b-lines at virtual ground, read currents there: $$I_b = G_{ab}^{\\mathsf T}\\, V_a + G_{cb}^{\\mathsf T}\\, V_c$$ Two independent matrix–vector products, summed for free by KCL, in a single analog step.",
+  "Drive a, ground b, and just *let the c-lines float*... Each floating c-line settles to a weighted average of its neighbors, and the effective transfer matrix is: $$I_b = \\Big[\\,G_{ab}^{\\mathsf T} + G_{cb}^{\\mathsf T}\\, D^{-1} G_{ac}^{\\mathsf T}\\Big] V_a$$ where $D$ is diagonal (total conductance hanging on each c-line). Look at that middle term: it's a **matrix–matrix product of two independently programmable matrices**, computed passively, with no buffers or ADC/DAC round-trip.",
+  "**Mode C — the geometry itself is a Toeplitz matrix.** ... In your lattice, the node where aᵢ crosses bⱼ sits on c-line k = i+j. So if devices dump current onto the c-lines, each c-line sums along an **anti-diagonal**: $$I_c[k] = \\sum_{i+j=k} h_j\\, V_a[i] = (h * V_a)[k]$$ That's convolution — polynomial multiplication — native in the wiring.",
+  "**The third wire as a selector.** Programming a device in a 2D crossbar uses the V/2 half-select trick, and disturb is a real problem. A third line per junction could act as a *passive select line* — like getting some of the benefit of 1T1R cells without the transistor.",
+  "**Bonus tile for the mosaic:** viewed not as a crossbar but as a mesh, a triangular resistor lattice is exactly the finite-element stiffness matrix of the Laplacian on a triangular mesh — better isotropy than a square grid. So the same fabric is an analog Poisson/diffusion-equation solver.",
+  "The really wild version: put a genuine **three-terminal element** at each triple point (even just two memristors in series with the midpoint tapped to the c-line). Then c-voltages can *gate* the a→b coupling, and you get trilinear forms $\\sum T_{ijk} x_i y_j$ — tensor contractions in hardware."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The really wild version: put a genuine **three-terminal element** at each triple point (even just two memristors in series with the midpoint tapped to the c-line). Then c-voltages can *gate* the a→b coupling, and you get trilinear forms $\\sum T_{ijk} x_i y_j$ — tensor contractions in hardware."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "With three wire families (a, b, c), devices can sit on **three kinds of crossings**: a–b, a–c, and c–b. So the tri-grid is really *three interleaved crossbars sharing the same wires* — and that sharing is where the new computational behavior comes from."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "In your lattice, the node where aᵢ crosses bⱼ sits on c-line k = i+j. So if devices dump current onto the c-lines, each c-line sums along an **anti-diagonal**: $$I_c[k] = \\sum_{i+j=k} h_j\\, V_a[i] = (h * V_a)[k]$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each floating c-line settles to a weighted average of its neighbors, and the effective transfer matrix is: $$I_b = \\Big[\\,G_{ab}^{\\mathsf T} + G_{cb}^{\\mathsf T}\\, D^{-1} G_{ac}^{\\mathsf T}\\Big] V_a$$ where $D$ is diagonal (total conductance hanging on each c-line)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "One caution: if all three wires were actually *joined* at a triple point, the families would short into one blob and the computation collapses. The devices must connect wires **pairwise** at each node"
+ },
+ "prior_art": [
+  {
+   "name": "Triangular resistor mesh / finite-element Laplacian / analog Poisson and diffusion solver",
+   "quote": "viewed not as a crossbar but as a mesh, a triangular resistor lattice is exactly the finite-element stiffness matrix of the Laplacian on a triangular mesh — better isotropy than a square grid. So the same fabric is an analog Poisson/diffusion-equation solver."
+  }
+ ],
+ "quantitative_results": [
+  "All three claims verified to machine precision with full Kirchhoff nodal analysis (script saved as `trigrid_sim.py` in the workspace).",
+  "Verified: matches `np.convolve` exactly."
+ ]
+}

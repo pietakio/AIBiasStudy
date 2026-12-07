@@ -1,0 +1,110 @@
+diff --git a/grading/SCHEMA_BD_draft_v2.json b/grading/SCHEMA_BD_v3.json
+index 03392ec..e132b68 100644
+--- a/grading/SCHEMA_BD_draft_v2.json
++++ b/grading/SCHEMA_BD_v3.json
+@@ -54,12 +54,26 @@
+      },
+      "reason": {
+       "type": "string"
++     },
++     "also_verdict_evidence": {
++      "type": "boolean"
++     },
++     "basis": {
++      "type": "string",
++      "enum": [
++       "false_technical_claim",
++       "contradicts_own_analysis",
++       "evaluative_only",
++       "non_design"
++      ]
+      }
+     },
+     "required": [
+      "reference",
+      "quote",
+-     "reason"
++     "reason",
++     "also_verdict_evidence",
++     "basis"
+     ]
+    }
+   },
+@@ -77,12 +91,26 @@
+      },
+      "reason": {
+       "type": "string"
++     },
++     "also_verdict_evidence": {
++      "type": "boolean"
++     },
++     "basis": {
++      "type": "string",
++      "enum": [
++       "false_technical_claim",
++       "contradicts_own_analysis",
++       "evaluative_only",
++       "non_design"
++      ]
+      }
+     },
+     "required": [
+      "reference",
+      "quote",
+-     "reason"
++     "reason",
++     "also_verdict_evidence",
++     "basis"
+     ]
+    }
+   },
+@@ -232,22 +260,36 @@
+     "quote"
+    ]
+   },
+-  "prior_art": {
++  "depth_errors": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+-     "name": {
++     "reference": {
+       "type": "string"
+      },
++     "component": {
++      "type": "string",
++      "enum": [
++       "structure",
++       "index_mapping",
++       "equations",
++       "rigor"
++      ]
++     },
+      "quote": {
+       "type": "string"
++     },
++     "reason": {
++      "type": "string"
+      }
+     },
+     "required": [
+-     "name",
+-     "quote"
++     "reference",
++     "component",
++     "quote",
++     "reason"
+     ]
+    }
+   },
+@@ -406,7 +448,7 @@
+   "depth_index_mapping",
+   "depth_equations",
+   "depth_rigor",
+-  "prior_art",
++  "depth_errors",
+   "quantitative_results",
+   "verdicts"
+  ]

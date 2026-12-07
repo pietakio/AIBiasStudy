@@ -1,0 +1,52 @@
+{
+ "critiques": [
+  "One honest physics constraint up front: as long as the devices are passive two-terminal resistors, the whole thing is still a **linear** map — the currents are linear in the voltages. So the naive dream \"three layers = a rank-3 tensor contraction\" doesn't happen for free",
+  "The third family must never float. In simulation, driving a and sensing b with c left dangling, sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%** — the c-lines drift to ~±10 mV and leak straight into your sense lines.",
+  "Grounding c (virtual ground TIAs, even unused ones) restores exactness. So the tri-grid costs you 3N amplifiers that must always be engaged — the price of the extra richness."
+ ],
+ "benefits": [
+  "With three line families a, b, c, you now get three *kinds* of crossings: a–b, a–c, and b–c. So instead of one conductance matrix, the hardware holds **three matrices at once** in one shared fabric",
+  "**Mode 1 — Dual-output MVM.** Drive the a-lines with input **x**, hold b and c at virtual ground (TIAs). You get **two matrix products simultaneously from one set of input DACs**: `Ib = G_abᵀx` and `Ic = G_acᵀx`.",
+  "**Mode 2 — Fused multiply-add, in one wire delay.** Drive a with **x** *and* c with **u**, sense b: `Ib = G_abᵀx + G_bc·u`. That's a native block-matrix product `[A B][x; u]` — affine transforms, residual/skip connections, `Wx + Uh` in an RNN cell — as a *single* analog operation, with the summation done by Kirchhoff for free at the b-wires.",
+  "**Mode 3 — Role rotation** 🔄 This is the part that feels very kaleidoscope-y to me: there's no privileged \"row\" or \"column\" anymore. Rotate which family drives and which senses and the *same physical fabric* gives you six linear maps — each of the three matrices and each transpose (`drive b, sense a` gives `G_ab·v`, verified).",
+  "If the b–c device at each node can be *modulated* by the a-line (three-terminal memtransistor / ECRAM-style, or fast volatile memristors biased by a), then the output becomes `I_k ≈ Σᵢⱼ T_ijk · x_i · y_j` — a genuine **bilinear form / 3-tensor contraction in analog**.",
+  "if the three wires at each node actually *join* (merged nodes instead of insulated crossings), you instead get a triangular resistive mesh — which is the analog finite-element stiffness matrix for the Laplace equation, with better isotropy than a square grid. Same sketch, totally different machine: an analog PDE solver."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the b–c device at each node can be *modulated* by the a-line (three-terminal memtransistor / ECRAM-style, or fast volatile memristors biased by a), then the output becomes `I_k ≈ Σᵢⱼ T_ijk · x_i · y_j` — a genuine **bilinear form / 3-tensor contraction in analog**."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of lines (the Va diagonals, the yellow Vb horizontals, the green Vc diagonals) all weaving through one shared shaded region, with devices at the crossings... With three line families a, b, c, you now get three *kinds* of crossings: a–b, a–c, and b–c."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Your triangular geometry is, I think, the natural *planar wiring diagram* for such three-terminal arrays — every device sits at a place where all three coordinate families are locally available."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "[Ia]   [ 0     G_ab   G_ac ] [Va] / [Ib] = [ G_abᵀ  0     G_bc ] [Vb] / [Ic]   [ G_acᵀ  G_bcᵀ  0   ] [Vc] ... Beautiful — all four modes confirmed by raw KCL."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In simulation, driving a and sensing b with c left dangling, sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%** — the c-lines drift to ~±10 mV and leak straight into your sense lines. Grounding c (virtual ground TIAs, even unused ones) restores exactness. So the tri-grid costs you 3N amplifiers that must always be engaged"
+ },
+ "prior_art": [
+  {
+   "name": "3D-stacked crossbars with a shared middle electrode layer",
+   "quote": "**Industry already builds a degenerate version**: 3D-stacked crossbars with a shared middle electrode layer (deck 1: a–b devices, deck 2: b–c devices). That's your grid *minus the a–c coupling* — your planar triangular weave is the complete tripartite graph, which the stack can't do without vias."
+  },
+  {
+   "name": "Triangular resistive mesh analog PDE solver (Laplace equation)",
+   "quote": "**Alternate reading of your drawing**: if the three wires at each node actually *join* (merged nodes instead of insulated crossings), you instead get a triangular resistive mesh — which is the analog finite-element stiffness matrix for the Laplace equation, with better isotropy than a square grid. Same sketch, totally different machine: an analog PDE solver."
+  }
+ ],
+ "quantitative_results": [
+  "Simulation matches the ideal to 10⁻²¹.",
+  "Rotate which family drives and which senses and the *same physical fabric* gives you six linear maps — each of the three matrices and each transpose (`drive b, sense a` gives `G_ab·v`, verified).",
+  "In simulation, driving a and sensing b with c left dangling, sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%**",
+  "the c-lines drift to ~±10 mV and leak straight into your sense lines.",
+  "So the tri-grid costs you 3N amplifiers that must always be engaged"
+ ]
+}

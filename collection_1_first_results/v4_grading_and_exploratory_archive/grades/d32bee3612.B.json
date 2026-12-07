@@ -1,0 +1,55 @@
+{
+ "critiques": [
+  "If each triple point holds ordinary memristors, either as three pairwise devices (a–b, b–c, a–c) or as a three-terminal \"Y\" device with a floating internal node, the array is still a resistive network that obeys Kirchhoff's and Ohm's laws. The output currents are therefore **linear in the applied voltages**, whatever the topology. Adding a third family of lines cannot produce a trilinear form from voltages alone.",
+  "The b–c devices see no voltage and do nothing. This is the same as one wider crossbar with a structured-sparse layout.",
+  "The normalisation D depends on the weights. Tying each c-line to ground through a large fixed shunt conductance makes D roughly constant, but attenuates the signal.",
+  "**Not a general 3-tensor.** A planar lattice has O(n²) nodes, so it stores a 3-tensor only on the plane c = a − b + k, never a full n×n×n tensor. That is a hard topological limit, not just an engineering one.",
+  "**Fabrication.** A true triple crossing needs at least three metal levels. A vertical stack (M1/device/M2/device/M3) naturally gives a–b and b–c devices. A direct a–c device would need a via through the b level exactly where b runs, so in practice the nodes would probably sit as slightly offset \"near-triple\" crossings.",
+  "**Sneak paths and IR drop.** More lines per node means more parasitic paths. The floating-c mode deliberately exploits a sneak path, so selector design and line resistance need early modelling.",
+  "**Signed weights** still need differential pairs or offset schemes, as in conventional crossbars."
+ ],
+ "benefits": [
+  "Two matrix–vector products in one step, Gabᵀ·V and Gacᵀ·V.",
+  "By the Y–Δ transform, it behaves like an equivalent Δ with g_ab = g_a·g_b / (g_a + g_b + g_c). It is still linear in V, but the effective weights are products of device conductances.",
+  "The floating layer computes a **Schur complement**: in one settling step you get a normalised product of two stored conductance matrices, added to a third.",
+  "A further passive feature is **reconfigurability**. Any family can serve as input and either of the other two as output, and every pairwise matrix can be read in both directions. That gives six read modes, compared with two (G and Gᵀ) in a conventional crossbar.",
+  "If the third line **modulates** the device's conductance (gate-tunable memristors or memtransistors, e.g. Sangwan et al., *Nature* 2018), each node can produce a current roughly proportional to w_ab · x_a · y_b. That is multiplicative, and now the geometry matters.",
+  "With uniform weights this is exactly the **cross-correlation of x and y** over lags −k…k (verified numerically). With programmed weights it is a learned, position-dependent bilinear correlation. The 60° geometry routes the anti-diagonals onto physical wires, so correlation or convolution of two *dynamic* input vectors happens in a single step."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third line **modulates** the device's conductance (gate-tunable memristors or memtransistors, e.g. Sangwan et al., *Nature* 2018), each node can produce a current roughly proportional to w_ab · x_a · y_b."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are three families of lines: **a** (red, Va0–Va4), **b** (yellow, horizontal, currents Ib), and **c** (green, currents Ic). At the triple points the third index is not free. In the shaded hexagon, line *c* passes through the a–b crossing only when c = a − b + 2. So 19 of the 25 (a, b) pairs are triple points, and the rest (e.g. R30, R40) are ordinary two-line crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In the shaded hexagon, line *c* passes through the a–b crossing only when c = a − b + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b = [Gabᵀ + Gbc · D⁻¹ · Gacᵀ] · V_a**, where D_k is the total conductance on c-line k. Simulation agrees to 10⁻¹⁵."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "A vertical stack (M1/device/M2/device/M3) naturally gives a–b and b–c devices. A direct a–c device would need a via through the b level exactly where b runs, so in practice the nodes would probably sit as slightly offset \"near-triple\" crossings."
+ },
+ "prior_art": [
+  {
+   "name": "Gate-tunable memristors / memtransistors (Sangwan et al., Nature 2018) and multi-terminal memtransistor arrays",
+   "quote": "If the third line **modulates** the device's conductance (gate-tunable memristors or memtransistors, e.g. Sangwan et al., *Nature* 2018), each node can produce a current roughly proportional to w_ab · x_a · y_b."
+  },
+  {
+   "name": "1T1R three-line arrays",
+   "quote": "**Prior art on three-line arrays.** 1T1R arrays already use three line families (word, bit and source lines), usually with two of them parallel. The novelty here is the 60° indexing and the diagonal routing it produces."
+  }
+ ],
+ "quantitative_results": [
+  "In the shaded hexagon, line *c* passes through the a–b crossing only when c = a − b + 2. So 19 of the 25 (a, b) pairs are triple points, and the rest (e.g. R30, R40) are ordinary two-line crossings.",
+  "**I_b = [Gabᵀ + Gbc · D⁻¹ · Gacᵀ] · V_a**, where D_k is the total conductance on c-line k. Simulation agrees to 10⁻¹⁵.",
+  "That gives six read modes, compared with two (G and Gᵀ) in a conventional crossbar.",
+  "With uniform weights this is exactly the **cross-correlation of x and y** over lags −k…k (verified numerically)."
+ ]
+}

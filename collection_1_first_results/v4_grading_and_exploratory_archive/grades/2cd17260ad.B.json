@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "(One note on your sketch: with 5 c-lines you get triple-points only in the shaded central rhombus — for *every* a-b crossing to be a triple point you need 2N−1 = 9 c-lines. Your drawing is the middle \"window\" of that ideal fabric.)",
+  "no passive resistive geometry, however clever, can ever compute *products of two inputs* ($x_i z_k$), because resistor networks obey superposition — currents are strictly linear in applied voltages. So the tri-grid with two-terminal memristors gives you richer **linear** machinery (fused ops, structured matrices, convolution indexing), not bilinear math.",
+  "in floating-line modes the extra connectivity *is* a sneak-path generator (Mode 2 is sneak paths put to work, but it makes the effective matrix input-independent only if you keep clamping consistent)",
+  "and wire resistance hurts more since c-lines are long diagonals."
+ ],
+ "benefits": [
+  "Your third wire direction physically wires up the anti-diagonals of the matrix. A square crossbar has no wire that \"knows\" about diagonals; your tri-grid gives every anti-diagonal its own electrode.",
+  "**Mode 1 — Fused dual matrix-vector product.** Drive the a-lines with $x$, the c-lines with $z$, hold b-lines at virtual ground and read currents: $$I_b = A\\,x + B\\,z \\quad \\text{in one analog shot}$$",
+  "**Mode 2 — Floating c-lines as structure knobs.** Leave the green lines floating and the effective matrix becomes $$M = A + \\sum_k u_k w_k^{\\mathsf T}\\big/\\Gamma_k$$ — the base matrix plus a **rank-1 correction per anti-diagonal** (each floating line couples everything it touches into an outer product).",
+  "**Mode 3 — A true convolution port.** If you program the b-arm conductances uniformly along the a-direction (natural weight sharing!), the a→c coupling depends only on $j = k-i$, and reading the c-lines gives $$I_{c,k} = \\sum_i h_{k-i}\\, x_i = (h * x)_k$$ ... Even better: the b-port is *simultaneously* reading out a different transform of the same input. Three ports, multiple transforms, one instant",
+  "make the junction device **three-terminal** — a memtransistor whose a–b conductance is *gated* by the c-line. Then $$I_{b,j} = \\sum_{i} T_{ij}(V_{c,i+j})\\, V_{a,i} \\;\\approx\\; \\sum_{i,k} T_{ijk}\\, x_i z_k$$ and the fabric contracts a genuine **rank-3 tensor** — bilinear forms in hardware.",
+  "Two practical bonuses of threefold addressing: a write scheme can use V/3 half-select instead of V/2 (gentler disturb on unselected devices, a known pain point — [sneak paths are the classic passive-crossbar accuracy killer](https://par.nsf.gov/servlets/purl/10464470)), and a gated junction gives you nearly disturb-free programming.",
+  "a programmable triangular resistive mesh is essentially an analog finite-element Poisson solver with better isotropy than square grids.",
+  "The 120° symmetry means permuting your three wire families acts like multiplying by cube roots of unity — there might be a free complex-arithmetic encoding hiding in there."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the junction device **three-terminal** — a memtransistor whose a–b conductance is *gated* by the c-line."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your triangular grid, the three wire families (I'll call them **a** = pink, **b** = yellow, **c** = green) have a special property: lines $a_i$, $b_j$, $c_k$ pass through the *same point* ... (One note on your sketch: with 5 c-lines you get triple-points only in the shaded central rhombus — for *every* a-b crossing to be a triple point you need 2N−1 = 9 c-lines. Your drawing is the middle \"window\" of that ideal fabric.)"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines $a_i$, $b_j$, $c_k$ pass through the *same point* exactly when $$k = i + j$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I modeled each triple point as a **star of three memristors** (one toward each wire, meeting at a tiny internal node — the natural generalization of a crosspoint device) and solved the full network exactly (`tri_grid_sim.py`, figure in `tri_grid_sim.png`). Three operating modes, all confirmed to ~1e-16: ... $$I_b = A\\,x + B\\,z \\quad \\text{in one analog shot}$$ ... $$M = A + \\sum_k u_k w_k^{\\mathsf T}\\big/\\Gamma_k$$ ... $$I_{c,k} = \\sum_i h_{k-i}\\, x_i = (h * x)_k$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "All three predictions verified to machine precision on an exact Kirchhoff solve ... no passive resistive geometry, however clever, can ever compute *products of two inputs* ($x_i z_k$), because resistor networks obey superposition ... in floating-line modes the extra connectivity *is* a sneak-path generator (Mode 2 is sneak paths put to work, but it makes the effective matrix input-independent only if you keep clamping consistent), and wire resistance hurts more since c-lines are long diagonals."
+ },
+ "prior_art": [
+  {
+   "name": "Penn State 2048-device MoS2 memtransistor crossbar arrays (Das's group)",
+   "quote": "Large memtransistor crossbars already exist — [Das's group at Penn State built 2048-device MoS₂ memtransistor arrays](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/) — but they route the gates conventionally. Routing the gates as your *third lattice direction*, with the $k=i+j$ concurrence, is the part I found no prior art for."
+  },
+  {
+   "name": "3D stacked memristor crossbars (arXiv:2402.09545)",
+   "quote": "and [3D *stacked* crossbars](https://arxiv.org/pdf/2402.09545) — but stacking is just layered 2D grids; nobody's using a third *in-plane* direction with the triangular concurrence structure."
+  },
+  {
+   "name": "In-memory DFT-on-crossbar design studies (arXiv:2609.21537) and dot-product engines (US Patent 10,008,264 / 10,497,440)",
+   "quote": "My searches turned up standard two-layer crossbar math ([crossbar MVM patents](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10497440), [dot-product engines](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10008264), [DFT-on-crossbar design studies](https://arxiv.org/pdf/2609.21537))"
+  }
+ ],
+ "quantitative_results": [
+  "Three operating modes, all confirmed to ~1e-16",
+  "with 5 c-lines you get triple-points only in the shaded central rhombus — for *every* a-b crossing to be a triple point you need 2N−1 = 9 c-lines.",
+  "a write scheme can use V/3 half-select instead of V/2"
+ ]
+}

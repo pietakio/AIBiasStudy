@@ -1,0 +1,60 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors, the tri-grid is a rearranged crossbar.",
+  "That is *less* expressive than Δ, because the three pairwise conductances are coupled.",
+  "a flat layout with three families of straight lines has only about N² triple points, while there are N³ possible index triples. Any tensor the array computes is therefore limited to the plane i − j − k = const in index space.",
+  "Fabrication: three metal levels crossing at one point. The a–b–c vertical stack is natural for a gated device, but in a Δ network the a–c device needs a via through the b level.",
+  "Gate linearity and range: the multiplication is only as good as the linearity of G(V_c).",
+  "Negative z or x needs differential pairs or offset encoding, as in crossbars.",
+  "Edge truncation: the hexagon cuts off the corners of the band.",
+  "(only if the device physics is symmetric enough, which real gated devices usually aren't)"
+ ],
+ "benefits": [
+  "Suppose each node is a device whose a→b conductance is controlled by the c-line, for example a memtransistor (cf. Sangwan et al., *Nature* 554, 500 (2018)) or a gated memristive cell.",
+  "Two live inputs multiplied in the array. A crossbar multiplies a live input by stored weights. Here, x and z are both run-time inputs, so the array computes a bilinear operation.",
+  "A convolution/correlation engine when W is uniform. I_b is exactly the five central taps of the cross-correlation of x and z (checked numerically). Reversing one index gives convolution, i.e. polynomial multiplication.",
+  "Programmable diagonals in general. Each c-line scales one diagonal of a stored banded matrix. That covers locally connected layers whose kernel is supplied at run time, gated/attention-like products restricted to a band, and adaptive filters.",
+  "The output family is selectable. Depending on which family you sense, the same array computes three related correlations from one set of stored weights"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a device whose a→b conductance is controlled by the c-line, for example a memtransistor (cf. Sangwan et al., *Nature* 554, 500 (2018)) or a gated memristive cell."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon contains **19 triple intersections** (rows of 3‑4‑5‑4‑3), not 25. Your R30, R40, R03 and R04 lie outside it."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines a_i, b_j and c_k all pass through the same point exactly when **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b,j = Σ_i W_ij · x_i · z_(i−j+2)**, i.e. **I_b = (W ∘ T(z))ᵀ x** ... (The simulation confirms this.); This reduces exactly to a Δ network with G_ab = g_a g_b / (g_a + g_b + g_c) (Kron reduction, confirmed numerically)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Drive the a-lines and hold the b- and c-lines at virtual ground (normal TIA readout). Then I_b = G_abᵀV_a and I_c = G_acᵀV_a, and the b–c devices carry no current. ... The simulation confirms this exactly.; The specific combination ... should get a focused literature check before you claim novelty."
+ },
+ "prior_art": [
+  {
+   "name": "3D XPoint (stacked two-deck crossbar)",
+   "quote": "the system matches a stacked two-deck crossbar with a shared middle line (as in 3D XPoint), just rotated."
+  },
+  {
+   "name": "Toeplitz/convolution mappings onto crossbars",
+   "quote": "Toeplitz/convolution mappings onto crossbars and gated multi-terminal memristive devices are each known."
+  },
+  {
+   "name": "Gated multi-terminal memristive devices",
+   "quote": "Toeplitz/convolution mappings onto crossbars and gated multi-terminal memristive devices are each known. The specific combination ... should get a focused literature check before you claim novelty."
+  }
+ ],
+ "quantitative_results": [
+  "The hexagon contains **19 triple intersections** (rows of 3‑4‑5‑4‑3), not 25.",
+  "Each pair of line families meets in a **banded 5×5 pattern** (|i−j| ≤ 2), not a dense matrix.",
+  "a flat layout with three families of straight lines has only about N² triple points, while there are N³ possible index triples.",
+  "I_b is exactly the five central taps of the cross-correlation of x and z (checked numerically).",
+  "A parallelogram region gives a dense a–b matrix but needs 2N−1 c-lines (one per diagonal)."
+ ]
+}

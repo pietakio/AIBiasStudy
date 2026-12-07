@@ -1,0 +1,53 @@
+{
+ "critiques": [
+  "If each node is a passive star of three conductances, superposition rules everything: the output is exactly $I_c = A\\,V_a + B\\,V_b$ — two simultaneous matrix-vector products, where $A$ and $B$ have the banded anti-diagonal support you can see in the ASCII pattern above. Useful (two MVMs in one shot, with the band structure free), but no fundamentally new *computation* — a physicist's honest answer is that linear networks can only ever do linear maps, no matter how clever the wiring.",
+  "edge truncation (full convolution needs $2N-1$ output lines — your drawing's 5 yellow lines give \"valid mode\")",
+  "translinear encoding handles positive values only, so signed inputs need a differential pair of grids (standard trick)",
+  "exponential devices need temperature compensation",
+  "wire IR drop limits $N$ as always."
+ ],
+ "benefits": [
+  "Three lines — one red ($a_i$), one yellow ($b_j$), one green ($c_k$) — pass through each node, and the indices of concurrent lines satisfy a **linear constraint**, something like $i + j = k$ (up to orientation convention)... Anti-diagonals $i+j = \\text{const}$ are exactly how polynomial multiplication and correlation are indexed. Your grid hard-wires convolution structure into the wiring itself.",
+  "the output is exactly $I_c = A\\,V_a + B\\,V_b$ — two simultaneous matrix-vector products, where $A$ and $B$ have the banded anti-diagonal support",
+  "when you drive the $a$'s and $b$'s and hold all $c$-lines at virtual ground, **every wire at every node is pinned, so the nodes decouple exactly — zero sneak paths**.",
+  "Here's the thing your geometry is *begging* for: a **three-terminal device per node**, because you have exactly three wires meeting there. Put a transistor-like (translinear) element at each node — emitter on $a_i$, base on $b_j$, collector on $c_k$... Make the junction a programmable transconductance and you get $I_c(k)=\\sum_{i+j=k} w_{ij}\\,x_i\\,y_j$: programmable bilinear forms, gated convolutions.",
+  "**The grid computes the full convolution — the polynomial product — of two live input vectors in a single analog step.** ... And rotating which family is input/output (*the crystal turning*) gives you correlation instead of convolution — matched filtering — with no rewiring.",
+  "**It's a planar slice of a 3D tensor engine.** A full rank-3 contraction $\\sum_{ij} T_{ijk}x_i y_j$ would need an $N^3$ cube of devices in 3D fabrication. Your grid is the cube's diagonal slice $i+j+k=\\text{const}$ — the convolution subalgebra — flattened into 2D at $N^2$ cost."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here's the thing your geometry is *begging* for: a **three-terminal device per node**, because you have exactly three wires meeting there. Put a transistor-like (translinear) element at each node — emitter on $a_i$, base on $b_j$, collector on $c_k$ ... ECRAM and FeFETs — the devices people actually want for analog training — need three wires per cell, and nobody has a beautiful dense wiring for them. Your triangular grid *is* that wiring. Make the junction a programmable transconductance and you get $I_c(k)=\\sum_{i+j=k} w_{ij}\\,x_i\\,y_j$: programmable bilinear forms, gated convolutions."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Three lines — one red ($a_i$), one yellow ($b_j$), one green ($c_k$) — pass through each node, and the indices of concurrent lines satisfy a **linear constraint**, something like $i + j = k$ (up to orientation convention)... (And look at your own drawing: the shaded hexagonal region where all three colors actually overlap is precisely the \"valid-mode\" convolution window — your highlighters found this before we did the math. 😄)"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Three lines — one red ($a_i$), one yellow ($b_j$), one green ($c_k$) — pass through each node, and the indices of concurrent lines satisfy a **linear constraint**, something like $i + j = k$ (up to orientation convention). Given an $a$-line and a $c$-line, the $b$-line through their crossing is *determined by geometry*."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the output is exactly $I_c = A\\,V_a + B\\,V_b$ ... so the junction current goes as $e^{(V_{b_j}-V_{a_i})/V_T}$. Exponentials turn voltage *sums* into current *products*, and your $i+j=k$ wiring constraint does the rest: $$I_c(k) = \\sum_{i+j=k} x_i\\, y_j = (x * y)_k$$ ... My simulation confirms it to machine precision, and it degrades gracefully (~2.7% error under 2% device mismatch)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation confirms it to machine precision, and it degrades gracefully (~2.7% error under 2% device mismatch)... Honest caveats: edge truncation (full convolution needs $2N-1$ output lines — your drawing's 5 yellow lines give \"valid mode\"); translinear encoding handles positive values only, so signed inputs need a differential pair of grids (standard trick); exponential devices need temperature compensation; wire IR drop limits $N$ as always."
+ },
+ "prior_art": [
+  {
+   "name": "Translinear circuits",
+   "quote": "Put a transistor-like (translinear) element at each node — emitter on $a_i$, base on $b_j$, collector on $c_k$ — so the junction current goes as $e^{(V_{b_j}-V_{a_i})/V_T}$. Exponentials turn voltage *sums* into current *products*"
+  },
+  {
+   "name": "ECRAM and FeFET 3-terminal analog memory arrays",
+   "quote": "ECRAM and FeFETs — the devices people actually want for analog training — need three wires per cell, and nobody has a beautiful dense wiring for them. Your triangular grid *is* that wiring."
+  }
+ ],
+ "quantitative_results": [
+  "My simulation confirms it to machine precision",
+  "(~2.7% error under 2% device mismatch)",
+  "(full convolution needs $2N-1$ output lines — your drawing's 5 yellow lines give \"valid mode\")",
+  "A full rank-3 contraction $\\sum_{ij} T_{ijk}x_i y_j$ would need an $N^3$ cube of devices in 3D fabrication. Your grid is the cube's diagonal slice $i+j+k=\\text{const}$ — the convolution subalgebra — flattened into 2D at $N^2$ cost."
+ ]
+}

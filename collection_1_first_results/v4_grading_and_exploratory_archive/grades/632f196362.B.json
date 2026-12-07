@@ -1,0 +1,59 @@
+{
+ "critiques": [
+  "any passive resistive network with all inputs driven computes $I = GV$, so this mode is mathematically reproducible by a block-structured 2D crossbar. No new computational class there",
+  "The planar lattice gives you exactly the $i+j+k=\\text{const}$ slice of a rank-3 tensor ($\\sim N^2$ junctions); the full $N^3$ trilinear contraction would need 3D stacking or time-multiplexing over bias planes.",
+  "**Programming/selection gets harder**: writing one device while three banks load the shared lines needs a V/3-style disturb scheme; worth analyzing before anything else, since this kills many clever crossbar topologies in practice.",
+  "**Wire resistance**: each wire now serves ~2N devices, so IR-drop degradation is worse than 2D",
+  "and $D$ couples normalization to the weights, which constrains training."
+ ],
+ "benefits": [
+  "$$I_b = G_{ab}^{\\mathsf T} V_a + G_{bc}\\, V_c$$ — a **fused dual matrix-vector multiply in one shot**. Pleasingly, the $G_{ac}$ bank does not corrupt this readout (its currents flow between driven sources only; the classic sneak-path pest is cleanly quarantined by the virtual ground).",
+  "the gains are architectural (wire sharing, 3 banks per wire set, six reconfigurable input/output/hidden role assignments versus the 2D crossbar's two).",
+  "That is: a **two-layer network product with built-in divisive normalization, plus a trainable residual/skip connection, computed in a single analog relaxation step** — no ADC/DAC/buffer between the layers, which is precisely what forces layer-by-layer digitization in conventional crossbar accelerators.",
+  "And $G_{ac}$ — the bank that doesn't exist in a 2D crossbar — is literally a hardware residual connection.",
+  "So if you place a **three-terminal device** at each triple junction (e.g., a transistor or gated memristor whose a-terminal modulates the b→c conductance), the output becomes bilinear in the inputs:",
+  "$$I_c[s] = g_m \\sum_{i+j=s} V_a[i]\\, V_b[j] = g_m\\, (V_a * V_b)[s]$$ — a true **convolution of two live input vectors** (verified exactly against `np.convolve`, panel c)."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "So if you place a **three-terminal device** at each triple junction (e.g., a transistor or gated memristor whose a-terminal modulates the b→c conductance), the output becomes bilinear in the inputs"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "You have three wire families — a-lines (upper-left diagonals, driven at $V_{a,i}$), b-lines (horizontal, read out as $I_{b,j}$), and c-lines (lower diagonals, $V_{c,k}$) — with devices $R_{ij}$ at the crossings, forming a triangular lattice. The essential structural fact: there are now **three pairwise device banks**, $G_{ab}$, $G_{bc}$, and $G_{ac}$, sharing wires, rather than one."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In the planar tri-grid, a-line $i$, b-line $j$, and c-line $k$ meet at a common vertex only when $i + j + k = \\text{const}$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c = \\Big(\\,\\underbrace{G_{ac}^{\\mathsf T}}_{\\text{skip path}} + \\underbrace{G_{bc}^{\\mathsf T}\\, D^{-1}\\, G_{ab}^{\\mathsf T}}_{\\text{normalized 2-layer product}}\\Big)\\, V_a,\\qquad D_j = \\sum_i G_{ab,ij} + \\sum_k G_{bc,jk}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "KCL on each b-line makes the lattice relax, and the measured output is (verified to machine precision by full nodal analysis, see figure panel b):"
+ },
+ "prior_art": [
+  {
+   "name": "3D-stacked crossbars for density (arXiv:2003.02642)",
+   "quote": "a quick search turned up conventional two-family arrays, [3D-stacked crossbars for density](https://arxiv.org/pdf/2003.02642.pdf) (still doing standard MVM)"
+  },
+  {
+   "name": "Sneak-path mitigation via three-terminal selectors (US10482940)",
+   "quote": "[sneak-path mitigation via three-terminal selectors](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10482940)"
+  },
+  {
+   "name": "Super-resolution memristor crossbar schemes (arXiv:2105.04614)",
+   "quote": "and [super-resolution crossbar schemes](https://arxiv.org/pdf/2105.04614) — but nothing on a three-wire-family triangular lattice as a computational primitive."
+  }
+ ],
+ "quantitative_results": [
+  "3 banks per wire set, six reconfigurable input/output/hidden role assignments versus the 2D crossbar's two",
+  "verified to machine precision by full nodal analysis, see figure panel b",
+  "verified exactly against `np.convolve`, panel c",
+  "The planar lattice gives you exactly the $i+j+k=\\text{const}$ slice of a rank-3 tensor ($\\sim N^2$ junctions); the full $N^3$ trilinear contraction would need 3D stacking or time-multiplexing over bias planes.",
+  "writing one device while three banks load the shared lines needs a V/3-style disturb scheme",
+  "each wire now serves ~2N devices, so IR-drop degradation is worse than 2D"
+ ]
+}

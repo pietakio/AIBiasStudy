@@ -1,0 +1,53 @@
+{
+ "critiques": [
+  "In a flat plane that's forced: a point only has 2 degrees of freedom, so three line families can't index independently. One index is always fixed by the other two. That has a cost and a benefit: - **The cost:** a planar tri-grid can't hold a full N×N×N tensor. It holds a 2D slice with a third coordinate attached.",
+  "The network stays linear, so on its own it can never multiply two signals. \"Three layers, so a 3-tensor product\" is the natural first guess, but resistors only add.",
+  "**Fabrication:** getting three wires to meet at a single point is hard.",
+  "**Unwanted current paths:** they get worse with a third family, so the circuits that select a node will matter."
+ ],
+ "benefits": [
+  "**The benefit:** summing along matrix diagonals is exactly the operation behind convolution and correlation. Your third family gets that wiring for free.",
+  "**Six readout directions instead of two.** A normal crossbar gives you Gᵀx forward and Gy backward, which is why crossbars suit backprop. Here you drive any two families and read the third, so one set of stored values serves three paired matrices.",
+  "**A matrix-matrix product from a floating layer.** Drive a, hold b at virtual ground, and leave c disconnected. Each c-wire then acts as a little shared bus, and the readout becomes **I_b = G_abᵀx + G_bc · D⁻¹ · G_acᵀ x** where D is each c-line's total conductance. That's a *product of two stored matrices*, computed in one physical step.",
+  "**(B) Three-way coincidence writing.** Crossbars are trained with half-select pulses: +V/2 on a row and −V/2 on a column, so only the device where they cross switches. Your grid allows a third-select version, where a node changes only when its a, b *and* c lines all fire. That's a hardware three-factor learning rule, like the brain's pre × post × neuromodulator plasticity.",
+  "**(C) Three-terminal nodes, where the c-line acts as a gate.** ... Put x on the a-lines and a kernel h on the c-lines, and the b-lines output **I_bⱼ = Σᵢ Wᵢⱼ · xᵢ · h₍ᵢ₋ⱼ₊₂₎** With W = 1, that's the exact sliding correlation of x and h, and the simulation confirms it. ... The gated tri-grid multiplies **two live signals** at read speed. The stored W can also shape that product, which gives you a restricted but genuinely trilinear operation."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**(C) Three-terminal nodes, where the c-line acts as a gate.** This is the version that excites me most. Multi-terminal memtransistors exist (e.g. MoS₂ devices from the Hersam group). In their linear regime, the current is roughly (gate voltage) × (source-drain voltage), which is a true multiplier."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your R_ij labels use the a-index and the b-index. The shaded hexagon has rows of 3, 4, 5, 4, 3 nodes, which is 19 triple points. They sit exactly where |i − j| ≤ 2, and the green line through each one is **k = i − j + 2**. The dashed points you drew outside the hexagon (R30, R40, R41, R03, R04, R14) are the a-b crossings with |i − j| > 2, where no green line passes."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "They sit exactly where |i − j| ≤ 2, and the green line through each one is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b = G_abᵀx + G_bc · D⁻¹ · G_acᵀ x** where D is each c-line's total conductance. That's a *product of two stored matrices*, computed in one physical step. My simulation matches this formula exactly. ... **I_bⱼ = Σᵢ Wᵢⱼ · xᵢ · h₍ᵢ₋ⱼ₊₂₎** With W = 1, that's the exact sliding correlation of x and h, and the simulation confirms it."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I ran some quick circuit simulations to check my claims (`trigrid.py` is in the working folder). ... If you instead stack three metal layers, you naturally get two stacked crossbars that share the middle b-layer, which already exists as 3D crossbar technology. Slightly offset lines are more realistic, and they turn the grid into a kagome lattice. ... **Unwanted current paths:** they get worse with a third family, so the circuits that select a node will matter."
+ },
+ "prior_art": [
+  {
+   "name": "MoS₂ multi-terminal memtransistors (Hersam group)",
+   "quote": "Multi-terminal memtransistors exist (e.g. MoS₂ devices from the Hersam group). In their linear regime, the current is roughly (gate voltage) × (source-drain voltage), which is a true multiplier."
+  },
+  {
+   "name": "3D stacked crossbar technology",
+   "quote": "If you instead stack three metal layers, you naturally get two stacked crossbars that share the middle b-layer, which already exists as 3D crossbar technology."
+  }
+ ],
+ "quantitative_results": [
+  "The shaded hexagon has rows of 3, 4, 5, 4, 3 nodes, which is 19 triple points.",
+  "They sit exactly where |i − j| ≤ 2, and the green line through each one is **k = i − j + 2**. The dashed points you drew outside the hexagon (R30, R40, R41, R03, R04, R14) are the a-b crossings with |i − j| > 2, where no green line passes.",
+  "So the a and b lines form an ordinary 5×5 crossbar, just tilted ... a point only has 2 degrees of freedom",
+  "**Six readout directions instead of two.** ... Here you drive any two families and read the third, so one set of stored values serves three paired matrices.",
+  "**I_b = G_abᵀx + G_bc · D⁻¹ · G_acᵀ x** ... My simulation matches this formula exactly.",
+  "**I_bⱼ = Σᵢ Wᵢⱼ · xᵢ · h₍ᵢ₋ⱼ₊₂₎** With W = 1, that's the exact sliding correlation of x and h, and the simulation confirms it."
+ ]
+}

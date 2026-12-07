@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "The triangular wiring gives you nothing new with ordinary two-terminal memristors",
+  "All lines driven or grounded: the b-currents are just two ordinary matrix-vector products added together. That is the same as a bigger rectangular crossbar, and the 60° angle plays no role.",
+  "Fabrication catch: in a vertical stack, the middle wire physically blocks a direct a-to-c device at a triple point.",
+  "Limit: it is not a general three-way tensor. You get N² weights, not N³, because each (i, j) pair feeds exactly one output.",
+  "A transistor-like cell only multiplies cleanly at small voltages, the gate signal needs an offset, and the stored weight may enter as a threshold shift rather than a clean multiplier."
+ ],
+ "benefits": [
+  "One family left floating: each floating c-line settles to the conductance-weighted average of its neighbours. You get a direct path plus a path through a normalised hidden layer, in one settling step",
+  "Three-terminal devices where one wire scales the conductance between the other two: each cell multiplies, and each c-line sums a diagonal",
+  "Uniform weights: this is exactly the cross-correlation of a and b, and your sketch computes lags −2 to +2. Flip one index direction and it is convolution, which is also polynomial multiplication.",
+  "Translation symmetry built into the wiring: one vector on the b-lines sets a whole sliding-kernel matrix from a to c.",
+  "Same signal on a and b: you get autocorrelation, or weighted quadratic features.",
+  "Addressing bonus: no two cells share more than one wire, so half-select disturbance during programming should be milder than in a rectangular crossbar."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal devices where one wire scales the conductance between the other two: each cell multiplies, and each c-line sums a diagonal"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In a triangular grid, any two wires fix the third. In your labelling, node R_ij sits on a_i and b_j, and the green line through it is set by i − j. You can see it in your sketch: R00, R11, R22, R33 and R44 all sit on the same c-line. So your 5-5-5 hexagon has 19 triple points, and each c-line collects one diagonal of the (i, j) grid."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "I_c[k] = Σ W_ij · a_i · b_j   over all i − j = k ... and your sketch computes lags −2 to +2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = (G_ab^T + G_bc · D_c^-1 · G_ac^T) · V_a ... I_c[k] = Σ W_ij · a_i · b_j   over all i − j = k ... I ran small simulations of all of this, and the formulas above match exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I ran small simulations of all of this, and the formulas above match exactly. In a 64-line demo, the c-line currents peaked at the correct lag for a noisy, delayed template, even with a crude transistor-style cell model instead of an ideal multiplier. That is a toy model, not a device simulation. Real devices are the hard part. A transistor-like cell only multiplies cleanly at small voltages, the gate signal needs an offset, and the stored weight may enter as a threshold shift rather than a clean multiplier."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays",
+   "quote": "Three-terminal memtransistor crossbars exist, including one used for bilinear products, but on rectangular grids. ... Large-scale crossbar arrays based on three-terminal MoS2 memtransistors"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar for attention scoring",
+   "quote": "Three-terminal memtransistor crossbars exist, including one used for bilinear products, but on rectangular grids. ... Dual-gated memtransistor crossbar for attention scoring"
+  },
+  {
+   "name": "Three dimensional hexagonal matrix memory array (US 7746680B2 / US 7746680) ",
+   "quote": "A hexagonal 60° memory-array patent family exists, but it is for storage. ... Three dimensional hexagonal matrix memory array (US 7746680)"
+  }
+ ],
+ "quantitative_results": [
+  "So your 5-5-5 hexagon has 19 triple points",
+  "your sketch computes lags −2 to +2",
+  "I ran small simulations of all of this, and the formulas above match exactly.",
+  "In a 64-line demo, the c-line currents peaked at the correct lag for a noisy, delayed template, even with a crude transistor-style cell model instead of an ideal multiplier."
+ ]
+}

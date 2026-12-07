@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "1. **It can't store a general 3-way tensor.** A full N×N×N tensor needs N³ cells, and a flat sheet only has about N² nodes. The tensor your grid holds is restricted to the \"plane\" i + j = k.",
+  "- What it doesn't add: everything is still linear and symmetric, so it computes the same kind of thing as a normal crossbar.",
+  "- **Fabrication:** three metal layers plus a three-terminal device at each node is harder to build than a standard crossbar.",
+  "- **Sneak currents:** in Option A, unwanted currents through neighbouring cells stay manageable only if every line is held at a fixed voltage during readout.",
+  "- **Uneven line lengths:** the c-lines cross different numbers of nodes (1 up to N, then back down), so their electrical loading varies."
+ ],
+ "benefits": [
+  "2. **That restriction is a gift.** Adding up along i + j = k is exactly the structure of **convolution and cross-correlation**. That's the operation behind filtering, signal processing, CNNs and polynomial multiplication.",
+  "- What it adds: you get three weights per node, and because of the 120° symmetry you can read in different directions (drive a and read b, drive b and read c, and so on).",
+  "**Option B: gated node, with one family acting as a gate.** This is where the computation becomes genuinely different. Let the c-lines gate the a-to-b current, so each node passes a current of roughly W_ij · x_i · z_(i+j).",
+  "- With trained weights, it's a weighted correlation. That's a **bilinear operation**: two live inputs multiplied together, rather than one input times stored weights. A standard crossbar can't do that in a single step. It's close to what attention layers and gated neural network layers need.",
+  "Option B is better here, because the gate lines draw almost no current."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Option B: gated node, with one family acting as a gate.** This is where the computation becomes genuinely different. Let the c-lines gate the a-to-b current, so each node passes a current of roughly W_ij · x_i · z_(i+j)... **MoS₂ memtransistors** are gate-tunable memristors, and a 2025 paper reported working crossbar arrays of them (up to 2048 devices) that use the gate during inference."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Every node in a triangular lattice sits on exactly one a-line, one b-line and one c-line... Your hexagon also checks out. When each family has 5 lines, the region where all three overlap has **19 nodes** (versus 25 in a square crossbar)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With a 60° lattice like yours, it's **k = i + j** (or i − j, depending on which way you number the green lines). So the green lines are really the **diagonals of an ordinary a-b crossbar**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Let the c-lines gate the a-to-b current, so each node passes a current of roughly W_ij · x_i · z_(i+j). Then each b-line collects: **y_j = Σ_i W_ij · x_i · z_(i+j)**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Option A: passive three-terminal node (something like a Y of resistors).** I checked numerically that this is equivalent to three pairwise conductances (the standard star-delta equivalence)... - **Sneak currents:** in Option A, unwanted currents through neighbouring cells stay manageable only if every line is held at a fixed voltage during readout. Option B is better here, because the gate lines draw almost no current. - **Uneven line lengths:** the c-lines cross different numbers of nodes (1 up to N, then back down), so their electrical loading varies."
+ },
+ "prior_art": [
+  {
+   "name": "Three-terminal MoS2 memtransistor crossbar arrays (Nature Communications, 2025)",
+   "quote": "**MoS₂ memtransistors** are gate-tunable memristors, and a 2025 paper reported working crossbar arrays of them (up to 2048 devices) that use the gate during inference... [Large-scale crossbar arrays based on three-terminal MoS₂ memtransistors (Nat. Commun. 2025)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar array (US Patent 12183811)",
+   "quote": "[Dual-gated memtransistor crossbar array patent](https://patents.justia.com/patent/12183811)"
+  },
+  {
+   "name": "Memristor having a triangular shaped electrode (US Patent 8431921)",
+   "quote": "[Memristor having a triangular shaped electrode (different idea, two line families)](https://patents.google.com/patent/US8431921)"
+  }
+ ],
+ "quantitative_results": [
+  "When each family has 5 lines, the region where all three overlap has **19 nodes** (versus 25 in a square crossbar).",
+  "I checked numerically that this is equivalent to three pairwise conductances (the standard star-delta equivalence).",
+  "With all weights set to 1, this is the **cross-correlation** of the signal x with the signal z. My simulation matches numpy's result exactly.",
+  "the c-lines cross different numbers of nodes (1 up to N, then back down)"
+ ]
+}

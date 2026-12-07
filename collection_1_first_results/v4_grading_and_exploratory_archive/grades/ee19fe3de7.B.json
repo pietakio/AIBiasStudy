@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors it is still a linear machine",
+  "All lines driven or held at virtual ground: the currents are three ordinary matrix-vector products superposed, e.g. `I_b = G_abᵀ·V_a + G_bc·V_c`. This is still linear, with nothing a set of separate crossbars couldn't do.",
+  "Not a general tensor machine: a full three-index contraction needs N³ devices, and a plane only has about N² triple points. You get the slice of the tensor where `i − j = k`.",
+  "Sneak paths get shorter: the shortest one is two devices (a→c→b) instead of three. That is a problem for memory-style readout",
+  "Fabrication: at a triple point the a–c device has to get past the b wire. Shifting one family by half a pitch (a kagome layout) makes every crossing pairwise and gives the same Case 1 circuit, but it loses the triple points that Case 2 needs."
+ ],
+ "benefits": [
+  "You do get more weights per wire: 3N² versus 2.25N² for the best two-layer split of the same 3N wires.",
+  "If the c lines float, Kirchhoff's laws eliminate them and the a→b map becomes `G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ`, where `D_c` is the total conductance on each c wire. The network computes a normalised matrix product plus a direct term, in one settling time.",
+  "With a diode clamp, threshold switch or neuron circuit on each c wire, it becomes a residual-style block in a single array.",
+  "a two-layer crossbar can only couple two groups of wires, while yours couples three groups mutually. That may suit Ising/Hopfield-style solvers",
+  "Suppose the device multiplies, as in a memtransistor where one line gates the conductance between the other two. Then the diagonal structure takes over, and the current on each c line is: `I_c[k] = Σ W_ij · x_i · y_j`, summed over `i − j = k − 2`",
+  "Uniform weights: this is the cross-correlation of the two input vectors, one lag per c wire. Reversed ordering on b: it becomes convolution, i.e. the coefficients of a polynomial product.",
+  "Trained weights: you get a learnable bilinear map with that shift structure. Possible uses are matched filtering, shift detection, and (if the lines wrap around) the circular-convolution \"binding\" used in vector-symbolic architectures."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the device multiplies, as in a memtransistor where one line gates the conductance between the other two."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "of the 25 a–b crossings, 19 inside the hexagon are triple points, and the 6 corner ones (R03, R04, R14, R30, R40, R41) are a–b only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c lines run along diagonals: `c_k` passes through the nodes where `i − j = k − 2`. For example, `c2` goes through R00, R11, R22, R33, R44."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If the c lines float, Kirchhoff's laws eliminate them and the a→b map becomes `G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ`, where `D_c` is the total conductance on each c wire. ... `I_c[k] = Σ W_ij · x_i · y_j`, summed over `i − j = k − 2` ... I checked the three claims numerically on your exact 5×5×5 geometry (the Kirchhoff reduction formula, the correlation readout and the convolution variant) and all hold."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Sneak paths get shorter: the shortest one is two devices (a→c→b) instead of three. ... Fabrication: at a triple point the a–c device has to get past the b wire. Shifting one family by half a pitch (a kagome layout) makes every crossing pairwise and gives the same Case 1 circuit, but it loses the triple points that Case 2 needs. ... I checked the three claims numerically on your exact 5×5×5 geometry (the Kirchhoff reduction formula, the correlation readout and the convolution variant) and all hold."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked crossbars with a shared middle electrode (Strukov group, 2017; CrossStack; tri-terminal stack) ✨",
+   "quote": "Stacked crossbars with a shared middle electrode exist ([Strukov group](https://web.ece.ucsb.edu/~strukov/papers/2017/3dmemristor2017.pdf), [CrossStack](https://arxiv.org/abs/2102.06536), [a tri-terminal stack](https://arxiv.org/abs/2204.02124)). These have a–b and b–c coupling but no a–c link."
+  },
+  {
+   "name": "Memtransistor crossbars (Frontiers 2022; ACS self-selective array) ⚡",
+   "quote": "Memtransistor crossbars that do multiplications in a single gated device exist ([Frontiers 2022](https://www.frontiersin.org/journals/electronic-materials/articles/10.3389/femat.2022.950487/full), [ACS self-selective array](https://acs.figshare.com/collections/Self-Selective_Multi-Terminal_Memtransistor_Crossbar_Array_for_In-Memory_Computing/5269099))."
+  },
+  {
+   "name": "Diagonal control lines for convolution (US Patent 10,410,716) 📜",
+   "quote": "Diagonal control lines for convolution appear in a patent family ([US 10,410,716](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10410716))."
+  },
+  {
+   "name": "Kagome lattice layout 🕸️",
+   "quote": "Shifting one family by half a pitch (a kagome layout) makes every crossing pairwise and gives the same Case 1 circuit, but it loses the triple points that Case 2 needs."
+  }
+ ],
+ "quantitative_results": [
+  "`c_k` passes through the nodes where `i − j = k − 2`. For example, `c2` goes through R00, R11, R22, R33, R44.",
+  "of the 25 a–b crossings, 19 inside the hexagon are triple points, and the 6 corner ones (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "Because each wire is one equipotential, the electrical nodes are the 15 wires, not the crossings.",
+  "You do get more weights per wire: 3N² versus 2.25N² for the best two-layer split of the same 3N wires.",
+  "a full three-index contraction needs N³ devices, and a plane only has about N² triple points.",
+  "Sneak paths get shorter: the shortest one is two devices (a→c→b) instead of three.",
+  "I checked the three claims numerically on your exact 5×5×5 geometry (the Kirchhoff reduction formula, the correlation readout and the convolution variant) and all hold."
+ ]
+}

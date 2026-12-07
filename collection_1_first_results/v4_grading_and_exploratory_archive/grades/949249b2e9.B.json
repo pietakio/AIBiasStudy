@@ -1,0 +1,61 @@
+{
+ "critiques": [
+  "with ordinary two-terminal memristors it computes nothing a larger rectangular crossbar cannot",
+  "your hexagon truncates the output to the central N lags. A rhombus with 2N − 1 c wires would give the full result.",
+  "Sneak paths: the graph contains triangles, so the shortest sneak path has two devices instead of three. Single-device reads are harder to isolate.",
+  "Fabrication: at a coincident triple point, an a–c device must pass the b wire. Offsetting one family by half a cell (a kagome layout) gives clean pairwise crossings but removes the index constraint, and with it the convolution property."
+ ],
+ "benefits": [
+  "Shearing your drawing turns it into an ordinary a–b crossbar with the c wires running along its diagonals (see `trigrid_sheared.png`). In your labelling, the c line through R_ij is k = i − j + 2.",
+  "Drive a; b and c at virtual ground (your I_b, I_c) | I_b = G_abᵀV_a and I_c = G_acᵀV_a simultaneously",
+  "Drive a; float b; read c | I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire | A direct path plus a normalised two-stage path",
+  "The floating-layer mode becomes a physical hidden layer with a skip connection only if the b wires are given a nonlinearity.",
+  "The practical gains here are density and wiring, not function: 3N² device sites on 3N wires, against 2.25N² for a two-layer array with the same wire count.",
+  "If each triple point is a gated device, so that the a-to-c current is proportional to w_ij·V_a,i·V_b,j, then each c wire sums one diagonal: I_c[k] = Σ_{i−j=k−2} w_ij a_i b_j",
+  "Uniform weights: this is the cross-correlation of the two input vectors at lags −2 to +2. Numbering the b wires in reverse gives the convolution; both match NumPy's \"same\" mode exactly.",
+  "Programmable weights: the array computes a position-dependent bilinear form.",
+  "The sliding and weight-sharing of a convolution are done by the wiring in one settling step, where a two-layer array needs kernel replication or time-multiplexing."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each triple point is a gated device, so that the a-to-c current is proportional to w_ij·V_a,i·V_b,j, then each c wire sums one diagonal: I_c[k] = Σ_{i−j=k−2} w_ij a_i b_j"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "the hexagon has 19 triple points, and each pair of families has 6 further crossings with no third wire (your R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, the c line through R_ij is k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire ... I_c[k] = Σ_{i−j=k−2} w_ij a_i b_j ... I checked the claims below numerically for your N = 5 layout"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Sneak paths: the graph contains triangles, so the shortest sneak path has two devices instead of three. Single-device reads are harder to isolate. Fabrication: at a coincident triple point, an a–c device must pass the b wire. Offsetting one family by half a cell (a kagome layout) gives clean pairwise crossings but removes the index constraint, and with it the convolution property."
+ },
+ "prior_art": [
+  {
+   "name": "MoS₂ memtransistor crossbars",
+   "quote": "The ingredients do exist: [large MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar for vector-matrix-vector products",
+   "quote": "a [dual-gated memtransistor crossbar computing vector–matrix–vector products](https://par.nsf.gov/servlets/purl/10538088) (search summary only; I did not read the paper)"
+  },
+  {
+   "name": "Eight-layer 3D memristor arrays running convolution kernels",
+   "quote": "and [eight-layer 3D memristor arrays running convolution kernels](https://www.nature.com/articles/s41928-020-0397-9.pdf)."
+  }
+ ],
+ "quantitative_results": [
+  "the hexagon has 19 triple points",
+  "each pair of families has 6 further crossings with no third wire (your R03, R04, R14, R30, R40, R41).",
+  "3N² device sites on 3N wires, against 2.25N² for a two-layer array with the same wire count.",
+  "this is the cross-correlation of the two input vectors at lags −2 to +2. Numbering the b wires in reverse gives the convolution; both match NumPy's \"same\" mode exactly.",
+  "A rhombus with 2N − 1 c wires would give the full result.",
+  "the graph contains triangles, so the shortest sneak path has two devices instead of three."
+ ]
+}

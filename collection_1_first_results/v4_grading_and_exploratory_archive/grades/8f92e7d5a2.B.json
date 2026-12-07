@@ -1,0 +1,69 @@
+{
+ "critiques": [
+  "With ordinary two-terminal memristors, the tri-grid is still a linear matrix machine, just wired differently.",
+  "One blob or three devices makes no difference: a single junction touching all three wires (a star) is exactly equivalent to three pairwise memristors (a delta).",
+  "No density gain as drawn: the hexagon holds 57 pairwise couplings on 15 wires; a 7×8 ordinary crossbar holds 56.",
+  "Limit: this is not a full three-index tensor. The plane only hosts the roughly N² triples satisfying the diagonal constraint; a full N³ tensor needs a true 3D structure.",
+  "Sneak paths: at a triple point, the a–b device sits in parallel with a two-device a–c–b path in the same node, so every wire must be held at a defined potential or you need selectors.",
+  "Fabrication: a vertical a/b/c stack naturally gives a–b and b–c devices but not a–c, because the middle wire is in the way. You either need a real three-terminal device at each node, or you offset the c-wires so the three crossings separate."
+ ],
+ "benefits": [
+  "Rows and columns sum over one index each; the third family sums along diagonals. This is the distinctive property of the tri-grid.",
+  "Grounding b and c: driving a gives two independent matrix-vector products at once, G_ab·x on b and G_ca·x on c.",
+  "Floating c: the current on b becomes (G_ab + G_bc·D_c⁻¹·G_ca)·x, where D_c is the total conductance on each c-wire. That is a hidden layer computed in one settling step, with the c-voltages as leaky weighted averages of the inputs. The output is still linear in the voltages but is a rational function of the stored weights.",
+  "If one wire modulates the conductance between the other two (a gated memristor or memtransistor), the diagonal structure gives:",
+  "Correlation of two live signals: with multiplying nodes, wire c_k collects the sum of x_i·y_j over i − j = k − 2. That is the cross-correlation of x and y at lags −2 to 2, and c2 alone reads the dot product x·y.",
+  "Convolution with a live kernel: with the c-voltages gating uniform a–b devices, b reads a banded convolution of x whose kernel is the voltage vector on c, not stored weights."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If one wire modulates the conductance between the other two (a gated memristor or memtransistor), the diagonal structure gives:"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: of the 25 a–b crossings, 19 lie in the hexagon where a c-wire also passes. The six corner ones (R04, R14, R03, R30, R40, R41) are plain a–b crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Diagonals: in your labelling, wire c_k passes through the nodes R_ij with i − j = k − 2. So the c-wires run along the diagonals of the a–b matrix, and the middle one, c2, passes through R00, R11, R22, R33, R44 (the main diagonal)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Floating c: the current on b becomes (G_ab + G_bc·D_c⁻¹·G_ca)·x, where D_c is the total conductance on each c-wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the claims below numerically on your exact 5-5-5 layout (script: trigrid_check.py in the working directory)."
+ },
+ "prior_art": [
+  {
+   "name": "Stacked 3D crossbars (Patent US7763978) ",
+   "quote": "Stacked 3D crossbars: these already share a middle electrode between layers ([patent US7763978](https://patents.google.com/patent/US7763978), [Si/SiO2/Si 3D arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5465358/))."
+  },
+  {
+   "name": "Si/SiO2/Si 3D crossbar arrays (PMC5465358) ",
+   "quote": "Stacked 3D crossbars: these already share a middle electrode between layers ([patent US7763978](https://patents.google.com/patent/US7763978), [Si/SiO2/Si 3D arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5465358/))."
+  },
+  {
+   "name": "2048-device MoS2 memtransistor crossbar arrays",
+   "quote": "Memtransistor crossbars: these have a gate line as a third terminal ([2048-device MoS2 arrays](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), [dual-gated crossbar patent](https://patents.justia.com/patent/12183811), [IEEE Spectrum on the memtransistor](https://spectrum.ieee.org/nanoclast/semiconductors/devices/memtransistor-forms-foundational-circuit-element-to-neuromorphic-computing))."
+  },
+  {
+   "name": "Dual-gated crossbar array (US Patent 12183811) ",
+   "quote": "Memtransistor crossbars: these have a gate line as a third terminal ([2048-device MoS2 arrays](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), [dual-gated crossbar patent](https://patents.justia.com/patent/12183811), [IEEE Spectrum on the memtransistor](https://spectrum.ieee.org/nanoclast/semiconductors/devices/memtransistor-forms-foundational-circuit-element-to-neuromorphic-computing))."
+  },
+  {
+   "name": "Memtransistor neuromorphic circuit elements (Sangwan & Hersam Nature 2018 / IEEE Spectrum) ",
+   "quote": "Memtransistor crossbars: these have a gate line as a third terminal ([2048-device MoS2 arrays](https://pure.psu.edu/en/publications/large-scale-crossbar-arrays-based-on-three-terminal-mossub2sub-me/), [dual-gated crossbar patent](https://patents.justia.com/patent/12183811), [IEEE Spectrum on the memtransistor](https://spectrum.ieee.org/nanoclast/semiconductors/devices/memtransistor-forms-foundational-circuit-element-to-neuromorphic-computing))."
+  }
+ ],
+ "quantitative_results": [
+  "of the 25 a–b crossings, 19 lie in the hexagon where a c-wire also passes.",
+  "The six corner ones (R04, R14, R03, R30, R40, R41) are plain a–b crossings.",
+  "wire c_k passes through the nodes R_ij with i − j = k − 2. So the c-wires run along the diagonals of the a–b matrix, and the middle one, c2, passes through R00, R11, R22, R33, R44 (the main diagonal).",
+  "the hexagon holds 57 pairwise couplings on 15 wires; a 7×8 ordinary crossbar holds 56.",
+  "Extending the wires until every pair crosses gives 75 (all-to-all would be 105).",
+  "That is the cross-correlation of x and y at lags −2 to 2, and c2 alone reads the dot product x·y.",
+  "The plane only hosts the roughly N² triples satisfying the diagonal constraint; a full N³ tensor needs a true 3D structure."
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "critiques": [
+  "each node is set by just two indices, because the third follows from them. So this is *not* a 3D tensor of N³ weights. It's still a 2D sheet of about N² cells, with a third way of reading it.",
+  "With ordinary memristors (two-terminal resistors), a three-family grid can't compute anything a regular crossbar can't.",
+  "By the star-to-triangle (Y-Δ) transform, which is exact and reversible for three terminals, the network is exactly **three ordinary crossbars sharing the same nodes** (a–b, b–c, c–a).",
+  "There's also no density gain. With 3 devices per node you get about (9/4)N² devices on 3N terminals. A square crossbar with 3N/2 lines per side has exactly the same count. Since the ADCs and DACs on the terminals dominate cost, that's a wash.",
+  "**Fabrication.** Three wire layers crossing at one point naturally form a stack (a–device–b–device–c), with b as a shared middle electrode. The multiplying cell needs a transistor, so you lose the density of a passive crossbar.",
+  "**Sneak paths.** Passive tri-grids have more parasitic current paths than crossbars, because each node touches three lines. The correlation mode needs active cells (or at least selector devices) anyway.",
+  "add wire resistance and device variation to the correlation mode to see how accuracy drops with N"
+ ],
+ "benefits": [
+  "Drive the a-lines and hold b and c at virtual ground, and you read I_b = G_abᵀV_a and I_c = G_ca·V_a at the same time. That's handy: six matrix-vector products (three matrices plus their transposes) from one physical array.",
+  "Suppose each node's current is w_ij · x_i · y_j: input x on the a-lines, input y on the b-lines, and the current flows out on c. Two ways to build that: - a gated cell (a transistor in series with a memristor) - a subthreshold transistor with its gate on a and source on b.",
+  "If you put a three-terminal cell at each node, one where two lines multiply and the third collects the result, the grid computes the **cross-correlation of two live input vectors in one step**.",
+  "**Both operands are live.** Standard in-memory computing can't do data-times-data products without rewriting the array first. That's a known bottleneck, e.g. for transformer attention.",
+  "**Stored weights give more than plain correlation.** With programmed w_ij you get a weighted, lag-structured bilinear map: a sparse 3-tensor T_ijm = w_ij·δ(m, i−j). Applications include time-delay estimation, matched filtering of two streams, and sliding-window similarity.",
+  "**Tilt the third family the other way** (along i + j = const) and you get convolution, which is the same as polynomial multiplication.",
+  "With only a and b (a normal crossbar), two hits produce \"ghost\" candidates at the other two crossings. The third direction removes them (right panel, N = 41) ... it could be useful for reading out sparse memristor states or spike events."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you put a three-terminal cell at each node, one where two lines multiply and the third collects the result, the grid computes the **cross-correlation of two live input vectors in one step** ... Two ways to build that: - a gated cell (a transistor in series with a memristor) - a subthreshold transistor with its gate on a and source on b."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only the 5 middle diagonals get a c-line. That gives the 19 nodes in your shaded hexagon. The 6 crossings you drew dashed (R30, R40, R41, R03, R04, R14) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels, R_ij is where a-line *i* crosses b-line *j*. The green c-lines pass through R00→R11→R22…, so **c-line k follows the diagonal i − j = k − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c}(m) = \\sum_{i-j=m} w_{ij}\\,x_i\\,y_j$$ With all w = 1, that is the **cross-correlation of x and y**. In the simulation (N = 41 lines per family, lags −20…+20), the c-line currents match `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I built a full resistor network with a random three-resistor \"star\" at every node and reduced it to the 15 line terminals. The results: - The terminal response matrix is symmetric and its rows sum to zero, as Kirchhoff's laws require for any linear resistor network. - By the star-to-triangle (Y-Δ) transform, which is exact and reversible for three terminals, the network is exactly **three ordinary crossbars sharing the same nodes** (a–b, b–c, c–a)."
+ },
+ "prior_art": [
+  {
+   "name": "Translinear circuits",
+   "quote": "a subthreshold transistor with its gate on a and source on b. Its current goes as e^(V_a) · e^(−V_b), a product of exponentially encoded inputs (the \"translinear\" trick)."
+  },
+  {
+   "name": "XYU-GEM particle detector (arXiv 2303.18105)",
+   "quote": "Particle detectors use a third, tilted strip layer for exactly this reason (the XYU-GEM, and 3-view fiber detectors)."
+  },
+  {
+   "name": "3-view fiber and 120° three-layer strip detectors (arXiv 2601.07633, US10159451, arXiv physics/0402039)",
+   "quote": "Particle detectors use a third, tilted strip layer for exactly this reason (the XYU-GEM, and 3-view fiber detectors) ... [Strip-detector patent, 120° three-layer arrangement](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10159451)"
+  },
+  {
+   "name": "Lin & Xia triangular-wire crossbar (EIPBN 2014)",
+   "quote": "[Lin & Xia, triangular-wire crossbar (EIPBN 2014)](https://eipbn.org/abstracts/2014/papers/P11-5.pdf)"
+  },
+  {
+   "name": "US8431921B2 – memristor with triangular electrode",
+   "quote": "[US8431921B2 – memristor with triangular electrode](https://patents.google.com/patent/US8431921)"
+  },
+  {
+   "name": "In-memory computing transformer attention architectures (arXiv 2410.15977, JCU)",
+   "quote": "Standard in-memory computing can't do data-times-data products without rewriting the array first. That's a known bottleneck, e.g. for transformer attention. ... [Attention's lack of a fixed operand in in-memory computing (arXiv 2410.15977)](https://arxiv.org/html/2410.15977v1)"
+  }
+ ],
+ "quantitative_results": [
+  "The peak at −7 is just the sign convention: y is x delayed by 7, so the peak lands at i − j = −7.",
+  "Only the 5 middle diagonals get a c-line. That gives the 19 nodes in your shaded hexagon. The 6 crossings you drew dashed (R30, R40, R41, R03, R04, R14) have no c-line.",
+  "In general, with N lines per family you get (3N² + 1)/4 nodes.",
+  "I built a full resistor network with a random three-resistor \"star\" at every node and reduced it to the 15 line terminals. The results: - The terminal response matrix is symmetric and its rows sum to zero",
+  "six matrix-vector products (three matrices plus their transposes) from one physical array.",
+  "With 3 devices per node you get about (9/4)N² devices on 3N terminals. A square crossbar with 3N/2 lines per side has exactly the same count.",
+  "In the simulation (N = 41 lines per family, lags −20…+20), the c-line currents match `np.correlate` exactly.",
+  "| 2 | 1.5 | 0.000 |",
+  "| 4 | 8.6 | 0.4 |",
+  "| 8 | 36.3 | 5.2 |"
+ ]
+}

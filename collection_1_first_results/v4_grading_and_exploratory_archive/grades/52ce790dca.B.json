@@ -1,0 +1,57 @@
+{
+ "critiques": [
+  "In a plane, two lines from different families meet at most once. So every node is fixed by its (i, j) pair, and there are at most N² nodes, not N³. The tri-grid therefore **does not hold a rank-3 tensor of independent weights**.",
+  "No passive linear arrangement can multiply two inputs together, so this version gives structured sparsity and some parallel fan-out, but **no new kind of computation**.",
+  "**Fabrication:** it needs three metal levels, plus vias for any a–c device. The 60° wires break Manhattan design rules, but the sheared layout (45° diagonals) is the same circuit.",
+  "**Uneven line loading:** lines carry between s and 2s−1 nodes, so IR drop and capacitance differ from line to line and calibration has to account for it.",
+  "**Gate behaviour:** memtransistor transfer curves aren't linear. You would need a restricted bias range or a differential pair for each weight, and signed inputs on the c-family need separate handling."
+ ],
+ "benefits": [
+  "Useful modes: drive a, then read b and c to get two matrix–vector multiplications from one input; or drive a and b and read c to get I_c = A·x + B·y.",
+  "**(b) Three-terminal (gated) devices.** This version is genuinely interesting. Suppose the node device carries current from a to b, and the c-line sets its conductance: I = w_ij · g(V_c,k) · V_a,i, with g roughly linear over the operating range.",
+  "**Stored weights are multiplied by a Toeplitz mask that is supplied as an input**, all in one read. The output is bilinear in x and z.",
+  "**If all weights are equal, the array computes the cross-correlation of x and z** over lags −(s−1) to +(s−1). If the c-family ran the other way, the relation would be k = i + j, and it would compute convolution.",
+  "**(c) Programming with three-way coincidence.** You could set a device only when all three of its lines are pulsed together. That allows three-factor update rules, Δw ∝ x_i·δ_j·m_k, of the kind used in neuromodulated learning."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**(b) Three-terminal (gated) devices.** This version is genuinely interesting. Suppose the node device carries current from a to b, and the c-line sets its conductance: I = w_ij · g(V_c,k) · V_a,i, with g roughly linear over the operating range."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are three families of 5 lines each: **a** (red, running down to the right), **b** (yellow, horizontal) and **c** (green, running up to the right). - Nodes are labelled R_ij, meaning the crossing of a_i and b_j. In the shaded hexagon, all three families pass through each node. - The hexagon has side s = 3, which gives 2s−1 = 5 lines per family and 3s²−3s+1 = **19 nodes**. Each line carries 3, 4, 5, 4 and 3 nodes."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c-line at node (i, j) is fixed by the index: **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, z_{\\,i-j+2}\\; x_i \\quad\\Longrightarrow\\quad \\mathbf{I}_b = \\big(W \\circ T(\\mathbf z)\\big)^{\\!\\top}\\mathbf x$$ ... I checked both results numerically against `np.correlate`."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**Uneven line loading:** lines carry between s and 2s−1 nodes, so IR drop and capacitance differ from line to line and calibration has to account for it. - **Gate behaviour:** memtransistor transfer curves aren't linear. You would need a restricted bias range or a differential pair for each weight, and signed inputs on the c-family need separate handling."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale three-terminal MoS₂ memtransistor crossbars",
+   "quote": "**Gated crossbars exist.** Large MoS₂ memtransistor crossbars (up to 2048 devices) have been demonstrated, and that work stresses using the gate *during* computation, not only for programming. What I did not find is gates wired as a third, diagonal line family to create the W∘T(z) structure."
+  },
+  {
+   "name": "US Patent 10410716 / US Patent 10497440 (Crossbar arrays with diagonal control lines)",
+   "quote": "**Diagonal control lines appear in one patent search result:** a single control line connected to all junctions along a diagonal of a crossbar. You should look at this before claiming novelty for the topology."
+  },
+  {
+   "name": "Lin et al., Nat. Electron. 3, 225 (2020) — Three-dimensional memristor circuits as complex neural networks",
+   "quote": "**Convolution is already mapped onto memristor hardware geometry** in 3D form, for example Lin et al., *Nat. Electron.* 3, 225 (2020). Purely analog correlators also have a long history."
+  }
+ ],
+ "quantitative_results": [
+  "The hexagon has side s = 3, which gives 2s−1 = 5 lines per family and 3s²−3s+1 = **19 nodes**.",
+  "Each line carries 3, 4, 5, 4 and 3 nodes.",
+  "The c-line at node (i, j) is fixed by the index: **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24.",
+  "By the Y–Δ transform, this is the same as **three banded N×N crossbars that share lines**, with roughly 3s² weights each, compared with 4s² for a full square.",
+  "**If all weights are equal, the array computes the cross-correlation of x and z** over lags −(s−1) to +(s−1). If the c-family ran the other way, the relation would be k = i + j, and it would compute convolution. I checked both results numerically against `np.correlate`."
+ ]
+}

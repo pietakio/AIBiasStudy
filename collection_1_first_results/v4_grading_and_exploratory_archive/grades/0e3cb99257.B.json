@@ -1,0 +1,45 @@
+{
+ "critiques": [
+  "Everything above is still *linear*, because two-terminal resistors are linear — three layers of them give you richer *structured* linear algebra (block forms, sums, compositions).",
+  "I'd love to explore how deep you can cascade it before noise and the $D^{-1}$ attenuation eat the signal."
+ ],
+ "benefits": [
+  "**1. Fused dual MVM — \"two for one.\"** Drive layers *a* and *b*, read layer *c* with virtual-ground amplifiers (verified to 2×10⁻¹⁶): $$I_c = G_{ac}^T V_a + G_{bc}^T V_b$$ A 2-layer crossbar computes $Wx$; yours natively computes $W_1 x + W_2 y$ — an affine map $Wx + b$ (just hold $V_b$ constant for the bias!), or fusing two input modalities, with no extra summing electronics.",
+  "**2. One-shot two-layer networks — this is the one that made me sit up.** Drive *a*, read *b*, and let layer *c* **float**. Kirchhoff makes the floating layer settle to a weighted average of its inputs, and you measure: $$I_b = G_{ab}^T V_a + G_{bc}\\, D^{-1} G_{ac}^T\\, V_a$$ That's a **product of two programmable matrices** (plus a skip connection $G_{ab}$!) computed in a single passive settling step.",
+  "**3. Native complex arithmetic.** The tri-grid has a built-in ℤ₃ symmetry (rotate a→b→c→a). If you program the three pairwise crossbars as a block-circulant $\\mathrm{circ}(A,B,C)$ and encode complex signals as balanced three-phase rails (exactly like three-phase power!), the grid performs **complex matrix-vector multiplication**: $\\hat W = A + \\omega B + \\omega^2 C$.",
+  "If the R's are *in the wires* (as your labels suggest), the grid is a programmable resistive mesh, and its equilibrium solves a discrete Poisson equation — the old \"resistance network analyzer\" idea, but now *reprogrammable* with memristive edges (spatially varying conductivity σ(x,y)!). And triangular beats square here for a deep reason: the 6-neighbor stencil's leading discretization error is proportional to $\\nabla^4$ — rotationally invariant — while the square stencil's error $\\partial_x^4 + \\partial_y^4$ is not.",
+  "But if you put a genuine **three-terminal device at each triple junction** — a transistor-like element where the *c*-wire gates the *a*–*b* conductance — the node becomes $T_{ijk}$ and the array computes a true **order-3 tensor contraction**: $$I_{b,j} = \\sum_{i,k} T_{ijk}\\, V_{a,i}\\, V_{c,k}$$"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But if you put a genuine **three-terminal device at each triple junction** — a transistor-like element where the *c*-wire gates the *a*–*b* conductance — the node becomes $T_{ijk}$ and the array computes a true **order-3 tensor contraction**: $$I_{b,j} = \\sum_{i,k} T_{ijk}\\, V_{a,i}\\, V_{c,k}$$"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your three wire families (the Va diagonals, the yellow Vb horizontals, the green Vc diagonals) pairwise cross each other... Your labels (R₀₀…R₄₄) sit on wire *segments between* nodes... you drew all three lines meeting *concurrently* at each node."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "I_{b,j} = \\sum_{i,k} T_{ijk}\\, V_{a,i}\\, V_{c,k}"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "\\begin{pmatrix} I_a \\\\ I_b \\\\ I_c \\end{pmatrix} = \\begin{pmatrix} 0 & G_{ab} & G_{ac} \\\\ G_{ab}^T & 0 & G_{bc} \\\\ G_{ac}^T & G_{bc}^T & 0 \\end{pmatrix} \\begin{pmatrix} V_a \\\\ V_b \\\\ V_c \\end{pmatrix} ... I_b = G_{ab}^T V_a + G_{bc}\\, D^{-1} G_{ac}^T\\, V_a"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "And since $1, \\omega, \\omega^2$ positively span the complex plane, *nonnegative conductances reach every complex number* — no differential-pair tricks needed... My simulation: **angular anisotropy 0.0033 (square) vs 0.0001 (triangular)** — a 30× isotropy improvement for free, just from your geometry... In a real 3-layer stack, nudge one layer by half a pitch and each triple point splits into a tiny triangle — a **kagome pattern** — with three separate pairwise crossings"
+ },
+ "prior_art": [
+  {
+   "name": "Resistance network analyzer",
+   "quote": "If the R's are *in the wires* (as your labels suggest), the grid is a programmable resistive mesh, and its equilibrium solves a discrete Poisson equation — the old \"resistance network analyzer\" idea, but now *reprogrammable* with memristive edges (spatially varying conductivity σ(x,y)!)."
+  }
+ ],
+ "quantitative_results": [
+  "All three confirmed to machine precision",
+  "Drive layers *a* and *b*, read layer *c* with virtual-ground amplifiers (verified to 2×10⁻¹⁶)",
+  "Verified to 7×10⁻¹⁶.",
+  "My simulation: **angular anisotropy 0.0033 (square) vs 0.0001 (triangular)** — a 30× isotropy improvement for free, just from your geometry."
+ ]
+}

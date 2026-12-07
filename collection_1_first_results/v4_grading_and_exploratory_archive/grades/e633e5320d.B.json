@@ -1,0 +1,62 @@
+{
+ "critiques": [
+  "So the tri-grid is not an N×N×N tensor. It is an N×N array whose third layer runs along the diagonals.",
+  "A network of linear resistors is always a linear map of its terminal voltages, whatever the topology. So three layers do not give you a trilinear computation for free.",
+  "Clamp all lines: you get three matrix-vector products superposed on shared electrodes. That is no more than a bigger ordinary crossbar could do.",
+  "Add a leak to ground on each b-line: the middle term approaches a true matrix product G_bc·G_ab, at the cost of signal attenuation.",
+  "In your triple-point layout, each of the three matrices is banded (19 entries each) rather than full.",
+  "The catch is physical: real gated devices are only approximately multiplicative, over a limited range. That is where this idea would be tested hardest."
+ ],
+ "benefits": [
+  "Float the middle layer: this is where it differs. Drive a, read c at virtual ground, let b float, and each b-line settles to a weighted average of its neighbours. The result is I_c = (G_ac + G_bc · D_b⁻¹ · G_ab) · V_a where D_b is the total conductance hanging on each b-line (transposes omitted). That is a product of two programmable matrices plus a skip connection, in one settling time.",
+  "Suppose each node passes a current onto its c-line proportional to (a-signal) × (b-signal) × stored weight W_ij, as a gated memristor or memtransistor roughly does.",
+  "Then each c-line sums products along a diagonal: I_ck = Σ W_ij · a_i · b_j over i − j = k − 2 With uniform weights that is the cross-correlation of a and b. Reverse the b numbering and it is convolution, which is also polynomial multiplication.",
+  "The kernel is a voltage: the a→c map is a Toeplitz matrix whose diagonals are set by the b voltages. So b is the kernel, a is the signal, c is the output, with nothing reprogrammed.",
+  "Stored weights make it position-dependent: with non-uniform W_ij you get a learned, locally varying convolution."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node passes a current onto its c-line proportional to (a-signal) × (b-signal) × stored weight W_ij, as a gated memristor or memtransistor roughly does."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "I rebuilt your lattice to check: 19 triple points, with 3, 4, 5, 4, 3 nodes on c0 to c4. The six leftover crossings (R03, R04, R14, R30, R40, R41) touch no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "That's because in a planar triangular grid the c-line through a node is fixed by the other two. In your numbering it is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The result is I_c = (G_ac + G_bc · D_b⁻¹ · G_ab) · V_a where D_b is the total conductance hanging on each b-line (transposes omitted). ... I confirmed this against a full Kirchhoff solve. ... I_ck = Σ W_ij · a_i · b_j over i − j = k − 2 ... The simulation matches `np.correlate` to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I confirmed this against a full Kirchhoff solve. ... Add a leak to ground on each b-line: the middle term approaches a true matrix product G_bc·G_ab, at the cost of signal attenuation. ... The simulation matches `np.correlate` to machine precision. ... The catch is physical: real gated devices are only approximately multiplicative, over a limited range."
+ },
+ "prior_art": [
+  {
+   "name": "Three-dimensional crossbar array systems (HP patent US7763978) / three-layer 60° nanowire RAM",
+   "quote": "An HP patent describes three nanowire layers at 60° with a transistor junction at each triple overlap, used as RAM. ... [Three-dimensional crossbar array systems (HP patent US7763978)](https://patents.google.com/patent/US7763978B2/en)"
+  },
+  {
+   "name": "Large-scale crossbar arrays based on three-terminal MoS2 memtransistors (PMC12569200)}{\"",
+   "quote": "**Three-terminal memtransistor crossbars exist,** but the ones I found are row-and-column layouts. ... [Large-scale crossbar arrays based on three-terminal MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar array (Northwestern patent US12183811)}{\"",
+   "quote": "**Three-terminal memtransistor crossbars exist,** but the ones I found are row-and-column layouts. ... [Dual-gated memtransistor crossbar array (Northwestern patent)](https://patents.justia.com/patent/12183811)"
+  },
+  {
+   "name": "Crossbar circuits for performing convolution operations (patent US12040016)}{\"",
+   "quote": "**I did not find the computational reading,** that the triangular geometry itself performs correlation with the kernel as a voltage. ... [Crossbar circuits for performing convolution operations (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016)"
+  }
+ ],
+ "quantitative_results": [
+  "19 triple points, with 3, 4, 5, 4, 3 nodes on c0 to c4.",
+  "The six leftover crossings (R03, R04, R14, R30, R40, R41) touch no c-line.",
+  "I confirmed this against a full Kirchhoff solve.",
+  "The simulation matches `np.correlate` to machine precision.",
+  "Your hexagon gives the central five lags: the six leftover crossings are exactly the missing lags ±3 and ±4. With 2N − 1 = 9 c-lines you would get the full correlation."
+ ]
+}

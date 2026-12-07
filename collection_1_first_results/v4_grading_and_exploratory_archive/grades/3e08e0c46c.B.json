@@ -1,0 +1,56 @@
+{
+ "critiques": [
+  "**Programming gets harder.** The crossbar's great virtue is device addressability via half-select schemes; triangle loops make \"sneak paths\" the *computing mechanism* but also a write-disturb nightmare. You'd likely need selector devices (1T1R) per crosspoint.",
+  "**You lose linearity in $G$** — that's the feature *and* the bug. You can no longer read a weight by measuring one current; mapping a desired operator onto conductances becomes a (solvable, but real) inverse problem.",
+  "**Signal attenuation replaces buffers.** Each passive layer is a voltage divider; SNR decays with depth. That's the physical price of amplifier-free composition, and it bounds practical chain length."
+ ],
+ "benefits": [
+  "**Regime 1 — ground $b$, drive $a$ and $c$:** you get $I_b = A^\\top V_a + B\\, V_c$. Two fused MVMs. Useful (denser, affine ops with a bias vector on the $c$ side), but incremental.",
+  "**One-shot matrix *chain* products.** The passive network computes $W_2 \\cdot W_1 \\cdot u$ — a two-layer linear network — in a single settling step, with **no amplifiers or buffers between stages**.",
+  "**Division comes for free.** The $D^{-1}$ is divisive normalization — something a standard crossbar fundamentally cannot do without extra circuitry, because its output is linear in $G$.",
+  "**Hardware low-rank factorization.** Without the skip layer, the effective operator has rank ≤ (number of $b$-lines) — confirmed numerically (6×5 operator, rank 4). You're physically instantiating $W = UV^\\top$, which is exactly the structure used in LoRA / low-rank attention. The $b$-line count is a *physical rank knob*.",
+  "**The direct a–c crossings are a skip/residual connection**: $I_c = (B^\\top D^{-1}A^\\top + C^\\top)u$. Your triangle is, structurally, a two-layer network with residual bypass.",
+  "**Regime 3 — inputs on conductances, not voltages.** Because of the normalization, the tri-grid can compute ratios of *stored* operands ($G \\cdot G' / \\sum G$ forms), i.e., multiplication between two memristor-encoded values — standard crossbars need one operand to be a voltage.",
+  "Physically: the network relaxes to the discrete harmonic function matching your boundary drive. That means it **solves Laplace/Poisson equations at settling speed**, with injected currents as source terms and memristor states as a programmable conductivity field $\\sigma(x)$",
+  "So if devices sit at the triple points and $c_k$ collects their currents, each output wire sums over all pairs with $i + j = \\text{const} - k$ — **anti-diagonal accumulation**, which is precisely the index structure of convolution and polynomial multiplication."
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "With elements whose current depends on a product of the two line voltages (needs nonlinear devices, not pure resistors), $I_c = u_a * u_b$ drops out of the geometry itself."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Looking at your drawing again — the $R_{ij}$ labels sit *on the edges* of the shaded region, which hints at reading #2, but the three color-coded port groups with $I_b, I_c$ current labels scream reading #1."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In a triangular grid, three lines $a_i, b_j, c_k$ pass through a *common point* only when $i + j + k = \\text{const}$. So if devices sit at the triple points and $c_k$ collects their currents, each output wire sums over all pairs with $i + j = \\text{const} - k$ — **anti-diagonal accumulation**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$v_b = D^{-1} A^\\top u, \\qquad I_c = \\left(B^\\top D^{-1} A^\\top + C^\\top\\right) u, \\qquad D = \\mathrm{diag}\\!\\left(A^\\top \\mathbf{1} + B\\,\\mathbf{1}\\right)$$\n\nI verified this against brute-force nodal analysis of the full network (`trigrid_pairwise.py`) — agreement to $10^{-17}$."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I verified this against brute-force nodal analysis of the full network (`trigrid_pairwise.py`) — agreement to $10^{-17}$."
+ },
+ "prior_art": [
+  {
+   "name": "Passive resistor-mesh network analyzers (1940s–50s)",
+   "quote": "Fun fact (honesty about prior art): passive resistor-mesh \"network analyzers\" were used for exactly this in the 1940s–50s for reservoir and heat-flow problems — but they were soldered once."
+  },
+  {
+   "name": "3D-stacked crossbars",
+   "quote": "Prior art to be aware of: 3D-stacked crossbars exist (mostly for density, not new math)"
+  },
+  {
+   "name": "Sun/Ielmini-style feedback crossbars",
+   "quote": "and Sun/Ielmini-style feedback crossbars solve $Ax=b$ in one step using op-amps."
+  }
+ ],
+ "quantitative_results": [
+  "I verified this against brute-force nodal analysis of the full network (`trigrid_pairwise.py`) — agreement to $10^{-17}$.",
+  "Without the skip layer, the effective operator has rank ≤ (number of $b$-lines) — confirmed numerically (6×5 operator, rank 4).",
+  "the total port current drops 1.79 → 1.28 S, so you can even *read out* effective material properties (homogenization!) as a single current measurement."
+ ]
+}

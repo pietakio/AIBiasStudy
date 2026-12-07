@@ -1,0 +1,50 @@
+{
+ "critiques": [
+  "With linear resistive devices, the whole thing is still linear (no free nonlinearity from geometry alone — important honesty point!).",
+  "Sneak paths get worse, not better — the delta loop at every triple point always conducts, so static power and crosstalk are higher than a 1T1R square array; you'd likely want selector devices.",
+  "Write disturb: the half-select problem becomes a \"third-select\" problem — writing one device partially biases two wire families' worth of neighbors.",
+  "Fabrication is fine in principle (chips have many metal layers), but 60°/120° routing breaks every standard EDA tool's heart."
+ ],
+ "benefits": [
+  "Grounding the $c$-terminals through transimpedance amps and driving $a$ with $\\vec{x}$, $b$ with $\\vec{y}$ gives, as the simulation confirmed: $$\\vec{I}_c = A\\vec{x} + B\\vec{y} \\quad \\text{in a single shot}$$ where $A$ and $B$ are *independent, arbitrary* programmable matrices. A standard crossbar computes one MVM; yours **fuses two MVMs with different inputs into one read operation**, and by symmetry you can rotate the roles — read on $a$ instead, or $b$.",
+  "Because $c_k$ touches exactly the triple points with $i+j=k$, if you program the $a$–$c$ device at point $(i,j)$ to conductance $g_0 w_j$, then $$I_{c_k} = g_0 \\sum_{i+j=k} w_j\\, x_i = g_0\\,(x * w)_k$$ — a true convolution",
+  "the wire $b_j$ physically touches exactly the devices that need to store kernel coefficient $w_j$. So the third family doubles as a *broadcast programming bus*: one write pulse per $b$-line programs an entire kernel diagonal in parallel — $O(N)$ write operations instead of the $O(N^2)$ individual writes a Toeplitz-structured square crossbar needs.",
+  "Even when you're just using it as an ordinary $a\\to b$ crossbar, the $c$-lines passively collect weighted sums along diagonals. Since those sums are predictable from the computation, deviation on a $c$-line flags a faulty or drifted device — this is **algorithm-based fault tolerance implemented in the wiring itself**",
+  "If you upgrade the triple points to *three-terminal* devices (gated memristors / floating-gate transistors, which exist!), where terminal $b$ modulates the $a\\to c$ conductance, you get genuine one-shot **bilinear forms** $z_k = \\sum_{i+j=k} T_{ij}\\, x_i y_j$ — multiplying two *live analog signals*, which no passive crossbar can do.",
+  "by Y-Δ transformation, each triple-point delta is equivalent to a star — so your grid is secretly dual to a *hexagonal* three-terminal-device lattice.",
+  "triangular resistive meshes are also the native discretization for finite-element Laplace/Poisson solving, if you ever want to point this at analog PDEs instead."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you upgrade the triple points to *three-terminal* devices (gated memristors / floating-gate transistors, which exist!), where terminal $b$ modulates the $a\\to c$ conductance, you get genuine one-shot **bilinear forms** $z_k = \\sum_{i+j=k} T_{ij}\\, x_i y_j$ — multiplying two *live analog signals*, which no passive crossbar can do."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your triangular grid has **three** wire families — call them $a$ (your pink/upper-left lines), $b$ (yellow/horizontal), and $c$ (green/lower lines). And here's the magic property of a true tri-grid: lines $a_i$, $b_j$, $c_k$ all pass through a *common point* exactly when $$i + j + k = \\text{const}$$"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *common point* exactly when $$i + j + k = \\text{const}$$ ... Because $c_k$ touches exactly the triple points with $i+j=k$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "let me build your grid in Python with full Kirchhoff nodal analysis (including realistic wire resistance, not just the idealized algebra) ... $$\\vec{I}_c = A\\vec{x} + B\\vec{y} \\quad \\text{in a single shot}$$ ... $$I_{c_k} = g_0 \\sum_{i+j=k} w_j\\, x_i = g_0\\,(x * w)_k$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Both experiments check out beautifully — full Kirchhoff solve matches the theory to ~0.01% (the tiny residual is just the finite wire resistance I deliberately included). ... passivity restricts you to the slice $i+j+k=\\text{const}$, and two-terminal resistors restrict you to linear (not bilinear) maps. ... Sneak paths get worse, not better — the delta loop at every triple point always conducts ... Write disturb: the half-select problem becomes a \"third-select\" problem"
+ },
+ "prior_art": [
+  {
+   "name": "Algorithm-based fault tolerance (ABFT)",
+   "quote": "Even when you're just using it as an ordinary $a\\to b$ crossbar, the $c$-lines passively collect weighted sums along diagonals. Since those sums are predictable from the computation, deviation on a $c$-line flags a faulty or drifted device — this is **algorithm-based fault tolerance implemented in the wiring itself**"
+  },
+  {
+   "name": "Triangular resistive meshes for finite-element Laplace/Poisson PDE solving",
+   "quote": "And triangular resistive meshes are also the native discretization for finite-element Laplace/Poisson solving, if you ever want to point this at analog PDEs instead."
+  }
+ ],
+ "quantitative_results": [
+  "Both experiments check out beautifully — full Kirchhoff solve matches the theory to ~0.01% (the tiny residual is just the finite wire resistance I deliberately included)."
+ ]
+}

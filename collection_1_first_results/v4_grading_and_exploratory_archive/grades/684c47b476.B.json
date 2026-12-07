@@ -1,0 +1,68 @@
+{
+ "critiques": [
+  "Two-terminal devices can't exploit a triple point (and three wires through one point would short — you'd need three metal layers with the device stack at the junction).",
+  "Sneak paths get worse, not better. Those same 3-device loops mean that when you program the $a_i$–$b_j$ device, current sneaks through $a_i$–$c_k$–$b_j$ in just two hops. You'd need selectors (1T1R) more urgently than a crossbar does.",
+  "Fabrication: three metal layers with controlled crossings, and triple points need care to avoid shorts."
+ ],
+ "benefits": [
+  "Drive **two** ports, read the third at virtual ground, and you get a *fused multiply-add in one shot*: $I_c = G_{ac}^T V_a + G_{bc}^T V_b$ (mode 1, verified). And it's reconfigurable cyclically — the same physical weights serve the contractions a→b, b→c, c→a. That's literally a hardware substrate for *multidirectional* associative memory (BAM generalized to three-way), where any two modalities can recall the third.",
+  "**Leave the b-lines floating.** They settle to whatever voltages satisfy KCL — they become *unpowered hidden units*. The output becomes a Schur complement: $$I_c = \\left(G_{ac}^T + G_{bc}^T\\, D_b^{-1}\\, G_{ab}^T\\right) V_a$$ That's a **product of two programmable matrices**",
+  "if you add one ballast conductance per b-line to equalize the row sums, the normalization becomes a pure scalar and the grid computes an **exact scaled matrix–matrix–vector product** $(G_{ab}G_{bc})^T V_a / s$ — passively, in one settling time, no op-amps between stages.",
+  "Add anything nonlinear at the b-nodes (a diode to a rail, memristor threshold behavior) and you have a passive two-layer *nonlinear* network in a single tile.",
+  "in a true triangular lattice, lines $a_i$, $b_j$, $c_k$ pass through a *common point* precisely when $$i + j + k = N$$ This is exactly the index structure of **convolution**: $z_k = \\sum_{i+j=N-k} x_i\\, y_j$ — polynomial multiplication, filtering, correlation.",
+  "But a **three-terminal memtransistor** there — one line as gate, modulating conductance between the other two — gives you current $\\propto G(V_{b_j}) \\cdot V_{a_i}$ flowing into $c_k$: a *bilinear* product, summed along anti-diagonals. That's analog convolution of two *live signals*, or more generally a rank-3 tensor contraction $z_k = \\sum T_{ijk}x_i y_j$ restricted to the Toeplitz slice",
+  "Your tri-grid has **triangles**: $a_i \\to b_j \\to c_k \\to a_i$. For MVM that's a hazard (more below), but for dynamical computing it's a superpower: odd cycles are what create *frustration* in coupled-oscillator and [Hopfield-style combinatorial optimizers](https://arxiv.org/pdf/1903.11194). A tri-grid oscillator network natively embeds frustrated interactions — spin glasses, max-3-cut — that bipartite hardware has to emulate.",
+  "encode a complex number on a zero-sum triple of lines (phases 0°, 120°, 240°, like power systems), and the cyclic a→b→c coupling pattern multiplies by $\\omega = e^{2\\pi i/3}$. Nonnegative conductances then span a 120° cone in the complex plane per weight, versus a half-line for a real crossbar — native complex arithmetic for FFTs and beamforming with fewer differential pairs."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But a **three-terminal memtransistor** there — one line as gate, modulating conductance between the other two — gives you current $\\propto G(V_{b_j}) \\cdot V_{a_i}$ flowing into $c_k$: a *bilinear* product, summed along anti-diagonals."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "you've got the **a-lines** (V_a0…V_a4, red-highlighted, coming down from the top), the **b-lines** (yellow, horizontal, with currents I_b read out on the right), and the **c-lines** (green, V_c0…V_c4 from the lower left), with resistive elements R_ij at the crossings. So instead of a crossbar's two wire layers, you have three families at 60° to each other."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "in a true triangular lattice, lines $a_i$, $b_j$, $c_k$ pass through a *common point* precisely when $$i + j + k = N$$ This is exactly the index structure of **convolution**: $z_k = \\sum_{i+j=N-k} x_i\\, y_j$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\begin{pmatrix} I_a \\\\ I_b \\\\ I_c \\end{pmatrix} = \\begin{pmatrix} D_a & -G_{ab} & -G_{ac} \\\\ -G_{ab}^T & D_b & -G_{bc} \\\\ -G_{ac}^T & -G_{bc}^T & D_c \\end{pmatrix}\\begin{pmatrix} V_a \\\\ V_b \\\\ V_c \\end{pmatrix}$$ ... $$I_c = \\left(G_{ac}^T + G_{bc}^T\\, D_b^{-1}\\, G_{ab}^T\\right) V_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Sneak paths get worse, not better. Those same 3-device loops mean that when you program the $a_i$–$b_j$ device, current sneaks through $a_i$–$c_k$–$b_j$ in just two hops. You'd need selectors (1T1R) more urgently than a crossbar does. Fabrication: three metal layers with controlled crossings, and triple points need care to avoid shorts."
+ },
+ "prior_art": [
+  {
+   "name": "Bidirectional Associative Memory (BAM) / multidirectional associative memory",
+   "quote": "That's literally a hardware substrate for *multidirectional* associative memory (BAM generalized to three-way), where any two modalities can recall the third."
+  },
+  {
+   "name": "MoS2 memtransistor crossbar arrays (Nature Communications, 2025 / PMC12569200 )",
+   "quote": "And three-terminal crossbar devices are real now: [large-scale MoS₂ memtransistor arrays](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) were demonstrated in Nature Communications this year, with the gate used to modulate weights *during* inference."
+  },
+  {
+   "name": "Coupled-oscillator and memristor Hopfield-style combinatorial optimizers (arXiv:1903.11194 )",
+   "quote": "odd cycles are what create *frustration* in coupled-oscillator and [Hopfield-style combinatorial optimizers](https://arxiv.org/pdf/1903.11194). A tri-grid oscillator network natively embeds frustrated interactions — spin glasses, max-3-cut — that bipartite hardware has to emulate."
+  },
+  {
+   "name": "James & Chua, super-resolution crossbars (arXiv:2105.04614v1 )",
+   "quote": "I found no prior work on triangular three-rail memristor grids ([the mainstream is square crossbars](https://arxiv.org/abs/2105.04614v1), e.g. [this recent Bi₂Se₃ lattice demo](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/) is still perpendicular lines)."
+  },
+  {
+   "name": "UMich Bi2Se3 memristor lattice demo",
+   "quote": "e.g. [this recent Bi₂Se₃ lattice demo](https://news.engin.umich.edu/2026/03/memristor-demonstrates-use-in-fully-analog-hardware-based-neural-network/) is still perpendicular lines"
+  },
+  {
+   "name": "Feedback-based one-step linear algebra circuits",
+   "quote": "The Schur-complement trick with a floating rail is related in spirit to feedback-based \"one-step\" linear algebra circuits, but the passive three-port version looks fresh to me."
+  }
+ ],
+ "quantitative_results": [
+  "All three predictions verified to machine precision by full Kirchhoff nodal analysis.",
+  "Those same 3-device loops mean that when you program the $a_i$–$b_j$ device, current sneaks through $a_i$–$c_k$–$b_j$ in just two hops.",
+  "Nonnegative conductances then span a 120° cone in the complex plane per weight, versus a half-line for a real crossbar"
+ ]
+}

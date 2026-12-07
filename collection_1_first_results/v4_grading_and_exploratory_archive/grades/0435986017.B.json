@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "If a-wires, b-wires, c-wires never actually share a node (devices sit pairwise at crossings), the graph is still multipartite and everything stays one-hop linear: $I_b = G_{ab}V_a + G_{cb}V_c$. ... it's mathematically equivalent to one wider crossbar $[G_{ab}\\,|\\,G_{cb}]$. Nothing fundamentally new.",
+  "It's not a tensor engine for free. The dream reading of \"three-way junction\" would be a trilinear contraction $\\sum_{jk} T_{ijk}x_j y_k$ — but a passive resistive node can't *multiply two signals*; superposition forbids it.",
+  "The matrix class is restricted. It realizes symmetric, diagonally-dominant M-matrices (Laplacians) — not arbitrary $A$. It won't replace a crossbar for general MVM; it complements it.",
+  "Programming is harder. Without virtual-ground isolation, writing one memristor without disturbing or misreading its neighbors is a real selectivity problem — the price of giving up bipartiteness."
+ ],
+ "benefits": [
+  "Everything stays one-hop linear: $I_b = G_{ab}V_a + G_{cb}V_c$. That's useful (two MVMs summed for free, e.g. $Wx + b$ or two-operand accumulation)",
+  "The network stops being an explicit multiplier and becomes an **implicit solver**: the physics relaxes to the solution of Kirchhoff's equations, i.e. it solves a linear system $Lv = b$ (a graph Laplacian system) in one settling time, instead of computing a product.",
+  "Note the $D^{-1}$: your grid computes a *matrix inverse* passively, something a 2-layer crossbar needs op-amp feedback loops to do",
+  "1. It solves PDEs in one shot. Drive the $V_a$-side pads at 1 V and the $V_b$-side at 0 V, and the interior junction voltages relax to the discrete solution of $\\nabla\\!\\cdot\\!(\\sigma\\nabla u) = 0$ — the triangular lattice is literally the canonical finite-element mesh for Laplace's equation, except here the \"solve\" is instantaneous physics, not iteration.",
+  "So the grid also *is* an analog Markov-chain engine — interior voltages are hitting probabilities.",
+  "3. The response is *rational* in each memristor, not linear. Panel 4: sweeping one central segment's conductance, the output current follows $(ag+b)/(cg+1)$ to machine precision ($4\\times10^{-16}$ fit error) — a saturating Möbius curve",
+  "4. The genuinely 60°-specific payoff: full anisotropic tensors. ... For your three families at 0°/60°/120°, I confirmed the span is **rank 3 — the complete space of symmetric 2×2 tensors**, including the off-diagonal $\\sigma_{xy}$.",
+  "You'd need a three-terminal nonlinear device at each junction (memtransistor, gated memristor) to get true bilinear computation. That's a legitimate research direction",
+  "Curtis–Ingerman–Morrow proved that for *critical circular planar* networks (your triangular patch is in this family), the conductances are **uniquely recoverable** from the D2N map. So the device is, in principle, exactly trainable from its terminals."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "You'd need a three-terminal nonlinear device at each junction (memtransistor, gated memristor) to get true bilinear computation. That's a legitimate research direction, but it's an additional ingredient, not a consequence of the geometry."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your pink, yellow, and green lines all pass through the *same* intersection points, with the $R_{ij}$ on the segments between junctions. This is the interesting one, and it's what I simulated (25 junctions, 56 programmable resistive segments)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your drawing, the three wire families (a-diagonals in pink, b-horizontals in yellow, c-diagonals in green) meet at **shared triple junctions**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Formally: if $L = \\begin{pmatrix} A & B \\\\ B^\\top & D\\end{pmatrix}$ with boundary/interior blocks, the terminal behavior is $$I_{\\partial} = \\big(A - B D^{-1} B^\\top\\big)\\, V_{\\partial} \\;=\\; \\Lambda(G)\\, V_{\\partial}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I verified this independently with zero linear algebra: the voltage at junction (2,2) matched the conductance-weighted random-walk absorption average to Monte Carlo precision (0.5320 vs 0.5320 ± 0.0025). ... sweeping one central segment's conductance, the output current follows $(ag+b)/(cg+1)$ to machine precision ($4\\times10^{-16}$ fit error)"
+ },
+ "prior_art": [
+  {
+   "name": "Sun / Ielmini et al. one-step crossbar matrix-inversion / linear-system solver circuits",
+   "quote": "your grid computes a *matrix inverse* passively, something a 2-layer crossbar needs op-amp feedback loops to do (the Sun/Ielmini one-step inversion circuits)."
+  },
+  {
+   "name": "Transformation optics",
+   "quote": "You can program a synthetic Riemannian metric — diffusion on curved or transformed geometry, transformation-optics-style, in a way a Manhattan crossbar fundamentally cannot."
+  },
+  {
+   "name": "Electrical impedance tomography / Curtis–Ingerman–Morrow theorem on circular planar resistor networks",
+   "quote": "The inverse problem for your grid — \"which conductances produce a given terminal map $\\Lambda$?\" — is exactly **electrical impedance tomography** on a network, and there's beautiful mathematics here: Curtis–Ingerman–Morrow proved that for *critical circular planar* networks (your triangular patch is in this family), the conductances are **uniquely recoverable** from the D2N map."
+  },
+  {
+   "name": "Physical learning in adaptive resistor networks (Stern, Murugan, Liu)",
+   "quote": "Combine that with memristor plasticity and you're next door to the \"physical learning\" literature (Stern, Murugan, Liu — adaptive resistor networks that learn by local rules), where your tri-grid would be the natural hardware: a self-adjusting analog PDE solver whose training signal enters through the same pads as the data."
+  }
+ ],
+ "quantitative_results": [
+  "25 junctions, 56 programmable resistive segments",
+  "the voltage at junction (2,2) matched the conductance-weighted random-walk absorption average to Monte Carlo precision (0.5320 vs 0.5320 ± 0.0025).",
+  "The effective 16×16 \"matrix\" between pad voltages and pad currents is $\\Lambda = A - BD^{-1}B^\\top$ — symmetric, zero row sums, non-positive off-diagonals, all confirmed numerically.",
+  "sweeping one central segment's conductance, the output current follows $(ag+b)/(cg+1)$ to machine precision ($4\\times10^{-16}$ fit error)",
+  "For a square 2-family grid, those outer products span only *diagonal* tensors — rank 2 of 3. For your three families at 0°/60°/120°, I confirmed the span is **rank 3 — the complete space of symmetric 2×2 tensors**"
+ ]
+}

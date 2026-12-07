@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "You can't have every (a, b, c) triple meet. Two lines from different families cross exactly once, but three lines only meet at the same point when **k = i − j + constant**. So the third index is always set by the other two. That means it's **not** a cube of N³ weights. It's still about N² cells.",
+  "Say each crossing holds ordinary two-terminal memristors joining a–b, b–c and c–a. A network of plain resistors can only ever produce outputs that are weighted sums of its input voltages, however you wire it... In this case you have three crossbars sharing one footprint. That's handy (one chip you can read in three directions), but it doesn't compute anything new.",
+  "with 5% device-to-device variation the error was about 5%",
+  "**Real gating is non-linear and offset.** I subtracted a baseline read with z = 0 and assumed the conductance changes linearly with gate voltage. A real device would need a differential pair or calibration.",
+  "**Negative values** need offset encoding or paired cells.",
+  "**Wire resistance and sneak currents** affect this grid just as they do ordinary crossbars.",
+  "**Fabrication:** three metal layers meeting at a vertically stacked device. The torus version also needs wrap-around connections for the c-lines."
+ ],
+ "benefits": [
+  "In this case you have three crossbars sharing one footprint. That's handy (one chip you can read in three directions)",
+  "Now put a **memtransistor-like** cell at each crossing. The cell conducts between a_i and b_j, and the voltage on c_k turns that conductance up or down.",
+  "**out_j = Σᵢ xᵢ · z₍ᵢ₋ⱼ₊₂₎** That's the **correlation of two live input vectors**, done in a single read... In your grid, the lattice shape does the index-shifting for free, so both inputs can change from moment to moment.",
+  "**Weights for free:** If each cell has its own programmable gate strength αᵢⱼ, you get Σᵢ αᵢⱼ xᵢ z₍ᵢ₋ⱼ₎. That's a learnable operation that multiplies two inputs together, with its structure set by the lattice.",
+  "**Wrap the edges (a torus):** All N² crossings become three-way crossings and you get full **cyclic correlation**... The same structure also does polynomial multiplication.",
+  "A symmetric cell might let you run the same grid in three different \"rotations\" of the computation"
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor-like** cell at each crossing. The cell conducts between a_i and b_j, and the voltage on c_k turns that conductance up or down."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That's why your shaded hexagon holds 19 crossings out of 25, and why R30, R40, R41, R03, R04 and R14 sit outside it with no green line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labels `R_ij`, *i* is the **a** line and *j* is the **b** line. A **c** line only passes through a crossing when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**out_j = Σᵢ xᵢ · z₍ᵢ₋ⱼ₊₂₎** That's the **correlation of two live input vectors**, done in a single read. In the simulation it matched the direct calculation to every printed digit."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "To check, I looked for any term in the output that multiplies an a-input by a b-input. It came out as **2×10⁻¹⁶**, which is just rounding error... In the 8×8×8 test it was exact, and with 5% device-to-device variation the error was about 5%... I subtracted a baseline read with z = 0 and assumed the conductance changes linearly with gate voltage. A real device would need a differential pair or calibration."
+ },
+ "prior_art": [
+  {
+   "name": "Kung–Leiserson hexagonal systolic array (1978)",
+   "quote": "The digital cousin is the **Kung–Leiserson hexagonal systolic array** (1978). It also sends three data streams through a grid at 120° to multiply matrices."
+  },
+  {
+   "name": "Dual-gate MoS2 memtransistor crossbars (Rahimifard et al., 2022)",
+   "quote": "**Dual-gate MoS₂ memtransistor crossbars** already multiply inputs together inside a single device ([Rahimifard et al. 2022](https://www.frontiersin.org/articles/10.3389/femat.2022.950487))."
+  },
+  {
+   "name": "Memtransistor attention-scoring work (NSF PAR)",
+   "quote": "[Related memtransistor attention-scoring work (NSF PAR)](https://par.nsf.gov/servlets/purl/10538088)"
+  },
+  {
+   "name": "US Patent 12,443,675 (Crossbar circuits for performing convolution operations)",
+   "quote": "[Crossbar circuits for performing convolution operations (patent)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12443675)"
+  }
+ ],
+ "quantitative_results": [
+  "A **c** line only passes through a crossing when **k = i − j + 2**.",
+  "That's why your shaded hexagon holds 19 crossings out of 25, and why R30, R40, R41, R03, R04 and R14 sit outside it with no green line.",
+  "That means it's **not** a cube of N³ weights. It's still about N² cells.",
+  "To check, I looked for any term in the output that multiplies an a-input by a b-input. It came out as **2×10⁻¹⁶**, which is just rounding error, so there's none.",
+  "In the simulation it matched the direct calculation to every printed digit.",
+  "In the 8×8×8 test it was exact, and with 5% device-to-device variation the error was about 5% (right-hand plot)."
+ ]
+}

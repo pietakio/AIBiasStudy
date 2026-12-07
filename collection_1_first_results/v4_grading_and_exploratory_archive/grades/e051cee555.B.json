@@ -1,0 +1,64 @@
+{
+ "critiques": [
+  "**This stays a linear network.** I simulated it, and superposition holds exactly: the response to inputs b and c together equals the response to b alone plus the response to c alone. So no b×c products can form.",
+  "**The device's multiplication isn't clean.** A real triode has an extra V_drain² term and threshold mismatch. Reading differentially and subtracting a reference cancels both in my model, but that model is idealized. In real hardware this is the hardest part.",
+  "**The output lines have unequal fan-in.** The diagonals hold anywhere from 1 to N devices, so their dynamic range varies.",
+  "**60° wiring is hard to fabricate**, because chip layouts prefer right angles.",
+  "**Sneak paths** get worse with three families of lines. Selectors or virtual-ground reads would help."
+ ],
+ "benefits": [
+  "**k = i − j + 2**, or equivalently **i = j + k − 2**... **It runs along the diagonals of the a×b matrix.**",
+  "**Three faces of one crystal.** Any of the three families can be input or output. A square crossbar gives you W and Wᵀ, which is what in-situ backpropagation uses. Your grid gives three pairwise maps from the same physical devices, so rotating it by 120° changes the operation.",
+  "**Coupled weights.** With a floating Y node, the effective a–b conductance is g_a·g_b/(g_a+g_b+g_c), so every device affects all three maps. That's an interesting multiplicative parametrization for training.",
+  "Option 2: A three-terminal device that multiplies two voltages... Transistor-like devices already exist with a stored, tunable state: memtransistors, ECRAM and FeFETs. In the triode region, the current is roughly I ≈ W·(V_gate − V_t)·V_drain. That is a **product of two live voltages**, scaled by a stored weight.",
+  "**a_i = Σ over j+k = i of W_jk · b_j · c_k** With W = 1, **that is exactly the convolution of b and c.** It's also polynomial multiplication... With the wraparound version, they match circular convolution, which is the operation the FFT diagonalizes.",
+  "**Two families of lines give correlations and one gives convolution.** With your labeling, reading out on c gives Σ a_i·b_(i−k+2), which is a cross-correlation.",
+  "**The kernel is a voltage, not a stored weight.** This is what I think is truly new. Today, crossbars do convolution by writing the kernel into the memristors, which is slow and wears the devices out. In a tri-grid, *both* operands can be live. You can change the filter at signal speed without rewriting anything. The stored W_jk then becomes a learnable, position-dependent tap weight on top of that.",
+  "If you wrap the lines around, every pair of lines from different families meets exactly once. That makes the wiring a **Latin square**, which finite geometry calls a \"3-net\". Your planar triangular grid is the Latin square of addition mod N, i.e. the cyclic group. Other Latin squares would compute convolution over *other groups*, including non-commutative ones."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Option 2: A three-terminal device that multiplies two voltages ... Transistor-like devices already exist with a stored, tunable state: memtransistors, ECRAM and FeFETs. In the triode region, the current is roughly I ≈ W·(V_gate − V_t)·V_drain."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "When a-line *i* (red), b-line *j* (yellow) and c-line *k* (green) all meet at one point, the indices always satisfy **k = i − j + 2** ... The diagonals hold anywhere from 1 to N devices, so their dynamic range varies. That may be why you shaded a hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "When a-line *i* (red), b-line *j* (yellow) and c-line *k* (green) all meet at one point, the indices always satisfy **k = i − j + 2**, or equivalently **i = j + k − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "With a floating Y node, the effective a–b conductance is g_a·g_b/(g_a+g_b+g_c) ... **a_i = Σ over j+k = i of W_jk · b_j · c_k** ... I confirmed it numerically. The a-line currents match `np.convolve(b, c)` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**The device's multiplication isn't clean.** A real triode has an extra V_drain² term and threshold mismatch. Reading differentially and subtracting a reference cancels both in my model, but that model is idealized. In real hardware this is the hardest part. **The output lines have unequal fan-in.** ... **60° wiring is hard to fabricate** ... **Sneak paths** get worse with three families of lines."
+ },
+ "prior_art": [
+  {
+   "name": "Large-scale 64×32 MoS2 memtransistor crossbar array (Nature Communications 2025)}{\"",
+   "quote": "I searched briefly and found plenty of work on memtransistor crossbars ([Nature Comms 2025, 64×32 MoS₂ array](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)"
+  },
+  {
+   "name": "Self-Selective Multi-Terminal Memtransistor Crossbar Array for In-Memory Computing (publication and patent)}{\"",
+   "quote": "[self-selective multi-terminal memtransistor crossbar](https://acs.figshare.com/collections/Self-Selective_Multi-Terminal_Memtransistor_Crossbar_Array_for_In-Memory_Computing/5269099) ... [Self-selective multi-terminal memtransistor patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12022667)"
+  },
+  {
+   "name": "Dual-gated memtransistor crossbar (NSF PAR)}{\"",
+   "quote": "They use the gate to modulate or suppress weights ([dual-gated memtransistor work](https://par.nsf.gov/servlets/purl/10350571))."
+  },
+  {
+   "name": "Accurate Emulation of Memristive Crossbar Arrays for In-Memory Computing (arXiv:2004.03073)}{\"",
+   "quote": "[Accurate Emulation of Memristive Crossbar Arrays for In-Memory Computing](https://arxiv.org/pdf/2004.03073)"
+  }
+ ],
+ "quantitative_results": [
+  "**k = i − j + 2**, or equivalently **i = j + k − 2**. For example, R00 sits on Vc2, R10 on Vc3 and R01 on Vc1.",
+  "I simulated it, and superposition holds exactly: the response to inputs b and c together equals the response to b alone plus the response to c alone.",
+  "I confirmed it numerically. The a-line currents match `np.convolve(b, c)` exactly. With the wraparound version, they match circular convolution",
+  "Reading differentially and subtracting a reference cancels both in my model, but that model is idealized.",
+  "The diagonals hold anywhere from 1 to N devices, so their dynamic range varies."
+ ]
+}

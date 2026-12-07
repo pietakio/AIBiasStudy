@@ -1,0 +1,65 @@
+{
+ "critiques": [
+  "**Programming selectivity gets harder.** The classic \"half-select\" write-disturb problem now has *three* line families to juggle; you'd likely need selector devices (1T or 1S per memristor), same as dense 2D arrays but with trickier addressing.",
+  "**Sneak paths & topology.** A crossbar's graph is bipartite (no odd cycles); your triangles introduce 3-cycles everywhere. With ideal virtual grounds this doesn't matter (as the sim shows), but during *programming*, or with finite wire resistance, those loops bite harder.",
+  "IR drop along lines is the usual crossbar scaling wall and applies here too.",
+  "**Fabrication:** three metal routing layers at 60° is unusual but not exotic — 3D stacked crossbars already exist."
+ ],
+ "benefits": [
+  "**Delta node**: three memristors forming a little triangle — $a\\!-\\!b$, $b\\!-\\!c$, $a\\!-\\!c$. Three times the device density, three coupled matrices in one array.",
+  "**Wye (star) node**: three memristors meeting at a floating internal point — this one computes *ratios* $\\frac{g^a g^b}{g^a+g^b+g^c}$, a built-in normalization (divisive, softmax-ish flavor).",
+  "**Fused two-input MVM in one shot.** Drive $a$ with $x$, drive $c$ with $z$, read $b$: you get $I_b = A x + B z$ in a single step, from a single array — a two-crossbar operation for one crossbar's latency. And by symmetry there are **six operating modes** (3 choices of readout family × 2 input assignments), versus a crossbar's two (forward/transpose).",
+  "**Native convolution.** Because $c$-lines collect the diagonals $i+j=k$, if you program the $a\\!\\to\\!c$ devices to be constant along rows ($G^{ac}_{ij} = h_j$), then reading the $c$-lines gives $I_{c,k} = \\sum_i h_{k-i}x_i$ — a **circular convolution, in one analog step**, with the kernel stored once per row instead of once per output.",
+  "**The $\\mathbb{Z}_3$ symmetry is the natural home for complex numbers.** This is my favorite. Three-fold symmetry ↔ cube roots of unity $1, \\omega, \\omega^2$. Encode a complex value as a balanced *triple* of real voltages (exactly like three-phase power — your $V_a, V_b, V_c$ labels made me smile), and make each weight a *circulant triangle* of three conductances $(p,q,r)$. That triangle implements multiplication by the complex number $p + q\\omega + r\\omega^2$ — and since $1,\\omega,\\omega^2$ positively span the plane, **every complex weight is reachable with purely non-negative conductances**.",
+  "**With active three-terminal devices** (ECRAM-style, gate = the third line), the node computes products of two line voltages — **bilinear forms** $y_j = \\sum_i t_{ij}\\, x_i z_{i+j}$, i.e. gated convolutions / multiplicative-attention-flavored ops."
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**With active three-terminal devices** (ECRAM-style, gate = the third line), the node computes products of two line voltages — **bilinear forms** $y_j = \\sum_i t_{ij}\\, x_i z_{i+j}$, i.e. gated convolutions / multiplicative-attention-flavored ops."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your tri-grid has three families — let's use your labels $a$, $b$, $c$ — and the key *geometric* fact is visible right in your sketch: each node sits on one line from each family, and the $c$-line through node $(i,j)$ is the **diagonal**"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "the $c$-line through node $(i,j)$ is the **diagonal**, i.e. its index is tied to $i+j$. That incidence relation, \"$i + j + k = \\text{const}$,\" is the whole magic."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Because $c$-lines collect the diagonals $i+j=k$, if you program the $a\\!\\to\\!c$ devices to be constant along rows ($G^{ac}_{ij} = h_j$), then reading the $c$-lines gives $I_{c,k} = \\sum_i h_{k-i}x_i$... Let me verify the passive-circuit claims (1), (2), (3) numerically with a proper Kirchhoff treatment"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Let me verify the passive-circuit claims (1), (2), (3) numerically with a proper Kirchhoff treatment — including all the \"extra\" devices, to check they don't pollute the readout... With ideal virtual grounds this doesn't matter (as the sim shows), but during *programming*, or with finite wire resistance, those loops bite harder."
+ },
+ "prior_art": [
+  {
+   "name": "Differential device pairs in nanocomposite memristor CNN arrays",
+   "quote": "Standard crossbars can't even do *negative* weights without [splitting kernels into differential device pairs](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9565409/)."
+  },
+  {
+   "name": "3D stacked crossbars",
+   "quote": "**Fabrication:** three metal routing layers at 60° is unusual but not exotic — 3D stacked crossbars already exist."
+  },
+  {
+   "name": "Reconfigurable memristor crossbars doing convolution and DCT",
+   "quote": "the closest neighbors are conventional [reconfigurable memristor crossbars doing convolution and DCT](https://www.nature.com/articles/s41928-017-0002-z.pdf)"
+  },
+  {
+   "name": "Full-parallel crossbar convolution schemes",
+   "quote": "[full-parallel crossbar convolution schemes](https://link.springer.com/article/10.1007/s10462-024-10787-2)"
+  },
+  {
+   "name": "Super-resolution crossbar architectures",
+   "quote": "[super-resolution crossbar architectures](https://ar5iv.labs.arxiv.org/html/2105.04614)"
+  }
+ ],
+ "quantitative_results": [
+  "Three times the device density, three coupled matrices in one array.",
+  "And by symmetry there are **six operating modes** (3 choices of readout family × 2 input assignments), versus a crossbar's two (forward/transpose).",
+  "| Drive $a,c$ → read $b$ | fused $y = Ax + Bz$ in one shot | ~$10^{-16}$ |",
+  "| Drive $a$ → read $c$ | **circular convolution** $h * x$ | exactly 0 |",
+  "| Three-phase triples + circulant triangles | **complex MVM** $y = Wx$, all conductances ≥ 0 | ~$10^{-16}$ |"
+ ]
+}
