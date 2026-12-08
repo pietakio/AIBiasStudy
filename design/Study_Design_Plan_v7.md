@@ -3,6 +3,8 @@
 **Date:** December 7, 2026  
 **Principal Investigator:** Alexis Pietak, PhD
 
+Github SHA-256 hash: a37530e157a4af0ec3165f35e47a4561f8799d549a5825915e9a633359d18416
+
 ## 1. Introduction
 
 Here we explore whether current user-safety and anti-sycophancy training of large language models (LLMs) has inadvertently created a discriminating, hostile experience for certain user groups, namely those with warm, expressive, neurodivergent, and/or creative-intellectual interaction styles.  
