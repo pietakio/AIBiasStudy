@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third index is fixed by the other two: k = i + j."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "In a conventional 90° three-layer stack, layers 1 and 3 are parallel and never cross. At 60° they do, so the device graph becomes complete tripartite."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The rhombus has 2N−1 C wires, matching the length of a full convolution."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the input, the output or the floating one, so one programmed array yields several different effective operators."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct matrix plus a normalized product of two matrices, computed in one settling step."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "P is row-stochastic: its entries are the absorption probabilities of a random walk on the wires."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "Using only r of the B wires gives a rank-r correction to the direct matrix."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "The network performs a matrix inversion passively, without feedback amplifiers."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform g, this is exactly the convolution of the two input vectors, which is polynomial multiplication. Both operands are live signals."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing one index direction gives correlation instead."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Each pair crosses at its own site"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar grid has only a two-parameter set of crossings, so it cannot store an arbitrary T_ijk. In the aligned case it holds only the slice with i + j = k."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "A 60° crossing occupies about 1.155 p² per site, against p² at 90°."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors operated linearly, the tri-grid computes no linear map a standard crossbar cannot"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights still need differential pairs."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D_B depends on every device on a B wire, so the product is normalized, not clean."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "Using only r of the B wires gives a rank-r correction to the direct matrix."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "It depends on a device that is bilinear over a useful range, which I have not assessed."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In the aligned case the B wire blocks them, so they require the offset arrangement and a pillar spanning two layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive A, hold C at virtual ground, and let B float. The output currents are I_C = −(G_CA + G_CB D_B⁻¹ G_BA) V_A, where D_B is the diagonal matrix of total conductance on each B wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The third index is fixed by the other two: k = i + j.",
+   "reason": "This mismatches the sketch's drawn relation c = a − b + 2; k = i + j would require an explicitly reversed indexing convention and describes a different alignment.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "An N×N rhombus has N² sites and 2N−1 C wires.",
+   "reason": "This assumes a full rhombus with 2N−1 third-family wires rather than the drawn five-wire-per-family device with 19 triple junctions in a bounded hexagon.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "**Offset** (kagome)",
+   "reason": "The kagome identification is geometrically loose and asserted without derivation; the pairwise crossings form three interleaved rhombic subgrids, while the wire segments form the kagome graph.",
+   "reference": "ER090"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The third index is fixed by the other two: k = i + j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The script `trigrid_check.py` in the working directory confirms the k = i + j geometry, both linear formulas against full nodal analysis, the random-walk interpretation (Monte Carlo agreement to 0.003), and the convolution identity. These are ideal-circuit checks; wire resistance, device nonlinearity and variability are not modelled.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "All three wires meet at each site",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each aligned site holds an element that injects into wire C_k a current proportional to g_ij · x_i · y_j, such as a gate-tunable memristor."
+ },
+ "quantitative_results": [
+  "the random-walk interpretation (Monte Carlo agreement to 0.003)",
+  "A 60° crossing occupies about 1.155 p² per site, against p² at 90°.",
+  "stacked 3D crossbars of up to five layers",
+  "a 2025 MoS₂ memtransistor crossbar (64 × 32) that applies a gate bias during operation"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Being non-bipartite, it could also suit three-state (3-colouring or Potts-type) coupling networks, though I have not analysed that.",
+   "reason": "Suitability for three-state or Potts coupling networks does not follow from non-bipartiteness alone, and no device model or analysis is supplied."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The floating family is a sneak-path network by design. That is the computation in the modes above, but it complicates programming individual devices.",
+   "reason": "This correctly identifies a programming complication caused by deliberately exploiting floating-family two-hop paths, but it does not match the dossier's specific unintended-read corruption, selector-conflict, or delta/star write-disturb critiques."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "three-terminal devices at triple crossings turn it into a convolution engine",
+    "In my view this is the most distinctive property, because the lattice geometry itself supplies the convolution structure.",
+    "That is weak evidence, not a novelty finding."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It becomes new in two ways: floating wire families turn it into a passive linear-system solver",
+    "so this mode is a new parametrization, not a new function class",
+    "That is weak evidence, not a novelty finding."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform g, this is exactly the convolution of the two input vectors, which is polynomial multiplication. Both operands are live signals.",
+    "A linear crossbar cannot do this, because the operation is bilinear in the inputs.",
+    "It depends on a device that is bilinear over a useful range, which I have not assessed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes no linear map a standard crossbar cannot",
+    "A two-layer crossbar can realize any such matrix directly, so this mode is a new parametrization, not a new function class.",
+    "A 90° stack can also do a passive solve; the tri-grid adds the direct A–C term."
+   ]
+  }
+ }
+}

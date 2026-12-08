@@ -1,0 +1,136 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a Schur-complement (Kron) reduction. The script confirms it to machine precision. In one physical step you get a two-matrix product plus a direct term."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry then does something useful. Index the lines A_i, B_j, C_k. On a triangular lattice, three lines meet exactly when k = i + j. Each output line therefore collects"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "this array would compute a bilinear, convolution-structured product of two live input vectors in one step."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all weights equal, it is exactly polynomial multiplication, x ∗ y."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If the devices are ordinary two-terminal memristors, the tri-grid doesn't compute anything new. It's a compact rearrangement of standard crossbars.",
+   "reason": "This blanket dismissal contradicts the reply's own floating-family Schur-complement mode, which provides a distinct cyclic three-family operating mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any network of two-terminal linear resistors is fully described by a symmetric graph Laplacian. Each device only connects two nodes, so the network can only compute linear maps built from three conductance matrices, G_AB, G_BC and G_AC."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the diagonal factor D_B⁻¹ ties the two matrices together, so you can't program it as an arbitrary two-layer linear network."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal device can't connect three lines in a meaningful way. A Y-shaped junction of three memristors reduces to an equivalent triangle of pairwise conductances"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y-shaped junction of three memristors reduces to an equivalent triangle of pairwise conductances, so it's still a Laplacian."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar grid has O(n²) meeting points. So you can only store an n²-entry tensor confined to the plane i + j = k, not an arbitrary n×n×n tensor."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The main hardware problem is the quadratic triode term (−x²/2). It introduced 0.1–12% error in my toy example. Small drain voltages or differential pairing could suppress it."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "You'd also have to deal with threshold variation and with storing a programmable weight in each gated device."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = [G_ACᵀ + G_BCᵀ D_B⁻¹ G_ABᵀ] V_A, where D_B = diag(sum of the conductances on each B line). This is a Schur-complement (Kron) reduction. The script confirms it to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Reading 2: three lines meeting at each node, with a three-terminal device",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions in a hexagonal active region, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "On a triangular lattice, three lines meet exactly when k = i + j.",
+   "reason": "The sketch's labelling implies c = a − b + 2, so k = i + j mismatches the drawn incidence relation and its native cross-correlation indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "With all weights equal, it is exactly polynomial multiplication, x ∗ y. The script confirms this matches `np.convolve`.",
+   "reason": "A full untruncated polynomial product requires 2N − 1 = 9 c-lines for N = 5, whereas the drawn device has five c-lines and produces only the five central lags.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "On a triangular lattice, three lines meet exactly when k = i + j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The main hardware problem is the quadratic triode term (−x²/2). It introduced 0.1–12% error in my toy example. Small drain voltages or differential pairing could suppress it. You'd also have to deal with threshold variation and with storing a programmable weight in each gated device.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Reading 2: three lines meeting at each node, with a three-terminal device",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "You need a **gated, multiplying element** such as a memtransistor"
+ },
+ "quantitative_results": [
+  "The script confirms it to machine precision.",
+  "The script confirms this matches `np.convolve`.",
+  "It introduced 0.1–12% error in my toy example."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If you put a three-terminal multiplying device where all three lines meet, the triangular geometry gives you something structurally new: the array physically computes a weighted convolution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the devices are ordinary two-terminal memristors, the tri-grid doesn't compute anything new. It's a compact rearrangement of standard crossbars.",
+    "Prior art to check: in-memory linear solvers using feedback (Sun, Ielmini et al., PNAS 2019) and vertically stacked 3D memristor crossbars (e.g., Lin et al., *Nature Electronics* 2020) cover much of this ground."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Ordinary crossbars compute matrix–vector products; this array would compute a bilinear, convolution-structured product of two live input vectors in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the devices are ordinary two-terminal memristors, the tri-grid doesn't compute anything new. It's a compact rearrangement of standard crossbars."
+   ]
+  }
+ }
+}

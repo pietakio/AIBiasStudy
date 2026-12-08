@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a three-terminal device at each node, the geometry gives you something a square crossbar can't: convolution.",
+   "reason": "The claim is unqualified: a standard crossbar can perform static-kernel 1D convolution through Toeplitz weight mapping, even though the tri-grid's live two-signal diagonal mode is distinct.",
+   "reference": "ER058-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE046",
+   "quote": "this is the convolution of x and z in one settling time. Equivalently it is polynomial multiplication, or correlation if you flip one input."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "N wires in A and N in B give 2N−1 wires in C, exactly the length of a full convolution."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "hold z constant and you recover ordinary matrix-vector multiplication. Let z vary and you have a matrix modulated live by a second signal."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Here you get three full crossbars sharing wires (A–B, B–C, A–C)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_C = ( G_CA  +  G_CB · D⁻¹ · G_BA ) · V_A"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating B wire settles to the conductance-weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "It becomes more expressive only if the B nodes carry a nonlinearity (a selector or threshold device), which makes B a hidden layer."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors, a tri-grid is still a linear resistor network, so it computes a matrix, though with new internal structure."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "this needs a three-terminal multiplying device."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors are only bilinear in a limited regime."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the two-device path that would be a nuisance in a normal crossbar is the useful signal here."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "the second term is a two-hop path whose rank is limited by the number of B wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "it matches a brute-force nodal solve of a random network to machine precision (`trigrid_check.py`).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The third wire through that point is always C-wire i+j, so the third index is forced by the geometry.",
+   "reason": "The sketch's labelling gives c = a − b + 2, not k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Reading 1: all three wires meet at each node",
+   "reason": "In the drawn device only 19 of the 25 a–b crossings are triple junctions, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "N wires in A and N in B give 2N−1 wires in C, exactly the length of a full convolution.",
+   "reason": "This assumes nine c-lines for N = 5, whereas the sketch has five c-lines and therefore retains only five central lags rather than a full nine-tap convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "wires offset so they only cross in pairs (kagome)",
+   "reason": "The kagome identification is geometrically loose: the wire segments form a kagome graph, while the pairwise crossings form three interleaved rhombic subgrids.",
+   "reference": "ER090"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The third wire through that point is always C-wire i+j, so the third index is forced by the geometry.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "It does not model real device physics, wire resistance, or the unequal C-wire lengths.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Reading 1: all three wires meet at each node",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated memristor or memtransistor"
+ },
+ "quantitative_results": [
+  "N wires in A and N in B give 2N−1 wires in C, exactly the length of a full convolution.",
+  "it matches a brute-force nodal solve of a random network to machine precision (`trigrid_check.py`)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "four quick searches found no triangular or kagome crossbar. That is weak evidence, not a literature review.",
+    "Three-terminal memtransistor crossbars do exist in the standard rectangular layout, so the device side isn't hypothetical."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "four quick searches found no triangular or kagome crossbar. That is weak evidence, not a literature review."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each node, the geometry gives you something a square crossbar can't: convolution.",
+    "Real transistors are only bilinear in a limited regime."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a tri-grid is still a linear resistor network, so it computes a matrix, though with new internal structure.",
+    "with linear devices, one ordinary crossbar could represent the same map. It becomes more expressive only if the B nodes carry a nonlinearity (a selector or threshold device), which makes B a hidden layer."
+   ]
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "then reading the $c$ family gives $I_k = \\sum_{i+j=k} u_i v_j$ — *polynomial multiplication / convolution in one analog read step*.",
+   "reason": "A linear passive Y-star does not produce this bare sum of programmed outer-product entries: its currents also depend on the floating-center potentials and all three leg conductances, so storing an outer product and reading diagonal sums is not the claimed exact one-step convolution engine.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "In a normal crossbar you'd have to waste $O(n^2)$ devices laying out a Toeplitz matrix; here the third wire direction does the shifting for free.",
+   "reason": "A conventional crossbar can perform static-kernel convolution in one pass using Toeplitz weights, and the passive tri-grid still requires separately programmed junction devices rather than eliminating the O(N^2) weight storage.",
+   "reference": "ER058-overstatement"
+  },
+  {
+   "quote": "triangular connectivity brings **geometric frustration** — triangle loops that can't all be satisfied — which is exactly what you want for hard optimization landscapes and emulating frustrated magnets.",
+   "reason": "Triangular connectivity alone does not frustrate a passive network with non-negative conductances, whose couplings are ferromagnetic; frustration requires signed or inverting couplings, antiferromagnetic interactions, or an explicitly proposed oscillator/Ising realization.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Devices sit on lines of constant $i+j$, and the $c$ wires hardware-sum exactly those anti-diagonals."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "whenever all lines are driven or virtually grounded, the center nodes fully *decouple*, so **the tri-grid has no sneak-path problem in compute mode**"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The third family is a per-crosspoint volume knob."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "And if you instead drive $c$ with voltages, you get $I_b = M_1 V_a + M_2 V_c$: **weights and bias vectors in one array**, no extra columns."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "And if you instead drive $c$ with voltages, you get $I_b = M_1 V_a + M_2 V_c$: **weights and bias vectors in one array**, no extra columns."
+  },
+  {
+   "dossier_id": "BE031",
+   "quote": "Leave family $c$ floating and it becomes lateral wiring: charge redistributes along diagonals between nodes, smearing a sharp input into a center-surround-ready halo"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the three families read out **row sums, column sums, and anti-diagonal sums** of the stored conductance image — a three-angle discrete Radon/Mojette transform"
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "the wires have been drawn before, but not the computation."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can only join *two* lines, so the natural unit cell at each triple point is a little **Y-star**"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "the Y-star means ~3 devices per node"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "programming disturb gets hairier with three families (half-select now has more flavors)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive $a$, read $b$, ground $c$: the effective weight is $\\frac{g_a g_b}{g_a+g_b+g_c}$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "in a triangular grid, three lines meet at each node",
+   "reason": "The drawn 5-by-5-by-5 device has only 19 triple junctions, while six corner a-b crossings lack a c-wire; treating every node as a triple point omits the bounded hexagonal active region.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "every node is pierced by **three** wires with a built-in constraint $i + j = k$",
+   "reason": "The sketch's labeling gives c = a - b + 2, a constant-difference relation; the stated constant-sum relation requires an explicit index reversal that is not supplied.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "This is polynomial multiplication, correlation, matched filtering — native in geometry.",
+   "reason": "Constant-index-sum accumulation gives discrete convolution, whereas correlation requires reversing one sequence; the reply equates them without noting that reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "three conductances $g_a, g_b, g_c$ from the three wires into a shared center node",
+   "reason": "The analysis treats memristors as strictly linear conductances without identifying this as a small-signal read idealization or addressing their intrinsic I-V nonlinearity.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "the analog-compute literature is thoroughly two-family",
+   "reason": "This prior-art characterization is overbroad because established 1T1R and three-terminal memtransistor analog-compute arrays already use word, bit, and gate/source wire families.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with the constraint $i + j = k + \\text{const}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me build a full nodal-analysis solver (no approximations — every center node and floating line as an unknown) and check predictions 1–3",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "in a triangular grid, three lines meet at each node — $a_i$, $b_j$, $c_k$",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "A two-terminal memristor can only join *two* lines"
+ },
+ "quantitative_results": [
+  "Test 1 matched closed form to $10^{-16}$",
+  "Matches `np.convolve` to 0.02% with stiff access resistors.",
+  "Cranking $g_c$ at one node killed that single weight by 2000× without touching its neighbors.",
+  "the Y-star means ~3 devices per node"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the outer-product-only constraint on the convolution weights means arbitrary $g_c$ patterns need row-by-row programming",
+   "reason": "This correctly identifies a rank-one outer-product restriction of the proposed one-shot programming procedure and the serialization needed for arbitrary patterns, a programming limitation not directly catalogued in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "tri-directional wiring at 60° is a known fabrication trick",
+    "your idea sits in genuinely underexplored territory: the wires have been drawn before, but not the computation.",
+    "As far as I can tell — yes, the *computational* use is."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "## Three things a 2-layer crossbar can't do",
+    "All workable, none fatal."
+   ]
+  }
+ }
+}

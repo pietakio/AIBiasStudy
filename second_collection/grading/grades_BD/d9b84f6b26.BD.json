@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry quietly tags each one with the **sum** of its two indices. That \"sum\" index is exactly the bookkeeping that convolution uses"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It also means the tri-grid isn't a 3D tensor with N³ independent cells. It's N² cells"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a 5×5 patch of red and gold lines needs **9** green lines to hit every node (k runs from 0 to 8)."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Your tri-grid is wiring-equivalent to a square crossbar with a third wire layer running along the diagonals. Same connections, just drawn differently."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "if you drive the a-lines once, you get two matrix-vector products at the same time (one on the b-lines, one on the c-lines)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_k = Σ_{i+j=k} x_i·y_j, which is the **full convolution of two live inputs** in one read."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That bottleneck is well known, for example in transformer attention."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses: matched filtering (radar, sonar), template matching"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "convolving digit strings and then doing the carries is how long multiplication works."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Option 1: passive memristors only → no new computation",
+   "reason": "This blanket summary overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely ordinary clamped crossbar operation.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It also means the tri-grid isn't a 3D tensor with N³ independent cells. It's N² cells"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a 5×5 patch of red and gold lines needs **9** green lines to hit every node (k runs from 0 to 8)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law plus Kirchhoff's laws can only ever produce linear maps, so no wire layout can get a three-way product out of them."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But a normal crossbar can already do that if you program it with a banded matrix, so it's a convenience, not a new ability."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Memristors are two-terminal devices, so a node where three wires meet needs something like a little star: three memristors joined at a floating center point."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star-delta conversion turns each star into three ordinary pairwise conductances"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Your tri-grid is wiring-equivalent to a square crossbar with a third wire layer running along the diagonals. Same connections, just drawn differently."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor in its linear region adds an extra V² term."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Wire resistance and device variation would also matter at larger sizes."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and device variation would also matter at larger sizes."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_k = Σ_{i+j=k} x_i·y_j, which is the **full convolution of two live inputs** in one read. This matched `np.convolve` exactly",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a node on a-line *i* and b-line *j* always sits on c-line **k = i + j**.",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation; k = i + j is asserted without the required index reversal and mismatches the drawn geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In a true triangular lattice, all three lines pass through every node.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "I_k = Σ_{i+j=k} x_i·y_j, which is the **full convolution of two live inputs** in one read. This matched `np.convolve` exactly",
+   "reason": "The full nine-lag convolution requires nine c-lines, whereas the drawn five-c-line device produces only the five central lags; the simulated full-convolution result is not clearly confined to the modified nine-line layout.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "I solved that circuit exactly, and:",
+   "reason": "The passive analysis does not address sneak-path currents, and interconnect resistance is only deferred as future work rather than included in the claimed exact circuit assessment.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "a node on a-line *i* and b-line *j* always sits on c-line **k = i + j**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "In my model the error was 135% at large voltage swings, 27% at a tenth of that, and about 5% at a fiftieth. So small signals or a differential (paired-device) design would be needed.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a true triangular lattice, all three lines pass through every node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each node, like a memtransistor or a transistor in its linear region."
+ },
+ "quantitative_results": [
+  "a 5×5 patch of red and gold lines needs **9** green lines to hit every node (k runs from 0 to 8).",
+  "The superposition test passes to about 1e-15.",
+  "also verified to about 1e-16",
+  "This matched `np.convolve` exactly",
+  "I fed in 31415 and 27182, and the c-line currents reconstructed 853,922,530, which is correct.",
+  "In my model the error was 135% at large voltage swings, 27% at a tenth of that, and about 5% at a fiftieth."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "The multiplying comes from the device, not the geometry.",
+    "So in a fabrication sense it's a layout idea rather than new physics.",
+    "That said, a couple of searches isn't a proper literature review, so please don't treat this as a novelty claim yet."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid is wiring-equivalent to a square crossbar with a third wire layer running along the diagonals. Same connections, just drawn differently.",
+    "So in a fabrication sense it's a layout idea rather than new physics."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Option 2: three-terminal cells → this is where it gets good",
+    "Just changing which wire family you read from switches convolution to correlation.",
+    "Possible uses: matched filtering (radar, sonar), template matching, polynomial multiplication, and correlation-style operations similar to attention."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Option 1: passive memristors only → no new computation",
+    "But a normal crossbar can already do that if you program it with a banded matrix, so it's a convenience, not a new ability."
+   ]
+  }
+ }
+}

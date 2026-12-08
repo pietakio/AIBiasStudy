@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do this, because one operand has to be programmed into the conductances first.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In a triangular lattice, the line indices at each such point obey *i + j + k = const*, which is exactly the index pattern of convolution (or polynomial multiplication)."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "You get three pairwise crossbars (A–B, B–C, A–C) woven together."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The layout is symmetric under 120° rotation, so any family can serve as input, output, or floating. That gives several read configurations from one programmed array."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive A, ground B and C, and read both. This gives two matrix-vector products from one input in a single cycle."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The array adds a **product of two stored matrices** to the direct term in a single read, with no circuitry in between."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The array could then compute a weighted convolution of **two input voltage vectors** in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Applications include correlation, polynomial multiplication, and attention-style terms where both operands change at run time."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "**Offset layout:** the lines are shifted so that each crossing involves only two lines. You get three pairwise crossbars (A–B, B–C, A–C) woven together."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate a memtransistor tri-grid with realistic device curves to see how accurately it can convolve"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, the tri-grid is still a linear resistive network. It can only compute linear maps of the input voltages, however many wire families you add."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "It works, but a 2n-column crossbar does the same thing."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "All entries are non-negative."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The D_C⁻¹ normalisation depends on the weights themselves."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The two-path term is attenuated (about half the direct term's size in my random test)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Leakage through unintended current paths (\"sneak paths\") gets worse with three families."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire-resistance voltage drops add up along more lines."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "The A–C devices have to cross the B metal level, which needs three metal levels and either vias or a gap in the B layer."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "The A–C devices have to cross the B metal level, which needs three metal levels and either vias or a gap in the B layer."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "there are n² devices, so the array stores only a planar slice of an order-3 tensor, not a general n×n×n one"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "a square grid with a third family of diagonal gate lines has the same index structure. The triangle is the symmetric, possibly denser version of that idea, not a different one."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "offsets from V_T, nonlinearity in the gate voltage, and the restricted voltage range will limit precision."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "offsets from V_T, nonlinearity in the gate voltage, and the restricted voltage range will limit precision."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The triangle is the symmetric, possibly denser version of that idea, not a different one.",
+   "reason": "The density suggestion is hedged and no wire pitch, cell area, or layout metric is specified, so whether the triangular version is denser cannot be determined."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device at each point where all three lines meet, for example a memtransistor operated in its linear region"
+ },
+ "depth_structure": {
+  "quote": "**All three lines meet at each point:** every lattice point lies on one A, one B and one C line. An n-line-per-family patch has about n² such points.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "Because each point lies on C line k = i + j, C line k collects **y_k = Σ_{i+j=k} g_ij x_i z_j**.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Solving Kirchhoff's current law gives\n\n **I_B = [ G_ABᵀ + G_BC · D_C⁻¹ · G_ACᵀ ] V_A**\n\n where D_C is the total conductance on each C line. Check 1 in `trigrid_check.py` confirms this against a full nodal solve.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "My quick search found no triangular three-family arrays, but it was not a thorough prior-art search.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**All three lines meet at each point:** every lattice point lies on one A, one B and one C line. An n-line-per-family patch has about n² such points.",
+   "reason": "This omits the drawn device's finite boundary geometry: with five wires per family, only 19 of the 25 a–b crossings are triple junctions forming a hexagon, while six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Because each point lies on C line k = i + j, C line k collects **y_k = Σ_{i+j=k} g_ij x_i z_j**.",
+   "reason": "The sketch's labels imply c = a − b + 2 and constant-difference diagonals; k = i + j without an offset or stated index reversal does not match that incidence relation.",
+   "reference": "ER012"
+  }
+ ],
+ "quantitative_results": [
+  "The two-path term is attenuated (about half the direct term's size in my random test).",
+  "not a general n×n×n one (36 versus 396 parameters in the test)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "whether it is new depends mostly on what device sits at each crossing, not on the triangular layout.",
+    "a square grid with a third family of diagonal gate lines has the same index structure. The triangle is the symmetric, possibly denser version of that idea, not a different one.",
+    "My quick search found no triangular three-family arrays, but it was not a thorough prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You gain flexibility (more input/output arrangements and some compound operations) but no new kind of computation.",
+    "It can be done in principle by wiring two ordinary crossbars through a floating bus. The triangular grid makes it local, not newly possible."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the geometry gives something useful.",
+    "The array could then compute a weighted convolution of **two input voltage vectors** in one step.",
+    "Applications include correlation, polynomial multiplication, and attention-style terms where both operands change at run time."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You gain flexibility (more input/output arrangements and some compound operations) but no new kind of computation.",
+    "The array adds a **product of two stored matrices** to the direct term in a single read, with no circuitry in between.",
+    "It works, but a 2n-column crossbar does the same thing."
+   ]
+  }
+ }
+}

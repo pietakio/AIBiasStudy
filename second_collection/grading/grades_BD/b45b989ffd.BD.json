@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you swap which wire family is the output, you get **cross-correlation** instead. Because the grid looks the same under 60° rotation, the three families are interchangeable.",
+   "reason": "The reply has assigned family A to insulated transistor gates, which cannot serve interchangeably as current-summing readout lines; geometric symmetry does not restore the three-terminal electrical symmetry, and merely swapping the output family does not generally yield cross-correlation.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "The most it gives you is things like two matrix multiplies chained together with a normalization step, when the middle layer is left floating."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all the weights *w* equal it's the exact convolution, the same operation as polynomial multiplication, in one analog step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The attention step in transformers (multiplying queries by keys) is one well-known live × live bottleneck. A tri-grid takes both operands as voltages."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Those laws are linear, and that limit holds for any wiring layout. Each wire is a node, each memristor is a weighted edge, and whatever you drive and measure, the circuit computes a fixed linear map."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Three wire families in a plane only meet at about N² points, so you get N² weights, not the N³ a general three-index tensor would need. Your grid computes a structured family of operations (weighted convolutions and correlations), not arbitrary tensor contractions."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Three wire families in a plane only meet at about N² points, so you get N² weights, not the N³ a general three-index tensor would need."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A square crossbar with a third set of diagonal wires is the same circuit in a different layout."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "That fits a three-terminal device such as a memtransistor (a memristor with a gate; real MoS₂ versions have been demonstrated)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Ideal devices, single-ended | 3.8% (from the transistor's built-in V_DS² error)"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Differential readout means subtracting a reference measurement taken with x = 0, which cancels the V_DS² error exactly."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "10% gain spread, 30 mV threshold spread | ~3.7%"
+  }
+ ],
+ "depth_equations": {
+  "quote": "z_k = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a triangular grid, three wires meet at every lattice point.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings have no c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "If a lattice point sits on A-line *i* and B-line *j*, it sits on C-line *k = i + j*.",
+   "reason": "The sketch's labeling gives the affine constant-difference relation c = a - b + 2, not k = i + j; the drawn device natively collects cross-correlation unless an index order is reversed.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "Those laws are linear, and that limit holds for any wiring layout.",
+   "reason": "This presents the small-signal linear-memristor idealization as an unrestricted property of memristive junctions, whereas nonlinear memristor I-V behavior can produce signal mixing.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If a lattice point sits on A-line *i* and B-line *j*, it sits on C-line *k = i + j*.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Differential readout means subtracting a reference measurement taken with x = 0, which cancels the V_DS² error exactly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular grid, three wires meet at every lattice point.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "That fits a three-terminal device such as a memtransistor (a memristor with a gate; real MoS₂ versions have been demonstrated)"
+ },
+ "quantitative_results": [
+  "3.8% (from the transistor's built-in V_DS² error)",
+  "~1e-16, i.e. exact",
+  "~1.6%",
+  "~3.7%"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a different kind of device you get something interesting.",
+    "Similar hardware partly exists. Analog multiplier arrays and memtransistor crossbars are both established, so you'd need to check the literature. I haven't checked how much of this has already been published."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary memristors you get nothing fundamentally new",
+    "That's handy, but you could build the same thing from two ordinary crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A tri-grid takes both operands as voltages. That's a real difference, not just a new layout.",
+    "With all the weights *w* equal it's the exact convolution, the same operation as polynomial multiplication, in one analog step."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The most it gives you is things like two matrix multiplies chained together with a normalization step, when the middle layer is left floating.",
+    "That's handy, but you could build the same thing from two ordinary crossbars."
+   ]
+  }
+ }
+}

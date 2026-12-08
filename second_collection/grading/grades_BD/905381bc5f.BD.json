@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Triangles allow frustrated couplings, which a bipartite crossbar cannot host. That matters for Ising-machine or Boltzmann-style uses.",
+   "reason": "Passive non-negative conductances are strictly ferromagnetic and cannot produce geometric frustration; frustration requires signed or inverting couplings or coupled oscillators, and a signed bipartite crossbar can also embed odd cycles.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "Kagome: wires cross only in pairs, so there are three separate device sets, A–B, A–C and B–C."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "| Drive A, ground B and C | `Gᵀ_AB·V` and `Gᵀ_AC·V` at once | No, it is a wider crossbar |"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "| Drive A, float B, ground C | `(Gᵀ_AC + Gᵀ_BC·D_B⁻¹·Gᵀ_AB)·V` | Yes: a direct path plus a relay path through B in one shot |"
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "| Drive A, float B and C | Solution of a coupled linear system | Yes: the network sums all B↔C bounce paths itself |"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The underlying reason is that a two-layer crossbar is a bipartite graph with no triangles, while the tri-grid has them"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the C wire through site (i, j) is always k = i + j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the third wire gates the device, so the current goes as V_i × V_j, the triple-point layout sums over i + j = k. Each C wire then reads out one term of the convolution of the two input vectors."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "in my model a standard crossbar with row n shorted to column n reproduced the tri-grid's response to within the precision of the simulated shorts.",
+   "reason": "A bipartite crossbar cannot form the required intra-family edges merely by tying rows and columns together externally, so this claimed simple equivalence omits the dedicated intermediate-line construction it requires.",
+   "reference": "ER008-dismissal"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors it does not compute a new class of function. The outputs stay linear in the applied voltages"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "| Drive A, ground B and C | `Gᵀ_AB·V` and `Gᵀ_AC·V` at once | No, it is a wider crossbar |"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The A–C and B–C matrices are banded rather than full, because each C wire only reaches some of the A and B wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the shortest one drops from three devices in series to two, so read and write isolation gets worse."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "kagome crossings sit about 0.58 of a wire pitch apart, which is tighter than a square crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "And are your junctions plain two-terminal memristors, or could the third wire act as a gate?"
+ },
+ "depth_structure": {
+  "quote": "Triple-point: all three wires meet at each site, and the C wire through site (i, j) is always k = i + j.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "the C wire through site (i, j) is always k = i + j.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "I checked each row against a full nodal solve.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I checked each row against a full nodal solve.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the C wire through site (i, j) is always k = i + j.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, whereas k = i + j without the required index reversal and offset describes a different incidence relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Triple-point: all three wires meet at each site",
+   "reason": "This assumes universal triple concurrency and omits the drawn device's hexagonal region of 19 triple junctions and six corner a–b crossings without a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [
+  "For a 6×6 patch in the kagome layout, I get 96 devices on 22 wires",
+  "against 36 on 12 for a plain crossbar",
+  "the tri-grid has them (110 in the 6×6 patch)",
+  "the shortest one drops from three devices in series to two",
+  "kagome crossings sit about 0.58 of a wire pitch apart"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where something new could be",
+    "This is the direction I would chase.",
+    "Three quick searches found no memristor array with three wire directions at 60°. That is not an exhaustive check.",
+    "The nearest neighbours I found are stacked 3D crossbars, which stay bipartite, and three-terminal memtransistor crossbars."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors it does not compute a new class of function.",
+    "What does change is the network topology and the index geometry."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Each C wire then reads out one term of the convolution of the two input vectors. This is the direction I would chase."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yes: a direct path plus a relay path through B in one shot",
+    "Yes: the network sums all B↔C bounce paths itself"
+   ]
+  }
+ }
+}

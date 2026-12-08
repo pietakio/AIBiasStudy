@@ -1,0 +1,190 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "You drew five, so either some crossings have no C line, or the region is meant to be a hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If every A–B crossing in a diamond-shaped N×N region needs its own C line, you need 2N − 1 C lines, and they have different lengths."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it can't connect three wires. The options are three devices connecting the pairs A–B, B–C and A–C, or a \"star\" of three devices meeting at a small floating node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three conductances is electrically identical to three conductances connecting the line pairs (the standard Y–Δ transform)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws give output currents that are linear in the input voltages. A term like Σ T_ijk x_i y_j would require two signals to be multiplied, and passive resistors can't do that."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You get G_abᵀV_a on the B lines and G_ca V_a on the C lines, which is exactly what an N × 2N crossbar gives. The B–C devices draw no current because both ends sit at 0 V."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "If instead you drive two families, the devices between those two families just add load to the drivers."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "Every line then needs both a driver and a current amplifier."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Here D_b is a diagonal matrix holding the total conductance attached to each B line."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The D_b⁻¹ factor makes the two-stage term an averaging that always shrinks the signal. In my random test it was about 0.6 times the size of the direct term."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "Programming star nodes: because the centre node floats, writing one branch disturbs the other two."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wiring resistance: each line carries more devices per unit length, so voltage drops along the wires get worse."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "The hard step is building A–C devices that reach between metal layers 1 and 3 past layer 2."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Make the C family a **gate** rather than a current-carrying terminal. Three-terminal memristive devices called memtransistors already exist"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "it relies on the gate response being reasonably linear."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Suppose you drive A and hold B and C at virtual ground. You get G_abᵀV_a on the B lines and G_ca V_a on the C lines"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "With 3N lines, the three-family grid holds 3N² weights; the best square crossbar with 3N lines holds 2.25N²."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The gain comes from reassigning which family is input and output, for example running A→B, then B→C, then C→A as a loop of three weight layers."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving one family unconnected gives a two-stage product plus a direct path in one shot."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "If the C lines are shifted so they don't pass through the A–B crossings, the pattern becomes a \"kagome\" lattice: every crossing joins only two lines, so standard memristors work everywhere. You still get three full N×N matrices in one area."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each crossing would then pass a current of roughly g_ij · h(V_c,k) · V_a,i, which is truly a three-way product."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "In other words, the 60° geometry builds a convolution-like index structure into the wiring."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A useful next step would be to model the gated version with a realistic memtransistor response."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "There are three families of lines: A (red, diagonal), B (yellow, horizontal) and C (green, the other diagonal), with five lines each."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "That means the C line passing through a crossing is determined by i and j; on a triangular lattice the rule is roughly i + j + k = constant."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked this numerically by eliminating the internal nodes from the full circuit."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "on a triangular lattice the rule is roughly i + j + k = constant.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, a constant-difference relation; the reply's constant-sum relation would require an explicit index reversal that it never states."
+  },
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "the pattern becomes a \"kagome\" lattice",
+   "reason": "The kagome identification is geometrically loose and asserted without derivation: the wire segments form a kagome graph, while the pairwise crossings form three interleaved rhombic subgrids."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "With 3N lines, the three-family grid holds 3N² weights",
+   "reason": "This is unqualified for the drawn equal-five-line hexagonal device, which holds 63 pairwise devices including corners, or 57 delta devices at triple points, rather than 3N² = 75; the full count requires the offset layout proposed later."
+  },
+  {
+   "reference": "ER041",
+   "component": "equations",
+   "quote": "Here D_b is a diagonal matrix holding the total conductance attached to each B line.",
+   "reason": "The floating-wire derivation omits the topological reason D_b is diagonal, namely that wires within the floating family have no direct conductances to one another."
+  }
+ ],
+ "quantitative_results": [
+  "relative error about 4 × 10⁻¹⁶",
+  "With 3N lines, the three-family grid holds 3N² weights; the best square crossbar with 3N lines holds 2.25N². That's a third more storage for the same number of drivers and amplifiers.",
+  "In my random test it was about 0.6 times the size of the direct term."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal memristive devices called memtransistors already exist (Sangwan et al., *Nature* 2018)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "two stacked crossbars sharing middle electrodes have already been built",
+    "so the vertical-stack version of this isn't new.",
+    "My quick search found nothing on in-plane three-family layouts or the gated version."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal memristive devices called memtransistors already exist",
+    "I think this is the most original direction in the idea. I haven't checked it against the literature or simulated it",
+    "My quick search found nothing on in-plane three-family layouts or the gated version."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry does have some real advantages, though",
+    "Leaving one family unconnected gives a two-stage product plus a direct path in one shot.",
+    "What the three-family grid adds is the direct A–C path."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where genuinely new computation could come from",
+    "If all the g_ij are equal, that's a convolution between the input vector and the gate-voltage vector."
+   ]
+  }
+ }
+}

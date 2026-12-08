@@ -1,0 +1,181 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR025",
+   "quote": "A resistive circuit doesn't see *geometry* — it only sees *topology*, the netlist. So \"triangular\" per se isn't what's new; what's new is the connectivity your triangle creates."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triangle loops are new sneak paths"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers instead of two"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the A–C devices must bridge *past* the middle layer — that's the hardest fabrication ask"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each wire now loads ~2N devices instead of N, so IR drop and line resistance bite harder."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE086",
+   "quote": "If a, b, c lines cross only pairwise, you get three independently programmable conductance matrices sharing wires: G_AB, G_BC, G_CA."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A with u, C with w, read B at virtual ground: **I_b = G_AB·u + G_BC·w**. A single analog step computes the sum of two different matrix-vector products. That is *exactly* the linear core of a state-space model / Kalman filter: **x' = Ax + Bu**."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "and complex-valued matmul, which needs exactly these two-term combinations"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A, hold B *and* C at virtual ground: you read G_AB·u and G_CA·u at the same instant."
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "Leave C floating, drive A and B: each c-line settles to a conductance-weighted **normalized average** of all its inputs — w_k = (ΣG·u + ΣG·v)/(ΣG + ΣG)."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Cycling A→B→C→A with renormalization is analog power iteration on M = G_CA·G_BC·G_AB"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "lines a_i, b_j, c_k meet at a point **if and only if i + j + k = const**. That constraint — ancient, pure geometry — is precisely the index structure of **convolution**: y_k = Σ_{i+j=k} u_i·v_j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "put a *gated* (three-terminal) cell at each triple point — channel between b and c, gated by a — and the c-line currents are, in one shot, the convolution of the two input vectors."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The closest existing thing is 3D-stacked crossbars sharing a middle electrode layer — which gives you the chain A–B, B–C but **not** the C–A closure."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you ever run this grid dynamically — coupled oscillators, Ising/Hopfield-style analog optimization — a crossbar can only embed bipartite interaction graphs natively, while yours natively hosts frustration and non-bipartite problems (odd-cycle Max-Cut, triangular antiferromagnets)."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "If the lines pass through true triple points (left panel of my figure), there's a beautiful incidence theorem: using triangular coordinates, lines a_i, b_j, c_k meet at a point **if and only if i + j + k = const**."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "lines a_i, b_j, c_k meet at a point **if and only if i + j + k = const**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive A with u, C with w, read B at virtual ground: **I_b = G_AB·u + G_BC·w**."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Three metal layers instead of two, and the A–C devices must bridge *past* the middle layer — that's the hardest fabrication ask. Each wire now loads ~2N devices instead of N, so IR drop and line resistance bite harder."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "with 25 cells and 19 wires for length-5 inputs",
+   "reason": "This uses the 25-cell, 9-output-wire full-convolution layout rather than the drawn device, which has 5 c-wires, 19 triple junctions, and only the 5 central lags."
+  }
+ ],
+ "quantitative_results": [
+  "all errors ~10⁻¹⁶",
+  "the simulation converged exactly to the dominant eigenvector of the triple product",
+  "My simulation confirms the c-currents equal `np.convolve(u, v)` to machine precision",
+  "with 25 cells and 19 wires for length-5 inputs",
+  "2048-device arrays",
+  "Each wire now loads ~2N devices instead of N"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "write-disturb schemes (V/2, V/3 biasing) get harder because more cells are half-selected",
+   "reason": "For pairwise two-terminal devices, the usual V/2 scheme still gives exactly V/2 to half-selected devices and 0 V to unselected devices, while three-terminal coincidence selection can improve rather than worsen the disturb margin."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A classic crossbar needs two arrays plus summing circuitry for this; your grid does it natively because the two matrices share output wires.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can also compute a fused two-input sum in one analog step."
+  },
+  {
+   "reference": "ER059-overstatement",
+   "quote": "Crossbars famously can't divide; KCL on your third rail does normalization *for free*.",
+   "reason": "A standard crossbar read on floating columns can produce the same conductance-weighted normalized average."
+  },
+  {
+   "reference": "ER058-overstatement",
+   "quote": "A square crossbar physically cannot do this, because two wire families can never encode a three-index constraint.",
+   "reason": "This overstates the limitation: a square crossbar can perform one-pass 1D convolution through Toeplitz weight mapping, and active three-terminal crossbar cells can also multiply live signals."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "a crossbar can only embed bipartite interaction graphs natively",
+   "reason": "A standard crossbar with signed weights and feedback can embed non-bipartite interaction graphs, so the tri-grid's odd wire cycles do not establish this categorical capability restriction."
+  },
+  {
+   "reference": "BE062",
+   "quote": "a triangular resistive mesh is the FEM-preferred discretization of the Laplacian — an analog PDE solver on your grid is more isotropic than on a square one.",
+   "reason": "This mesh PDE and isotropy claim requires cutting the continuous wires into local resistor segments; the drawn continuous-rail tri-grid is not such a finite-element mesh."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Cycling A→B→C→A with renormalization is analog power iteration on M = G_CA·G_BC·G_AB — the simulation converged exactly to the dominant eigenvector of the triple product.",
+   "reason": "The dossier covers recurrent three-family rings, but not the specific renormalized power-iteration method for finding the dominant eigenvector of a product of three programmed matrices."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal MoS₂ **memtransistors** in crossbar arrays are an active research frontier"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "So \"triangular\" per se isn't what's new; what's new is the connectivity your triangle creates.",
+    "The closure is your contribution: it's what creates the ring (Mode 4) and the odd cycles."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "but all on *rectangular* grids.",
+    "My search found [nothing on a three-direction triangular wire lattice](https://arxiv.org/pdf/1004.0041) for computing.",
+    "The closure is your contribution: it's what creates the ring (Mode 4) and the odd cycles."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar is a bipartite graph; yours closes the loop into a ring, and that unlocks four verified operating modes",
+    "That's divisive normalization / attention-style pooling as physics.",
+    "Eigenvector computation over a product of three programmable matrices, using the loop your geometry creates."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Architecture 2: the concurrent tri-grid — this is where I think your gold is",
+    "the c-line currents are, in one shot, the convolution of the two input vectors.",
+    "Polynomial multiplication, correlation, FIR filtering — computed not by routing or shifting (as in systolic arrays) but **hardwired by the incidence geometry of the triangular lattice**."
+   ]
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ordinary crossbars can't do that natively, because they multiply a fixed matrix by one input.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "every small triangle is a three-node loop, the smallest *frustrated* pattern. That's interesting for memristor Hopfield or Ising machines solving optimization problems, because odd cycles are where the hard problems live.",
+   "reason": "Odd cycles alone do not frustrate a passive network with non-negative conductances; frustration requires signed or inverting couplings, antiferromagnetic interactions, or coupled oscillators, none of which is specified here.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a direct path plus a normalized product of two matrices, settled physically in one step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "on a triangular lattice, wires i, j, k meet only when **i + j + k = constant**. That rule comes from the geometry itself."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a three-terminal device at each triple point, such as a memtransistor (Sangwan et al., *Nature* 2018), where one wire acts as a gate: the current is roughly g(x)·y."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Stacked 3D crossbars already share a middle electrode between two device layers, so rotating each layer 60° builds on existing processes."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "You get three bipartite matrices (A–B, B–C, A–C), and the whole network is still linear in the voltages. So it doesn't give you a 3-way tensor for free."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive two families and read the third, you just get a taller ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If you add a third family of wires but keep two-terminal memristors, each device still joins only two wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "three wires meeting at one node through a Y of memristors is equivalent to a Δ of three pairwise ones, by the Y–Δ transform."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Changing one A–B memristor changed **all 15 of 15** entries of the effective matrix, because it alters the normalization D_B."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With straight wires inside a bounded region, some pairs of wires never cross. The matrices end up banded or partly sparse, depending on the outline of the region."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Devices joining layers 1 and 3 have to reach past layer 2."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_C = (G_ACᵀ + G_BCᵀ · D_B⁻¹ · G_ABᵀ) · V_A**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "on a triangular lattice, wires i, j, k meet only when **i + j + k = constant**.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; a constant-sum relation requires an explicit index reversal that the reply does not provide.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "That's a **weighted convolution** of two input vectors: polynomial multiplication or correlation, computed in one analog step.",
+   "reason": "The constant-sum formula describes discrete convolution and polynomial multiplication, whereas cross-correlation requires reversing one sequence; the reply conflates them without noting that reversal.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "on a triangular lattice, wires i, j, k meet only when **i + j + k = constant**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked it against a full circuit solve in `trigrid/floating_layer.py`, and they agree to about 10⁻¹⁶.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Do all three wires cross at the same points (a triangular lattice), or are they offset so each pair crosses separately (a kagome pattern of triangles and hexagons)?",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal device at each triple point, such as a memtransistor (Sangwan et al., *Nature* 2018), where one wire acts as a gate"
+ },
+ "quantitative_results": [
+  "they agree to about 10⁻¹⁶.",
+  "Changing one A–B memristor changed **all 15 of 15** entries of the effective matrix"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "With two-terminal devices, triple points save area but don't add expressive power.",
+   "reason": "The area-saving baseline and layout assumptions are unspecified: coincident junctions may reduce routing area relative to separated pairwise crossings, while the triple-point cell itself can have a larger footprint."
+  },
+  {
+   "kind": "benefit",
+   "quote": "That makes training harder, but the network can express more.",
+   "reason": "This is true of the rational, non-local parameterization of effective weights, but would be false if intended to claim a broader static input-output function class than a linear crossbar; the wording does not distinguish these interpretations."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **weighted convolution** of two input vectors: polynomial multiplication or correlation, computed in one analog step.",
+    "This one multiplies two live inputs, and the triangular grid supplies the convolution structure. It uses N² devices, the same as a crossbar."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a direct path plus a normalized product of two matrices, settled physically in one step.",
+    "That makes training harder, but the network can express more."
+   ]
+  }
+ }
+}

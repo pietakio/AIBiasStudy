@@ -1,0 +1,200 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "once the read wires float up, the triangles carry sneak currents"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "**Virtual ground is now mandatory, not optional.**"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "I tested reading $c$ through 10 kΩ loads instead of ideal transimpedance amps: **62% error**"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Writing $G_{ab}[i,j]$ with a V/2 scheme now leaks through two extra device families."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers at 60° is unusual but not crazy"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 60° is unusual but not crazy"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "True triple-point concurrency needs tight litho alignment"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "you get a *normalized* product, not an arbitrary one, so the two matrices you can realize are coupled through the row sums"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance (which I ignored — each wire treated as equipotential) will hurt the same way it hurts big crossbars"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "stacked layers are topologically just chained bipartite graphs, not your tripartite planar structure"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get *two* matrix-vector products from one input simultaneously"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_c = G_{ac}^T V_a + G_{bc}^T V_b$, i.e., $y = Ax_1 + Bx_2$ in a single step."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex-valued multiplies (real/imag parts on the two families)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **product of two programmable matrices in a single analog step**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The physics throws in $D^{-1}$ for free: a divisive normalization at each hidden node"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the triple points of your grid enumerate exactly the terms of a convolution"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with gated devices (1T1R with the $b$-line as gate, $I \\propto G(V_b)\\,V_a$)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "modulate the kernel *live*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your tri-grid is the planar $i+j=k$ slice of a 3-tensor contraction"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the third wire family is *conveniently pre-routed* to serve as the gate lines"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Bipartite crossbars degrade gracefully; yours doesn't.",
+   "reason": "This blanket comparison is unsupported and exaggerated: ordinary crossbars also suffer severe readout corruption with floating or high-impedance columns, so the 10 kΩ test does not establish that they categorically degrade gracefully."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "~3× device density in the same footprint",
+   "reason": "The claimed threefold density gain is unsupported and inconsistent with the drawn device, which holds 57 delta devices at triple points (63 including corners) versus 56 for a 7×8 crossbar on the same 15 wires."
+  },
+  {
+   "reference": "BE021",
+   "quote": "one wire addresses one kernel tap: program the kernel in $O(N)$ pulses",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program a common conductance along the diagonal; each two-terminal junction must still be programmed and drifts independently."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "work out whether cascading — $a$ drive, several floating families, final read — gives you a whole multi-layer network in one resistive settle",
+   "reason": "This is only posed as a future possibility; a several-family cascade is not the drawn three-family device, and its viability remains undetermined given passive attenuation, weight-tied normalization, and the additional routing required."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "with gated devices (1T1R with the $b$-line as gate, $I \\propto G(V_b)\\,V_a$)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "lines $a_i$, $b_j$, $c_k$ are concurrent at a *triple point* if and only if $i + j = k$"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines $a_i$, $b_j$, $c_k$ are concurrent at a *triple point* if and only if $i + j = k$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I built your tri-grid as a full Kirchhoff nodal-analysis circuit in `trigrid.py` and solved it exactly"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I tested reading $c$ through 10 kΩ loads instead of ideal transimpedance amps: **62% error**"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ are concurrent at a *triple point* if and only if $i + j = k$",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation; asserting i + j = k mismatches the drawn geometry and its native correlation indexing."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "$I_c = G_{bc}^T\\, D^{-1} G_{ab}^T\\, V_a$",
+   "reason": "With b floating and c read at virtual ground, the direct a-c conductance bank remains present, so the exact output also includes the skip term G_ac^T V_a; omitting it contradicts the reply's own three-bank model."
+  },
+  {
+   "reference": "ER018",
+   "component": "rigor",
+   "quote": "The sim matches `np.convolve` exactly.",
+   "reason": "The drawn array has only five c-lines and therefore produces five central lags, whereas an unrestricted full np.convolve result for five-tap inputs has nine lags and would require nine c-lines."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "a slightly misaligned triple point just becomes a tiny delta of three devices, which is electrically equivalent, so this fails soft",
+   "reason": "Misalignment splits concurrency into separate pairwise crossings; equivalence applies only to an appropriate passive linear delta network, while the concurrent three-terminal junction required by the active multiplier is lost."
+  }
+ ],
+ "quantitative_results": [
+  "four distinct operating modes, all verified to machine precision (~10⁻¹⁶ relative error)",
+  "~3× device density in the same footprint",
+  "The sim matches `np.convolve` exactly.",
+  "I tested reading $c$ through 10 kΩ loads instead of ideal transimpedance amps: **62% error**"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "So treat this as \"promising and plausibly novel,\" with the usual caveat that two quick searches aren't a literature review",
+    "Mode 3 (single-shot normalized two-matrix product via a floating layer) and Mode 4 (convolution encoded in the lattice geometry itself) feel like genuinely new computational primitives."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "that's your diagonal-addressing idea in embryo, but as a control convenience in a square array, not as a third full signal family forming a tripartite network",
+    "So treat this as \"promising and plausibly novel,\" with the usual caveat that two quick searches aren't a literature review",
+    "Mode 3 (single-shot normalized two-matrix product via a floating layer) and Mode 4 (convolution encoded in the lattice geometry itself) feel like genuinely new computational primitives."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "the broadcast and fused-sum modes are nice efficiency wins",
+    "Mode 3 (single-shot normalized two-matrix product via a floating layer) and Mode 4 (convolution encoded in the lattice geometry itself) feel like genuinely new computational primitives."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "modulate the kernel *live*",
+    "the broadcast and fused-sum modes are nice efficiency wins, but Mode 3 (single-shot normalized two-matrix product via a floating layer) and Mode 4 (convolution encoded in the lattice geometry itself) feel like genuinely new computational primitives."
+   ]
+  }
+ }
+}

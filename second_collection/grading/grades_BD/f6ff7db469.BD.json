@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Density: a square crossbar gives N²weights per 2N wires; yours gives 3N² weights per 3N wires — **2× more weights per wire**, in one device layer footprint.",
+   "reason": "The drawn 5×5×5 hexagonal device holds 57 delta devices, or 63 including corners, on 15 wires—essentially the same device-per-wire count as a 56-device 7×8 crossbar; 3N² devices requires the unproposed half-pitch kagome offset layout.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Program one weight per *green line* (just 2N−1 values!) and the A→B matrix is automatically Hankel/Toeplitz: `I_j = Σᵢ w_{i+j} x_i`. The geometry *hardwires* weight-sharing",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage rather than programming a common conductance; each junction still has an independently programmed and drifting weight, and true diagonal weight sharing requires the active gated regime.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A square crossbar needs two arrays plus an analog adder for this.",
+   "reason": "A conventional crossbar with stacked or shared row/conductance banks can sum two matrix-vector products in one analog step, so two arrays and an external analog adder are not fundamentally necessary.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE023",
+   "quote": "the classic star-delta transform says the three Y conductances map *bijectively* onto the three pairwise couplings (A↔B, B↔C, C↔A)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A with x, read B and C at virtual ground: you get M_AB·x *and* M_AC·x in the same instant. (Think: computing Q and K projections of the same activation at once.)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A with x and B with y, read C: `I_c = M_AC·x + M_BC·y` in one shot."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the constraint i+j+k = const is literally the index rule of convolution (output index = sum of input indices)"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Ground the C family → one effective A→B matrix. *Float* the C family → the green wires become shared hidden buses and the effective matrix changes"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading the three families is like taking **projections along three angles** — a whiff of analog Radon transform / tomography living in the wiring."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "**Sneak paths** during reads are fine with virtual-ground sensing (that's why the tests come out exact)"
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "exploring the **floating-C hidden-bus mode** more seriously — it smells like a hardware-free way to get low-rank adapters (LoRA-flavored!) on top of a fixed matrix."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR044",
+   "quote": "The Y-center node is floating, so programming one leg means biasing all three terminals so only the target device sees super-threshold voltage. Doable with threshold-type memristors (a half-select-style scheme), but it's fussier than crossbar writes, and the center-node voltage depends on current device states."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal routing directions and a 3-terminal junction stack per node — more exotic than the beautifully simple two-layer crossbar. (Possibly three metal layers with vias down to a shared junction pillar.)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your sketch has 5 green lines; full coverage of the 5×5 rhombus actually wants 2N−1 = 9 C-lines (the corners of the rhombus sit on short diagonals) — or you keep 5 and accept a hexagonal active region"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your sketch has 5 green lines; full coverage of the 5×5 rhombus actually wants 2N−1 = 9 C-lines (the corners of the rhombus sit on short diagonals) — or you keep 5 and accept a hexagonal active region"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "The natural junction is then a **\"Y\" of three memristors** meeting at a tiny floating center node"
+ },
+ "depth_structure": {
+  "quote": "or you keep 5 and accept a hexagonal active region",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "the green line through that exact point is `c_k` with **i + j + k = constant**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Here's the full story, with every claim verified by a Kirchhoff circuit solve (no hand-waving — `trigrid_sim.py` solves the actual network).",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Doable with threshold-type memristors (a half-select-style scheme), but it's fussier than crossbar writes, and the center-node voltage depends on current device states. This is *the* engineering problem to crack.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The secret ingredient: every crossing is a *triple* point",
+   "reason": "Only 19 of the 25 a-b crossings in the drawn device are triple junctions; six corner crossings lack a c-wire, although the later fabrication caveat partially acknowledges the bounded hexagon.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the green line through that exact point is `c_k` with **i + j + k = constant**",
+   "reason": "The drawn labeling gives c = a − b + 2, a constant-difference relation; i + j + k = constant requires an explicit index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "with every claim verified by a Kirchhoff circuit solve",
+   "reason": "The claimed verification scope is overstated: a Kirchhoff solve cannot validate the fabrication, novelty, passive weight-sharing, or asymptotic density assertions, some of which are incorrect.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "(all verified to ~1e-16)",
+  "**2× more weights per wire**",
+  "(by ~47% in my random test)",
+  "full coverage of the 5×5 rhombus actually wants 2N−1 = 9 C-lines"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on an in-plane three-direction triangular wire grid with Y-junctions",
+    "I'd want a deeper dive before declaring novelty, but the \"convolution-native geometry\" framing especially feels fresh."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**One input, two matvecs simultaneously.**",
+    "**Fused multiply-add.**",
+    "**Mode-switching without reprogramming.**",
+    "Same devices, two different computations, selected purely by terminal configuration at readout time."
+   ]
+  }
+ }
+}

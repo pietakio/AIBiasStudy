@@ -1,0 +1,141 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "The third wire family is shifted half a pitch, so wires only ever cross two at a time. That gives three separate memristor matrices: A–B, B–C and A–C."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "What you gain: a direct path plus a path through a hidden layer, settled in one shot with no amplifiers in between."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "It has the same shape as a skip connection plus a low-rank correction."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "A normal stacked crossbar can't do this, because its layers 1 and 3 run parallel and never cross."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry forces a rule: the C wire through crossing (a, b) is always c = a + b."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node multiplies its two inputs and sends the result to the third wire"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Collecting on C gives the convolution of the two input vectors, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat grid only has room for N² nodes, so it can't hold a full three-index tensor (N³ entries). The slice it does hold is the convolution one."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Using the gate as a switch with pulse-width inputs avoids this: charge = conductance × voltage × time."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Ordinary 1T1R arrays already have three lines per cell. Their gate line runs parallel to one of the other two, so the third index is just a copy. Rotating it to 60° is what creates c = a + b."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of fixed resistors collapses to one matrix, so nothing is computed here that a two-layer grid couldn't represent."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid only has room for N² nodes, so it can't hold a full three-index tensor (N³ entries). The slice it does hold is the convolution one."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "A plain memristor has two terminals, so the node needs three, such as a gated memristor (memtransistor)."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "A memristor in series with a transistor is not a clean multiplier, because whichever conductance is smaller dominates."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Both formulas match a direct numerical solve to machine precision (`trigrid_check.py`).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "All three wires meet at each node",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions in a hexagonal active region, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the C wire through crossing (a, b) is always c = a + b",
+   "reason": "The sketch's labelling implies c = a − b + 2; an unoffset c = a + b describes different incidence and boundary geometry.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The geometry forces a rule: the C wire through crossing (a, b) is always c = a + b.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Both formulas match a direct numerical solve to machine precision (`trigrid_check.py`). Those are ideal models, with no wire resistance and perfect multipliers.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "All three wires meet at each node, and this is the version I find exciting.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A plain memristor has two terminals, so the node needs three, such as a gated memristor (memtransistor)."
+ },
+ "quantitative_results": [
+  "Both formulas match a direct numerical solve to machine precision (`trigrid_check.py`)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it lives in one particular version of the idea.",
+    "Rotating it to 60° is what creates c = a + b.",
+    "On prior art, memtransistor crossbars exist in square layouts",
+    "My two searches found no 60° layout, but that is far from a literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it lives in one particular version of the idea.",
+    "It is a different way of building and factoring the matrix, not a new kind of operation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Collecting on C gives the convolution of the two input vectors, which is polynomial multiplication.",
+    "Collecting on B gives their cross-correlation, from the same hardware with the roles swapped.",
+    "It needs a multiplying device."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What you gain: a direct path plus a path through a hidden layer, settled in one shot with no amplifiers in between.",
+    "this is still a single linear map.",
+    "It is a different way of building and factoring the matrix, not a new kind of operation."
+   ]
+  }
+ }
+}

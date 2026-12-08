@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do that, because one of its operands always has to be stored in the array.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply two live signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The diagonal geometry is the key ingredient. Which pairs (a, b) get summed together is set purely by the layout."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With all w_ab = 1, it is exactly the full cross-correlation; I checked this against numpy. Reversing the order of the B inputs turns it into a convolution, which is the same operation as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving A with a vector x gives I_B = G_abᵀx and I_C = G_acᵀx."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Applying voltages to A and B together just adds their separate outputs."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The C-lines then settle at intermediate voltages, and the effective A→B map becomes W = G_abᵀ + G_bc D_c⁻¹ G_acᵀ. Here D_c is a diagonal matrix of the total conductance on each C-line. That is a normalized product of two stored matrices, formed in one settling step."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "With uniform inputs, the three line families return the row sums, column sums and diagonal sums of the stored matrix. These are three projections of the same array, a little like a three-angle tomography, which might have niche uses."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a weighted cross-correlation of two input vectors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Possible uses: comparing two signals in real time without first writing either one into memory; polynomial arithmetic of the kind used in lattice cryptography and homomorphic encryption; and attention-like products, where both operands change at run time."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Standard 1T1R arrays already have three line families: word lines, bit lines and source lines. Your idea is essentially to run the source lines diagonally."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the order of the B inputs turns it into a convolution, which is the same operation as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial arithmetic of the kind used in lattice cryptography and homomorphic encryption"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR009",
+   "quote": "a 5×5 grid of A and B lines has 25 intersections, which need 9 C-lines to reach every point, not 5."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws and Ohm's law never produce a product of two input voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With all lines held at fixed voltages, the circuit behaves exactly like three ordinary crossbars stacked on top of each other."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Each intersection can hold three memristors (A–B, A–C, B–C), or a Y-shaped device with an internal node, which is electrically equivalent."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "However, the result is still a linear map with non-negative entries, which a single crossbar can already store."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The tri-grid holds only N², not N³, values. A flat triangular grid still has N² intersections. The three-index weight array is non-zero only where c = a − b + const."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full three-index array with N³ independent values would need a 3D structure."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The C-lines connect to anywhere from 1 to N intersections. Their signal levels, voltage drops along the wire and load all vary, so each output would need its own scaling or ADC range."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a real triode transistor adds a −½·V_ds² term to the current, which gave about 11% error in my model."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers meeting at one point means a triple via, plus a three-terminal device."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Applying +x and −x and taking the difference cancels this term exactly (this is a classical MOSFET-C linearization trick).",
+   "reason": "This is a valid design-specific two-pass differential technique for cancelling the quadratic triode term; EX033 describes a different four-pass protocol for isolating the complete bilinear term."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "MoS₂ memtransistors (Sangwan, Hersam and colleagues) are the closest existing devices, and large crossbars of them were reported in 2025."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a triangular lattice, all three line families pass through the same points. Each point is labelled R_ab, and its C-line is fixed by c = a − b + const."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Each point is labelled R_ab, and its C-line is fixed by c = a − b + const. In other words, each C-line runs along one diagonal of the matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The C-lines then settle at intermediate voltages, and the effective A→B map becomes W = G_abᵀ + G_bc D_c⁻¹ G_acᵀ. Here D_c is a diagonal matrix of the total conductance on each C-line. That is a normalized product of two stored matrices, formed in one settling step. The simulation matches this formula exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "a real triode transistor adds a −½·V_ds² term to the current, which gave about 11% error in my model. Applying +x and −x and taking the difference cancels this term exactly (this is a classical MOSFET-C linearization trick). The figure shows both cases."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "One point about the drawing: a 5×5 grid of A and B lines has 25 intersections, which need 9 C-lines to reach every point, not 5.",
+   "reason": "The drawn device has five C-lines, 19 triple junctions and six A–B corners without a C-line; assuming nine C-lines and full-lag readout analyzes a modified full-rhombus device rather than the sketch."
+  }
+ ],
+ "quantitative_results": [
+  "a 5×5 grid of A and B lines has 25 intersections, which need 9 C-lines to reach every point, not 5.",
+  "The C-lines would pass through 1, 2, 3, 4, 5, 4, 3, 2, 1 points respectively.",
+  "The simulation matches this formula exactly.",
+  "With all w_ab = 1, it is exactly the full cross-correlation; I checked this against numpy.",
+  "which gave about 11% error in my model"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With passive two-terminal devices: no new computation",
+    "whether this design is a re-wired crossbar (two-terminal devices)"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal multiplying device: something new",
+    "Standard 1T1R arrays already have three line families: word lines, bit lines and source lines. Your idea is essentially to run the source lines diagonally.",
+    "My brief search turned up no analog tri-grid of this kind, but that search was far from exhaustive and isn't a novelty assessment."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the devices are ordinary two-terminal memristors, the tri-grid computes nothing a standard crossbar can't.",
+    "This changes how the weights are parametrized, not what can be computed."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each intersection holds a three-terminal device that multiplies two of its voltages, the diagonal third layer computes a correlation (or convolution) of two input vectors applied at run time, in one step.",
+    "Possible uses: comparing two signals in real time without first writing either one into memory; polynomial arithmetic of the kind used in lattice cryptography and homomorphic encryption; and attention-like products, where both operands change at run time."
+   ]
+  }
+ }
+}

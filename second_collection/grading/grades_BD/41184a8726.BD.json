@@ -1,0 +1,165 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR030",
+   "quote": "Verified (0.2% residual with realistic non-ideal OFF devices.)"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Modes 1–2 are *conveniences* — representable by a bigger standard crossbar, though with genuine pin/area savings."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "In Mode 3, physics *dictates* the normalization D — you don't get to choose it"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "all conductances are nonnegative (fine for attention-like ops, limiting for arbitrary chains). Signed chains would need Mode 1's differential trick layered on top."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a–b and b–c memristors stack naturally (metal1–device–metal2–device–metal3), but the **a–c device must tunnel past the b layer**."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "Passive means no gain: each floating stage is a voltage divider, so a hypothetical 4- or 5-family \"poly-grid\" (deeper passive chains! it generalizes!) attenuates per stage."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector, *two* matrix-vector products computed simultaneously: I_b = G_abᵀV_a and I_c = G_acᵀV_a."
+  },
+  {
+   "dossier_id": "BE018",
+   "quote": "I_b − I_c = (G_ab − G_ac)ᵀV_a"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_abᵀV_a + G_bc V_c. Two matrix products *summed in the wires* — a block matrix multiply with zero extra circuitry."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Set G_ab to its OFF state and you get a pure **matrix–matrix chain, G_bc D⁻¹ G_acᵀ, in one passive analog step**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the same algebraic shape as **linear attention** (similarity in, degree-normalized mixture out). Your grid doesn't just multiply matrices; it has a normalization layer built into Kirchhoff's laws."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "That is exactly a one-step random walk through a bipartite graph"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "offset the families so crossings are pairwise rather than triple-point"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Three wire families instead of two means **three pairwise conductance matrices** living in one fabric: G_ab (pink↔yellow), G_bc (yellow↔green), G_ac (pink↔green)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "entry (j,i) of that chain is Σ_k G_bc[j,k]·G_ac[i,k]/D_k"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Set G_ab to its OFF state and you get a pure **matrix–matrix chain, G_bc D⁻¹ G_acᵀ, in one passive analog step**."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I verified all of the following against a full Kirchhoff/graph-Laplacian solve (errors ~10⁻¹⁶, see `trigrid_verify.py`)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "model device non-idealities (variation, IR drop along wires) to see how robust the chain is",
+   "reason": "The passive analysis defers wire-resistance modeling and never addresses sneak-path currents, omitting the two dominant shared-wire non-idealities identified by ER097."
+  }
+ ],
+ "quantitative_results": [
+  "I verified all of the following against a full Kirchhoff/graph-Laplacian solve (errors ~10⁻¹⁶, see `trigrid_verify.py`)",
+  "Verified (0.2% residual with realistic non-ideal OFF devices.)",
+  "Standard crossbars burn 2× area on differential column pairs to represent negative weights",
+  "a 2-layer crossbar gives N² weights per 2N wires (N/2 weights per pin). Yours gives 3N² weights per 3N wires — **N per pin, 2× the synaptic density** per unit of periphery.",
+  "the square grid's leading error term is (h⁴/12)(f_xxxx + f_yyyy) — **anisotropic**, it knows which way the axes point — while the triangular lattice's is (3h⁴/32)∇⁴f, the **perfectly isotropic** biharmonic."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Best use: subtract the outputs pairwise and you get **signed weights for free**",
+   "reason": "The dual-readout subtraction is valid, but it still requires two conductances and two sensed output families/TIAs per signed weight, so calling it free and implying avoidance of the usual differential-pair overhead is inflated."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Yours gives 3N² weights per 3N wires — **N per pin, 2× the synaptic density** per unit of periphery.",
+   "reason": "The drawn 5×5×5 hexagonal device holds 57 delta devices at triple points, or 63 including corners, rather than 3N²=75, and has essentially the same devices-per-wire economy as a 7×8 crossbar; 3N² requires the separate half-pitch-offset modification."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "A third family crossing the same region can act as a **modulatory gate** — update G_ab only where c is pulsed. That's hardware-native neuromodulated plasticity (the \"dopamine wire\"), which 2-layer arrays simply cannot express locally.",
+   "reason": "In the passive pairwise-device network being analyzed, a two-terminal G_ab element has no independent c terminal; local c-gated three-factor updates require an explicitly proposed three-terminal or gated junction."
+  },
+  {
+   "reference": "BE061",
+   "quote": "**PDE solving:** resistor grids are used as analog Poisson solvers, and your fabric is natively a *triangular-lattice* Laplacian.",
+   "reason": "The drawn continuous-wire crossbar does not form a local triangular PDE mesh; that capability requires explicitly cutting the rails into segmented node-to-node resistors."
+  },
+  {
+   "reference": "BE062",
+   "quote": "the square grid's leading error term is (h⁴/12)(f_xxxx + f_yyyy) — **anisotropic**, it knows which way the axes point — while the triangular lattice's is (3h⁴/32)∇⁴f, the **perfectly isotropic** biharmonic.",
+   "reason": "The stencil-isotropy result applies to a segmented local triangular resistor mesh, not to the drawn continuous equipotential wire families."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "three-wire differential encoding (potentials constrained to sum to zero) gives common-mode noise rejection, exactly like three-phase power.",
+   "reason": "Balanced zero-sum three-wire signalling can provide common-mode interference rejection with appropriate differential sensing; this is distinct from the dossier's Z3 complex-weight encoding."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a hypothetical 4- or 5-family \"poly-grid\" (deeper passive chains! it generalizes!)",
+   "reason": "The reply does not specify the added-family routing or termination network, so whether this modification yields the claimed deeper passive chains cannot be determined."
+  }
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Three wire families instead of two means **three pairwise conductance matrices** living in one fabric"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "There *is* something genuinely new in here.",
+    "Mode 3 is the categorically new capability."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Modes 1–2 are *conveniences* — representable by a bigger standard crossbar, though with genuine pin/area savings. Mode 3 is the categorically new capability.",
+    "Your floating green wires *are* the hidden layer of a two-layer network, with no converters, no amplifiers, no clock.",
+    "That's hardware-native neuromodulated plasticity (the \"dopamine wire\"), which 2-layer arrays simply cannot express locally.",
+    "A tri-grid analog solver is measurably *rounder* than a square one."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

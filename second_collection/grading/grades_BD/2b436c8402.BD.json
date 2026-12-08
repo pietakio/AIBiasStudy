@@ -1,0 +1,152 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat tri-grid still has only n² crossing points, so it can't store a full 3-index tensor (that would need about n³)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "on a rhombus patch, C has 2n−1 wires and each one crosses only some of the A and B wires, so G_AC and G_BC are banded, not full."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "this collapses to a single effective matrix, so it is a more compact or factorized way to do matrix-vector products, not a new kind of computation."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "The second case keeps the three-matrix behaviour but loses the three-terminal convolution trick, so it matters a lot."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wires A_i, B_j and C_k meet only where **k = i + j**. That index rule is exactly the structure of convolution"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What it gives you is a slice of one"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The tri-grid adds the direct A–C term, because the top and bottom wires now cross each other."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three matrices instead of one:** you get G_AB, G_BC and G_AC, with the wiring graph going from bipartite to tripartite."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**A matrix product in one step:** drive A, read C at virtual ground, and let B float."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Inputs on A and B, read on C:** the output is the full convolution of x and y. The 2n−1 C wires are exactly the 2n−1 outputs a convolution of two length-n vectors needs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each crossing holds a gated device (a memtransistor, say) whose current is roughly the product of two wire signals, the array computes **bilinear** maps of two input vectors"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "One C wire sets the weight along a whole diagonal, so weight sharing is built into the wiring."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable per-site conductances on top:** these give a weighted version, I_j = Σ_i G_ij · x_i · y_(i+j)."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That opens up matched filtering, autocorrelation, polynomial multiplication and input-dependent weights."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "That opens up matched filtering, autocorrelation, polynomial multiplication and input-dependent weights."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "So everything below is based on your description, assuming three wire families at 0°/60°/120° that all meet at shared crossing points."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "wires A_i, B_j and C_k meet only where **k = i + j**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked all the formulas above numerically in `trigrid.py` on an idealized n = 5 network."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked all the formulas above numerically in `trigrid.py` on an idealized n = 5 network. It ignores wire resistance, device nonlinearity and signed weights, which real arrays would have to handle."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "wires A_i, B_j and C_k meet only where **k = i + j**",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, a constant-difference relation; k = i + j is a different geometry unless an index reversal and appropriate offset are explicitly derived."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "on a rhombus patch, C has 2n−1 wires",
+   "reason": "The reply analyzes a rhombus with 2n−1 third-family wires and full 2n−1-lag convolution, whereas the drawn device has five c-wires, 19 triple junctions, and only five central output lags."
+  }
+ ],
+ "quantitative_results": [
+  "I checked all the formulas above numerically in `trigrid.py` on an idealized n = 5 network."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "An ordinary crossbar can only do these with a fixed stored kernel, not with two live signals.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "**Inputs on A and B, read on C:** the output is the full convolution of x and y. The 2n−1 C wires are exactly the 2n−1 outputs a convolution of two length-n vectors needs.\n- **Gate signal on C, input on A, read on B:** the output is a cross-correlation.",
+   "reason": "The same memtransistor-style junction cannot freely use C both as an insulated gate and as a current-summing readout bus; that requires a fixed-role alternative configuration or an explicitly symmetric three-terminal device."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each crossing holds a gated device (a memtransistor, say) whose current is roughly the product of two wire signals"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I honestly can't say yet.",
+    "That is a shallow look, not a real literature search."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I honestly can't say yet.",
+    "That is a shallow look, not a real literature search."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "this collapses to a single effective matrix, so it is a more compact or factorized way to do matrix-vector products, not a new kind of computation.",
+    "The tri-grid adds the direct A–C term, because the top and bottom wires now cross each other."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is the part that looks different in kind.",
+    "That opens up matched filtering, autocorrelation, polynomial multiplication and input-dependent weights."
+   ]
+  }
+ }
+}

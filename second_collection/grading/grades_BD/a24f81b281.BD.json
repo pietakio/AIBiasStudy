@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "So it can be frustrated using only positive conductances, which matters for Ising or oscillator-style optimisers.",
+   "reason": "Non-negative passive resistances produce ferromagnetic, unfrustrated energy minimization; geometric frustration requires signed or inverting couplings, or an explicitly coupled-oscillator implementation.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "A crossbar only multiplies a signal by stored weights.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "reading B instead of C gives the cross-correlation.",
+   "reason": "The reply previously assigned B to the transistor gate, which draws negligible DC current and therefore cannot serve as the claimed current-summing correlation readout.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the C wire through that point is C_(i+j). That index rule, k = i + j, is the structure of polynomial multiplication, or convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That index rule, k = i + j, is the structure of polynomial multiplication, or convolution."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a normalised two-hop path, a built-in skip connection, settled in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each C wire sums x_i · y_j over all sites with i + j = k, so the array convolves two live signals."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offset crossings give you three interlocked matrices and lose the triple-point convolution structure."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat tri-grid with N wires per family has about N² meeting points, while a general three-index tensor needs N³ entries. So it can't be a \"3D matrix\"."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the network is still linear, so there is no new class of function."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Convolution, single-ended read | fails: error about 6× the signal, swamped by offset terms"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices add wire resistance, variation and limited linear range, none of which I modelled."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices add wire resistance, variation and limited linear range, none of which I modelled."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices add wire resistance, variation and limited linear range, none of which I modelled."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offset crossings give you three interlocked matrices and lose the triple-point convolution structure."
+  }
+ ],
+ "depth_equations": {
+  "quote": "| Linear formula vs. full circuit solve | agree to machine precision |",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "That index rule, k = i + j, is the structure of polynomial multiplication, or convolution.",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2; k = i + j requires an explicit index reversal and, without the appropriate offset and boundary treatment, does not describe the drawn 19-junction hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "wire A_i and wire B_j meet at exactly one point, and the C wire through that point is C_(i+j).",
+   "reason": "This treats every A-B crossing as carrying a C wire and omits the drawn device's bounded hexagonal active region and six C-less corner crossings.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "That index rule, k = i + j, is the structure of polynomial multiplication, or convolution.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The transistor model is an idealised square-law one. Real devices add wire resistance, variation and limited linear range, none of which I modelled.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Everything below assumes three wire families (call them A, B, C) at 60° to each other, meeting at common points.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal devices (a transistor-like element with gate on B, source on A, drain on C)"
+ },
+ "quantitative_results": [
+  "A flat tri-grid with N wires per family has about N² meeting points, while a general three-index tensor needs N³ entries.",
+  "agree to machine precision",
+  "error about 6× the signal",
+  "exact to machine precision",
+  "matches `np.correlate`"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Convolution, differential read (gate bias ±y, subtract)",
+   "reason": "For the stated ideal square-law transistor model, subtracting opposite-gate-bias reads cancels threshold and quadratic channel terms while retaining the bilinear product; this two-pass gate-differential protocol is distinct from EX033's four-quadrant ±x/±y procedure."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "this is where I think the new thing is.",
+    "Each C wire sums x_i · y_j over all sites with i + j = k, so the array convolves two live signals. A crossbar only multiplies a signal by stored weights."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid cannot contract a general third-order tensor, only one supported on i + j = k."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each pair matrix is then banded, about 75% occupied in a hexagonal patch."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With two-terminal linear devices and every wire either driven or held at virtual ground, the tri-grid computes nothing a two-layer crossbar cannot."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Same as one wider two-layer crossbar"
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "The effective matrix is \"full matrix plus a correction of rank at most n_B\"."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The shortest parasitic path is two devices (through a triangle) rather than three, so passive read margin is worse."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Three-terminal devices at triple points."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing conflicts with Manhattan design rules at advanced nodes."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry enforces the index rule i + j = k, which is the structure of a convolution."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Only the direct term R, which closes the triangle, requires a third layer."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "I_B = Pᵀx, I_C = Rᵀx"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "By cyclic symmetry, the same stored weights give three different such maps, depending on which layer floats."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The array then computes a direct matrix plus a normalized matrix product, which is one hidden layer with skip connections."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "If nonlinear elements such as diodes or selectors are added at the floating nodes, it becomes a deep resistive network of the kind trained with equilibrium propagation (Kendall et al. 2020), for which Scellier and Mishra prove universal approximation."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "A discrete Dirichlet problem, solved passively"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a programmable weighted convolution of two input vectors in one step."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "At wire pitch p, the pairwise layout gives about 2.6/p² devices, against 2/p² for a three-layer orthogonal stack."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "For 3n wires, the tri-grid has 3n² devices, against 2.25n² for the best bipartite split."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "If nonlinear elements such as diodes or selectors are added at the floating nodes, it becomes a deep resistive network of the kind trained with equilibrium propagation (Kendall et al. 2020), for which Scellier and Mishra prove universal approximation."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "The three families cross at distinct points, giving three independent, fully populated matrices. A–C vias pass cleanly because no B wire sits at those points."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "A two-layer crossbar with floating columns already produces the product term; this is the sneak-path current put to use.",
+   "reason": "A single two-wire-layer crossbar with floating columns provides conductance-weighted normalization, not the mediated product P·D_B⁻¹·Q, which requires a second conductance bank sharing the floating wires."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Useful low-rank content would need differential encoding.",
+   "reason": "Differential encoding can expand the available signs and spectra, but nonnegative conductances can also be programmed to realize useful low-rank maps, so this categorical necessity is overstated."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The V/2 scheme still works, with 4n − 2 half-selected devices instead of 2n − 2.",
+   "reason": "For the fully populated pairwise layout, the selected two wires each contact two device banks, giving 4n − 2 half-selected devices versus 2n − 2 in an ordinary crossbar; this specific additional programming burden is not a separate Section 4 item."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "With unsigned random conductances, the mediated term is nearly rank 1 (second singular value about 5% of the first in my test).",
+   "reason": "The reported spectral result is test-specific, and the array size, conductance distribution, and other simulation details are not supplied, so its generality cannot be verified."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a multiplicative three-terminal element (gate on one wire, channel between the other two)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Triple points (triangular lattice). Wires A_i, B_j and C_k meet only where i + j = k. Each pair matrix is then banded, about 75% occupied in a hexagonal patch."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Wires A_i, B_j and C_k meet only where i + j = k."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_C = (R + P·D_B⁻¹·Q)ᵀx, with D_B = diag(Pᵀ1 + Q1)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I verified the following against a full nodal solve (`trigrid_check.py` in the working directory)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Wires A_i, B_j and C_k meet only where i + j = k.",
+   "reason": "The drawn labelling requires c = a − b + 2, or an equivalent affine relation under index reversal; unoffset i + j = k does not match it and yields a different active region."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each pair matrix is then banded, about 75% occupied in a hexagonal patch.",
+   "reason": "In the drawn device only the a–c and b–c couplings are restricted to the 19 triple junctions, while the a–b matrix has devices at all 25 crossings."
+  }
+ ],
+ "quantitative_results": [
+  "With unsigned random conductances, the mediated term is nearly rank 1 (second singular value about 5% of the first in my test).",
+  "Each pair matrix is then banded, about 75% occupied in a hexagonal patch.",
+  "For 3n wires, the tri-grid has 3n² devices, against 2.25n² for the best bipartite split.",
+  "At wire pitch p, the pairwise layout gives about 2.6/p² devices, against 2/p² for a three-layer orthogonal stack.",
+  "The shortest parasitic path is two devices (through a triangle) rather than three, so passive read margin is worse.",
+  "The V/2 scheme still works, with 4n − 2 half-selected devices instead of 2n − 2."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Kron reduction of resistor networks is classical, so the floating-layer formula is not new mathematics. Any novelty would lie in the architecture and its use.",
+    "I found no treatment of a three-family grid for analog computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Kron reduction of resistor networks is classical, so the floating-layer formula is not new mathematics. Any novelty would lie in the architecture and its use.",
+    "I found no treatment of a three-family grid for analog computation."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The array then computes a direct matrix plus a normalized matrix product, which is one hidden layer with skip connections.",
+    "A tri-grid would be a compact layout for one hidden layer with skip connections."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is a programmable weighted convolution of two input vectors in one step. I consider this the most distinctive candidate."
+   ]
+  }
+ }
+}

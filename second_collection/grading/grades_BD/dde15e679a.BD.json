@@ -1,0 +1,127 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the grid has about N² storage spots, not N³. So it can't hold a general 3-way table of numbers (a \"3-tensor\"). It can only hold one that lives on a single slanted slice of index space."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor connects exactly two wires. So at each triple point you'd really place three of them, one for each pair (a–b, b–c, a–c). A \"Y\" shape around a middle node turns out to be equivalent."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "three ordinary crossbars sharing their wires"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Output currents are always weighted sums of input voltages. It can never multiply two input signals together"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors respond nonlinearly to the gate (threshold, saturation), so the multiplication is only clean over a limited range."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Device-to-device variation is a big deal in analog hardware."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That means the third wire's index is set by the other two (roughly k = i − j + 2 in your layout)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive one layer and you get two matrix-vector products from the same input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "leave the c-layer unconnected and the network works out W_ac · D⁻¹ · W_bc in one settling step, where D⁻¹ is a scaling set by the c-wires' total conductance (verified)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "it multiplies two live input signals, which no passive crossbar can do."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention scores (xᵀWy)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Swap my idealized transistor for a realistic device model and see how accurate the multiplication stays."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 wires per family, you get **19 points where all three meet**, and they form a hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "That means the third wire's index is set by the other two (roughly k = i − j + 2 in your layout)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_b[j] = Σ w_ijk · x_a[i] · z_c[k]"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "My toy model confirms that doubling both inputs gives 4× the output."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "leave the c-layer unconnected and the network works out W_ac · D⁻¹ · W_bc in one settling step, where D⁻¹ is a scaling set by the c-wires' total conductance (verified).",
+   "reason": "The floating-mode expression omits the required virtual-ground readout boundary conditions and the direct a–b skip term, so it is not the complete tri-grid transfer equation."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "My simulation confirmed what follows from that:",
+   "reason": "The passive analysis and reported simulation do not address sneak-path currents or interconnect series resistance, the two dominant physical non-idealities of the shared-wire resistive network."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 wires per family, you get **19 points where all three meet**, and they form a hexagon.",
+  "the grid has about N² storage spots, not N³.",
+  "My toy model confirms that doubling both inputs gives 4× the output."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "And devices like this exist: **memtransistors** (Sangwan et al., *Nature* 2018, MoS₂) hold a programmable state and also have a gate."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't checked prior work yet. 3D stacked crossbars and gated 1T1R arrays exist, so pieces of this may already be out there."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But a bigger ordinary crossbar can do all of these too.",
+    "With passive memristors, the gains would be in **density and wiring**, not in **new kinds of computation**."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a true **bilinear** operation: it multiplies two live input signals, which no passive crossbar can do.",
+    "Real transistors respond nonlinearly to the gate (threshold, saturation), so the multiplication is only clean over a limited range."
+   ]
+  }
+ }
+}

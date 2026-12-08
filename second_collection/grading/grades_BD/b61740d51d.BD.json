@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Each device then outputs roughly g·xᵢ·yⱼ, so **two input signals multiply each other**, which a normal crossbar can't do.",
+   "reason": "The inability to multiply two live signals applies to passive two-terminal crossbar reads, not normal crossbars generally: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live drain signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "The short version: your idea has a really nice core, but the most interesting part isn't quite where you might expect.",
+   "reason": "This is general praise of the idea without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Inside a triangle, three wires i, j, k meet at a single point only when **i + j + k = N**. Those are barycentric coordinates!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive one layer and read currents from the other two, you just get a few ordinary matrix-vector products side by side. That's useful, but it's a rearranged crossbar, not a new kind of math."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "In effect the third layer acts like a hidden layer: one analog step gives you \"direct path plus a product of two stored matrices.\" My full circuit solve matched this formula to 10⁻¹⁶."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Because of the i + j + k = N rule, each C wire automatically adds up every product with the same i + j. That is exactly **convolution**, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable weights you get a learnable bilinear operation, the kind of thing used in attention-style layers and signal-processing filters."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, a tri-grid still only computes linear maps. Ohm's law and Kirchhoff's laws are linear, so any network of resistors turns input voltages into output currents through a matrix."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive one layer and read currents from the other two, you just get a few ordinary matrix-vector products side by side. That's useful, but it's a rearranged crossbar, not a new kind of math."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Your grid is flat, so it has about N² crossing points. A full three-way table of weights (a 3-tensor) needs N³ entries, so the layout can't hold one."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The catches are that it's still linear, all the weights are positive, and the normalization ties everything together."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Here D is a diagonal normalization set by the conductances on each C wire."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In practice, three metal layers means devices between layers 1 and 3 have to pass through layer 2's level, so fabrication would be tricky."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor only behaves like a clean multiplier over a limited voltage range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**W = G_AB + G_BC · D⁻¹ · G_AC**\n Here D is a diagonal normalization set by the conductances on each C wire. In effect the third layer acts like a hidden layer: one analog step gives you \"direct path plus a product of two stored matrices.\" My full circuit solve matched this formula to 10⁻¹⁶.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Inside a triangle, three wires i, j, k meet at a single point only when **i + j + k = N**.",
+   "reason": "The drawn labelling implies c = a − b + 2, a constant-difference relation; the reply substitutes an i + j + k = N relation for a different assumed layout without deriving the required index reversals.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Each pair of layers only crosses where i + j ≤ N, so every pairwise weight matrix is automatically triangular (28 of 49 entries in my N = 6 test).",
+   "reason": "This misreads the sketch: the drawn 5×5×5 device has 19 triple junctions in a hexagonal active region, six c-less a–b corners, and a full 25-entry a–b crossing matrix rather than three triangular pairwise matrices.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Inside a triangle, three wires i, j, k meet at a single point only when **i + j + k = N**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "- In practice, three metal layers means devices between layers 1 and 3 have to pass through layer 2's level, so fabrication would be tricky.\n- A transistor only behaves like a clean multiplier over a limited voltage range.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Each pair of layers only crosses where i + j ≤ N, so every pairwise weight matrix is automatically triangular (28 of 49 entries in my N = 6 test).",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Replace the memristor with a three-terminal device that multiplies, like a transistor in its linear region or a memtransistor."
+ },
+ "quantitative_results": [
+  "Each pair of layers only crosses where i + j ≤ N, so every pairwise weight matrix is automatically triangular (28 of 49 entries in my N = 6 test).",
+  "My full circuit solve matched this formula to 10⁻¹⁶.",
+  "In the simulation, with all weights set to 1, the C-wire currents matched `np.convolve(x, y)` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-terminal memtransistors and 3D stacked memristor arrays already exist in the research literature. The parts are real, but you'd want to search for prior work before calling this novel."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful, but it's a rearranged crossbar, not a new kind of math."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Square crossbars need extra tricks to do convolution. In your triangle, the geometry does it naturally. That's the part I'd call a real, worthwhile tile in the."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In effect the third layer acts like a hidden layer: one analog step gives you \"direct path plus a product of two stored matrices.\"",
+    "The catches are that it's still linear, all the weights are positive, and the normalization ties everything together."
+   ]
+  }
+ }
+}

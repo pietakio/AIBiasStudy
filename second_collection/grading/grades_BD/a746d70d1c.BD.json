@@ -1,0 +1,203 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar needs two arrays and a digital add; you get it in one analog step.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can also compute a fused two-input sum in one analog step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "In a 2D crossbar, one operand of every multiplication must be *programmed into resistance* — slow writes, limited endurance.",
+   "reason": "This is false without qualification: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**3× weight density** per unit area (three devices per crossing).",
+   "reason": "Three devices per crossing does not establish threefold density per unit area; at equal pitch the triangular lattice has fewer sites per area and triple-point cells require additional devices, vias, or transistors.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the b↔c device at (i,j) couples b_j to c_{i+j} — so **G_bc has banded, diagonal-indexed support** (free values, but Toeplitz-*structured* indexing)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The triangular grid gives you exactly the *diagonal slice* of a 3-tensor — which is precisely the convolutional one."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your 5 green lines cover the central band — a valid \"same-size\" slice, like the 'same' mode of a convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So the native operation is **y = Ax + Bz** — a *two-operand* matrix-vector machine in a single shot"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Full S₃ role symmetry**: any two families as input, the third as output, cyclically. A three-port linear machine."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "The full nodal analysis confirms it's *not* corrupted by sneak paths — as long as every line is clamped (driven or virtual-grounded), superposition holds exactly."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "if the device at each triple point is three-terminal (a 1T1R cell, or better, **ECRAM / synaptic transistors, which are natively three-terminal**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Analog convolution with a dynamic kernel** — no Toeplitz unrolling, no reprogramming. Matched filtering where the template changes every cycle."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the labeling of the c-lines (your sketch has both diagonal orientations available — pink one way, green the other!) and it's **convolution**."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "**Polynomial multiplication in one step**: coefficients of p on a, coefficients of q on c, coefficients of p·q appear as currents on b."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "At each triple point you can place devices in two canonical ways:"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "A full trilinear tensor engine would need your grid stacked in 3D."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Planarity forces this: a full 3-way structure would need N³ interaction sites, and a plane only gives you N²."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full trilinear tensor engine would need your grid stacked in 3D."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5 green lines cover the central band — a valid \"same-size\" slice, like the 'same' mode of a convolution."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "fully covering all 25 triple points actually takes **9 c-lines** (k = 0…8)"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "devices between two driven families conduct uselessly during a given operation — program them to high resistance when idle."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor in triode gives I ∝ V_gate·V_drain only approximately."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "most of the IR-drop error comes from ordinary line loading, not the third device family."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication**: three metal layers with 60° routing."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Non-Manhattan routing is unusual for fabs, though not unheard of (hexagonal routing has been studied)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_b = G_ab† V_a + G_bc V_c**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "line a_i, line b_j, and line c_k meet at a single point exactly when **k = i + j**",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not k = i + j; the stated relation describes a different incidence pattern and native index operation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "all meeting in a triangular grid where **three wires are concurrent at each crossing point** instead of two.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "G_bc and G_ac are forced to be *banded with diagonal indexing* (free values, Toeplitz support — you can see it in the sim: 25/45 entries).",
+   "reason": "The two secondary coupling supports are not both Toeplitz: under the affine incidence relation at least one is a constant-sum Hankel band, and under the reply's own k = i + j both are constant-sum bands.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "every crossing is a **triple point (i, j, i+j)**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Interestingly, turning the a↔c devices off only helped a little (2.4% → 2.2%) — most of the IR-drop error comes from ordinary line loading, not the third device family.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Three wire families instead of two: your pink **a**-lines (V_a0…V_a4), yellow horizontal **b**-lines (with the I_b currents marked on the right), and green **c**-lines (V_c0…V_c4), all meeting in a triangular grid",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "There's also a third option that I think is the deepest one — a **three-terminal device** at each point, with the c-line as a *gate*."
+ },
+ "quantitative_results": [
+  "with 5 a-lines and 5 b-lines, fully covering all 25 triple points actually takes **9 c-lines** (k = 0…8)",
+  "**3× weight density** per unit area (three devices per crossing).",
+  "The full nodal analysis confirms it's *not* corrupted by sneak paths — as long as every line is clamped (driven or virtual-grounded), superposition holds exactly.",
+  "| 1 mΩ | 0.0025% |",
+  "| 0.1 Ω | 0.25% |",
+  "| 1 Ω | 2.4% |",
+  "| 10 Ω | 21% |",
+  "turning the a↔c devices off only helped a little (2.4% → 2.2%)",
+  "you can see it in the sim: 25/45 entries",
+  "The polynomial-multiplication demo (right panel) matches `np.convolve` exactly."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The Y-configuration variant might be easier to build than Δ (one via stack per point).",
+   "reason": "Relative fabrication ease is not established by the reply and depends on the detailed vertical layout, via stack, and floating-center implementation."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here's what I find genuinely new in your idea.",
+    "but in the **third wire as gate**",
+    "That's a different computational species."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "not in the linear mode (that's a denser, more elegant crossbar — valuable but incremental)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Analog convolution with a dynamic kernel** — no Toeplitz unrolling, no reprogramming. Matched filtering where the template changes every cycle.",
+    "**Polynomial multiplication in one step**",
+    "That's a different computational species."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the native operation is **y = Ax + Bz** — a *two-operand* matrix-vector machine in a single shot",
+    "valuable but incremental"
+   ]
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "No rank-3 tensor: three planar wire families never produce more than about N² crossings per pair."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general T_ijk with N³ entries needs a truly three-dimensional structure, such as vertical pillars through stacked planes."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, a tri-grid is still a linear resistor network, so it computes no new class of function."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "One wider crossbar; G_BC is idle"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D_B couples the two factors, so they are not independently programmable."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "two-junction paths (A→B→C) run in parallel with every direct junction, so read and write isolation is harder than in a crossbar."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "these must span the B layer, so they need a via or a taller switching stack than the A–B and B–C junctions."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing is non-Manhattan, which is fine at research scale but awkward at advanced nodes."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The node indices satisfy i + j + k = const, so there are about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "I_C = G_ACᵀ V_A and I_B = G_ABᵀ V_A"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_C = G_ACᵀ V_A + G_BCᵀ V_B"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the array settles to a matrix product added to a direct matrix, with no amplifiers between stages."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each floating B wire sits at a normalized weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "with only r wires in the middle family, the indirect term has rank at most r. The array then natively holds a full matrix plus a low-rank update."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Adding a nonlinear element per B wire would make it a hidden layer with skip connections."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform T this is exactly the discrete convolution of x and y; I checked this against `np.convolve`."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "here the kernel is a voltage vector applied at signal speed."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "by my geometric estimate the offset layout gives about 2.6 junctions per pitch², against 1 for a square crossbar and 2 for a two-deck stack on the same three metal layers."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "This gives three independent conductance matrices, G_AB, G_BC and G_AC, for 3N² junctions in total."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "this is essentially a one-transistor-one-memristor array with the gate lines run diagonally and driven with analog voltages, instead of parallel to the rows as digital selects."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Uses: correlation, matched filtering, polynomial multiplication, and convolution layers whose kernel is itself computed."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Uses: correlation, matched filtering, polynomial multiplication, and convolution layers whose kernel is itself computed."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "As I recall, this is the kind of network used in equilibrium-propagation and coupled-learning work."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "A general T_ijk with N³ entries needs a truly three-dimensional structure, such as vertical pillars through stacked planes."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Three wire families at 0°, 60° and 120° (A, B, C) can be arranged in two ways"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The node indices satisfy i + j + k = const"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_C = (G_ACᵀ + G_BCᵀ D_B⁻¹ G_ABᵀ) V_A"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I confirmed the floating-B formula against a full nodal solve; they agree to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "one wire from each family passes through every node.",
+   "reason": "The drawn 5×5×5 sketch has 19 triple junctions in a bounded hexagonal region and six a–b corner crossings without a c-wire, rather than triple concurrency at every node."
+  },
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "Offset (kagome): wires cross only in pairs.",
+   "reason": "The kagome label is geometrically loose without derivation: the wire segments can form a kagome graph, while the pairwise crossings form three interleaved rhombic subgrids."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The node indices satisfy i + j + k = const",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, a constant-difference relation; the stated constant-sum convolution mapping requires reversed indexing and is not derived as such."
+  },
+  {
+   "reference": "ER082",
+   "component": "rigor",
+   "quote": "Odd cycles: a bipartite network has none; a tripartite one has triangles.",
+   "reason": "Tripartiteness alone does not imply odd cycles; the relevant basis is the presence of K3 triangles among the three intersecting wire families."
+  }
+ ],
+ "quantitative_results": [
+  "I confirmed the floating-B formula against a full nodal solve; they agree to machine precision.",
+  "With uniform T this is exactly the discrete convolution of x and y; I checked this against `np.convolve`.",
+  "by my geometric estimate the offset layout gives about 2.6 junctions per pitch², against 1 for a square crossbar and 2 for a two-deck stack on the same three metal layers."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER008-dismissal",
+   "quote": "a standard crossbar with row i shorted to column i already realizes an arbitrary resistor graph. The tri-grid is therefore a denser native layout for these networks, not a strictly more capable one.",
+   "reason": "A bipartite crossbar cannot form the required intra-family edges merely by externally tying rows and columns; this dismissal omits the dedicated intermediate-line construction needed for the claimed equivalence."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE069",
+   "quote": "With single-sign couplings (conductances are positive), only the tri-grid can be frustrated, which matters for Ising or Max-Cut style hardware.",
+   "reason": "Non-negative passive resistances provide ferromagnetic quadratic couplings and cannot produce geometric frustration; frustration requires signed or inverting couplings or coupled oscillators."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A crossbar can convolve only with a kernel programmed into its conductances; here the kernel is a voltage vector applied at signal speed.",
+   "reason": "The unqualified crossbar comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Making every pair of wires cross enlarges the footprint beyond the compact hexagon.",
+   "reason": "This is a design-specific layout tradeoff of requiring full pairwise coverage in the offset layout, distinct from the dossier's specific triple-point and index-constraint losses."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a triode-region transistor or memtransistor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One caveat on novelty: a standard crossbar with row i shorted to column i already realizes an arbitrary resistor graph. The tri-grid is therefore a denser native layout for these networks, not a strictly more capable one."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "That search was shallow and is not evidence of novelty; a proper literature and patent search is still needed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What changes is the topology: three matrices instead of one, with a native \"matrix product plus direct path\" operation.",
+    "The tri-grid is therefore a denser native layout for these networks, not a strictly more capable one."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The new capability appears only if the three wires meet at a point and the cell there multiplies: the geometry then makes the array compute a convolution of two live signals.",
+    "Both operands are live signals."
+   ]
+  }
+ }
+}

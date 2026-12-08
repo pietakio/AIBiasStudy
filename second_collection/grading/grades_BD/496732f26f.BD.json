@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a two-layer linear network with a skip connection (a direct path that bypasses the middle layer), computed in one step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry adds a twist: three lines are only concurrent when their indices satisfy a rule like $k = i + j$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, the array computes a **correlation (or convolution) of two input vectors in one analog step**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights you get a weighted, Hankel-structured bilinear form (a matrix whose entries depend only on $i + j$)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws then guarantee the whole thing computes a **linear** map, the same kind of operation an ordinary crossbar does."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The $D_B^{-1}$ term ties the weights together, so you can't choose them all freely."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "There are 3N² adjustable devices, nowhere near the N³ a true three-way tensor needs."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A three-into-one \"Y\" junction made of resistors is electrically identical to three pairwise resistors (the Y-Δ transform), so even lines meeting at a single point don't change this."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three line families crossing at 60° means stacked metal layers"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "current leaking through unintended paths through the array (\"sneak paths\") gets worse, because every line now meets two other families."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "So the gate input isn't a free third index; it's indexed by $i + j$."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real memtransistors respond nonlinearly to gate voltage. Does the correlation stay accurate enough to be useful?"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "How should the edges of a finite triangular patch be handled, given that the hexagonal boundary truncates the correlation?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_C = \\left[G_{AC}^T + G_{BC}^T\\, D_B^{-1}\\, G_{AB}^T\\right] V_A$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Suppose all three lines meet at each vertex, as in a true triangular lattice.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "There are 3N² adjustable devices, nowhere near the N³ a true three-way tensor needs.",
+   "reason": "The drawn concurrent hexagonal tri-grid holds 57 delta devices at triple points, or 63 including the corner a-b devices; 3N² requires the offset kagome layout rather than the drawn device.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "three lines are only concurrent when their indices satisfy a rule like $k = i + j$.",
+   "reason": "The sketch's labelling gives c = a - b + 2, whereas k = i + j without an offset describes a different incidence pattern and a 15-node triangle rather than the drawn 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform weights, the array computes a **correlation (or convolution) of two input vectors in one analog step**.",
+   "reason": "Cross-correlation and discrete convolution are conflated without noting that convolution requires reversing one sequence's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "With programmed weights you get a weighted, Hankel-structured bilinear form (a matrix whose entries depend only on $i + j$).",
+   "reason": "With arbitrary programmed weights W_ij, the weighted entries W_ij u_(i+j) do not depend only on i+j; only the unweighted gate-voltage factor is Hankel structured.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The triangular geometry adds a twist: three lines are only concurrent when their indices satisfy a rule like $k = i + j$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked this against a full circuit solve in `trigrid_sim.py`, and it matches.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Suppose all three lines meet at each vertex, as in a true triangular lattice.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Then you can put a **three-terminal device** there, such as a memtransistor, where the C line acts as a gate that adjusts the conductance between A and B."
+ },
+ "quantitative_results": [
+  "64×32 arrays have been built."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal memtransistor crossbars already exist.",
+    "I didn't find anyone using **triangular-lattice geometry** to get convolution or correlation structure for free. That could be your new angle, but I only did one search, so it needs a proper literature review before you claim novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## Case 1: ordinary two-terminal memristors. Useful, but not fundamentally new",
+    "Kirchhoff's laws then guarantee the whole thing computes a **linear** map, the same kind of operation an ordinary crossbar does."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Case 2: three-terminal devices at triple points. This is where it gets interesting",
+    "With uniform weights, the array computes a **correlation (or convolution) of two input vectors in one analog step**."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## Case 1: ordinary two-terminal memristors. Useful, but not fundamentally new",
+    "That's a two-layer linear network with a skip connection (a direct path that bypasses the middle layer), computed in one step. It's neat, but it has limits:"
+   ]
+  }
+ }
+}

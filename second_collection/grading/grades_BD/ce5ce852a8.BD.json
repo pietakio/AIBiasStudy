@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry itself performs convolution"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Reading on grounded C lines gives `I_C = Kᵀ·v_A + Hᵀ·v_B`, which is one ordinary crossbar with a wider matrix."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a matrix product plus a skip connection, with no amplifiers in between."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "`I_k = Σ_{i+j=k} g_ij · a_i · b_j`"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Here N kernel voltages set all N² junctions at once, so the weight sharing is done by the wiring."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Does your sketch have all three wires meeting at common points, or crossing pairwise with small triangles between them? That decides whether you are in the convolution case or the three-shared-crossbars case."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "For oscillator or Ising-type optimisers with positive-only couplings, that matters: Max-Cut is trivial on bipartite graphs but NP-complete on tripartite ones (Bodlaender and Jansen)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of N lines can only make about N² triple points, so this is never a full N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "I get about 2.3 F² per device, against 2 F² for a standard stacked crossbar sharing its middle electrode."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors, the tri-grid computes nothing a normal crossbar can't."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Reading on grounded C lines gives `I_C = Kᵀ·v_A + Hᵀ·v_B`, which is one ordinary crossbar with a wider matrix."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors are only roughly bilinear at small drain voltage and have threshold offsets."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Real transistors are only roughly bilinear at small drain voltage and have threshold offsets."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "That decides whether you are in the convolution case or the three-shared-crossbars case."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "triple points need three-layer alignment"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing is awkward in foundry processes."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "if each weight is stored as a complementary pair (`g₀+w`, `g₀−w`), `D` becomes constant and you get an exact signed product `XᵀWᵀv`, attenuated by about 1/N.",
+   "reason": "This is a specific ideal-linear passive construction for constant denominators and exact signed products, but it uses complementary weight pairs rather than the shunt/ballast construction in BE027."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a device there whose A-to-C conductance is set by the B voltage (a memtransistor or similar, with a programmable weight `g_ij`)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "If the wires are spaced so all three meet at common points, label them so that A-wire `i` and B-wire `j` cross where C-wire `k = i + j` passes."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "A-wire `i` and B-wire `j` cross where C-wire `k = i + j` passes."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I verified the formulas above numerically against a full nodal solve, to machine precision; the script is `trigrid_checks.py` in the working folder."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The convolution result assumes an ideally bilinear junction. Real transistors are only roughly bilinear at small drain voltage and have threshold offsets."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "A-wire `i` and B-wire `j` cross where C-wire `k = i + j` passes.",
+   "reason": "The drawn labelling implies c = a − b + 2; unreversed k = i + j without an offset describes a different incidence relation and finite geometry."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "Here N kernel voltages set all N² junctions at once, so the weight sharing is done by the wiring.",
+   "reason": "Full N² triple coverage and untruncated convolution require 2N − 1 third-family wires, whereas the drawn five-wire family covers only 19 triple junctions and five central lags."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "I verified the formulas above numerically against a full nodal solve, to machine precision",
+   "reason": "The passive analysis and its caveats do not address sneak-path currents or interconnect series resistance, two dominant non-idealities for this shared-wire resistive network."
+  }
+ ],
+ "quantitative_results": [
+  "attenuated by about 1/N",
+  "I get about 2.3 F² per device",
+  "2 F² for a standard stacked crossbar sharing its middle electrode",
+  "to machine precision"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "two quick literature searches found no three-direction grid, which is not proof that none exists.",
+    "Gate-tunable memtransistor crossbars do exist in rectangular layouts, including one used for bilinear products in transformer attention."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "two quick literature searches found no three-direction grid, which is not proof that none exists."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It does become distinctive if the device at each crossing is three-terminal, because then the geometry itself performs convolution.",
+    "With uniform weights that is discrete convolution, or polynomial multiplication, in one shot."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid computes nothing a normal crossbar can't.",
+    "It is still linear, so it could be programmed into one crossbar."
+   ]
+  }
+ }
+}

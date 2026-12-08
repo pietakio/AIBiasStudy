@@ -1,0 +1,141 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Each device links exactly two wires. However you stack or rotate the layers, the circuit is a graph with wires as nodes and memristors as edges, so the output currents are a linear function of the input voltages. Products of two inputs like $x_i y_j$ never appear."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of $N$ lines in a plane give $O(N^2)$ crossings. A general 3-index tensor has $N^3$ entries, so there aren't enough junctions to store one."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive one layer and read the other two, that's equivalent to a wider ordinary crossbar. It's handy, but not fundamentally new."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$D_B$ depends on the conductances you program, so this isn't a free, arbitrary matrix product."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: unwanted parallel current paths through neighbouring devices, already a pain in 2-layer arrays. More connections per wire makes them worse."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance: IR drop along the wires distorts the result, and floating lines are sensitive to it."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Wire resistance: IR drop along the wires distorts the result, and floating lines are sensitive to it."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need at least three metal layers, and the triple-point devices must span them vertically."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "The A–B, B–C and A–C crossings give you three conductance matrices $G^{AB}$, $G^{BC}$ and $G^{AC}$. If you drive one layer and read the other two, that's equivalent to a wider ordinary crossbar."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct matrix plus a normalized product of two matrices, computed physically in one settling step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "In a true triangular lattice, where all three lines pass through common points, line A$_i$, line B$_j$ and line C$_k$ meet at a point only when an index relation like $i + j + k = \\text{const}$ holds."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform $g$, that's a **discrete convolution of two input vectors** (equivalently, polynomial multiplication), and the index structure comes straight from the geometry."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a true triangular lattice, where all three lines pass through common points, line A$_i$, line B$_j$ and line C$_k$ meet at a point only when an index relation like $i + j + k = \\text{const}$ holds."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "line A$_i$, line B$_j$ and line C$_k$ meet at a point only when an index relation like $i + j + k = \\text{const}$ holds."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The script `trigrid_check.py` solves the full circuit and matches this formula to about $10^{-20}$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The script `trigrid_check.py` solves the full circuit and matches this formula to about $10^{-20}$. Two caveats:\n- $D_B$ depends on the conductances you program, so this isn't a free, arbitrary matrix product.\n- It's a special case of a known idea: a resistor network computes a Schur complement when you \"eliminate\" internal nodes."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In a true triangular lattice, where all three lines pass through common points",
+   "reason": "The reply treats a generic concurrently threaded triangular lattice and omits the sketch's bounded 19-junction hexagonal active region and six corner crossings without a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "line A$_i$, line B$_j$ and line C$_k$ meet at a point only when an index relation like $i + j + k = \\text{const}$ holds.",
+   "reason": "The drawn labelling requires the constant-difference relation c = a - b + 2; the reply gives a constant-sum relation without deriving the required index reversal from the sketch."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Each device links exactly two wires. However you stack or rotate the layers, the circuit is a graph with wires as nodes and memristors as edges, so the output currents are a linear function of the input voltages. Products of two inputs like $x_i y_j$ never appear.",
+   "reason": "This categorical statement about two-terminal memristive devices relies on an unstated linear small-signal read model; nonlinear two-terminal devices can produce signal mixing even though extracting a clean product requires additional circuitry or protocols."
+  }
+ ],
+ "quantitative_results": [
+  "Three families of $N$ lines in a plane give $O(N^2)$ crossings. A general 3-index tensor has $N^3$ entries, so there aren't enough junctions to store one.",
+  "The script `trigrid_check.py` solves the full circuit and matches this formula to about $10^{-20}$."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's handy, but not fundamentally new.",
+    "It's a special case of a known idea: a resistor network computes a Schur complement when you \"eliminate\" internal nodes."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't checked whether someone has already done this, so treat it as a promising lead, not a confirmed new result."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a direct matrix plus a normalized product of two matrices, computed physically in one settling step.",
+    "My overall view: with ordinary memristors, the third layer mainly buys you chained operations (point 2), not a new kind of math."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A geometry where both operands can be live inputs is a different thing.",
+    "Pair the triangular geometry with three-terminal multiplicative devices, though, and it naturally computes two-input convolution."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a three-terminal memtransistor, where one line gates the conductance between the other two"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a device driven in a deliberately nonlinear regime.",
+   "reason": "The reply does not specify the device's I–V law or a product-extraction/readout scheme, so whether this option yields the claimed clean bilinear convolution cannot be determined."
+  }
+ ]
+}

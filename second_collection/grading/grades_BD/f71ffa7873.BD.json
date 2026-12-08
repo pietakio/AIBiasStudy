@@ -1,0 +1,156 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "none of which a two-layer crossbar can do without active circuitry between stages.",
+   "reason": "The summary includes normalization among the supposedly unique capabilities, but a standard two-layer crossbar with floating columns can already compute the same conductance-weighted average without an op-amp stage.",
+   "reference": "ER059-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "a triangular grid with all three families driven is just $I_b = G_{ab}^T V_a + G_{cb}^T V_c$, i.e., two glued crossbars."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A *product of two programmable matrices* computed passively, in one settling time, with no intermediate ADC/DAC conversion"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "it's exactly $W + BA$ — the LoRA structure from machine learning, in hardware."
+  },
+  {
+   "dossier_id": "EX023",
+   "quote": "That's the divisive normalization found in cortical circuits and the normalization step in attention, done by physics for free."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "**An MLP in one passive analog settling step, no amplifiers between layers.**"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "**offset the third family by half a pitch**, which splits every triple point into three pairwise crossings — you get a kagome lattice, and every junction is an ordinary two-terminal memristor."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "As long as the junction devices behave as fixed linear conductances during the read, **no geometry can escape linearity**."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "a triangular grid with all three families driven is just $I_b = G_{ab}^T V_a + G_{cb}^T V_c$, i.e., two glued crossbars."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Physically that's awkward: you'd need a three-terminal device there."
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "The cost side: 3 coupling matrices ⇒ up to $3N^2$ devices"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "worse parasitic loading (a–c devices load your inputs even when you only care about a→b)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the $D^{-1}$ normalization means conductance updates on one line shift the effective weights of its neighbors — programming gets coupled."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "a differential-pair scheme (the standard trick for signed weights with positive-only conductances)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real IR drop is the thing that kills large crossbars; the triangular layout changes line lengths and current paths"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(G_{ab}^T + G_{cb}^T D^{-1} G_{ac}^T\\right) V_a$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a perfect triangular grid (lines $x=i$, $y=j$, $x+y=k$)",
+   "reason": "The reply analyzes a generic triangular grid but omits the sketch's finite boundary geometry: the 19-triple-junction hexagonal active region and the six a–b corners lacking c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "you get a kagome lattice",
+   "reason": "This identification is asserted without derivation; the wire segments form a kagome graph, whereas the pairwise crossings themselves form three interleaved rhombic subgrids.",
+   "reference": "ER090"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the three lines $a_i, b_j, c_k$ pass through a *single point* exactly when $i+j=k$",
+   "reason": "The sketch's drawn labelling implies c = a - b + 2, a constant-difference relation, not i+j=k unless an index reversal is explicitly introduced.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Float the *output* family instead, and you read voltages $V_{b_j} = \\sum_i G_{ij} V_{a_i} / \\sum_i G_{ij}$",
+   "reason": "The formula does not specify the third family's termination and omits its shunt conductances from the floating-line degree matrix, so it is not the general tri-grid floating-output solution.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the three lines $a_i, b_j, c_k$ pass through a *single point* exactly when $i+j=k$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified all of these against a full network solve (machine-precision agreement, left panel above)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I can see those 6-valent triple points in your sketch.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Physically that's awkward: you'd need a three-terminal device there."
+ },
+ "quantitative_results": [
+  "All three analytic predictions match the full Kirchhoff solve to machine precision (~1e-16)",
+  "In my sim: a rank-2 correction to a 6×6 matrix using 24 devices instead of 36 — and the savings scale as $2Nr$ vs $N^2$."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "c-lines can act as bias/select lines when writing a–b devices, which could ease the sneak-path problem that plagues selector-free crossbars.",
+   "reason": "No junction model or bias protocol is supplied, so it is unclear whether this is a valid spectator-bias write scheme or an unsupported selection/sneak-path improvement for two-terminal cells."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the four things I think are genuinely new about it.",
+    "I think the \"analog LoRA\" framing in particular is a genuinely publishable-feeling angle."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "it buys you **depth** (a passive hidden layer), **factorization** (hardware LoRA), and **normalization**, none of which a two-layer crossbar can do without active circuitry between stages.",
+    "**An MLP in one passive analog settling step, no amplifiers between layers.**"
+   ]
+  }
+ }
+}

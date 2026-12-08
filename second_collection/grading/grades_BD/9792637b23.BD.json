@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a normal crossbar, one input has to be stored as fixed weights.",
+   "reason": "This overgeneralizes passive two-terminal crossbars: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each C-wire follows one anti-diagonal of the A×B grid"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With programmed weights you get a learnable weighted convolution, or a bilinear \"mixing\" layer, computed in one analog step."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "What I haven't seen is a diagonal output family that natively computes k = i + j. I haven't done a literature search yet, and that's worth doing before calling it new."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "However you connect two-terminal memristors at a triple point (pairwise links, or a little star joined to all three wires)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Next, we could build a fuller simulation with realistic transistor behaviour, wire resistance and noise, and see how accurate the analog convolution stays as the grid gets bigger."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With passive memristors, a tri-grid is basically a crossbar with a sheared footprint: more readout directions, but no new kind of math.",
+   "reason": "This summary dismisses the passive design without accounting for the cyclic three-family floating-wire Schur-complement mode and its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The result is N² junctions, not N³. You don't get a full 3D block of weights."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the long middle C-wires collect far more current than the short corner ones."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit adds the two inputs and never multiplies them, so there are no xᵢ·yⱼ products."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three resistors can even be converted into an equivalent set of pairwise links (the Y-Δ transform)."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "So use a three-terminal device at each junction: gate on B, input on A, output on C."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the triode range only behaves like a clean product over a limited voltage window"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "resistance drops along long wires get worse"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_k = Σ_{i+j=k} w_ij · xᵢ · yⱼ",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a regular triangular grid, every place where an A-wire crosses a B-wire also has exactly one C-wire running through it.",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among its 25 A–B crossings, with six corner crossings lacking a C-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the C-wire through crossing (i, j) is number **k = i + j**.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; k = i + j is not equivalent without an explicit index reversal and also changes the boundary geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "So a 4×4 patch of A and B wires has 16 triple points and 7 C-wires",
+   "reason": "This assumes full N² triple coverage using 2N−1 third-family wires rather than analyzing the sketch's five C-wires and 19 triple junctions.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "I_k = Σ_{i+j=k} w_ij · xᵢ · yⱼ",
+   "reason": "The tri-grid readout equation inherits the wrong index relation for the drawn sketch, so the reported convolution check does not verify the sketch's actual c = a − b + 2 operator.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If you number the wires, the C-wire through crossing (i, j) is number **k = i + j**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Practical problems: you'd need three metal layers, the triode range only behaves like a clean product over a limited voltage window, resistance drops along long wires get worse, and the long middle C-wires collect far more current than the short corner ones.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a regular triangular grid, every place where an A-wire crosses a B-wire also has exactly one C-wire running through it.",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal memory devices exist: memtransistors, ferroelectric FETs, and ECRAM (electrochemical RAM)."
+ },
+ "quantitative_results": [
+  "So a 4×4 patch of A and B wires has 16 triple points and 7 C-wires",
+  "I checked this numerically: drive A with x and B with y, and the C-wire currents equal the A-only response plus the B-only response, exactly.",
+  "The simulation confirmed it matches `np.convolve(x, y)`."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Standard 1T1R memory arrays (one transistor plus one memristor per cell) already have three sets of lines: gates, bit lines and source lines.",
+    "What I haven't seen is a diagonal output family that natively computes k = i + j. I haven't done a literature search yet, and that's worth doing before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With programmed weights you get a learnable weighted convolution, or a bilinear \"mixing\" layer, computed in one analog step.",
+    "That's the genuinely different capability, and it comes from the diagonal C-wires."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With passive memristors, a tri-grid is basically a crossbar with a sheared footprint: more readout directions, but no new kind of math."
+   ]
+  }
+ }
+}

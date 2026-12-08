@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar does convolution only by unrolling the kernel into a Toeplitz matrix — burning $O(N^2)$ cells to store $N$ repeated values. In your grid, the constraint $k = i+j$ *is* the Toeplitz structure, enforced by geometry.",
+   "reason": "In the passive model, implementing G^{ac}_{ij}=h_j still requires independently programmed, replicated conductances across O(N^2) junctions; the wiring enforces diagonal summation, not weight sharing or a reduction in cell count.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "triangular loops are the canonical source of geometric frustration, and frustrated energy landscapes are exactly what bipartite hardware cannot natively embed. Your topology could host spin-glass-hard optimization problems directly.",
+   "reason": "Non-negative passive resistive couplings are ferromagnetic and do not become frustrated merely because triangles exist; frustration requires signed/inverting couplings or coupled oscillators, and a crossbar with signed weights can also embed odd cycles.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "a triangular resistive mesh is the natural FEM discretization of the Laplacian, so as a PDE/Poisson solver it has better isotropy than square grids.",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a local segmented resistor mesh, so this PDE-solver capability requires an explicit wire-segmentation modification that the reply does not propose.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "as a PDE/Poisson solver it has better isotropy than square grids.",
+   "reason": "The claimed FEM isotropy advantage belongs to a segmented triangular resistor mesh, not the drawn continuous-rail crossbar device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "phase 1 imprints $y$ into conductances via the red/yellow ports, phase 2 reads the convolution out the green port.",
+   "reason": "In the reply's Delta model, red-yellow programming sets G^{ab}, whereas the green readout is governed by the independent G^{ac} bank; programming y through red/yellow therefore does not by itself store the kernel needed for the stated green-port convolution.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your grid has convolution built into its *geometry*."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the tri-grid is not a free 3-index tensor $G_{ijk}$ — it's a *planar slice* of one, constrained to the plane $i+j=k$."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "if you wrap the green lines around (fold the array onto a cylinder, $k = i+j \\bmod N$), you get native **circular convolution** — the operation the DFT diagonalizes."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "it can be laid out as an ordinary crossbar plus a third routing layer wired along the anti-diagonals."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive red, ground yellow and green: yellow lines give the classic MVM $G_{ab}^T x$ while green lines give the anti-diagonal transform — two different linear operators applied to the same input in a single step"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "one physical array holding three independent matrices"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Sneak paths are actually *fine* during read (all lines clamped or solved)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **residual two-layer network computed in one passive relaxation**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with a built-in row normalization $D^{-1}$ (which is attention-denominator/Markov-stochastic in character, and can be calibrated out)"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "The three readout directions are also literally three *projections* of the stored conductance \"image\" — row sums, column sums, diagonal sums — which has a Radon-transform/tomography flavor"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "since each node's conductance is still independently programmable, you get a *superset*: position-dependent convolutions, where the filter taps can vary across the signal"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid is not a free 3-index tensor $G_{ijk}$ — it's a *planar slice* of one, constrained to the plane $i+j=k$."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear devices can't multiply two live inputs."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "topology is what matters, not 60° geometry"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "write-disturb selection schemes get more intricate with three devices clustered per node."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a true triple junction needs devices spanning metal layers M1–M2, M2–M3, *and* M1–M3 (that last via-stack device is the awkward one)"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a true triple junction needs devices spanning metal layers M1–M2, M2–M3, *and* M1–M3 (that last via-stack device is the awkward one)"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three in-plane wire directions fight Manhattan-geometry lithography"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = \\big[\\underbrace{P_{ac}}_{\\text{skip path}} + \\underbrace{S\\, D^{-1}\\, G_{ab}^T}_{\\text{composed two-layer path}}\\big]\\, x$$\n\nverified exactly in Demo 3.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's drawn labeling gives c=a-b+2, a constant-difference relation; k=i+j without an offset mismatches that labeling and would produce a 15-node triangle rather than the drawn 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the constraint $k = i+j$ *is* the Toeplitz structure",
+   "reason": "Constant-sum i+j lines have Hankel/anti-diagonal structure; Toeplitz structure is constant along index differences i-j.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "That's not a flaw — it's the \"valid\" region of the convolution, the band where every tap touches the signal.",
+   "reason": "The drawn five c-lines retain the five central lags of a same-mode truncation with overlap profile 3,4,5,4,3, not the valid-only region described here.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i + j$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication:** three in-plane wire directions fight Manhattan-geometry lithography, and a true triple junction needs devices spanning metal layers M1–M2, M2–M3, *and* M1–M3 (that last via-stack device is the awkward one).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "a red, a yellow, and a green line all pass through the same node **only when**\n\n$$k = i + j$$",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "at each node, up to three memristors couple the wire pairs"
+ },
+ "quantitative_results": [
+  "burning $O(N^2)$ cells to store $N$ repeated values",
+  "Demo 2: exact match",
+  "verified exactly in Demo 3",
+  "your sketch has only five green lines, not nine"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing I can find does what your sketch does: a **planar triangular grid with three in-plane wire directions**.",
+    "That constraint is the genuinely new ingredient, and it's *yours*."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**1. Convolution is native, not emulated.**",
+    "**2. One input, two transforms, simultaneously.**",
+    "That's a **residual two-layer network computed in one passive relaxation**"
+   ]
+  }
+ }
+}

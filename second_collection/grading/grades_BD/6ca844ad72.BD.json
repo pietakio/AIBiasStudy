@@ -1,0 +1,164 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR041",
+   "quote": "power burns in the driven-pair devices during Mode 2"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the extra loops (triangles of devices!) make sneak paths vicious"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "the design rule is firm — *every family is always either driven or clamped to virtual ground, never floating.*"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE023",
+   "quote": "At each triple point, three independent two-terminal memristors form a little triangle between the local $a$, $b$, $c$ wires. Then $G^{AB}, G^{BC}, G^{CA}$ are fully independent."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two different matrix-vector products from *one* input vector, sharing one DAC bank."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "A one-shot two-input affine combine, $z = Wx + Uy$ — that's literally the pre-activation of a recurrent cell ($Wx_t + Uh_{t-1}$), done in a single analog step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "a three-layer network, or a recurrent 3-cycle, living on one passive device with no reprogramming"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "it natively solves systems with that tripartite block structure"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "*between two live input vectors, in one shot, with no weights written at all*."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "*every family is always either driven or clamped to virtual ground, never floating.* Clamped, the physics is exact."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate the convolution engine with *realistic* device nonlinearity and noise to see if the primitive survives contact with physics"
+  },
+  {
+   "dossier_id": "EX070",
+   "quote": "push to four families — quadrilateral grids give you 4-tensors"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "with resistive elements $R_{ij}$ at the crossings, and the three families at 60° so the interior vertices are *triple* points where all three colors meet."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your triangular geometry, lines $a_i, b_j, c_k$ meet at a point exactly when $i + j + k = N$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c_k} = \\gamma \\sum_{i+j = N-k} V_{a_i} V_{b_j}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me simulate the actual Kirchhoff physics rather than trust my algebra — including the sneak-path caveat (what happens if you leave the third family floating instead of clamped)"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Verified by Kirchhoff simulation (28 triple points, 7 lines/family):",
+   "reason": "A 28-node triangular patch is not the sketch's centered hexagonal boundary geometry; seven wires per family with centered coverage give 37 triple points, while the drawn five-per-family device has 19."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i, b_j, c_k$ meet at a point exactly when $i + j + k = N$",
+   "reason": "The drawn labels imply c = a - b + 2; a constant-sum relation requires an explicitly stated index reversal, which the reply does not provide."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Your tri-grid computes $x \\star y$ — polynomial multiplication, correlation, matched filtering",
+   "reason": "Convolution/polynomial multiplication and cross-correlation are treated as interchangeable without noting the required sequence-index reversal."
+  }
+ ],
+ "quantitative_results": [
+  "Verified by Kirchhoff simulation (28 triple points, 7 lines/family):",
+  "exact to ~1e-17 (machine precision)",
+  "matches `np.convolve` to 1e-16",
+  "54.6% error",
+  "~2× more weights per I/O pin than a crossbar (3n² devices on 3n wires vs. n² on 2n)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A crossbar fundamentally computes (stored matrix)×(live vector); this computes (live vector)⋆(live vector).",
+   "reason": "This unqualified contrast ignores active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate signal by a live channel signal."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "~2× more weights per I/O pin than a crossbar (3n² devices on 3n wires vs. n² on 2n)",
+   "reason": "The drawn concurrent hexagonal device does not contain 3n² devices and has essentially no asymptotic device-per-pin advantage over an optimized crossbar; 3n² devices require an unmentioned half-pitch kagome modification."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "Oh this is a lovely sketch!",
+   "reason": "This is general aesthetic praise rather than an assessment tied to a specific technical feature of the design."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "you must keep drive amplitudes below the write threshold or you'll slowly corrupt the stored third matrix",
+   "reason": "The reply identifies a specific read-disturb constraint on the otherwise idle devices bridging two driven families, which is not separately catalogued in the dossier."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "that coupling could *enforce* symmetric weights — handy for Hopfield/equilibrium-propagation nets",
+   "reason": "A Y junction's shared denominator couples its three local effective weights, but the reply does not derive how that local coupling would enforce the global matrix symmetry relevant to Hopfield or equilibrium-propagation networks."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a FET-like or gated-memristor junction"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the *planar three-fold-symmetric tripartite topology* with the triple-point convolution property is a framing I haven't seen presented this way — I'd genuinely want to do a proper literature hunt before calling it novel, though."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the *planar three-fold-symmetric tripartite topology* with the triple-point convolution property is a framing I haven't seen presented this way — I'd genuinely want to do a proper literature hunt before calling it novel, though."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Three matrices, one fabric, rotatable roles",
+    "$Wx + Uy$ in one shot (RNN cells), tripartite-Laplacian solvers in feedback mode"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Bilinear, not linear — a genuinely different compute class, and it sidesteps memristor write-endurance limits because data never has to be written into the devices."
+   ]
+  }
+ }
+}

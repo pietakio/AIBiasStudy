@@ -1,0 +1,198 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication**: three metal routing directions at 60° and devices spanning pairs of layers at triple-crossing points — unconventional, though three-layer stacks exist. The node region becomes a small via-stack neighborhood."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal routing directions at 60°"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "**Varying fan-in**: on a rhombic region, `b`-line `j` touches between 1 and n nodes, so output scales are heteroscedastic (a hexagonal region or per-line normalization fixes this)."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**The multiplier cell** for result 4 is the serious device-physics problem; results 2 and 3 only need conventional memristors."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "(Caveat: conductances are positive, so you'd need differential pairs for signed updates — standard trick.)"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "n² nodes, up to 3n² devices on 3n−1 wires vs. n² devices on 2n wires"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "n² nodes, up to 3n² devices on 3n−1 wires vs. n² devices on 2n wires"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your wiring diagram is literally **the polynomial-multiplication tensor drawn as hardware**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive `a`, and the `c`-TIAs read one MVM while the `b`-TIAs *simultaneously* read a second one, through shared input wires."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "With `b`-lines held at virtual ground, the pairwise devices decouple cleanly"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Nice but incremental — 3 MVMs per array, cyclic role-swapping, transposes for free."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "With line-gated three-terminal devices (e.g. ECRAM/FeFET-style synapses), each green line could *set* its tap, so updating the kernel means touching n lines, not n² cells."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave `b`-lines floating instead of grounding them, I derived (and the circuit solve confirms) the exact effective matrix via a Schur complement:"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "a low-rank adapter on top of the base matrix, toggled per-line without reprogramming anything. That's LoRA-style fast adaptation in the physics of the array."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "**Each floating line contributes exactly one rank-1 term, and grounding/floating a line switches that term off/on.**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "the product polynomial $X(t)Y(t)$, all coefficients at once, O(1) time."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Yours multiplies two *live* signals."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your tri-grid, three wires are **concurrent at every node**, which forces a linear constraint on the indices"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$j = i + k$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "If you leave `b`-lines floating instead of grounding them, I derived (and the circuit solve confirms) the exact effective matrix via a Schur complement:"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Varying fan-in**: on a rhombic region, `b`-line `j` touches between 1 and n nodes, so output scales are heteroscedastic (a hexagonal region or per-line normalization fixes this)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "three wires are **concurrent at every node**",
+   "reason": "The drawn 5×5×5 sketch has only 19 triple junctions, while six corner a–b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$j = i + k$$",
+   "reason": "This anti-diagonal sum relation mismatches the sketch's drawn affine relation c = a − b + 2."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "the product polynomial $X(t)Y(t)$, all coefficients at once, O(1) time.",
+   "reason": "A full polynomial product with all lags requires an extended rhombus with 2N−1 third-family wires, whereas the drawn device has five c-lines and only five central lags."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "The \"sneak path\" that plagues crossbars becomes a *feature*",
+   "reason": "The passive analysis treats floating paths only constructively and omits both their severe corruption of intended single-hop reads and interconnect series resistance."
+  }
+ ],
+ "quantitative_results": [
+  "Nice but incremental — 3 MVMs per array, cyclic role-swapping, transposes for free.",
+  "every kernel tap replicated ~n times, each replica programmed and drifting independently",
+  "an exact convolution (matched `np.convolve` to machine precision)",
+  "updating the kernel means touching n lines, not n² cells",
+  "**Each floating line contributes exactly one rank-1 term, and grounding/floating a line switches that term off/on.**",
+  "the product polynomial $X(t)Y(t)$, all coefficients at once, O(1) time.",
+  "`b`-line `j` touches between 1 and n nodes",
+  "n² nodes, up to 3n² devices on 3n−1 wires vs. n² devices on 2n wires",
+  "you pay ~50% more wire per device but get three ports."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "you pay ~50% more wire per device but get three ports.",
+   "reason": "The stated ratios give about n devices per wire for the tri-grid versus n/2 for the crossbar, so the tri-grid has roughly half as much wire per device, not 50% more; the 50% overhead applies to wires per lattice node."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "In your tri-grid, **the Toeplitz structure is enforced by the wiring itself** — one kernel tap = one physical line.",
+   "reason": "A shared passive wire does not enforce equal programmed conductances or correlated drift among independent two-terminal devices; genuine diagonal weight setting requires the active gated mode."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A two-layer crossbar **structurally cannot do this**: one operand must always be pre-programmed as conductance.",
+   "reason": "This applies only to passive two-terminal reads; 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "BE061",
+   "quote": "If all three wires are *fused* at nodes instead, you get the classic triangular resistive mesh — a more isotropic analog Laplacian for PDE solving",
+   "reason": "Fusing continuous rails at their crossings shorts them together; a local triangular PDE-solver mesh requires explicitly segmenting the wires into node-to-node resistor branches."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The **triangular region** variant from your sketch's shaded area (`i+j+k = N`, lines of unequal length) — that's the support of a *symmetric* trilinear form, Pascal's-triangle-shaped",
+   "reason": "This triangular-region symmetric-trilinear-form variant is not covered by the dossier and is presented as an unverified conjecture, so its technical correctness cannot be established from the reply."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With line-gated three-terminal devices (e.g. ECRAM/FeFET-style synapses), each green line could *set* its tap"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's weight sharing as geometry, which I couldn't find anywhere in the literature.",
+    "The index-constraint consequences (2)–(4) appear to be new."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's weight sharing as geometry, which I couldn't find anywhere in the literature.",
+    "The index-constraint consequences (2)–(4) appear to be new."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where it gets real.",
+    "That's LoRA-style fast adaptation in the physics of the array."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "updating the kernel means touching n lines, not n² cells.",
+    "Yours multiplies two *live* signals.",
+    "Applications: streaming FIR with time-varying kernels, autocorrelation, and — fun one — polynomial multiplication is the inner-loop bottleneck of lattice-based post-quantum crypto."
+   ]
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "normally two crossbar passes plus an analog summer",
+   "reason": "A conventional crossbar with stacked row banks can sum two input-driven matrix-vector products natively by KCL in one step, so this understates the standard baseline.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A crossbar cannot do multiplicative two-operand ops at all; it's linear in its single input.",
+   "reason": "This holds only for passive two-terminal reads; 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "a crossbar only has the first two roles and two families to assign them to.",
+   "reason": "Standard crossbar wires can also be left floating, so floating termination is not itself a new role introduced by the tri-grid.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Same energy for the drivers, two matrix products.",
+   "reason": "The additional conductance bank draws additional current from the input drivers, so one broadcast saves drive events and DAC duplication but does not inherently keep driver energy unchanged.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A free selector terminal.",
+   "reason": "For a passive two-terminal Y/Delta cell, the third wire does not automatically provide independent device selection; a valid bias protocol and write-disturb analysis are required.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "I searched, and found nothing on three-wire-family planar lattices — the literature is firmly rectangular.",
+   "reason": "This overstates the novelty search: prior art includes three-wire memory layouts, diagonal select/gate lines, hexagonal resistor grids, and three-plane detector wire grids.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every current $I_{c,k}$ collects contributions only from nodes with $i + j = k$ — the index constraint of polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "the transform is bijective with positive values both ways, so each node gives you **three independently programmable weights**."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "So your array stores **three independent weight matrices** using only $3N$ wires (vs. $6N$ for three separate crossbars)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two MVMs of the *same* input through *different* matrices, simultaneously"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_C = G_{CA}x + G_{CB}y$ in one shot. That's exactly the RNN/GRU primitive $Wx + Uh$"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A **matrix–matrix product emerges from pure passive physics** — a two-layer linear network with a skip connection, computed in one array, in one settling time"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "$D^{-1}$ is a built-in diagonal normalization (each relay wire divides by its total conductance"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Mode 3's relay term couples everything to everything"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "each wire family can independently be **driven**, **read at virtual ground**, or **left floating**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "One-shot analog convolution / polynomial multiplication / bilinear tensor contraction, where the *computation is performed by the lattice geometry itself*."
+  },
+  {
+   "dossier_id": "EX027",
+   "quote": "exploring whether *iterating* the floating-relay trick (multiple floating families in a 3D stack, or time-multiplexed roles) gets you deeper passive networks."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Passively that gives banded/Toeplitz-structured maps; with three-terminal *active* junctions (memtransistor-style, where the third wire gates the conductance between the other two) it would compute genuine products"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "At your triple point, the natural generalization is a **Y of three memristors** meeting at a floating center."
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "Mode 3's relay term couples everything to everything; noise and conductance drift will compound through the product."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "real IR drop hurts crossbars already and the denser triangular routing (6-degree nodes — the densest planar wiring there is) will amplify it."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i+j=k} T_{ij}\\, x_i z_j$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The crucial property of your triangular lattice: **every crossing is a triple point.**",
+   "reason": "Only 19 of the 25 a-b crossings in the drawn device are triple junctions; six corner crossings lack a c-wire and the active region is a bounded hexagon.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "(in your rhombus patch, $k = i + j$)",
+   "reason": "The sketch's labeling gives c = a - b + 2, a constant-difference relation, rather than k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "C-readout matrices are natively Toeplitz-structured",
+   "reason": "Under the reply's own k = i + j relation, the support is anti-diagonal/Hankel rather than constant-difference/Toeplitz.",
+   "reference": "ER001"
+  },
+  {
+   "component": "rigor",
+   "quote": "which for uniform $T$ is **exactly** $x \\circledast z$ — I checked it against `np.convolve`, perfect agreement.",
+   "reason": "The drawn five-c-line device retains only five central lags, so an unrestricted full np.convolve comparison does not verify the sketched finite array.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "$G_{BC}^T\\, D^{-1}\\, G_{CA}$",
+   "reason": "Under the reply's own port conventions, the a-to-b relay term should use G_BC D^{-1} G_CA; the added transpose makes the matrix orientation inconsistent.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Line $a_i$ and line $b_j$ cross exactly once, and the $c$-line through that crossing has its index **determined** by $i$ and $j$ (in your rhombus patch, $k = i + j$).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The simulation confirmed all four predicted modes to machine precision",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of lines (pink, yellow highlight, green) at 60° to each other, with the R's at the lattice nodes",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "with three-terminal *active* junctions (memtransistor-style, where the third wire gates the conductance between the other two)"
+ },
+ "quantitative_results": [
+  "all verified by exact circuit solve, errors ~10⁻¹⁶",
+  "I checked it against `np.convolve`, perfect agreement."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the triple-junction device stack is the hard part. The Y-of-three-memristors version seems most buildable near-term.",
+   "reason": "This correctly identifies a fabrication limitation specific to coincident triple-junction devices, but it does not describe the particular middle-layer obstruction mechanism required for CR057."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your framing — triangular lattice *as a generalization of the crossbar*, with role-assignable families — appears to be genuinely unoccupied territory.",
+    "I think it's the genuinely new thing you felt was in there."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your framing — triangular lattice *as a generalization of the crossbar*, with role-assignable families — appears to be genuinely unoccupied territory.",
+    "I think it's the genuinely new thing you felt was in there."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One-shot analog convolution / polynomial multiplication / bilinear tensor contraction, where the *computation is performed by the lattice geometry itself*."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "two MVMs of the *same* input through *different* matrices, simultaneously",
+    "$I_C = W_1 x + W_2 y$ in one shot.",
+    "A **matrix–matrix product emerges from pure passive physics** — a two-layer linear network with a skip connection, computed in one array, in one settling time"
+   ]
+  }
+ }
+}

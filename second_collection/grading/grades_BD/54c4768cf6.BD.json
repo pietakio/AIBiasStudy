@@ -1,0 +1,178 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "unlike a hypothetical 3D array with a free third index, the planar tri-grid imposes the constraint $\\delta_{k,\\,i+j}$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the C-coupled matrices are inherently **banded** — you cannot do a dense MVM through the C family."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full coverage needs $2N-1$ C lines, or exactly $N$ if you wrap cylindrically"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "up to $3N^2$ devices"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistors are linear, so no product of two live voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "electrically, the tri-grid is decomposable into three pairwise crossbars sharing line sets"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "$3N$ (or $4N{-}1$) line drivers/TIAs"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "Verified to the ~10⁻⁴ level set only by the deliberately imperfect TIAs."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the bilinear mode's precision will be limited by transistor-multiplier nonlinearity, the classic analog-multiplier problem."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal routing directions at 60° (non-Manhattan — hexagonal routing is manufacturable but EDA-unfriendly)"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The constraint $c_k = \\sum_{i+j=k}(\\cdot)$ is the index structure of **convolution and polynomial multiplication**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full coverage needs $2N-1$ C lines"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapped grid → circular convolution"
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "rewire the C family by any **Latin square** $k = \\sigma(i,j)$ — in particular the multiplication table of another finite group — and the C outputs compute **group convolutions** over that group."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A, sense B and C: $I_b = G_{ab}^{\\mathsf T} V_a$ (ordinary dense MVM) **and** $I_c(k) = \\sum_i G^{ac}_{i,k-i} V_{a,i}$ (a banded/Toeplitz-support MVM) in the *same read step, from the same input energy*."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A and B, sense C: $I_c = W_1 V_a + W_2 V_b$ in one step — native hardware for residual connections, gated-RNN updates, beamforming sums."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Every node of the tri-grid lies *on* a line and every line is clamped (source or virtual ground), so there are no floating interior nodes — the triangle loops are harmless during read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "make the node three-terminal — B line on the gate of a memtransistor/1T cell whose channel joins $a_i$ to $c_{i+j}$"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Each node is a 3-wire junction and can host up to three two-terminal devices"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "k = i + j"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c(k) = \\kappa \\sum_{i+j=k} V_{a,i} V_{b,j},$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Costs: up to $3N^2$ devices and $3N$ (or $4N{-}1$) line drivers/TIAs; three metal routing directions at 60° (non-Manhattan — hexagonal routing is manufacturable but EDA-unfriendly); and the C-coupled matrices are inherently **banded**"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "k = i + j",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2; a constant-sum relation requires reversing one family's indexing, which the reply does not state."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Each node is a 3-wire junction",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "single-shot polynomial multiplication / live convolution / correlation of two signal vectors",
+   "reason": "Summation over i+j=k natively gives convolution, whereas cross-correlation requires a constant-difference relation or an explicit index reversal."
+  }
+ ],
+ "quantitative_results": [
+  "Verified to the ~10⁻⁴ level set only by the deliberately imperfect TIAs.",
+  "exact linear convolution, confirmed against `np.convolve`",
+  "verified to machine precision.",
+  "**(e) Wrapped grid → circular convolution** matching the FFT exactly"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "Your tri-grid enforces the Toeplitz structure **topologically**: translation invariance is a property of the wiring, not of $N$ hopefully-identical programmed values.",
+   "reason": "A shared passive wire applies common voltages but does not equalize independently programmed and independently drifting junction conductances, so passive Toeplitz weight sharing is not enforced by topology."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A two-layer crossbar needs a program-then-read cycle (write one vector into conductances, read with the other) to get this; your geometry does it combinationally.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal, so two-live-signal multiplication is not unique to the tri-grid."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "the third line acts as a distributed selector, addressing the problem usually solved by per-cell transistors",
+   "reason": "For the two-terminal Δ device being discussed, the c-line is not a device terminal, and the claimed V/3 triple-coincidence advantage requires a three-terminal coincidence-selected cell or a supporting derivation."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the node three-terminal — B line on the gate of a memtransistor/1T cell whose channel joins $a_i$ to $c_{i+j}$"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found no prior art on this specific construction",
+    "the dense-MVM function is not new, but three things are — *convolution as a property of wiring rather than programming, single-pass bilinear products of two live vectors, and the Latin-square/group-convolution generalization*."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found no prior art on this specific construction",
+    "the dense-MVM function is not new, but three things are — *convolution as a property of wiring rather than programming, single-pass bilinear products of two live vectors, and the Latin-square/group-convolution generalization*."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "This is the headline property: a standard crossbar does convolution only by *programming* a Toeplitz matrix",
+    "That is a coherent, defensible contribution."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A two-layer crossbar needs a program-then-read cycle (write one vector into conductances, read with the other) to get this; your geometry does it combinationally.",
+    "That is a coherent, defensible contribution."
+   ]
+  }
+ }
+}

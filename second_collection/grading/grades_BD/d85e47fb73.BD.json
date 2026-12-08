@@ -1,0 +1,184 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "your grid doubles as a nicer analog PDE/diffusion solver.",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so it does not natively solve spatial PDEs without the required structural modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "6-neighbor connectivity gives a much more isotropic discrete Laplacian than a square grid",
+   "reason": "This six-neighbor mesh-isotropy advantage applies to a segmented triangular resistor mesh, not to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "That's a trilinear operation (a geometry-constrained tensor contraction), strictly outside what a 2-layer crossbar can do in one pass.",
+   "reason": "The inability to multiply two live signals applies to passive two-terminal reads; conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "computing a full query–key score map on the tri-grid",
+   "reason": "A single planar tri-grid has only the geometry-selected O(N^2) junctions and produces O(N) contracted lag sums, not a full uncontracted N-by-N attention score matrix in one shot.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the triangle converts geometry into index arithmetic"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That's a trilinear operation (a geometry-constrained tensor contraction)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "one physical pass computes `I_b = A·x + B·y` with *two* live input vectors"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "`A` is a general programmable matrix (like a normal crossbar),\n- `B` is forced into a **banded/shifted structure** by the geometry"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "your tri-grid convolves live-against-live in one analog step"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with `G_ij` as programmable per-tap weighting on top"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your green wires are literally the modulatory broadcast lines, arriving at every synapse by geometry."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filters and correlators"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "shift the three families so intersections are only ever pairwise. You lose the triple point but get three interleaved crossbars sharing one footprint, with each wire doing double duty."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the gate family actually *helps* here, since it gives you per-diagonal write enable for free."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "write-disturb goes from \"half-select\" to a three-way select problem",
+   "reason": "For pairwise two-terminal Delta devices, the usual V/2 half-select biasing remains available across all three families; three-terminal coincidence selection can instead improve the unselected disturb margin to V/3.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "you don't get a free 3D tensor of devices — you get an N×N array of devices, each touching *three* wires with a built-in index constraint."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a full 5×5 rhombus would want 9 green diagonals, you drew the middle 5"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "linear circuit → superposition → you still only get linear maps"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse**: three families mean more closed loops; passive mode would need selector devices even more urgently than crossbars do."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a true triple-point junction needs three metal layers converging on one device — hard."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "You lose the triple point but get three interleaved crossbars sharing one footprint, with each wire doing double duty."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each node a memtransistor (or 1T1R cell): channel between `a_i` and `b_j`, gated by `c_{i+j}`."
+ },
+ "depth_structure": {
+  "quote": "Devices `R00…R44` sitting at the intersections, with all **three** colors passing through shared points",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "they satisfy something like **k = i + j**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "With uniform weights, the simulation confirms this is *exactly* `np.correlate(z, x)` — zero error.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I'll do the math first, then verify it with an actual Kirchhoff's-law simulation.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "they satisfy something like **k = i + j**",
+   "reason": "The sketch's drawn labeling implies c = a - b + 2, so the stated k = i + j relation mismatches the device and its native diagonal indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "each device now sits at a *triple* point",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "that is literally a **correlation/convolution of two live vectors, with programmable per-tap weights**",
+   "reason": "The displayed sum over x_i z_(i+j) is a cross-correlation; calling it convolution and polynomial multiplication without noting the required index reversal conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "quantitative_results": [
+  "a full 5×5 rhombus would want 9 green diagonals, you drew the middle 5",
+  "Kirchhoff's laws (verified above, error ~1e-16)",
+  "With uniform weights, the simulation confirms this is *exactly* `np.correlate(z, x)` — zero error.",
+  "6-neighbor connectivity gives a much more isotropic discrete Laplacian than a square grid"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Mode 2: the third wire is a *gate* — this is where it gets genuinely new",
+    "I think the gated version is the one with a genuinely new claim to make."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Mode 1 is \"a better crossbar,\" not a new species."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "gated, it's a live×live analog correlator and a three-factor learning substrate.",
+    "Applications that suddenly become one-shot analog: matched filters and correlators, polynomial multiplication, attention-style query×key score maps, Hadamard gating."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive, it's a structured-matrix machine",
+    "Mode 1 is \"a better crossbar,\" not a new species."
+   ]
+  }
+ }
+}

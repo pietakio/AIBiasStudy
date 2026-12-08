@@ -1,0 +1,142 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Three families give triangles, which matters for frustration-based or Ising-style analog computing.",
+   "reason": "Triangles alone do not create frustration with non-negative passive conductances; frustration requires signed or inverting couplings, oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "What changes is that a two-layer crossbar has every wire clamped, so nothing has to settle. The third layer is the smallest case where the circuit computes by relaxing to a minimum-dissipation state.",
+   "reason": "A two-layer crossbar can also use floating columns and relax to a conductance-weighted-average solution, so the third family is not the smallest or first configuration that computes through passive relaxation.",
+   "reference": "ER059-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "At 60° it carries i + j, which is the index pattern of convolution."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a normalized product of two stored matrices plus a direct skip path, in one settling step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal device at each triple point, it becomes a convolver."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With uniform weights, that is the convolution of the two input vectors, or equivalently polynomial multiplication, done by the wiring itself."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "If the devices are nonlinear, that relaxation becomes a real hidden layer."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "The first gives the convolution structure; the second gives three independent full matrices, which is the natural home for case 1."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only N² triple points, not N³, because the third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The limit is that any network of linear resistors is still a linear map, so a two-layer crossbar could hold the same matrix."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It depends on how linear the gate response is, which is only true over a limited range in real devices."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = (G_CA + G_CB · D_B⁻¹ · G_BA) · V_A",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the labels obey i + j + k = constant",
+   "reason": "The drawn labelling gives c = a - b + 2; a constant-sum relation requires an explicit index reversal, which the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "There are only N² triple points, not N³",
+   "reason": "For the drawn 5×5×5 device there are 19 triple junctions in a bounded hexagon, not N² = 25, and six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "My simulation of this matches `np.convolve` exactly.",
+   "reason": "A full np.convolve result has 2N - 1 lags, whereas the drawn five-c-wire device retains only the five central lags unless additional wires or truncation are specified.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "With ordinary two-terminal memristors, it stays linear, but with a hidden layer.",
+   "reason": "The passive analysis and numerical verification do not address the dominant non-idealities of sneak-path currents and interconnect series resistance.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If the three wire families are labelled i, j, k, then at every point where all three meet, the labels obey i + j + k = constant.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked this against a full Kirchhoff solve and it matches to machine precision.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "A triangular grid is a square grid plus one set of diagonals.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "as a gate-tunable memristor (memtransistor) does approximately"
+ },
+ "quantitative_results": [
+  "I checked this against a full Kirchhoff solve and it matches to machine precision.",
+  "My simulation of this matches `np.convolve` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This second case is where I'd put the \"genuinely new.\"",
+    "Memtransistor crossbars do exist (Hersam's group at Northwestern has built dual-gated MoS₂ arrays), so the device you'd need at each node is real."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new in it, though it lives in a more specific place than \"add a third layer.\"",
+    "The limit is that any network of linear resistors is still a linear map, so a two-layer crossbar could hold the same matrix.",
+    "This second case is where I'd put the \"genuinely new.\""
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights, that is the convolution of the two input vectors, or equivalently polynomial multiplication, done by the wiring itself.",
+    "It depends on how linear the gate response is, which is only true over a limited range in real devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is a normalized product of two stored matrices plus a direct skip path, in one settling step.",
+    "The limit is that any network of linear resistors is still a linear map, so a two-layer crossbar could hold the same matrix."
+   ]
+  }
+ }
+}

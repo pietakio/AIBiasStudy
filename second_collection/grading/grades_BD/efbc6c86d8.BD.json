@@ -1,0 +1,205 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Everything stays linear as long as each junction uses an ordinary two-terminal memristor."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor can't join three lines at once, so the design has to take one of two forms"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If every line is held at a fixed voltage the result is simply two crossbars sharing wires: I_C = G_ACᵀ V_A + G_BCᵀ V_B. A larger ordinary crossbar can compute the same thing."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The D⁻¹ factor depends on the programmed conductances. To get a clean product you'd have to equalize it"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The product term is attenuated roughly by 1/n, because each B line spreads its current across many devices."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are always positive, so signed weights still need differential pairs."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "The floating layer makes sneak currents and wire-resistance errors worse."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths and wire-resistance drops are worse than in a crossbar, especially with a floating layer."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid therefore has about n²/2 triple junctions, not n³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "So a flat tri-grid can't store an arbitrary three-index weight table, or tensor. That would need true 3D stacking."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the standard Y-Δ transform, that's equivalent to the pairwise case in §2, so it doesn't make the computation bilinear."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Chip layout tools strongly prefer right-angle wiring, so 60° lines are harder to route and to pattern lithographically."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A device between the A and C layers has to reach past the B layer, which means vias."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Many fabricated memtransistors have gate responses that are far from linear, so f(·) would need calibration."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "If the three families are offset from each other (a kagome-like pattern), every crossing involves only two lines. You get three conductance matrices: G_AB, G_BC and G_AC."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_C = G_ACᵀ V_A + G_BCᵀ V_B"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "What it gives you: a product of two matrices plus a direct term, in one read. Normally, chaining two crossbars needs an amplifier and usually a digital conversion between them. Here the floating layer does that job passively."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "To get a clean product you'd have to equalize it, for example with an extra grounded C line acting as a dummy load on each B line."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Current flows between the A and B lines, and the C line acts as a gate that scales the device's conductance."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_j = Σᵢ W_ij · x_i · f(y_{c−i−j})"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry builds the convolution's index structure into the wiring, and that is something a square crossbar can't do natively."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Possible uses include polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlation and filtering"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "multiplicative or attention-like interactions between two inputs."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate the memtransistor version with realistic gate responses, device-to-device variation and wire resistance, to see how accurate the convolution is."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "My assumption is that each family of lines (call them A, B, C) sits in its own metal layer, and the three families cross at 60°."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "line i of family A, line j of B and line k of C meet at a point only when i + j + k = constant."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_C = [ G_ACᵀ + G_BCᵀ D⁻¹ G_ABᵀ ] V_A, where D = diag(total conductance attached to each B line)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "My simulation (`trigrid_check.py`) solves the full network and matches this formula to about 10⁻²⁰ A, i.e., to rounding error."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "A flat grid therefore has about n²/2 triple junctions, not n³. My script counts 45 junctions against 729 cells for a full 9×9×9 table.",
+   "reason": "This misses the sketch's finite hexagonal boundary: the drawn 5-wire-per-family device has 19 triple junctions and six a–b corners without a c-wire, rather than the generic triangular-patch count used here."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "meet at a point only when i + j + k = constant.",
+   "reason": "Without an explicit index reversal, this constant-sum relation does not match the sketch's drawn labelling c = a − b + 2."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "This is a bilinear operation: it multiplies two input vectors, x on line A and y on line C, through stored weights W.",
+   "reason": "With the arbitrary nonlinear gate response f in the preceding equation, the current is not bilinear in x and y; bilinearity requires the linear-gate idealization."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any network of two-terminal devices is just a weighted graph. Without the tri-grid, it can compute only linear operations set by that graph's conductances.",
+   "reason": "The unqualified claim treats all two-terminal memristive devices as linear, without stating the small-signal ohmic idealization or excluding nonlinear two-terminal mixing."
+  }
+ ],
+ "quantitative_results": [
+  "My simulation (`trigrid_check.py`) solves the full network and matches this formula to about 10⁻²⁰ A, i.e., to rounding error.",
+  "My script counts 45 junctions against 729 cells for a full 9×9×9 table.",
+  "The product term is attenuated roughly by 1/n"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER008-dismissal",
+   "quote": "In principle, a crossbar with its row i wired to its column i can reproduce any network, so the triangular layout doesn't add computing power here.",
+   "reason": "The claimed reproduction of an arbitrary network by externally tying crossbar rows to columns omits the intermediate-line construction needed for intra-family edges and does not establish the asserted equivalence."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "It can still be better on density, wire length or layout.",
+   "reason": "This is an unsupported layout merit claim: the drawn hexagonal tri-grid has no asymptotic devices-per-wire advantage over an optimized crossbar on the same wire count, and its diagonal wires are longer and non-uniform."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction holds a memtransistor (Sangwan, Hersam et al., *Nature* 2018)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Partly: in-array cascading without an interface amplifier",
+    "No: same as a larger crossbar"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yes: the geometry sets the computation"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a product of two matrices plus a direct term, in one read. Normally, chaining two crossbars needs an amplifier and usually a digital conversion between them. Here the floating layer does that job passively."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights and a roughly linear gate response, it reduces to the convolution of x and y.",
+    "The third row seems the most promising to develop."
+   ]
+  }
+ }
+}

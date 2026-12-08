@@ -1,0 +1,143 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR046",
+   "quote": "this needs a three-terminal device at each point, such as a memtransistor whose gate wire sets the conductance between the other two."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "there are only n² crossings, so this is not a full n×n×n tensor."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any network of linear resistors is linear in its input voltages, whatever the topology. The output is still \"some matrix times the input vector\"."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the device at row i, column j always sits on third-family wire k = i + j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with equal weights it is exactly the convolution of the two input vectors (polynomial multiplication) in one shot. Flip one index and you get correlation."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Version 2: wires offset so they only cross in pairs"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "two matrices sum onto shared outputs."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "Driving A with +x and C with −x gives signed weights (G_AB − G_BC) directly."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective matrix is G_AC + G_BC · D⁻¹ · G_AB (up to transposes), where D is the total conductance on each middle wire. That is a direct path plus a normalized two-step path, much like a skip connection around a hidden layer."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the network has triangles (A–B–C loops), which a two-layer crossbar cannot have."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "That could matter for Ising-style optimization hardware, though this part is speculation.",
+   "reason": "The reply does not specify signed/inverting couplings, oscillators, or another mechanism by which passive triangular loops would help Ising optimization, so the speculative benefit cannot be validated as stated."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "this needs a three-terminal device at each point, such as a memtransistor whose gate wire sets the conductance between the other two."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Version 1: all three wires meet at each crossing"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the device at row i, column j always sits on third-family wire k = i + j."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "the effective matrix is G_AC + G_BC · D⁻¹ · G_AB (up to transposes), where D is the total conductance on each middle wire."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the floating-layer formula against a full circuit solve, and the convolution identity, in `trigrid_check.py`; both hold."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Version 1: all three wires meet at each crossing",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions in a bounded hexagon, with six corner a–b crossings lacking a c-wire, rather than triple concurrency at every crossing."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "k = i + j",
+   "reason": "The sketch's labelling gives c = a − b + 2; the unoffset constant-sum relation does not match the drawn finite geometry."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "with equal weights it is exactly the convolution of the two input vectors (polynomial multiplication) in one shot.",
+   "reason": "Without a truncation qualification, this full-convolution claim does not describe the drawn five-c-wire device, which supplies only the five central lags."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "Middle layer floating:** the effective matrix is G_AC + G_BC · D⁻¹ · G_AB (up to transposes)",
+   "reason": "The Schur-complement formula is stated without specifying the driven family and virtual-ground readout boundary conditions required to define it."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "any network of linear resistors is linear in its input voltages, whatever the topology.",
+   "reason": "The passive analysis uses an ideal linear-network model without addressing sneak-path currents or interconnect series resistance, the dominant passive non-idealities."
+  }
+ ],
+ "quantitative_results": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Stacked crossbars with a shared middle electrode exist",
+    "That is a single search, not a novelty claim."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Memtransistor crossbars exist",
+    "That is a single search, not a novelty claim."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a third layer doesn't let the grid compute a new kind of function of its inputs.",
+    "The output is still \"some matrix times the input vector\"."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The new behaviour appears if the crossings are three-terminal devices, where the triangular geometry gives you convolution for free.",
+    "with equal weights it is exactly the convolution of the two input vectors (polynomial multiplication) in one shot."
+   ]
+  }
+ }
+}

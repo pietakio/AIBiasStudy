@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**one write pulse on yellow line $j$ programs/refreshes an entire Toeplitz diagonal at once**",
+   "reason": "In a passive two-terminal Y or delta array, a shared wire applies a common voltage pulse but does not impose a common resulting conductance; the junctions program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The third wire family does passively what the select transistor does actively.",
+   "reason": "The proposed bias scheme selects an entire driven line in an idealized model, not an individual cell, and does not generally eliminate per-device write disturb; in a Y-junction the write voltage also divides among and stresses multiple branches.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your tri-grid natively parameterizes **diagonal-constant (Toeplitz/Hankel) structure**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector, two matrices, one shot — think of computing a layer's output and a residual/auxiliary projection at once, sharing input DACs."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "The sneak-path immunity of Modes 1–2 comes from clamping every line"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a **normalized convolution**, with the division performed by physics"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "You can't do both at once, so it's a reconfigurable instrument, not three machines running concurrently."
+  },
+  {
+   "dossier_id": "EX025",
+   "quote": "Same programming, but let the green lines *float* and read their voltages with high-impedance sense amps."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive resistive network — whatever its geometry — computes only *linear* maps from voltages to currents"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A true Y-junction needs a *floating conductive island per junction* with three memristive contacts"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "That's a via-stack with a floating pad — plausible in a 3-metal-layer BEOL process, but it's a new device integration"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop and parasitics"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "The sneak-path immunity of Modes 1–2 comes from clamping every line; Mode 3's floating lines deliberately give that up."
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "sizing it honestly against a Toeplitz-unrolled crossbar — same device count"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I built the full nodal Laplacian for your 5×5×9 tri-grid (each triple junction modeled as a floating island with three memristive branches $g_A, g_B, g_C$ — a Y-junction) and solved Kirchhoff exactly (`trigrid_sim.py`).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "your 5×5×9 tri-grid",
+   "reason": "The drawn device has five wires per family and 19 triple junctions, not nine c-lines supporting the full 2N−1-lag geometry that was simulated.",
+   "reference": "ER018"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's labels imply c = a − b + 2; a constant-sum relation requires an explicit index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "V_c(k) = \\sum_{i+j=k} w_j x_i \\,/\\sum_{i+j=k} w_j",
+   "reason": "For the stated Y-junction with the other read family grounded, the floating-line denominator also includes the effective b–c shunt conductances, so this exact normalized-convolution formula omits part of the KCL balance.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Nature Electronics demonstration of analog convolution/DCT on memristor crossbars",
+   "reason": "The cited Nature Electronics paper is a general large-crossbar analog signal/image-processing work, not the convolution-specific demonstration claimed here.",
+   "reference": "ER111"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i + j$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "That's a via-stack with a floating pad — plausible in a 3-metal-layer BEOL process, but it's a new device integration",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I built the full nodal Laplacian for your 5×5×9 tri-grid",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "The third wire family does passively what the select transistor does actively."
+ },
+ "quantitative_results": [
+  "5×5×9 tri-grid",
+  "Four operating modes, all confirmed to machine precision",
+  "the simulation reproduces `np.convolve(w, x)` exactly",
+  "**one write pulse on yellow line $j$ programs/refreshes an entire Toeplitz diagonal at once**",
+  "the simulation shows full programming stress on that line's junctions and **exactly zero volts** on every other junction"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "if the middle metal layer itself served as the shared node, it would short all junctions on that line together",
+   "reason": "This correctly identifies a specific integration constraint on using a continuous metal rail as the common internal island of multiple Y-junctions, distinct from the dossier's middle-layer a–c obstruction critique."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**nothing on a three-family triangular-lattice array with triple junctions**",
+    "The $i{+}j{=}k$ geometric-weight-sharing argument appears to be genuinely unexplored territory, at least from a couple of searches.",
+    "Modes 2 + 4 together are the novel core."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "a convolution engine where weight sharing and write-select are properties of the geometry rather than the control circuitry.",
+    "The dual-MVM and normalization modes are nice bonuses; Modes 2 + 4 together are the novel core."
+   ]
+  }
+ }
+}

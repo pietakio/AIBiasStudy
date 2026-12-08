@@ -1,0 +1,156 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a normal crossbar can only convolve with a kernel stored in its conductances.",
+   "reason": "This unqualified comparison overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals rather than requiring one operand to be frozen in conductances.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "So in a single read the physics computes a direct path plus a product of two matrices through a hidden layer. Mathematically it's a Schur complement."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Because the triangle is symmetric, any family can be the input, the output, or the floating hidden layer. That gives six configurations of one physical device, each computing a different matrix."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "If you label the three wire families a, b and c, the three wires meet at a node only when a + b = c."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that's exactly the cross-correlation of the A input with the C input. The simulation matched it exactly."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Here both signals are live voltages, and the stored W adds a learned weighting that depends on position."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "sneak currents get worse with three wire families",
+   "reason": "The claim is unqualified across the passive and active designs; in the active gated regime an insulated gate adds no DC conduction path and off-state channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Adding a third family of wires doesn't change it, so a purely resistive tri-grid still computes linear functions of its input voltages. It can't multiply two input signals together on its own."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Caveats: everything stays linear, conductances are positive only, and that D_C⁻¹ normalization is built in and unavoidable."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "that D_C⁻¹ normalization is built in and unavoidable."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The trade-off is that a flat plane only gives about N² triple points, not N³. A full three-way tensor would need a 3D stack."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The trade-off is that a flat plane only gives about N² triple points, not N³. A full three-way tensor would need a 3D stack."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "it's hard to fabricate three wire layers crossing at 60°"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "it's hard to fabricate three wire layers crossing at 60°"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "gated junctions bring device variability and nonlinearity"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "gated junctions bring device variability and nonlinearity"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_B = [ G_BA + G_BC · D_C⁻¹ · G_CA ] · V_A",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "(B) A true triangular lattice: all three wires pass through every node.",
+   "reason": "The drawn finite 5×5×5 device has 19 triple junctions and six a–b corner crossings without a c-wire, so not every node is a triple junction.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the three wires meet at a node only when a + b = c",
+   "reason": "The sketch's labels imply c = a − b + 2, or an equivalent affine relation with the appropriate offset and index reversal; a + b = c without an offset gives the wrong finite incidence pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Geometry B: the lattice indexing computes a convolution.",
+   "reason": "The reply subsequently identifies the same diagonal sum as cross-correlation without noting the index reversal required to turn cross-correlation into discrete convolution.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the three wires meet at a node only when a + b = c",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked two of my claims with a small simulation (`trigrid_check.py` in the work folder), and both came out exact.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "(B) A true triangular lattice: all three wires pass through every node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors, three-terminal memristive devices that already exist (e.g. MoS₂), behave roughly like this."
+ },
+ "quantitative_results": [
+  "The full Kirchhoff simulation matched this formula to machine precision (about 2×10⁻¹⁶).",
+  "That gives six configurations of one physical device, each computing a different matrix.",
+  "The simulation matched it exactly.",
+  "a flat plane only gives about N² triple points, not N³"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Stacked 3D crossbars and memtransistor arrays are already active research areas. I haven't searched for this exact triangular configuration yet",
+    "My take: idea 2 is the one most likely to be genuinely new, a lattice where index arithmetic is built into the wiring."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I'll start with the limit, then the two things I think are actually new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a normal crossbar can only convolve with a kernel stored in its conductances. Here both signals are live voltages, and the stored W adds a learned weighting that depends on position."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So in a single read the physics computes a direct path plus a product of two matrices through a hidden layer.",
+    "Caveats: everything stays linear, conductances are positive only, and that D_C⁻¹ normalization is built in and unavoidable."
+   ]
+  }
+ }
+}

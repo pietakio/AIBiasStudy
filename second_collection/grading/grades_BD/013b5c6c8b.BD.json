@@ -1,0 +1,170 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any network of passive resistive elements — whatever its geometry — computes only linear maps of its input voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But a skeptic would say you could emulate that with a bigger ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "The a–c devices mostly just burn power between sources."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The convolution kernel length is set by line count; big kernels mean long lines mean IR drop — same scaling battle crossbars fight."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fab reality: three metal routing directions at 60° is nonstandard (though three metal *layers* is trivial)"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry *is* the convolution index structure, made of copper."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's already nice — a *sum of two matrix-vector products in one shot*, which is precisely the shape of an RNN cell pre-activation (Wx + Uh)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "virtual-ground sensing really does protect you, because any current entering a b-line *must* have come through a device touching that b-line."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With three-terminal junctions, your grid multiplies **two live signals** against each other (with the stored conductances as per-tap weights T_ij on top)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a bilinear form — the computational primitive behind attention scores (q·k products), gating, and modulation."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Polynomial multiplication, FIR filtering, autocorrelation — all native, single-step"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "For analog optimization machines (Ising solvers, oscillator networks), bipartite hardware can't natively embed frustrated problems; yours can. Same grid, different dynamics, and you get a native max-cut/annealing substrate with a genuinely richer energy landscape."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "at the lattice vertices, **three wires are concurrent at a single point**, not two."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "a-line *i* and c-line *k* cross at a point that lies on b-line *j* only when **i + k = const(j)** (in your sketch it's the stride-2 variant, i+k = 2j)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_b[j] = γ · Σᵢ Va[i] · Vc[j−i] = γ (Va ∗ Vc)[j]**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Part 1 — passive tri-grid, full nodal analysis** (every wire segment given real resistance, every junction a distinct spatial node, *with* the a–c \"sneak\" devices present)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "at the lattice vertices, **three wires are concurrent at a single point**, not two.",
+   "reason": "The reply omits the sketch's finite boundary geometry: only 19 triple junctions form the hexagonal active region, while six corner a–b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "in your sketch it's the stride-2 variant, i+k = 2j",
+   "reason": "The drawn labelling implies c = a − b + 2, not i + k = 2j or the later i + k = j, so the explicit affine index relation is wrong."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "**I_b[j] = γ · Σᵢ Va[i] · Vc[j−i] = γ (Va ∗ Vc)[j]**",
+   "reason": "The drawn constant-difference geometry natively collects cross-correlation, whereas polynomial convolution requires reversing one sequence, so this is not the correct convolution equation for the sketch."
+  },
+  {
+   "reference": "ER111",
+   "component": "rigor",
+   "quote": "[the Yang group's experimental conv demo in Nature Electronics](https://www.nature.com/articles/s41928-017-0002-z.pdf)",
+   "reason": "The linked Nature Electronics paper concerns analog signal and image processing with large memristor crossbars generally, rather than being the convolution-specific experimental reference claimed here."
+  }
+ ],
+ "quantitative_results": [
+  "I_b matches the ideal **G₁ᵀVa + G₂ᵀVc** to within **0.36%**",
+  "Removing all a–c sneak devices changes the readout by only ~0.1%",
+  "Forward mode: I_b = γ·convolve(Va, Vc) to machine precision (1.7×10⁻²⁰)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Two-layer crossbars categorically can't do this in one pass; superposition forbids it.",
+   "reason": "This superposition argument applies to passive two-terminal reads, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal."
+  },
+  {
+   "reference": "ER058-overstatement",
+   "quote": "Polynomial multiplication, FIR filtering, autocorrelation — all native, single-step, O(1) time instead of O(N) crossbar passes.",
+   "reason": "A conventional crossbar can perform static-kernel 1D convolution in one pass using Toeplitz weight mapping, so the claimed O(N)-pass disadvantage is false."
+  },
+  {
+   "reference": "BE054",
+   "quote": "Your grid has a full orbit of contraction modes — forward conv, input-gradient, weight-gradient — in one piece of hardware.",
+   "reason": "With the proposed insulated-gate ECRAM/FET-style junction, the gate cannot serve as a current-summing readout bus, so only two of the three readout directions are available without a hypothetical symmetric multiplier."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "It's the first geometry where the wiring *is* an index constraint.",
+   "reason": "This priority claim is inflated and unsupported, since existing crossbar, hexagonal systolic, and triple-product processor geometries also embody structured index constraints."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But a skeptic would say you could emulate that with a bigger ordinary crossbar. The genuinely new thing requires one more move:"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Using the gate as a *runtime signal input* is the unusual move here.",
+    "I did *not* find anyone doing it with a triangular three-family lattice where the geometry itself enforces the convolution structure. That doesn't prove novelty — but it means the idea isn't obviously already taken"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's already nice — a *sum of two matrix-vector products in one shot*, which is precisely the shape of an RNN cell pre-activation (Wx + Uh)",
+    "But a skeptic would say you could emulate that with a bigger ordinary crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "your three-layer grid multiplies **two live signals by each other**, polynomial-multiplication style, in a single analog step.",
+    "The same physical array does the forward conv pass and the backprop pass.",
+    "Same grid, different dynamics, and you get a native max-cut/annealing substrate with a genuinely richer energy landscape."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction device is a **three-terminal element** — the c-wire acts as a *gate* modulating the a→b conductance (think ECRAM / synaptic transistors, which really exist)"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the concurrent triple-junction is a harder unit cell than a crosspoint.",
+   "reason": "This correctly identifies added unit-cell fabrication difficulty specific to concurrent triple junctions, without specifying the dossier's particular overlay, obstruction, or footprint mechanisms."
+  }
+ ],
+ "uncertain": []
+}

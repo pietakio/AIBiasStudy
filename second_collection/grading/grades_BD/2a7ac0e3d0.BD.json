@@ -1,0 +1,179 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The useful difference from a standard crossbar is that a crossbar can only do convolution with a kernel programmed into the devices beforehand.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can combine live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A and hold B and C at virtual ground. You get two ordinary matrix–vector multiplications in parallel: I_B = G_AB^T·V_A and I_C = G_AC^T·V_A."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leave layer C floating. The effective A→B matrix becomes G_AB + G_AC·D_C⁻¹·G_BC^T. This is a standard network reduction (the Kron reduction, or Schur complement)."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "What it does have is built-in **shift structure**: each line in the third family runs along a diagonal of the A–B grid."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "It's a one-step analog **correlation (or convolution) of two live input signals**, with no stored weights needed."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Running the C lines the other way gives convolution instead."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "convolution where the kernel changes on the fly"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "e.g. attention-like scores between two sequences"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Two-terminal memristors: the tri-grid can't compute anything fundamentally new. It's a different way to arrange the hardware, not a new kind of computation.",
+   "reason": "The summary dismisses passive operation as offering no new computing feature even though the reply itself derives the valid cyclic floating-family Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "IR drop and sneak paths: with three families of lines these get worse, so every line will need to be actively held at a set potential.",
+   "reason": "The sneak-path criticism is unqualified in the section discussing gated active junctions; an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "In read mode, any network of passive resistors has the form **I = L V**, where L is the network's symmetric, positive-semidefinite conductance matrix. So the output is always linear in the input voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's the same as a block-partitioned crossbar."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "It's also a familiar source of sneak-path error, not a new computing feature."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So there are about N² triple points, not N³. A planar tri-grid can't hold a general N×N×N tensor"
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "its storage capacity is about the same as a crossbar of the same size"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The new capability comes from the three-terminal devices."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the correlation term relies on g changing linearly with V_C. Real devices are nonlinear, so the operating range and calibration will matter."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you need three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "devices that meet at triple points (or vias through the middle layer)"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "and alignment at 60°"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop and sneak paths: with three families of lines these get worse"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "gate voltages used for computing must stay below the device's switching threshold, or reading will disturb the stored g₀ values.",
+   "reason": "This is a correct, design-specific active-device read-versus-write disturb constraint that is not separately catalogued in the dossier."
+  },
+  {
+   "kind": "benefit",
+   "quote": "with the g₀ term as stored, programmable weights, a mix of fixed and live terms in one array.",
+   "reason": "Under the stated additive conductance model, this correctly identifies a combined stored linear projection and live correlation term; it is distinct from BE048's multiplicative stored-weight mask."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal devices** (gated memristors or memtransistors) at the points where all three lines meet"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "For now I've assumed three families of parallel lines at 60° to each other, each family on its own layer, with memristive devices where lines cross."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In a plane, three lines meet at one point only if their indices satisfy a fixed relation, for example k = i − j + constant."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_B[j] = g₀·Σ_i V_A[i] + κ·Σ_i V_A[i]·V_C[i−j+const]"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I'd treat the novelty as open until we've done a literature search."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "So there are about N² triple points, not N³.",
+   "reason": "The generic scaling account omits the sketch's finite boundary geometry: 19 triple junctions in a hexagonal active region and six corner A–B crossings without a C-wire."
+  },
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "The effective A→B matrix becomes G_AB + G_AC·D_C⁻¹·G_BC^T.",
+   "reason": "Using the reply's own I_B = G_AB^T·V_A convention, the floating-family transfer should be oriented as G_AB^T + G_BC·D_C⁻¹·G_AC^T; the written expression has inconsistent transpose and matrix-orientation conventions."
+  }
+ ],
+ "quantitative_results": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the triangular geometry gives a real new operation",
+    "Relevant prior work to check includes memtransistor crossbars (e.g. Sangwan et al., *Nature* 2018), FeFET arrays, Gilbert-cell multiplier arrays, and optical correlators. I'd treat the novelty as open until we've done a literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Two-terminal memristors: the tri-grid can't compute anything fundamentally new. It's a different way to arrange the hardware, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It's a one-step analog **correlation (or convolution) of two live input signals**, with no stored weights needed.",
+    "Here both operands are live voltages, so the hardware could support:"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Two-terminal memristors: the tri-grid can't compute anything fundamentally new.",
+    "That's the same as a block-partitioned crossbar.",
+    "It's also a familiar source of sneak-path error, not a new computing feature."
+   ]
+  }
+ }
+}

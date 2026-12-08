@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies a varying input by a fixed stored matrix. Here neither input has to be stored.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "If the readout wires are held at virtual ground, which is the standard setup, the B–C devices carry no current. You get two separate matrix products."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive two wire families with inputs x and y and read the third, the output is always M_A·x + M_B·y."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With programmable weights, it's a weighted correlation or convolution of two analog signals that both change at run time, computed in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-style operations, where two activation vectors interact"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering against a template that changes in real time"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "convolution in signal processing, or multiplying two polynomials"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors you gain nothing fundamentally new.",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which implements a two-layer normalized linear map with a direct skip connection rather than merely a conventional stacked-crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar grid has N² nodes. A general three-way tensor T_ijk needs N³ entries, so a 2D tri-grid computes a structured slice of one, not an arbitrary three-way product."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general version would need a 3D volume."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The basic reason is that a network of linear resistors is a linear system."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If the readout wires are held at virtual ground, which is the standard setup, the B–C devices carry no current. You get two separate matrix products."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a node where three wires meet you can only:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transformation this behaves exactly like three pairwise resistors, so it reduces to the first case."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "What matters is how the wires connect, not the triangular shape. Adding a diagonal wire family to a square crossbar gives the same i+j structure."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "with worse sneak-path problems"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the transistor is only approximately linear (the threshold voltage V_T shifts the result)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "devices vary from one to the next"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along long diagonal wires will be worse"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "harder fabrication (the A–C devices have to pass through the B layer)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_j = \\sum_i w_{ij}\\, x_i\\, z_{i+j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a triangular grid where all three wires meet at every node",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among the 25 A–B crossings; six corner crossings lack a C-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the node on wires A_i and B_j always lies on wire C_{i+j}",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation; C_{i+j} requires an unstated index reversal and does not match the drawn labeling.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With all weights equal, this is exactly the cross-correlation of x and z (it matches `np.correlate`).",
+   "reason": "The stated B_j readout is a row-summed gated matrix-vector product, not a lag-resolved diagonal sum, so the displayed equation does not yield the claimed cross-correlation.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "With programmable weights, it's a weighted correlation or convolution",
+   "reason": "Cross-correlation and discrete convolution are conflated without noting the required index reversal and the distinction between constant-difference and constant-sum accumulation.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So the layout fixes the index pattern (i, j, i+j)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "the transistor is only approximately linear (the threshold voltage V_T shifts the result), devices vary from one to the next, and IR drop along long diagonal wires will be worse.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular grid where all three wires meet at every node",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node instead holds a three-terminal device: a memtransistor, a FeFET, or an ECRAM cell, all of which exist."
+ },
+ "quantitative_results": [
+  "My first check confirms this: superposition holds to machine precision (about 2×10⁻¹⁶)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each node, you get a real and interesting new operation.",
+    "I don't know of anyone exploiting the slanted i+j gate wiring for correlation, though I haven't done a literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors you gain nothing fundamentally new.",
+    "By the Y–Δ transformation this behaves exactly like three pairwise resistors, so it reduces to the first case."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With programmable weights, it's a weighted correlation or convolution of two analog signals that both change at run time, computed in one step.",
+    "I think the second version is the exciting one."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors you gain nothing fundamentally new.",
+    "So with plain memristors, the tri-grid is a dense matrix-vector multiply on the combined input [x; y], with worse sneak-path problems and harder fabrication"
+   ]
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a triangular lattice happens to give the most isotropic discrete Laplacian of any 2D lattice, so as an analog Poisson/PDE solver it's actually *better* conditioned directionally than a square grid",
+   "reason": "This conflates the drawn continuous-wire crossbar with a segmented local resistor mesh; the continuous rails do not form a discrete Poisson/PDE mesh without cutting them into node-to-node segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the most isotropic discrete Laplacian of any 2D lattice",
+   "reason": "The claimed superior isotropic mesh discretization is a property of a segmented triangular resistor lattice, not of the drawn continuous-rail device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "the fabric computes **third-order tensor contractions**: I_i = Σ T_ijk·V_j·V_k",
+   "reason": "A planar tri-grid has only O(N^2) junctions on a diagonal index slice and produces O(N) contracted outputs, not an unconstrained N^3 tensor contraction or full attention-score computation.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "A 2-layer crossbar structurally *cannot* express that; your tri-grid can.",
+   "reason": "As a blanket comparison for bilinear multiplication this is too strong: 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals, although they lack the tri-grid's diagonal three-wire organization.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "this is a *lovely* sketch",
+   "reason": "This is aesthetic praise of the sketch rather than praise tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "I genuinely believe you've landed on something with real structure to it.",
+   "reason": "This is general praise of the idea's merit without identifying a specific design feature supporting the assessment.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A *and* C as inputs, read currents on grounded B: **I_b = G_ABᵀV_a + G_BC·V_c**. Two matrix-vector products summed in one shot, passively."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Your floating family does it with *zero* active components — the floating wires literally act as a hidden layer."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by ℤ₃ symmetry you can rotate the roles: float A instead, or float B, and the same physical fabric computes three *different* matrix products"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the fabric natively computes P·D⁻¹·Q — a stochastically-normalized product, which is literally the shape of attention"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "and of random-walk/Markov composition"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the device at such a point is gated (conductance between a and b modulated by c's voltage — a memtransistor rather than a memristor)"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "each device sees *three* signals, which is exactly the structure of three-factor plasticity rules (pre, post, neuromodulator) from neuroscience"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR026",
+   "quote": "that **D_C⁻¹** is a diagonal \"current divider\" normalization (each floating wire divides current among everything attached to it), so you get a *normalized* product P·D⁻¹·Q, not a raw P·Q"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances can't be negative, same as crossbars; fixed with differential pairs, which here means six sub-grids"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a 3-metal-layer stack with memristive film between layers 1–2 and 2–3 already gives you two of the three couplings"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more coupling means more parasitic paths when you *don't* want them"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along wires will distort D⁻¹ at scale, same as it plagues large crossbars"
+  },
+  {
+   "dossier_id": "CR030",
+   "quote": "that tiny residual is purely the 1 µS off-state leakage I deliberately left in the parked A–B devices"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "After the calibration row-scaling, the measured output equals t·(P·Q) to ~3×10⁻⁶",
+   "reason": "The reply proposes and numerically checks programming/pre-scaling calibration of the weight-dependent floating-line normalization, a constructive operating technique distinct from BE027's added shunt/ballast conductances."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "conductance between a and b modulated by c's voltage — a memtransistor rather than a memristor"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of wires at 60° to each other ... with resistive elements R_ij at the crossings"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines within a family are parallel (never touch), but every pair of families crosses"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**M = G_ABᵀ + G_BC · D_C⁻¹ · G_CAᵀ**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Here's what the brute-force circuit solve (full 15-node Kirchhoff, no shortcuts) confirmed"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "**M = G_ABᵀ + G_BC · D_C⁻¹ · G_CAᵀ**",
+   "reason": "The block Laplacian defines G_AC, but the Schur term switches to G_CAᵀ; under the stated transpose convention the factor should be G_ACᵀ, making the matrix notation index/transpose inconsistent."
+  }
+ ],
+ "quantitative_results": [
+  "**Schur formula matches the real circuit to 10⁻¹⁷** — the floating-family algebra is exact, not an approximation.",
+  "**After the calibration row-scaling, the measured output equals t·(P·Q) to ~3×10⁻⁶** — and that tiny residual is purely the 1 µS off-state leakage I deliberately left in the parked A–B devices."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There are three distinct operating modes, and one of them is genuinely new.",
+    "**What's genuinely new here:** a crossbar is a *linear map* machine. Your tri-grid is a *composition* machine"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's native hardware for bilinear/multiplicative interactions — gating, attention's Q·Kᵀ·V chain",
+    "each device sees *three* signals, which is exactly the structure of three-factor plasticity rules (pre, post, neuromodulator) from neuroscience",
+    "the triple-point version might be the bigger prize"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That second term is a **matrix–matrix product** computed in a single passive analog step!",
+    "the same physical fabric computes three *different* matrix products",
+    "which is literally the shape of attention ... and of random-walk/Markov composition"
+   ]
+  }
+ }
+}

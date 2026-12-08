@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your sketch is lovely",
+   "reason": "This is general aesthetic praise rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "3N wires host up to 3N² devices (a–b, b–c, c–a), vs. 2N wires / N² devices for a crossbar. 1.5× the wiring buys 3× the matrices",
+   "reason": "This overstates the drawn hexagonal device's density: it holds 63 pairwise devices including the corners, not 75, and its a-c and b-c matrices are banded; 3N² devices requires a modified offset/kagome layout.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That linear constraint on the indices is the signature of the triangular lattice"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "clamp two families (both $b$ and $c$ at virtual ground), drive $a$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_b = G_{ab}^{\\mathsf T} V_a + G_{cb}^{\\mathsf T} V_c$$"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix product computed passively, in one shot, with no ADC/DAC between layers**. The floating $c$-lines act as a *hidden layer* of a two-layer linear network"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "notice $D^{-1}G_{ca}$ has rows summing to ≤ 1, so the hidden layer is self-normalizing (hidden voltages are weighted averages of the inputs"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the node device is three-terminal (the $b$-line gating a transistor or gated memristor at each true triple-point), the grid structurally computes correlations/convolutions/polynomial multiplication"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The planar tri-grid is literally the diagonal slice of a rank-3 tensor contraction that would otherwise need a 3D device stack."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "That means current injected on an $a$-line can reach a $b$-line *indirectly through the $c$ family*. In crossbar-land we'd call that a sneak path"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You get **two full crossbars superimposed in the footprint of one** (three, counting the $c$–$a$ pairs), sharing wires. Nice density win, but arguably incremental."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With two-terminal resistors you can't multiply two signals"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "if the node device is three-terminal (the $b$-line gating a transistor or gated memristor at each true triple-point)"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The planar tri-grid is literally the diagonal slice of a rank-3 tensor contraction that would otherwise need a 3D device stack."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "writing device $a_i$–$b_j$ with a V/2 scheme now has disturb paths through $c$; you'd likely want selectors (1T1R) or to exploit the clamping modes during writes."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are positive, so signed weights need the usual differential-pair trick"
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "at the rhombus boundary of your sketch, some pairwise crossings aren't true triple points; the math above assumed the ideal tripartite graph. Real layout needs care about which crossings get devices."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$D$ depends on the programmed conductances, so the \"product\" is normalized — a feature for stability, a constraint for expressivity (you can compensate when programming)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving KCL at each floating $c_k$ gives $V_c = D^{-1} G_{ca} V_a$ where $D$ is the diagonal of total conductance hanging off each $c$-line",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "line $a_i$, line $b_j$, and line $c_k$ all pass through the *same node* precisely when $i + j + k = \\text{const}$",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation; a constant-sum relation requires an index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your tri-grid is **tripartite** — and a tripartite graph has *triangles*",
+   "reason": "Tripartiteness alone does not imply triangles or odd cycles; the triangles here specifically arise from the three pairwise devices around each triple junction.",
+   "reference": "ER082"
+  },
+  {
+   "component": "rigor",
+   "quote": "Bipartite = no feedback paths, so it's a pure feedforward multiply.",
+   "reason": "A bipartite crossbar graph is not acyclic: it contains four-cycles and multi-device sneak paths, so bipartiteness does not imply the absence of feedback paths.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three lines are **concurrent** — line $a_i$, line $b_j$, and line $c_k$ all pass through the *same node* precisely when $i + j + k = \\text{const}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "writing device $a_i$–$b_j$ with a V/2 scheme now has disturb paths through $c$; you'd likely want selectors (1T1R) or to exploit the clamping modes during writes.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three lines are **concurrent** — line $a_i$, line $b_j$, and line $c_k$ all pass through the *same node*",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the node device is three-terminal (the $b$-line gating a transistor or gated memristor at each true triple-point)"
+ },
+ "quantitative_results": [
+  "3N wires host up to 3N² devices (a–b, b–c, c–a), vs. 2N wires / N² devices for a crossbar.",
+  "1.5× the wiring buys 3× the matrices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a $k$-partite grid with $k-2$ floating families computes nested Schur complements — deeper products, still in one shot.",
+   "reason": "This is a plausible generalization of passive Kron reduction to additional floating wire families and is not explicitly listed among the dossier's extensions."
+  },
+  {
+   "kind": "benefit",
+   "quote": "The hidden layer is a weighted-average (row-substochastic) operator — physics guarantees $|V_c| \\le |V_a|$, so the \"deep\" mode can never blow up.",
+   "reason": "The maximum-principle stability guarantee is a correct design-specific consequence of the floating weighted-average mode, distinct from the dossier's explicit normalization applications."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Nice density win, but arguably incremental.",
+    "\"Analog matrix *products* via deliberately-engineered sneak paths in a tripartite grid\" is a crisp, testable claim, and I didn't find it obvious — the closest published cousins are crossbar linear-system solvers that need active feedback amplifiers, whereas your hidden layer is purely passive."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With two-terminal resistors you can't multiply two signals, but if the node device is three-terminal (the $b$-line gating a transistor or gated memristor at each true triple-point), the grid structurally computes correlations/convolutions/polynomial multiplication"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **matrix product computed passively, in one shot, with no ADC/DAC between layers**.",
+    "A plain crossbar fundamentally cannot produce a product of two independently-programmable matrices; yours can.",
+    "My genuine take: Mode 2 is the idea worth chasing."
+   ]
+  }
+ }
+}

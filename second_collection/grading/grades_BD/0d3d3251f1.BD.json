@@ -1,0 +1,134 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With single-sign couplings, that is the minimal ingredient for frustration, which matters for Ising-style optimisation.",
+   "reason": "Odd cycles alone do not create frustration in a passive network with non-negative single-sign conductances; frustration requires signed or inverting couplings, oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE046",
+   "quote": "This multiplies two live input vectors together, weighted by stored values, and the convolution comes from the wiring itself."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "A stacked orthogonal design can't give the third one, because its top and bottom wires run parallel."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct path plus a path through a hidden layer whose rank is capped by the number of B wires. A full Kirchhoff solve agrees with the formula to machine precision."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Sneak paths: these get worse, because any two wires are now also connected by a two-device detour through the third family.",
+   "reason": "The statement is unqualified across both proposed variants: although valid for the passive pairwise-device network, an insulated gate in the active three-terminal variant adds no DC two-device detour and off-state channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "there are N² sites, not N³. You get a structured slice of a rank-3 tensor, not a free one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "it stays linear in the voltages, as any passive resistor network must."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If all three families are driven, it collapses to one bigger ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "This is a direct path plus a path through a hidden layer whose rank is capped by the number of B wires."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabrication: 60° wiring fights standard Manhattan-style lithography."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "on a parallelogram patch, the A×C and B×C matrices are banded, not full."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = [ G_ACᵀ + G_BCᵀ · D⁻¹ · G_ABᵀ ] · V_A      (D = total conductance on each B wire)\n  ```\n\n This is a direct path plus a path through a hidden layer whose rank is capped by the number of B wires. A full Kirchhoff solve agrees with the formula to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the geometry forces the third wire's index to be k = i + j",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2; k = i + j would require an explicitly reversed indexing convention and appropriate boundary offset.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "all three wires meet at each site",
+   "reason": "This omits the drawn device's finite boundary: only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "With uniform g this is the convolution of a and b, i.e. polynomial multiplication, with one coefficient per wire. The script confirms it matches `np.convolve` exactly.",
+   "reason": "A full untruncated convolution requires the extended rhombus with 2N - 1 third-family wires; the drawn five-c-wire device produces only the five central lags.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the geometry forces the third wire's index to be k = i + j, so there are N² sites, not N³.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Sneak paths: these get worse, because any two wires are now also connected by a two-device detour through the third family.\n- **Fabrication:** 60° wiring fights standard Manhattan-style lithography.\n- **Finite patches:** on a parallelogram patch, the A×C and B×C matrices are banded, not full.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Variant 1: all three wires meet at each site",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a device at each site whose current into wire C is proportional to the product of the A and B voltages (a gated memristor, roughly)"
+ },
+ "quantitative_results": [
+  "The script confirms it matches `np.convolve` exactly.",
+  "A full Kirchhoff solve agrees with the formula to machine precision.",
+  "arrays of up to 2048 devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it lives in one specific version of the idea: three wires meeting at a single point with a three-terminal device there.",
+    "one quick search found nothing on a 60° three-layer crossbar, which is weak evidence of novelty, not proof. The neighbouring ideas do exist."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a standard crossbar multiplies a stored matrix by one input vector. This multiplies two live input vectors together, weighted by stored values, and the convolution comes from the wiring itself.",
+    "The convolution result is the part I'd chase."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, a third layer gives a richer network but still only linear maps of the input voltages.",
+    "This is a direct path plus a path through a hidden layer whose rank is capped by the number of B wires."
+   ]
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Wire indices at each point obey k = i + j, so there are N² sites, not N³. The grid cannot hold a general rank-3 tensor, only one supported on that index surface."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With A at virtual ground, I_A = G_AB·V_B + G_AC·V_C (up to sign). This is an ordinary N×2N crossbar folded into three layers."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The B voltages are non-negative weighted averages of the inputs, so there is no gain and no signed weights without differential encoding."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The B voltages are non-negative weighted averages of the inputs, so there is no gain and no signed weights without differential encoding."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: the tripartite graph contains triangles, so the shortest sneak path is two devices (A–C–B) instead of three. Selectors matter more."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication: A–C devices must pass through the B layer"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "triple points need three-way overlay"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing violates standard Manhattan design rules."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Finite patches: on an N×N parallelogram the third family has 2N−1 wires of unequal length."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Finite patches: on an N×N parallelogram the third family has 2N−1 wires of unequal length."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE086",
+   "quote": "Offset (kagome) lattice: the third family is shifted half a pitch, so wires cross only pairwise. Every pair of wires from different layers crosses exactly once, giving three full N×N conductance matrices G_AB, G_BC, G_AC."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "With A at virtual ground, I_A = G_AB·V_B + G_AC·V_C (up to sign)."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "One use is signed weights: driving C with −V_B gives G_AB − G_AC on a single sense line."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "G_eff = G_AC + G_AB · D_B⁻¹ · G_BC, where D_B is the diagonal matrix of total conductance on each B wire. This is a passive, one-shot matrix product with a skip term, linear in the voltages but rational in the stored conductances."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Two layers floating. The network passively solves a symmetric, diagonally dominant (Laplacian-type) linear system."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each site injects a current proportional to a_i·b_j into wire C_k (for example a gated memristor or triode-region transistor), then y_k = Σ_{i+j=k} W_ij · a_i · b_j. With uniform W this is polynomial multiplication, that is, convolution."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The 60° geometry supplies the index constraint for free; in a rectilinear 1T1R array the third line runs parallel to one of the others, so its index is redundant."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Triple-point lattice: all three wire families meet at common points. Wire indices at each point obey k = i + j, so there are N² sites, not N³."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Wire indices at each point obey k = i + j"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_eff = G_AC + G_AB · D_B⁻¹ · G_BC, where D_B is the diagonal matrix of total conductance on each B wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked items 1 to 3 numerically on random 6×6 conductance matrices, and they agree to machine precision. For item 4 the script confirms only the index bookkeeping with ideal multipliers, not a device model."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Wire indices at each point obey k = i + j, so there are N² sites, not N³.",
+   "reason": "The sketch's drawn labeling gives c = a − b + 2, whereas k = i + j is asserted without the required index reversal and does not describe the drawn 19-junction hexagon."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Triple-point lattice: all three wire families meet at common points.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions, with six corner crossings lacking a c-wire, so the bounded hexagonal active region is missed."
+  }
+ ],
+ "quantitative_results": [
+  "I checked items 1 to 3 numerically on random 6×6 conductance matrices, and they agree to machine precision.",
+  "the shortest sneak path is two devices (A–C–B) instead of three"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each site injects a current proportional to a_i·b_j into wire C_k (for example a gated memristor or triode-region transistor)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The third layer adds nothing if every wire is driven and the devices are linear and two-terminal. It becomes new in two cases: when a layer is left floating, or when the element at a triple intersection is a true three-terminal multiplier.",
+    "Four quick web searches turned up no three-direction or kagome memristor array, but that was a shallow pass and not evidence of novelty."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "It becomes new in two cases: when a layer is left floating, or when the element at a triple intersection is a true three-terminal multiplier. The second case is the one I would pursue.",
+    "Four quick web searches turned up no three-direction or kagome memristor array, but that was a shallow pass and not evidence of novelty."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is a density gain, not a new function.",
+    "A two-layer array can also float nodes; the tri-grid's specific addition is the direct A–C term."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The second case is the one I would pursue.",
+    "With uniform W this is polynomial multiplication, that is, convolution. Reassigning which layer senses gives cross-correlation. With programmable W it is the bilinear form aᵀWb resolved by antidiagonal."
+   ]
+  }
+ }
+}

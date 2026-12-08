@@ -1,0 +1,166 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of lines in a plane still meet at only about N² points, not N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full N³ tensor needs three families of planes in 3D rather than lines in 2D."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The matrices are banded. In a hexagonal patch only 3/4 of the possible wire pairs actually cross."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "so it still computes only linear maps of the voltages"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Electrically this is three ordinary crossbars sharing their wires"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If B and C are both held at ground, you just get two independent matrix-vector products from one input, which is handy for signed weights but not new."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The shortest unwanted path is two devices (A→C→B) instead of three"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "so the third layer must be actively biased during reads and writes"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Where wire i of one family crosses wire j of the second, the third wire through that point is forced to be k = i + j."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Each pair of families forms its own crossbar (A–B, B–C, A–C)"
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "giving about 2.6 devices per pitch² against 1 for a single square crossbar"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a normalised two-matrix path, with no amplifiers in between."
+  },
+  {
+   "dossier_id": "BE035",
+   "quote": "Run backwards, it gives the transpose."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If B and C are both held at ground, you just get two independent matrix-vector products from one input"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that is the convolution of x and y in one step, with both inputs applied as voltages rather than one being stored."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable weights, it is a weighted bilinear map."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "the third family is shifted half a pitch so wires only cross in pairs (kagome)"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "A full N³ tensor needs three families of planes in 3D rather than lines in 2D."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER069-contradiction",
+   "quote": "Suppose the third wire gates the junction, so the current is proportional to the product of two applied signals. Then the k = i + j constraint means each C wire sums x_i·y_j along an anti-diagonal",
+   "reason": "The reply appears to assign the third/C wire family to gate the junctions while simultaneously using those C wires as current-summing readout lines, which an insulated-gate FET or memtransistor cannot do."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A 2025 paper on MoS₂ memtransistor arrays tunes weights through the gate during inference, though with a conventional layout."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "There are two distinct layouts. Either all three wires meet at common points (triple-point), or the third family is shifted half a pitch so wires only cross in pairs (kagome)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the third wire through that point is forced to be k = i + j"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I ran the geometry and both circuit claims numerically in `trigrid_check.py`, and they hold"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "but the junction model there is an ideal multiplier, not a real device. My prior-art check was three quick searches, so treat it as a first pass"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the third wire through that point is forced to be k = i + j",
+   "reason": "The drawn labelling implies c = a − b + 2; an unoffset k = i + j relation mismatches that geometry and would produce a different junction region."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The matrices are banded.",
+   "reason": "This overgeneralizes the banded support: in the drawn device the a–b matrix has devices at all 25 crossings, while only the a–c and b–c couplings are banded."
+  }
+ ],
+ "quantitative_results": [
+  "giving about 2.6 devices per pitch² against 1 for a single square crossbar",
+  "In a hexagonal patch only 3/4 of the possible wire pairs actually cross.",
+  "The shortest unwanted path is two devices (A→C→B) instead of three"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors a tri-grid is still a linear machine",
+    "Electrically this is three ordinary crossbars sharing their wires",
+    "which is handy for signed weights but not new"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "if each junction is a three-terminal device, it becomes a convolution engine, which I think is the new part",
+    "The 60° three-layer layout: I found nothing on it.",
+    "Gate-tunable crossbars: these exist.",
+    "So the diagonal-gate convolution is the part I'd dig into first."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a direct path plus a normalised two-matrix path, with no amplifiers in between.",
+    "Run backwards, it gives the transpose.",
+    "Worse sneak paths."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights, that is the convolution of x and y in one step, with both inputs applied as voltages rather than one being stored.",
+    "With programmable weights, it is a weighted bilinear map.",
+    "A standard crossbar has to unroll a kernel into a large sparse matrix to do this."
+   ]
+  }
+ }
+}

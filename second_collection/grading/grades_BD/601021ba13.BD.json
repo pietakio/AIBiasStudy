@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Then each vertex computes roughly w · x · y, which is **multiplicative**, something an ordinary crossbar can't do.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal crossbars cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the forward pass and both gradients, each one a 120° rotation of the same physical device",
+   "reason": "For the memtransistor/ECRAM gated junctions proposed, the insulated gate cannot serve as a current-summing readout bus, so all three readout rotations are unavailable unless a hypothetical three-way symmetric multiplier is explicitly substituted.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "**(1) Lines are offset, so they only cross two at a time** (the kagome-like pattern with little triangles). Every crossing is still a normal two-terminal memristor. You now have three crossbars glued together: A–B, B–C and A–C."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "- **The floating B layer is a hidden layer.** A single physical step gives you a product of two matrices.\n- **The direct A–C path adds a residual connection** like the skip connections in ResNets and transformers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The D_B⁻¹ term is a normalization that physics does for free."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be input, output or hidden, so one array gives you 6 different operators. A normal crossbar only gives you W and Wᵀ."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "A small B family makes the operator low-rank"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the vertex where A-line i meets B-line j always sits on C-line m = i + j"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal to 1, that is exactly **discrete convolution (polynomial multiplication)**, done in one analog step."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "You get structured ones, where the index sum is fixed and only the weights w_ij vary. That's a real limit, and it's also why the convolution structure appears."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a flat sheet has N² vertices, but a general three-way tensor has N³ entries. A planar tri-grid can't hold an arbitrary trilinear form."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the whole thing is still linear, so it collapses to a single effective matrix. It's a more structured matrix, but not a new kind of computation."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three resistors is exactly equivalent to three pairwise resistors (the Y–Δ transform; the script checks this too). Resistor networks can only express pairwise relationships."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "To get a true three-way interaction, the third line has to gate the current, the way a transistor's gate does. Memtransistors and three-terminal ECRAM devices both work like this."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gated devices are nonlinear"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "Real gated devices are nonlinear and have sneak-path currents.",
+   "reason": "It is unclear whether this refers to residual off-state or leakage paths in a real active array, which can exist, or to the passive triangle sneak-path mechanism, which would be regime-misapplied to insulated-gate junctions."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors and three-terminal ECRAM devices both work like this."
+ },
+ "depth_structure": {
+  "quote": "**(2) All three lines meet at the same point.** Each vertex touches one line from each family, which suggests putting a three-terminal device there.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "So the vertex where A-line i meets B-line j always sits on C-line m = i + j.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Kirchhoff's laws solve for the B voltages on their own, and the output current is:\n\n **I_C = ( G_ACᵀ + G_BCᵀ · D_B⁻¹ · G_ABᵀ) · V_A**\n\nD_B is each B line's total conductance. I checked this against a full circuit solve in `trigrid_pairwise.py`, and they agree to machine precision.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I checked this against a full circuit solve in `trigrid_pairwise.py`, and they agree to machine precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "a flat sheet has N² vertices",
+   "reason": "For the drawn 5×5×5 device, only 19 of the 25 a–b crossings are triple junctions in a bounded hexagon, while six corner crossings lack a c-wire; an N² triple-junction sheet describes a modified boundary geometry.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "So the vertex where A-line i meets B-line j always sits on C-line m = i + j.",
+   "reason": "The sketch's labels imply c = a − b + 2; asserting m = i + j without an explicit index reversal and offset mismatches the drawn incidence relation and changes which readout is native correlation versus convolution.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "I checked this against a full circuit solve in `trigrid_pairwise.py`, and they agree to machine precision.",
+   "reason": "The passive analysis and reported verification do not address sneak-path currents or interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive networks.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "I checked this against a full circuit solve in `trigrid_pairwise.py`, and they agree to machine precision.",
+  "A star of three resistors is exactly equivalent to three pairwise resistors (the Y–Δ transform; the script checks this too).",
+  "one array gives you 6 different operators",
+  "I verified this against `np.convolve`.",
+  "That rotated read-out is also exactly the **backpropagation gradient** of the convolution (verified numerically in `trigrid_triple.py`).",
+  "a flat sheet has N² vertices, but a general three-way tensor has N³ entries"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Version 2 (triple points): this is where I think the real novelty is",
+    "I haven't searched the literature yet. People already build 3D-stacked memristor arrays and there's work on analog convolution, so parts of this may exist."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's a more structured matrix, but not a new kind of computation.",
+    "a passive three-way junction gives you nothing new"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With all weights equal to 1, that is exactly **discrete convolution (polynomial multiplication)**, done in one analog step.",
+    "If you instead drive A and C and read B, you get **cross-correlation**."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A single physical step gives you a product of two matrices.",
+    "The direct A–C path adds a residual connection",
+    "Any family can be input, output or hidden, so one array gives you 6 different operators. A normal crossbar only gives you W and Wᵀ."
+   ]
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "so it costs $N$ writes instead of $N^2$, and can't drift out of Toeplitz-ness entry by entry",
+   "reason": "A shared passive wire does not program an entire diagonal in one write: each two-terminal junction is programmed and drifts independently, so the claimed N-write programming and immunity to entry-wise drift are false.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Biasing a third line as a select/enable during writes gives you per-node addressing *by geometry*, no access transistor.",
+   "reason": "For the sketch's two-terminal passive devices, the third wire is not automatically a select terminal and does not provide transistor-free per-node addressing without a three-terminal coincidence-select cell and a supporting bias scheme.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A crossbar computes (stored matrix)×(live vector); your tri-grid computes (live vector)⊛(live vector).",
+   "reason": "This categorically understates conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "It's a *tripartite* generalization of the bipartite crossbar — three crossbars' worth of weights sharing the wiring real estate.",
+   "reason": "This overstates the drawn device's weight-density advantage: its 57 triple-point delta devices, or 63 including corners, are comparable to the 56 devices of a 7×8 crossbar on the same 15 wires, not three full crossbars' worth.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint — \"sum over all $(i,j)$ with $i+j=k$\" — **is the definition of convolution**. The anti-diagonal sum is exactly how polynomial multiplication works."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your planar grid realizes precisely the $N^2$-sized slice supported on $\\{i+j+k=\\text{const}\\}$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive one port, read two MVMs simultaneously; the third matrix sits silent (both its ends at virtual ground) until you repurpose the drive."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "But you get **three matrices stored in one array footprint**, between three ports: $a{\\to}b$ arbitrary (the classic crossbar), $a{\\to}c$ and $b{\\to}c$ sheared by the index constraint."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "circular convolution mod $N$ is the core kernel in lattice cryptography — Ring-LWE's $\\mathbb{Z}_q[x]/(x^N-1)$ multiply is *exactly* your wrapped tri-grid"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Polynomial multiplication of two live inputs, in one analog shot, with no stored weights at all.**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "the kind of multiplicative interaction you need for attention-like computation"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlation/matched filtering"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-ground readout on *all* non-driven lines (the standard TIA trick) handles it in my sims"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if the three wires *short together* at each node and the R's are edge resistors, you instead get a triangular resistive mesh — an analog Poisson/Laplace solver with better rotational isotropy than a square mesh"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "with ordinary resistors, nothing here computes anything a big enough crossbar couldn't — the win is *structure, density, and addressing*",
+   "reason": "The sweeping summary ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized matrix product plus a direct skip path rather than merely restating an ordinary clamped crossbar MVM.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a full trilinear tensor $T_{ijk}$ needs $N^3$ devices in a 3D volume; your planar grid realizes precisely the $N^2$-sized slice"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full trilinear tensor $T_{ijk}$ needs $N^3$ devices in a 3D volume"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "your sketch has 5 c-lines, but a 5×5 rhombus has 9 anti-diagonals. Two consistent readings: either only central diagonals get the third wire, or the c-lines **wrap around**"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear — superposition holds, no free nonlinearity."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse**, not better — more wire families, more parallel loops."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The qualitatively new computation (live × live) requires three-terminal or nonlinear node devices. Those exist (memtransistors, floating-gate synapses), but they're the hard part."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance at scale will need the same careful treatment crossbars get"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "three planar metal layers means the $a$–$c$ devices must bridge past the $b$ plane — vias or a staggered layout"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**3. Three-terminal nodes (memtransistors / gated channels) — this is where it gets genuinely new.** If the node device is a channel from $a$ to $c$ gated by $b$"
+ },
+ "depth_structure": {
+  "quote": "three lines $a_i, b_j, c_k$ only meet at a point if $i+j+k = \\text{const}$",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "So a device sitting at node $(i,j)$ has no *choice* about which c-line it couples to: $k = i+j$.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_{c,k} \\propto \\sum_{i+j=k} V_{a,i} V_{b,j} = (V_a \\circledast V_b)_k$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Sneak paths get worse**, not better — more wire families, more parallel loops. Virtual-ground readout on *all* non-driven lines (the standard TIA trick) handles it in my sims, but wire resistance at scale will need the same careful treatment crossbars get.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "three lines $a_i, b_j, c_k$ only meet at a point if $i+j+k = \\text{const}$",
+   "reason": "The sketch's drawn labeling gives c = a − b + 2, a constant-difference relation; k = i + j is a different anti-diagonal convention and requires an explicit index reversal rather than describing the sketch as drawn.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "One detail I love: your sketch has 5 c-lines, but a 5×5 rhombus has 9 anti-diagonals. Two consistent readings: either only central diagonals get the third wire, or the c-lines **wrap around**",
+   "reason": "This omits the sketch's actual finite boundary geometry of 19 triple junctions in a hexagonal active region with six c-less a–b corners, replacing it with two conjectured readings.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "Then $I_{c,k} = \\sum_i w_{k-i}V_{a,i}$",
+   "reason": "The exact conductance-readout equation is stated without the necessary readout boundary conditions and a complete junction circuit model, including virtual-ground clamping of the non-driven family.",
+   "reference": "ER039"
+  }
+ ],
+ "quantitative_results": [
+  "verified numerically above, zero to machine precision",
+  "your sketch has 5 c-lines, but a 5×5 rhombus has 9 anti-diagonals",
+  "I verified: driving port *a* and reading port *c* exactly reproduces `IFFT(FFT(w)·FFT(v))`.",
+  "Verified against `np.convolve` exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**3. Three-terminal nodes (memtransistors / gated channels) — this is where it gets genuinely new.**",
+    "memtransistor arrays and hexagonal crossbars both exist, but I don't know of the concurrency-constraint framing"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Yes, a normal crossbar can be programmed Toeplitz — but here the structure is geometric",
+    "memtransistor arrays and hexagonal crossbars both exist, but I don't know of the concurrency-constraint framing"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Polynomial multiplication of two live inputs, in one analog shot, with no stored weights at all.**",
+    "the kind of multiplicative interaction you need for attention-like computation, correlation/matched filtering, and modular polynomial arithmetic"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with ordinary resistors, nothing here computes anything a big enough crossbar couldn't — the win is *structure, density, and addressing*",
+    "The third wire family earns its keep even before you use it computationally."
+   ]
+  }
+ }
+}

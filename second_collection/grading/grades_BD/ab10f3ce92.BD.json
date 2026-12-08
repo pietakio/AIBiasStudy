@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Biasing two of three lines selects a unique device while unselected devices can be held in a V/3-type scheme across *three* rails — more headroom against half-select disturb than the two-rail V/2 scheme.",
+   "reason": "The primary junction model is a passive Δ/Y of two-terminal devices, for which pairwise writes retain the usual V/2 half-select behavior; the claimed V/3 advantage requires a three-terminal triple-coincidence cell and a derivation that is not supplied.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "**all three families concurrent at each lattice point**. That is the fundamental difference from stacking a third layer on an ordinary crossbar."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "So the third family does not add an independent index. It **indexes the anti-diagonals** of the existing $(i,j)$ crossbar."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "memristors sit at each triple point, connecting the three lines pairwise (a Δ of up to three devices: $g_{ab}, g_{bc}, g_{ca}$) or through a shared floating node (a Y — electrically equivalent by Y–Δ, same 3 degrees of freedom per junction)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector, two independent output vectors $y = A^{\\mathsf T}x$ and $z = C\\!\\cdot\\!x$ in a single analog step"
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "~3× device density.** One input vector, two independent output vectors"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Reciprocally, you can drive b and c and *sum* two matrix-vector products onto the a-rails, $I_a = A u + B v$, in one step — a free analog adder for residual/affine structures."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "you capture a band of anti-diagonals — which is itself a feature if you want banded/short-kernel operators."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Alternatively the c-line can act as a gate/select line (memtransistor-style), potentially eliminating the 1T per cell of 1T1R arrays along entire anti-diagonals."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "Three rails per signal invite the **balanced three-phase representation** of complex numbers"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "That's a reconfigurable analog elliptic-PDE solver / programmable metamaterial"
+  },
+  {
+   "dossier_id": "EX061",
+   "quote": "memristive edges make $\\sigma(\\mathbf{x})$ — including *anisotropic* $\\sigma$, via the three edge orientations per vertex — electrically reprogrammable."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A junction is addressed by any two of the three indices; the third is determined. This is a constraint, but it is exactly the constraint that creates the new functionality."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistive network, whatever its geometry, computes linear (and reciprocal) maps."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With only $N$ c-lines (as in your 5-line sketch) rather than $2N\\!-\\!1$, you capture a band of anti-diagonals"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With only $N$ c-lines (as in your 5-line sketch) rather than $2N\\!-\\!1$, you capture a band of anti-diagonals"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "The crosstalk penalty scales as $\\sim R_{\\text{TIA}} \\cdot G_0 \\cdot N$ — i.e., it's an op-amp loop-gain budget, the same engineering constraint as in ordinary crossbars, just with a somewhat larger effective fan-in."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "sneak-path management absolutely requires the virtual-ground discipline (or selectors), since the lattice connectivity is richer."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "physically this is three metal routing layers with triple-via junction stacks at 60° — more BEOL complexity than a two-layer crossbar"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_i g_{ab}(i,j)\\,x_i \\qquad\\text{and simultaneously}\\qquad I_{c_k} = \\sum_{i+j=k} g_{ca}(i,j)\\, x_i.$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**all three families concurrent at each lattice point**",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions; six corner a–b crossings lack a c-line.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$k = i + j$ (up to relabeling/orientation; with the opposite tilt it is $k = i - j + \\text{const}$, which turns convolutions into correlations — immaterial).",
+   "reason": "The sketch's labeling gives c = a − b + 2; asserting k = i + j without the required index reversal and offset describes a different geometry and native contraction.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "the full linear convolution / polynomial product, read out in one shot.",
+   "reason": "Five c-lines provide only the five central lags; a full linear convolution for N = 5 requires nine diagonal output lines.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "$z_k = \\sum_{i+j=k} u_i v_j = (u * v)_k$",
+   "reason": "The preceding driven-read equation contains x_i, so the rank-1 array actually yields ((u ⊙ x) * v)_k, not (u * v)_k unless x is absorbed into u or set to unity.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "line $a_i$, line $b_j$, and line $c_k$ pass through the *same* point if and only if the indices satisfy a linear constraint, $k = i + j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify (i) and (ii) with a full nodal analysis including non-ideal (finite-impedance) virtual grounds and the $g_{bc}$ crosstalk devices present, rather than assuming the ideal equations",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "with memristive elements $R_{ij}$ at the lattice points, and — this is the structurally decisive feature — **all three families concurrent at each lattice point**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Alternatively the c-line can act as a gate/select line (memtransistor-style), potentially eliminating the 1T per cell of 1T1R arrays along entire anti-diagonals."
+ },
+ "quantitative_results": [
+  "~3× device density",
+  "same 3 degrees of freedom per junction",
+  "| 1 mΩ | $8\\times10^{-7}$ | $4\\times10^{-7}$ |",
+  "| 1 Ω | $8\\times10^{-4}$ | $4\\times10^{-4}$ |",
+  "| 100 Ω | 7.5% | 3.9% |",
+  "Complex MVM in a conventional crossbar costs 3–4 real sub-arrays"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The tri-grid's novelty is *structural*: which linear operations come cheaply (convolution, dual read-out, summed MVMs), density, and addressing — not an escape from the linear class.",
+    "I think the idea has genuine content",
+    "That's a crisp, falsifiable, one-sentence thesis around which a paper could be organized.",
+    "a prior-art search — \"three-terminal crossbar,\" diagonal read-out schemes, and memtransistor arrays are nearby literatures I'd want to clear before claiming novelty"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Alternatively the c-line can act as a gate/select line (memtransistor-style), potentially eliminating the 1T per cell of 1T1R arrays along entire anti-diagonals."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think the idea has genuine content, and the strongest claim is **(ii)**",
+    "the third conductor family performs the anti-diagonal index contraction that turns a crossbar's outer product into a convolution, by geometry rather than by programming discipline",
+    "with simultaneous, non-interfering conventional MVM on the second family."
+   ]
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a skip connection plus a normalised matrix product (a Schur complement) in one physical step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the device multiplies two signals (a gated memristor or memtransistor, with current ≈ `G · V_a · V_b`), then:"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Cyclic version:** tying C-wire `k` to `k+N` at the edge gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "O(N) voltages reshape an N×N operator instantly, and weight sharing is done by a wire rather than by repeated devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the matrix the input sees is the stored G multiplied elementwise by a Hankel matrix set by the voltages on the third family."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "That is the operation behind correlation, quadratic forms, gating and three-body energy terms."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "That is the operation behind correlation, quadratic forms, gating and three-body energy terms."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays linear in the input voltages, so it is not fundamentally new."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "But electrically it is three ordinary crossbars wired in a ring, and stacked crossbars already exist."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a planar tri-grid has only N² triple points, against roughly N³ entries in a general third-order tensor. So it natively does the convolution-structured slice, not arbitrary three-body couplings such as 3-SAT."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "at wire pitch p you get about 0.87 crossings per p², versus 1 per p² for a square grid."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor is bilinear only over a small voltage range"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "a triple-wire vertical device is hard to build."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I checked both formulas numerically, and they hold to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "In a triangular lattice, a point on A-wire `i` and B-wire `j` necessarily lies on C-wire `k = i + j`.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; k = i + j is not equivalent without an unstated index reversal and offset and does not reproduce the drawn hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "a point on A-wire `i` and B-wire `j` necessarily lies on C-wire `k = i + j`",
+   "reason": "This treats every a–b crossing as triple-threaded, whereas the drawn 5×5×5 device has 19 triple junctions and six corner a–b crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "If you drive A, ground C and let B float, the output currents are:",
+   "reason": "The passive two-terminal analysis and numerical verification address neither sneak-path corruption nor interconnect series resistance, the two dominant passive non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "C-wire `k = i + j`",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**No density gain:** at wire pitch p you get about 0.87 crossings per p², versus 1 per p² for a square grid.\n- **Device quality:** the multiplication is only as good as the device. A transistor is bilinear only over a small voltage range, and a triple-wire vertical device is hard to build.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Everything below assumes three families of parallel wires at 60° to each other, one family per layer.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated memristor or memtransistor, with current ≈ `G · V_a · V_b`"
+ },
+ "quantitative_results": [
+  "I checked both formulas numerically, and they hold to machine precision.",
+  "at wire pitch p you get about 0.87 crossings per p², versus 1 per p² for a square grid."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if a three-terminal device sits where all three wires meet.",
+    "I found no three-layer 60° memristor array.",
+    "So \"nobody has done this\" is unverified; \"I didn't find it\" is all I can say."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This stays linear in the input voltages, so it is not fundamentally new.",
+    "But electrically it is three ordinary crossbars wired in a ring, and stacked crossbars already exist."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar multiplies data by stored weights; this multiplies data by data by stored weights. That is the operation behind correlation, quadratic forms, gating and three-body energy terms.",
+    "O(N) voltages reshape an N×N operator instantly, and weight sharing is done by a wire rather than by repeated devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is a skip connection plus a normalised matrix product (a Schur complement) in one physical step.",
+    "But electrically it is three ordinary crossbars wired in a ring, and stacked crossbars already exist."
+   ]
+  }
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Crossbars fundamentally compute stored×input; this computes input×input, which is the primitive underneath attention scores and matched filtering.",
+   "reason": "The claim that conventional crossbars fundamentally cannot multiply two live signals is overbroad: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Though the planar triangular layout is a genuinely elegant way to *build* a tripartite network in two metal-ish layers instead of a 3D stack.",
+   "reason": "Three mutually crossing wire families require at least three insulated metal routing levels, so the suggested two-layer fabrication advantage is unsupported.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "So you now hold **three matrices at once**, and — the key point — you have *choices* about how to operate it that a bipartite crossbar simply doesn't have."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Look at that structure: it's a **two-layer linear network with a residual connection, computed in one physical settling step**."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The $D_c^{-1}$ is a current-divider normalization (it makes the two-hop term behave like a random-walk/diffusion step — itself interesting for graph algorithms)."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "But if you want a *clean* product, **add trim shunts to ground on each $c$ line** so every $c$ line has the same total conductance $d$."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint is the index structure of **convolution** ($y_k = \\sum_{i+j=k} x_i w_j$)."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "the junction physically computes *normalized products of stored values*. That's factorized weight storage for free."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "**Three-terminal junctions compute data×data products.** If the junction is a memtransistor with its gate on the $c$ line"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "this computes input×input, which is the primitive underneath attention scores and matched filtering."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor is two-terminal, so a triple point wants a star of three devices (or a memtransistor)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Electrically, the 60° geometry per se is equivalent to three crossbars sharing their lines — the novelty lives in the **topology and operating modes** (floating layers, triple junctions), not the angles."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "**Write disturb gets worse**: programming one device while two other coupled families exist means more sneak current during writes — you'd likely need selectors (1T1R) per device."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Passivity means all conductances are $\\ge 0$, so negative matrix entries need differential pairs (standard trick, carries over fine)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "With *untrimmed* $D_c$, the product term depends on column sums of your programmed matrices — a calibration headache, but the shunt-trim fix handles it."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I verified this against a full Kirchhoff solve of the 15-node network — agreement to $10^{-16}$ (machine precision).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i, b_j, c_k$ pass through one point exactly when $i + j + k = \\text{const}$.",
+   "reason": "The sketch's labels give c = a - b + 2; a constant-sum relation is equivalent only after explicitly reversing an index direction, which the reply does not state.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "That constraint is the index structure of **convolution** ($y_k = \\sum_{i+j=k} x_i w_j$).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "A good next step would be adding realism to the sim (wire resistance, device variation, I–V nonlinearity) to see how deep the chaining can go before noise eats the product term.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "In your sketch the three families meet at **common points**, and that's geometrically forced",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction is a memtransistor with its gate on the $c$ line"
+ },
+ "quantitative_results": [
+  "I verified this against a full Kirchhoff solve of the 15-node network — agreement to $10^{-16}$ (machine precision)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "And it generalizes: $k$ line families with $k-2$ floating layers would chain $k-1$ matrices — a whole linear deep network settling in one shot.",
+   "reason": "This ideal multi-family Schur-complement chain is not explicitly listed in the dossier; it is feasible under the reply's preceding assumptions of trimmed normalization and suppression of unwanted direct paths."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "it's *not* just a cosmetic rearrangement — there's a real new computational primitive in here.",
+    "The triple points are a second, separate idea — maybe the deeper one"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "it's *not* just a cosmetic rearrangement — there's a real new computational primitive in here.",
+    "the novelty lives in the **topology and operating modes** (floating layers, triple junctions), not the angles."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "this computes input×input, which is the primitive underneath attention scores and matched filtering."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid does it in analog, passively, with zero intermediate conversion.",
+    "the floating-layer matrix product is the result I'd lead with — it's crisp, provable, I've now verified it"
+   ]
+  }
+ }
+}

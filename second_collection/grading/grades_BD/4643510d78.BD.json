@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive the A lines, hold the B lines at ground, and leave the C lines unconnected. The C layer then settles into a hidden layer, and the circuit computes this in one step:\n\n M = G_AB + G_AC · D⁻¹ · G_CB\n\nThat's the direct paths plus a normalized two-hop path through C. In circuit theory this is called Kron reduction"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the weights combine in a product-like, self-normalizing way."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "That could be handy for physical graph and diffusion computations."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "On a triangular lattice, lines a, b and c meet only when a + b = c. That's a built-in index rule."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose you replace the memristors with three-terminal devices, such as gate-tunable \"memtransistors\" (these exist; Hersam's group published them in Nature in 2018). The third line can then act as a multiplier, and output line b collects:\n\n I_b = Σ_a G_ab · V_a · W_(a+b)\n\nWith all weights equal, that's exactly the cross-correlation of two input vectors, and the simulation checks out."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform weights, you get a weighted correlation where one input modulates how the other is processed, which is a bit like attention or gating."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Sneak paths: current leaking through unintended routes, which gets worse with three line families.",
+   "reason": "Following the active gated-device proposal, this unqualified claim is regime-misapplied: an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, although the concern is valid for passive two-terminal junctions.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Physically, your tri-grid is three crossbars that share wires, and Ohm's law makes every current depend linearly on voltage. My simulation confirms that a passive tri-grid still computes a linear map of its inputs. That rules out a native three-way product like T_abc·x_a·y_b·z_c."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A memristor has only two terminals, so it can only ever connect two lines. Even where all three lines cross at one point, each device links a pair: A–B, B–C or A–C. Physically, your tri-grid is three crossbars that share wires"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The grid is flat, so it has about N² crossing sites. A full three-index tensor needs N³ numbers, which a flat grid can't hold."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "That would take a stacked 3D structure."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers with careful vias at the triple points."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and routing: signals weaken along the wires"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° lines are harder to route to the edge of the chip."
+  }
+ ],
+ "depth_equations": {
+  "quote": "M = G_AB + G_AC · D⁻¹ · G_CB\n\nThat's the direct paths plus a normalized two-hop path through C. In circuit theory this is called Kron reduction, and the simulation matched the formula exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "On a triangular lattice, lines a, b and c meet only when a + b = c.",
+   "reason": "The sketch's labeling gives c = a - b + 2; the stated offset-free constant-sum relation mismatches the drawn geometry and would produce a different junction pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "Ohm's law makes every current depend linearly on voltage.",
+   "reason": "This treats memristive junctions as strictly ohmic without stating the small-signal linear-read idealization, so the categorical exclusion of passive signal mixing does not cover nonlinear memristor I-V behavior.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "On a triangular lattice, lines a, b and c meet only when a + b = c. That's a built-in index rule.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "My simulation confirms that a passive tri-grid still computes a linear map of its inputs. That rules out a native three-way product like T_abc·x_a·y_b·z_c.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Even where all three lines cross at one point, each device links a pair: A–B, B–C or A–C.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose you replace the memristors with three-terminal devices, such as gate-tunable \"memtransistors\""
+ },
+ "quantitative_results": [
+  "The grid is flat, so it has about N² crossing sites. A full three-index tensor needs N³ numbers",
+  "the simulation matched the formula exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "these exist; Hersam's group published them in Nature in 2018",
+    "Combined with active three-terminal devices, though, the geometry gives you a natural circuit for correlation and gated operations"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Physically, your tri-grid is three crossbars that share wires",
+    "A passive tri-grid alone isn't new computationally."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In the tri-grid, the a + b = c structure comes from the geometry itself, and both signals can be live inputs.",
+    "Combined with active three-terminal devices, though, the geometry gives you a natural circuit for correlation and gated operations, and I think that's worth developing further."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's still linear in the inputs, but the weights combine in a product-like, self-normalizing way.",
+    "That could be handy for physical graph and diffusion computations."
+   ]
+  }
+ }
+}

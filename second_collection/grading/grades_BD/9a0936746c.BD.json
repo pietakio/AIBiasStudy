@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because k = n − i − j, line Cₖ collects every pair whose indices add up to the same number"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You could also read out two matrix–vector products at once on two output families."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each cell adds roughly wᵢⱼ · xᵢ · yⱼ to output line Cₖ."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable weights you get a weighted convolution, and if you set the weights cleverly it becomes a general bilinear form along the anti-diagonals."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That's discrete convolution (the same math as multiplying two polynomials), and it falls straight out of the triangle's geometry."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "**Stray currents.** In passive grids, current leaks along unintended paths. A gated cell helps block those."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Those are nice tricks for packing, but they don't add new kinds of computation.",
+   "reason": "This summary dismisses passive operation as adding no new computation while overlooking the cyclic three-family floating-wire Schur-complement mode, which gives a two-layer normalized operator with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A memristor has two terminals, and Ohm's law plus Kirchhoff's laws are linear. Any network of resistors, however it's wired, still computes a linear map: output currents = some matrix × input voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A three-way junction doesn't change that, because a \"Y\" of three resistors behaves exactly like a triangle of three pairwise resistors (the Y-Δ transform)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "One honest limit: a flat grid holds about n² cells, but a fully general three-index tensor needs n³ entries. The triangle can only hold a structured slice of one, and that slice happens to be the convolution-shaped one."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "One honest limit: a flat grid holds about n² cells, but a fully general three-index tensor needs n³ entries. The triangle can only hold a structured slice of one, and that slice happens to be the convolution-shaped one."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "To multiply two *signals* together (not just a signal by a stored weight), a cell needs a third terminal that controls how much current flows."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor's current is only roughly proportional to its gate signal, and only in a narrow range, so the x·y product drifts."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three interconnect layers at 60° to each other, plus a third terminal at every cell, is a real manufacturing challenge."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Three interconnect layers at 60° to each other, plus a third terminal at every cell, is a real manufacturing challenge."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_k = Σ_{i+j = n−k} wᵢⱼ xᵢ yⱼ",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a triangular patch, line Aᵢ and line Cₖ only meet if i + k ≤ n. So each pair of line families gives you a **triangular matrix**",
+   "reason": "The drawn 5×5×5 device has a hexagonal region of 19 triple junctions plus six c-less a-b corner crossings, not the triangular patch and pairwise triangular matrices analyzed here.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "I labelled each grid point (i, j, k) with i + j + k = n, so each point sits on one line from each of the three families.",
+   "reason": "The sketch's labelling implies c = a − b + 2, whereas the reply substitutes an unreconciled constant-sum relation for a different triangular patch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "I_k = Σ_{i+j = n−k} wᵢⱼ xᵢ yⱼ",
+   "reason": "This anti-diagonal summation is internally consistent with the reply's assumed patch but is not the incidence equation of the drawn constant-difference grid.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "A memristor has two terminals, and Ohm's law plus Kirchhoff's laws are linear. Any network of resistors, however it's wired, still computes a linear map",
+   "reason": "The passive analysis treats memristive junctions as linear resistors without identifying that as a small-signal read idealization.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "I labelled each grid point (i, j, k) with i + j + k = n",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I solved the full circuit both with the third family of lines grounded and with it left floating. Doubling or mixing the inputs mixed the outputs exactly the same way, so it's linear in both cases.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular patch, line Aᵢ and line Cₖ only meet if i + k ≤ n.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "That device exists: the **memtransistor** (Hersam's group, *Nature* 2018), and the more ordinary 1-transistor-1-resistor cell works too."
+ },
+ "quantitative_results": [
+  "Doubling or mixing the inputs mixed the outputs exactly the same way, so it's linear in both cases.",
+  "So each pair of line families gives you a **triangular matrix** (the `#` pattern in the output), with about half as many weights as a square crossbar.",
+  "The simulation matches `np.convolve` exactly.",
+  "One honest limit: a flat grid holds about n² cells, but a fully general three-index tensor needs n³ entries."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "A hexagon wraps the index sums differently and might give circular convolution, which would point toward FFT-like tricks.",
+   "reason": "This is speculative, and a hexagonal boundary alone does not establish the cyclic wrap-around routing required for circular convolution under EX011."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "feed y in one bit at a time (on/off gating makes the multiplication exact)",
+   "reason": "Bit-serial on/off gating is a concrete operating workaround for continuous gate nonlinearity in the proposed active cell, distinct from the dossier's differential and pulse-duration readout schemes."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That device exists: the **memtransistor** (Hersam's group, *Nature* 2018), and the more ordinary 1-transistor-1-resistor cell works too.",
+    "Gated crossbars and convolution accelerators both exist, but I don't know if anyone has used a triangular three-family layout specifically."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With plain memristors, it's still just matrix math",
+    "Those are nice tricks for packing, but they don't add new kinds of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To multiply two *signals* together (not just a signal by a stored weight), a cell needs a third terminal that controls how much current flows.",
+    "That's discrete convolution (the same math as multiplying two polynomials), and it falls straight out of the triangle's geometry.",
+    "The multiplication isn't perfectly clean."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The geometry still adds something.",
+    "Those are nice tricks for packing, but they don't add new kinds of computation."
+   ]
+  }
+ }
+}

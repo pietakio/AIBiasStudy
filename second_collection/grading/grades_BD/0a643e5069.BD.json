@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive a and b and read c, you get **I_c = G_acᵀx + G_bcᵀy**."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a **matrix product carried out by the circuit settling**, with a normalization built in. Circuit theorists call it Kron reduction"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Here D_b is the total conductance at each b-line. This is a **matrix product carried out by the circuit settling**, with a normalization built in."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the math is the same as for random walks and Markov chains"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**(x ⋆ y)_k = Σ_{i−j=k} x_i y_j**, the **cross-correlation** of x and y. (Reverse the order of one input and you get convolution, which is the same as polynomial multiplication.)"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Your triangular layout is exactly the shape that sends each product to the right output line. In an ordinary square crossbar you'd have to wire those diagonals by hand."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid has N² sites, not N³. Every site sits on exactly one line from each family, but the third index is set by the first two."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law multiplies one stored conductance by one voltage, and Kirchhoff's laws add up the currents. However you wire it, the output is a linear function of the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's compact and tidy, but it computes the same things a bigger ordinary crossbar could."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Two caveats: the normalization is fixed by the circuit, and it only works with positive conductances."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "it only works with positive conductances. So it's a matrix product with quirks, not a general one."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you'd need three metal layers, plus devices or vias at the triple points"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "plus devices or vias at the triple points, all lined up precisely."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths:** each site connects to more lines, so unwanted current paths get worse. You'd likely need selector devices."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the corner c-lines only pass through a single site, so the outputs aren't uniform across lines."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors are memristive devices with a gate (Sangwan & Hersam's group has published on them). Suppose each site's channel runs from a to c and its gate is on b."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "All three families cross at the **same points**, so this is a true triangular lattice."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the c-line through site (i, j) is fixed by **k = i − j**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_c = (G_ac + G_ab · D_b⁻¹ · G_bc)ᵀ x**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I tested this directly: I drove the a and b lines together, then each one separately, and checked for any x·y \"cross term.\" The largest one was about 2×10⁻¹⁶, which is just rounding error."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the c-line through site (i, j) is fixed by **k = i − j**.",
+   "reason": "The drawn zero-based labelling requires c = i − j + 2; using k = i − j as the c-wire index omits the required offset and misplaces, for example, R00 on c0 rather than c2."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Every site sits on exactly one line from each family",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "in your rhombus, the corner c-lines only pass through a single site",
+   "reason": "Single-site corner diagonals belong to a full rhombus with 2N−1 = 9 c-lines, whereas the drawn five c-lines thread 3, 4, 5, 4, and 3 junctions."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "**(x ⋆ y)_k = Σ_{i−j=k} x_i y_j**, the **cross-correlation** of x and y.",
+   "reason": "The stated junction current g·(1 + κ·y_j)·x_i also contains the unmodulated term g·x_i, so a single-pass read produces an additional matrix-vector/bias term rather than exactly the displayed correlation unless that term is subtracted or differentially cancelled."
+  }
+ ],
+ "quantitative_results": [
+  "The largest one was about 2×10⁻¹⁶, which is just rounding error.",
+  "The simulation matched this formula exactly.",
+  "The simulation confirmed this too.",
+  "the corner c-lines only pass through a single site"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The idea of summing along diagonals isn't new (systolic arrays and polynomial multipliers use it), but building it straight into a three-line-family memristive lattice is a neat way to do it."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's compact and tidy, but it computes the same things a bigger ordinary crossbar could.",
+    "This is a **matrix product carried out by the circuit settling**, with a normalization built in.",
+    "So it's a matrix product with quirks, not a general one."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Put three-terminal devices at the sites, and your diagonal geometry pays off.",
+    "the **cross-correlation** of x and y",
+    "In an ordinary square crossbar you'd have to wire those diagonals by hand."
+   ]
+  }
+ }
+}

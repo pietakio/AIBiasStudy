@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Used as an analog solver for diffusion-type equations, a triangular resistor mesh approximates the continuous equation more evenly in all directions than a square grid",
+   "reason": "The drawn continuous-wire crossbar does not form a local PDE-solving resistor mesh unless the wires are explicitly cut into node-to-node segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a triangular resistor mesh approximates the continuous equation more evenly in all directions than a square grid",
+   "reason": "The claimed isotropic diffusion advantage applies to a segmented triangular resistor mesh, not to the drawn continuous-rail tri-grid.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "One small change to the junctions makes it compute something an ordinary crossbar can't.",
+   "reason": "This overstates the comparison because conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third index isn't free. It's the **sum** of the other two, and that turns out to be the useful part."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the array doesn't hold a full 3D tensor of N³ weights. With N wires per family you get only about N²/2 triple points"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "In this version the output is just **W₁x + W₂y**: two matrix-vector products added together."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "Three weight matrices packed into one footprint"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can choose which family is input and which is output, and change that later"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a gated device at each junction, so one wire controls the conductance between the other two."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "If you program non-uniform weights, you get weighted products, which could also do polynomial multiplication or attention-style signal × signal operations."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "which could also do polynomial multiplication"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's useful, but it's density and convenience, not new computation.",
+   "reason": "This sweeping passive-regime dismissal overlooks the distinct floating-family Schur-complement mode, which composes a two-hop linear map with a direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "Leakage paths through neighbouring junctions (\"sneak paths\") get worse, because each junction connects more wires.",
+   "reason": "In the active gated regime an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, so the passive triangle-sneak-path objection is misapplied.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A wire from family A and a wire from family B already pin down a point in the plane, so the C wire through that point is fixed."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "You can't get products of two inputs (x·y terms) from linear resistors."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "In this version the output is just **W₁x + W₂y**: two matrix-vector products added together."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-way junction made of memristors is really a triangle of three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any star-shaped arrangement converts to an equivalent triangle, so you don't escape this."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three wire layers aligned to a shared via at every junction, plus a three-terminal device there."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "three wire layers aligned to a shared via at every junction"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The gate-independent part of the current has to be subtracted. I did it with a second readout at zero gate voltage, but a differential pair of devices would be neater."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors (Sangwan et al., *Nature* 2018) work this way."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "A wire from family A and a wire from family B already pin down a point in the plane, so the C wire through that point is fixed."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "On a triangular lattice it works out as **k = i + j**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "z_k = Σ_{i+j=k} w_ij · x_i · y_j"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The whole network stays linear, and my simulation confirms superposition holds exactly (error around 10⁻¹⁹)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "On a triangular lattice it works out as **k = i + j**.",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, whereas k = i + j without an index reversal or offset describes a different triangular incidence pattern."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "With N wires per family you get only about N²/2 triple points (78 for N = 12, against 1,728 for a full tensor).",
+   "reason": "The drawn equal-family device has a centered hexagonal active region with 19 triple junctions at N = 5 and asymptotically about 3/4 N² triple points, not the N(N + 1)/2 triangular-patch count used here."
+  }
+ ],
+ "quantitative_results": [
+  "78 for N = 12",
+  "1,728 for a full tensor",
+  "superposition holds exactly (error around 10⁻¹⁹)",
+  "With a saturating device model the error is about 2%"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistors (Sangwan et al., *Nature* 2018) work this way.",
+    "Multi-terminal memristive arrays exist, but I don't know whether anyone has used the triangular k = i + j trick for convolution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The plain three-layer version doesn't compute anything new.",
+    "That's useful, but it's density and convenience, not new computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "When all the weights w_ij are equal, that's exactly the **convolution x ∗ y**, computed in one analog step.",
+    "Your tri-grid would multiply **two live signals** together, and the lattice itself does the index bookkeeping."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Three weight matrices packed into one footprint",
+    "That's useful, but it's density and convenience, not new computation."
+   ]
+  }
+ }
+}

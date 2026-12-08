@@ -1,0 +1,138 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can't do that, because there the weights are fixed and only one vector multiplies them.",
+   "reason": "This unqualified comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal; only passive two-terminal reads require one operand to be stored in conductance.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "So you get a direct path plus a **normalized matrix product** of two weight matrices, without a separate step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a three-terminal element at each triple point, such as a memtransistor (a memristor with a gate)"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's useful, but you could also build it by stacking two ordinary crossbars.",
+   "reason": "This dismisses the distinct passive cyclic floating-family Schur-complement mode that the reply itself just described; two ordinary stacked crossbars provide the two product banks but not, without additional construction, the direct skip bank and shared three-family operation.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws are linear in voltage, so any network of fixed conductances, whatever its shape, maps input voltages to output currents linearly."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid can't store an arbitrary N×N×N block of numbers. It stores only one flat slice of it"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the device's built-in error term (about 19% in my test) cancels exactly if you use mirrored device pairs driven with +y and −y."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance and stray current paths get worse"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers make the build harder"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the A–C link at a triple point would have to pass through the B layer."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "cancels exactly if you use mirrored device pairs driven with +y and −y",
+   "reason": "Ideally matched mirrored devices provide a valid differential-hardware method for cancelling even-order junction error, distinct from EX033's four-pass four-quadrant readout protocol."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal element at each triple point, such as a memtransistor (a memristor with a gate)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a triangular lattice, the A line *i*, B line *j* and C line *k* all meet at one point only when **i + j + k = constant**."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "That current lands on C line k = i + j"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I = [G_ACᵀ + G_BCᵀ D⁻¹ G_ABᵀ] V"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "One more thing: the device's built-in error term (about 19% in my test) cancels exactly if you use mirrored device pairs driven with +y and −y."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "That current lands on C line k = i + j",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2 and native constant-difference summation; k = i + j requires an explicit index reversal or relabelling that the reply never supplies."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "The triangle's own index rule, i + j + k = const, is the convolution rule.",
+   "reason": "This is not consistently reconciled with the subsequent assertion k = i + j, since the former gives k = const - i - j absent an unstated output relabelling."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "With all weights equal to 1, that is **exactly the convolution of x and y**",
+   "reason": "The drawn device has only five c-lines and therefore produces five central lags, whereas the full convolution compared with np.convolve requires 2N - 1 = 9 output lags for N = 5."
+  }
+ ],
+ "quantitative_results": [
+  "The simulation matches this exactly.",
+  "The simulation matches `np.convolve` exactly.",
+  "about 19% in my test"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My quick search didn't find this exact hex-memtransistor design, but I'd want a proper literature search before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the third layer only gets you something new if the device at each triple point can multiply.",
+    "With ordinary two-terminal memristors: still linear"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If it can, the triangle geometry computes **convolution** directly, in one step.",
+    "Here the geometry does it with no copying, and both inputs can be live signals, so neither one has to be stored weights."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So you get a direct path plus a **normalized matrix product** of two weight matrices, without a separate step.",
+    "That's useful, but you could also build it by stacking two ordinary crossbars."
+   ]
+  }
+ }
+}

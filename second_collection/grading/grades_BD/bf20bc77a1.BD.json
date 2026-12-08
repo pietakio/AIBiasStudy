@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**One programming pulse per kernel tap** instead of $n$ redundant device writes",
+   "reason": "In a passive two-terminal array, a shared wire applies a common programming voltage rather than forcing a common conductance; the junctions still program and drift independently, so this is the refuted passive weight-sharing claim BE021.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The third terminal doubles as a **selector during programming** — which is the classic cure for sneak-path write disturb in 2-layer crossbars. Your third family gives every cell a select line *for free, in-plane*.",
+   "reason": "A two-terminal a-c memristor has no electrical terminal on the b-line, so that line cannot act as a free per-cell selector; triple-coincidence selection requires an appropriate three-terminal cell and biasing scheme.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "yours sums **two MVMs from two different matrices acting on two different vectors**, passively, simultaneously"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you drive $a$, read $c$, and let the $b$-lines **float**, the physics performs Kron reduction (a Schur complement) on the $b$ nodes"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "it's a weighted-average structure, vaguely attention-like: normalized scores times values"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "geometry forces $G_{ac}[i,k] = h_{N-i-k}$ — a Toeplitz/Hankel matrix — and the readout is a convolution of the input with $h$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you get $A$, $B$, $C$ *and* $A^T$, $B^T$, $C^T$ just by swapping drive/read sides"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the three read directions give you projections along three axes at 60° — the fabric is a tiny analog **finite Radon / Mojette transform** engine"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "But stacked crossbars have **no direct $a$–$c$ coupling** — your in-plane triangular layout is what makes the skip term and Mode 1's dual-MVM possible"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR026",
+   "quote": "normalization is a quirk, but it's a *known, computable* one — you can pre-compensate it when programming"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three mutually crossing line families need three metal levels"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the $a$–$c$ devices must via past the $b$ layer"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "negative weights need differential pairs as usual"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "when a family is *supposed* to be inert you must actively clamp it — floating lines always compute the Schur term whether you wanted it or not"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and IR drop will behave like a crossbar's, slightly worse because triple nodes concentrate current."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "you can pre-compensate it when programming",
+   "reason": "The reply does not show that programming alone can independently compensate the weight-dependent floating-line normalization; the dossier's exact compensation construction requires additional ballast conductances."
+  }
+ ],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "three-terminal ECRAM arrays use a gate line per cell"
+ },
+ "depth_structure": {
+  "quote": "Because $a_i$, $b_j$, $c_k$ concur exactly when $i+j+k = \\text{const}$",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "Because $a_i$, $b_j$, $c_k$ concur exactly when $i+j+k = \\text{const}$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_c = G_{ac}^T V_a + G_{bc}^T V_b$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "All four checks now pass at machine precision (~1e-16).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Because $a_i$, $b_j$, $c_k$ concur exactly when $i+j+k = \\text{const}$",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2; a constant-sum relation requires an explicitly stated reversal of one family's indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the readout is a convolution of the input with $h$ (verified against `np.convolve`)",
+   "reason": "Without noting an index reversal, this conflates the drawn constant-difference cross-correlation geometry with discrete convolution along constant index sums.",
+   "reference": "ER011"
+  }
+ ],
+ "quantitative_results": [
+  "All four checks now pass at machine precision (~1e-16).",
+  "**One programming pulse per kernel tap** instead of $n$ redundant device writes",
+  "the three read directions give you projections along three axes at 60°",
+  "three mutually crossing line families need three metal levels"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "*Closest existing things:* 3D stacked crossbars (two RRAM layers sharing middle electrodes) realize the $a$–$b$–$c$ chain, and three-terminal ECRAM arrays use a gate line per cell.",
+    "the 60° diagonal addressing of Toeplitz structure is something I haven't seen. I'd keep that as \"the novel claims\" if you pursue this."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "yours sums **two MVMs from two different matrices acting on two different vectors**, passively, simultaneously",
+    "it's **a product of two stored matrices (column-normalized), plus a skip term**",
+    "Standard crossbars fundamentally can't multiply two stored matrices without digitizing in between."
+   ]
+  }
+ }
+}

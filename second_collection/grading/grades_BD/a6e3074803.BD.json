@@ -1,0 +1,163 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "this is still one linear map from V_A to I_C. A single crossbar programmed with that effective matrix does the same job, because any network of linear resistors collapses this way."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: they get worse. The network now contains triangles, so the shortest sneak path is two devices instead of three."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication: the A-to-C devices have to skip the middle layer. If you only build A–B and B–C devices, you have a stacked crossbar and the third direction adds nothing electrically."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So there are only n² cells, not a full n×n×n tensor, and they sit exactly on the \"i + j = k\" pattern."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angles are not essential to this. A square crossbar with diagonal wires as the third family has the same structure."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The catch is the device. It needs a clean multiplying regime over a useful voltage range, and real transistors only approximate that near the linear region."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "Every A wire crosses every B wire and every C wire once (given long enough wires), so you get three conductance matrices: G_AB, G_BC and G_AC. Electrically this is a tripartite resistor network instead of a bipartite one."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It is a two-stage product through a normalised hidden layer, plus a direct A-to-C skip path, in one passive step with no amplifiers between stages."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "With few B wires, the B path is a low-rank factor that costs 2nr devices instead of n²."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Pairwise crossings: the third family is shifted half a pitch, so only two wires ever cross at a point (the crossings form a kagome pattern)."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "Density: you get about 4/3 as many devices for the same number of wires (3n² against 2.25n² for 3n wires)."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the C wire through the crossing of A wire i and B wire j is always k = i + j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose each cell is a gated device, such as a memtransistor or floating-gate cell, whose current is roughly weight × V_gate × V_drain. Then each C wire collects:\n\n`I_k = Σ over i+j=k of w_ij · a_i · b_j`\n\nWith equal weights this is the discrete convolution of the two input vectors (equivalently, polynomial multiplication)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With equal weights this is the discrete convolution of the two input vectors (equivalently, polynomial multiplication)."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip one family's orientation and you get cross-correlation instead."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Weight sharing from geometry: the convolution structure comes from the wiring, so it does not have to be programmed in."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A square crossbar with diagonal wires as the third family has the same structure."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Three families of lines at 0°, 60° and 120° can be laid out in two ways, and they give different machines:"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the C wire through the crossing of A wire i and B wire j is always k = i + j."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "`I_C = (G_AC^T + G_BC^T · D^-1 · G_AB^T) · V_A`\n\nHere D is the diagonal matrix of total conductance on each B wire. I checked this against a brute-force Kirchhoff solve and it agrees to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Sneak paths: they get worse. The network now contains triangles, so the shortest sneak path is two devices instead of three.\n- **Fabrication:** the A-to-C devices have to skip the middle layer. If you only build A–B and B–C devices, you have a stacked crossbar and the third direction adds nothing electrically."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Triple points: all three wires pass through each lattice point.",
+   "reason": "This assumes a full array of triple points and omits the drawn device's bounded hexagonal region of 19 triple junctions and six a–b corner crossings without a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the C wire through the crossing of A wire i and B wire j is always k = i + j.",
+   "reason": "The sketch's labelling gives c = a − b + 2, whereas k = i + j describes a different incidence relation and native index summation."
+  }
+ ],
+ "quantitative_results": [
+  "I checked this against a brute-force Kirchhoff solve and it agrees to machine precision.",
+  "With few B wires, the B path is a low-rank factor that costs 2nr devices instead of n².",
+  "you get about 4/3 as many devices for the same number of wires (3n² against 2.25n² for 3n wires).",
+  "the shortest sneak path is two devices instead of three.",
+  "So there are only n² cells, not a full n×n×n tensor"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Bilinear, not linear: both operands are live analog signals, where a crossbar multiplies a signal by a stored matrix.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal."
+  },
+  {
+   "reference": "BE054",
+   "quote": "The triangular version is the one where all three families are equivalent, so any two can be inputs and the third the output.",
+   "reason": "For the proposed insulated-gate memtransistor or floating-gate junctions, terminal asymmetry prevents arbitrary rotation of input and current-readout roles; this requires a hypothetical three-way symmetric multiplier."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each cell is a gated device, such as a memtransistor or floating-gate cell, whose current is roughly weight × V_gate × V_drain."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices where all three wires meet, the triangular geometry natively computes convolutions, and that is the part I think is new.",
+    "What does exist is close: 1T1R and synaptic-transistor arrays already have three line families, but two run parallel and the third is used for selection or held fixed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a third layer does not compute anything a two-layer crossbar can't.",
+    "What is different: the structure of the map. It is a two-stage product through a normalised hidden layer, plus a direct A-to-C skip path, in one passive step with no amplifiers between stages.",
+    "Density: you get about 4/3 as many devices for the same number of wires (3n² against 2.25n² for 3n wires)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With equal weights this is the discrete convolution of the two input vectors (equivalently, polynomial multiplication).",
+    "This is a different primitive from the crossbar in two ways:",
+    "The catch is the device. It needs a clean multiplying regime over a useful voltage range, and real transistors only approximate that near the linear region."
+   ]
+  }
+ }
+}

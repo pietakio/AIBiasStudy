@@ -1,0 +1,176 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "you get a restricted bilinear map with N² weights, not a general one, which would need about 2N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "on a hexagonal chip only 3/4 of the wire pairs cross on-chip, so each matrix is missing its corners."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering an N × N block of nodes needs 2N − 1 output wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear: it is a resistor network, so outputs are a linear function of inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving A and B and sensing C matched an N × 2N crossbar to machine precision in my simulation."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "these should be worse than in a crossbar, since the shortest stray path goes through two devices instead of three."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gated devices multiply cleanly only over a limited voltage range and have threshold offsets"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Real gated devices multiply cleanly only over a limited voltage range and have threshold offsets"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "An A–C device also has to get past the B layer, which is easier in the shifted layout."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° wiring is awkward for standard lithography."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The node where wire i of one family crosses wire j of another always lies on wire i + j of the third."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "every wire crosses every wire of the other two families once, so you get three conductance matrices (A–B, B–C, A–C) sharing 3N wires."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "covering an N × N block of nodes needs 2N − 1 output wires."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving A and B and sensing C matched an N × 2N crossbar to machine precision in my simulation."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if you drive A, sense C and leave B floating, the array computes `I_C = (G_CA + G_CB · D_B⁻¹ · G_BA) · x`, where D_B is the total conductance on each B wire. That is a two-stage network with a skip connection in one tile"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Every B wire reaches the chip edge, though, so you could attach nonlinear elements there and get a real hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose each node holds a gated device (a memtransistor, say) with its channel input on one wire, gate on the second and output on the third. Each device multiplies its two inputs, and the i + j rule routes the product onto output wire k = i + j"
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "the shifted layout fits about 2.6 times as many devices per area as a square crossbar (1.54 F² versus 4 F² per device at the same wire pitch)."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Shifted by half a pitch (kagome lattice): wires only cross in pairs, giving three separate device sites per cell."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "flipping the index order of one family should give correlation instead (not simulated)."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Registered (triangular lattice): all three wires pass through every node."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The node where wire i of one family crosses wire j of another always lies on wire i + j of the third."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "if you drive A, sense C and leave B floating, the array computes `I_C = (G_CA + G_CB · D_B⁻¹ · G_BA) · x`, where D_B is the total conductance on each B wire. That is a two-stage network with a skip connection in one tile, which the simulation confirmed."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "the simulations assume ideal multipliers and resistors. Real gated devices multiply cleanly only over a limited voltage range and have threshold offsets, and I did not model wire resistance or device variation."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Registered (triangular lattice): all three wires pass through every node.",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, with six corner a–b crossings lacking a c-wire, rather than three-wire concurrency at every crossing."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The node where wire i of one family crosses wire j of another always lies on wire i + j of the third.",
+   "reason": "The sketch's labelling requires c = a − b + 2 or an explicitly equivalent reversed-index affine relation; bare k = i + j without an offset describes a different finite geometry."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "covering an N × N block of nodes needs 2N − 1 output wires.",
+   "reason": "The full-convolution model uses 2N − 1 third-family wires, whereas the drawn device has five c-wires and therefore produces only the five central lags over its 19-node hexagonal region."
+  }
+ ],
+ "quantitative_results": [
+  "wires only cross in pairs, giving three separate device sites per cell.",
+  "Driving A and B and sensing C matched an N × 2N crossbar to machine precision in my simulation.",
+  "the shifted layout fits about 2.6 times as many devices per area as a square crossbar (1.54 F² versus 4 F² per device at the same wire pitch).",
+  "on a hexagonal chip only 3/4 of the wire pairs cross on-chip",
+  "the shortest stray path goes through two devices instead of three.",
+  "My simulation matched `numpy.convolve` to machine precision, with the output wire for each node found from the geometry rather than assumed.",
+  "you get a restricted bilinear map with N² weights, not a general one, which would need about 2N³.",
+  "covering an N × N block of nodes needs 2N − 1 output wires.",
+  "arrays of up to 2048 devices"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "with ordinary two-terminal memristors, the tri-grid computes nothing a standard crossbar can't, though it packs more into one tile.",
+   "reason": "The blanket passive dismissal overlooks the distinct cyclic floating-family Schur-complement mode with a direct skip path, which the reply itself subsequently derives."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node holds a gated device (a memtransistor, say) with its channel input on one wire, gate on the second and output on the third."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "two quick searches found no 60° three-family layout, which is weak evidence of novelty.",
+    "So multiplication at the device is not new; the convolution routing would be the new part."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid computes nothing a standard crossbar can't, though it packs more into one tile."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the array then computes a weighted convolution of two input vectors in one step."
+   ]
+  }
+ }
+}

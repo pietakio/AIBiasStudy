@@ -1,0 +1,203 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Both arguments arrive at signal speed, whereas a crossbar's matrix changes only at write speed.",
+   "reason": "The comparison is unqualified: passive two-terminal crossbars store one operand in conductance, but conventional 1T1R and three-terminal memtransistor crossbars can also combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third wire family runs along the diagonals of the ordinary crossbar matrix."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The skip term exists only because A and C cross, which they never do in a stacked 90° crossbar."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving A gives two independent matrix-vector products on B and C."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a two-layer linear network with a skip connection."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "If B has fewer wires, it is a \"direct plus low-rank\" matrix."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Two families floating: The array passively solves a diagonally dominant linear system."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is the discrete convolution of two analog vectors, with all lags in parallel."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "A convolution kernel is therefore supplied as N live voltages instead of N² programmed copies."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "This is the discrete convolution of two analog vectors, with all lags in parallel."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Reversing the numbering of one family gives cross-correlation, hence matched filtering or autocorrelation."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the numbering of one family gives cross-correlation"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifted half a pitch | Pairwise only (kagome pattern) | Two-terminal memristor | Three coupled matrices"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "3N wires in a plane give only O(N²) crossings, so a tri-grid cannot hold a general N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving A gives two independent matrix-vector products on B and C. This is the same as a wider crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With linear devices this is still linear algebra that a larger crossbar could emulate."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "It is also bounded: all entries are nonnegative"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "there is no gain (floating voltages stay within the driven range)"
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "The limits are that it is one-dimensional"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the output family needs 2N − 1 wires"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real cells need differential drive to cancel offset and quadratic terms."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "real cells need differential drive to cancel offset and quadratic terms."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "A triangle gives a sneak path through two devices in series, against three in a bipartite crossbar"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "so no family can be left floating unintentionally."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each wire carries twice as many devices, so IR drop is worse for the same N."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In the pairwise layout, each A–C device must pass through the B layer with half a pitch of clearance."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In a compact hexagon only 75% of wire pairs cross, so each matrix is incomplete unless wires are extended."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifted half a pitch | Pairwise only (kagome pattern) | Two-terminal memristor | Three coupled matrices"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I checked the formulas and geometry numerically in `trigrid_checks.py`; the floating-layer formula matches an independent nodal solve to machine precision, and the convolution check uses ideal multiplier cells only.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Three wires meet at each point, with i + j + k = const",
+   "reason": "Applied to the drawn 5×5×5 device, this omits the finite boundary: only 19 of the 25 a–b crossings are triple junctions, and six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "I_C[k] = Σ_{i+j=k} w_ij · V_A[i] · V_B[j]",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the formulas and geometry numerically in `trigrid_checks.py`; the floating-layer formula matches an independent nodal solve to machine precision, and the convolution check uses ideal multiplier cells only.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Three wires meet at each point, with i + j + k = const",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each cell multiplies its two input voltages (for example a gated memristor or a transistor in triode)"
+ },
+ "quantitative_results": [
+  "3N wires in a plane give only O(N²) crossings",
+  "A triangle gives a sneak path through two devices in series, against three in a bipartite crossbar",
+  "Each wire carries twice as many devices",
+  "The nominal crossing density is 3.46 times that of a square crossbar",
+  "adjacent devices on a wire sit only 0.58 pitch apart",
+  "In a compact hexagon only 75% of wire pairs cross",
+  "the floating-layer formula matches an independent nodal solve to machine precision"
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "The nominal crossing density is 3.46 times that of a square crossbar, but adjacent devices on a wire sit only 0.58 pitch apart, so design rules will take most of that back.",
+   "reason": "The 3.46× figure depends on an unstated pitch convention; although it is internally suggestive of a closer junction spacing, it cannot be verified as a like-for-like density comparison from the information given."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it is not the \"matrix becomes a rank-3 tensor\" upgrade one might hope for.",
+    "Four quick searches found no 60° three-family memristor array, but that is not a novelty search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar is bipartite, so triangles are the structural novelty.",
+    "With linear devices this is still linear algebra that a larger crossbar could emulate."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the discrete convolution of two analog vectors, with all lags in parallel.",
+    "Both arguments arrive at signal speed, whereas a crossbar's matrix changes only at write speed.",
+    "The limits are that it is one-dimensional, the output family needs 2N − 1 wires, and real cells need differential drive to cancel offset and quadratic terms."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is a two-layer linear network with a skip connection.",
+    "Driving A gives two independent matrix-vector products on B and C. This is the same as a wider crossbar.",
+    "With linear devices this is still linear algebra that a larger crossbar could emulate."
+   ]
+  }
+ }
+}

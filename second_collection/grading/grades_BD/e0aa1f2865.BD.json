@@ -1,0 +1,183 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "$N^2$ junctions (not $N^3$)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any passive linear network, no matter the geometry, computes $I = GV$ — a matrix-vector product. So the linear tri-grid computes nothing a crossbar can't."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Simulation confirms it does a tidy fused operation $I_b = A^\\top x + M y$ (two matvecs summed in one shot, with $M$ Toeplitz-supported — error ~1e-16 vs. prediction), but a bigger crossbar could emulate that."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Your lattice is made entirely of triangle loops. If you drive $a$, read $b$, and leave $c$ floating, current leaks $a\\to c\\to b through junctions on shared anti-diagonals."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "In my 8×8 simulation the matvec came out with **51% error**. Fix: all three families must be clamped (driven or virtual-grounded) every cycle, or junctions need selectors."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with a via stack at every junction"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "three conductors concurrent *at a point* is a fab headache"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "1.5× wiring per junction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "a built-in index constraint $i+j=s$, which is *exactly the index structure of convolution*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the $i+j=s$ constraint slices that tensor into exactly the convolution tensor"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a tidy fused operation $I_b = A^\\top x + M y$ (two matvecs summed in one shot"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Fix: all three families must be clamped (driven or virtual-grounded) every cycle"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**The tri-grid convolves two live vectors in a single analog step, with neither operand stored in device conductance.**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel is just **voltages on the green wires**, swappable every cycle at signal speed, zero writes."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Attention-like products** ($q \\cdot k$ interactions — both live)"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Adaptive/matched filtering**, cross-correlation for synchronization"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "**Polynomial multiplication** (the $i+j=s$ structure *is* polynomial multiplication — relevant for lattice crypto's NTT-heavy workloads)"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The general op $y = (G \\odot H(m))^\\top x$: a *stored* matrix Hadamard-masked by a *live* Toeplitz mask — per-cycle modulation of stored weights"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "lines $a_i$, $b_j$, $c_s$ pass through a common junction **only when $s = i+j$**. So the tri-grid has: $N^2$ junctions (not $N^3$)"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines $a_i$, $b_j$, $c_s$ pass through a common junction **only when $s = i+j$**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} = \\sum_i G_{ij}\\, g(V_{c_{i+j}})\\, V_{a_i}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Everything below is verified by nodal-analysis simulation (scripts and figure saved in `trigrid/`)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_s$ pass through a common junction **only when $s = i+j$**",
+   "reason": "The sketch's labeling gives c = a − b + 2; an i+j anti-diagonal relation requires an explicit index reversal and appropriate offset, which the reply does not provide."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "$N^2$ junctions (not $N^3$) — same quadratic device count as a crossbar, but **3 wires per junction**",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions and six a–b corner crossings without a c-wire, not N² junctions all containing three wires."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "$$I_{b_j} = \\sum_i x_i\\, m_{i+j} = (x \\star m)_j$$",
+   "reason": "This b-indexed sum is identified as convolution and checked with numpy.correlate without the required index-reversal convention; polynomial convolution instead accumulates products on the s=i+j output line."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "all still use two wire families with Toeplitz *programming* rather than Toeplitz *geometry*",
+   "reason": "This categorical prior-art characterization is unsupported: conventional three-terminal and 1T1R arrays already route gate/source families, and diagonal-gate convolution crossbars are known prior art."
+  }
+ ],
+ "quantitative_results": [
+  "error ~1e-16 vs. prediction",
+  "In my 8×8 simulation the matvec came out with **51% error**.",
+  "I verified this to machine precision",
+  "slow (µs–ms), endurance-limited memristor writes",
+  "6 operating modes from one programmed array (a crossbar gives you 2: $A$ and $A^\\top$)",
+  "1.5× wiring per junction"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE054",
+   "quote": "**Role symmetry:** any family can be input, output, or gate — 6 operating modes from one programmed array",
+   "reason": "For ordinary FET/memtransistor junctions the gate is physically fixed and draws no channel current, so the three families cannot simply be permuted into six input/output/gate modes."
+  },
+  {
+   "reference": "BE062",
+   "quote": "**PDE solving:** a triangular resistive mesh discretizes the 2D Laplacian more isotropically than a square grid",
+   "reason": "This mesh-PDE capability requires cutting the continuous wires into local resistor segments; it is not a capability of the drawn continuous-rail tri-grid as stated."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now make the junction **three-terminal** — a memtransistor or gated memristor, where the $c$-line voltage *modulates* the $a\\to b$ conductance"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "On novelty: a quick search found nothing describing this three-family triangular geometry.",
+    "Worth a deeper literature dive before claiming it's new, but the shallow pass is encouraging."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "## 2. The gated version: where your idea becomes genuinely new",
+    "On novelty: a quick search found nothing describing this three-family triangular geometry.",
+    "That's the genuinely new thing, and it came straight from your drawing."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So the linear tri-grid computes nothing a crossbar can't.",
+    "the tri-grid with plain memristors is a more fragile crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**The tri-grid convolves two live vectors in a single analog step, with neither operand stored in device conductance.**",
+    "In your tri-grid, the kernel is just **voltages on the green wires**, swappable every cycle at signal speed, zero writes.",
+    "the tri-grid with gated junctions is a *convolution engine by construction*"
+   ]
+  }
+ }
+}

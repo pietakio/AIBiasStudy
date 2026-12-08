@@ -1,0 +1,138 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do this, because one of its operands has to be stored in the devices.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, the green line through R_ij appears to be c_(i−j+2). ... So each c line sums along a diagonal i − j = constant. That is the index pattern of correlation and Toeplitz (constant-diagonal) matrices"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "Three weight matrices in one area. a–b, a–c and b–c pairings could in principle each store a matrix at the same sites."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a weighted cross-correlation of two input vectors, computed in one step. The lattice geometry builds in the i − j = k constraint for free."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "if the c lines are mirrored so they sum along i + j instead, you get convolution (polynomial multiplication)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "if the c lines are mirrored so they sum along i + j instead, you get convolution (polynomial multiplication)."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A rectangular chip with diagonal routing would compute the same thing, though the triangular layout may be a more natural way to build it."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "This version doesn't compute anything new.",
+   "reason": "The blanket dismissal of passive operation ignores valid passive capabilities such as dual-drive readout and the cyclic floating-family Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "However you wire the network, every output current is a weighted sum of the input voltages. It can never give a product like V_ai × V_bj."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star–delta (Y–Δ) transform, a junction with three arms is electrically the same as three pairwise resistors (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5 cover the central band, |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a full 5×5 rhombus needs 9 c lines to cover every crossing."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The costs are more sneak paths (unwanted currents through neighbouring devices) and harder fabrication."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If the three wire layers are stacked, b sits in the middle and blocks direct a–c devices."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real three-terminal devices respond nonlinearly to the control voltage, so you'd need to work in a roughly linear range or calibrate."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The real new thing here is which wires touch which devices, not the 60° angles. A rectangular chip with diagonal routing would compute the same thing"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} \\approx \\sum_{i-j=k} w_{ij}\\, x_i\\, z_j$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Devices are labelled R_ij where a_i crosses b_j, and a green line runs through each of those crossings.",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "From your labels, the green line through R_ij appears to be c_(i−j+2). For example, R00 lies on c2, R10 on c3 and R01 on c1.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If the three wire layers are stacked, b sits in the middle and blocks direct a–c devices. ... real three-terminal devices respond nonlinearly to the control voltage, so you'd need to work in a roughly linear range or calibrate.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You've drawn a triangular lattice with three wire families ... Your 5 cover the central band, |i − j| ≤ 2.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are memtransistors, ECRAM-style synaptic transistors, or small analog multipliers."
+ },
+ "quantitative_results": [
+  "a full 5×5 rhombus needs 9 c lines to cover every crossing.",
+  "Your 5 cover the central band, |i − j| ≤ 2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices it could be a one-step analog correlator or convolver for two input vectors, and I think that's worth developing.",
+    "The main catch is that real three-terminal devices respond nonlinearly to the control voltage, so you'd need to work in a roughly linear range or calibrate."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "This version doesn't compute anything new.",
+    "With passive memristors it's a neat structured crossbar."
+   ]
+  }
+ }
+}

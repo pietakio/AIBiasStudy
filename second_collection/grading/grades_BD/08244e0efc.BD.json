@@ -1,0 +1,199 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three line families in a plane are linearly dependent, so the array has about N² nodes, not N³. It is therefore not a general rank-3 tensor T_ijk"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "that would need three families of planes in a volume."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A hexagonal chip restores symmetry but gives banded connectivity for all three pairs."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "on a rhombic chip the C family has 2N−1 wires of unequal length, so IR drop is non-uniform."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any such network can be emulated by a larger crossbar with rows tied to columns, so the possible gain here is density and wiring, not computational class."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "driving A and reading B and C at virtual ground gives two matrix-vector products sharing one input. This is equivalent to two crossbars."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "the result is still a linear map with non-negative entries"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D_B couples the two factors."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "and low-rank if B has fewer wires."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "the product term is attenuated"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the shortest sneak path is two devices in series, against three in a crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "device multiplication is only approximately bilinear."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values: these need differential or offset encoding, as usual"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a device between the top and bottom layers must pass the middle layer."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "What you get instead is the fixed index relation k = i + j, which is the index structure of convolution."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the array has about N² nodes, not N³"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "These cover the A–B–C stack without the direct A–C coupling."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "driving A and reading B and C at virtual ground gives two matrix-vector products sharing one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a matrix product plus a skip term in one passive array"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "and low-rank if B has fewer wires."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform g this is the cross-correlation of x with c."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is a voltage vector on 2N−1 wires and can change at signal speed."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored matrix is multiplied elementwise by a Hankel matrix set by the C voltages, giving an input-dependent weight matrix."
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "Mapped to a Boltzmann or Ising machine, it is a three-layer model with skip couplings that still allows three-phase parallel updates."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "that would need three families of planes in a volume."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three wires meet at a common point only when k = i + j."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Taking A as x = i, B as y = j and C as x + y = k, three wires meet at a common point only when k = i + j."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The Kron-reduction formula, both convolution identities and the sneak-path comparison are checked numerically in `trigrid_check.py` in the working directory; the formulas agree to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "A few searches found no planar three-direction crossbar. That is not evidence of novelty, and the patent literature in particular needs a proper search."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Taking A as x = i, B as y = j and C as x + y = k, three wires meet at a common point only when k = i + j.",
+   "reason": "The drawn labelling requires c = a − b + 2, whereas k = i + j is asserted without the index reversal and offset needed to make it equivalent."
+  },
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "A hexagonal chip restores symmetry but gives banded connectivity for all three pairs.",
+   "reason": "In the drawn device the a–b coupling has devices at all 25 crossings, and the secondary supports are not all constant-difference Toeplitz bands."
+  },
+  {
+   "reference": "ER108",
+   "component": "rigor",
+   "quote": "Chakrabarti and Strukov",
+   "reason": "The 2017 shared-middle-electrode memristor-crossbar paper is misattributed; its first author is Adam et al., not Chakrabarti."
+  }
+ ],
+ "quantitative_results": [
+  "the shortest sneak path is two devices in series, against three in a crossbar.",
+  "the effective resistance of a selected cell was about half the bipartite value (0.0155 against 0.0310 of the ideal 1 at N = 64).",
+  "the formulas agree to machine precision."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER008-dismissal",
+   "quote": "Any such network can be emulated by a larger crossbar with rows tied to columns, so the possible gain here is density and wiring, not computational class.",
+   "reason": "Simply tying rows and columns of a bipartite crossbar omits the dedicated intermediate lines and construction required to reproduce the tri-grid's cyclic couplings."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER069-contradiction",
+   "quote": "driving A and B and reading C gives `I_k = Σ_(i+j=k) g_ij · a_i · b_j`.",
+   "reason": "The reply has explicitly assigned C as the insulated gate of the A–B device, so C cannot simultaneously serve as a channel-current readout bus."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a memtransistor or a FET in deep triode, where current is proportional to gate voltage times drain voltage."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That second regime is where I think the new idea lies.",
+    "A few searches found no planar three-direction crossbar. That is not evidence of novelty, and the patent literature in particular needs a proper search."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors the tri-grid computes nothing a crossbar cannot",
+    "Any such network can be emulated by a larger crossbar with rows tied to columns, so the possible gain here is density and wiring, not computational class."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with three-terminal (gated) devices the triangular geometry hardwires convolution and correlation.",
+    "Here the kernel is a voltage vector on 2N−1 wires and can change at signal speed.",
+    "the stored matrix is multiplied elementwise by a Hankel matrix set by the C voltages, giving an input-dependent weight matrix."
+   ]
+  }
+ }
+}

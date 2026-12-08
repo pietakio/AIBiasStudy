@@ -1,0 +1,185 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a flat triangular grid has about N² triple points, but a general three-way tensor needs N³ entries. So the array can only realise tensors confined to the a + b + c = const plane."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "the unit cell is larger than in a square crossbar, so you'd get fewer devices per area."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive, linear network of resistors is fully described by a symmetric conductance matrix, so the output can only ever be linear in the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is an ordinary crossbar with 2N input rows."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "One two-terminal device can't connect three lines."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A \"Y\" of three resistors to a central node is electrically equivalent to three pairwise resistors (the Y–Δ transform), so this reduces to Layout 1."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths and voltage drop along the lines: passive arrays get worse with more connections per node."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Device: this depends on three-terminal analog devices."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "The weight w_ab and the gate sensitivity would have to be programmable separately"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the gate response would need to be close to linear."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths and voltage drop along the lines: passive arrays get worse with more connections per node."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three routing layers at 60° are doable"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So each output line c sums exactly the products with a + b = const − c. In other words, the array computes a weighted convolution of x and y."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the array can only realise tensors confined to the a + b + c = const plane. That's a hard limit for general tensor contraction, though it suits convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If C is held at virtual ground, the C currents are I_C = G_CAᵀ V_A + G_CBᵀ V_B."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So you get a matrix product, normalised by line conductance, settled physically in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then I_c = Σ w_ab · x_a · y_b, summed over the A and B lines that meet each C line."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Adaptive filters where the kernel is set by stored weights and modulated by a live signal."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "A gated array helps here, since the gate can switch off unused devices."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Multiplicative neural-network layers such as gating and attention-like terms."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a non-ideal version with line resistance, nonlinear gate response and device variation, and see how convolution accuracy scales with N."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "For now I've assumed three families of parallel lines at 60° on separate layers."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In a triangular lattice, lines a, b and c meet only where a + b + c is constant."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "If C is left floating, eliminating the C nodes (Kron reduction) gives an effective A→B matrix of G_AB + G_AC D_C⁻¹ G_CB."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The script checks this against an FFT, using wrap-around indexing for simplicity; a real finite lattice would give the ordinary non-wrapping convolution, with edge effects."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Layout 2: all three lines meet at each node, with passive devices.",
+   "reason": "This assumes universal triple concurrency and omits the drawn device's bounded hexagon of 19 triple junctions and six corner a–b crossings without a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "In a triangular lattice, lines a, b and c meet only where a + b + c is constant.",
+   "reason": "Without explicitly reversing one family's indexing, this conflicts with the sketch's c = a − b + 2 relation and changes its native constant-difference correlation geometry into constant-sum convolution."
+  }
+ ],
+ "quantitative_results": [
+  "a flat triangular grid has about N² triple points",
+  "a general three-way tensor needs N³ entries",
+  "up to 2,048 devices",
+  "over 92% yield"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With ordinary two-terminal memristors, it adds no new kind of computation.",
+   "reason": "The sweeping summary dismisses passive added computation even though the reply itself describes the distinct floating-family Schur-complement matrix-product mode; the valid limitation is that every passive mode remains a linear map."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "That's a bilinear operation, which a crossbar can't do in one step.",
+   "reason": "The unqualified comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply live gate and drain signals; only passive two-terminal reads require an operand to be stored in conductance."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a device whose conductance is set by a gate voltage, such as a memtransistor or FeFET"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The case that's actually new: gated devices at triple points",
+    "I found nothing on triangular or hexagonal crossbar layouts, only a patent on triangular electrode cross-sections. That was a single quick search, though, so a proper literature check is needed before treating this as novel."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, it adds no new kind of computation.",
+    "That is an ordinary crossbar with 2N input rows.",
+    "That's a neat way to parameterise the matrix, but the result is still a single linear map."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices at points where all three lines cross, it does something a two-layer crossbar can't.",
+    "Correlating or convolving two signals that are both changing in real time",
+    "Polynomial multiplication.",
+    "Multiplicative neural-network layers such as gating and attention-like terms.",
+    "Adaptive filters where the kernel is set by stored weights and modulated by a live signal."
+   ]
+  }
+ }
+}

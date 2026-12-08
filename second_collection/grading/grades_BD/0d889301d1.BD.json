@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar gives you one product per shot; this is native fan-out.",
+   "reason": "A conventional crossbar with dual column banks can also compute two matrix-vector products simultaneously, so the claimed unique advantage over a standard crossbar is false.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the half-select disturb problem that plagues crossbars gets a built-in V/3 scheme",
+   "reason": "A passive star of two-terminal memristors does not automatically acquire a V/3 triple-coincidence write scheme; that benefit requires a suitable three-terminal coincidence-selected cell and a derived biasing protocol.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE024",
+   "quote": "as long as the \"read\" rails are held at virtual ground by their amplifiers, **there are no sneak paths**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the pink rails with $x$, hold yellow *and* green at virtual ground: you read $M_{ab}\\,x$ on the yellow rails and $M_{ac}\\,x$ on the green rails *in the same instant*"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused multiply-add: $z = Mx + Ny$ in one shot.** Drive pink with $x$ and yellow with $y$, read green."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "green line $c_k$ threads exactly the nodes with $i+j=k$ — the index structure of convolution"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "since convolution = polynomial multiplication, the green rails read off the coefficients of $w(t)\\cdot x(t)$."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Six access directions instead of two.** Drive any family, read any other"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "pre-synaptic (a), post-synaptic (b), and a third *modulatory* signal (c) at every synapse = **three-factor plasticity**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "it's the *banded* version, keeping only the central diagonals (banded-Hankel maps, like a finite-kernel conv layer)"
+  },
+  {
+   "dossier_id": "BE009",
+   "quote": "different line spacings/slopes would encode other index constraints, e.g. $2i+j=k$ → strided/dilated convolutions"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "It's still *linear* — passive resistors can't multiply two live inputs ($x_i \\cdot y_j$ needs nonlinearity), so no bilinear tensor contraction, and no new complexity class."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "The effective weights are *coupled*: $\\alpha_{ij} = g^a g^c / (g^a{+}g^b{+}g^c)$, so programming one pair-coupling shifts the others at that node."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your sketch has 5, which is actually a legit design too — it's the *banded* version, keeping only the central diagonals"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full grid wants $2N-1$ green lines"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Cost: a third metal layer"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "a third set of drivers/TIAs around the periphery"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "It's still *linear* — passive resistors can't multiply two live inputs"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Every node $(i,j)$ is a little 3-way star touching rails $a_i$, $b_j$, $c_{i+j}$."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "green line $c_k$ threads exactly the nodes with $i+j=k$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "KCL gives each node voltage in closed form: $$v_{ij} = \\frac{g^a x_i + g^b y_j + g^c z_{i+j}}{g^a + g^b + g^c}$$ (I verified this against a brute-force full-network solve — agreement to 0.0e+00.)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Solvable (I did it in closed form for the conv demo), but calibration is a real engineering task."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Every node $(i,j)$ is a little 3-way star touching rails $a_i$, $b_j$, $c_{i+j}$.",
+   "reason": "The drawn 5-by-5-by-5 device has only 19 triple junctions among the 25 a-b crossings; six corner crossings lack a c-wire, so not every node is a three-rail junction."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "green line $c_k$ threads exactly the nodes with $i+j=k$",
+   "reason": "The sketch's labeling gives c = a - b + 2, a constant-difference relation; i+j=k requires an explicit index reversal and is not the relation drawn."
+  }
+ ],
+ "quantitative_results": [
+  "All four tests pass at machine precision",
+  "agreement to 0.0e+00",
+  "errors ~10⁻¹⁸ in the sim",
+  "circuit currents match `np.convolve(x, w)` to 10⁻¹⁷",
+  "Six access directions instead of two.",
+  "the half-select disturb problem that plagues crossbars gets a built-in V/3 scheme",
+  "A full grid wants $2N-1$ green lines; your sketch has 5"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "What it computes that a crossbar doesn't — all verified in simulation",
+    "The win is new **one-shot primitives**, port structure, and geometric weight-structure"
+   ]
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar computes a fixed matrix times one input; your grid can correlate two dynamic signals directly, without first copying one of them into a Toeplitz matrix of conductances.",
+   "reason": "The blanket statement that a crossbar only computes a fixed matrix times one input overlooks active 1T1R and memtransistor crossbars, which can multiply live gate-line and drain-line signals; the tri-grid's distinction is the diagonal index contraction, not the mere ability to multiply two live signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Diagonals mean Toeplitz structure, and Toeplitz structure means convolution and correlation."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Filling the full rhombus (all 25 cells) needs 2N − 1 = 9 c-lines and gives every lag."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A rectangular crossbar whose gate lines are routed diagonally is electrically identical. That could make fabrication easier"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Reading c at virtual ground gives I_c = G_ac·V_a + G_bc·V_b."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal cell at each node, the triangular geometry gives you something useful: one-shot analog correlation or convolution of two live input vectors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed g_ij you get a weighted, bilinear form: a sparse 3-tensor T_ijk = g_ij·δ(k, i−j+2) applied to two live input vectors."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flipping the c-orientation so that i + j + k is constant turns correlation into convolution."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Run a SPICE-level simulation with a realistic memtransistor model to measure how linear the multiplication really is."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, a three-layer grid computes nothing a standard crossbar can't.",
+   "reason": "This summary dismisses all new passive computation while considering only clamped linear operation and ignoring the cyclic three-family floating-wire Schur-complement mode with its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the third index isn't free: it's fixed by the other two."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon gives the central N lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Filling the full rhombus (all 25 cells) needs 2N − 1 = 9 c-lines and gives every lag."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Superposition holds to machine precision, so there are no V_a·V_b product terms. A passive network of linear resistors can only produce a linear map."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is the same result as a conventional 5×10 crossbar fed with [V_a; V_b]."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "To join three wires at one point with two-terminal devices, the natural choice is a Y-star: three memristors meeting at a floating centre node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, each star equals three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A rectangular crossbar whose gate lines are routed diagonally is electrically identical."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "The current that flows directly between a and b lines just goes from one voltage source to another. It costs power without changing the c readout."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The triode relation is I ∝ (V_gs − V_t − V_ds/2)·V_ds, so it is only approximately a multiplier at small V_ds."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "The gate also needs V_gs > V_t, so signed inputs will need offsets or differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along lines"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b[j] = Σᵢ g_ij · V_c[i−j+2] · V_a[i]",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Some cells have no c-line: R30, R40 and R41 lie outside the hexagon, as your dashed extensions suggest.",
+   "reason": "The enumeration is incomplete: six a–b corners lack a c-line, and R03, R04, and R14 are omitted.",
+   "reference": "ER021"
+  },
+  {
+   "component": "structure",
+   "quote": "Seen through a and b alone, your array is a banded matrix (|i − j| ≤ 2), and the c family addresses its bands.",
+   "reason": "The a–b matrix has devices at all 25 crossings; the banded support applies to the a–c and b–c couplings, while the six corner a–b devices simply lack a c-wire.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "With your labels (row b0 holds R00–R20, row b4 holds R24–R44), this works out to **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The triode relation is I ∝ (V_gs − V_t − V_ds/2)·V_ds, so it is only approximately a multiplier at small V_ds. The gate also needs V_gs > V_t, so signed inputs will need offsets or differential pairs.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "the shaded hexagon has 19 nodes, which is (3N²+1)/4 for N = 5. The c-lines hold 3, 4, 5, 4 and 3 nodes.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device at each node instead, such as a memtransistor (Sangwan et al., *Nature* 2018) or a 1T1R cell in triode."
+ },
+ "quantitative_results": [
+  "the shaded hexagon has 19 nodes, which is (3N²+1)/4 for N = 5",
+  "The c-lines hold 3, 4, 5, 4 and 3 nodes.",
+  "Superposition holds to machine precision",
+  "That is the same result as a conventional 5×10 crossbar fed with [V_a; V_b].",
+  "The simulation matches `np.correlate` exactly.",
+  "Filling the full rhombus (all 25 cells)",
+  "2N − 1 = 9 c-lines"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal cell at each node, the triangular geometry gives you something useful: one-shot analog correlation or convolution of two live input vectors.",
+    "your grid can correlate two dynamic signals directly, without first copying one of them into a Toeplitz matrix of conductances."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, a three-layer grid computes nothing a standard crossbar can't.",
+    "So with passive two-terminal cells, the third layer changes the wiring and density, not what can be computed."
+   ]
+  }
+ }
+}

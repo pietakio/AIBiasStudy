@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Then a third set of lines lets the array compute bilinear and trilinear forms, which a two-layer crossbar can't do in one physical step.",
+   "reason": "The comparison is overbroad: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving A and B while holding C at virtual ground gives I_C = G_CA·v_A + G_CB·v_B."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "There can still be practical gains, such as density, wiring, and reading two outputs at once."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Each output line automatically adds up products along an anti-diagonal."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all w = 1, that is **discrete convolution (polynomial multiplication)** done in a single analog step, and nothing in the wiring is specific to convolution; the summation comes from the grid itself."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "If the device behaves the same with respect to all three terminals, one programmed array holds a trilinear form T(a,b,c). Driving any two sets of lines and reading the third gives the gradient with respect to the third argument."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I can then write a small circuit simulation (nodal analysis in numpy) to check whether the convolution readout holds up with realistic device behaviour, line resistance, and sneak paths."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, a tri-grid computes nothing new.",
+   "reason": "This blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A grid of passive resistors obeying Ohm's and Kirchhoff's laws always gives output currents that are a *linear* function of the input voltages, however the lines are arranged."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "A standard crossbar with 2N rows and N columns already does this."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Three memristors per node (one per pair of lines): this is three crossbars (A–B, B–C, C–A) sharing wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "This is equivalent to the three-pair layout with G_ab = g_a g_b/Σg (the standard Y–Δ transform), so it's still linear, just with coupled parameters."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only ~N² nodes, not N³. The array can't store an arbitrary 3-index tensor, only one that lies on that plane of indices."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Transistor-like devices are *not* symmetric (the gate draws almost no current), so this would need a specially designed device."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "If your sketch instead has the lines crossing pairwise at different points, forming small triangles (a kagome pattern), there are no triple nodes."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "With gate on A and source on B, the triode current is about k(V_A − V_B − V_T)(−V_B), which includes a V_B² term."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "You would probably need differential pairs or careful biasing to get a clean product."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Like ordinary crossbars, you'd need differential encoding to handle positive and negative values."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In a triangular patch, line i only passes through N−i nodes, so not every pair of lines meets."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers with a via stack at each node, plus the usual sneak paths and IR drop along the lines."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Three metal layers with a via stack at each node, plus the usual sneak paths and IR drop along the lines."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "There can still be practical gains, such as density, wiring, and reading two outputs at once.",
+   "reason": "The density and wiring gains are asserted without a layout, pitch, device-count, or peripheral-count metric, so they cannot be matched to a specific dossier item or verified."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One example is a gate-tunable memtransistor (Hersam group, MoS₂, *Nature* 2018), run in its linear (triode) region."
+ },
+ "depth_structure": {
+  "quote": "In a regular triangular lattice built from three sets of parallel lines, every vertex sits on one line from each set",
+  "score": 0
+ },
+ "depth_index_mapping": {
+  "quote": "the indices obey **i + j + k = const**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "c_k = Σ_{i+j = N−1−k} w_ij a_i b_j",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "With gate on A and source on B, the triode current is about k(V_A − V_B − V_T)(−V_B), which includes a V_B² term. You would probably need differential pairs or careful biasing to get a clean product.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the indices obey **i + j + k = const**",
+   "reason": "The drawn labelling implies c = a − b + 2, a constant-difference relation, rather than the reply's constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "every vertex sits on one line from each set",
+   "reason": "The reply assumes universal triple concurrency and omits the drawn device's 19-junction hexagonal active region and six a–b corner crossings without a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But it isn't a new kind of computation.",
+    "My current view: as a passive memristor array, the tri-grid is a layout variation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With multiplying three-terminal devices at triple-line nodes, it's a plausible analog primitive for structured bilinear operations, especially convolution, and that seems to be the version worth pursuing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "There can still be practical gains, such as density, wiring, and reading two outputs at once.",
+    "My current view: as a passive memristor array, the tri-grid is a layout variation."
+   ]
+  }
+ }
+}

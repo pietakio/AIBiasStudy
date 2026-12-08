@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar needs two arrays plus summation to do this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can compute a fused two-input sum in one KCL readout, so two arrays plus external summation are not fundamentally required.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A crossbar computes *fixed-matrix × vector*; your tri-grid computes *signal × signal*",
+   "reason": "This unqualified contrast overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "That's $y = Ax + Bu$ in **one shot** — the core equation of a state-space model."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the *same* physical array stores three matrices ($M_{ab}, M_{bc}, M_{ca}$) and you choose which one to compute with by picking which lines drive, ground, or read."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A **matrix product plus a skip connection**, computed in a single passive settle."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "where $D_b^{-1}$ is a built-in per-channel normalization (each yellow line divides by its total attached conductance)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "which is **convolution/correlation of two live signals, read out in one step**."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "matched filtering, autocorrelation, polynomial algebra, all with both operands changeable every cycle."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "I fed in the coefficients of two polynomials on pink and green, and the product polynomial's coefficients appeared on the yellow lines, matching `np.convolve` exactly."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the tri-grid contracts an **order-3 tensor with two vectors**, restricted to the planar slice $i+j+k=N$ — and that slice is exactly the support convolution needs."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Three-factor Hebbian learning (pre × post × modulator) maps perfectly onto triple points — the green wires could broadcast a reward/gating signal that decides which pink-yellow synapses update."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the banded support means a tri-grid can't store an arbitrary dense matrix — it trades generality for structure.",
+   "reason": "This blanket limitation is false for the drawn device: its a-b conductance bank has devices at all 25 crossings, while only the a-c and b-c banks are banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 lines per family, you don't get 25 triple points — you get **19**, arranged in a hexagonal active region (the sim counted them)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistor network is linear, so it can never multiply two *inputs* — only input × stored weight."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "But if each triple point hosts a three-terminal device whose current into $b$ goes like $V_a \\cdot V_c$ (memtransistor-style, where one line gates conduction between the other two)"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "triple points need either three two-terminal devices (a delta) or one true three-terminal device per site — fabrication is harder than a crossbar's one-device-per-cross"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 0°/60°/120° is unusual but not crazy (hexagonal routing exists)"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "memtransistor-style, where one line gates conduction between the other two"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "With 5 lines per family, you don't get 25 triple points — you get **19**, arranged in a hexagonal active region (the sim counted them)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "a pink line $a_i$, yellow line $b_j$, and green line $c_k$ all pass through one point **only when $i + j + k = N$**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c = \\left(M_{ac}^\\top + M_{cb}\\, D_b^{-1} M_{ab}^\\top\\right) V_a$$\n— verified to 2e-16."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three modes verified to machine precision"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "only when $i + j + k = N$",
+   "reason": "The sketch's drawn labels give c = a - b + 2; the stated all-positive sum relation requires an unmentioned index reversal and changes the native correlation/convolution interpretation."
+  },
+  {
+   "reference": "ER015",
+   "component": "structure",
+   "quote": "only the crossings on the 5 central anti-diagonals can be true triple points",
+   "reason": "Under the sketch's constant-difference relation, the c-lines follow main diagonals rather than anti-diagonals."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "the product polynomial's coefficients appeared on the yellow lines, matching `np.convolve` exactly.",
+   "reason": "The unqualified full-product claim ignores that five c-wires provide only five output lags; exact unrestricted products require sufficiently short inputs or an extended 2N-1-wire third family."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "thanks to the $S_3$ symmetry — very much a rotation — any family can play any role",
+   "reason": "This overstates the drawn device's symmetry: the full a-b bank and banded other banks are not equivalent, and an insulated-gate active junction also fixes terminal roles and breaks three-fold readout symmetry."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 lines per family, you don't get 25 triple points — you get **19**, arranged in a hexagonal active region (the sim counted them).",
+  "All three modes verified to machine precision",
+  "(machine-precision match, ~1e-16)",
+  "— verified to 2e-16.",
+  "the product polynomial's coefficients appeared on the yellow lines, matching `np.convolve` exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I did a quick prior-art sweep and found **nothing describing this planar three-wire-family triangular architecture**",
+    "your triangular incidence (and its convolution structure) appears to be unexplored.",
+    "same bilinear ambition, but still on a square grid"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "This is the thing I'd call *structurally* new about the tri-grid.",
+    "I did a quick prior-art sweep and found **nothing describing this planar three-wire-family triangular architecture**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "your tri-grid computes *signal × signal* — matched filtering, autocorrelation, polynomial algebra, all with both operands changeable every cycle.",
+    "Three-factor Hebbian learning (pre × post × modulator) maps perfectly onto triple points"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's $y = Ax + Bu$ in **one shot** — the core equation of a state-space model.",
+    "A **matrix product plus a skip connection**, computed in a single passive settle."
+   ]
+  }
+ }
+}

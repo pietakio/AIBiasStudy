@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Program the conductances uniformly along each b-line — tap $q_j$ lives on b-line $j$, and the b-rail is physically there to write that whole diagonal in one parallel pulse",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; two-terminal junctions program and drift independently, so this does not establish passive per-diagonal weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A crossbar always multiplies live data against *stored* data; the tri-grid can multiply live against live.",
+   "reason": "The absolute crossbar comparison is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And \"sum over all $(i,j)$ with $i+j=k$\" is the literal definition of **convolution**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "one input broadcast, two different linear operators, same shot"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "rows, columns, and diagonals are the stored array's discrete **Radon transform at three angles**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "with $N$ a-lines and $N$ b-lines, the diagonals need $2N-1$ c-lines — exactly the length of a full convolution output"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "you get *circular* convolution with exactly $N$ c-lines — which the DFT diagonalizes, so the wrapped tri-grid is an analog spectral multiplier"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the Schur complement works out to $I_c = B^T D^{-1} A^T x$ — a **normalized matrix–matrix chain**"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "Two-layer neural network inference, Markov-chain propagation, graph diffusion — passively."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the convolution of **two live input vectors**, i.e., polynomial multiplication with nothing pre-programmed"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Read mode with virtual-ground sensing is clean."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "three rails enable 2-of-3 coincidence write schemes (like V/3 biasing) where the third line can actively *inhibit*"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You don't get a third free index (the array is still 2D, still ~$N^2$ devices)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "with $N$ a-lines and $N$ b-lines, the diagonals need $2N-1$ c-lines — exactly the length of a full convolution output"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the tri-grid has 3-device loops (triangles) versus the crossbar's 4-device minimum, so unselected-device disturb during writes is worse"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "chips route at 90°; a 60° third metal layer is unusual"
+  }
+ ],
+ "depth_equations": {
+  "quote": "the Schur complement works out to $I_c = B^T D^{-1} A^T x$ — a **normalized matrix–matrix chain**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the geometry forces a constraint: **$k = i + j$**",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not k = i + j; the reply therefore assigns the wrong native diagonal relation and operation to the depicted device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In your tri-grid, each node is touched by **three** wires $(a_i, b_j, c_k)$",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "with $N$ a-lines and $N$ b-lines, the diagonals need $2N-1$ c-lines — exactly the length of a full convolution output",
+   "reason": "This substitutes a full 2N-1-line convolution layout for the drawn five-c-line device, which has 19 triple junctions and outputs only five central lags.",
+   "reference": "ER018"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The constraint $i+j+k=\\text{const}$ is the index structure of convolution",
+   "reason": "This final constraint is not consistent with the earlier k = i + j relation without an unstated index sign reversal, and neither matches the sketch's mixed-sign affine relation.",
+   "reference": "ER013"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the geometry forces a constraint: **$k = i + j$**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I modeled each node as a Y-junction of three memristive branches to its three wires, and solved Kirchhoff's laws properly (`trigrid_sim.py`, all four checks pass)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your tri-grid, each node is touched by **three** wires $(a_i, b_j, c_k)$, but the geometry forces a constraint: **$k = i + j$**.",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**4. With three-terminal devices (memtransistors): live bilinear computation.** If the b-line voltage *gates* the a–c conductance"
+ },
+ "quantitative_results": [
+  "all four checks pass",
+  "Verified to machine precision.",
+  "out came $[4, 13, 22, 15]$",
+  "3-device loops (triangles) versus the crossbar's 4-device minimum"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I ran two literature probes and found **nothing on a triangular three-rail compute array**.",
+    "Two quick searches aren't a patent search, but as far as I can see, *the constrained-index readout — using lattice geometry itself as the summation structure of an algorithm — is genuinely yours.*"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches aren't a patent search, but as far as I can see, *the constrained-index readout — using lattice geometry itself as the summation structure of an algorithm — is genuinely yours.*",
+    "The convolution mapping (#2) and the floating-middle-layer chain (#3) are the two I'd stake the novelty claim on."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the convolution of **two live input vectors**, i.e., polynomial multiplication with nothing pre-programmed",
+    "the tri-grid can multiply live against live"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "one input broadcast, two different linear operators, same shot",
+    "Your third layer does it with *wire topology alone*. Two-layer neural network inference, Markov-chain propagation, graph diffusion — passively."
+   ]
+  }
+ }
+}

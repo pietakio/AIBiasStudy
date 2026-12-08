@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Toeplitz-structured transforms fall out of the *geometry* rather than from programming $N^2$ redundant devices.",
+   "reason": "In a passive array, a shared wire does not program equal conductances along a diagonal; static convolution still requires independently programmed, replicated junction weights.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "(drive a *and* c, read b) | needs 2 arrays + current merge | native, single array",
+   "reason": "A conventional crossbar with stacked row banks can sum two driven input banks by KCL in one step, so two arrays and an external current merge are not fundamentally required.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "each line carries $V_{\\rm set}/3$, and only the one junction where all three coincide sees the full switching voltage. Unselected devices see at most $2V_{\\rm set}/3$ instead of $V_{\\rm set}/2$",
+   "reason": "No three-terminal coincidence-selected cell is specified, a two-terminal passive junction cannot sum three line voltages in this way, and 2Vset/3 is a larger disturb voltage than Vset/2 rather than an improved margin.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE086",
+   "quote": "If the three layers are stacked so that intersections are pairwise only, you get three interleaved crossbars sharing wires: device sets $G^{ab}$, $G^{bc}$, $G^{ac}$. Every a-line crosses every b-line *and* every c-line exactly once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**a two-stage linear transformation in a single analog step**, by using one layer as a *hidden* layer."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "$M = G^{ab} + G^{ac}D^{-1}G^{cb}$ is \"sparse/dense plus low-rank-correction\" — the natural primitive for low-rank updates"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The array natively computes two-step Markov transitions with the intermediate state eliminated."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "(drive a *and* c, read b) | needs 2 arrays + current merge | native, single array"
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "*deliberate* junction nonlinearity at the floating layer gives you a free elementwise activation function between the two stages — a genuinely analog two-layer *neural* network"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Regime B junctions, if implemented as a resistive Y-star into a shared node, reduce via star–mesh to Regime A with a *rank-constrained* parameterization ($G^{ab}_{ij} \\propto g_a g_b/\\Sigma$) — so the concurrent grid is the constrained, geometry-structured special case, and the offset grid is the fully general one.",
+   "reason": "For three terminals, positive Y and delta conductance parameterizations are related by an exact bijection with three degrees of freedom, not a rank-deficient constrained special case.",
+   "reference": "CR020"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "Regime B junctions, if implemented as a resistive Y-star into a shared node, reduce via star–mesh to Regime A"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "changing one $G^{ac}_{ik}$ perturbs column $k$ of the effective product. A closed-loop programming scheme is essentially mandatory."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "The floating-layer result assumes ohmic devices. Real memristor $I$–$V$ curves are nonlinear; the hidden-layer voltages $V_c$ are not under your control"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Everything above treats lines as equipotentials; at scale, IR drop will degrade the tri-grid faster than a crossbar because of the extra paths."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers at 60° with devices at two (or three) distinct via levels is harder than one crossing plane"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Three metal layers at 60° with devices at two (or three) distinct via levels is harder than one crossing plane"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_{b_j} = \\sum_i \\Big[ G^{ab}_{ij} + \\big(G^{ac}\\, D^{-1} G^{cb}\\big)_{ij} \\Big] V_{a_i}",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ meet at a single point precisely when $i + j + k = \\text{const}$",
+   "reason": "The drawn labelling gives c = a - b + 2; the stated constant-sum relation does not match it without an explicit index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Junction $(a_i, b_j)$ lies on line $c_{i+j}$.",
+   "reason": "This treats every a-b crossing as triple-covered, whereas the drawn device has 19 triple junctions and six corner a-b crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "With separable junction weights this is literally an analog correlation/convolution between a programmed kernel and the c-input",
+   "reason": "Convolution and cross-correlation are conflated without noting the required index reversal.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the third index is *determined* by the other two ($k = \\text{const} - i - j$)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Everything above treats lines as equipotentials; at scale, IR drop will degrade the tri-grid faster than a crossbar because of the extra paths. The Schur view helps conceptually but the engineering margin shrinks.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular lattice the three line families are *concurrent*: lines $a_i$, $b_j$, $c_k$ meet at a single point",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "Device density is ~3× a crossbar at the same pitch, since each unit cell now contains three crossings.",
+  "each line carries $V_{\\rm set}/3$",
+  "Unselected devices see at most $2V_{\\rm set}/3$ instead of $V_{\\rm set}/2$",
+  "devices must stay in a linear window ($|V| \\lesssim 0.2$–0.3 V reads — which is why I used ±0.2 V above)",
+  "an analog engine that produces them in one step, even at 4–6 bits, is a legitimate accelerator story"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "domain-decomposition preconditioning is a natural fit — Schur complements are exactly what's expensive there, and an analog engine that produces them in one step, even at 4–6 bits, is a legitimate accelerator story.",
+   "reason": "This is a specific proposed accelerator application of the floating-layer Schur-complement operator that is not explicitly listed among the dossier's benefits or extensions."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I'm not aware of the *floating-middle-layer-as-Schur-complement* operating mode or the 60° concurrent geometry with coincidence writing being published as such",
+    "The floating-layer mode gives a computational primitive (one-shot normalized matrix products / Schur complements) that is architecturally new for passive resistive arrays"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "My overall assessment: the tri-grid is not just \"a denser crossbar.\"",
+    "The floating-layer mode gives a computational primitive (one-shot normalized matrix products / Schur complements) that is architecturally new for passive resistive arrays, and the concurrent geometry independently solves a real engineering problem (write disturb) by resurrecting coincidence addressing.",
+    "an analog engine that produces them in one step, even at 4–6 bits, is a legitimate accelerator story"
+   ]
+  }
+ }
+}

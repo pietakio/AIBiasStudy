@@ -1,0 +1,129 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear. Any network of two-terminal linear resistors computes a linear map between its terminals, whatever the geometry."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Worse sneak paths. The shortest parasitic route drops from three devices to two, so selectors matter more."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full 3-index tensor. There are only n² triple points, not n³. The third wire is fixed by the other two"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The convolution needs a multiplying device. Passive memristors alone won't do it"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real transistors are only approximately bilinear over a limited voltage range."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a three-layer stack, A and C don't touch directly, so Reading 1 needs vias or a staggered layout."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE085",
+   "quote": "With 3n wires you get 3n² devices, against 2.25n² for a two-layer crossbar using the same wire count."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A built-in skip connection. Drive A, read C at virtual ground, and let B float. The output is then I_C = (G_CA + G_CB · D_B⁻¹ · G_BA) · V_A, where D_B is the total conductance on each B wire. That is a direct path plus a normalized two-hop path, settled in one step."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "triangles allow frustration. With signed weights a two-layer grid can already embed hard problems, so the gain is efficiency, not a new class."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The third wire is fixed by the other two: wire A_i and wire B_j always meet on wire C_(i+j)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a device at each triple point whose current into C is proportional to the product of the A and B signals, such as a transistor in its linear region. Then C_k collects Σ a_i · b_j over i + j = k, weighted by the programmed device values."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "It is the convolution of two input vectors, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip one orientation and you get correlation."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Reading 2: all three wires meet at each point (a true triangular lattice)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "wire A_i and wire B_j always meet on wire C_(i+j)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The output is then I_C = (G_CA + G_CB · D_B⁻¹ · G_BA) · V_A, where D_B is the total conductance on each B wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I wrote `trigrid_check.py` in the working directory and both claims hold numerically. A full circuit solve of the three-family network matches the skip-connection formula to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "wire A_i and wire B_j always meet on wire C_(i+j).",
+   "reason": "The sketch's drawn labeling gives c = a − b + 2, a constant-difference relation; k = i + j requires a reversed index convention and appropriate boundary indexing rather than describing the drawn geometry directly."
+  }
+ ],
+ "quantitative_results": [
+  "The shortest parasitic route drops from three devices to two, so selectors matter more.",
+  "A full circuit solve of the three-family network matches the skip-connection formula to machine precision.",
+  "the summed currents equal `np.convolve(a, b)`."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Novelty is unconfirmed. Two quick searches found no three-direction memristor arrays, but that is not a literature review."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Novelty is unconfirmed.",
+    "Three-terminal memtransistor crossbars do exist, with the gate line running along the standard grid."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a third wire family does not give you a new kind of computation, but it gives a richer network.",
+    "A built-in skip connection.",
+    "That is a direct path plus a normalized two-hop path, settled in one step."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices at triple crossings, the triangular geometry gives you convolution, which I think is the exciting part.",
+    "Both inputs are live signals, whereas a normal crossbar multiplies one signal by stored weights."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal memtransistor crossbars do exist, with the gate line running along the standard grid."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

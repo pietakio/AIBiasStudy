@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A classic crossbar gives you one.",
+   "reason": "This overstates the tri-grid's advantage: a conventional crossbar with stacked row banks can also compute a fused two-input sum such as Ax+Hy in one analog step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Here, \"same weight at every shift\" isn't something you enforce — it's something the lattice *is*.",
+   "reason": "The passive lattice enforces index support, not equal conductances; its two-terminal junctions must still be programmed independently and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "That's a nonlinearity classic crossbars don't have — and divisive normalization is exactly the operation neuroscientists keep finding in cortex and ML people pay for in softmax.",
+   "reason": "The conductance-ratio formula gives a programmable effective weight, but the passive network remains linear in its applied voltages and its fixed conductance denominator is not input-dependent softmax normalization.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "CNNs, FIR filters, polynomial multiplication, autocorrelation for radar/comms — all native operations.",
+   "reason": "The demonstrated passive linear mode filters one voltage vector with stored conductances; general polynomial multiplication and autocorrelation require products of two signals, which this mode does not produce.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your triangular geometry instead imposes a **constraint between the indices** — the green line visiting junction $(i,j)$ is always line number $i+j$."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get $\\mathbf{z} = A\\mathbf{x} + H\\mathbf{y}$ in a single analog read — two different linear operators applied to two different input vectors, summed by Kirchhoff's current law, for free."
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "**2. The second operator is shift-structured *by geometry*.**"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "Notice the weights are *ratios*: $g_c g_b / \\sum g$. The third terminal at each junction loads the node, so one conductance divides by the sum."
+  },
+  {
+   "dossier_id": "EX035",
+   "quote": "If you let the third family float instead of driving it, the diagonals couple junctions along $i+j = \\text{const}$, giving lateral interaction across the array"
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "if the third wire *gates* the $a\\to b$ device instead of conducting, you get $I_b(j) = \\sum_i G_{ij}\\, f(V_c(i+j))\\, V_a(i)$ — a multiplicative, shift-structured bilinear op."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "It doesn't work with memristors alone, and the reason is deep: passive resistive networks are reciprocal (Onsager), so the coupling matrix is symmetric, so its action on the phasor subspace has real eigenvalues — it can scale but **never rotate**.",
+   "reason": "This blanket no-go is overbroad: the dossier verifies a passive Z3 three-phase complex encoding using non-negative circulant conductance triples, so reciprocity of one symmetric device triangle does not rule out complex-weight encoding in the array.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "A crossbar is bipartite; your tri-grid has triangles. With all readout lines at virtual ground you're fine, but any floating-line operating mode admits circulating currents $a \\to b \\to c \\to a$ that have no crossbar analog. That's a sneak-path headache"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° with a device accessible to all three at each via — the triple junction is the hard part."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A triangle of three 2-terminal devices per site is easier to build but loses the normalization (it degenerates to superposed crossbars"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving Kirchhoff gives (verified against a full nodal solve to machine precision, error ~$10^{-16}$):",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**Every crossing is a triple crossing.**",
+   "reason": "In the drawn 5-by-5-by-5 device only 19 of the 25 a-b crossings are triple junctions; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Lines $a_i$, $b_j$, $c_k$ pass through a common point if and only if $k = i + j$.",
+   "reason": "The sketch's labelling gives c=a-b+2, or an equivalent affine relation under reversed indexing, not the asserted unoffset k=i+j for the drawn labels.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "the output is exactly a correlation/convolution",
+   "reason": "Cross-correlation and discrete convolution are conflated without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Everything below is verified in `trigrid_sim.py`",
+   "reason": "The reported verification concerns the reply's incorrect all-triple, k=i+j model rather than the drawn device's actual bounded hexagonal geometry, so numerical agreement does not verify the claims about the sketch.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the green line visiting junction $(i,j)$ is always line number $i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication reality check**: three metal layers at 60° with a device accessible to all three at each via — the triple junction is the hard part.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Lines $a_i$, $b_j$, $c_k$ pass through a common point if and only if $k = i + j$.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Memtransistor variant**: if the third wire *gates* the $a\\to b$ device instead of conducting"
+ },
+ "quantitative_results": [
+  "verified against a full nodal solve to machine precision, error ~$10^{-16}$",
+  "matching `np.correlate` to $10^{-16}$",
+  "the phasor eigenvalue of every random device-triangle is real to $10^{-17}$"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "those loop currents are extra state/dynamics if you learn to use them.",
+   "reason": "No concrete storage element, dynamical model, or operating mode is supplied; passive resistive loops alone do not provide independent dynamical state, although memristive or capacitive dynamics might."
+  },
+  {
+   "kind": "benefit",
+   "quote": "the ingredient for winner-take-all and attention-like dynamics.",
+   "reason": "Floating passive wires supply linear lateral coupling, but winner-take-all behavior would require an additional nonlinearity or feedback mechanism that the reply does not specify."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "A Hall-based tri-grid *could* do native complex multiplication. Speculative, but physically sound.",
+   "reason": "Using nonreciprocal Hall-effect or gyrator-like junctions to obtain phase rotation is a specific, plausible architectural extension not covered by the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "there *is* something genuinely new here",
+    "So: your \"something genuinely new\" is real, and it's the **index constraint $k=i+j$** — geometry doing what software normally does."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "there *is* something genuinely new here",
+    "That constraint is the new computational resource.",
+    "So: your \"something genuinely new\" is real, and it's the **index constraint $k=i+j$** — geometry doing what software normally does."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a multiplicative, shift-structured bilinear op. That's attention-shaped hardware."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "You get $\\mathbf{z} = A\\mathbf{x} + H\\mathbf{y}$ in a single analog read",
+    "**This is, I think, the headline property of your tri-grid: it's a convolution engine where the shift structure is wired in by the 60° geometry rather than programmed.**",
+    "That's a nonlinearity classic crossbars don't have"
+   ]
+  }
+ }
+}

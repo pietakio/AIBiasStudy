@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Doing it in one step with both operands changing fast is a real capability gap.",
+   "reason": "The reply presents two-live-signal multiplication as a general capability gap of standard crossbars, overlooking that 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Any two families can be inputs and the third the output, so one array gives you convolution or correlation depending on which lines you drive.",
+   "reason": "This claims unrestricted three-family readout role rotation even though the proposed insulated-gate memtransistor cannot use its gate as a current-summing readout bus; only two of the three read directions are generally available.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each node at (i, j) sits on the third-family line k = i + j. This is the same as the anti-diagonals of an ordinary matrix, except that in your geometry they're straight lines at 60°."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A general three-way tensor operation needs N³ coefficients, and a flat grid only has N² nodes. So a planar tri-grid can't do *arbitrary* bilinear operations. It gets the structured family that includes convolution, correlation and weighted variants."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "with only passive memristors and the third lines left floating, the network computes a Schur complement. The effective A↔B coupling becomes G_AB + G_AC·D⁻¹·G_CB, so a product of two stored matrices shows up in the circuit physics."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_k = Σ_{i+j=k} w_ij · x_i · y_j"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Convolution sits at the core of CNNs, filtering, correlation-based detection and polynomial or big-integer multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "When all the node weights w are 1, that's the **convolution x \\* y**, which is the same thing as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "You'd need a 3D stack for the full version"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general three-way tensor operation needs N³ coefficients, and a flat grid only has N² nodes. So a planar tri-grid can't do *arbitrary* bilinear operations."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "You'd need a 3D stack for the full version"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The middle output line collects N nodes and the corner lines collect only 1, so loading and IR drop vary across the array."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It's still linear in the inputs, so it's less exciting than the active version."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has only two terminals, and each node has three lines. Plain memristors at the nodes can only connect pairs of lines"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Plain memristors at the nodes can only connect pairs of lines, so the multiplication needs a three-terminal device."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Real transistors add error terms, about **12%** error in my simple model. Taking a differential reading (y on minus y off) cancelled the error completely in that idealized model, so that error looks fixable."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_k = Σ_{i+j=k} w_ij · x_i · y_j ... My simulation (`trigrid.py` in the work folder) matches `np.convolve` exactly.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "On a triangular lattice where all three lines meet at every node",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among the 25 a-b crossings; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Each node at (i, j) sits on the third-family line k = i + j.",
+   "reason": "The sketch's labelling gives c = a - b + 2; a sum relation requires an explicit index reversal and does not describe the drawn labelling as asserted.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "The output has 2N−1 lines, which is exactly the length of a full convolution.",
+   "reason": "The drawn array has five c-lines and therefore produces only the five central lags, not a full 2N−1 = 9-line convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "The effective A↔B coupling becomes G_AB + G_AC·D⁻¹·G_CB",
+   "reason": "The floating-family Schur-complement expression is stated without the required readout/virtual-ground boundary conditions or a specified Y/Δ junction circuit model.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "with only passive memristors and the third lines left floating, the network computes a Schur complement",
+   "reason": "This passive analysis treats the memristive junctions as strictly linear without identifying that as a small-signal read idealization.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Each node at (i, j) sits on the third-family line k = i + j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Real transistors add error terms, about **12%** error in my simple model. Taking a differential reading (y on minus y off) cancelled the error completely in that idealized model, so that error looks fixable.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "On a triangular lattice where all three lines meet at every node",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Memtransistors** (MoS₂ devices from the Hersam group) are one candidate: one line acts as a gate."
+ },
+ "quantitative_results": [
+  "My simulation (`trigrid.py` in the work folder) matches `np.convolve` exactly.",
+  "The output has 2N−1 lines, which is exactly the length of a full convolution.",
+  "Real transistors add error terms, about **12%** error in my simple model.",
+  "Taking a differential reading (y on minus y off) cancelled the error completely in that idealized model"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I didn't find anything using a three-family triangular layout. That was one quick search, though, not a literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I didn't find anything using a three-family triangular layout. That was one quick search, though, not a literature review."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid multiplies **two fast-changing signals together** in a single physical step.",
+    "Doing it in one step with both operands changing fast is a real capability gap."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with only passive memristors and the third lines left floating, the network computes a Schur complement.",
+    "It's still linear in the inputs, so it's less exciting than the active version."
+   ]
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar cannot do this, because it is linear in a single input vector.",
+   "reason": "This unqualified comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal; only passive two-terminal operation has the stated restriction.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE002",
+   "quote": "So the tri-grid is not a general three-index tensor, which would need $n^3$ devices. It has $n^2$ crossing points, arranged in exactly the index pattern of a convolution"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "$n$ A-wires and $n$ B-wires give $2n-1$ C-wires, the same count as the output of a discrete convolution."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**Matrix product in one step:** the path through B is a product of two matrices, with rank limited by the number of B wires, plus a direct A-to-C term."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "**Averaging, not summing:** each floating B wire settles to a weighted average of its neighbours, so normalisation is built in."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "the path through B is a product of two matrices, with rank limited by the number of B wires"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if the devices are nonlinear, B becomes a true hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Convolution in one settling step:** with uniform weights, this is exactly the convolution of the two input vectors (it matched `np.convolve` in my check)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "a crossbar doing convolution must store the kernel $n$ times in shifted copies. Here the geometry does the shifting, and the kernel is just the voltages on B."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With varying B voltages, it is a matrix that a second vector reshapes in real time."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "A vertical transistor whose channel runs from A to C through a gate on B is the natural candidate."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors between each pair of layers, the grid is still a linear resistor network. It computes a linear map of the input voltages, which a normal crossbar can already do."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid is not a general three-index tensor, which would need $n^3$ devices. It has $n^2$ crossing points"
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "$n$ A-wires and $n$ B-wires give $2n-1$ C-wires, the same count as the output of a discrete convolution."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "the path through B is a product of two matrices, with rank limited by the number of B wires"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The multiplying device is the hard part, and I only reasoned about it."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It multiplies only approximately, and only for small signals."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = \\sum_{a+b=c} w_{ab}\\,x_a\\,y_b$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "A-wire $a$ and B-wire $b$ always land on C-wire $c = a + b$ (with suitable numbering).",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2; asserting c = a + b without an explicit index reversal and appropriate offset mismatches that geometry and changes the native correlation indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In a triangular grid where all three wires meet at each point",
+   "reason": "In the drawn 5x5x5 device, only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "$n$ A-wires and $n$ B-wires give $2n-1$ C-wires, the same count as the output of a discrete convolution.",
+   "reason": "The drawn array has five c-wires and produces five central lags, not 2N - 1 = 9 c-wires and a full nine-tap linear convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "The one interesting mode is to drive layer A, read layer C and leave the middle layer B floating.",
+   "reason": "The stated Schur-complement equation requires the read family to be held at virtual ground and a specified pairwise junction model; those boundary conditions are not made explicit.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A-wire $a$ and B-wire $b$ always land on C-wire $c = a + b$ (with suitable numbering).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I confirmed this against a full Kirchhoff solve.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I haven't seen your sketch yet, so all of this assumes three wire families at 0°, 60° and 120°.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A vertical transistor whose channel runs from A to C through a gate on B is the natural candidate."
+ },
+ "quantitative_results": [
+  "I confirmed this against a full Kirchhoff solve.",
+  "a general three-index tensor, which would need $n^3$ devices",
+  "It has $n^2$ crossing points, arranged in exactly the index pattern of a convolution",
+  "$n$ A-wires and $n$ B-wires give $2n-1$ C-wires, the same count as the output of a discrete convolution.",
+  "the path through B is a product of two matrices, with rank limited by the number of B wires, plus a direct A-to-C term.",
+  "with uniform weights, this is exactly the convolution of the two input vectors (it matched `np.convolve` in my check)",
+  "a crossbar doing convolution must store the kernel $n$ times in shifted copies",
+  "You then get an arbitrary dense $n \\times n$ matrix-vector product (also checked)."
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "**Sneak paths:** these already trouble two-layer crossbars and should be worse with three coupled layers. I did not simulate them.",
+   "reason": "The regime is unspecified: additional two-hop sneak paths are a valid passive concern, but the statement does not establish that an insulated-gate, off-isolated active junction makes sneak paths worse."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "tie C-wire $c$ to C-wire $c+n$ at the chip edge and set all B voltages equal. You then get an arbitrary dense $n \\times n$ matrix-vector product (also checked).",
+   "reason": "The proposed modulo-style grouping of output wires lets each stored junction weight occupy a programmable position in a dense MVM, a specific constructive operating mode not directly listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it comes from the triangular geometry plus a different kind of device, not from adding a third layer of ordinary memristors.",
+    "three quick searches found no three-layer triangular crossbar and no device array doing a two-vector product. That is a shallow search, not proof."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Plain memristors between the layers: nothing new",
+    "so it is known territory."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Convolution in one settling step:** with uniform weights, this is exactly the convolution of the two input vectors",
+    "Here the geometry does the shifting, and the kernel is just the voltages on B."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It computes a linear map of the input voltages, which a normal crossbar can already do.",
+    "The one interesting mode is to drive layer A, read layer C and leave the middle layer B floating."
+   ]
+  }
+ }
+}

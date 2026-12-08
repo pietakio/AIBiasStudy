@@ -1,0 +1,135 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Here, each output wire sums along a diagonal. That diagonal pattern is exactly how convolution is structured."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you can drive A and read B and C at the same time, which gives two matrix multiplies at once"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, the grid computes an exact convolution, x ∗ y."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "each output is a bilinear form z_c = xᵀW_c y, where each W_c lies on one anti-diagonal of the grid."
+  },
+  {
+   "dossier_id": "EX022",
+   "quote": "Then the B wires settle to whatever voltages Kirchhoff's laws dictate, and the grid effectively solves a linear system as it settles."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "In the kagome version there are no triple points, and it becomes three ordinary crossbars woven together, which has different (and also interesting) properties."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, nothing new gets computed.",
+   "reason": "This overbroad dismissal overlooks the passive cyclic three-family floating-wire Schur-complement operating mode, which the reply itself later gestures toward.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So you get about N² triple junctions laid out flat, not an N×N×N cube."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Getting the full N³ would take a genuinely 3D lattice."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws can only add things up, so the output stays linear in the inputs."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Its current is then roughly w·x_a·y_b, so it multiplies two live signals instead of a signal by a stored weight.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "line *a* (family A), line *b* (family B) and line *c* (family C) all meet at one point only when a + b + c = 0.",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, whereas the stated zero-sum relation mismatches that labelling unless an unstated index reversal is introduced."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "With all weights equal, the grid computes an exact convolution, x ∗ y. My simulation matches `np.convolve` to machine precision.",
+   "reason": "The drawn five-c-wire device retains only the five central lags, so agreement with a full `np.convolve` result would require nine c-wires rather than the drawn geometry."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Correlation, polynomial multiplication and filtering all fall out of that.",
+   "reason": "The reply treats correlation and convolution/polynomial multiplication as interchangeable without noting the required index reversal."
+  },
+  {
+   "reference": "ER053",
+   "component": "rigor",
+   "quote": "That's related to published work on solving equations with feedback crossbars (Sun & Ielmini's group did this).",
+   "reason": "The cited equation-solving work uses active op-amp negative-feedback crossbars, so it does not establish the proposed passive floating-wire relaxation mechanism."
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Every C-line automatically collects the junctions where a + b equals a fixed value.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The simulation confirms this: the \"A times B\" part comes out at 10⁻¹⁶, which is zero.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "So you get about N² triple junctions laid out flat, not an N×N×N cube.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a memtransistor-style element at each junction: gate on line A, source on line B, drain on line C."
+ },
+ "quantitative_results": [
+  "the \"A times B\" part comes out at 10⁻¹⁶, which is zero.",
+  "My simulation matches `np.convolve` to machine precision.",
+  "N² devices means N² adjustable parameters, compared with N³ for a fully general three-way tensor."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, it does something new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, nothing new gets computed.",
+    "It's a matrix-vector multiply with a different wiring layout."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What you gain is the *type* of operation (convolution, two signals multiplied together), not more raw capacity.",
+    "Correlation, polynomial multiplication and filtering all fall out of that."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful (for example, you can drive A and read B and C at the same time, which gives two matrix multiplies at once), but it's not a new kind of computation."
+   ]
+  }
+ }
+}

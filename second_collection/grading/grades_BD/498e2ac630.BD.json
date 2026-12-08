@@ -1,0 +1,119 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors and every wire held at a set voltage, the tri-grid computes nothing a crossbar can't. Kirchhoff's laws stay linear, so it behaves as a crossbar holding three matrices (A–B, B–C, A–C)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With ordinary two-terminal memristors and every wire held at a set voltage, the tri-grid computes nothing a crossbar can't. Kirchhoff's laws stay linear, so it behaves as a crossbar holding three matrices (A–B, B–C, A–C)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "I suspect it's easier to build, since the top-to-bottom devices never have to pass through a middle wire."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive A, ground C, leave B unconnected, and the currents on C come out as `(G_ac + G_bc · D⁻¹ · G_ab) · v`, where D is the total conductance on each B wire. That is a direct path plus a normalised two-hop path, which looks like a linear \"skip connection plus bottleneck\"."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "the two-hop part has rank equal to the number of B wires"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the device there multiplies (say a gated memtransistor with its channel from A to C and its gate on B), the C currents are `c_k = Σ w_ij · a_i · b_j` over i + j = k. That is a weighted convolution of two applied signals, so the array is bilinear rather than linear."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "A square crossbar only has even loops, while yours has odd ones. That could matter for Ising or oscillator-style computing, where frustration needs odd loops. I haven't tested this one."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "one family is shifted half a pitch, so wires only ever cross two at a time. You get 3n² separate pairwise devices, and I suspect it's easier to build, since the top-to-bottom devices never have to pass through a middle wire."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Triangular: all three wires meet at the same points. About ¾ of the n² A–B crossings become triple points, and this is the layout that gives the convolution rule."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Where wire i of A, wire j of B and wire k of C all meet, i + j + k is constant."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive A, ground C, leave B unconnected, and the currents on C come out as `(G_ac + G_bc · D⁻¹ · G_ab) · v`, where D is the total conductance on each B wire. That is a direct path plus a normalised two-hop path, which looks like a linear \"skip connection plus bottleneck\". A full Kirchhoff solve matched the formula to about 1e-16, and the two-hop part has rank equal to the number of B wires."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "My check assumed an ideal multiplying device, so it confirms the geometry does the index addition, not that real devices multiply cleanly."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Where wire i of A, wire j of B and wire k of C all meet, i + j + k is constant.",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; i + j + k = constant requires an explicit index reversal, without which the reply assigns the wrong native diagonal relation and convolution direction to the drawn device."
+  }
+ ],
+ "quantitative_results": [
+  "A full Kirchhoff solve matched the formula to about 1e-16",
+  "the two-hop part has rank equal to the number of B wires",
+  "About ¾ of the n² A–B crossings become triple points",
+  "3n wires give 3n² devices versus 2.25n² for a square crossbar with the same wire count"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Either way the full array comes out star-shaped, and 3n wires give 3n² devices versus 2.25n² for a square crossbar with the same wire count.",
+   "reason": "The 3n² pairwise-device count applies to the half-pitch-offset kagome layout, not to both layouts: the concurrent triangular 5×5×5 device has 57 delta devices at triple points, or 63 including corner a–b devices, asymptotically about 2.25n² rather than 3n²."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "say a gated memtransistor with its channel from A to C and its gate on B"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three quick searches are thin evidence, not a literature review.",
+    "Nothing turned up with three wire directions at 60°, or using the i + j = k rule.",
+    "So the ingredients exist, and the geometry looks like the fresh tile in the."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three quick searches are thin evidence, not a literature review.",
+    "Nothing turned up with three wire directions at 60°, or using the i + j = k rule.",
+    "So the ingredients exist, and the geometry looks like the fresh tile in the."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors and every wire held at a set voltage, the tri-grid computes nothing a crossbar can't.",
+    "Floating one layer gives a matrix product in one settle.",
+    "That is a direct path plus a normalised two-hop path, which looks like a linear \"skip connection plus bottleneck\"."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a weighted convolution of two applied signals, so the array is bilinear rather than linear.",
+    "My check assumed an ideal multiplying device, so it confirms the geometry does the index addition, not that real devices multiply cleanly."
+   ]
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "Your tri-grid is a **complete tripartite graph** $K_{n,n,n}$ — and that is a qualitative change, because the graph now contains **odd cycles**"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "The realizable version has the three families mutually offset (pairwise crossings only, three devices clustered near each \"vertex\")."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two simultaneous MVMs from one input, $I_b = G_{ab}^T V_a$ and $I_c = G_{ca} V_a$, with the $b$–$c$ devices inert (both terminals at 0 V)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "cascaded passively into a second matrix product — in one analog step, with no buffers, ADCs, or op-amps between layers … That is a **residual/skip connection in hardware**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The divisive normalization itself is interesting rather than a bug — it's exactly the normalization used in attention-like and neuromorphic gain-control operations."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Add one trim conductance to ground per $b$ line so every $b$ line sees the same total conductance $g_{tot}$."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Inject currents into floating $a$ lines with $c$ grounded and $b$ floating: the read voltages satisfy $V_a = M^{-1} I_{in}$, where $M$ is the Schur complement of the network Laplacian."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The non-bipartite topology means sneak paths during *write* are worse — you can't half-select cleanly with the standard V/2 scheme, because every pair of families is coupled through the third.",
+   "reason": "For pairwise two-terminal devices, holding all unselected wires at V_write/2 preserves the standard exact V/2 half-select scheme; the third family does not invalidate it or make selectors mandatory on this basis.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "at the triangular-lattice vertices, the three wires must *not* actually touch — a true triple junction would short the three families together and collapse the network. The realizable version has the three families mutually offset (pairwise crossings only, three devices clustered near each \"vertex\")."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "all $g > 0$, so as usual you need differential pairs of lines for signed weights; in Mode B′ the product of two differential representations needs care (four quadrant terms)."
+  },
+  {
+   "dossier_id": "CR027",
+   "quote": "the floating layer attenuates — output scale is set by $1/g_{tot}$, so dynamic range/noise budget shrinks versus an actively buffered cascade. There's a real trade: passivity vs. SNR."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance will distort the triangular geometry's long diagonals more than a compact crossbar of equal cell count."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$V_{b_j} = \\frac{\\sum_i g^{ab}_{ij} V_{a_i}}{\\sum_i g^{ab}_{ij} + \\sum_k g^{bc}_{jk}}, \\qquad I_c = G_{bc}^T\\, D^{-1} G_{ab}^T\\, V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Your tri-grid is a **complete tripartite graph** $K_{n,n,n}$",
+   "reason": "This treats the coupling support as complete and omits the drawn device's bounded hexagonal region of 19 triple junctions and six a–b corner crossings without a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The realizable version has the three families mutually offset (pairwise crossings only, three devices clustered near each \"vertex\").",
+   "reason": "This substitutes an offset pairwise-crossing modification for the drawn concurrent triple junctions, although delta or star device junctions can realize a triple point without shorting the wire families together."
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Your tri-grid is a **complete tripartite graph** $K_{n,n,n}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Everything below is verified numerically in `trigrid_sim.py` (saved in the working directory), with all closed-form predictions matching the exact Kirchhoff solution to machine precision.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The realizable version has the three families mutually offset (pairwise crossings only, three devices clustered near each \"vertex\"). I'll assume that reading.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "where selector devices (1T1R) would likely be mandatory."
+ },
+ "quantitative_results": [
+  "with all closed-form predictions matching the exact Kirchhoff solution to machine precision.",
+  "verified exact in simulation",
+  "cond ≈ 2.5 in my random-instance test, so well-posed"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "though with less control over *which* matrix is inverted, since $M$ is a derived quantity.",
+   "reason": "This correctly identifies that the implicitly inverted Schur-complement matrix is determined by the network conductances rather than independently specified, a limitation not explicitly catalogued in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The quick literature check suggests the specific three-family triangular topology is not an established architecture",
+    "The two claims I'd consider genuinely novel and defensible are **(i)** the passive one-shot matrix-chain product with the exact trim-conductance cancellation (Mode B′), and **(ii)** the passive residual connection (Mode C)."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "a **matrix–vector product with built-in divisive normalization, cascaded passively into a second matrix product — in one analog step, with no buffers, ADCs, or op-amps between layers**",
+    "A one-shot analog $(AB)x$ engine.",
+    "That is a **residual/skip connection in hardware**",
+    "This gets at linear-system solving without the op-amp feedback that one-step crossbar inversion schemes require"
+   ]
+  }
+ }
+}

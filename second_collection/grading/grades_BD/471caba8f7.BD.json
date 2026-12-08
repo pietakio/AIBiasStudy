@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Crossbars have to do this digitally; here it's just KCL.",
+   "reason": "A standard crossbar with floating columns can also produce a conductance-weighted average, so claiming that crossbars necessarily require digital normalization overstates the tri-grid's advantage.",
+   "reference": "ER059-overstatement"
+  },
+  {
+   "quote": "if you program all devices along one b-line to a single value h_j — one write pulse per line, using the b-wire itself as the write-select — the resulting G_ca is automatically Hankel/circulant, and I_c = correlation of x with h. **N writes instead of N², and the Toeplitz structure is enforced by geometry rather than by careful programming.**",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal devices still program and drift independently, so passive line-wise writes do not enforce weight sharing or eliminate Toeplitz drift.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "the third wire at each node is a natural half-select/protect line — the triangular analog of the 1T1R selector, but with no transistor.",
+   "reason": "For the passive two-terminal junction network under discussion, the third wire does not automatically act as a selector or protect line; delta-node writes can instead disturb the other two devices, and no triple-coincidence three-terminal cell or derivation is supplied.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "as a relaxation machine (analog Poisson/Laplace solver), a triangular-lattice resistor network",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so it does not directly solve Laplace or Poisson PDEs without the unmentioned structural modification of cutting the wires into segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a triangular-lattice resistor network has better isotropy than a square grid — the leading discretization error of the triangular Laplacian stencil is rotationally symmetric",
+   "reason": "The triangular-stencil isotropy argument concerns a segmented finite-element resistor mesh, not the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Your tri-grid applies a *product of two stored matrices* (plus a direct \"skip\" term — it's literally a linear residual block in hardware). The floating c-layer acts as a hidden layer whose Schur-complement elimination performs the multiplication, in one relaxation time of the network, with zero ADC/DAC round-trip in the middle."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "though you can tame D with fixed shunt conductances"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The floating layer settles at V_c = (Cx) / (row-sums) — that's the canonical normalization operation in cortical models and the denominator structure in attention."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The i + j + k = const constraint gives you convolution geometrically."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be input, output, or hidden layer. Same physical array gives you six different operators"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "grounding c cleanly recovers pure crossbar behavior, which is a nice built-in test mode"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "a star-connected variant (three memristors per node meeting at a floating center) gives rational terms like g_a g_b/(g_a+g_b+g_c) via the Y-Δ transform"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR012",
+   "quote": "raw synapse density is comparable to, not better than, a crossbar. The win is *functional*, not areal."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "three devices crowd each triple point"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D is the diagonal of total conductance on each c-line, so you get a *normalized* product B·D⁻¹·C rather than B·C"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "the product term comes attenuated by D⁻¹ (passivity means ‖B D⁻¹ C‖ is bounded — you can't get gain, so deep chaining attenuates signal like any passive network)"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "the same mechanism that gives you B D⁻¹ C x means you can never read \"just A\" unless you ground c"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A true *trilinear* tensor contraction Σ T_ijk x_i y_j z_k is **not** achievable with passive linear devices (superposition forbids it)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add wire resistance to see how the matrix-product accuracy degrades at realistic array sizes"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The floating layer loads the inputs: V_c follows x, so input drivers see a state-dependent load",
+   "reason": "Floating-family operation changes the input-side loading and makes it dependent on the programmed network, a design-specific driver-loading concern not explicitly covered by a dossier critique."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "depth_structure": {
+  "quote": "three devices crowd each triple point, and you get 3 matrices per ~N² nodes",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "The i + j + k = const constraint gives you convolution geometrically.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$y = \\big(G_{ab}^T + G_{bc}\\,D^{-1}\\,G_{ca}\\big)\\,x$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Note the catch: D is the diagonal of total conductance on each c-line, so you get a *normalized* product B·D⁻¹·C rather than B·C",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "three devices crowd each triple point, and you get 3 matrices per ~N² nodes",
+   "reason": "The reply treats the array as a generic collection of triple points and omits the sketch's bounded 19-junction hexagonal active region and six c-less corner crossings.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the a↔c device at node (i,k) *lies on* b-line j = n−i−k",
+   "reason": "The drawn labelling gives c = a − b + 2; the stated constant-sum relation would require an explicit index reversal that the reply does not provide.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The i + j + k = const constraint gives you convolution geometrically.",
+   "reason": "The reply subsequently calls the same readout a correlation without explaining the index reversal that distinguishes discrete convolution from cross-correlation.",
+   "reference": "ER011"
+  }
+ ],
+ "quantitative_results": [
+  "Verified above to machine precision",
+  "N writes instead of N²",
+  "A crossbar storing a convolution kernel wastes N² devices on N degrees of freedom",
+  "Same physical array gives you six different operators",
+  "three devices crowd each triple point",
+  "you get 3 matrices per ~N² nodes"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think the fused-product-without-ADCs result is the one with legs — that's a paper-shaped idea."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That middle conversion step is precisely the energy bottleneck in today's two-crossbar pipelines, so fusing it into the physics is a real win.",
+    "**2. Divisive normalization for free.**",
+    "**4. Three-way symmetry = operational flexibility.**",
+    "The win is *functional*, not areal."
+   ]
+  }
+ }
+}

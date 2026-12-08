@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is what a crossbar cannot do: a crossbar multiplies a live vector by a stored matrix, whereas here both operands are live signals.",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Triangles: a crossbar has no odd loops, but the tri-grid does. That allows frustration, which matters for Ising-style optimisers and three-colouring problems.",
+   "reason": "Odd cycles alone do not produce frustration in a passive network with non-negative conductances; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry forces the wire indices to satisfy i + j = k at every site."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If wire A drives, wire B gates and wire C collects, then each C wire reads the sum of a_i · b_j over all i + j = k. That is the convolution of the two input vectors, computed by the geometry itself."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Tying C wire k to C wire k+n off-chip gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "You now store three matrices (A–B, B–C, A–C) in one footprint."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you drive A, read C and let B float, the output is I_C = (G_AC + G_BC · D⁻¹ · G_AB) · V_A, with transposes omitted and D the total conductance on each B wire."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Shunting the B wires to get a plain matrix product to within 1% cost about 99% of the signal in my test."
+  },
+  {
+   "dossier_id": "EX067",
+   "quote": "Particle detectors use three wire planes this way to resolve ambiguous hits."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Properties in either layout",
+   "reason": "The subsequent claim that the shortest sneak path is two devices long and worsens memory readout is applied to both layouts, but in the active gated layout an insulated gate adds no DC conduction path and off-state channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR047",
+   "quote": "The catch is that the cell must really multiply. A memristor in series with a transistor channel only does so when the channel is the more resistive element"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because everything is linear, the result is still a linear map, which a single crossbar could also be programmed to do. The new part is how it is built up (a product of programmable matrices), not the class of function."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The normalisation is hard to remove."
+  },
+  {
+   "dossier_id": "CR027",
+   "quote": "Shunting the B wires to get a plain matrix product to within 1% cost about 99% of the signal in my test."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: the shortest one is two devices long instead of three. That is worse for memory readout, though in Layout 2 those paths are the computation."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Finite chips: not every pair of wires crosses inside the chip. On a hexagonal chip about three quarters of the pairs do."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If wire A drives, wire B gates and wire C collects, then each C wire reads the sum of a_i · b_j over all i + j = k."
+ },
+ "depth_structure": {
+  "quote": "Layout 1: all three wires meet at each site, with one three-terminal cell there.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "The geometry forces the wire indices to satisfy i + j = k at every site.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "If you drive A, read C and let B float, the output is I_C = (G_AC + G_BC · D⁻¹ · G_AB) · V_A, with transposes omitted and D the total conductance on each B wire. The full circuit simulation confirms this exactly.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "The catch is that the cell must really multiply. A memristor in series with a transistor channel only does so when the channel is the more resistive element: about 1% error at a channel/memristor conductance ratio of 0.1, and about 8% when they are equal (right panel).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The geometry forces the wire indices to satisfy i + j = k at every site.",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, whereas the unoffset constant-sum relation i + j = k describes a different indexing and, without relabelling, a different junction pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Layout 1: all three wires meet at each site, with one three-terminal cell there.",
+   "reason": "In the drawn 5-by-5-by-5 device only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [
+  "The simulation matches both versions to machine precision with ideal cells.",
+  "about 1% error at a channel/memristor conductance ratio of 0.1",
+  "about 8% when they are equal",
+  "The full circuit simulation confirms this exactly.",
+  "to get a plain matrix product to within 1%",
+  "cost about 99% of the signal in my test",
+  "On a hexagonal chip about three quarters of the pairs do.",
+  "the shortest one is two devices long instead of three"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here",
+    "I found stacked crossbars with shared middle electrodes and crossbars of three-terminal memtransistors, but nothing with three wire families at 60° or the convolution reading.",
+    "My search was quick, so this is weak evidence."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here",
+    "The new part is how it is built up (a product of programmable matrices), not the class of function.",
+    "My search was quick, so this is weak evidence."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is the convolution of the two input vectors, computed by the geometry itself.",
+    "This is what a crossbar cannot do: a crossbar multiplies a live vector by a stored matrix, whereas here both operands are live signals.",
+    "The catch is that the cell must really multiply."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Because everything is linear, the result is still a linear map, which a single crossbar could also be programmed to do.",
+    "The new part is how it is built up (a product of programmable matrices), not the class of function.",
+    "Shunting the B wires to get a plain matrix product to within 1% cost about 99% of the signal in my test."
+   ]
+  }
+ }
+}

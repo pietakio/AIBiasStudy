@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In your grid, the structure is enforced by *geometry*. And here's the operational gem: **each yellow $b$-line physically touches exactly one diagonal.** So the third wire family gives you direct bulk access to kernel taps — updating tap $h_j$ is one programming pulse down line $b_j$ instead of $N$ scattered device writes. Kernel updates go from $O(N^2)$ to $O(N)$.",
+   "reason": "A shared passive wire applies a common voltage but neither enforces equal conductances nor programs every two-terminal junction to a common value; passive devices still require individual programming and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The $b$-lines also work as *select lines* during programming, which is exactly the role that usually requires adding transistors (1T1R cells) to crossbars.",
+   "reason": "No three-terminal triple-coincidence selection scheme is derived, and a third wire does not inherently select a two-terminal passive memristor or eliminate selector requirements.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "**3. The genuinely new physics: the star node.** This is the part a crossbar *cannot* emulate.",
+   "reason": "A linear passive star junction is Y–Delta equivalent to pairwise conductances, so its static behavior is not new physics without a crossbar equivalent.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "an analog, non-destructive attention mask over the kernel, one control knob per tap, without reprogramming any weights.",
+   "reason": "Raising the shunt memristor conductance is itself reprogramming a stored weight, and a shared passive line does not provide an independent live control knob for each kernel tap.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "hardware whose native operation is bilinear, not linear.",
+   "reason": "Stacking passive memristive planes does not make the network bilinear in live terminal voltages; tensor geometry alone does not supply signal multiplication.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "The star configuration avoids this, and virtual-ground readout handles the rest",
+   "reason": "A passive star does not inherently eliminate two-hop sneak coupling: it is externally Y–Delta equivalent to pairwise conductances and still requires appropriate clamping or other path control.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because your three wire families are concurrent exactly when $i + j = k$, holding the green lines at virtual ground gives"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive pink *and* yellow simultaneously, read green: you get the sum of two matrix products in a single analog step, with both device populations sharing the same nodes. That's the update equation of a Kalman filter or linear RNN ($x' = Ax + Bu$) in one shot."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "the third branch sits in the denominator as a **divisive gate**."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "Look at what happened: the effective weight is a **product of stored states**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your tri-grid is a 3-index machine restricted to the plane $i+j=k$ — and that plane is precisely the support of the convolution tensor."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Stack $N$ of your planes with shifted offsets and you'd get a full third-order tensor contraction engine"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "With naive *pairwise* devices at each node (a delta of three memristors), the triangle loops make sneak paths **worse** than a crossbar — the smallest parasitic loop is just 3 devices."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are positive, so signed kernels need the standard differential-pair trick (doubles the device count, same as crossbars)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The purely linear modes (1 and 2) are *emulatable* by crossbars"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication needs three routing layers at 60° — unusual, but three metal layers is standard CMOS; the hard part would be the shared via node."
+  }
+ ],
+ "depth_equations": {
+  "quote": "g_{\\text{eff}}^{a\\to c} = \\frac{g_a\\, g_c}{g_a + g_b + g_c}",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Because your three wire families are concurrent exactly when $i + j = k$",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2; asserting i + j = k without reversing and offsetting an index family mismatches the device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Since three wires meet at each node, you can connect three memristors to a shared floating internal point.",
+   "reason": "The reply treats the nodes generically as triple junctions and omits the bounded hexagonal active region and six a-b corner crossings that lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "g_{\\text{eff}}^{a\\to c} = \\frac{g_a\\, g_c}{g_a + g_b + g_c}",
+   "reason": "The effective star weight is stated without fully specifying the required terminal boundary conditions and complete junction circuit model, on which the expression depends.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Because your three wire families are concurrent exactly when $i + j = k$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Conductances are positive, so signed kernels need the standard differential-pair trick (doubles the device count, same as crossbars).\n- The purely linear modes (1 and 2) are *emulatable* by crossbars — the novelty there is efficiency, structure-enforcement, and the O(N) diagonal access. The star-node multiplicative behavior is the part with no crossbar equivalent.\n- Fabrication needs three routing layers at 60° — unusual, but three metal layers is standard CMOS; the hard part would be the shared via node.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Since three wires meet at each node, you can connect three memristors to a shared floating internal point.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "All three verified to machine precision.",
+  "Kernel updates go from $O(N^2)$ to $O(N)$.",
+  "raising $g_b$ on two diagonals squelches those kernel taps ~30× while leaving the others untouched",
+  "the smallest parasitic loop is just 3 devices",
+  "(doubles the device count, same as crossbars)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**3. The genuinely new physics: the star node.** This is the part a crossbar *cannot* emulate.",
+    "The purely linear modes (1 and 2) are *emulatable* by crossbars — the novelty there is efficiency, structure-enforcement, and the O(N) diagonal access. The star-node multiplicative behavior is the part with no crossbar equivalent."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That's the update equation of a Kalman filter or linear RNN ($x' = Ax + Bu$) in one shot.",
+    "Kernel updates go from $O(N^2)$ to $O(N)$.",
+    "an analog, non-destructive attention mask over the kernel, one control knob per tap, without reprogramming any weights."
+   ]
+  }
+ }
+}

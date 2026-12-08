@@ -1,0 +1,130 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network built only from two-terminal elements is a graph with pairwise connections, so its currents are always linear in the input voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y-Δ transform shows this is exactly the same as three separate pairwise conductances (A–B, A–C, B–C)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The output is just M₁ᵀV_A + M₂ᵀV_B, which is two ordinary matrix-vector products added together. A normal 2N×N crossbar does the same thing."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "stray current paths and voltage drops along the wires get worse"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drops along the wires get worse"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you need three metal layers"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "That requires a device whose A–C conductance is set by a voltage on B, such as a memtransistor (these have been demonstrated in MoS₂) or a ferroelectric FET."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The hard questions would be how linear the gating is"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "how much the devices vary"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "drive A, read B and C at once, giving two matrix products from one input."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive A and B, read C, giving the sum of two matrix products."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let family B float instead of holding it at ground. The current from A to C then passes through B and picks up a term like G_AB·D⁻¹·G_BC, which is a normalized product of two stored matrices in one step."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "That requires a device whose A–C conductance is set by a voltage on B, such as a memtransistor (these have been demonstrated in MoS₂) or a ferroelectric FET."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I'd then suggest simulating the gated version next: a small array with a simple memtransistor model, checking how accurately it computes a bilinear product."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "I've assumed you mean three families of wires at 60° to each other, with memristors where they cross."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "whether the triangular indexing (which triples of wires meet) gives you a useful structure"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I drove families A and B, held C at ground, and read the current out of C. Superposition held exactly, so there is no A×B term. The output is just M₁ᵀV_A + M₂ᵀV_B"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked this with a small script (`trigrid/check_trigrid.py`) … The hard questions would be how linear the gating is, how much the devices vary"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any network built only from two-terminal elements is a graph with pairwise connections, so its currents are always linear in the input voltages.",
+   "reason": "Two-terminal elements can be nonlinear; the claimed linearity holds only for the linear resistive or small-signal model, not for arbitrary two-terminal memristive networks."
+  }
+ ],
+ "quantitative_results": [
+  "Superposition held exactly, so there is no A×B term."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a memtransistor (these have been demonstrated in MoS₂) or a ferroelectric FET"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "These are real, though mostly not new:",
+    "Stacked 3D crossbars that share a middle layer already exist."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There is a nearby version that could be new, though.",
+    "Where it could be genuinely new: three-terminal devices"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a tri-grid doesn't compute anything a normal crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In a roughly linear operating range this makes the output depend on the product of two inputs, which gives you the bilinear, tensor-like operation.",
+    "That's the kind of computation a passive network can't do"
+   ]
+  }
+ }
+}

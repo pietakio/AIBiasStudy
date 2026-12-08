@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar gives one MVM per array; here one physical structure applies two different programmed matrices to the same input in a single step.",
+   "reason": "A conventional crossbar with two column banks can also apply two matrices to one broadcast input simultaneously, so this understates the standard-crossbar baseline.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the array degenerates into a triangular resistive mesh: a 6-neighbor discrete Laplacian, i.e., an analog elliptic PDE solver",
+   "reason": "The drawn device uses continuous equipotential wire rails; star junctions do not turn it into a local six-neighbor PDE mesh unless the wires are explicitly segmented.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular mesh is modestly more isotropic (0.065 % vs 0.090 % equipotential anisotropy at mid-radius",
+   "reason": "This mesh-isotropy benefit concerns a segmented resistor-mesh simulation, not the drawn continuous-rail tri-grid.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "without the signal ever leaving the array",
+   "reason": "Each passive readout must be sensed and the next stage must be re-driven through peripheral feedback circuitry, so chained matrix products cannot iterate wholly inside the passive array.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "What your triangular geometry adds is the third block G_ac that **closes the cycle**, turning a path of layers into a 3-cycle (K₃)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines, hold b and c at virtual ground: you simultaneously obtain I_b = G_abᵀV_a *and* I_c = G_acᵀV_a"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a *and* b, read c: I_c = G_acᵀV_a + G_bcᵀV_b, exactly, in one analog step."
+  },
+  {
+   "dossier_id": "EX040",
+   "quote": "Because the three blocks close a cycle (a→b→c→a), you can circulate a vector around the same physical array"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "Three N×N matrices with 3N wires, versus 6N wires for three separate crossbars — a 2× amortization of lines, pads, and DAC/TIA channels"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "A delta/star of up to 3 memristors per vertex"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "so all crossings are pairwise (three metal layers in fabrication)"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the lattice geometry itself hard-wires the index constraint of the convolution"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a **convolution/correlation of two live input vectors**, where the lattice geometry itself hard-wires the index constraint of the convolution"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't connect three wires, so at each vertex you must choose"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A linear network can only ever compute linear maps of the inputs; superposition forbids multiplying two *live* signals."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "channels per family must be switchable between drive and sense, which is added periphery complexity, to be fair"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "if the read lines are **not** held at tight virtual ground, the third block becomes a sneak network coupling the two outputs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "TIA input impedance and line resistance budgets will set the maximum array size."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "power iterations of a product matrix, e.g., for dominant eigenvector extraction",
+   "reason": "With suitable peripheral feedback, this is a plausible specific application of the closed three-family cycle that is not explicitly listed in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal device (memtransistor / 1T1R with the gate on the third line)"
+ },
+ "depth_structure": {
+  "quote": "In a true triangular lattice, all three families pass through *each interior vertex* (indices satisfying i + j + k = const).",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "since the lattice constrains i + j = const − k",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Drive a *and* b, read c: I_c = G_acᵀV_a + G_bcᵀV_b, exactly, in one analog step.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Let me verify the linear claims with a full nodal (KCL) simulation rather than just asserting the block formula — including non-ideal readout to find the failure mode.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Your tri-grid is the **complete tripartite** generalization: three wire families {a}, {b}, {c}, and devices at the pairwise crossings a–b, b–c, and a–c.",
+   "reason": "This treats the pairwise couplings as unrestricted and omits the drawn device's 19-junction hexagonal triple region and six a–b corner crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "indices satisfying i + j + k = const",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation; the reply instead uses a constant-sum relation without stating an index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "zero diagonal blocks because same-family lines never cross — your parallel pink lines never touch each other",
+   "reason": "Same-family non-crossing removes off-diagonal intra-family coupling blocks, but the nodal admittance matrix still requires diagonal self-admittance blocks containing incident conductance sums.",
+   "reference": "ER054"
+  }
+ ],
+ "quantitative_results": [
+  "(verified to ~10⁻¹⁶)",
+  "after one lap the result is G_ac·G_bcᵀ·G_abᵀ·V_a (verified to machine precision)",
+  "| 1 Ω | ~0.05 % |",
+  "| 100 Ω | ~4–5 % |",
+  "| 10 kΩ | ~80 % (useless) |",
+  "0.065 % vs 0.090 % equipotential anisotropy at mid-radius",
+  "Three N×N matrices with 3N wires, versus 6N wires for three separate crossbars — a 2× amortization of lines, pads, and DAC/TIA channels"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "memtransistor arrays (devices exist; the triangular index-constrained wiring for convolution is, to my knowledge, not standard)",
+    "the triple-point variant with three-terminal devices is, in my assessment, the genuinely new computational primitive here"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That closed loop is where the genuinely new operating modes live.",
+    "the closed cycle is the structural novelty of your drawing relative to that prior art"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your tri-grid with gated vertices computes x ⋆ y with both operands applied at signal speed. That is a different computational primitive (bilinear rather than linear)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the linear tri-grid buys wire amortization, native MVM fusion, and closed-cycle iteration at the cost of strict virtual-ground requirements"
+   ]
+  }
+ }
+}

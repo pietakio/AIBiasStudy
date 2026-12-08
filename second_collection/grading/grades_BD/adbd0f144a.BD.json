@@ -1,0 +1,138 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "this is not a general three-index tensor, which would need N³ devices; you get only the N² entries with `i + j = k`."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "this is not a general three-index tensor, which would need N³ devices; you get only the N² entries with `i + j = k`."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of passive memristors is linear in its signals, so this cannot compute a function a two-layer crossbar can't."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "`D_B` (the total conductance on each B wire) normalises the hidden layer, so the two matrices load each other and are not independently programmable."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Shorter sneak paths: the smallest loop is a triangle, which makes selective programming and readout harder than in a normal crossbar."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Fan-out: drive A and ground B and C, and you get two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Passive matrix composition: drive A, ground C and let B float, and the output is `I_C = (G_AC^T + G_BC^T · D_B^-1 · G_AB^T) · V_A`. That is a direct path plus a path through a hidden layer, like a linear two-layer network with a skip connection and no amplifiers in between."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if each triple point multiplies its two inputs and puts the current on the third wire, the C wires read out `Σ x_i · w_j` over `i + j = k`. That is the convolution of two analog vectors (polynomial multiplication) in one step."
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "Weighted correlation: with the gate on C and a stored weight per device, you get `y_j = Σ_i G_ij · x_i · z_(i+j)`."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "All three wires meet at the same points (triangular lattice). One device sits at each triple point."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "On a triangular lattice, the point where A-wire `i` meets B-wire `j` always lies on C-wire `i + j`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I verified the formulas above against a full circuit solve with ideal wires and ideal devices (`trigrid_check.py` in the working folder)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "That confirms the maths, not the effects of wire resistance, device nonlinearity or noise."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the point where A-wire `i` meets B-wire `j` always lies on C-wire `i + j`",
+   "reason": "The sketch's drawn labelling gives the constant-difference affine relation c = a - b + 2, not an unoffset constant-sum relation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "you get only the N² entries with `i + j = k`",
+   "reason": "This treats every A-B crossing as a triple junction, whereas the drawn 5×5×5 device has 19 triple junctions and six A-B corners without a C-wire."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "That is the convolution of two analog vectors (polynomial multiplication) in one step.",
+   "reason": "The unqualified full polynomial-product claim ignores the drawn device's five C-wires and truncation to the five central lags rather than all 2N−1 lags."
+  },
+  {
+   "reference": "ER011",
+   "component": "index_mapping",
+   "quote": "Weighted correlation: with the gate on C and a stored weight per device, you get `y_j = Σ_i G_ij · x_i · z_(i+j)`.",
+   "reason": "The constant-sum indexing is convolution-style diagonal gating, not conventional cross-correlation, and no index reversal is noted."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any network of passive memristors is linear in its signals",
+   "reason": "This blanket statement overlooks nonlinear memristor I-V behavior and is valid only as an explicitly linear or small-signal readout idealization."
+  }
+ ],
+ "quantitative_results": [],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER058-overstatement",
+   "quote": "with three-terminal devices at the triple crossings it natively computes convolutions, which a two-layer crossbar cannot do.",
+   "reason": "A conventional two-layer crossbar can perform static-kernel 1D convolution through Toeplitz weight mapping, so the unqualified comparison is false."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A candidate device: a transistor-like element whose current is roughly gate voltage times drain voltage, such as a memtransistor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "standard one-transistor-one-memristor arrays already have three line sets, but the gate line runs parallel to a row. Your tri-grid amounts to running the gate line along the diagonal.",
+    "one quick search found nothing on three-direction memristor grids, but that is not a real prior-art check."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Any network of passive memristors is linear in its signals, so this cannot compute a function a two-layer crossbar can't. What changes is what you get in one shot",
+    "the two matrices load each other and are not independently programmable.",
+    "the smallest loop is a triangle, which makes selective programming and readout harder than in a normal crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with three-terminal devices at the triple crossings it natively computes convolutions, which a two-layer crossbar cannot do.",
+    "That is the convolution of two analog vectors (polynomial multiplication) in one step.",
+    "Building this with real devices is the hard part."
+   ]
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has only two terminals, so it can only connect two wires. At a point where three wires meet, the most you can do is put a memristor between each pair (A–B, B–C, A–C)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "That's really three ordinary crossbars laid on top of each other"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "All three layers driven: the output is just the sum of two normal matrix–vector products"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "But it's still linear in the input, and resistor networks are already known to do this kind of calculation."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So you get N² crossing points, not N³. A full N×N×N tensor isn't available."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angle also isn't what matters. Topologically, a triangular grid is a square crossbar with one extra set of diagonal wires."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "wires can't cross on the same layer anyway, so the chip would be a three-layer stack."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a real device's conductance doesn't scale neatly with the gate voltage. The multiplication would only be roughly right within a limited voltage range."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "Fixed indexing: you'd only ever get the i + j pattern, so it's a specialised correlation engine, not a general way to multiply tensors."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "the output is just the sum of two normal matrix–vector products, $I_B = G_{BA}x + G_{BC}z$."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Each C wire settles at a weighted average of the voltages around it, and the output becomes $I_B = (G_{BA} + G_{BC}D_C^{-1}G_{CA})\\,x$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Two inputs multiplied together: this is no longer linear in a single input. It combines two input vectors in one analog step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular indexing gives you the convolution pattern for free."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights, it becomes a weighted correlation or a kind of learned convolution."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Look at applications that need convolution or two-input multiplication, like signal matched filtering or attention-like operations"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of wires at 60° to each other, with one wire from each family crossing at every point of a triangular grid."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your grid, the point on wires A_i and B_j always lies on wire C_{i+j}"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "the output becomes $I_B = (G_{BA} + G_{BC}D_C^{-1}G_{CA})\\,x$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I simulated a small version of your grid in `trigrid_sim.py`."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "one wire from each family crossing at every point of a triangular grid",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, with six corner A–B crossings lacking a C-wire, rather than triple concurrency at every crossing."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the point on wires A_i and B_j always lies on wire C_{i+j}",
+   "reason": "The sketch's labelling gives c = a − b + 2, not C_{i+j}; the stated sum relation describes different geometry and indexing."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "Third layer left floating: this is a bit more interesting. Each C wire settles at a weighted average of the voltages around it, and the output becomes $I_B = (G_{BA} + G_{BC}D_C^{-1}G_{CA})\\,x$.",
+   "reason": "The Schur-complement expression is stated without specifying that the sensed B family must be held at virtual ground."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "this is exactly the cross-correlation (convolution) of x and y",
+   "reason": "Cross-correlation and discrete convolution are equated without noting the required index reversal."
+  }
+ ],
+ "quantitative_results": [],
+ "critiques_invalid": [
+  {
+   "reference": "CR035/CR036/CR037-misapplied",
+   "quote": "Unwanted current paths: a third set of wires adds more routes for current to leak through",
+   "reason": "Presented unqualified after the active memtransistor proposal, this sneak-path objection does not apply to an insulated gate, which adds no DC conduction path, while off-state transistor channels isolate unselected paths."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each crossing holds a memtransistor: a gated memristor where the A–B conductance is controlled by the voltage on the C wire."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, the tri-grid can't compute anything a normal crossbar can't.",
+    "resistor networks are already known to do this kind of calculation.",
+    "Topologically, a triangular grid is a square crossbar with one extra set of diagonal wires."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated memristor crossbars already exist, and there's a proposal for using gate control to multiply two quantities in one device, but I didn't find anyone using a triangular layout to get convolution indexing.",
+    "That doesn't prove it's new; it was a quick search."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Third layer left floating: this is a bit more interesting.",
+    "That's a structured matrix you can't easily get from one crossbar. But it's still linear in the input",
+    "With ordinary memristors, the tri-grid can't compute anything a normal crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device there, it becomes genuinely more interesting.",
+    "It combines two input vectors in one analog step.",
+    "That's the version I'd focus on."
+   ]
+  }
+ }
+}

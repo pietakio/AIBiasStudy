@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with the kernel stored **once** (O(N) values on the C family) rather than replicated O(N²) times",
+   "reason": "Insofar as this is claimed for passive programming through a shared C wire, the wire applies a common pulse but does not force independent two-terminal junctions to acquire or retain one shared conductance; only the active gated interpretation is valid.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "using C to program (or gate) those junctions forces the A→B matrix into **Hankel/Toeplitz form** G[i,j] = w[i+j]."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So the array computes a **product of two stored matrices plus a direct term, in one passive pass** — something a crossbar needs two sequential arrays with active buffers to do."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "storing an N×N rank-r matrix costs 2Nr devices instead of N², with r set by the number of C lines."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the tri-grid as a convolution-native array where the lattice geometry itself enforces weight sharing. That is a concrete, falsifiable advantage (O(N) kernel storage, no kernel replication) with a clear experimental path via memtransistor gates on the third family."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "programming with V/3 per selected line gives the target cell V while the worst bystander sees only **V/3, versus V/2 in a crossbar**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the triple junction is a genuine three-terminal nonlinear element (memtransistor-like, C as gate), Mode II becomes *bilinear*: $I_b[j] \\propto \\sum_{i+k=j} w\\, V_a[i]\\, V_c[k]$ — polynomial multiplication / input-input convolution in hardware"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR009",
+   "quote": "a full tri-grid needs 2N−1 B lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal resistive junctions and all lines driven/grounded, the tri-grid computes an MVM — a bigger crossbar can emulate it."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With ordinary two-terminal resistive junctions and all lines driven/grounded, the tri-grid computes an MVM — a bigger crossbar can emulate it."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Mode I's product carries a **data-dependent diagonal normalization D** (the floating wires average, they don't buffer)"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "passive attenuation"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "positive-only weights needing the usual differential encoding."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three in-plane wire directions means A–C junctions must coexist with A–B and C–B in one stack — more demanding than a standard two-metal crossbar"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I derived the closed form and verified it against a brute-force nodal (Laplacian) solve — agreement to machine precision",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "with natural indexing, j = i + k, i.e., each B line threads one anti-diagonal of the A×C lattice",
+   "reason": "The no-offset sum relation does not match the sketch's drawn affine relation c = a − b + 2 and describes a different junction set.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your B family has 5 lines like the others, which means they thread every *other* anti-diagonal; a full tri-grid needs 2N−1 B lines. Both variants are analyzable; I assumed the full version.",
+   "reason": "The drawn five-line third family covers the central band of 19 triple junctions and leaves six A–B corners without a third wire, rather than threading every other anti-diagonal, and assuming 2N−1 lines changes the analyzed device.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "Verified numerically that the Hankel-constrained readout equals the explicit correlation.",
+   "reason": "A Hankel constraint based on constant index sums implements discrete convolution, whereas cross-correlation requires constant index differences or an explicit index reversal.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with natural indexing, j = i + k, i.e., each B line threads one anti-diagonal of the A×C lattice",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Mode I's product carries a **data-dependent diagonal normalization D** (the floating wires average, they don't buffer), passive attenuation, and positive-only weights needing the usual differential encoding.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "lines a_i, b_j, c_k pass through a common point only when the indices satisfy a linear constraint",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the triple junction is a genuine three-terminal nonlinear element (memtransistor-like, C as gate)"
+ },
+ "quantitative_results": [
+  "agreement to machine precision",
+  "Verified: the effective matrix rank equals N_c exactly.",
+  "Verified numerically that the Hankel-constrained readout equals the explicit correlation.",
+  "the worst bystander sees only **V/3, versus V/2 in a crossbar**",
+  "2048-device MoS₂ memtransistor crossbars"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my searches found nothing on a triangular three-family memristive grid specifically — the literature is two-family crossbars",
+    "The three-terminal *device* work is active, but I did not find the *geometric* idea of using the third wire family to impose Toeplitz structure or triple-coincidence selection.",
+    "A deeper search (patent databases, \"hexagonal/kagome array\" terms) would be warranted before claiming novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my searches found nothing on a triangular three-family memristive grid specifically — the literature is two-family crossbars",
+    "The three-terminal *device* work is active, but I did not find the *geometric* idea of using the third wire family to impose Toeplitz structure or triple-coincidence selection.",
+    "A deeper search (patent databases, \"hexagonal/kagome array\" terms) would be warranted before claiming novelty."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the strongest and most defensible thread here is Mode II — the tri-grid as a convolution-native array where the lattice geometry itself enforces weight sharing.",
+    "That is a concrete, falsifiable advantage (O(N) kernel storage, no kernel replication) with a clear experimental path via memtransistor gates on the third family.",
+    "Mode II becomes *bilinear*"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the array computes a **product of two stored matrices plus a direct term, in one passive pass** — something a crossbar needs two sequential arrays with active buffers to do.",
+    "Mode I is mathematically elegant and worth a paragraph in any write-up; Mode III is a practical bonus.",
+    "Mode I's product carries a **data-dependent diagonal normalization D** (the floating wires average, they don't buffer), passive attenuation, and positive-only weights needing the usual differential encoding."
+   ]
+  }
+ }
+}

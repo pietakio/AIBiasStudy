@@ -1,0 +1,154 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a flat grid has only about N² junctions, so it can't hold a full N×N×N tensor. You get one slice of it"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "wires of different lengths at the hexagonal edges"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No arrangement of linear resistors can produce a true three-way term like xᵢ·yⱼ·z_k."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y-shaped junction of three memristors is exactly equivalent to three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The normalization D also comes from the device values, so you can't set it independently."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more stray current paths through unselected devices (the \"sneak path\" problem)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A–C devices that pass through the B layer"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the line indices satisfy i + j + k = constant. So the third index is fixed by the other two"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get two matrix products from the same input at once, I_B = G_ABᵀx and I_C = G_ACᵀx."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That looks like two layers with a skip connection computed in one passive step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With programmed g, it's a weighted convolution in which both inputs can change at run time."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "which matters for attention-style products (two signals multiplied, not signal times stored weight) and for signal processing."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "followed by simulating the three-terminal version with realistic device behaviour, since real devices aren't perfect multipliers."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "a neat circuit, but no new kind of computation. It's equivalent to two-layer crossbars, and the fabrication cost is higher.",
+   "reason": "The summary dismisses the distinct floating-family Schur-complement operating mode that the reply itself had just described as computing two layers with a skip connection in one passive step."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A square crossbar can't do that, because its stored weights are fixed and only one input is live.",
+   "reason": "This overgeneralizes from passive two-terminal crossbar reads: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor is one real example (Sangwan et al., *Nature* 2018)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "All three lines meet at each point"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the line indices satisfy i + j + k = constant."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_C = G_ACᵀx + G_BCᵀ D⁻¹ G_ABᵀx, where D is the total conductance on each B wire."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the main claims numerically in `trigrid_check.py` in the working folder, and all of them passed."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "All three lines meet at each point",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among the 25 a–b crossings, with six corner crossings lacking a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the line indices satisfy i + j + k = constant.",
+   "reason": "Without specifying an index reversal, this does not match the sketch's drawn affine relation c = a − b + 2."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "With uniform g, that's exactly a **cross-correlation (convolution)** of x and z",
+   "reason": "Cross-correlation and discrete convolution are equated without noting the required index reversal."
+  }
+ ],
+ "quantitative_results": [
+  "a flat grid has only about N² junctions"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the tri-grid uses ordinary two-terminal memristors, it doesn't compute anything new",
+    "It's equivalent to two-layer crossbars"
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature on multi-terminal crossbars yet."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's a high price for no new computing power.",
+    "a neat circuit, but no new kind of computation. It's equivalent to two-layer crossbars, and the fabrication cost is higher."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal version:** a worthwhile research direction.",
+    "It natively computes products of two live signals with convolution-like index structure"
+   ]
+  }
+ }
+}

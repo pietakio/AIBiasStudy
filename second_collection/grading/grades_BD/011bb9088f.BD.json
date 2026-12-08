@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is the capability I would call different in kind, because a standard crossbar is linear in its inputs.",
+   "reason": "Only passive two-terminal crossbar reads are necessarily linear in the live inputs; conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "That matters for frustrated Ising-type problems",
+   "reason": "Odd cycles alone do not produce frustration with non-negative passive conductances; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism, none of which is specified here.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "**(b) Offset by half a pitch (kagome lattice):** only pairwise crossings exist, giving three separate matrices G_AB, G_BC and G_AC."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "| Driven | Sensed | Sensed | Two matrix-vector products sharing one input |"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "| Driven | Driven | Sensed | I_C = G_ACᵀ v_A + G_BCᵀ v_B |"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The third row is the new one: a matrix product plus a direct (\"skip\") term in a single settling step, with no amplifiers between stages."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Uniform T:** this is the convolution of two live signal vectors, with no stored kernel."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**C_k tied to C_{k+n} off-array:** this gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Programmable T (for example, memtransistors):** this gives a stored family of bilinear forms."
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "That matters for frustrated Ising-type problems and three-layer Boltzmann machines."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a planar layout has only O(n²) sites, so it cannot hold a general n×n×n tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "in a hexagonal region each pairwise matrix is only 75% populated, in a band where the third index stays in range."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "With ideal wires, each wire is an equipotential, so only the incidence pattern matters: which wires meet at a device."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any network of two-terminal linear devices can already be realised with ordinary crossbars and interconnect."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Each B voltage is a weighted average of the A voltages, so this is not a free matrix product."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The limitation is that the product is normalized and attenuating."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor approximates this only to first order at small drain–source bias."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "A–C devices in the offset geometry must pass the B layer. By my hand estimate, clearance vanishes when wire width equals half the pitch.",
+   "reason": "This offset-layout clearance estimate is not covered by the dossier's coincident-triple-point fabrication critique, and its correctness depends on the unspecified vertical stack and geometry."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Programmable T (for example, memtransistors):** this gives a stored family of bilinear forms."
+ },
+ "depth_structure": {
+  "quote": "**(a) Aligned (triangular lattice):** every crossing is a triple point where A_i, B_j and C_k meet, with i + j + k = constant.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "In both cases the third index is fixed by the other two: the C wires run along the anti-diagonals of the A×B array.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "The floating-layer formula agrees with a full nodal solve to machine precision, and the index rule and convolution results are also checked, in `trigrid_check.py`.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "The floating-layer formula agrees with a full nodal solve to machine precision, and the index rule and convolution results are also checked, in `trigrid_check.py`.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "every crossing is a triple point where A_i, B_j and C_k meet, with i + j + k = constant.",
+   "reason": "The sketch's labels imply c = a − b + 2, a constant-difference relation; the stated constant-sum relation would require an explicit index reversal and changes the native diagonal readout."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "**(a) Aligned (triangular lattice):** every crossing is a triple point where A_i, B_j and C_k meet",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "in a hexagonal region each pairwise matrix is only 75% populated, in a band where the third index stays in range.",
+   "reason": "The drawn a–b bank has devices at all 25 crossings; only the a–c and b–c banks are restricted to the 19-junction band, so the claim about each pairwise matrix is incorrect."
+  }
+ ],
+ "quantitative_results": [
+  "in a hexagonal region each pairwise matrix is only 75% populated",
+  "The floating-layer formula agrees with a full nodal solve to machine precision",
+  "By my hand estimate, clearance vanishes when wire width equals half the pitch."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a patent search summary describes a three-layer nanowire crossbar with layers rotated about 60° (Wu and Williams, US 7,763,978).",
+    "a 2025 Nature Communications paper reports MoS₂ memtransistor crossbars with gate bias applied during operation.",
+    "I found no paper on anti-diagonal readout for convolution, but four quick searches do not establish novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the capability I would call different in kind, because a standard crossbar is linear in its inputs.",
+    "A real transistor approximates this only to first order at small drain–source bias."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The third row is the new one: a matrix product plus a direct (\"skip\") term in a single settling step, with no amplifiers between stages.",
+    "The limitation is that the product is normalized and attenuating."
+   ]
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A vanilla crossbar needs two arrays or two phases; yours does it in one.",
+   "reason": "A conventional crossbar with stacked row banks can also compute a fused two-input sum in one KCL readout step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "so the array computes something like `z_j = Σ_ik T_ijk x_i y_k` — a **trilinear form / 3-tensor contraction in analog**",
+   "reason": "The planar tri-grid has only O(N^2) junctions on a diagonal tensor slice and cannot realize an unconstrained N^3 three-tensor contraction as written.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "a primitive the 2D crossbar fundamentally cannot express because bilinearity requires three independent ports",
+   "reason": "Two-layer 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Odd cycles → **geometric frustration** → spin-glass-like landscapes",
+   "reason": "Odd cycles merely permit frustration; passive non-negative conductances remain ferromagnetic, and frustration requires signed or inverting couplings or coupled oscillators.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "stacked 3D crossbars (which exist) share a middle layer and give you A–B and B–C, but they never close the A–C edge. Closing the triangle changes the graph from bipartite to **tripartite with 3-cycles**"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "**Kagome variant** — the three line families are offset so intersections are always *pairwise* ... Every junction is an ordinary 2-terminal memristor. Three interleaved crossbars sharing wires."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Now each junction needs a **3-terminal device** — and those exist! They're called **memtransistors** (a gate terminal modulates a memristive channel)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**I_B = G_ABᵀ V_A + G_CBᵀ V_C** → that's **y = W₁x₁ + W₂x₂**, a *fused two-matrix multiply-accumulate in one analog step*."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "**Native affine maps**: set V_C to a constant rail and `y = Wx + b` comes out directly"
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "**Native signed arithmetic**: drive C negative and G_CB is your subtractive rail, no differential column doubling."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three resident matrices, zero-cost role rotation**: the grid stores G_AB, G_BC, G_AC simultaneously, and you choose which is \"input→output\" each phase just by re-assigning driver/reader roles."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**I_B = [G_ABᵀ + G_CBᵀ S⁻¹ G_ACᵀ] V_A**, where S = diag(total conductance on each C line)."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "That `S⁻¹ G_ACᵀ` is a *degree-normalized* matrix — a random-walk / graph-diffusion operator!"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "clamping all three families *eliminates floating sneak paths entirely*, because every two-device path passes through a low-impedance node."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the half-select problem during *programming* gets hairier (writing one device disturbs lines shared by two other grids — probably needs a 3-phase write protocol)",
+   "reason": "For pairwise two-terminal devices, holding all unselected wires across all three families at V_write/2 preserves the standard V/2 half-select scheme; a special three-phase protocol is not shown to be necessary.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along wires limits scale as usual"
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_B = [G_ABᵀ + G_CBᵀ S⁻¹ G_ACᵀ] V_A**, where S = diag(total conductance on each C line).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Now each junction needs a **3-terminal device**",
+   "reason": "A concurrent passive triple junction can instead be implemented as a Y-star or delta of two-terminal memristors; a three-terminal active device is not required.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "That normalized operator is literally a random-walk transition matrix",
+   "reason": "Because each floating line also has conductance to the grounded readout family, its rows generally sum to less than one, giving an absorbing or substochastic operator rather than a stochastic transition matrix.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "z_j = Σ_ik T_ijk x_i y_k",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three regimes check out against the full Kirchhoff solve.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**Triangular-lattice variant** — spacings tuned so all three lines *concur* at each vertex.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "They're called **memtransistors** (a gate terminal modulates a memristive channel)."
+ },
+ "quantitative_results": [
+  "Verified (full Kirchhoff solve, machine precision)",
+  "Your tri-grid has girth 3."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "3D stacked crossbars (A–B–C vertically, shared middle layer) and memtransistor arrays both exist in the literature.",
+    "what's distinctive in your sketch is the **planar closure of the A–C edge**",
+    "The triangle closure is the genuinely new bit."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "3D stacked crossbars (A–B–C vertically, shared middle layer) and memtransistor arrays both exist in the literature.",
+    "what's distinctive in your sketch is the **planar closure of the A–C edge**",
+    "The triangle closure is the genuinely new bit."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This variant is more exotic and more powerful.",
+    "**Variant 2 (triple points) upgrades the algebra itself.**",
+    "That's multiplicative gating, attention-score-flavored ops, polynomial feature maps..."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "an RNN update `h' = tanh(W_h h + W_x x)` needs exactly the fused two-matrix MAC, so it runs in *one* analog pass instead of two arrays or two phases.",
+    "a floating family gives you **one step of graph diffusion, passively, in a single shot**.",
+    "**Three resident matrices, zero-cost role rotation**"
+   ]
+  }
+ }
+}

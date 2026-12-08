@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR056",
+   "quote": "Physically this needs three metal levels with devices in the inter-level gaps"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "fabricate a three-terminal memristive junction — electrically a Δ of three devices sharing a dot, with Y-Δ equivalence giving you some programming freedom"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "the three devices would couple during programming"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "In Mode 2 my simulation shows ~49% of power burned in the idle a–b crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths are strictly worse than in 2D crossbars during programming"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "three interleaved crossbars — G_ab, G_bc, G_ca — forming a tripartite circuit graph in which **every wire participates in two arrays**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two different matrices applied to the same input in a single analog step, with the input vector loaded once."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That is exactly the LTI state update **x⁺ = Ax + Bu** — the kernel of state-space models, Kalman prediction, and control loops — in one shot"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The G_ca term is a **skip connection**. The idle crossbar isn't parasitic in this mode; the structure computes a residual block, y = (C + BᵀD⁻¹Aᵀ)x, passively."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "So the tri-grid *natively* computes Markov-chain steps, graph diffusion, and PageRank-style iterations"
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "ŷ = (αω + βω²)·x̂, ω = e^(2πi/3), α, β ≥ 0"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "not during virtual-ground readout, which is exact — my simulations include all paths"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "deliberately offset the three crossing sub-lattices so no triple points occur. Option (b) is safer"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Since each *pair* of families crosses, the tri-grid is not one crossbar but **three interleaved crossbars** — G_ab, G_bc, G_ca — forming a tripartite circuit graph"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines a_i, b_j, c_k pass through a *common point* whenever i+j+k is constant"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_ca + G_bcᵀ D⁻¹ G_abᵀ) x, D = diag(G_abᵀ1 + G_bc·1)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All four operating modes verified to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines a_i, b_j, c_k pass through a *common point* whenever i+j+k is constant",
+   "reason": "As written, this constant-sum relation does not match the sketch's drawn constant-difference relation c = a − b + 2; equivalence would require an explicit index reversal that the reply never supplies."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Since each *pair* of families crosses, the tri-grid is not one crossbar but **three interleaved crossbars**",
+   "reason": "The analysis uses a generic three-crossbar model and omits the sketch's finite boundary geometry: 19 triple junctions in a hexagonal active region and six a–b corner crossings without c-wires."
+  }
+ ],
+ "quantitative_results": [
+  "All four operating modes verified to machine precision.",
+  "Every complex weight in the 120°–240° cone is reachable with **non-negative conductances**",
+  "with a differential pair of triples (6 lines/element, also verified)",
+  "3N wires support 3N² devices → **N devices per wire/pin**, versus N/2 for a conventional crossbar (2N wires, N² devices). The tri-grid doubles synaptic density per unit of peripheral circuitry",
+  "In Mode 2 my simulation shows ~49% of power burned in the idle a–b crossbar."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "Writing device (a_i, b_j) now exposes the entire third family to partial bias. A V/3 half-select scheme generalizes, but disturb margins shrink",
+   "reason": "For pairwise two-terminal Δ devices, conventional V/2 biasing still gives exactly V/2 to half-selected devices and 0 V to unselected devices; V/3 triple-coincidence selection can improve rather than shrink the selection margin."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "3N wires support 3N² devices → **N devices per wire/pin**, versus N/2 for a conventional crossbar (2N wires, N² devices). The tri-grid doubles synaptic density per unit of peripheral circuitry",
+   "reason": "The drawn hexagonal device holds 57 Δ-devices, or 63 including corners, rather than 3N²; 3N² requires the offset layout, and even then a balanced crossbar on the same 3N wires holds 2.25N² devices, making the per-pin gain about 1.33× rather than 2×."
+  },
+  {
+   "reference": "BE062",
+   "quote": "the triangular-lattice-as-Laplacian-solver angle (the 6-neighbor stencil is isotropic to higher order than the 5-point one)",
+   "reason": "A local six-neighbor Laplacian stencil requires explicitly cutting the continuous wires into a segmented resistor mesh; it is not a property of the drawn continuous-rail tri-grid."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "fabricate a three-terminal memristive junction — electrically a Δ of three devices sharing a dot"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I was unable to find prior art on an in-plane three-direction memristive lattice",
+    "Modes 3 (passive normalized two-layer with free skip connection) and 4 (ℤ₃ symmetry → native complex arithmetic) are, to my knowledge, properties no existing architecture exhibits"
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "It is a **two-layer network in a single passive pass**",
+    "giving **full complex-valued MVM**",
+    "a two-family crossbar fundamentally cannot do this without decomposing ℂ into four real blocks"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

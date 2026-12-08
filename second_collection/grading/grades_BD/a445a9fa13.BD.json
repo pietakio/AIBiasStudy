@@ -1,0 +1,160 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Also, note how your shaded region is roughly hexagonal: three families of $N$ parallel lines mutually overlap in a hexagon"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "to cover a full $N\\times N$ grid of a–b crossings you'd actually need $2N-1$ green lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "as a *pure resistor* network, the tri-grid is mathematically equivalent to a block crossbar"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "mathematically a block crossbar $[A\\;B]$ can do that too."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more current detours than a crossbar; selectors matter more."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "$a$–$c$ devices need vias skipping the middle layer."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "that constraint, \"indices sum to a constant,\" is literally the index structure of *convolution*."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "With $b$-lines virtually grounded, $\\mathbf{y} = A^{\\mathsf T}\\mathbf{x} + B^{\\mathsf T}\\mathbf{u}$ in a single step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "three matrices ($G^{ab}, G^{bc}, G^{ca}$) packed into one planar array, and any family can play input, output, or bias."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the output becomes $I_j = \\sum_i x_i W_{ij}\\, h_{i+j}$ — the geometry *forces* the index-sum structure of correlation/convolution. My sim matches `np.correlate` to $10^{-20}$."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel living as *voltages on the green lines* — instantly swappable, no reprogramming."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "put oscillators or Ising-type dynamics on your tri-grid instead of static MVMs, and antiferromagnetic couplings can't all be satisfied around a triangle."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "three families of $N$ parallel lines mutually overlap in a hexagon, and to cover a full $N\\times N$ grid of a–b crossings you'd actually need $2N-1$ green lines. Your sketch shows this — the green coverage runs out at the corners!"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$a_i$, $b_j$, $c_k$ pass through a common node only when $i+j=k$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "With $b$-lines virtually grounded, $\\mathbf{y} = A^{\\mathsf T}\\mathbf{x} + B^{\\mathsf T}\\mathbf{u}$ in a single step. I did full nodal analysis with real wire resistance"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "- **Fabrication:** three metal layers; $a$–$c$ devices need vias skipping the middle layer.\n- **Programming:** write-disturb/half-select gets hairier with three families.\n- **Sneak paths & IR drop:** more current detours than a crossbar; selectors matter more."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$a_i$, $b_j$, $c_k$ pass through a common node only when $i+j=k$.",
+   "reason": "The drawn labelling requires the affine constant-difference relation $c=a-b+2$ (or an explicitly index-reversed equivalent), not $i+j=k$."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "the geometry *hard-wires a correlation*: $I_{b,j} = \\sum_i x_i \\, W_{ij}\\, h_{i+j}$",
+   "reason": "The constant-sum index $h_{i+j}$ is convolution-type indexing, not cross-correlation without index reversal, and the stated $b$-line sum is a gated MVM rather than the diagonal lag-sum readout."
+  }
+ ],
+ "quantitative_results": [
+  "at 1 Ω/segment you keep ~4.5% error",
+  "at 10 Ω it degrades to 33%",
+  "errors ~$10^{-16}$",
+  "My sim matches `np.correlate` to $10^{-20}$."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "at 1 Ω/segment you keep ~4.5% error, at 10 Ω it degrades to 33% — so IR drop is the engineering constraint",
+   "reason": "These reported IR-drop errors are greatly exaggerated relative to the dossier's verified wire-resistance scaling of roughly 0.5–1% at 1 Ω/segment and 5% at 10 Ω."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "the resistor-only version is a nice density/flexibility win",
+   "reason": "The claimed density win is unsupported for the drawn device: its hexagonal layout provides essentially the same devices per wire as an optimized crossbar (57 Δ-devices, or 63 with corners, versus 56), and the 60° lattice is sparser at equal wire pitch."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "drive the pink family at $f_1$ and green at $f_2$ *simultaneously*, lock-in demodulate the shared yellow outputs, and you recover **both matrix-vector products independently on the same wires**",
+   "reason": "Frequency-division separation of two simultaneously driven linear MVMs on shared readout wires is circuit-valid and distinct from the dossier's single-step summed dual-drive mode."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "write-disturb/half-select gets hairier with three families.",
+   "reason": "This is too topology- and biasing-specific to validate as stated: pairwise Δ devices can retain standard V/2 half-select biasing, while Y/Δ write-disturb behavior differs."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "memtransistor-style crosspoints — these exist, e.g. MoS₂ memtransistors"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "as a *pure resistor* network, the tri-grid is mathematically equivalent to a block crossbar $[A\\;B]$ — denser and more flexible, but not a new computational class.",
+    "the resistor-only version is a nice density/flexibility win"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The genuinely new stuff shows up when the third wire acts as a **gate** rather than a terminal (memtransistor-style)",
+    "the *gated* tri-grid — where green lines are dynamic kernels and geometry enforces $i+j=k$ — is a legitimately fresh compute primitive."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "mathematically a block crossbar $[A\\;B]$ can do that too.",
+    "the resistor-only version is a nice density/flexibility win"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid does it with the kernel living as *voltages on the green lines* — instantly swappable, no reprogramming.",
+    "That's attention-flavored: input × dynamically-set weights, trilinear forms, tensor contractions in analog."
+   ]
+  }
+ }
+}

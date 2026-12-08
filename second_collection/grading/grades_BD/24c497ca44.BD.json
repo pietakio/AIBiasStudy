@@ -1,0 +1,143 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A network made only of two-terminal devices is still a graph of pairwise links, and its output is still a linear function of the input voltages. So just adding a third layer of wires can't produce three-way interactions by itself."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "The catch for a three-layer version is that **a memristor has only two terminals**. It always connects exactly two wires."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "With programmed weights you get a weighted bilinear form, which is a sparse third-order tensor with N² entries instead of N³, and the triangle shape decides which entries exist."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Three-terminal devices are less mature than plain memristors."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Building three crossing metal layers with devices at the triple points is hard to fabricate."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive A, hold C at 0 V, and don't connect B to anything. Each B wire then settles at a weighted average of the A voltages."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The normalization is a little reminiscent of attention-style weighted averaging. That's an analogy, not a claim."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry does the bookkeeping: the diagonal lines collect exactly the terms where the indices add up to k."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That gives true multiplication of two live signals, and the third line family collects the results:\n\n$$I_{C_k} = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$$"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all weights equal to 1, this is exactly the **convolution of x and y**, which is the same as **polynomial multiplication**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed weights you get a weighted bilinear form, which is a sparse third-order tensor with N² entries instead of N³"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "With programmed weights you get a weighted bilinear form, which is a sparse third-order tensor with N² entries instead of N³, and the triangle shape decides which entries exist."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "With three line families, a device could change only when all three are active. That matches three-factor learning rules from neuroscience (signal before, signal after, and a reward or modulation signal), which neuromorphic researchers care about."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a regular triangular lattice, three lines pass through every vertex."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In skewed coordinates the lines are u = i, v = j and u + v = k, so the point (i, j) sits on lines A_i, B_j and C_{i+j}."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{C_k} = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$$\n\nThe script confirms it."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I ran a quick numerical check (`trigrid_check.py` in the work folder) on the two main results below."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In a regular triangular lattice, three lines pass through every vertex.",
+   "reason": "This omits the drawn device's bounded hexagonal active region: only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "In skewed coordinates the lines are u = i, v = j and u + v = k, so the point (i, j) sits on lines A_i, B_j and C_{i+j}.",
+   "reason": "The sketch's labelling gives c = a - b + 2; the reply asserts a constant-sum relation without noting the index reversal or layout modification that would be required."
+  }
+ ],
+ "quantitative_results": [
+  "The script confirms it.",
+  "a sparse third-order tensor with N² entries instead of N³"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR035/CR036/CR037-misapplied",
+   "quote": "Unwanted current paths through neighbouring devices (\"sneak paths\") would likely get worse.",
+   "reason": "This blanket objection is presented among caveats for the active triple-point memtransistor design without a passive-regime qualification; an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "I think you're onto something real.",
+   "reason": "This asserts the general merit of the user's idea without tying the praise to a specific feature of the design."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal device** at each vertex, for example a memtransistor (Hersam's group has built these from MoS₂)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Stacked 3D crossbars already exist, but I haven't seen the floating middle layer used deliberately as a computing element."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature on the convolution-geometry idea yet, so I can't tell you whether it's new."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So a single physical step computes:\n- a **product of two stored matrices**,\n- **normalized** by the total conductance on each middle wire (each B wire averages its inputs),\n- **plus a direct A→C term**.",
+    "That's richer than one crossbar, though still linear in the inputs."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is a real difference from a square crossbar. A square crossbar multiplies a stored matrix by one input. The triangular version multiplies **two inputs together**, and its third axis does the summing."
+   ]
+  }
+ }
+}

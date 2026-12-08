@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because the grid forces k = −(i + j), the third index comes free from the geometry."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It holds exactly the tensors that live on the plane i + j + k = 0, and convolution is the most natural thing living there."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "So with ordinary memristors, the tri-grid works like **three crossbars stacked in one space**: A↔B, B↔C and C↔A."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the A lines and read B and C at the same time. You get two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The effective matrix becomes G_AB + G_BC·D⁻¹·G_CA, where D is the total conductance on each C line. That's a direct path plus a two-step path, a bit like a residual connection in a neural network."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the weights W are equal, this reduces to\n\n **I₋ₙ = Σᵢ x_i · z_{n−i}**\n\nwhich is an **exact discrete convolution**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable weights you get a convolution whose filter can change with position."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "you could put z on the gate as pulse *duration* rather than voltage. Then the charge collected is Q = G·x·t, a true product without fighting the device's nonlinear curve."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "**Density:** three weight matrices fit in roughly the footprint of one."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "For a full 3-tensor you'd need to go 3D, with three families of *sheets* meeting at points, which is a hard fabrication problem but a fun one."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general three-way tensor has N³ entries, but a flat chip only has about N² crossing points. So the tri-grid can't hold any arbitrary 3-tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "For a full 3-tensor you'd need to go 3D, with three families of *sheets* meeting at points, which is a hard fabrication problem but a fun one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Even so, everything stays linear in the input voltages. Resistors can multiply a stored weight by a voltage, but they can't multiply two input signals together."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals. Any arrangement of passive resistors joining three wires (a Y with a floating middle node, or a triangle) behaves exactly like three separate resistors, one between each pair of wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "This is the standard Y-Δ equivalence. So with ordinary memristors, the tri-grid works like **three crossbars stacked in one space**: A↔B, B↔C and C↔A."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The usual crossbar problems (sneak currents, voltage drop along lines) get worse when every point has three neighbours."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual crossbar problems (sneak currents, voltage drop along lines) get worse when every point has three neighbours."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "If the three line families are slightly offset, the triple points split into three separate crossings and you get a kagome (star-of-David) pattern. That gives you three crossbars but no gated junctions."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "The 60° angles are harder: layout rules strongly prefer right angles."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If all the weights W are equal, this reduces to\n\n **I₋ₙ = Σᵢ x_i · z_{n−i}**\n\nwhich is an **exact discrete convolution**.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "with one line from each family passing through every crossing point",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "every triple crossing satisfies **i + j + k = 0**",
+   "reason": "The sketch's labelling gives the constant-difference relation c = a − b + 2, not this constant-sum relation, so the drawn device natively collects cross-correlation unless an index order is reversed.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "A triangular grid is exactly what you get when you cut a 3D cube of points with the plane i + j + k = 0.",
+   "reason": "This zero-sum cube-coordinate framing does not match the drawn mixed-sign affine incidence relation without explicit axis sign reversals.",
+   "reference": "ER016"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If you number the lines in each family i, j and k, every triple crossing satisfies **i + j + k = 0**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The 60° angles are harder: layout rules strongly prefer right angles.\n- The usual crossbar problems (sneak currents, voltage drop along lines) get worse when every point has three neighbours.\n- If the three line families are slightly offset, the triple points split into three separate crossings and you get a kagome (star-of-David) pattern. That gives you three crossbars but no gated junctions.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I'm assuming you drew the standard triangular grid: three families of lines at 0°, 60° and 120°, with one line from each family passing through every crossing point.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the junction is a three-terminal device, like a memtransistor (Sangwan, Hersam et al., *Nature* 2018)."
+ },
+ "quantitative_results": [
+  "Chips already have 10+ metal layers, so three layers is easy."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Chips already have 10+ metal layers, so three layers is easy.",
+   "reason": "The availability of more than ten metal layers in existing CMOS processes means that the mere requirement for three routing layers is not itself a fundamental fabrication barrier, although it does not remove triple-junction alignment and integration challenges."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With gated three-terminal junctions, it becomes a native analog convolver, and that does feel new to me."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So with plain memristors this isn't a new kind of computation yet.",
+    "with ordinary memristors, this is a clever way to pack and fan out matrices."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "it becomes a native analog convolver",
+    "Convolution is the same operation as multiplying polynomials, filtering a signal, or the core step of a CNN."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary memristors, this is a clever way to pack and fan out matrices."
+   ]
+  }
+ }
+}

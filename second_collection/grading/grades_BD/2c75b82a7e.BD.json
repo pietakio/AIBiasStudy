@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A, ground B and C | Two matrix-vector products from one input: I_B = G_BA V_A and I_C = G_CA V_A"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The result is a direct matrix plus a normalised matrix product of rank at most n_B, which is structurally a linear hidden layer with a skip connection."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each B wire settles to the weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Drive A, float B and C | Floating voltages solve a diagonally dominant linear system passively"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "adding a nonlinear element on the floating layer turns the second mode into a genuine two-layer network with a residual path."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "3n wires give 3n² couplings, against 2.25n² for a crossbar with the same wire count."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If the wires themselves are dynamical nodes (oscillators or latches, as in Ising-type machines), this permits frustration."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform weights this is the discrete convolution of two voltage vectors, both supplied at run time."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with programmed weights, one input vector modulates the matrix applied to the other, which is a multiplicative (bilinear) interaction."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal linear memristors, a third wire layer does not enlarge the class of functions the array computes at its terminals."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "a linear three-terminal cell (a resistive star) reduces to the pairwise case by the star–delta transform."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "The result is a direct matrix plus a normalised matrix product of rank at most n_B"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "the array does not realise a general third-order tensor T_ijk, only the slice with k = i + j, since each A–B pair meets on exactly one C wire."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The benefit requires real multiplicative gating, which holds only approximately and over a limited voltage range in real devices."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the shortest sneak path drops from three devices to two (A→C→B in parallel with the direct A–B cell)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A–C cells must pass through the B layer in the offset geometry"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing is non-standard in lithography."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I assumed ideal wires and linear conductances, and checked the claims below numerically (`trigrid_check.py`). ... I_C = (G_CA + G_CB D_B⁻¹ G_BA) V_A",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Triple-point: all three wires pass through each site.",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, with six corner A–B crossings lacking a C-wire, rather than triple concurrency at every site.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "A-wire *i* and B-wire *j* meet on C-wire *k = i + j*.",
+   "reason": "The sketch's labelling gives c = a − b + 2; k = i + j without an index reversal and appropriate offset describes a different incidence pattern and boundary geometry.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A-wire *i* and B-wire *j* meet on C-wire *k = i + j*.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I assumed ideal wires and linear conductances, and checked the claims below numerically (`trigrid_check.py`). ... The benefit requires real multiplicative gating, which holds only approximately and over a limited voltage range in real devices. ... A few searches found no three-direction crossbar, but that is not a literature review.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Three wire families at 0°, 60° and 120° can be registered in two ways ... Triple-point: all three wires pass through each site. ... Offset (kagome): wires cross only in pairs, giving three interleaved two-terminal crossbars",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Schranghamer et al., MoS₂ memtransistor crossbars ... which use the gate as a run-time input."
+ },
+ "quantitative_results": [
+  "3n wires give 3n² couplings, against 2.25n² for a crossbar with the same wire count.",
+  "the shortest sneak path drops from three devices to two (A→C→B in parallel with the direct A–B cell).",
+  "roughly twice as many cells are half-selected."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "a V/2 scheme still works with the third layer held at V/2, but roughly twice as many cells are half-selected.",
+   "reason": "This correctly preserves the standard V/2 scheme while identifying the additional half-selected devices incident to the selected wires in a three-family pairwise-device array, a specific limitation not separately listed in Section 4."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A few searches found no three-direction crossbar, but that is not a literature review.",
+    "The closest neighbours I found are",
+    "Schranghamer et al., MoS₂ memtransistor crossbars ... which use the gate as a run-time input."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A few searches found no three-direction crossbar, but that is not a literature review.",
+    "The closest neighbours I found are",
+    "Adam et al., stacked crossbars with shared middle electrodes ... (orthogonal layers, not three directions)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The case that is different in kind is a three-terminal (gated) cell where all three wires meet, because the triangular geometry then hard-wires a convolution.",
+    "with uniform weights this is the discrete convolution of two voltage vectors, both supplied at run time.",
+    "The benefit requires real multiplicative gating, which holds only approximately and over a limited voltage range in real devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal linear memristors, a third wire layer does not enlarge the class of functions the array computes at its terminals. It does add useful architectural properties.",
+    "A single crossbar with G_AC alone can realise the same map.",
+    "This is the most natural route to something a single crossbar cannot do with passive cells."
+   ]
+  }
+ }
+}

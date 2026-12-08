@@ -1,0 +1,184 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar needs two arrays plus summation; here the summation is Kirchhoff's law at the shared B lines.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can perform the fused two-input sum in one analog step, so two separate arrays are not fundamentally necessary.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "with $O(N)$ kernel-programming cost instead of $O(N^2)$.",
+   "reason": "In the passive delta array, each two-terminal junction must still be programmed and drifts independently; having only N distinct kernel-tap values does not reduce the physical programming cost to O(N).",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Crossbars fundamentally cannot do that; this is where I think \"genuinely new\" is defensible.",
+   "reason": "The categorical claim is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry *enforces* Hankel/Toeplitz-type support."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the tri-grid builds the band into the topology."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The array computes $W x + U h$ in a single analog step"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be driven while the other two are read: $W^{AB}, W^{BC}, W^{CA}$ and their transposes"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "in delta config they are fully decoupled; verified"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive one family, read *both* others simultaneously — one input against two matrices at once."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "the C-port device **multiplicatively gates** the A→B channel"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the tri-grid is the planar slice $i+j+k=S$ of a 3-tensor $T_{ijk}$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "convolution of two live input vectors"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A write discipline asserting all three (program only when a, b, *and* c are asserted) gives each half-selected cell a smaller disturb fraction than the crossbar's V/2 scheme — selector-like benefits from geometry rather than per-cell transistors."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "fine when all lines are held at defined potentials"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR021",
+   "quote": "attenuates $w$ from 100% to 29%"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "at the cost of the three matrices no longer being independent."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "3N wires and (delta) 3 devices per node → ~2.25 N² devices for ~0.75 N² usable nodes per pair-matrix."
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "3N wires and (delta) 3 devices per node → ~2.25 N² devices for ~0.75 N² usable nodes per pair-matrix. You pay in density for the structure."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "floating-line operation is more hazardous than in a crossbar."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Signals traverse a hexagon with three interleaved wire families; my sweep shows ~3% readout error already at wire-segment conductance 1000× the device conductance, degrading fast below that."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three non-orthogonal metal layers with triple-coincident vias is lithographically unusual"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "triple-coincident vias is lithographically unusual"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three non-orthogonal metal layers with triple-coincident vias is lithographically unusual"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i W^{AB}_{ji}\\, V_{a,i} \\;+\\; \\sum_k W^{CB}_{jk}\\, V_{c,k}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = S$$",
+   "reason": "The sketch's drawn labels give c = a - b + 2; a constant-sum relation requires an explicit index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Verified: circuit output matches `np.convolve(h, x)` to machine precision.",
+   "reason": "With five wires per family the drawn array produces only the five central lags, whereas the unqualified full np.convolve of two five-element sequences has nine outputs; no truncation or slicing is stated.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "concurrency occurs iff $$i + j + k = S$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Signals traverse a hexagon with three interleaved wire families; my sweep shows ~3% readout error already at wire-segment conductance 1000× the device conductance, degrading fast below that.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "For $N=5$, $S=6$, this gives a **hexagonal array of 19 triple-nodes** (vs. 25 for a crossbar).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node cell were truly three-terminal-active (memtransistor, ECRAM, floating-gate — conductance modulated by the third wire)"
+ },
+ "quantitative_results": [
+  "For $N=5$, $S=6$, this gives a **hexagonal array of 19 triple-nodes** (vs. 25 for a crossbar).",
+  "agreement to $3\\times10^{-5}$ in the ideal-wire limit",
+  "Six operations from one array.",
+  "circuit output matches `np.convolve(h, x)` to machine precision",
+  "with $O(N)$ kernel-programming cost instead of $O(N^2)$",
+  "attenuates $w$ from 100% to 29%",
+  "~3% readout error already at wire-segment conductance 1000× the device conductance",
+  "~2.25 N² devices for ~0.75 N² usable nodes per pair-matrix"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "this is where I think \"genuinely new\" is defensible.",
+    "A quick search found nothing on this specific topology"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search found nothing on this specific topology",
+    "The closest adjacent ideas are 1T1R selector schemes and three-terminal synapses — but those are per-cell devices, not a *lattice* with three line families.",
+    "I'd want a deeper search"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With active three-terminal cells it buys bilinear computation.",
+    "convolution of two live input vectors"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With passive devices that buys you (i) $Wx + Uh$ in one step, (ii) three co-located matrices with six access modes, and (iii) hardware-native convolution."
+   ]
+  }
+ }
+}

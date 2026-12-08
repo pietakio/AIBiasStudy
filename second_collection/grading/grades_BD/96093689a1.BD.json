@@ -1,0 +1,130 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE086",
+   "quote": "Each pair of wire families gets its own memristor matrix (A–B, B–C, A–C), so there are 3N² devices."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "no B wire passes through an A–C crossing, so a vertical A–C device has room to go through the middle layer."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "this is a direct path plus a normalized two-hop path, so one array settles into a skip connection, or equivalently a Schur complement."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The index rule: the node where A-wire i meets B-wire j always sits on C-wire k = i + j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if each node multiplies its two inputs (current ∝ xᵢ·zⱼ) and the C wires sum the currents, then `y_k = Σ xᵢ · z_(k−i)`. That is discrete convolution, or polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "An N×N patch has exactly 2N−1 C wires, which is the length of a full convolution."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlation: read out on a different wire family and the same hardware computes cross-correlation instead."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Cyclic convolution: tie C-wire k to C-wire k+N and you get the wrap-around version, which is the circulant, FFT-friendly structure."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear: for fixed conductances, the map from voltages to currents is still one matrix. There is no new computational class here."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "An N×N patch has exactly 2N−1 C wires, which is the length of a full convolution."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Three line families in a plane give only about N² crossings, because any two wires meet once. So a tri-grid cannot hold a general N×N×N tensor. It gets the i + j = k slice, which is the convolution slice."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The output is then (up to sign) `I_C = (G_CA + G_CB · D⁻¹ · G_BA) · V_A`, where D is the diagonal matrix of total conductance on each B wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the node where A-wire i meets B-wire j always sits on C-wire k = i + j",
+   "reason": "The drawn labelling implies c = a − b + 2, whereas k = i + j without an offset describes a different anti-diagonal geometry and would not produce the drawn 19-junction hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "An N×N patch has exactly 2N−1 C wires, which is the length of a full convolution.",
+   "reason": "This assumes a full-rhombus modification with 2N−1 third-family wires, while the drawn device has five c-wires, 19 triple junctions, and only the five central lags.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The index rule: the node where A-wire i meets B-wire j always sits on C-wire k = i + j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I drew the two ways three wire families can cross and checked both in an idealized simulation (perfect devices, no wire resistance)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Aligned grid: triple crossings, three-terminal devices",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor or floating-gate device could store the weight."
+ },
+ "quantitative_results": [
+  "Each pair of wire families gets its own memristor matrix (A–B, B–C, A–C), so there are 3N² devices.",
+  "The simulation matches the formula to machine precision.",
+  "An N×N patch has exactly 2N−1 C wires, which is the length of a full convolution.",
+  "All four of these matched numpy references to about 1e-16.",
+  "Three line families in a plane give only about N² crossings, because any two wires meet once."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry exists: a Hewlett-Packard patent describes three stacked nanowire layers at about 60° to each other.",
+    "The devices exist: crossbars of three-terminal MoS₂ memtransistors were reported in 2025, on ordinary row/column layouts.",
+    "The combination: I didn't find anyone pairing the triangular layout with three-terminal devices to get convolution. That is not evidence that nobody has; it needs a proper literature dig."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The geometry exists: a Hewlett-Packard patent describes three stacked nanowire layers at about 60° to each other.",
+    "Still linear: for fixed conductances, the map from voltages to currents is still one matrix."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the version that does something a square crossbar doesn't.",
+    "That is discrete convolution, or polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a tri-grid is still \"just\" a matrix machine",
+    "this is a direct path plus a normalized two-hop path, so one array settles into a skip connection, or equivalently a Schur complement."
+   ]
+  }
+ }
+}

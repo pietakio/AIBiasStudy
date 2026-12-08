@@ -1,0 +1,117 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive A, ground C, let B float. The output current is `I_C = (G_ACᵀ + G_BCᵀ · D_B⁻¹ · G_ABᵀ) · V_A`, where `D_B` is the total conductance on each B wire. That's a matrix plus a normalised two-step product, like a skip connection in hardware."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Drive A and let both B and C float. The B and C voltages now depend on each other, so the network settles to the solution of a coupled linear system. A two-layer crossbar can't do that without op-amp feedback, since each floating wire there is just a weighted average of the driven ones."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "It is the same maths as absorption probabilities of a random walk on the grid."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "So if the device at each triple point multiplies its two inputs (a gated memristor, or memtransistor), wire k collects `Σ x_i · y_j` over `i + j = k`. The geometry does polynomial multiplication with no routing."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, the tri-grid is still a linear machine, so it doesn't compute a new class of functions."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The shortest parasitic path drops from three devices to two (A→B→C runs alongside A→C), because the graph now has triangles."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only N² triple points for N³ possible index triples, so this is a structured tensor."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gated devices only multiply roughly, over a limited range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The output current is `I_C = (G_ACᵀ + G_BCᵀ · D_B⁻¹ · G_ABᵀ) · V_A`, where `D_B` is the total conductance on each B wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "If all three wires meet at a single point, the line indices obey `i + j + k = constant`.",
+   "reason": "As stated, this mismatches the sketch's drawn relation c = a - b + 2; the constant-sum convolution convention requires an explicit index reversal, without which the drawn device natively collects cross-correlation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "There are only N² triple points for N³ possible index triples, so this is a structured tensor.",
+   "reason": "The analysis treats the active region as a full N² set of triple points and omits the drawn device's finite hexagonal boundary, with 19 triple junctions and six a-b corners lacking a c-wire at N = 5.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If all three wires meet at a single point, the line indices obey `i + j + k = constant`.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Hidden-layer formula vs. brute-force Kirchhoff solve | agree to 2×10⁻¹⁶",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "If all three wires meet at a single point, the line indices obey `i + j + k = constant`.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "So if the device at each triple point multiplies its two inputs (a gated memristor, or memtransistor), wire k collects `Σ x_i · y_j` over `i + j = k`."
+ },
+ "quantitative_results": [
+  "The shortest parasitic path drops from three devices to two",
+  "agree to 2×10⁻¹⁶",
+  "Floating-layer weights non-negative, rows sum to 1",
+  "shifts entries by up to 0.12",
+  "Convolution index rule vs. `np.convolve` | match"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I can't say yet.",
+    "The closest neighbour I found is a 2025 Nature Communications paper on MoS₂ memtransistor crossbars, which uses a gate terminal during inference."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I can't say yet.",
+    "Two quick searches found no three-family, 60° memristor crossbar, but that is thin evidence."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry does polynomial multiplication with no routing.",
+    "Real gated devices only multiply roughly, over a limited range."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is still a linear machine, so it doesn't compute a new class of functions. It does change what the network does passively",
+    "A two-layer crossbar can't do that without op-amp feedback, since each floating wire there is just a weighted average of the driven ones."
+   ]
+  }
+ }
+}

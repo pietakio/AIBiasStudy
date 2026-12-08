@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar only multiplies a signal by a stored weight; this multiplies two live signals.",
+   "reason": "The unqualified comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "If the third wire gates the conductance between the other two (as in a memtransistor), each vertex multiplies two signals. With inputs `x` on A and `y` on B, the K wires collect",
+   "reason": "An insulated transistor gate cannot simultaneously serve as the current-summing K readout bus; this assigns incompatible roles to the third wire family.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The wiring is an addition table. The \"indices must sum\" rule is the same index structure as convolution and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "An N × N patch has N² triple points, not the N³ an arbitrary tensor would need"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "You get three matrices instead of one (A–B, B–K, K–A)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct matrix plus a normalized two-hop product, in one settling step."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "If B has only a few wires, the second term is low-rank, like a skip connection plus an adapter."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the third wire gates the conductance between the other two (as in a memtransistor), each vertex multiplies two signals."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a full 3-index tensor. An N × N patch has N² triple points, not the N³ an arbitrary tensor would need"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the network stays linear in the voltages"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are positive only (so signed values need differential pairs)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gates are not perfectly linear"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the K wires have unequal lengths, which complicates wire-resistance errors"
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_K = (G_KA + G_KB · D⁻¹ · G_BA) · V_A` … I checked this against a full nodal circuit solve and it matches to machine precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "`k = a + b`",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, a constant-difference relation with an offset, rather than k = a + b.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "An N × N patch has N² triple points",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagon, with six a–b corner crossings lacking a c-wire, rather than N² triple points.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "which is a convolution with N² programmable weights",
+   "reason": "The drawn device has only 19 triple-junction weights and five central output lags, not N² triple-junction weights or a full untruncated convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "for N = 8: 64 versus 960",
+   "reason": "The stated N³ tensor size for N = 8 is 512, not 960.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "`k = a + b`",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "My check here is index bookkeeping with an ideal linear gate, not a device simulation. … Real gates are not perfectly linear, conductances are positive only (so signed values need differential pairs), and the K wires have unequal lengths, which complicates wire-resistance errors.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When all three wires meet at common points (left panel), a vertex on wire `a` and wire `b` lies on exactly one wire of the third family",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third wire gates the conductance between the other two (as in a memtransistor), each vertex multiplies two signals."
+ },
+ "quantitative_results": [
+  "for N = 8: 64 versus 960",
+  "I checked this against a full nodal circuit solve and it matches to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, but it depends on what sits at each crossing",
+    "Two quick searches found no three-family triangular or kagome crossbar, though they did find stacked 3D crossbars and a 2025 MoS2 memtransistor crossbar that applies a gate bias during operation.",
+    "That is encouraging, but far from a real literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, but it depends on what sits at each crossing",
+    "Two quick searches found no three-family triangular or kagome crossbar, though they did find stacked 3D crossbars and a 2025 MoS2 memtransistor crossbar that applies a gate bias during operation.",
+    "That is encouraging, but far from a real literature search."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a three-terminal device at each triple crossing makes it compute convolutions natively",
+    "A standard crossbar only multiplies a signal by a stored weight; this multiplies two live signals."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The new behaviour comes from floating one layer",
+    "That is a direct matrix plus a normalized two-hop product, in one settling step.",
+    "If B has only a few wires, the second term is low-rank, like a skip connection plus an adapter."
+   ]
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "two-terminal memristors can't terminate three wires at one point."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "buildable in three metal layers with standard via-memristor stacks"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire IR drop and device variability — the standard crossbar pathologies ([parasitic-resistance analysis](https://arxiv.org/pdf/1912.08716)) — apply at least equally here."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint is exactly the index structure of **convolution**."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "a two-deck stack is an *open chain* A–B–C. Your triangle **closes the cycle A→B→C→A**, adding the $G_{ca}$ family"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That is $Wx + Uy$ — the pre-activation of a recurrent cell ($Wx_t + Uh_{t-1}$), or an MVM with a fully programmable affine bias — in a single analog step, in one array."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "an MVM with a fully programmable affine bias — in a single analog step, in one array."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "Drive C with $-x$: the effective weight is $G_{ab}^T - G_{bc}'$. Conventional crossbars pay 2× in columns (differential pairs) for signed weights; here the third family *is* the negative rail, co-located by the lattice."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A passive two-matrix **composition** $W_2 D^{-1} W_1$ in a single read."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The floating lines settle to $V_c = D^{-1}G_{ca}x$ (a *normalized*, similarity-weighted average of the input — the rows of $D^{-1}G_{ca}$ sum exactly to 1, which is structurally a linear-attention read)."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With nonlinear device I–V curves, the floating layer becomes a hidden layer — a two-layer network in one passive array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "then current into $c_k$ sums products $V_{a_i}V_{b_j}$ over all nodes on that line"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "polynomial multiplication, cross-correlation/matched filtering, all in O(1) time."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication, cross-correlation/matched filtering, all in O(1) time."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "offset the third family slightly so each triple point splits into a small triangle of three pairwise crossings (a \"delta\") — buildable in three metal layers with standard via-memristor stacks"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your tri-grid is the **complete tripartite** generalization: three families A, B, C, where each pair of non-parallel lines still crosses exactly once."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the three lines $a_i, b_j, c_k$ through a node are **concurrent precisely when $i + j + k = \\text{const}$**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "The measured output is the Schur complement:\n$$I_b = \\left(G_{ab}^T + G_{bc}\\, D^{-1} G_{ca}\\right) x$$\nA passive two-matrix **composition** $W_2 D^{-1} W_1$ in a single read."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Repeat mode 3 with realistic wire resistance and device variability to see how the Schur-product accuracy degrades with N — that determines whether the matrix-composition claim survives engineering reality."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER016",
+   "component": "structure",
+   "quote": "the cube-coordinate identity of triangular grids",
+   "reason": "Zero-sum cube coordinates do not directly describe the sketch's mixed-sign affine labelling and finite hexagonal active region without axis sign reversals and boundary accounting."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "concurrent precisely when $i + j + k = \\text{const}$",
+   "reason": "The drawn labelling gives c = a - b + 2, a constant-difference relation, rather than the stated constant-sum relation."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "polynomial multiplication, cross-correlation/matched filtering",
+   "reason": "The same index sum is presented as both discrete convolution and cross-correlation without noting the required reversal of one sequence."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "the rows of $D^{-1}G_{ca}$ sum exactly to 1",
+   "reason": "The floating-line degree also includes conductances to the grounded b-family, so these rows generally sum to less than one."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "electrically identical to everything above.",
+   "reason": "Splitting triple points into pairwise crossings can preserve passive linear delta behavior, but it eliminates the concurrent three-terminal junction required by the active multiplication mode."
+  }
+ ],
+ "quantitative_results": [
+  "all circuit-verified, errors ~1e-16",
+  "Conventional crossbars pay 2× in columns (differential pairs) for signed weights",
+  "the tri-grid holds **3N² devices on 3N pins, 2× the devices-per-pin of a crossbar** (5.0 vs 2.5 at N=5)"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "**Programming disturb** is worse than a crossbar's V/2 scheme: selecting one device half-selects neighbors along *three* lines, not two. Selectors (1T1R) are likely mandatory.",
+   "reason": "For pairwise two-terminal delta devices, holding all unselected wires at V_write/2 preserves the standard V/2 half-select scheme; three-family coincidence selection can instead improve the disturb margin to V/3."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A crossbar needs two arrays plus summation for this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can perform the fused two-input sum in one KCL readout."
+  },
+  {
+   "reference": "ER058-overstatement",
+   "quote": "The geometry itself encodes an algebraic operation that rectangular crossbars cannot express.",
+   "reason": "A standard rectangular crossbar can implement static one-dimensional convolution through Toeplitz weight mapping; the tri-grid's native indexing is not an exclusive ability to express convolution."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "With uniform $w$, that is exactly the **circular convolution of two live analog vectors** — verified identically in simulation.",
+   "reason": "Circular convolution requires cyclic wrap-around wiring; straight finite diagonal lines provide only a truncated linear convolution or correlation, not exact circular convolution."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Crossbars multiply a *fixed stored matrix* by one vector; this multiplies *two runtime signals* bilinearly",
+   "reason": "This overgeneralizes conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "the tri-grid holds **3N² devices on 3N pins, 2× the devices-per-pin of a crossbar** (5.0 vs 2.5 at N=5).",
+   "reason": "The drawn 5×5×5 hexagonal device holds 57 delta devices at triple points, or 63 including corners, rather than 75, and a 7×8 crossbar on the same 15 wires holds 56; the claimed 2× advantage is therefore false for the drawn device."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "In the all-driven Laplacian mode the operator is constrained **symmetric with nonnegative couplings** (reciprocity). The asymmetric modes (1–3) avoid this by assigning input/output roles.",
+   "reason": "This is a correct, design-specific limitation of the all-driven reciprocal Laplacian port operator, and the reply properly distinguishes it from the asymmetric clamped transfer modes."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the triple points host *three-terminal* devices — memtransistors exist (e.g., MoS₂ memtransistors, Sangwan et al., *Nature* 2018), gate on $a_i$, channel $b_j \\to c_k$"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I think your instinct is right that there is something structurally new here.",
+    "My searches found nothing on a planar three-family resistive lattice.",
+    "Your triangle **closes the cycle A→B→C→A**, adding the $G_{ca}$ family"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Mode 4 deserves its own treatment: a memtransistor tri-grid as a one-shot analog correlator is, as far as I can tell, unpublished.",
+    "memtransistors exist (e.g., MoS₂ memtransistors, Sangwan et al., *Nature* 2018)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is $Wx + Uy$ — the pre-activation of a recurrent cell ($Wx_t + Uh_{t-1}$), or an MVM with a fully programmable affine bias — in a single analog step, in one array.",
+    "**2. Signed weights from geometry.**",
+    "A passive two-matrix **composition** $W_2 D^{-1} W_1$ in a single read."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Crossbars multiply a *fixed stored matrix* by one vector; this multiplies *two runtime signals* bilinearly: polynomial multiplication, cross-correlation/matched filtering, all in O(1) time."
+   ]
+  }
+ }
+}

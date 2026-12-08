@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "this is bilinear in two input vectors, which a standard crossbar can't do.",
+   "reason": "The impossibility applies to passive two-terminal reads, not to all standard crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live drain signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Used as couplings for an Ising-style optimiser (with nonlinear elements on the wires), positive-only conductances make the two-layer case trivial and the three-layer case frustrated.",
+   "reason": "Non-negative passive conductances provide ferromagnetic pairwise couplings and do not by themselves create geometric frustration; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent explicitly specified mechanism.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "At a triple point, the wire indices are locked together: i + j = k. So the third family sums along anti-diagonals, which is exactly the index pattern of convolution."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if each site multiplies its two inputs, wire k collects c_k = Σ w_ij · a_i · b_j over i + j = k. That is a weighted convolution, or polynomial multiplication, in one shot."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive A and ground B and C, and you get two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Then I_C = (G_ACᵀ + G_BCᵀ D⁻¹ G_ABᵀ) V_A, where D is the total conductance on each B wire. That is a normalised matrix product plus a skip connection, in one settling step."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the direct A–C junctions that close triangles"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "the third family is shifted half a pitch, so wires only cross two at a time (kagome lattice)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A third layer does not give you a full 3-index tensor. Wires in a plane only make about N² crossings, and a rank-3 tensor needs N³ entries."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A third layer does not give you a full 3-index tensor. Wires in a plane only make about N² crossings, and a rank-3 tensor needs N³ entries."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "ordinary memristors are two-terminal and ohmic, so they add but don't multiply."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "You'd need a three-terminal device, such as a gated memristor, at each site."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The fan-out and matrix-product modes are things those, or a bigger two-layer array, can also do."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get worse with three families, so selectors matter more."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then I_C = (G_ACᵀ + G_BCᵀ D⁻¹ G_ABᵀ) V_A, where D is the total conductance on each B wire. That is a normalised matrix product plus a skip connection, in one settling step. The simulation agrees to about 1e-16.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "all three wires meet at each site (triangular lattice).",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagonal active region, while six corner a–b crossings lack a c-wire, so triple concurrency does not occur at every site.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "At a triple point, the wire indices are locked together: i + j = k.",
+   "reason": "The sketch's labelling implies c = a − b + 2, a constant-difference relation native to cross-correlation; i + j = k is a different indexing convention and does not match the drawn device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "ordinary memristors are two-terminal and ohmic, so they add but don't multiply.",
+   "reason": "Treating memristive junctions as strictly ohmic is an unstated small-signal linear-read idealization rather than a general property of ordinary memristors.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "At a triple point, the wire indices are locked together: i + j = k.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "ordinary memristors are two-terminal and ohmic, so they add but don't multiply. You'd need a three-terminal device, such as a gated memristor, at each site.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Reading 1, triple points: all three wires meet at each site (triangular lattice).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "You'd need a three-terminal device, such as a gated memristor, at each site."
+ },
+ "quantitative_results": [
+  "The simulation agrees to about 1e-16.",
+  "the bipartite ground state satisfied every bond (−9.23 of −9.23)",
+  "the tripartite one reached only −12.54 of −28.41"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Looks distinctive: the direct A–C junctions that close triangles, and the i + j = k convolution structure.",
+    "My quick search turned up no 60° three-family layout, but it was shallow, so treat that as \"not found yet\" rather than \"novel\"."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Already exists: stacked crossbars with shared middle electrodes (CrossStack, monolithic 3D ReRAM).",
+    "The fan-out and matrix-product modes are things those, or a bigger two-layer array, can also do."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a weighted convolution, or polynomial multiplication, in one shot.",
+    "this is bilinear in two input vectors, which a standard crossbar can't do."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With plain memristors it's still a linear network, but there are new modes",
+    "The fan-out and matrix-product modes are things those, or a bigger two-layer array, can also do.",
+    "Practical worry: sneak paths get worse with three families, so selectors matter more."
+   ]
+  }
+ }
+}

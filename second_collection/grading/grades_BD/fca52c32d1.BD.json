@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "it computes convolutions, which a plain crossbar can't do in one step.",
+   "reason": "A conventional two-layer crossbar can perform static-kernel 1D convolution in one pass through Toeplitz weight mapping; the distinction applies to convolution of two live signals, not convolution generally.",
+   "reference": "ER058-overstatement"
+  },
+  {
+   "quote": "A standard crossbar can't multiply two inputs together in one step",
+   "reason": "This unqualified claim is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; it holds only for passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "a triple point is fixed by two indices and the third is forced: i + j = k."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_C = (G_AC + G_BC · D⁻¹ · G_AB) · V_A"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a product of two matrices through a self-normalizing hidden layer, like a two-layer linear network with a skip connection"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "What changes is that you get three matrices sharing wires instead of one."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights this is exactly the convolution of the two input vectors, or polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "147 two-wire crossings and no triple points (a kagome lattice)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You never get a full 3D tensor. There are only about N² crossing sites for 3N wires, so a triple point is fixed by two indices and the third is forced: i + j = k."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A square or rhombic chip only gives you one complete matrix and two partial ones."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors, a tri-grid is still a linear machine, so it doesn't compute a new class of functions."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If all three layers are clamped, though, it is electrically just three ordinary crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: the triangle A→B→C adds shorter stray current paths than a two-layer grid has. With B floating that path is the computation; otherwise it is a nuisance."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With B floating that path is the computation; otherwise it is a nuisance."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gated memristors are not clean multipliers, so the convolution result is the idealized case."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = (G_AC + G_BC · D⁻¹ · G_AB) · V_A",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a triple point is fixed by two indices and the third is forced: i + j = k.",
+   "reason": "The sketch's labeling requires c = a - b + 2, or an equivalent reversed-and-offset affine relation; unoffset i + j = k describes a different triangular patch and is inconsistent with the reported 37-point hexagonal count.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "If you drive A with voltages, leave B floating, and read currents on C, the circuit settles to:",
+   "reason": "The exact floating-family transfer is stated without explicitly specifying a virtual-ground readout on C or the junction circuit model, leaving necessary boundary conditions and device topology underspecified.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "a triple point is fixed by two indices and the third is forced: i + j = k.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked this against a full circuit solve and it matches.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "37 points where all three wires meet (a triangular lattice), plus 36 two-wire crossings out in the tips",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated, three-terminal memristor is the natural candidate"
+ },
+ "quantitative_results": [
+  "37 points where all three wires meet (a triangular lattice)",
+  "36 two-wire crossings out in the tips",
+  "147 two-wire crossings and no triple points (a kagome lattice)",
+  "There are only about N² crossing sites for 3N wires",
+  "I checked this against a full circuit solve and it matches.",
+  "My simulation matches `np.convolve`",
+  "lighting wire 2 on A and wire 3 on B lights wire 5 on C"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "stacked 3D crossbars and crossbars of three-terminal memtransistors do exist. I didn't find anyone using the gate as a second multiplicative input."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a tri-grid is still a linear machine, so it doesn't compute a new class of functions.",
+    "If all three layers are clamped, though, it is electrically just three ordinary crossbars sharing wires.",
+    "my prior-art check was two quick searches, which is not enough to call it new. I found no 60° three-layer crossbar, but stacked 3D crossbars and crossbars of three-terminal memtransistors do exist."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With equal weights this is exactly the convolution of the two input vectors, or polynomial multiplication.",
+    "A standard crossbar can't multiply two inputs together in one step, so this is the version I'd chase.",
+    "real gated memristors are not clean multipliers, so the convolution result is the idealized case."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What changes is that you get three matrices sharing wires instead of one.",
+    "In words, it is a direct matrix plus a product of two matrices through a self-normalizing hidden layer, like a two-layer linear network with a skip connection.",
+    "The floating layer is where the difference shows up.",
+    "With B floating that path is the computation; otherwise it is a nuisance."
+   ]
+  }
+ }
+}

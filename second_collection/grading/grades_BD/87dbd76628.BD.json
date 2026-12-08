@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's a genuinely **three-way multiplication**, which a two-layer crossbar can't do natively.",
+   "reason": "The unqualified comparison overstates standard crossbar limitations: passive two-terminal crossbars cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE085",
+   "quote": "**Three matrices in one footprint.** Every pair of families crosses at the same spots, so one tile can hold three weight matrices: A–B, B–C and C–A."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive A and hold B and C at virtual ground, and you get two matrix-vector products simultaneously."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A and B and read C, and you get the *sum* of two products in one step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix-matrix product, computed physically in one settling step** with no circuitry in between. (In circuit theory this is called Kron reduction, and the simulation confirms it.)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, **that's exactly a convolution** (equivalently, polynomial multiplication), and the simulation confirms it. With programmable weights you get a weighted convolution or bilinear filter."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "In other words, the third family of wires is literally the diagonals of a square crossbar, and those diagonals are what turn it into a convolver. The geometry does the indexing for free"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So a flat tri-grid can only hold the \"diagonal slice\" of it. That's a real constraint, but it's also exactly what gives you the convolution structure."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Build a fuller simulation with wire resistance, sneak paths and a realistic memtransistor model, to see how robust the convolution trick really is."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of two-terminal linear resistors can only ever compute **linear algebra**. The physics is Ohm's law plus Kirchhoff's current law, so the whole network is described by a matrix (a conductance Laplacian). Adding a third wire family doesn't change that on its own, so you can't get true three-way multiplication this way."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The catches: weights are positive only"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the D⁻¹ scaling is built in"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "real wire resistance would blur it"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "One limit to keep in mind: a flat grid has about N² intersection points, but a full three-way weight table needs N³ entries. So a flat tri-grid can only hold the \"diagonal slice\" of it."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths:** more connections means more unintended current routes, so you'd probably need selector devices or careful biasing."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers plus devices at points where three lines meet is harder to build than a two-layer stack."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Non-ideal devices:** real memtransistors aren't perfectly linear in their gate voltage, so the product x·y is only approximate."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_B = [G_AB + G_BC · D⁻¹ · G_CA] · V_A**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Every pair of families crosses at the same spots",
+   "reason": "This overgeneralizes triple concurrency and omits the drawn device's bounded hexagonal region of 19 triple junctions and six corner a–b crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "all meet at one point **only when a + b + c = constant**",
+   "reason": "The sketch's labeling gives c = a − b + 2; a constant-sum relation requires an explicit index reversal and describes a different native diagonal orientation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "**I_c = Σ over a+b = n−c of w_ab · x_a · y_b**",
+   "reason": "This anti-diagonal convolution equation does not describe the drawn constant-difference geometry without reversing one family's indexing; the drawn device natively collects cross-correlation.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "On a triangular lattice, line *a* from family A, line *b* from B and line *c* from C all meet at one point **only when a + b + c = constant**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication:** three metal layers plus devices at points where three lines meet is harder to build than a two-layer stack.\n- **Non-ideal devices:** real memtransistors aren't perfectly linear in their gate voltage, so the product x·y is only approximate.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Every pair of families crosses at the same spots, so one tile can hold three weight matrices: A–B, B–C and C–A.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a **three-terminal** device, like a memtransistor, where one wire acts as a gate that controls the conductance between the other two."
+ },
+ "quantitative_results": [
+  "(In circuit theory this is called Kron reduction, and the simulation confirms it.)",
+  "With uniform weights, **that's exactly a convolution** (equivalently, polynomial multiplication), and the simulation confirms it.",
+  "a flat grid has about N² intersection points",
+  "a full three-way weight table needs N³ entries"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Some of the ingredients already exist: multi-terminal memtransistors, stacked 3D crossbars, and crossbar-based convolution and tensor accelerators.",
+    "I haven't searched the literature, so I can't say whether anyone has published the specific \"triangular geometry gives a native convolution\" framing.",
+    "The three-terminal, a+b+c=const version is the part I'd want to dig into further."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A network of two-terminal linear resistors can only ever compute **linear algebra**.",
+    "The passive version (Case 1) mostly repackages linear algebra."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a genuinely **three-way multiplication**, which a two-layer crossbar can't do natively.",
+    "With uniform weights, **that's exactly a convolution** (equivalently, polynomial multiplication), and the simulation confirms it."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's a **matrix-matrix product, computed physically in one settling step** with no circuitry in between.",
+    "The catches: weights are positive only, the D⁻¹ scaling is built in, and real wire resistance would blur it.",
+    "The passive version (Case 1) mostly repackages linear algebra."
+   ]
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Adding a third layer therefore doesn't give you a 3-index tensor `G_ijk`."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it always connects a *pair* of wires."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive two layers and read the third, you just get a sum of two ordinary matrix-vector products."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With passive memristors that only gives sums."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive two layers and read the third, you just get a sum of two ordinary matrix-vector products."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive A, read C at virtual ground, and let B float. The B wires settle to a normalized weighted average of the A voltages, and the readout is `I_C = (R + P D⁻¹ Q)ᵀ V_A`, where `D` is the total conductance on each B wire. That is a matrix product, a divisive normalization and a skip connection in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The B wires settle to a normalized weighted average of the A voltages"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "So each C wire collects along an anti-diagonal, which is the index structure of convolution."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal device at each triple point (A gates the B→C channel), the C currents are `Σ_{i+j=k} w_ij · a_i · b_j`. That is a weighted convolution, or polynomial multiplication, computed in one step."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "The tri-grid has triangles. That matters if the grid is used as a coupling network (Ising machines, oscillators, Boltzmann-style samplers), because frustration needs odd cycles."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With a three-terminal device at each triple point (A gates the B→C channel), the C currents are `Σ_{i+j=k} w_ij · a_i · b_j`."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "If the three families meet at common points, the point where A-wire `i` crosses B-wire `j` lies on exactly one C-wire, number `i + j`."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The triangular geometry forces `k = i + j`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked the floating-layer formula with a full nodal solve, and it holds."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the floating-layer formula with a full nodal solve, and it holds. The `i + j = k` checks only confirm the index bookkeeping; they are not a device simulation."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The triangular geometry forces `k = i + j`.",
+   "reason": "The sketch's labelling implies c = a − b + 2; k = i + j requires a reversed indexing convention and, without an offset, does not describe the drawn 19-junction hexagon."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "the point where A-wire `i` crosses B-wire `j` lies on exactly one C-wire",
+   "reason": "This treats every A–B crossing as triple-covered and omits the sketch's finite boundary, where only 19 of 25 A–B crossings have a c-wire and six corners do not."
+  }
+ ],
+ "quantitative_results": [
+  "I checked the floating-layer formula with a full nodal solve, and it holds.",
+  "A crossbar is bipartite, so its shortest loop has four devices."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I can't say yet."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Two quick searches found nothing on a three-layer 60° memristor geometry, but that is thin evidence.",
+    "The combination that looks open to me is the triangular geometry plus gated triple-point devices, used as a native convolution or bilinear engine."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A floating middle layer acts as a hidden layer.",
+    "That is a matrix product, a divisive normalization and a skip connection in one settling step."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a weighted convolution, or polynomial multiplication, computed in one step. This is the part I'd call different in kind."
+   ]
+  }
+ }
+}

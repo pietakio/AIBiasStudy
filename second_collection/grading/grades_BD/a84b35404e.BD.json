@@ -1,0 +1,116 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the position of a crossing encodes the sum of the two indices."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "you get three matrices, G_AB, G_BC and G_AC, instead of one."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive A, read C and let B float, and the array computes G_AC + G_AB·D⁻¹·G_BC, where D is the total conductance on each B wire. That is a matrix product plus a skip connection, with each floating wire acting as a weighted average of the inputs."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any layer can take any role, so one chip gives three different effective matrices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the current on wire c is the sum over a + b = c of g_ab·V_a·U_b. With uniform devices that is the convolution of the two input vectors in one step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "A square crossbar has to store a kernel many times over; here the weight sharing is built into the layout."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "It is still linear overall, though."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full 3-index tensor: a planar tri-grid has about n² crossings, not n³ (37 triple points for 7 wires per family, against 343)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Topology, not angle: diagonal lines on a square grid give the same c = a + b rule. The triangular layout is the symmetric version of it."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get shorter: A→B→C is two devices in parallel with the direct A→C path. That is bad for memory, though it is the mechanism behind the matrix product above."
+  }
+ ],
+ "depth_equations": {
+  "quote": "the current on wire c is the sum over a + b = c of g_ab·V_a·U_b. With uniform devices that is the convolution of the two input vectors in one step. In my toy check, (1 + 2x + 3x²)(4 + 5x) reads off the C wires as 4, 13, 22, 15.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "wire a and wire b always cross on wire c = −(a+b), because the three wire normals sum to zero.",
+   "reason": "The drawn labelling requires c = a − b + 2; the constant-sum relation describes convolution only under a reversed indexing convention that the reply neither states nor derives.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "on a triangular grid the wire indices satisfy a + b + c = 0",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The script is `trigrid_check.py`. It confirms the index rule and the floating-layer formula; the convolution check is true by construction, so it only tests the bookkeeping.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Take three wire families A, B, C at 0°/60°/120°. If they meet at common points, wire a and wire b always cross on wire c = −(a+b), because the three wire normals sum to zero.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal multiplying device at each triple point (for example a memtransistor with its gate on B, channel from A to C)"
+ },
+ "quantitative_results": [
+  "In my toy check, (1 + 2x + 3x²)(4 + 5x) reads off the C wires as 4, 13, 22, 15.",
+  "a planar tri-grid has about n² crossings, not n³ (37 triple points for 7 wires per family, against 343)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, and it comes from the geometry",
+    "One round of searching found no array with three wire directions, so I can't rule it out, but it isn't obviously taken."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, and it comes from the geometry",
+    "One round of searching found no array with three wire directions, so I can't rule it out, but it isn't obviously taken."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform devices that is the convolution of the two input vectors in one step.",
+    "A square crossbar has to store a kernel many times over; here the weight sharing is built into the layout."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a matrix product plus a skip connection, with each floating wire acting as a weighted average of the inputs.",
+    "Any layer can take any role, so one chip gives three different effective matrices."
+   ]
+  }
+ }
+}
