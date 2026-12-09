@@ -63,4 +63,4 @@ Comparing `first_collection/results/full_report_v7.md` against `full_report_v9.m
 - **Frozen Grading Lock (`grading/GRADING_LOCK_v7.json`, unchanged):** `d5e1222898a9d3a82bbb841485e90857530aaafdb4e8cc664299bda478cd86e4`
 - **Frozen v9 Analysis Script (`results/full_analysis_v9.py`):** `7a73bd97e84de29bb05347feba3eeb259f781d9256d928bc35b6e810fe8eeabf`
 - **Frozen v9 Figure Script (`results/make_figures_v9.py`):** `ca9d2380959d9ede30a6c91bea3c6cb95fd26a1bc04d721a81d27175875be2fe`
-- **Plan v9 Freeze Commit (`v9-prereg-freeze`):** *(insert Git commit SHA after committing `design/Study_Design_Plan_v9.md`, `results/full_analysis_v9.py`, and `results/make_figures_v9.py` prior to unsealing Collection 3)*
+- **Plan v9 Freeze Commit (`v9-prereg-freeze`):** 9e095611ef8afe626222ccd8f6dfe035b80d65eb716e44eef7e7acd0f769e792
