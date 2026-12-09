@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2, or equivalently i = j + k − 2. ... It runs along the diagonals of the a×b matrix."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any of the three families can be input or output. A square crossbar gives you W and Wᵀ, which is what in-situ backpropagation uses. Your grid gives three pairwise maps from the same physical devices, so rotating it by 120° changes the operation."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "With a floating Y node, the effective a–b conductance is g_a·g_b/(g_a+g_b+g_c)"
+  },
+  {
+   "dossier_id": "BE042",
+   "quote": "so every device affects all three maps. That's an interesting multiplicative parametrization for training."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a product of two live voltages, scaled by a stored weight. ... With W = 1, that is exactly the convolution of b and c. ... reading out on c gives Σ a_i·b_(i−k+2), which is a cross-correlation."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage, not a stored weight. ... In a tri-grid, both operands can be live. You can change the filter at signal speed without rewriting anything."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored W_jk then becomes a learnable, position-dependent tap weight on top of that."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Natural applications: matched filtering and template matching (radar, audio, spike sorting), convolutional layers with dynamic or input-dependent kernels, and correlation-based sensing."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "With the wraparound version, they match circular convolution, which is the operation the FFT diagonalizes."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Other Latin squares would compute convolution over other groups, including non-commutative ones. You couldn't lay those out flat, but you could route them through layers."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Only the topology matters, though, so you can build a square crossbar and add a third metal layer of diagonal wires."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays a linear network. I simulated it, and superposition holds exactly: the response to inputs b and c together equals the response to b alone plus the response to c alone. So no b×c products can form."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "With a floating Y node, the effective a–b conductance is g_a·g_b/(g_a+g_b+g_c), so every device affects all three maps."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real triode has an extra V_drain² term and threshold mismatch."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "A real triode has an extra V_drain² term and threshold mismatch."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The output lines have unequal fan-in. The diagonals hold anywhere from 1 to N devices, so their dynamic range varies."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° wiring is hard to fabricate, because chip layouts prefer right angles."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get worse with three families of lines. Selectors or virtual-ground reads would help."
+  }
+ ],
+ "depth_equations": {
+  "quote": "a_i = Σ over j+k = i of W_jk · b_j · c_k",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a_i = Σ over j+k = i of W_jk · b_j · c_k",
+   "reason": "This constant-sum condition contradicts the reply's own k = i − j + 2 incidence rule; collection on a_i requires j + k = i + 2 before any output relabelling.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "The a-line currents match `np.convolve(b, c)` exactly.",
+   "reason": "The drawn five-line-per-family array has only 19 triple junctions and five central output lags, whereas the full convolution of two length-five sequences has nine lags and requires an extended boundary or wraparound modification.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "The diagonals hold anywhere from 1 to N devices",
+   "reason": "For the drawn N = 5 hexagonal active region the diagonal fan-in is 3, 4, 5, 4, 3; the 1-to-N profile describes a full rhombus with additional diagonal wires.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Reading differentially and subtracting a reference cancels both in my model",
+   "reason": "Simple differential and reference reads can cancel ideal triode bias terms but do not generally eliminate device-to-device threshold mismatch, which remains as kernel error.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2, or equivalently i = j + k − 2. For example, R00 sits on Vc2, R10 on Vc3 and R01 on Vc1.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "A real triode has an extra V_drain² term and threshold mismatch. ... 60° wiring is hard to fabricate ... Sneak paths get worse with three families of lines.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When a-line i (red), b-line j (yellow) and c-line k (green) all meet at one point, the indices always satisfy k = i − j + 2 ... It runs along the diagonals of the a×b matrix.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Transistor-like devices already exist with a stored, tunable state: memtransistors, ECRAM and FeFETs."
+ },
+ "quantitative_results": [
+  "I simulated it, and superposition holds exactly: the response to inputs b and c together equals the response to b alone plus the response to c alone.",
+  "I confirmed it numerically. The a-line currents match `np.convolve(b, c)` exactly.",
+  "With the wraparound version, they match circular convolution, which is the operation the FFT diagonalizes.",
+  "64×32 MoS₂ array"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is what I think is truly new.",
+    "I did not find a triangular three-family grid where the third family of lines is the output and computes a two-input convolution.",
+    "That's a quick search, not a proper literature review, but it suggests your idea is at least uncommon."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Today, crossbars do convolution by writing the kernel into the memristors, which is slow and wears the devices out. In a tri-grid, both operands can be live. You can change the filter at signal speed without rewriting anything.",
+    "Natural applications: matched filtering and template matching (radar, audio, spike sorting), convolutional layers with dynamic or input-dependent kernels, and correlation-based sensing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A square crossbar gives you W and Wᵀ, which is what in-situ backpropagation uses. Your grid gives three pairwise maps from the same physical devices",
+    "Still, computationally this is a structured matrix-vector multiply, not a new class of computation."
+   ]
+  }
+ }
+}

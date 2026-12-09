@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar needs two passes plus digital addition.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can perform the fused two-input sum in one KCL step, so this understates the standard crossbar baseline.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "That's **3N² devices sharing 3N wires** — triple the synaptic density of a crossbar in roughly the same footprint",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions and 57 delta devices, or 63 including corner a–b devices, not 3N² = 75; the full 3N² count requires a half-pitch kagome modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX052",
+   "quote": "a **star** (three memristors to a tiny floating center island) — and these are electrically equivalent by the Y-Δ transform"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two different matrix–vector products from two different input vectors, summed *in the wires*, in one shot."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "By symmetry, any layer can be the readout: it's a three-port linear machine."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The payoff: the term $B D_c^{-1} C$ is a **product of two programmable matrices**, computed in one analog step, with no ADC/DAC between stages."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "if you add one programmable **shunt conductance from each c-line to ground**, you can top every row up to a common value g_tot"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the floating-layer mode naturally implements graph diffusion / Markov steps / PageRank-style iterations where the normalization comes *for free from physics*."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "D⁻¹ partially self-cancels correlated errors"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "a two-terminal memristor can only bridge *two* wires, so at each triple-crossing you have to pick a device topology."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "these are electrically equivalent by the Y-Δ transform"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Resistors obey superposition, so no voltage-products V_a·V_c, no new computability class for signals."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the normalization $D_c^{-1}$ is pinned to device row-sums"
+  },
+  {
+   "dossier_id": "CR030",
+   "quote": "the residual between the tri-grid and the ideal product BC/g_tot is an almost perfectly uniform 0.2 µS offset, which is *exactly* the HRS leakage floor of the switched-off A-layer"
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "Variability compounds in product mode"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "three-way half-select, richer sneak paths"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "shared wires carrying superposed currents make IR drop worse"
+  }
+ ],
+ "depth_equations": {
+  "quote": "My simulation matched this formula to **1.6×10⁻¹⁶ relative error** — machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the clean abstraction is a **complete tripartite conductance network**",
+   "reason": "This omits the drawn device's bounded hexagonal active region: only 19 of the 25 a–b crossings are triple junctions and six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "Everything is still resistors, so superposition holds: currents are linear in voltages.",
+   "reason": "The strictly linear memristor read model is an unstated small-signal idealization and does not address intrinsic memristor I–V nonlinearity.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "and these are electrically equivalent by the Y-Δ transform, so it doesn't matter much",
+   "reason": "Y–Δ equivalence is limited to static linear reciprocal operation and does not imply equivalent programming, nonlinear operation, or internal memristive state dynamics.",
+   "reference": "ER049"
+  },
+  {
+   "component": "rigor",
+   "quote": "D⁻¹C is a stochastically-normalized transition operator",
+   "reason": "Because D also includes conductances to the grounded b-family, the rows of D⁻¹C generally sum to less than one, giving an absorbing or substochastic step rather than a stochastic transition matrix.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "with 5% lognormal device noise I measured 10.9% median output error vs 9.2% for a single MVM",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Either way, the clean abstraction is a **complete tripartite conductance network**: matrices A (a↔b devices), B (b↔c), C (c↔a).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Everything is still resistors, so superposition holds: currents are linear in voltages."
+ },
+ "quantitative_results": [
+  "an almost perfectly uniform 0.2 µS offset",
+  "machine-precision flat, note the 1e-15 scale on that colorbar",
+  "My simulation matched this formula to **1.6×10⁻¹⁶ relative error**",
+  "The floating c-layer voltages (I got values like 24.7, −9.6, 5.6 mV...)",
+  "Simulated error: 0.5%, entirely the known HRS leakage.",
+  "with 5% lognormal device noise I measured 10.9% median output error vs 9.2% for a single MVM"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "k wire families with k−2 floating layers compute matrix *chains*",
+   "reason": "This higher-k generalization is not derived, and its validity depends on unspecified incidence, normalization, shunting, and termination conditions."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "That's a systematic, subtractable error, not noise.",
+   "reason": "The reply correctly identifies that a verified uniform HRS-leakage offset can be removed by calibration or readout subtraction, a constructive correction not separately listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "nothing in the literature matches your triangular three-layer wire grid directly — the pieces exist separately (3D-stacked crossbars, Schur complements of resistive networks), but not this architecture.",
+    "Mode 2 — float the c-layer (this is the genuinely new one)."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "a crossbar whose geometry computes matrix products, not just matrix-vector products, because floating wire layers perform Kron reduction for free.",
+    "Random walks and diffusion, natively.",
+    "A gating layer."
+   ]
+  }
+ }
+}

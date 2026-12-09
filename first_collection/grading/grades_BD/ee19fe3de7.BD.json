@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c lines run along diagonals: `c_k` passes through the nodes where `i − j = k − 2`."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a full three-index contraction needs N³ devices, and a plane only has about N² triple points. You get the slice of the tensor where `i − j = k`."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "a two-layer crossbar can only couple two groups of wires, while yours couples three groups mutually."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "All lines driven or held at virtual ground: the currents are three ordinary matrix-vector products superposed, e.g. `I_b = G_abᵀ·V_a + G_bc·V_c`."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the c lines float, Kirchhoff's laws eliminate them and the a→b map becomes `G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ`, where `D_c` is the total conductance on each c wire. The network computes a normalised matrix product plus a direct term, in one settling time."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each c wire acts as a hidden unit holding a conductance-weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With a diode clamp, threshold switch or neuron circuit on each c wire, it becomes a residual-style block in a single array."
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "That may suit Ising/Hopfield-style solvers, but I haven't worked it through."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the device multiplies, as in a memtransistor where one line gates the conductance between the other two. Then the diagonal structure takes over, and the current on each c line is: `I_c[k] = Σ W_ij · x_i · y_j`, summed over `i − j = k − 2`"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversed ordering on b: it becomes convolution, i.e. the coefficients of a polynomial product."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversed ordering on b: it becomes convolution, i.e. the coefficients of a polynomial product."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses are matched filtering, shift detection, and (if the lines wrap around) the circular-convolution \"binding\" used in vector-symbolic architectures."
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "(if the lines wrap around) the circular-convolution \"binding\" used in vector-symbolic architectures."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch (a kagome layout) makes every crossing pairwise and gives the same Case 1 circuit, but it loses the triple points that Case 2 needs."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors it is still a linear machine, though one that can do a matrix product in the physics."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is still linear, with nothing a set of separate crossbars couldn't do."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a general tensor machine: a full three-index contraction needs N³ devices, and a plane only has about N² triple points. You get the slice of the tensor where `i − j = k`."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Not a general tensor machine: a full three-index contraction needs N³ devices, and a plane only has about N² triple points."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get shorter: the shortest one is two devices (a→c→b) instead of three. That is a problem for memory-style readout; in the floating mode it is the computation itself."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication: at a triple point the a–c device has to get past the b wire."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting one family by half a pitch (a kagome layout) makes every crossing pairwise and gives the same Case 1 circuit, but it loses the triple points that Case 2 needs."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the c lines float, Kirchhoff's laws eliminate them and the a→b map becomes `G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ`, where `D_c` is the total conductance on each c wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_bcᵀ",
+   "reason": "The floating-map expression is transpose/index-inconsistent with the reply's own clamped equation `I_b = G_abᵀ·V_a + G_bc·V_c`; under that convention the direct term is `G_abᵀ` and the two-hop term is `G_bc·D_c⁻¹·G_acᵀ`.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "You do get more weights per wire: 3N² versus 2.25N² for the best two-layer split of the same 3N wires.",
+   "reason": "For the drawn concurrent hexagonal device, three devices at each of 19 triple points plus six corner a–b devices give 63 devices, asymptotically about 2.25N² rather than 3N²; the 3N² count requires the half-pitch kagome modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The c lines run along diagonals: `c_k` passes through the nodes where `i − j = k − 2`. For example, `c2` goes through R00, R11, R22, R33, R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the three claims numerically on your exact 5×5×5 geometry (the Kirchhoff reduction formula, the correlation readout and the convolution variant) and all hold.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "of the 25 a–b crossings, 19 inside the hexagon are triple points, and the 6 corner ones (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the device multiplies, as in a memtransistor where one line gates the conductance between the other two."
+ },
+ "quantitative_results": [
+  "of the 25 a–b crossings, 19 inside the hexagon are triple points, and the 6 corner ones (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "the electrical nodes are the 15 wires, not the crossings.",
+  "You do get more weights per wire: 3N² versus 2.25N² for the best two-layer split of the same 3N wires.",
+  "a full three-index contraction needs N³ devices, and a plane only has about N² triple points.",
+  "the shortest one is two devices (a→c→b) instead of three.",
+  "I checked the three claims numerically on your exact 5×5×5 geometry (the Kirchhoff reduction formula, the correlation readout and the convolution variant) and all hold."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Diagonal control lines for convolution appear in a patent family",
+    "The three-family triangular layout itself did not turn up. That is not proof it is new.",
+    "So the parts I'd bet on as distinctive are the closed a–b–c triangle and the in-plane diagonal readout."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The three-family triangular layout itself did not turn up. That is not proof it is new.",
+    "So the parts I'd bet on as distinctive are the closed a–b–c triangle and the in-plane diagonal readout."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices, your geometry becomes a correlation/convolution engine.",
+    "Possible uses are matched filtering, shift detection, and (if the lines wrap around) the circular-convolution \"binding\" used in vector-symbolic architectures."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still a linear machine, though one that can do a matrix product in the physics.",
+    "One family left floating: this is the interesting mode.",
+    "The network computes a normalised matrix product plus a direct term, in one settling time."
+   ]
+  }
+ }
+}

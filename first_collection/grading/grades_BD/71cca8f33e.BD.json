@@ -1,0 +1,151 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of lines in a plane can't give you a full 3D grid of N³ junctions. Each a-line crosses each b-line only once, so you can never have more than N² triple points. The third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Could you go to true 3D? You'd need three families of *planes* to get N³ junctions, and keeping them from shorting each other is hard."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon with 5 c-lines gives exactly the central 5 lags of `np.correlate(x, y)`"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then the whole thing is still a resistor network, and Kirchhoff's laws are linear."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "One catch: in a transistor the gate draws no current, so the device breaks that symmetry."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "How much do IR drop and the triode-region nonlinearity distort the products?"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "How much do IR drop and the triode-region nonlinearity distort the products?"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry *is* the index-sum constraint. The lattice turns out to be a physical addition table."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's two (banded) matrix products added together, with no x·y terms."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c[k] = Σ w_ij · x_i · y_j, summed over junctions with i − j = k − 2"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Both inputs can change on every run. A standard crossbar multiplies a *live* vector by a *stored* matrix. Computing a product of two live signals in analog is a known hard problem (attention's Q·Kᵀ is the famous example). Your grid does that, with an optional stored weight w_ij on top, which makes it a *learnable* bilinear convolution."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "If the multiplying input switches devices off, stray current paths get suppressed, much like in the 1T1R arrays people already build."
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "Inputs on b and c, read on a: convolution"
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Could a lattice built on a different \"addition table\" (say i+j mod N, wrapped onto a torus) compute a circular convolution, i.e. something FFT-like, natively?"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Finding a device that's truly symmetric across its three terminals would be a lovely open problem."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "Stack three electrode layers and put a vertical pillar at each triple point. The middle layer wraps around the pillar as the gate, which is basically the gate-all-around geometry of 3D NAND flash."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Could you go to true 3D? You'd need three families of *planes* to get N³ junctions, and keeping them from shorting each other is hard."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon has exactly **19 triple junctions**. The dashed bits you drew outside it (R30, R40, R41, R03, R04, R14) are the a–b crossings that no c-line reaches."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Line aᵢ, line bⱼ and line c_k all meet at one point only when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c[k] = Σ w_ij · x_i · y_j, summed over junctions with i − j = k − 2"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My checks:\n\n- Your hexagon with 5 c-lines gives exactly the central 5 lags of `np.correlate(x, y)`\n- Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1\n- Inputs on b and c, read on a: convolution\n- Polynomial multiplication: (1+2t+3t²)(1+t) → [1, 3, 5, 3] in a single analog step"
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Your shaded hexagon has exactly **19 triple junctions**.",
+  "Your hexagon with 5 c-lines gives exactly the central 5 lags of `np.correlate(x, y)`",
+  "Fill in the full rhombus with 9 c-lines (your dashed extensions!) and you get the complete correlation of length 2N−1",
+  "Polynomial multiplication: (1+2t+3t²)(1+t) → [1, 3, 5, 3] in a single analog step"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "So a third passive layer gives you a weirder-shaped linear map, not a new kind of computation.",
+   "reason": "Linearity rules out direct live-signal multiplication, but this sweeping dismissal ignores distinct passive operating modes such as the floating-family Schur-complement transfer with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "one honest caveat first, then the part I think is new.",
+    "I'll flag that I haven't done a literature search, so I can't say whether someone has built exactly this."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So a third passive layer gives you a weirder-shaped linear map, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What makes this different from a normal crossbar:",
+    "Both inputs can change on every run.",
+    "Here the convolution structure comes free from how the lines are laid out.",
+    "For a trilinear form, the three ways of reading the grid are exactly the three gradients you'd need for training."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidate devices are MoS₂ memtransistors, FeFETs and ECRAM."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

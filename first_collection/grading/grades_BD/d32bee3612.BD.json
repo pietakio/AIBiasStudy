@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If the third line **modulates** the device's conductance (gate-tunable memristors or memtransistors, e.g. Sangwan et al., *Nature* 2018), each node can produce a current roughly proportional to w_ab · x_a · y_b. That is multiplicative, and now the geometry matters.\n\nSince c = a − b + const, collecting current on the c-lines gives:",
+   "reason": "An insulated memtransistor or FET gate cannot simultaneously serve as the current-summing c-line readout; that readout requires a suitable symmetric multiplying junction rather than the stated gated device.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "A rectangular crossbar can only correlate a dynamic vector against stored weights.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals, even though passive two-terminal reads require one stored operand.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "At the triple points the third index is not free. In the shaded hexagon, line *c* passes through the a–b crossing only when c = a − b + 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two matrix–vector products in one step, Gabᵀ·V and Gacᵀ·V. The b–c devices see no voltage and do nothing."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating layer computes a **Schur complement**: in one settling step you get a normalised product of two stored conductance matrices, added to a third."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Tying each c-line to ground through a large fixed shunt conductance makes D roughly constant, but attenuates the signal."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can serve as input and either of the other two as output, and every pairwise matrix can be read in both directions. That gives six read modes, compared with two (G and Gᵀ) in a conventional crossbar."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights this is exactly the **cross-correlation of x and y** over lags −k…k (verified numerically). With programmed weights it is a learned, position-dependent bilinear correlation."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The output currents are therefore **linear in the applied voltages**, whatever the topology. Adding a third family of lines cannot produce a trilinear form from voltages alone."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is the same as one wider crossbar with a structured-sparse layout."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If each triple point holds ordinary memristors, either as three pairwise devices (a–b, b–c, a–c) or as a three-terminal \"Y\" device with a floating internal node"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, it behaves like an equivalent Δ with g_ab = g_a·g_b / (g_a + g_b + g_c)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The normalisation D depends on the weights."
+  },
+  {
+   "dossier_id": "CR027",
+   "quote": "Tying each c-line to ground through a large fixed shunt conductance makes D roughly constant, but attenuates the signal."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar lattice has O(n²) nodes, so it stores a 3-tensor only on the plane c = a − b + k, never a full n×n×n tensor."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A true triple crossing needs at least three metal levels."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A direct a–c device would need a via through the b level exactly where b runs, so in practice the nodes would probably sit as slightly offset \"near-triple\" crossings."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "More lines per node means more parasitic paths. The floating-c mode deliberately exploits a sneak path, so selector design and line resistance need early modelling."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "More lines per node means more parasitic paths. The floating-c mode deliberately exploits a sneak path, so selector design and line resistance need early modelling."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed weights** still need differential pairs or offset schemes, as in conventional crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_b = [Gabᵀ + Gbc · D⁻¹ · Gacᵀ] · V_a**, where D_k is the total conductance on c-line k. Simulation agrees to 10⁻¹⁵.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The 60° geometry routes the anti-diagonals onto physical wires",
+   "reason": "Constant-difference lines c = a − b + const are main diagonals with Toeplitz indexing; anti-diagonals instead satisfy a constant index sum.",
+   "reference": "ER015"
+  },
+  {
+   "component": "equations",
+   "quote": "so correlation or convolution of two *dynamic* input vectors happens in a single step",
+   "reason": "The stated constant-difference summation computes cross-correlation, and calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "line *c* passes through the a–b crossing only when c = a − b + 2",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "Below I set out the assumptions, then what I found, and checked the main claims with a small nodal-analysis simulation (`trigrid.py` in the working directory).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "So 19 of the 25 (a, b) pairs are triple points, and the rest (e.g. R30, R40) are ordinary two-line crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third line **modulates** the device's conductance (gate-tunable memristors or memtransistors, e.g. Sangwan et al., *Nature* 2018)"
+ },
+ "quantitative_results": [
+  "So 19 of the 25 (a, b) pairs are triple points",
+  "Simulation agrees to 10⁻¹⁵.",
+  "That gives six read modes, compared with two (G and Gᵀ) in a conventional crossbar."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "1T1R arrays already use three line families (word, bit and source lines), usually with two of them parallel. The novelty here is the 60° indexing and the diagonal routing it produces."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "1T1R arrays already use three line families (word, bit and source lines), usually with two of them parallel. The novelty here is the 60° indexing and the diagonal routing it produces."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "correlation or convolution of two *dynamic* input vectors happens in a single step",
+    "I think this is the strongest version of the idea and the one worth developing."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The gain is in analog matrix–matrix products of stored weights, not in new functions of the input.",
+    "A further passive feature is **reconfigurability**."
+   ]
+  }
+ }
+}

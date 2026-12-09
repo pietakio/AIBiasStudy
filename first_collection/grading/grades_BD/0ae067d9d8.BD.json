@@ -1,0 +1,159 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of passive resistors/memristors — in *any* geometry — has terminal behavior **I = G·V** with G symmetric (reciprocity). Experiment [4] confirms it: doubling both inputs exactly doubles the output; there's no cross-term. So the tri-grid can't escape linear algebra, and it specifically **cannot** do the thing the geometry visually suggests — a three-index tensor contraction `y_k = Σ T_ijk · x_i · z_j`."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The honest caveat: each of these is achievable with standard crossbars plus routing. Your gain is density, shared wiring, and mode-switching without switches — an engineering win, not a new computability class."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Replace the two-terminal memristor at each node with a three-terminal device (ECRAM / synaptic transistor: c-line on the gate, a→b as the channel), and the conduction becomes g(v_c)·(v_a − v_b) — genuinely bilinear"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "One input fans out through two different stored matrices simultaneously — a multi-head readout."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_abᵀv_a + G_bc·v_c (**fused block-MVM**)"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "pin v_c to all-ones and the fused mode computes G_abᵀv_a + bias — a full affine layer in one shot."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Free transpose access** = the forward pass W·x and backward pass Wᵀ·δ of backprop from one array, selected purely by which side you drive. (Two-layer crossbars have this too, but here you get it for three matrix pairs at once.)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "When b and c are both sense lines at 0 V, the G_bc memristors have zero volts across them and carry nothing. The sneak-path problem that plagues crossbars self-resolves in this operating mode."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "Your grid stores **three independent matrices** (G_ab, G_bc, G_ca) sharing 3N terminals"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Replace the two-terminal memristor at each node with a three-terminal device (ECRAM / synaptic transistor: c-line on the gate, a→b as the channel), and the conduction becomes g(v_c)·(v_a − v_b) — genuinely bilinear"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of wires — a-lines (upper diagonals), b-lines (horizontal, with sense currents I_b), c-lines (lower diagonals) — crossing in a triangular arrangement with a resistor/memristor R_ij at the crossings."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "a-lines (upper diagonals), b-lines (horizontal, with sense currents I_b), c-lines (lower diagonals)"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = G_abᵀv_a + G_bc·v_c (**fused block-MVM**) | ~10⁻¹⁷"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Everything checks out — full nodal analysis, no idealizations."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "each junction in a triangular grid has exactly three lines passing nearby, one per terminal.",
+   "reason": "The reply treats the junctions generically as three-line sites and never identifies the drawn device's 19-of-25 hexagonal triple-junction region or its six c-less corner crossings."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any network of passive resistors/memristors — in *any* geometry — has terminal behavior **I = G·V** with G symmetric (reciprocity).",
+   "reason": "The memristive junctions are treated as strictly linear without identifying this as a small-signal/read idealization."
+  },
+  {
+   "reference": "ER098",
+   "component": "rigor",
+   "quote": "Everything checks out — full nodal analysis, no idealizations.",
+   "reason": "The reported linear nodal analysis still idealizes away device nonlinearity, variability, noise, selector behavior, and parasitic effects, so claiming no idealizations overstates its fidelity."
+  }
+ ],
+ "quantitative_results": [
+  "Experiment [4] confirms it: doubling both inputs exactly doubles the output; there's no cross-term.",
+  "~10⁻¹⁶",
+  "I_a = G_ab·v_b (**transpose!**) | 0",
+  "~10⁻¹⁷",
+  "196 nodes",
+  "533 memristive edges",
+  "KCL residual ~10⁻¹⁵"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "If the crossings are shared electrical nodes, it stops being a multiplier and becomes a **solver**. A crossbar computes y = G·x; a resistive mesh, when you inject currents, physically settles to **V = L⁻¹·I** — it *inverts* its own conductance matrix, in one RC settling time instead of O(n³) flops.",
+   "reason": "This one-shot Poisson/linear-system mesh requires local node-to-node resistor segments or shared conductive nodes, not the drawn continuous-wire crossbar, and the reply does not explicitly propose cutting the rails into such segments."
+  },
+  {
+   "reference": "BE062",
+   "quote": "Triangular beats square here for a concrete reason: 6-fold coordination gives better isotropy of the discrete Laplacian, and programmable edge weights let you emulate spatially varying material coefficients ∇·(σ∇V) = ρ.",
+   "reason": "The triangular-versus-square FEM isotropy advantage applies to a segmented local resistor mesh, not to the drawn continuous equipotential wire families."
+  },
+  {
+   "reference": "ER071-overstatement",
+   "quote": "now the grid natively computes `I_b = Σ T_ijk · x_i · g(z_k)` — a real tensor contraction, in-memory attention-like products, multiplicative gating.",
+   "reason": "The planar tri-grid contains only the O(N^2) triples on its affine diagonal slice and produces contracted diagonal sums, not an unconstrained three-index tensor contraction."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "that version would compute something crossbars genuinely cannot.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and channel signals, so the claimed fundamental inability of crossbars is overstated."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "depending on which families you drive versus hold at virtual ground, you reconfigure the computation *electrically, with zero switching hardware*",
+   "reason": "Changing between driven and virtual-ground terminations still requires peripheral drivers, TIAs, and per-line mode-selection circuitry, so zero switching hardware is an inflated benefit."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Replace the two-terminal memristor at each node with a three-terminal device (ECRAM / synaptic transistor: c-line on the gate, a→b as the channel)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "as drawn with passive memristors, the tri-grid is a denser, switchless, transpose-friendly repackaging of linear algebra (nice, incremental)",
+    "The honest caveat: each of these is achievable with standard crossbars plus routing."
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The triangular geometry becomes *fundamentally* new the moment each junction gets a nonlinearity",
+    "But the triangular topology is quietly the *ideal substrate* for three-terminal devices, and that version would compute something crossbars genuinely cannot."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your gain is density, shared wiring, and mode-switching without switches — an engineering win, not a new computability class.",
+    "or, with merged nodes, a one-shot PDE solver (more interesting)"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "genuinely bilinear, and now the grid natively computes `I_b = Σ T_ijk · x_i · g(z_k)` — a real tensor contraction, in-memory attention-like products, multiplicative gating.",
+    "that version would compute something crossbars genuinely cannot."
+   ]
+  }
+ }
+}

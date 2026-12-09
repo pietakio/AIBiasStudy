@@ -1,0 +1,163 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the third index is never free — it's locked to $k = i+j$"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full unconstrained 3-tensor would need $N^3$ crossing points, i.e., three orthogonal wire families in genuine 3D"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Resistors are linear, so a passive tri-grid can't multiply two *live* signals."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get *richer* (tripartite graph → odd cycles, unlike the bipartite crossbar)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add realistic wire resistance + device noise to see how the convolution accuracy degrades with N"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "wiring at three angles is unfriendly to standard CMOS metal layers"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your tri-grid ties the third index to the other two — and \"sum over all $i,j$ with $i+j=k$\" is literally the index structure of **convolution** / polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "More generally, with per-node gain $T_{ij}$ you get the bilinear form $z_k = \\sum_{i+j=k} T_{ij} x_i y_j$ — a *structured slice of a 3-tensor contraction*."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused two-matrix MAC in one step:** drive A with $x$, B with $y$, read C → $z = Ax + By$ in a single analog pass."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "**Affine maps with built-in bias:** hold the C lines at a reference voltage and read B → $z = Wx + b$, with the bias vector living in the b↔c devices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the device at each node is **gated** — conductance between $a$ and $c$ modulated by the $b$ voltage (a memtransistor) — the node computes $\\sim x_i y_j$, and the C-line summation gives"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "sketch the 3D \"volume crossbar\" that does full tensor contractions"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "you have three wire families — the black diagonals (the $V_a$ port), the yellow horizontals (the $V_b$ port), and the green/pink diagonals (the $V_c$ port)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your lattice, the node where $a_i$ crosses $b_j$ lies **on** the green line $c_{i+j}$. So the third index is never free — it's locked to $k = i+j$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$z_k = \\sum_{i+j=k} x_i\\, y_j$$ …which is **polynomial multiplication / convolution of two live vectors in one shot**. Demo 3 confirmed it: circuit readout matches `np.convolve(x,y)` to $3\\times10^{-15}$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Honest caveats: sneak paths get *richer* (tripartite graph → odd cycles, unlike the bipartite crossbar), wiring at three angles is unfriendly to standard CMOS metal layers (though 3D ReRAM stacking could emulate the topology), and my sim assumes ideal wires — finite wire resistance is the next thing to model."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the node where $a_i$ crosses $b_j$ lies **on** the green line $c_{i+j}$. So the third index is never free — it's locked to $k = i+j$.",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation, rather than k = i + j; this also invalidates the claimed full-convolution equations as equations of the drawn device."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "And notice your C port naturally has $2N-1$ lines — precisely the length of a full linear convolution.",
+   "reason": "The drawn device has five c-lines and nineteen triple junctions, producing five central lags; nine c-lines and full linear convolution require a modified boundary."
+  },
+  {
+   "reference": "ER082",
+   "component": "rigor",
+   "quote": "tripartite graph → odd cycles, unlike the bipartite crossbar",
+   "reason": "Tripartiteness alone does not imply odd cycles; the actual reason is the K3 triangles formed by the three intersecting wire families."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "three orthogonal wire families in genuine 3D",
+   "reason": "Three families of straight wires in 3D do not generally meet at common triple points; an unconstrained N^3 tensor requires intersecting planes or an explicitly stacked construction."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "crossbar convolution circuits that map convolutions onto *rectangular* arrays in software",
+   "reason": "The linked US 12,040,016 is identified in the reference as diagonal-line structural prior art, so characterizing it merely as rectangular software mapping is a citation mischaracterization."
+  }
+ ],
+ "quantitative_results": [
+  "Verified numerically (all `True` to machine precision)",
+  "circuit readout matches `np.convolve(x,y)` to $3\\times10^{-15}$"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "**O(N) kernel programming:** to make the a→c map a true convolution with kernel $h$, you program devices *constant along b-lines* — and the b-wires are physically there to broadcast exactly that. Updating a filter touches $N$ lines, not $N^2$ cells.",
+   "reason": "A shared passive wire broadcasts voltage, not a common programmed conductance; independent two-terminal junctions still require individual programming and drift independently."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Every device in your grid has a third wire passing through its neighborhood — a free addressing/compensation rail, similar in spirit to 1T1R cells but from pure geometry.",
+   "reason": "A two-terminal memristor has no inherent electrical connection to the third wire, so geometric proximity alone provides neither transistor-like gating nor a free selection rail."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I couldn't find your triangular three-family layout in the literature",
+    "So the \"convolution as a hardware symmetry\" angle looks fresh."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I couldn't find your triangular three-family layout in the literature",
+    "So the \"convolution as a hardware symmetry\" angle looks fresh.",
+    "The device you'd need exists: large-scale MoS₂ memtransistor crossbars"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What you get even with plain linear memristors",
+    "**Fused two-matrix MAC in one step:**",
+    "**Affine maps with built-in bias:**",
+    "**O(N) kernel programming:**",
+    "**A native select/gate line:**"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The genuinely new unlock: three-terminal devices",
+    "**polynomial multiplication / convolution of two live vectors in one shot**"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the device at each node is **gated** — conductance between $a$ and $c$ modulated by the $b$ voltage (a memtransistor)"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

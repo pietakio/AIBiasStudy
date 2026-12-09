@@ -1,0 +1,181 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a multiplying three-terminal device at each node, it computes convolution and correlation of two vectors in one step, which a two-layer crossbar cannot do.",
+   "reason": "The blanket comparison is false: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "The grid then holds three full N×N matrices in the footprint of one",
+   "reason": "The drawn 5×5×5 device does not hold three full 25-entry matrices: the two c-involving banks have only 19 entries each, giving 57 triple-point delta devices, or 63 including the corner a–b devices, rather than 75.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "c-line k passes through node R_ij exactly when k = i − j (plus an offset)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "c-lines tied together in pairs outside the array to make it wrap around."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "other routings would give convolution over other groups."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Reading your sketch directly (drive a, sense currents on b and c): you get two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The effective a-to-b matrix becomes G_ab + G_ac·D⁻¹·G_bcᵀ, where D is the diagonal matrix of total conductance on each c-line. That is a normalised matrix product, or a linear hidden layer, in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each c-line settles to the conductance-weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Uniform weights: this is exactly the cross-correlation of a and c, circular if wrapped."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the a-to-b matrix is circulant and set by only N gate voltages, so one wire programs a whole diagonal."
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "the circular-convolution binding used in holographic vector-symbolic architectures."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "1D convolution layers, matched filtering, polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch (a kagome layout) splits each triple point into three pairwise crossings"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So this is not a full three-index tensor with N³ entries; it is N² nodes that the wires group three ways, by rows, by columns and by diagonals."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawn hexagon has 19 triple points out of 25 a–b crossings. R30, R40, R41 and their mirror images R03, R04, R14 have no c-line"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering every pair needs 2N − 1 c-lines over a parallelogram, or c-lines tied together in pairs outside the array to make it wrap around."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With passive memristors the tri-grid is still a linear network"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive three-terminal node is equivalent to three pairwise memristors (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "passive nodes tie three lines together, so sneak currents should be worse than in a two-layer crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a simple square-law transistor model gave an error three times the signal at 0.5 V drive. The error is the same on every output line and cancels exactly with differential (+a/−a) drive."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "three wires through one point means the middle wire blocks the a–c device."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a gated device (a memtransistor or floating-gate transistor) with its gate on c and its channel between a and b."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your drawn hexagon has 19 triple points out of 25 a–b crossings. R30, R40, R41 and their mirror images R03, R04, R14 have no c-line"
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "with your labelling, c-line k passes through node R_ij exactly when k = i − j (plus an offset)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "The effective a-to-b matrix becomes G_ab + G_ac·D⁻¹·G_bcᵀ, where D is the diagonal matrix of total conductance on each c-line."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the hexagon count, the floating-layer formula, the correlation result and the transistor error numerically; all hold in `trigrid_check.py` in the working directory."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "so the matrices are banded (|i − j| ≤ 2)",
+   "reason": "Only the a–c and b–c coupling banks are banded; the a–b bank has devices at all 25 crossings, including the six corners that lack a c-line."
+  },
+  {
+   "reference": "ER088",
+   "component": "index_mapping",
+   "quote": "Straight wires give the cyclic group's table",
+   "reason": "The finite, unwrapped planar index set is truncated and not closed under group addition or subtraction, so it provides only a partial table rather than a cyclic-group Cayley table without wrap-around routing."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "1D convolution layers, matched filtering, polynomial multiplication",
+   "reason": "The stated constant-difference summation computes cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence, which the reply does not note."
+  }
+ ],
+ "quantitative_results": [
+  "Your drawn hexagon has 19 triple points out of 25 a–b crossings.",
+  "a simple square-law transistor model gave an error three times the signal at 0.5 V drive."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "a few searches found three-terminal memtransistor crossbars",
+    "but no three-direction triangular layout.",
+    "That was a quick pass, not a proper prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "a few searches found three-terminal memtransistor crossbars",
+    "but no three-direction triangular layout.",
+    "That was a quick pass, not a proper prior-art search."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a multiplying three-terminal device at each node, it computes convolution and correlation of two vectors in one step",
+    "Uses: 1D convolution layers, matched filtering, polynomial multiplication, and the circular-convolution binding used in holographic vector-symbolic architectures."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With passive memristors the tri-grid is still a linear network, though a denser and more flexible one.",
+    "That is a normalised matrix product, or a linear hidden layer, in one settling step."
+   ]
+  }
+ }
+}

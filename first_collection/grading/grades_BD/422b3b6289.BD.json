@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green line runs along one diagonal of your R_ij array."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That gives you fan-out, meaning one input vector produces two matrix–vector products at once, plus currents summed along diagonals."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, it is exactly the **cross-correlation of x and z**, which I checked against `np.correlate` (central 5 lags)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "weights that can be changed quickly through the gate lines"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights, you get a position-dependent convolution where the filter z is applied electrically rather than stored."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-like operations (input × input × stored weights)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Pick a junction device (memtransistor, or a 1T1R cell with a diagonal gate line) and simulate it with realistic I–V curves and wire resistance."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Useful, but no new kind of computation.",
+   "reason": "This blanket passive-regime dismissal overlooks the distinct floating-family Schur-complement mode, which composes a two-hop linear operator with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar three-line grid can't store a full weight array T_ijk because the third index isn't free."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "To get that you'd need about N³ devices in a 3D stack."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagonal shape trims the lag range. You get the central N lags, not all 2N−1."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**Linear two-terminal devices can't multiply two input signals together**, so the geometry alone can't add any."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "In practice it acts like three sparse crossbars stacked on top of each other (a–b, b–c, a–c), sharing nodes."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths and wire resistance** get worse, because every node now connects to more lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor's gate response is roughly linear only in a limited range, so the \"× z\" term holds only in that range."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Sneak paths and wire resistance** get worse, because every node now connects to more lines."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers and vertical connections between them"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "a 60° layout is unusual for chip manufacturing."
+  }
+ ],
+ "depth_equations": {
+  "quote": "y_j = \\sum_i W_{ij}\\, x_i\\, z_{\\,i-j+2}",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With programmed weights, you get a position-dependent convolution where the filter z is applied electrically rather than stored.",
+   "reason": "The stated constant-difference indexing produces a weighted cross-correlation; calling it convolution without reversing one input's index conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "polynomial multiplication",
+   "reason": "Polynomial multiplication requires discrete convolution along constant index sums, whereas the stated wiring collects constant-difference cross-correlation lags unless a sequence is reversed.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both with a small simulation (`trigrid.py` in the working folder). … What I haven't seen is a third line routed **diagonally at 60°** so it addresses the diagonals. That's the part to check in the literature and develop.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family there are only 19 triple junctions. The other six a–b crossings (R03, R04, R14, R30, R40, R41) fall outside the hexagon where no c-line reaches.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "For example, the c-line could act as the gate of a memtransistor, or switch a gated memristor."
+ },
+ "quantitative_results": [
+  "With 5 lines per family there are only 19 triple junctions.",
+  "The other six a–b crossings (R03, R04, R14, R30, R40, R41) fall outside the hexagon where no c-line reaches.",
+  "The simulation confirms that the terminal behaviour is I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero (a weighted graph Laplacian).",
+  "With all weights equal, it is exactly the **cross-correlation of x and z**, which I checked against `np.correlate` (central 5 lags)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "having three lines per cell isn't new in itself. Standard 1T1R arrays (one transistor plus one resistor per cell) have word, bit and source lines, and multi-terminal memtransistors exist",
+    "What I haven't seen is a third line routed **diagonally at 60°** so it addresses the diagonals. That's the part to check in the literature and develop."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "correlation or matched filtering of two live signals",
+    "attention-like operations (input × input × stored weights)",
+    "weights that can be changed quickly through the gate lines",
+    "In your layout, the diagonal structure comes from the wiring itself."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Useful, but no new kind of computation.",
+    "**Linear two-terminal devices can't multiply two input signals together**, so the geometry alone can't add any."
+   ]
+  }
+ }
+}

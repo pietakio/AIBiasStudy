@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea.",
+   "reason": "General praise of the idea without tying its merit to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry is the index arithmetic of convolution: the fixed-sum rule (written as i + c′ = j + 2 with one family numbered in reverse) is the same rule that defines polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The triple intersections form a flat slice through the cube of all possible (a, b, c) combinations."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating layer physically computes a normalized matrix–matrix product inside the effective conductance. I checked it numerically and it holds."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, **that's exactly the cross-correlation of the two input vectors** (or a convolution, depending on how you number the lines). The simulation matches `np.correlate` to every digit."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**The green lines retune the matrix in real time without rewriting any memristor.** That matters because writing memristors is slow, costs energy and wears the devices out."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights it gets more interesting. The effective matrix becomes Mᵢⱼ = Wᵢⱼ · Vc(2+i−j)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Standard crossbars also struggle when both operands are live signals rather than stored weights, as in transformer attention. Your grid supports that kind of signal-times-signal product, though only along this diagonal structure."
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "If you step the inputs over time, you sweep through the slices and could build up a full matrix–matrix product."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "So your static analog tri-grid is like **one frozen moment of Kung–Leiserson, done in-memory**."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Output window: the hexagon gives N outputs, but a full convolution of two length‑N inputs has 2N−1. A parallelogram-shaped region would capture all of them."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The hexagon's strength is its three-way symmetry, so any family could serve as the output."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Two stacked crossbars with a floating middle layer could do the same thing, so what the tri-grid adds here is compactness, not a new kind of computation.",
+   "reason": "This overstates the equivalence: an open stacked A–B–C chain does not reproduce the cyclic tri-grid's direct a–b skip path alongside the floating-family two-hop term.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Geometry caps the vertex count at N²"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "So a flat tri-grid can't hold a full N×N×N tensor; that would need a stacked 3D structure."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**(A) Ordinary two-terminal memristors between each pair of lines.** The whole network stays linear: Ohm's law plus Kirchhoff's current law."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Output window: the hexagon gives N outputs, but a full convolution of two length‑N inputs has 2N−1."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal layers meeting at one vertex."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real examples are memtransistors, ferroelectric transistors (FeFETs) and electrochemical RAM (ECRAM)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "In my simulation your hexagon has **19 triple vertices out of 125 possible triples**, which matches your 3‑4‑5‑4‑3 shaded rows. Your shading is also exactly right at the edges. R30, R40 and R41 sit outside it because the green line through them would be c₅ or c₆, which don't exist."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "c = 2 + i − j"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_cb\n\nThis is called Kron reduction. The floating layer physically computes a normalized matrix–matrix product inside the effective conductance. I checked it numerically and it holds."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Real-device problems: negative values, nonlinear gating, sneak currents, and voltage drop along the wires.\n- **Prior art:** my quick search found nothing on this exact geometry, but that's not the same as a real patent search."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "In my simulation your hexagon has **19 triple vertices out of 125 possible triples**, which matches your 3‑4‑5‑4‑3 shaded rows.",
+  "The floating layer physically computes a normalized matrix–matrix product inside the effective conductance. I checked it numerically and it holds.",
+  "The simulation matches `np.correlate` to every digit."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Conventional arrays already have three line families (word, bit and source lines), but as far as I know, two of them always run parallel. Running the third one diagonally is the new move.",
+    "Prior art: my quick search found nothing on this exact geometry, but that's not the same as a real patent search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Conventional arrays already have three line families (word, bit and source lines), but as far as I know, two of them always run parallel. Running the third one diagonally is the new move.",
+    "Prior art: my quick search found nothing on this exact geometry, but that's not the same as a real patent search."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here something new happens.",
+    "**The green lines retune the matrix in real time without rewriting any memristor.**",
+    "Your grid supports that kind of signal-times-signal product, though only along this diagonal structure."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You get one new trick, though.",
+    "Two stacked crossbars with a floating middle layer could do the same thing, so what the tri-grid adds here is compactness, not a new kind of computation."
+   ]
+  }
+ }
+}

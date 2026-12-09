@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the slice you *do* get is exactly the **Hankel / anti-diagonal pattern** — and that is useful"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a *planar* tri-grid only gives you the diagonal slice $i+j+k = K$: $(K+1)(K+2)/2$ vertices, i.e. $O(K^2)$ coupling coefficients, not $O(K^3)$."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Computationally this is equivalent to a block-concatenated ordinary crossbar — $Ax + Cz$."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the role symmetry (any family can serve as input, output, or ground) is nice for reconfigurable dataflow."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The effective a→b coupling is $g_a g_b/(g_a+g_b+g_c)$: the third device *divides* the gain rather than adding to it. This is precisely shunting inhibition / divisive normalization"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Because every line is either driven or clamped at virtual ground, each internal node is fully decoupled — the network solves exactly, with no sneak-path corruption during *reads*."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "you get a triangular resistive mesh, whose node equations are the discrete Laplacian on a triangular lattice. That is an analog Poisson/Laplace solver with better rotational isotropy than a square grid"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "formalize the 3D-stacked extension that lifts the $i+j+k=K$ constraint to full tensor contraction."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "writing one device in a three-line scheme needs a V/3-type biasing protocol, and half-select disturb is worse than in two-layer arrays.",
+   "reason": "For pairwise two-terminal Delta devices, conventional V/2 half-select biasing remains exact across all three families; the third family does not inherently force V/3 selection or worse half-select disturb.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a *planar* tri-grid only gives you the diagonal slice $i+j+k = K$: $(K+1)(K+2)/2$ vertices, i.e. $O(K^2)$ coupling coefficients, not $O(K^3)$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full third-order tensor contraction (bilinear forms $y_j = \\sum_{ik} T_{ijk}\\,x_i z_k$) would require a 3D-stacked structure."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Computationally this is equivalent to a block-concatenated ordinary crossbar — $Ax + Cz$. Not fundamentally new"
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "a Toeplitz-programmed square crossbar also does convolution with the same device count"
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "in Case B, the computed coefficient is a *rational* function of three conductances, so device variations propagate nonlinearly — calibration is harder than for a linear crossbar."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° with a shared via at each vertex is an alignment challenge beyond standard crossbar BEOL."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "three metal layers at 60° with a shared via at each vertex is an alignment challenge beyond standard crossbar BEOL."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "my model assumes ideal lines; IR drop will reintroduce coupling between vertices at scale."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I verified this closed form against a full MNA solve of the entire 30-node network: **agreement to machine precision** (max difference 0.0).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The idealized version is a planar triangular lattice where **one line of each family passes through every vertex**",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, while six corner a–b crossings lack a c-wire, so not every vertex contains all three families.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = K",
+   "reason": "The sketch's labels imply c = a − b + 2, a constant-difference relation, rather than the stated constant-sum relation, which describes a different triangular patch.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "i + j + k = K",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "in Case B, the computed coefficient is a *rational* function of three conductances, so device variations propagate nonlinearly — calibration is harder than for a linear crossbar.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The idealized version is a planar triangular lattice where **one line of each family passes through every vertex**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "gate-modulated weights during inference — functionally cousin to your c-port gating, but on a square grid"
+ },
+ "quantitative_results": [
+  "I verified this closed form against a full MNA solve of the entire 30-node network: **agreement to machine precision** (max difference 0.0).",
+  "circuit output matches `np.convolve` to $10^{-13}$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search finds nearby work but, as far as I can tell, not this specific construction",
+    "The triangular three-family lattice with Y-nodes appears to be a gap worth a proper literature pass",
+    "the Y-node version has real content"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the advantage here is combinability with (i) — *normalized/gated* convolution in one pass.",
+    "the Y-node version has real content — the planar constraint turns it into a *gated convolution engine with built-in divisive normalization*, which is a distinct analog primitive."
+   ]
+  }
+ }
+}

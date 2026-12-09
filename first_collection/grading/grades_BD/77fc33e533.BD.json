@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely sketch",
+   "reason": "This is general praise of the sketch rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With your labels, the c-line through Rᵢⱼ is k = i − j + 2."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "The Y–Δ transform turns that star into a triangle of three resistors, one between each pair of wires, with conductance G_ab = g_a·g_b/(g_a+g_b+g_c) and so on. So the whole circuit is mathematically the same as **three ordinary crossbars (a–b, b–c, a–c) that share wires**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving a and b and reading c just gives Gᵀx + Gᵀy, a stacked matrix–vector multiply."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a **weighted cross-correlation of x and y**, and the triangular geometry provides it automatically. With all weights set to 1 it's plain correlation, and the simulation matches `np.correlate` exactly (error 0.0). Each c-line reads out one lag (one shift of y against x), all in a single step."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat grid can only hold about N² devices, so it can only ever reach one slice of a full N×N×N tensor."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrap the grid onto a torus. Then every crossing becomes a triple point and k = i − j (mod N), which gives exact *circular* correlation in one shot."
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "Stacking N layers, each with its c-indices shifted by one, would cover the whole tensor."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "That would enable third-order Hopfield networks"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "If a cell only changes its stored value when pulses arrive on all three wires at once, you get a learning rule of the form Δw ∝ xᵢyⱼzₖ."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The sobering part: passive memristors don't gain anything new",
+   "reason": "This blanket summary overlooks the passive floating-family Schur-complement mode, which provides a distinct cyclic three-family operating mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform turns that star into a triangle of three resistors, one between each pair of wires, with conductance G_ab = g_a·g_b/(g_a+g_b+g_c) and so on. So the whole circuit is mathematically the same as **three ordinary crossbars (a–b, b–c, a–c) that share wires**."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law is linear, and linear passive circuits can only produce pairwise couplings. The true three-way interaction you're hoping for gets flattened into pairs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and b and reading c just gives Gᵀx + Gᵀy, a stacked matrix–vector multiply."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid can only hold about N² devices, so it can only ever reach one slice of a full N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Stacking N layers, each with its c-indices shifted by one, would cover the whole tensor."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "how linear the multiplication stays across the voltage range"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "current leaking through unintended paths (more wires per point means more of those)"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "how much the three conductances of a Y cell interfere with each other when you program them"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i} w_{i,\\,i+2-k}\\; x_i\\, y_{i+2-k}$$\n\nThat is a **weighted cross-correlation of x and y**, and the triangular geometry provides it automatically. With all weights set to 1 it's plain correlation, and the simulation matches `np.correlate` exactly (error 0.0).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Your R30, R40, R41, R03 and R04 labels outside the shading are exactly those.",
+   "reason": "The enumeration omits R14 and therefore lists only five of the six c-less corner crossings despite correctly stating that there are six.",
+   "reference": "ER021"
+  },
+  {
+   "component": "rigor",
+   "quote": "That operation is the \"binding\" step in Holographic Reduced Representations",
+   "reason": "HRR binding is circular convolution, whereas circular correlation performs unbinding unless an input is explicitly index-reversed.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Line aᵢ, line bⱼ and line cₖ meet at one point **only when i − j − k = constant**. With your labels, the c-line through Rᵢⱼ is k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this numerically: the cross term I(x,y) − I(x,0) − I(0,y) + I(0,0) comes out at about 10⁻¹⁷, which is zero up to rounding.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That rule is why your shaded region is a **hexagon**. With 5 lines per family you get exactly **19 triple points**, which is the 1 + 6 + 12 of a hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A **memtransistor** does this: it's a memristor with a gate terminal, and Sangwan et al. demonstrated MoS₂ versions in Nature in 2018."
+ },
+ "quantitative_results": [
+  "With 5 lines per family you get exactly **19 triple points**, which is the 1 + 6 + 12 of a hexagon.",
+  "Each pair of families still crosses 25 times",
+  "the other 6 crossings per pair fall outside the hexagon as ordinary two-wire crossings",
+  "the cross term I(x,y) − I(x,0) − I(0,y) + I(0,0) comes out at about 10⁻¹⁷, which is zero up to rounding",
+  "the simulation matches `np.correlate` exactly (error 0.0)"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "You can address a cell with any two of its three wires, so the third is spare and could be used for error checking.",
+   "reason": "No error-checking mechanism is specified, and it is unclear in what sense the third terminal of a Y cell is spare when its conductance affects the junction's operating point."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a **weighted cross-correlation of x and y**, and the triangular geometry provides it automatically.",
+    "Each c-line reads out one lag (one shift of y against x), all in a single step.",
+    "My take: your intuition is right that a third family of wires adds something new, but it doesn't come from the geometry alone. It comes from the third wire being a **gate**."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The sobering part: passive memristors don't gain anything new",
+    "So the whole circuit is mathematically the same as **three ordinary crossbars (a–b, b–c, a–c) that share wires**.",
+    "Neither of these is a new kind of computation."
+   ]
+  }
+ }
+}

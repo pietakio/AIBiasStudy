@@ -1,0 +1,160 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the array therefore cannot hold a general N×N×N tensor, only the slice on that plane, with roughly N² free weights."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With uniform weights, the b wires return the central N terms of a∗c, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "I_b = G_ba·V_a + G_bc·V_c, the same as an N×2N crossbar"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The map is still linear in V_a and all entries are non-negative unless you use differential pairs."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "a transistor in series with a memristor does not give a product of weight and gate voltage. A programmable-threshold transistor gives convolution minus an ordinary matrix-vector term (also checked). A true weighted product needs a device whose gain itself is programmable."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a triple point the middle wire sits between the outer two, so there is no direct a–c device."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offsetting one family by half a pitch gives three independent pairwise crossbars, but removes the index constraint."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "On a triangular lattice that forces the wire indices to satisfy i + j + k = s (a constant), so the third index is never independent."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_ba·V_a + G_bc·V_c, the same as an N×2N crossbar"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The network performs a matrix product plus a direct \"skip\" term in one settling step (a Schur complement)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The output is bilinear in the two input vectors, and the lattice geometry makes it a convolution."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "A programmable-threshold transistor gives convolution minus an ordinary matrix-vector term (also checked)."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting one family by half a pitch gives three independent pairwise crossbars, but removes the index constraint."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "N wires per family give (3N² + 1)/4 triple points in the hexagon, which is 19 for your N = 5, against 25 for a square crossbar."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "On a triangular lattice that forces the wire indices to satisfy i + j + k = s (a constant), so the third index is never independent."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_b = (G_ba + G_bc·D_c⁻¹·G_ca)·V_a"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I verified all three rows numerically for N = 5; they agree to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In your sketch, three wires meet at every node.",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER023",
+   "component": "structure",
+   "quote": "N wires per family give (3N² + 1)/4 triple points in the hexagon",
+   "reason": "The formula is stated for general N but applies only to odd N with the centered offset."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the wire indices to satisfy i + j + k = s (a constant)",
+   "reason": "The drawn labelling gives c = a − b + 2; a constant-sum relation requires an index reversal that the reply neither states nor derives."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "With uniform weights, the b wires return the central N terms of a∗c, which is polynomial multiplication.",
+   "reason": "The drawn constant-difference lattice natively collects cross-correlation, so claiming convolution and polynomial multiplication requires an unmentioned index reversal."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "Family c left floating | I_b = (G_ba + G_bc·D_c⁻¹·G_ca)·V_a",
+   "reason": "The Schur-complement expression is stated without specifying that the b readout family must be held at virtual ground."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "That could help with selection or sneak-path suppression, but I have not analysed it.",
+   "reason": "The passive analysis omits the actual sneak-path corruption/clamping requirements and interconnect series resistance, the two dominant shared-wire non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "which is 19 for your N = 5",
+  "against 25 for a square crossbar",
+  "I verified all three rows numerically for N = 5; they agree to machine precision.",
+  "have been fabricated at up to 2048 devices"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors and every wire driven or read, it computes nothing that a wider two-layer crossbar cannot.",
+    "The network performs a matrix product plus a direct \"skip\" term in one settling step (a Schur complement)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The output is bilinear in the two input vectors, and the lattice geometry makes it a convolution.",
+    "This is the most distinctive property, because a square crossbar has no geometric counterpart to the i + j + k constraint."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal device, c acting as gate"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "That could help with selection or sneak-path suppression, but I have not analysed it.",
+   "reason": "This speculative benefit has no specified device regime, selection circuit, or bias protocol, so its correctness cannot be determined."
+  }
+ ]
+}

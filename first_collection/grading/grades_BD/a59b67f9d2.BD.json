@@ -1,0 +1,188 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Standard crossbars only multiply a dynamic vector by a *stored* matrix.",
+   "reason": "This unqualified comparison overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply two live signals; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each node is a unique triple (i, j, k) obeying a **linear constraint**, k = i − j + const."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "This is the part a conventional stacked 3D crossbar does not have: there, layers 1 and 3 are usually parallel, so you never get triple points with this algebra."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "In the hexagon, edge outputs sum fewer terms (3 vs. 5 for N = 5), like zero-padded correlation."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the c-lines wrapped around (k mod N), the node pattern would be a cyclic Latin square with all N² nodes."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "two input vectors summed in a single step"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "six read directions from one set of stored states"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "These are absent when all lines are driven or held at virtual ground (case a)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a normalized matrix product, effectively a linear hidden layer plus a skip connection, computed passively in one physical layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "So the triangular geometry plus a multiplicative node gives in-memory correlation or convolution between two *dynamic* signals."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed w, you get a weighted correlation: a sparse 3-tensor contraction, close to the bilinear interactions used in attention or gated layers."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the index sign on one family gives convolution."
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "I_b,j = Σᵢ w_ij · V_a,i · V_c,(i−j+2)"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Passive two-terminal memristors (a Y or Δ of conductances at each node)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Run a parameter-sweep simulation of case (c) using a realistic memtransistor I–V model, to see how much nonlinearity the correlation output tolerates."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Any two lines meet at most once, and that pair fixes the third."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With N = 5 lines per family, that gives the 19-node hexagon you drew. The extra labels outside the hexagon (R30, R40, R04, …) are a∩b crossings that no c-line passes through."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is **bilinear in two input vectors**, which no passive crossbar can do because superposition forbids it."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is linear and reciprocal, so it has the same computational class as a standard crossbar."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By Y–Δ equivalence, each node is just three pairwise conductances, so the array is three sparse crossbars (a–b, b–c, c–a) overlaid on each other."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "with Y-nodes, the three effective weights are coupled (g_a g_b / Σg, etc.), which is a constraint rather than a feature"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Electrically, only the incidence matters: which lines meet at which node. Angles don't."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "They come back in the floating-line regime (case b), which is the same problem as passive crossbars."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Triple points need three metal levels plus a vertical three-terminal device at each crossing, which is harder than two-layer crossbar processes."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate control in memtransistors is nonlinear (threshold behavior, triode vs. saturation)."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "You would need biasing schemes, differential pairs, or calibration to get a clean product."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Triple points need three metal levels plus a vertical three-terminal device at each crossing, which is harder than two-layer crossbar processes."
+  },
+  {
+   "dossier_id": "CR061",
+   "quote": "A wrapped (cyclic) version would need interconnect, not a planar layout."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = W_abᵀ V_a + W_cbᵀ V_c (checked to 10⁻¹⁶)",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "The labels suggest node R_ij sits at a_i ∩ b_j and is also crossed by c_k with k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the main claims below with a small nodal-analysis script (`trigrid.py` in the working directory).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With N = 5 lines per family, that gives the 19-node hexagon you drew. The extra labels outside the hexagon (R30, R40, R04, …) are a∩b crossings that no c-line passes through.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "(c) Three-terminal, gate-modulated nodes (e.g., memtransistors: a–b channel, c as gate)."
+ },
+ "quantitative_results": [
+  "With N = 5 lines per family, that gives the 19-node hexagon you drew.",
+  "I_b = W_abᵀ V_a + W_cbᵀ V_c (checked to 10⁻¹⁶)",
+  "six read directions from one set of stored states",
+  "In the hexagon, edge outputs sum fewer terms (3 vs. 5 for N = 5), like zero-padded correlation."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the case that is actually new.",
+    "Multi-terminal memtransistors exist (Sangwan et al., *Nature* 2018), and correlation/convolution on crossbars is usually done by mapping into a Toeplitz matrix.",
+    "That is the strongest candidate here for \"genuinely new.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "My short answer is that the triangular layout itself adds nothing electrically, but it sets up a structure that becomes new once you choose the right device for the nodes.",
+    "This is linear and reciprocal, so it has the same computational class as a standard crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the triangular geometry plus a multiplicative node gives in-memory correlation or convolution between two *dynamic* signals.",
+    "Standard crossbars only multiply a dynamic vector by a *stored* matrix.",
+    "You would need biasing schemes, differential pairs, or calibration to get a clean product."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The practical benefits are modest but real:",
+    "That is a normalized matrix product, effectively a linear hidden layer plus a skip connection, computed passively in one physical layer.",
+    "It is still a linear map of the inputs, though, and any resistive network with internal nodes can do the same."
+   ]
+  }
+ }
+}

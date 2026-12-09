@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "I think there's something real here.",
+   "reason": "This is a general assertion of the idea's merit that is not tied to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The middle c-line passes through R₀₀, R₁₁, R₂₂, R₃₃, R₄₄, and in general c-line k contains every node with **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Two lines in a plane cross at most once, so a 2D tri-grid has about n² triple points. A general order-3 tensor would need n³ and a 3D structure. The diagonal constraint is a feature rather than a bug."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Finite-difference stencils and local filters are band matrices, so they're already hexagon-shaped."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "That's still useful, since you'd get three matrices in one footprint"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Because the c-index is tied to i−j, this is **a cross-correlation of two live input signals x and z**, optionally weighted by stored W."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is just a voltage on the c-lines, so you could change it every cycle."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two dynamic inputs (like QKᵀ in transformers) is a known weak point for memristor hardware."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Error detection through tomography. Row, column and diagonal sums together can locate a faulty device."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A symmetric three-way device is an open problem, and maybe an interesting one."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "What I haven't found is the *triangular lattice* idea: running the third line family along the diagonals so the geometry itself gives you correlation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's still useful, since you'd get three matrices in one footprint, but the math is the same.",
+   "reason": "The blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely the same clamped-crossbar operation.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Only **19 of your 25 nodes** have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law multiplies one voltage by one conductance and nothing more."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear resistive element with three terminals is electrically equivalent to a triangle of three two-terminal conductances (the Y–Δ transform). So a passive tri-grid works out to three ordinary sparse crossbars (a–b, b–c, c–a) sharing wires."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "But a transistor's gate draws almost no current, so only a and b can be read."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Two lines in a plane cross at most once, so a 2D tri-grid has about n² triple points."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general order-3 tensor would need n³ and a 3D structure."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you'd need three metal layers and nonstandard angles."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabrication: you'd need three metal layers and nonstandard angles."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines also have different lengths at the hexagon's edges, so voltage drop along the wires (IR drop) would be uneven."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If it's a multiplicative three-terminal device (like a memtransistor): this is where it gets new. Put the gate on the c-line, source on the a-line and drain on the b-line."
+ },
+ "depth_structure": {
+  "quote": "Only **19 of your 25 nodes** have all three lines meeting. The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line. Your shaded hexagon is exactly the set of triple points.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "The middle c-line passes through R₀₀, R₁₁, R₂₂, R₃₃, R₄₄, and in general c-line k contains every node with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "y_j = Σᵢ W_ij · x_i · z_(i−j+2)",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "My search was short, though, so take that as \"I didn't find it,\" not \"it doesn't exist.\"",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Polynomial multiplication in one step. Convolution *is* polynomial multiplication, and the same goes for multiplying long integers digit by digit before carrying.",
+   "reason": "The derived constant-difference readout is cross-correlation; polynomial multiplication requires constant-sum convolution with one operand index-reversed, so this claim does not follow as written.",
+   "reference": "ER010"
+  },
+  {
+   "component": "rigor",
+   "quote": "A transistor in its linear regime gives current ≈ (stored weight) × (gate voltage) × (source–drain voltage).",
+   "reason": "A practical triode FET or memtransistor does not generally provide this ideal programmable-gain triple product: threshold/offset and quadratic drain-voltage terms require suitable biasing and reference or differential multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "Only **19 of your 25 nodes** have all three lines meeting.",
+  "The six corner nodes (R₃₀, R₄₀, R₄₁ and R₀₃, R₀₄, R₁₄) have no c-line."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Trivedi, Sangwan and Hersam's groups already use dual-gated MoS₂ memtransistor crossbars to multiply two dynamic inputs with a stored weight, including for transformer attention.",
+    "What I haven't found is the *triangular lattice* idea: running the third line family along the diagonals so the geometry itself gives you correlation."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So a passive tri-grid works out to three ordinary sparse crossbars (a–b, b–c, c–a) sharing wires.",
+    "but the math is the same"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Convolution where both operands are dynamic.",
+    "Here the kernel is just a voltage on the c-lines, so you could change it every cycle.",
+    "Attention-like operations."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful, since you'd get three matrices in one footprint, but the math is the same."
+   ]
+  }
+ }
+}

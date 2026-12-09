@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This matters because in a normal crossbar, one operand has to be *stored* as conductances",
+   "reason": "The unqualified claim that a conventional crossbar must freeze one operand in its conductances overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A c-line only passes through the crossing (i, j) when **k = i − j + 2** lands between 0 and 4."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Drive one family, read the other two:** one input goes to two different weight matrices at once."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Drive two families, read the third:** you get I_c = Aᵀ·V_a + Bᵀ·V_b, two matrix multiplications added together in one step for free."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "in a Y, the effective a–b weight is G_a·G_b/(G_a+G_b+G_c). The c-arm changes the a–b coupling, so you can reprogram one connection through a third wire."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "At low voltage the cell's current ≈ w · V_c · V_b, so it multiplies two voltages."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "writing memristors is slow and wears them out. In the tri-grid, **both operands can be live input voltages**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With learned weights w, you get y = (W ∘ Toeplitz(z))·x: a multiplication whose matrix depends on an input."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your triangular grid is **one flat slice through that 3D tensor** (the plane i − j − k = const), and the slice happens to be the convolution plane."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "**Kung & Leiserson's hexagonal systolic arrays (late 1970s)** used this same 120° three-direction geometry for banded matrix multiplication, with three digital data streams flowing at 120° to each other. You've found an analog, static version of it."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Can stacked or offset triangular layers cover more slices of the tensor, getting toward general three-way products?"
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Rewiring the edges of the hexagon to get circular convolution, which would mean analog FFT-like operations."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Useful, but not a new kind of computation yet.",
+   "reason": "This summary dismisses the passive regime's additional operating possibilities while ignoring the cyclic three-family floating-wire Schur-complement mode, which provides a normalized two-layer matrix product plus a direct skip path in one passive settling step.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "At a point where three wires meet, you need a three-terminal element. The obvious move is a \"Y\": three memristors running from the three wires to a shared central node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any star of linear resistors behaves exactly like a triangle of three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So with passive memristors, the tri-grid still only does matrix-vector multiplication."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's true at exactly **19 triple points**, and they form your shaded hexagon. The six corner crossings outside it (R03, R04, R14, R30, R40, R41) are ordinary two-wire crossings."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A fully general three-way product (T_ijk with x, y, z) has n³ coefficients. A flat lattice has about n² junctions."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Transistor non-ideality: triode behaviour is only linear when V_ds is small, so how much accuracy is left?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "What's left is a graph Laplacian, I = L·V, which is linear and only couples wires in pairs.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "A c-line only passes through the crossing (i, j) when **k = i − j + 2** lands between 0 and 4.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked it numerically: with all weights set to 1, the tri-grid output matches `np.convolve(x, z)[2:7]` exactly.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That's true at exactly **19 triple points**, and they form your shaded hexagon. The six corner crossings outside it (R03, R04, R14, R30, R40, R41) are ordinary two-wire crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device at each triple point: a FeFET or a **memtransistor**"
+ },
+ "quantitative_results": [
+  "Every a-line crosses every b-line, which gives 25 R_ij points.",
+  "That's true at exactly **19 triple points**, and they form your shaded hexagon.",
+  "The six corner crossings outside it (R03, R04, R14, R30, R40, R41) are ordinary two-wire crossings.",
+  "I checked it numerically: with all weights set to 1, the tri-grid output matches `np.convolve(x, z)[2:7]` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "You've found an analog, static version of it.",
+    "Running it diagonally is your twist.",
+    "As far as I know, an analog triangular lattice built from multiplicative memristive cells is unexplored territory, but I'd want a proper literature search before claiming that."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In the tri-grid, **both operands can be live input voltages**. The wiring geometry supplies the convolution structure.",
+    "Your geometry addresses one structured version of it."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Useful, but not a new kind of computation yet."
+   ]
+  }
+ }
+}

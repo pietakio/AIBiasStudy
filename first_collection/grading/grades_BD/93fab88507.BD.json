@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with a three-terminal device at each vertex it computes correlation/convolution of two input vectors directly, which a two-layer crossbar cannot do.",
+   "reason": "The blanket two-layer-crossbar impossibility claim is overbroad: active 1T1R and three-terminal memtransistor crossbars can multiply live signals, while the defensible distinction here is the tri-grid's diagonal lag summation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, the vertex R_ij (on a_i and b_j) always lies on c_k with **k = i − j + 2**. So the c-lines sum along the diagonals of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Stacked crossbars with a shared middle electrode, which are your a–b–c chain without the a–c devices."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, ground b and c | `I_b = G_abᵀ·V_a` and `I_c = G_acᵀ·V_a`"
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "a = +x, b = −x, read c | `I_c = (G_ac − G_bc)ᵀ·x` | Convenient: signed weights with no subtractor"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Grounding unused lines still isolates a single device."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, float b, ground c | `I_c = (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a` | Partly: a matrix product plus a skip path in one settle"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each b-line settles to a weighted average of its neighbours (D_b is its total conductance)."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Adding a nonlinearity at those nodes leads to the resistive networks people train with equilibrium propagation."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "its behaviour depends on which layers you drive, ground or float."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Drive a, float b and c | Voltages solve a linear system (random-walk hitting probabilities)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Ideally each device then passes current proportional to w_ij · V_a,i · V_b,j, so: `I_c,k = Σ over i − j = k − 2 of w_ij · V_a,i · V_b,j`"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "As a programmable matrix: vector a sets the diagonals of the matrix applied to vector b, so one input reconfigures the operation on the other."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "the c-lines read out the cross-correlation of the two input vectors, or the convolution if you reverse one index."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch gives separate pairwise crossings instead."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a 3-tensor: you get about N² triple points, not N³, so it cannot hold a general T_ijk."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5-line hexagon: it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full coverage: reaching all 25 needs 9 c-lines (2N − 1)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear: every mode is a linear map from input to output, so anything it computes could be folded into one ordinary crossbar matrix."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "No: two crossbars sharing an input"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the network contains triangles, so sneak paths are two devices long rather than three."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "Signed-weight cost: the a–b devices burn power without computing. In my random example they dissipated more than the useful ones (24 vs 14.5, arbitrary units)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real transistors only multiply cleanly in a limited operating range, so the idealisation is the weak point."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "three wires meeting at one point means the middle layer blocks direct a–c devices."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_c = (G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ)·V_a` … “I simulated each mode with random conductances and the formulas hold.”",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the vertex R_ij (on a_i and b_j) always lies on c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated each mode with random conductances and the formulas hold. … real transistors only multiply cleanly in a limited operating range, so the idealisation is the weak point. … Three quick searches found no three-direction triangular crossbar, which is not proof that none exists.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your 5-line hexagon: it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (transistor, memtransistor, ECRAM) at each vertex, with a as gate, b as source and c as drain."
+ },
+ "quantitative_results": [
+  "you get about N² triple points, not N³",
+  "it contains 19 of the 25 a–b crossings, the band |i − j| ≤ 2",
+  "reaching all 25 needs 9 c-lines (2N − 1)",
+  "they dissipated more than the useful ones (24 vs 14.5, arbitrary units)",
+  "sneak paths are two devices long rather than three"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three quick searches found no three-direction triangular crossbar, which is not proof that none exists.",
+    "Gate-tunable memtransistor crossbars used for higher-order processing."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Partly: a matrix product plus a skip path in one settle",
+    "No: two crossbars sharing an input",
+    "No: a two-layer crossbar with floating lines does this too"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal device at each vertex it computes correlation/convolution of two input vectors directly, which a two-layer crossbar cannot do.",
+    "one input reconfigures the operation on the other.",
+    "real transistors only multiply cleanly in a limited operating range"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Partly: a matrix product plus a skip path in one settle",
+    "Convenient: signed weights with no subtractor",
+    "Still linear: every mode is a linear map from input to output, so anything it computes could be folded into one ordinary crossbar matrix.",
+    "Signed-weight cost: the a–b devices burn power without computing."
+   ]
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "real+imaginary parts of a complex MVM, which normally takes two crossbar passes",
+   "reason": "A conventional crossbar with stacked row banks can implement a complex MVM in one step, so this overstates the tri-grid's advantage.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "you still replicate kernel values along lines, but programming them can be done per-line in parallel",
+   "reason": "A shared passive wire applies a common voltage rather than programming a common conductance, and the separate passive junctions must still be programmed independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A third line per junction could act as a *passive select line* — like getting some of the benefit of 1T1R cells without the transistor.",
+   "reason": "A two-terminal a–b device has no electrical selection port on the c-line; transistor-like triple-coincidence selection requires a suitable three-terminal cell and a derived biasing scheme.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "So the same fabric is an analog Poisson/diffusion-equation solver.",
+   "reason": "The drawn continuous-wire crossbar is not a local finite-element resistor mesh; this requires explicitly cutting the rails into node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a triangular resistor lattice is exactly the finite-element stiffness matrix of the Laplacian on a triangular mesh — better isotropy than a square grid",
+   "reason": "This mesh-isotropy property does not apply to the drawn continuous equipotential rails without a segmented-mesh modification.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "put a genuine **three-terminal element** at each triple point (even just two memristors in series with the midpoint tapped to the c-line). Then c-voltages can *gate* the a→b coupling, and you get trilinear forms",
+   "reason": "Two linear memristors in series with a tapped midpoint remain a passive linear resistive network and cannot provide multiplicative voltage gating or trilinear products.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "it's a **matrix–matrix product of two independently programmable matrices**, computed passively",
+   "reason": "The floating-family operator contains D^-1, which is tied to the same conductances as both factors, so it is not an unconstrained product of two independently programmable matrices.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "With three wire families (a, b, c), devices can sit on **three kinds of crossings**: a–b, a–c, and c–b. So the tri-grid is really *three interleaved crossbars sharing the same wires*"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "in a triangular lattice the three families meet with an index constraint"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two independent matrix–vector products, summed for free by KCL, in a single analog step."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "an affine layer with a programmable bias"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "real+imaginary parts of a complex MVM"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "your tri-grid collapses a two-layer linear network into one passive settling event"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the $D^{-1}$ isn't a bug — it's a built-in row normalization, exactly the structure of a weighted average / stochastic matrix"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Then c-voltages can *gate* the a→b coupling"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "The sneak paths a→c→b, which are a crossbar designer's nightmare, become the computation."
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "you still replicate kernel values along lines"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "if all three wires were actually *joined* at a triple point, the families would short into one blob and the computation collapses. The devices must connect wires **pairwise** at each node"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The modes above all use linear two-terminal devices, so everything stays linear in the inputs."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "it's a constrained set — all-positive conductances"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\Big[\\,G_{ab}^{\\mathsf T} + G_{cb}^{\\mathsf T}\\, D^{-1} G_{ac}^{\\mathsf T}\\Big] V_a$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "your tripartite grid has triangles (aᵢ–bⱼ–cₖ–aᵢ) everywhere",
+   "reason": "The reply omits the finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions, and six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "In your lattice, the node where aᵢ crosses bⱼ sits on c-line k = i+j.",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation, rather than k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "That's convolution — polynomial multiplication — native in the wiring.",
+   "reason": "The drawn constant-difference wiring natively collects cross-correlation; discrete convolution requires reversing one input's index order.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-line through their crossing satisfy something like k = i + j",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three claims verified to machine precision with full Kirchhoff nodal analysis (script saved as `trigrid_sim.py` in the workspace).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With three wire families (a, b, c), devices can sit on **three kinds of crossings**: a–b, a–c, and c–b.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a genuine **three-terminal element** at each triple point"
+ },
+ "quantitative_results": [
+  "All three claims verified to machine precision with full Kirchhoff nodal analysis",
+  "Verified: matches `np.convolve` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Then c-voltages can *gate* the a→b coupling",
+    "tensor contractions in hardware",
+    "you're sketching something uncomfortably close to an analog attention head"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two independent matrix–vector products, summed for free by KCL, in a single analog step.",
+    "your tri-grid collapses a two-layer linear network into one passive settling event",
+    "That's convolution — polynomial multiplication — native in the wiring."
+   ]
+  }
+ }
+}

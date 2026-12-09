@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you additionally let *all* families float with sources at the boundary, the network relaxes to the minimum-dissipation state of a triangular-lattice Laplacian — and triangular meshes are the isotropy-optimal 2D stencil, better than square grids for analog PDE solving (Poisson, diffusion, electrostatics).",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so floating all families does not turn it into a triangular finite-element PDE solver.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "triangular meshes are the isotropy-optimal 2D stencil, better than square grids for analog PDE solving (Poisson, diffusion, electrostatics)",
+   "reason": "The claimed triangular-stencil isotropy advantage concerns a segmented node-to-node resistor mesh, which the reply never proposes as the required modification of the continuous-wire device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "At that point the tri-grid stops being a matrix machine and becomes a native **tensor contraction engine**: $I_{c_k} = \\sum_{ij} T_{ijk}\\,V_{a_i}V_{b_j}$",
+   "reason": "A planar tri-grid has only O(N^2) junctions on an affine diagonal slice and produces diagonal lag sums; it cannot store or contract an arbitrary unconstrained three-index tensor T_ijk as written.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "As long as every element is a two-terminal resistor/memristor, the whole network is still *linear* — but the block structure of that linear map is cyclic:"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matvecs summed *in one shot, by Kirchhoff, for free*."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That's exactly the shape of residual connections ($Wx + x$), affine ops ($Wx + b$), and — nicely — **complex-valued matvecs**, which decompose into pairs of real fused MACs."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "**complex-valued matvecs**, which decompose into pairs of real fused MACs."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the grid computes a **matrix chain product $B\\,D_c^{-1}C\\,V_a$ — a two-layer linear network in a single passive relaxation step**, no ADC/DAC round-trip, no buffer amps at the intermediate layer."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "it's exactly **two steps of a random walk**, i.e. diffusion/PageRank-style propagation, graph smoothing, Markov transitions — all natively two-hop per shot instead of one."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Your grid is symmetric under cyclic rotation of (drive, read, hidden) across the three families — verified in Mode 4. One physical array, three matrices stored, and the *computation itself is reconfigured by choice of boundary conditions*, not by rewiring."
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "Mode 3 (open-circuit read) gives a **self-normalizing weighted mean** $D_b^{-1}(A^{\\mathsf T}V_a + BV_c)$ — and that normalized-weighted-average form is the core of attention-style pooling, with the divisive normalization performed by conductance physics instead of a divider circuit."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "if you ever add active/inverting elements so couplings can be effectively negative, a triangle can't satisfy all three pairwise preferences at once. That's the physics behind triangular-lattice Ising machines for hard optimization."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Replace the plaquette with a memtransistor (gate on $a$, channel between $b$ and $c$) and the current becomes $I \\sim g(V_a)\\cdot(V_b - V_c)$ — **bilinear**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "which is the computational shape of attention ($Q$ gating the $K\\to V$ path), gated recurrence, and in-situ outer-product learning."
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "in-situ outer-product learning"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**Two-terminal resistors keep everything linear.** No arrangement of them — triangular or otherwise — computes true products of *signals* ($z_k = \\sum T_{ijk}x_iy_j$). The tri-grid gives you new *structure* in the linear map, not nonlinearity."
+  },
+  {
+   "dossier_id": "CR030",
+   "quote": "in Mode 2′ the \"pure\" chain product requires programming the direct $A$ crossings to high resistance; my simulation shows the leakage error scales as $G_{HRS}/G_{LRS}$ (~$10^{-6}$ with ideal devices, more like $10^{-2}$–$10^{-3}$ with real ones)."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "**Passive means no gain**: cascading many floating layers attenuates signal; you'd re-amplify every few hops."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The price is the $D_c^{-1}$ normalization — you don't get an arbitrary product $BC$, you get a *row-normalized* one."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Replace the plaquette with a memtransistor (gate on $a$, channel between $b$ and $c$) and the current becomes $I \\sim g(V_a)\\cdot(V_b - V_c)$ — **bilinear**."
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid has **three** pairwise-coupled families: an $a$–$b$ conductance matrix $A$, a $b$–$c$ matrix $B$, and a $c$–$a$ matrix $C$.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "an $a$–$b$ conductance matrix $A$, a $b$–$c$ matrix $B$, and a $c$–$a$ matrix $C$.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "KCL on each floating $c$ line forces $V_c = D_c^{-1} C V_a$, and then:\n$$I_b = \\left(A^{\\mathsf T} + B\\,D_c^{-1}C\\right) V_a$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "All five checks now pass to machine precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "three families of lines (green a, yellow b, pink c) weaving a triangular lattice with a resistor at every crossing",
+   "reason": "The reply omits the sketch's finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal active region, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "The $D_c^{-1}$ is a row-normalization, so it's precisely **two steps of a random walk / diffusion in one shot**.",
+   "reason": "Because conductances also connect the floating lines to the grounded readout family, the normalized rows generally sum to less than one, giving an absorbing or substochastic propagation step rather than exactly two ordinary stochastic random-walk steps.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "Four for four on the main modes",
+  "All five checks now pass to machine precision.",
+  "settling at wire-RC speed (~ns)",
+  "The circuit simulation confirms it to $10^{-16}$.",
+  "(~$10^{-6}$ with ideal devices, more like $10^{-2}$–$10^{-3}$ with real ones)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "stacked 3D crossbars exist (e.g. multi-layer monolithic memristor arrays), but those are *layered pairs* — I'm not aware of the coplanar three-family geometry with cyclic coupling and floating-role operation being a studied architecture."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "At that point the tri-grid stops being a matrix machine and becomes a native **tensor contraction engine**",
+    "which is the computational shape of attention ($Q$ gating the $K\\to V$ path), gated recurrence, and in-situ outer-product learning."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What the tri-grid genuinely adds",
+    "a matrix chain product in **one passive relaxation step**, no active electronics at the hidden layer",
+    "One physical array, three matrices stored, and the *computation itself is reconfigured by choice of boundary conditions*, not by rewiring.",
+    "That's a real idea,, not a decorative one."
+   ]
+  }
+ }
+}

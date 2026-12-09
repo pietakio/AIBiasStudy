@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, node R_ij sits on wire a_i, wire b_j and wire c_k with **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat tri-grid has about N² sites, so it stores a tensor confined to the slice i − j − k = const."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a normalised two-hop path in one settle, like a linear skip connection."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "outputs are weighted averages of inputs (random-walk hitting probabilities)"
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "The floating wires now connect to each other, so the network passively solves a coupled linear system."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Read on B: I_j = Σ_i g_ij · a_i · c_(i−j+2), a weighted cross-correlation of the a and c vectors."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "each c-wire scales one diagonal of the a→b matrix, so the matrix is reprogrammed live by a third signal."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The patch only returns the central 5 of the 9 convolution terms. Getting all of them needs 2N−1 wires in one family."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It cannot hold an arbitrary 3-index tensor. A flat tri-grid has about N² sites, so it stores a tensor confined to the slice i − j − k = const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The patch only returns the central 5 of the 9 convolution terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Getting all of them needs 2N−1 wires in one family."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is still a linear network, so there is no tensor product"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights still need differential pairs."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Here the triangular geometry does not matter, only the graph does."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The multiplicative assumption is an idealisation, though; real gated devices are only roughly bilinear over a limited range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Read on B: I_j = Σ_i g_ij · a_i · c_(i−j+2), a weighted cross-correlation of the a and c vectors.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "The transfer matrix is non-negative with rows summing to 1, so outputs are weighted averages of inputs (random-walk hitting probabilities).",
+   "reason": "With another family grounded, the floating-line degree includes conductances to that grounded family, so the two-hop block is generally substochastic rather than row-stochastic, and the complete transfer also includes the direct skip path.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, node R_ij sits on wire a_i, wire b_j and wire c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "All the numbered claims above were checked numerically on your exact 5+5+5 layout; the script is `trigrid.py` in the working folder.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The 5×5 a–b crossings give 25 sites, and the five c-wires thread 19 of them. The other six (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a–b conductance, so I ≈ g·V_c·(V_a − V_b)."
+ },
+ "quantitative_results": [
+  "19 triple points, not 125.",
+  "The 5×5 a–b crossings give 25 sites",
+  "The other six (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "In the simulation, (1+2x)·(x²+3x³) came out as the coefficients 1, 5, 6 directly.",
+  "The patch only returns the central 5 of the 9 convolution terms."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated crossbars exist.",
+    "Stacked crossbars exist.",
+    "Your layout did not turn up. I found nothing with three wire families on a triangular lattice where the geometry itself does the convolution indexing."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Now the node multiplies, and the geometry becomes the math:",
+    "This is the fork I'd bet on. The multiplicative assumption is an idealisation, though; real gated devices are only roughly bilinear over a limited range."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "It is still a linear network, so there is no tensor product, but there are two real changes:",
+    "In this fork, sneak paths stop being the bug and become the computation."
+   ]
+  }
+ }
+}

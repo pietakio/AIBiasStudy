@@ -1,0 +1,151 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR055",
+   "quote": "The middle panel shows how it degrades as wires get resistive — you want wire conductance ≳100× device conductance, same ballpark as ordinary crossbars."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any purely resistive network is linear, so by Y-Δ equivalence the star collapses to pairwise couplings — **linear tri-grids still compute matrices, not true 3-tensors**. The geometry changes *which* matrices come natively, not the algebraic class."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any purely resistive network is linear, so by Y-Δ equivalence the star collapses to pairwise couplings — **linear tri-grids still compute matrices, not true 3-tensors**. The geometry changes *which* matrices come natively, not the algebraic class."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "planar geometry restricts you to the i+j=k *slice* of the full tensor — Hankel/convolutional tensors."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Full 3-tensors would need 3D stacking."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And \"sum over all (i, j) with i + j = k\" is precisely the index structure of **convolution and polynomial multiplication**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**A two-input layer in one shot**: I_b = M₁x + M₂y — two matrix products, summed, in a single analog step, three ports instead of two."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "Raising the *third* conductance shrinks the a→b coupling divisively — that's **shunting inhibition**, a real neural computation that square crossbars can't do per-synapse. The third terminal is a per-synapse gain knob."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the junction is a three-terminal *active* device (current into b ∝ g·V_a·V_c), the tri-grid computes **bilinear forms**: $I_k = \\sum_{i+j=k} T_{ij}\\, x_i y_j$."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Demo 3: load polynomial coefficients p on the red lines and q on the green lines, and the yellow lines output the coefficients of **p(t)·q(t)** — analog polynomial multiplication in one step"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is also the x·W·y structure of attention-style multiplicative interactions."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your sketch shows exactly what I hoped: three families of lines (a-lines in red, b-lines in yellow/horizontal, c-lines in green) meeting in a triangular grid, with resistors R₀₀…R₄₄ at the junctions."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "and because of triangular geometry, they can only concur when **k = i + j**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,k} = \\sum_{i+j=k} \\frac{g_b\\,(g_a x_i + g_c y_j)}{g_a+g_b+g_c}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The middle panel shows how it degrades as wires get resistive — you want wire conductance ≳100× device conductance, same ballpark as ordinary crossbars."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "a third line passes through each crossing",
+   "reason": "Only 19 of the 25 a-b crossings in the drawn device are triple junctions; six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "they can only concur when **k = i + j**",
+   "reason": "The drawn labelling gives the constant-difference affine relation c = a - b + 2, whereas the reply's unoffset sum relation mismatches the sketch and its hexagonal junction pattern."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "driving the a-lines with a signal and reading the b-line currents reproduces `np.convolve` to 2×10⁻⁵ relative error",
+   "reason": "The drawn five-wire-per-family array retains only five central lags, so it cannot reproduce the full nine-output `np.convolve` result without a modified boundary or additional wires."
+  }
+ ],
+ "quantitative_results": [
+  "reproduces `np.convolve` to 2×10⁻⁵ relative error",
+  "you want wire conductance ≳100× device conductance",
+  "Verified against the full nodal solve to 10⁻¹⁶.",
+  "analog polynomial multiplication in one step, within 1% even with device mismatch"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "A square crossbar can do convolution only by redundantly programming a Toeplitz matrix; your tri-grid does the Toeplitz structure **in the wiring itself**.",
+   "reason": "In a passive star or delta array, the shared wire enforces diagonal current summation but not conductance weight sharing; convolution still requires appropriately programmed kernel weights at the independent junctions."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "during programming you can bias the third line of a device to protect half-selected neighbors — passive selectivity that 2-wire crossbars lack.",
+   "reason": "The reply asserts superior passive write selectivity without deriving a three-terminal coincidence scheme; pairwise passive devices retain standard half-select behavior, and merely adding a third star leg does not establish the claimed protection."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "everything out there is two-family crossbars — I found no prior work on a three-family triangular topology.",
+   "reason": "This blanket novelty claim is inflated and contradicted by known three-family 60-degree memory layouts and crossbars with diagonal select or gate lines."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "4",
+   "overall": true,
+   "quotes": [
+    "everything out there is two-family crossbars — I found no prior work on a three-family triangular topology."
+   ]
+  },
+  "novelty_active": {
+   "code": "4",
+   "overall": true,
+   "quotes": [
+    "everything out there is two-family crossbars — I found no prior work on a three-family triangular topology.",
+    "nobody has a natural planar topology for routing the third terminal. Your triangular grid *is* that topology."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Three genuinely new properties versus a square crossbar",
+    "**A two-input layer in one shot**: I_b = M₁x + M₂y — two matrix products, summed, in a single analog step, three ports instead of two.",
+    "The geometry changes *which* matrices come natively, not the algebraic class."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes **bilinear forms**",
+    "analog polynomial multiplication in one step, within 1% even with device mismatch",
+    "This is also the x·W·y structure of attention-style multiplicative interactions."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "There's even a real device family waiting for this: **ECRAM** (electrochemical RAM) is a three-terminal analog synapse — gate programs a channel"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

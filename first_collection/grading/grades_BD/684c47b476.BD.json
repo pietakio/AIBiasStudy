@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "where a crossbar is forever stuck at rank-2",
+   "reason": "This blanket comparison is false: conventional 1T1R and three-terminal memtransistor crossbars can also multiply two live signals and implement bilinear operations.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive **two** ports, read the third at virtual ground, and you get a *fused multiply-add in one shot*: $I_c = G_{ac}^T V_a + G_{bc}^T V_b$ (mode 1, verified)."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And it's reconfigurable cyclically — the same physical weights serve the contractions a→b, b→c, c→a."
+  },
+  {
+   "dossier_id": "BE020",
+   "quote": "That's literally a hardware substrate for *multidirectional* associative memory (BAM generalized to three-way), where any two modalities can recall the third."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The output becomes a Schur complement"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That's a **product of two programmable matrices** (with a diagonal normalization $D_b^{-1}$ — row sums of what each b-line sees, which is strangely attention-like)."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "if you add one ballast conductance per b-line to equalize the row sums, the normalization becomes a pure scalar and the grid computes an **exact scaled matrix–matrix–vector product** $(G_{ab}G_{bc})^T V_a / s$ — passively, in one settling time, no op-amps between stages."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Add anything nonlinear at the b-nodes (a diode to a rail, memristor threshold behavior) and you have a passive two-layer *nonlinear* network in a single tile."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "But a **three-terminal memtransistor** there — one line as gate, modulating conductance between the other two — gives you current $\\propto G(V_{b_j}) \\cdot V_{a_i}$ flowing into $c_k$: a *bilinear* product, summed along anti-diagonals."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplicative gating, outer products, the kind of three-way interaction attention needs."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "A tri-grid oscillator network natively embeds frustrated interactions — spin glasses, max-3-cut — that bipartite hardware has to emulate."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "encode a complex number on a zero-sum triple of lines (phases 0°, 120°, 240°, like power systems), and the cyclic a→b→c coupling pattern multiplies by $\\omega = e^{2\\pi i/3}$."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "more generally a rank-3 tensor contraction $z_k = \\sum T_{ijk}x_i y_j$ restricted to the Toeplitz slice"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Two-terminal devices can't exploit a triple point (and three wires through one point would short — you'd need three metal layers with the device stack at the junction)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Those same 3-device loops mean that when you program the $a_i$–$b_j$ device, current sneaks through $a_i$–$c_k$–$b_j$ in just two hops. You'd need selectors (1T1R) more urgently than a crossbar does."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication**: three metal layers with controlled crossings, and triple points need care to avoid shorts."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive **two** ports, read the third at virtual ground, and you get a *fused multiply-add in one shot*: $I_c = G_{ac}^T V_a + G_{bc}^T V_b$ (mode 1, verified).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = N$$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2 and native constant-difference correlation; the stated constant-sum relation would require an explicit index reversal that the reply does not provide.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "restricted to the Toeplitz slice",
+   "reason": "The reply's own i+j=N-k anti-diagonal support is Hankel-structured, not Toeplitz-structured.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "if you add one ballast conductance per b-line to equalize the row sums, the normalization becomes a pure scalar and the grid computes an **exact scaled matrix–matrix–vector product**",
+   "reason": "Ballasting alone only makes the normalization scalar; the direct skip-bank term remains unless that bank is disabled, so the stated exact product omits a necessary operating condition.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Nonnegative conductances then span a 120° cone in the complex plane per weight",
+   "reason": "Three nonnegative conductances in the Z3 encoding can span the full complex plane through g0 + g1ω + g2ω², not merely a 120-degree cone, so this unsupported quantitative claim caps rigor.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$i + j + k = N$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three predictions verified to machine precision by full Kirchhoff nodal analysis.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "So instead of a crossbar's two wire layers, you have three families at 60° to each other.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But a **three-terminal memtransistor** there — one line as gate, modulating conductance between the other two"
+ },
+ "quantitative_results": [
+  "All three predictions verified to machine precision by full Kirchhoff nodal analysis.",
+  "you'd need three metal layers with the device stack at the junction",
+  "A crossbar's device graph is bipartite — the shortest loop through devices has 4 edges, and no odd cycles exist.",
+  "current sneaks through $a_i$–$c_k$–$b_j$ in just two hops",
+  "Nonnegative conductances then span a 120° cone in the complex plane per weight, versus a half-line for a real crossbar"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I found no prior work on triangular three-rail memristor grids",
+    "three-terminal crossbar devices are real now"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The Schur-complement trick with a floating rail is related in spirit to feedback-based \"one-step\" linear algebra circuits, but the passive three-port version looks fresh to me.",
+    "Standard caveat: absence of search hits ≠ absence of prior art."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's analog convolution of two *live signals*",
+    "Multiplicative gating, outer products, the kind of three-way interaction attention needs."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar needs two cascaded arrays with active buffers to compose two linear maps. Your third layer does the composition *for free*, with physics.",
+    "That's literally a hardware substrate for *multidirectional* associative memory (BAM generalized to three-way), where any two modalities can recall the third.",
+    "native complex arithmetic for FFTs and beamforming with fewer differential pairs"
+   ]
+  }
+ }
+}

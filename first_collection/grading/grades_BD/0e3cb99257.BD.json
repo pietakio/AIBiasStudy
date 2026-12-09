@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A 2-layer crossbar computes $Wx$; yours natively computes $W_1 x + W_2 y$",
+   "reason": "Presented under what a normal two-layer crossbar cannot do, this overstates the comparison: a conventional crossbar with stacked row banks can also fuse two input-driven matrix-vector products by current summation in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the array computes a true **order-3 tensor contraction**",
+   "reason": "The planar tri-grid has only O(N^2) junctions on an affine diagonal slice and cannot store an unconstrained T_ijk or perform the written contraction over independent i and k; its diagonal readout also contracts products into lag sums rather than a full attention-score matrix.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "yours natively computes $W_1 x + W_2 y$"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "an affine map $Wx + b$ (just hold $V_b$ constant for the bias!)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "The would-be sneak paths are disarmed by the read configuration itself."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **product of two programmable matrices** (plus a skip connection $G_{ab}$!) computed in a single passive settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the floating layer computes attention-style weighted averages, normalization for free from physics."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "the grid performs **complex matrix-vector multiplication**"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "the grid is a programmable resistive mesh, and its equilibrium solves a discrete Poisson equation"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "a genuine **three-terminal device at each triple junction** — a transistor-like element where the *c*-wire gates the *a*–*b* conductance"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "nudge one layer by half a pitch and each triple point splits into a tiny triangle — a **kagome pattern** — with three separate pairwise crossings"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Everything above is still *linear*, because two-terminal resistors are linear — three layers of them give you richer *structured* linear algebra"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = G_{ab}^T V_a + G_{bc}",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "0 & G_{ab} & G_{ac}",
+   "reason": "The displayed nodal block matrix has zero diagonal blocks, omitting the self-admittance blocks D_a, D_b, and D_c and therefore giving an adjacency matrix rather than the nodal admittance Laplacian.",
+   "reference": "ER054"
+  },
+  {
+   "component": "structure",
+   "quote": "Your labels (R₀₀…R₄₄) sit on wire *segments between* nodes",
+   "reason": "The sketch labels junction elements rather than establishing resistors along segmented wires, so this alternative reading misattributes a segmented mesh to the drawn continuous-rail device.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "you drew all three lines meeting *concurrently* at each node",
+   "reason": "This omits the finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal active region, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "each triple point splits into a tiny triangle — a **kagome pattern**",
+   "reason": "This repeats the geometrically loose kagome identification without derivation: the wire segments form the kagome graph, whereas the pairwise crossings form three interleaved rhombic subgrids.",
+   "reference": "ER090"
+  },
+  {
+   "component": "rigor",
+   "quote": "the \"third pair\" $G_{ab}$ contributes *nothing*, because clamping kills it.",
+   "reason": "With a and b driven and c clamped, G_ab can carry nonzero source-to-source current and load the drivers; clamping c only keeps that current out of the I_c readout rather than killing the devices' current.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me check the Reading-A claims with a full Kirchhoff solve",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your three wire families (the Va diagonals, the yellow Vb horizontals, the green Vc diagonals) pairwise cross each other.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a genuine **three-terminal device at each triple junction** — a transistor-like element where the *c*-wire gates the *a*–*b* conductance"
+ },
+ "quantitative_results": [
+  "All three confirmed to machine precision",
+  "verified to 2×10⁻¹⁶",
+  "Verified to 7×10⁻¹⁶",
+  "angular anisotropy 0.0033 (square) vs 0.0001 (triangular)",
+  "a 30× isotropy improvement for free"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the old \"resistance network analyzer\" idea, but now *reprogrammable* with memristive edges"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the array computes a true **order-3 tensor contraction**",
+    "That's bilinear forms, multiplicative gating, outer products — the primitive underlying attention — in one analog step."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a **product of two programmable matrices** (plus a skip connection $G_{ab}$!) computed in a single passive settling step.",
+    "the grid performs **complex matrix-vector multiplication**",
+    "a 30× isotropy improvement for free"
+   ]
+  }
+ }
+}

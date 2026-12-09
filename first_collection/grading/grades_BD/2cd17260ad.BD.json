@@ -1,0 +1,179 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's exactly the shape of a linear state-space / RNN update $h_{t+1} = Ah_t + Bu_t$ — normally two crossbars plus a summing stage, here it's native.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can also fuse two input MVMs in one KCL readout, so two crossbars plus a separate summing stage are not fundamentally necessary.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "If you program the b-arm conductances uniformly along the a-direction (natural weight sharing!), the a→c coupling depends only on $j = k-i$",
+   "reason": "Passive star-junction conductances remain independently programmed and independently drifting devices; the wiring does not enforce weight sharing, and uniformity of the b-arms alone is insufficient to make the effective a–c coupling depend only on k−i.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "and the fabric contracts a genuine **rank-3 tensor** — bilinear forms in hardware",
+   "reason": "The planar junctions and the preceding gate equation restrict the contraction to the O(N^2) diagonal tensor slice k=i+j, rather than an unconstrained N×N×N rank-3 tensor contraction.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third wire direction physically wires up the anti-diagonals of the matrix. A square crossbar has no wire that \"knows\" about diagonals; your tri-grid gives every anti-diagonal its own electrode."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "One fabric, one timestep, computes a *sum of two MVMs*. That's exactly the shape of a linear state-space / RNN update $h_{t+1} = Ah_t + Bu_t$"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leave the green lines floating and the effective matrix becomes\n\n$$M = A + \\sum_k u_k w_k^{\\mathsf T}\\big/\\Gamma_k$$"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "the base matrix plus a **rank-1 correction per anti-diagonal** (each floating line couples everything it touches into an outer product)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Even better: the b-port is *simultaneously* reading out a different transform of the same input. Three ports, multiple transforms, one instant"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$$I_{b,j} = \\sum_{i} T_{ij}(V_{c,i+j})\\, V_{a,i} \\;\\approx\\; \\sum_{i,k} T_{ijk}\\, x_i z_k$$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "bilinear forms in hardware. That's the shape of attention ($q^{\\mathsf T}Kv$-style products), gated RNNs, and Hadamard layers."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a write scheme can use V/3 half-select instead of V/2 (gentler disturb on unselected devices, a known pain point"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "a programmable triangular resistive mesh is essentially an analog finite-element Poisson solver with better isotropy than square grids."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "with 5 c-lines you get triple-points only in the shaded central rhombus"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "for *every* a-b crossing to be a triple point you need 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "no passive resistive geometry, however clever, can ever compute *products of two inputs* ($x_i z_k$), because resistor networks obey superposition — currents are strictly linear in applied voltages."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "in floating-line modes the extra connectivity *is* a sneak-path generator (Mode 2 is sneak paths put to work, but it makes the effective matrix input-independent only if you keep clamping consistent)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance hurts more since c-lines are long diagonals."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = A\\,x + B\\,z \\quad \\text{in one analog shot}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's labels imply c=a−b+2, whereas k=i+j without an offset describes a different 15-node triangular incidence pattern rather than the drawn 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "with 5 c-lines you get triple-points only in the shaded central rhombus",
+   "reason": "Removing the six c-less corner crossings from the 5×5 rhombic grid leaves a hexagonal active region, not a rhombus.",
+   "reference": "ER022"
+  },
+  {
+   "component": "rigor",
+   "quote": "Das's group at Penn State built 2048-device MoS₂ memtransistor arrays",
+   "reason": "Attributing the large-scale MoS₂ memtransistor-crossbar work solely to Penn State is flagged as a questionable factual attribution.",
+   "reference": "ER112"
+  },
+  {
+   "component": "rigor",
+   "quote": "nobody's using a third *in-plane* direction with the triangular concurrence structure",
+   "reason": "This categorical prior-art statement overlooks verified orthogonal-crossbar and diagonal-gate-line prior art that is topologically equivalent to the proposed incidence structure.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ pass through the *same point* exactly when\n\n$$k = i + j$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three predictions verified to machine precision on an exact Kirchhoff solve",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I modeled each triple point as a **star of three memristors** (one toward each wire, meeting at a tiny internal node — the natural generalization of a crosspoint device)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the junction device **three-terminal** — a memtransistor whose a–b conductance is *gated* by the c-line."
+ },
+ "quantitative_results": [
+  "for *every* a-b crossing to be a triple point you need 2N−1 = 9 c-lines.",
+  "Three operating modes, all confirmed to ~1e-16",
+  "My sim matches `np.convolve` to machine precision."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a gated junction gives you nearly disturb-free programming.",
+   "reason": "Gating can isolate unselected cells, but the nearly disturb-free claim cannot be assessed without a specific junction device and write-biasing protocol."
+  },
+  {
+   "kind": "benefit",
+   "quote": "The 120° symmetry means permuting your three wire families acts like multiplying by cube roots of unity — there might be a free complex-arithmetic encoding hiding in there.",
+   "reason": "A Z3 complex encoding requires balanced three-phase signals and suitable circulant conductance structure; those conditions are not supplied, so this remains an unverified conjecture."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Routing the gates as your *third lattice direction*, with the $k=i+j$ concurrence, is the part I found no prior art for.",
+    "The bilinear-via-gate-lattice idea appears to be open territory."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's the genuinely new structural ingredient.",
+    "nobody's using a third *in-plane* direction with the triangular concurrence structure."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the fabric contracts a genuine **rank-3 tensor** — bilinear forms in hardware.",
+    "That's the shape of attention ($q^{\\mathsf T}Kv$-style products), gated RNNs, and Hadamard layers."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One fabric, one timestep, computes a *sum of two MVMs*.",
+    "the base matrix plus a **rank-1 correction per anti-diagonal**",
+    "Three ports, multiple transforms, one instant"
+   ]
+  }
+ }
+}

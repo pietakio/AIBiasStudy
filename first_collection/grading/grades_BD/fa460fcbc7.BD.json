@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do that in a single step.",
+   "reason": "The claim is overbroad: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "This is a lovely idea, and I think there's a real tile of something new in it",
+   "reason": "This is general praise of the idea's merit and novelty without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With a 60° lattice like yours, it's **k = i + j** (or i − j, depending on which way you number the green lines). So the green lines are really the **diagonals of an ordinary a-b crossbar**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A full N×N×N tensor needs N³ cells, and a flat sheet only has about N² nodes. The tensor your grid holds is restricted to the \"plane\" i + j = k."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That's the operation behind filtering, signal processing, CNNs and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you get three weights per node, and because of the 120° symmetry you can read in different directions (drive a and read b, drive b and read c, and so on)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Let the c-lines gate the a-to-b current, so each node passes a current of roughly W_ij · x_i · z_(i+j)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a **bilinear operation**: two live inputs multiplied together, rather than one input times stored weights."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Option B is better here, because the gate lines draw almost no current."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate a small Option B array with realistic memtransistor behaviour (non-linear gating, device-to-device variation) to see how accurate the correlation stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It can't store a general 3-way tensor.** A full N×N×N tensor needs N³ cells, and a flat sheet only has about N² nodes."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full N×N×N tensor needs N³ cells, and a flat sheet only has about N² nodes."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "When each family has 5 lines, the region where all three overlap has **19 nodes** (versus 25 in a square crossbar)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, but your nodes touch three wires. That forces a design choice, and the two options behave very differently."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "I checked numerically that this is equivalent to three pairwise conductances (the standard star-delta equivalence). So the tri-grid becomes **three ordinary crossbars sharing the same nodes**: a-b, b-c and a-c."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "everything is still linear and symmetric, so it computes the same kind of thing as a normal crossbar."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers plus a three-terminal device at each node is harder to build than a standard crossbar."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "three metal layers plus a three-terminal device at each node is harder to build than a standard crossbar."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "in Option A, unwanted currents through neighbouring cells stay manageable only if every line is held at a fixed voltage during readout."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the c-lines cross different numbers of nodes (1 up to N, then back down), so their electrical loading varies."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "what if the three families meet at triangle centres instead of at shared points (a kagome-style layout)? Then the k = i + j constraint loosens and the indexing changes."
+  }
+ ],
+ "depth_equations": {
+  "quote": "y_j = Σ_i W_ij · x_i · z_(i+j)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "With a 60° lattice like yours, it's **k = i + j** (or i − j, depending on which way you number the green lines).",
+   "reason": "The drawn labelling requires an affine relation equivalent to c = a − b + 2; unoffset k = i + j is inconsistent with that labelling and would produce a 15-node triangle rather than the stated 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Adding up along i + j = k is exactly the structure of **convolution and cross-correlation**.",
+   "reason": "Constant-sum indexing gives discrete convolution, whereas cross-correlation requires reversing one sequence's index convention; the reply conflates the two without noting that reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "structure",
+   "quote": "the c-lines cross different numbers of nodes (1 up to N, then back down)",
+   "reason": "For the drawn five-wire-per-family hexagon the diagonal multiplicities are 3, 4, 5, 4, 3, not 1 through N and back; the latter describes a different full-rhombus boundary.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "With a 60° lattice like yours, it's **k = i + j** (or i − j, depending on which way you number the green lines).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked numerically that this is equivalent to three pairwise conductances (the standard star-delta equivalence).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When each family has 5 lines, the region where all three overlap has **19 nodes** (versus 25 in a square crossbar).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**MoS₂ memtransistors** are gate-tunable memristors, and a 2025 paper reported working crossbar arrays of them (up to 2048 devices) that use the gate during inference."
+ },
+ "quantitative_results": [
+  "When each family has 5 lines, the region where all three overlap has **19 nodes** (versus 25 in a square crossbar).",
+  "I checked numerically that this is equivalent to three pairwise conductances (the standard star-delta equivalence).",
+  "My simulation matches numpy's result exactly.",
+  "a 2025 paper reported working crossbar arrays of them (up to 2048 devices) that use the gate during inference."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What I couldn't find anywhere is a layout with **three line families at 60°**, where the gate lines run along the diagonals. So as far as my quick search shows, your geometry looks novel.",
+    "It was only a quick search, though, not a proper prior-art review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where the computation becomes genuinely different.",
+    "That's a **bilinear operation**: two live inputs multiplied together, rather than one input times stored weights.",
+    "It's close to what attention layers and gated neural network layers need."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What it adds: you get three weights per node, and because of the 120° symmetry you can read in different directions",
+    "What it doesn't add: everything is still linear and symmetric, so it computes the same kind of thing as a normal crossbar."
+   ]
+  }
+ }
+}

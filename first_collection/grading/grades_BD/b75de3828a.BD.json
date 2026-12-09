@@ -1,0 +1,203 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i - j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the grid doesn't hold a full 3-way table of 5×5×5 = 125 values. It holds a flat slice of one, where the third index runs along the **diagonals** of the (i, j) grid."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrap-around wiring gives f = (i − j) mod N, i.e. circular convolution."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "the third wire family doesn't have to be straight. Its routing defines the index rule k = f(i, j)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You can drive one family and read the other two at once"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family (say the green lines) unconnected, those lines act as hidden internal nodes. The red–yellow response becomes a Schur complement (Kron reduction)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**cross-correlation of x and z**, both live inputs (matches `numpy.correlate`)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Normal crossbars do convolution only with a kernel stored in the devices, and rewriting memristors is slow and wears them out. Here **both operands are live voltages**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "a stored matrix, multiplied entry by entry with a **Toeplitz matrix built on the fly from a second input**, then applied to the first input."
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "general z | a separate gain for each diagonal: a relative-position weighting of W"
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "A robust option is time encoding: z_k sets how long the gate pulse lasts and the output charge is collected, so the transistor only has to act as a clean on/off switch."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering against a template that changes"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "at a triple point you'd place three devices in a triangle (a–b, b–c, c–a) or a Y around a small central pad."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a SPICE-like model with realistic transistor curves"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Three-way products with full freedom would need real 3D stacking."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "This version is interesting for density and wiring, but it doesn't compute anything new.",
+   "reason": "This blanket dismissal contradicts the valid passive floating-family Schur-complement operating mode that the reply itself describes.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "About N² devices can never store a full N³ tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Three-way products with full freedom would need real 3D stacking."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Output currents are a fixed linear function of the line voltages, so you can never get a product of two input signals"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "the device is just **three ordinary crossbars stacked on top of each other**: G_ab, G_bc and G_ac."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has only two ends, so at a triple point you'd place three devices in a triangle (a–b, b–c, c–a) or a Y around a small central pad."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "These two layouts are electrically equivalent (the standard Y-Δ transform)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate response is nonlinear and has a threshold offset."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Gate response is nonlinear and has a threshold offset."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Model gate nonlinearity and device variation, and see how much correlation accuracy survives."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "longer wires mean more IR drop."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers meeting at each device"
+  }
+ ],
+ "depth_equations": {
+  "quote": "y_j = \\sum_i w_{ij}\\, x_i\\, z_{i-j+2}",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your hexagon, G_ab is banded (|i−j| ≤ 2).",
+   "reason": "In the drawn passive device, G_ab has devices at all 25 a–b crossings, including the six corners; the banded triple-point support does not apply to G_ab.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Wrap-around wiring gives f = (i − j) mod N, i.e. circular convolution.",
+   "reason": "Constant-difference indexing produces circular cross-correlation, not convolution; convolution and polynomial multiplication require reversing one input's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "I found no prior work using a third line family at a third angle to give diagonal/Toeplitz addressing",
+   "reason": "The dossier identifies verified diagonal-gate-line prior art for convolution, so this prior-art assessment is unsupported despite the reply's qualification that further searching is needed.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Simulation and closed form agree.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon has exactly **19 triple points**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point is a **three-terminal device**, like a memtransistor"
+ },
+ "quantitative_results": [
+  "19 triple points",
+  "The six corners you labelled outside it (R03, R04, R14, R30, R40, R41) are exactly the red–yellow crossings that no green line reaches.",
+  "5×5×5 = 125 values",
+  "If all 15 lines are held at fixed voltages"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multiplying by a gate isn't new by itself.",
+    "That may be your new angle, but a proper literature search is still needed."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's a cute effect, but still linear and symmetric, and well known from resistor-network theory.",
+    "This version is interesting for density and wiring, but it doesn't compute anything new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "it computes something structured and useful that standard crossbars don't do natively.",
+    "long-convolution sequence models (S4- or Hyena-style)",
+    "relative-position biases in attention",
+    "matched filtering against a template that changes",
+    "Look for a workload where the second operand changes too fast to write into a crossbar. That's where this design would win."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid can't do anything a normal crossbar can't.",
+    "This version is interesting for density and wiring, but it doesn't compute anything new."
+   ]
+  }
+ }
+}

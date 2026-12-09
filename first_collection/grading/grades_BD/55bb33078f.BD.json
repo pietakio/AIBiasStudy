@@ -1,0 +1,145 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your triangle does the Toeplitz structure *in the wiring* — weight sharing becomes a physical wire, not a software trick.",
+   "reason": "A shared passive c-wire does not tie or collectively program junction conductances; each two-terminal device must still be programmed independently and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "honestly, your idea has more depth than I expected going in",
+   "reason": "This is general praise of the idea's merit without identifying a specific design feature in the statement.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "in a triangular grid, line *a_i*, line *c_j*, and the horizontal line *b_k* all pass through the *same node* exactly when **i + j = k** (up to a constant)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's **y = Ax + Bz in a single analog step** — exactly the shape of a recurrent cell (Wx + Uh), a residual connection, or a Kalman update."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the a–c sneak devices carry current *source-to-source*, so they waste power (~20 units in my run) but **don't corrupt the output at all** as long as b is virtually grounded."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Your tri-grid with a floating middle family computes **the product of two stored matrices times a vector — a two-layer linear network collapsed into one passive analog settle**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with a built-in diagonal normalization D⁻¹ (each c-wire outputs a convex-ish mixture — almost an \"analog attention\" flavor)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three-way reconfigurability**: any family can be the output. Same hardware, biased differently, computes with A, B, their transposes, or their product — no reprogramming."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Same hardware, biased differently, computes with A, B, their transposes, or their product — no reprogramming."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR041",
+   "quote": "the a–c sneak devices carry current *source-to-source*, so they waste power (~20 units in my run)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The catch: D depends on the programmed conductances, so hitting an exact target product W₂W₁ needs a calibration/pre-scaling step — the native op is the *normalized* product."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "negative weights still need differential pairs"
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Mode 2's floating nodes are more sensitive to wire resistance and leakage than virtual-ground readout"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "if you ever *don't* ground one family, the triangular loops (a→c→b→a) become real sneak paths"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b} = G_{ab}^{\\mathsf T}\\,x + G_{bc}\\,z$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "line *a_i*, line *c_j*, and the horizontal line *b_k* all pass through the *same node* exactly when **i + j = k** (up to a constant)",
+   "reason": "The drawn labelling gives c = a − b + 2; obtaining the reply's sum relation and native convolution requires an explicit family reindexing or reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your tri-grid is **tripartite** — three wire families (a, b, c) with devices at pairwise crossings",
+   "reason": "The reply treats the rhombic nodes uniformly and omits the sketch's 19-junction hexagonal triple-covered region and six a–b corner crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_b = G_{bc}\\,D^{-1}\\,G_{ac}^{\\mathsf T}\\,x, \\qquad D_k = \\textstyle\\sum_i G^{ac}_{ik} + \\sum_j G^{bc}_{jk}$$",
+   "reason": "For the drawn array with direct a–b devices, floating c gives an additional direct term G_ab^T x; omitting it is valid only if that bank is disabled or absent, which the reply never states.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**i + j = k** (up to a constant)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Caveats to keep honest**: negative weights still need differential pairs; Mode 2's floating nodes are more sensitive to wire resistance and leakage than virtual-ground readout; and if you ever *don't* ground one family, the triangular loops (a→c→b→a) become real sneak paths",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three wire families (a, b, c) with devices at pairwise crossings — *plus* your drawing encodes a geometric constraint",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "with resistors R_ij at the lattice nodes of the shaded rhombus"
+ },
+ "quantitative_results": [
+  "they waste power (~20 units in my run)",
+  "Simulation matched the closed form to 2×10⁻¹⁶.",
+  "Verified against `np.convolve` to machine zero."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "## Mode 2 — This is the genuinely new one: a matrix *product*",
+    "but I found **nothing on a triangular three-family lattice**, and nothing doing the product via a passive floating layer.",
+    "Worth a deeper \"extended\" search before claiming novelty, but this turn genuinely seems to show a pattern the usual grid doesn't."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Those two ingredients give three genuinely different operating modes.",
+    "That's **y = Ax + Bz in a single analog step**",
+    "Your tri-grid with a floating middle family computes **the product of two stored matrices times a vector — a two-layer linear network collapsed into one passive analog settle**",
+    "**Exact convolution, by geometry.**"
+   ]
+  }
+ }
+}

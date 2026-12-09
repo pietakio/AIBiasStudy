@@ -1,0 +1,235 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you make the effective weight uniform along each c-line — *one stored value per diagonal, h_k*",
+   "reason": "In a passive two-terminal array, a shared wire does not program or enforce equal junction conductances, so the geometry does not provide one independently stored kernel value per diagonal.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Your geometry enforces it *structurally* with N parameters. That's a real engineering asymmetry: a drift-robust, parameter-efficient analog FIR/matched-filter block.",
+   "reason": "Passive junction weights are programmed and drift independently; the wiring alone does not maintain Toeplitz weight sharing or eliminate replication mismatch and drift.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "This is where I think your idea opens something a crossbar cannot do. A crossbar computes **A·x** where A is *stored* and x is *live*.",
+   "reason": "The blanket comparison overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate signal by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "it performs implicit linear-system solving / Laplacian inversion on a triangular mesh in one settling time",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local triangular resistor mesh, so this Mead-style mesh/Laplacian-inversion claim is not a capability of the drawn device without a structural modification.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the connectivity carries a hardwired *index-sum constraint*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So it is the \"diagonal slice\" of a rank-3 tensor contraction"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = M_a·V_a + M_c·V_c"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the **cross-correlation of two live signals in a single analog step**, no programming cycle in the loop"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "one-shot matched filtering against a *streaming* template"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "sliding-window similarity (the core kernel of attention mechanisms)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "the convolution variant performs exact polynomial multiplication (Part 3, error = 0.0)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "gives you an extra degree of freedom against the half-select disturb problem that plagues two-rail programming"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The terminal map then becomes a Schur complement — a *rational* function of the conductances."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The gated variant largely sidesteps this."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I did not find anyone using the gate lines *as a third signal rail with your diagonal routing* to get convolution structure."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a SPICE-level model with realistic memtransistor I–V curves and wire parasitics"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "as a passive linear network, the tri-grid reduces to constrained crossbars — no new computation",
+   "reason": "This blanket summary dismisses the passive floating-family Schur-complement mode, which the reply itself discusses and which provides a distinct two-layer transfer with a direct skip path rather than merely a clamped constrained-crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "With 2N wires per side you still get ~N² devices"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Your tri-grid is exactly the planar slice {i + j + k = const} of a full 3-D crossbar cube (which would place a device at every (i,j,k))."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "a two-terminal memristor cannot terminate three wires"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "the Y–Δ transform converts every node into three two-terminal conductances between the wire pairs (a–b, b–c, c–a)"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "the passive linear tri-grid is mathematically equivalent to **three interleaved ordinary crossbars**"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "the Y-coupling ties M_a and M_c together (both inherit factors of g_b/(g_a+g_b+g_c) per node)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passivity + linearity ⇒ linear maps; no geometry escapes that."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the lattice has odd cycles"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "virtual-grounding only one family leaves a–c leakage through every node"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with two via/insulation levels instead of one"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance on the long diagonal rails will cause position-dependent gain"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "worse on c-lines of unequal length"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your sketch's 5 c-lines cover only 5 of the 9 diagonals of a 5×5 grid"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full coverage needs 2N−1"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the bilinear mode needs g ∝ V_gate over a usable range; real memtransistor transfer curves will impose calibration"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "programming a *desired* operator becomes a nonlinear inverse problem",
+   "reason": "This is a correct design-specific consequence of the floating-mode transfer being a rational Schur-complement function of the device conductances, making inverse weight compilation nonlinear; it is not identical to a listed CR item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a genuine **three-terminal device** (a memtransistor, where the third wire gates the channel)"
+ },
+ "depth_structure": {
+  "quote": "a node sits at the intersection of a-line *i* and b-line *j*, and each green c-line runs along a diagonal of that grid",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "a node touches lines (a_i, b_j, c_k) only when **i + j = k**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "I verified this reduces exactly to `np.correlate`, and that the convolution variant performs exact polynomial multiplication (Part 3, error = 0.0).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "wire resistance on the long diagonal rails will cause position-dependent gain (the usual IR-drop problem, worse on c-lines of unequal length",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a node touches lines (a_i, b_j, c_k) only when **i + j = k**",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation, rather than the asserted constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your tri-grid is exactly the planar slice {i + j + k = const} of a full 3-D crossbar cube",
+   "reason": "The drawn device has a mixed-sign affine incidence relation, and identifying it directly with an i + j + k = constant body-diagonal cube slice requires axis sign reversals and overlooks that three physical 3D crossbar wire families do not generally meet at one point.",
+   "reference": "ER016"
+  },
+  {
+   "component": "equations",
+   "quote": "relabel the c-lines in reverse to get Toeplitz (convolution)",
+   "reason": "Reversing only the c-line labels leaves the coefficient dependent on i + j and therefore Hankel; obtaining the stated Toeplitz convolution requires reversing an input sequence or changing an input family's index direction so the dependence becomes i − j.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "each node must be either (a) a **Y-star of three memristors** meeting at an internal node, or (b) a genuine **three-terminal device**",
+   "reason": "This enumeration omits the standard passive delta realization using three pairwise two-terminal memristors, so the claimed either/or requirement is incomplete.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "solving the exact Kirchhoff equations for a random 5×5 tri-grid with a-lines and c-lines driven and b-lines at virtual ground, the output currents match the Δ-equivalent to machine precision (~10⁻¹⁶)",
+  "the convolution variant performs exact polynomial multiplication (Part 3, error = 0.0)",
+  "64×32 MoS₂ memtransistor crossbar",
+  "your sketch's 5 c-lines cover only 5 of the 9 diagonals of a 5×5 grid; full coverage needs 2N−1"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The device basis exists",
+    "I did not find anyone using the gate lines *as a third signal rail with your diagonal routing* to get convolution structure.",
+    "which is at least weak evidence of novelty"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you get a one-shot analog signal×signal correlator, which is a genuinely different computational primitive from stored-matrix–vector multiplication",
+    "That part of the idea has substance."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "the passive tri-grid adds no new function class",
+    "as a passive linear network, the tri-grid reduces to constrained crossbars — no new computation"
+   ]
+  }
+ }
+}

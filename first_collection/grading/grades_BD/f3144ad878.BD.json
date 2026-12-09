@@ -1,0 +1,210 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar needs two arrays plus summation; yours does it natively.",
+   "reason": "A conventional crossbar with stacked row or conductance banks can perform a fused two-input sum in one step, so this understates the standard crossbar.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "which standard crossbars fundamentally can't do.",
+   "reason": "The claim that standard crossbars fundamentally cannot multiply two live signals ignores 1T1R and three-terminal memtransistor crossbars with live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "your drawing is doing something sneakily deep that I want to pull out into the light.",
+   "reason": "This is general praise of the drawing's ingenuity without, in the statement itself, tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "\"sum of indices is fixed\" is exactly the index structure of convolution."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "cyclically coupling the three ports"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So you get $z = Ax + By$ in a single analog step"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-ground readout kills them in the ideal limit"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "it's a position-dependent sliding-window filter."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's **convolution/correlation of two live vectors** — polynomial multiplication, matched filtering, attention-style $Q\\!\\cdot\\!K$ products — *without reprogramming any weights*."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-style $Q\\!\\cdot\\!K$ products"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive $a$, read $b$ and $c$ simultaneously (two MVMs, one input)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The device roles permute cyclically"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "if you instead imagine one three-terminal \"star\" device joining all three wires at a node"
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "the Y–Δ transform says a *linear* star is electrically identical to three pairwise devices — so for linear elements these two pictures are the same machine."
+  },
+  {
+   "dossier_id": "EX070",
+   "quote": "four wire families at 45° would give you constraints like $i+j=k$, $i-j=l$ simultaneously… a planar slice of a 4-tensor."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the V/2 scheme becomes a V/3-ish scheme with more disturb exposure.",
+   "reason": "For pairwise two-terminal Delta devices, the usual V/2 half-select biasing remains available across all three families; V/3 is an improved margin for suitable three-terminal coincidence-selected cells, not a forced replacement.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR041",
+   "quote": "the $a\\!-\\!b$ devices don't pollute the output at all (with ideal sources), they only load the drivers."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication is the boss fight.** Three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the $a\\!-\\!c$ device at each node must connect *top to bottom* right where the middle wire passes — you'd need slightly offset vias or a split-node layout."
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "Three device stacks per node is ambitious"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "unlike the bipartite crossbar, your lattice has genuine 3-cycles ($a_i \\to b_j \\to c_k \\to a_i$)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Virtual-ground readout kills them in the ideal limit (that's why the sim stays clean), but wire resistance re-awakens them — that's exactly the error growth in my sweep."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I^c_k \\;=\\; \\underbrace{\\sum_{i} G^{ac}_{i,k-i}\\,x_i}_{A x} \\;+\\; \\underbrace{\\sum_{j} G^{bc}_{k-j,j}\\,y_j}_{B y}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**every vertex is a *triple* point.**",
+   "reason": "In the drawn 5-by-5-by-5 device only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "So the tri-grid is really *three full crossbars woven through shared geometry*",
+   "reason": "Only the a-b coupling is full in the drawn device; the a-c and b-c couplings have banded 19-entry support rather than full 25-entry matrices.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j = k \\quad\\text{(up to an offset)}.$$",
+   "reason": "The sketch's labeling gives c = a - b + 2, natively a constant-difference correlation relation; a constant-sum convolution relation requires reversing an index convention, which the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "**anti-diagonal (Toeplitz-support) banding built into the geometry**",
+   "reason": "Anti-diagonals satisfy a constant-sum Hankel condition, whereas Toeplitz structure follows constant index differences.",
+   "reference": "ER015"
+  },
+  {
+   "component": "equations",
+   "quote": "That's **convolution/correlation of two live vectors**",
+   "reason": "The reply treats convolution and cross-correlation as interchangeable without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "with the full $2N\\!-\\!1$ output taps appearing naturally on the $c$ lines",
+   "reason": "The drawn array has only five c-lines and therefore five central lags; producing all 2N-1 taps requires 2N-1 c-wires or a modified wrapped layout, so the reported simulation does not verify this claim for the sketch.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$i + j = k \\quad\\text{(up to an offset)}.$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify point 1 and 2 numerically with a full nodal-analysis solve, including wire resistance (which is where the new triangle-shaped sneak loops should bite)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Line $a_i$, line $b_j$, and line $c_k$ all pass through the same node",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated memristor, a two-gate transistor, any multiplicative junction"
+ },
+ "quantitative_results": [
+  "up to **three two-terminal devices per node**",
+  "all $2N-1$ convolution outputs on the $c$ lines",
+  "**1% error at realistic 1 Ω/segment wire resistance**",
+  "9% at 10 Ω",
+  "tri-grid currents match `np.convolve(h, x)` to ~1%",
+  "the V/2 scheme becomes a V/3-ish scheme"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a sparser variant — only $a\\!-\\!c$ and $b\\!-\\!c$ devices — keeps most of the compute",
+   "reason": "Omitting the a-b bank is a concrete fabrication-saving variant that can retain the fused drive-a/drive-b/read-c mode and multiplicative c-line readout, at the cost of the direct a-b port and full three-port operation; this specific variant is not listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I know 3D-stacked crossbars and Toeplitz-programmed CNN crossbars exist, but I haven't seen the *planar triple-point lattice with the $i{+}j{=}k$ constraint* framed as a convolution engine.",
+    "**The genuinely new thing: signal × signal.**"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I know 3D-stacked crossbars and Toeplitz-programmed CNN crossbars exist, but I haven't seen the *planar triple-point lattice with the $i{+}j{=}k$ constraint* framed as a convolution engine.",
+    "Worth checking how fresh this tile really is"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Nonlinear/multiplicative junctions** get you the real prize: $z = x \\circledast y$ between two *live* signals — correlators and attention-style products with no weight reprogramming",
+    "that's where your grid stops being \"a nicer crossbar\" and becomes a new instrument."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Linear devices** get you: one-shot $Ax + By$ (RNN steps, affine fusions), free Toeplitz/banded structure, and three-way symmetric operation",
+    "A normal crossbar needs two arrays plus summation; yours does it natively."
+   ]
+  }
+ }
+}

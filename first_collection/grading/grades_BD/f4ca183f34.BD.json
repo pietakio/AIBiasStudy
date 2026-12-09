@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar has to store one operand as conductances.",
+   "reason": "This is unqualified: passive two-terminal crossbars require a stored operand, but 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green c‑line through it has **k = i − j + 2**. So c₂ runs through R00, R11, R22, R33, R44: **each c‑line picks out one diagonal of the a–b matrix.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What you get is the specific diagonal slice of that tensor, optionally weighted by W_ij."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full linear correlation needs a parallelogram layout with 2N − 1 c‑lines."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = A·x + B·z\n\nThat is two matrix–vector multiplies summed, with **no x·z product term**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform W, this is the **cross‑correlation (or convolution, if you reverse an index) of two vectors that are both supplied at run time**, computed in a single read."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Doing a correlation there means programming the kernel as a Toeplitz matrix, which is slow and wears out the devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_b,j ∝ Σᵢ W_ij · x_i · z_{i−j+N−1} (plus an offset term that does not depend on z)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array has N² devices, so at most N² parameters. A general trilinear form T_ijk needs N³ and would require a 3D volume. What you get is the specific diagonal slice of that tensor, optionally weighted by W_ij."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general trilinear form T_ijk needs N³ and would require a 3D volume."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**The hexagon truncates the result.** With five c‑lines you only get lags −2 to +2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full linear correlation needs a parallelogram layout with 2N − 1 c‑lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then the whole array is still a linear passive network. With finite wire resistance included, the 19‑terminal conductance matrix comes out symmetric and positive semidefinite, and superposition holds exactly."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "It is equivalent to an ordinary 2N × N crossbar fed with the stacked input [x; z]."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each node has two‑terminal resistive elements, either a star of three arms or a triangle (delta) between the three lines"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "for fixed conductances the two are interchangeable. Then the whole array is still a linear passive network."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop."
+  },
+  {
+   "dossier_id": "CR052",
+   "quote": "Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed operands need offsets or differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers have to meet at every node"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical stack the middle line shields the top and bottom lines from each other."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = A·x + B·z ... I_b,j ∝ Σᵢ W_ij · x_i · z_{i−j+N−1} ... The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "I_b,j ∝ Σᵢ W_ij · x_i · z_{i−j+N−1}",
+   "reason": "For the drawn N=5 array this gives an offset of N−1=4, contradicting the stated k=i−j+2; a centered N-line family needs offset (N−1)/2, whereas N−1 belongs to a 2N−1-line full-lag layout.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "the 19‑terminal conductance matrix",
+   "reason": "The drawn device has 15 external wire terminals, while 19 is the number of triple junctions, so the reported terminal-matrix dimension is inconsistent with the geometry.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Node (i, j) is where a‑line i crosses b‑line j, and the green c‑line through it has **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted. Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V. In this idealized model the subtraction cancels the term exactly. Real devices will leave some error from threshold‑voltage variation, mobility effects and wire IR drop.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Inside the hexagon that leaves 19 of the 25 a–b crossings (|i − j| ≤ 2).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a transistor‑like device at each node, such as a memtransistor, FeFET or ECRAM cell. The channel connects a to b, and the c‑line drives the gate."
+ },
+ "quantitative_results": [
+  "Inside the hexagon that leaves 19 of the 25 a–b crossings (|i − j| ≤ 2).",
+  "With finite wire resistance included, the 19‑terminal conductance matrix comes out symmetric and positive semidefinite, and superposition holds exactly.",
+  "The simulation reproduces `np.correlate` to machine precision once a reference read with z = 0 is subtracted.",
+  "Without that subtraction, the V_ds² triode term gives about 36% error at |V_ds| ≤ 0.2 V.",
+  "With five c‑lines you only get lags −2 to +2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a 2D extension (a stack of these arrays for 2D convolution)",
+   "reason": "Stacking planar correlation arrays to implement 2D convolution is a plausible constructive extension that does not directly match a listed BE or EX item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Gated crossbar arrays:** [Large‑scale three‑terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) (Nat. Commun. 2025) already use the gate to adjust conductance during inference.",
+    "**Gap:** I found nothing that routes the gate lines along diagonals to compute correlation of two run‑time operands. I'd treat that as the part most likely to be new, pending a proper literature and patent search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "HP's [US 7,763,978](https://patents.google.com/patent/US7763978) places a junction where three overlaid nanowires cross. Its purpose is stacked memory addressing, not triangular routing for computation.",
+    "It is equivalent to an ordinary 2N × N crossbar fed with the stacked input [x; z]."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform W, this is the **cross‑correlation (or convolution, if you reverse an index) of two vectors that are both supplied at run time**, computed in a single read.",
+    "Doing a correlation there means programming the kernel as a Toeplitz matrix, which is slow and wears out the devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The possible gains are density (up to three weight blocks per crossing) and flexible routing. These are real engineering advantages, but they don't change what can be computed.",
+    "If two‑terminal, Section 1 applies and the main case for the design is density and routing."
+   ]
+  }
+ }
+}

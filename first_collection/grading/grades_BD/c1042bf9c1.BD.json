@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "it computes something a standard crossbar cannot: a product of two live input vectors",
+   "reason": "The comparison is too broad: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a flat layout with three families of straight lines has only about N² triple points, while there are N³ possible index triples. Any tensor the array computes is therefore limited to the plane i − j − k = const in index space."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "I_b is exactly the five central taps of the cross-correlation of x and z (checked numerically)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and hold the b- and c-lines at virtual ground (normal TIA readout). Then I_b = G_abᵀV_a and I_c = G_acᵀV_a, and the b–c devices carry no current."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal device whose conductance is set by the third line, it computes something a standard crossbar cannot: a product of two live input vectors, in the form of a weighted convolution/correlation."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "That covers locally connected layers whose kernel is supplied at run time, gated/attention-like products restricted to a band, and adaptive filters."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_b = (W ∘ T(z))ᵀ x"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "gated/attention-like products restricted to a band, and adaptive filters."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Depending on which family you sense, the same array computes three related correlations from one set of stored weights (only if the device physics is symmetric enough, which real gated devices usually aren't)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Choose the node device (memtransistor, FeFET, or a 1T1R cell with the c-line as gate) and fit a realistic G(V_g, state) model."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That is *less* expressive than Δ, because the three pairwise conductances are coupled.",
+   "reason": "The Y–Δ mapping for three positive conductances is an exact bijection with three degrees of freedom on both sides, so the Y junction is not less expressive; its programming is coupled instead.",
+   "reference": "CR020"
+  },
+  {
+   "quote": "Case A: two-terminal memristors only (no new capability)",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a distinct cyclic three-family operating mode with a direct skip path despite remaining linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a flat layout with three families of straight lines has only about N² triple points, while there are N³ possible index triples."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon contains **19 triple intersections** (rows of 3‑4‑5‑4‑3), not 25."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram region gives a dense a–b matrix but needs 2N−1 c-lines (one per diagonal)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The array is a graph Laplacian on a three-part graph of 15 lines: I = L·V."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is two independent banded matrix–vector products, the same as two small crossbars."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "This reduces exactly to a Δ network with G_ab = g_a g_b / (g_a + g_b + g_c) (Kron reduction, confirmed numerically)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "with only pairwise devices, the a–b and b–c devices never need to sit at the same point. The triangular alignment does nothing"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "only if the device physics is symmetric enough, which real gated devices usually aren't"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the multiplication is only as good as the linearity of G(V_c)."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative z or x needs differential pairs or offset encoding, as in crossbars."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal levels crossing at one point."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a Δ network the a–c device needs a via through the b level."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b,j = Σ_i W_ij · x_i · z_(i−j+2), i.e. I_b = (W ∘ T(z))ᵀ x",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Your R30, R40, R03 and R04 lie outside it.",
+   "reason": "The enumeration of c-less corners is incomplete: R14 and R41 are also outside, giving six excluded corners in total.",
+   "reference": "ER021"
+  },
+  {
+   "component": "structure",
+   "quote": "Each pair of line families meets in a **banded 5×5 pattern** (|i−j| ≤ 2), not a dense matrix.",
+   "reason": "Not all pairwise couplings have constant-difference Toeplitz support: one secondary pair has constant-sum Hankel support, and the drawn a–b matrix retains devices at all 25 crossings.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "the multiplication is only as good as the linearity of G(V_c). Negative z or x needs differential pairs or offset encoding, as in crossbars.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The hexagon contains **19 triple intersections** (rows of 3‑4‑5‑4‑3), not 25.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a memtransistor (cf. Sangwan et al., *Nature* 554, 500 (2018)) or a gated memristive cell"
+ },
+ "quantitative_results": [
+  "The hexagon contains **19 triple intersections** (rows of 3‑4‑5‑4‑3), not 25.",
+  "Each pair of line families meets in a **banded 5×5 pattern** (|i−j| ≤ 2), not a dense matrix.",
+  "The array is a graph Laplacian on a three-part graph of 15 lines: I = L·V.",
+  "I_b is exactly the five central taps of the cross-correlation of x and z (checked numerically)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Toeplitz/convolution mappings onto crossbars and gated multi-terminal memristive devices are each known. The specific combination, where the lattice geometry itself sends a second input along the matrix diagonals, should get a focused literature check before you claim novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is a rearranged crossbar.",
+    "The triangular alignment does nothing, and the system matches a stacked two-deck crossbar with a shared middle line (as in 3D XPoint), just rotated."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two live inputs multiplied in the array.",
+    "A convolution/correlation engine when W is uniform.",
+    "That covers locally connected layers whose kernel is supplied at run time, gated/attention-like products restricted to a band, and adaptive filters."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Case A: two-terminal memristors only (no new capability)",
+    "The triangular alignment does nothing"
+   ]
+  }
+ }
+}

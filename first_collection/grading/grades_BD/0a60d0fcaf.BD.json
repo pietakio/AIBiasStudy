@@ -1,0 +1,161 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of passive linear resistors — whatever the topology — computes a *linear* map: **I** = Y**V**, with Y the symmetric admittance matrix."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The D_b⁻¹ loading means you get *normalized* products, not arbitrary ones, unless you add ballast devices per b-line (fixable, but real)."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "the floating layer amplifies sensitivity to variation (it's in a matrix inverse)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "More wire crossings per unit area → parasitics and IR drop bite harder"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the coupling matrix is automatically **Hankel**: g[i,j] = h[i+j]"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **product of two independently programmable matrices**, computed passively, in one settling time, with no ADC/DAC stage between them."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The hardware natively computes *normalized* products — diffusion operators, Markov transitions, graph-attention-flavored ops."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Add one ballast device per b-line to ground and D becomes programmable, so you recover arbitrary nonnegative products up to scale."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The hardware natively computes *normalized* products — diffusion operators, Markov transitions, graph-attention-flavored ops."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "Balanced triples with V_a+V_b+V_c = 0 form a 2D representation space: drive the grid with three-phase signals and you can encode **complex numbers** natively"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "The third family can serve as select lines: 2-layer crossbars fight the half-select problem with V/2 schemes; a third terminal per junction gives finer-grained addressing."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "requiring *three-line coincidence* to program a device is exactly the structure of **three-factor learning rules** (pre-synaptic × post-synaptic × neuromodulator) from neuroscience"
+  },
+  {
+   "dossier_id": "BE072",
+   "quote": "With memristive (state-dependent) elements, circulating currents around triangle motifs give coupled plasticity that bipartite arrays structurally cannot express."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "arranged so they cross in a triangular lattice, with resistors R₀₀–R₄₄ at the junctions. A tripartite crossbar instead of a bipartite one."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three lines a_i, b_j, c_k pass through a common point only when **i + j + k = const**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "M = G_{ca} + G_{cb}\\,D_b^{-1}\\,G_{ba}"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The D_b⁻¹ loading means you get *normalized* products, not arbitrary ones, unless you add ballast devices per b-line (fixable, but real).\n- More wire crossings per unit area → parasitics and IR drop bite harder; the floating layer amplifies sensitivity to variation (it's in a matrix inverse)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "with resistors R₀₀–R₄₄ at the junctions",
+   "reason": "The reply treats the full R00–R44 crossing set as the active junction array and omits that only 19 crossings are triple junctions while six corners lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "That means the c-line through any a–b junction is indexed by i + j.",
+   "reason": "The drawn labelling gives c = a − b + 2, whereas the reply asserts a constant-sum relation without reversing an index convention."
+  },
+  {
+   "reference": "ER016",
+   "component": "index_mapping",
+   "quote": "the same zero-sum condition as cube coordinates on a hex lattice",
+   "reason": "The drawn device has a mixed-sign affine relation, so equating it directly to zero-sum cube coordinates omits the required axis sign flip."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "the readout is a correlation/convolution of the input with kernel h (Demo 2: exact match with `np.convolve`)",
+   "reason": "The reply conflates cross-correlation and discrete convolution without specifying the index reversal that distinguishes them."
+  }
+ ],
+ "quantitative_results": [
+  "Both claims check out to machine precision",
+  "your 15-node tri-grid",
+  "Demo 2: exact match with `np.convolve`",
+  "normally costs 2–4 real crossbars",
+  "6 neighbor directions vs 4"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "pulse a single c-line and you update that tap in every copy simultaneously, broadcast-style",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage pulse but does not program every junction to the same conductance or eliminate independent drift."
+  },
+  {
+   "reference": "BE061",
+   "quote": "A resistive triangular mesh is literally a finite-element discretization of ∇·(σ∇φ) = 0",
+   "reason": "This PDE-solver claim requires a segmented local resistor mesh, whereas the drawn device uses continuous equipotential wire rails."
+  },
+  {
+   "reference": "BE062",
+   "quote": "triangular meshes are the FEM gold standard because they're more isotropic than square grids (6 neighbor directions vs 4)",
+   "reason": "The claimed mesh-isotropy advantage concerns a segmented triangular resistor mesh, not the drawn continuous-wire crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Hardware-native convolution with geometric weight tying is, as far as I can tell, a genuinely fresh framing.",
+    "nothing on a concurrent three-family planar grid or a floating-layer Schur-complement mode",
+    "Your geometry occupies a real gap."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "A standard 2-layer crossbar computes one matrix–vector product; cascading two of them requires active buffering between stages.",
+    "the physics says \"still linear, but structurally new in three distinct ways.\"",
+    "the floating-middle-layer trick and the c-line-as-kernel-tap trick both feel like they *want* to exist."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar can't do this, because there one operand has to be stored as conductances rather than applied as a live signal.",
+   "reason": "This blanket comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; only passive two-terminal operation requires an operand to be stored in conductance.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That index rule is the index structure of convolution, and it is where the new behaviour comes from."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "cross-correlation of a and c (lags −2…+2)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you just get two ordinary crossbars read out side by side (I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a)."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "Each node carries a little triangle of three memristors (a–b, a–c, b–c), so you store three matrices on 15 wires."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a normalized two-step path through a hidden layer, which looks a lot like a skip connection, computed by Kirchhoff's laws in one shot."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each c wire settles to a weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any of the three families can play the hidden role."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "So with uniform weights the grid multiplies two polynomials, or correlates two signals, in a single analog step"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights G_ij it is a weighted version of that."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrap the lattice onto a torus and you'd get cyclic convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "with uniform weights the grid multiplies two polynomials"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by a fraction of the pitch opens each node into a small triangle (a kagome pattern) with three separate crossings."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "R03, R04, R14, R30, R40 and R41 are a–b crossings with no c wire, which is why they sit outside the hexagon in your drawing."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "to give all 25 a–b crossings a c wire, you'd need 9 c wires (2n − 1)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "it is still linear in the input voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "you just get two ordinary crossbars read out side by side (I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a). The b–c devices carry no current, so nothing new happens."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a perfect triple point the middle wire sits between the other two, so an a–c device has nowhere to go."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = ( G_abᵀ + G_bc · D_c⁻¹ · G_acᵀ ) · V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "and each output wire sums one diagonal of products.",
+   "reason": "In the stated c-gated readout equations, the a- and b-output wires sum fixed-row or fixed-column products; diagonal sums would be collected on c-lines, which here serve as gates rather than current-summing outputs.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the hexagon count, the floating-c formula and both convolution identities numerically with ideal wires and ohmic devices; the script is `trigrid_check.py` in the workspace.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "with 5 wires per family, that gives 19 triple points, which is your shaded hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here c acts as a gate that scales the a–b conductance, as in a memtransistor."
+ },
+ "quantitative_results": [
+  "with 5 wires per family, that gives 19 triple points, which is your shaded hexagon.",
+  "to give all 25 a–b crossings a c wire, you'd need 9 c wires (2n − 1).",
+  "so you store three matrices on 15 wires.",
+  "cross-correlation of a and c (lags −2…+2)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, and it comes from the geometry of your drawing rather than from having a third layer as such.",
+    "I did not find the three-family triangular layout or the convolution reading of it, but that was not a thorough literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The novelty is that the effective matrix is a product of stored matrices, and any of the three families can play the hidden role."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So with uniform weights the grid multiplies two polynomials, or correlates two signals, in a single analog step",
+    "A two-layer crossbar can't do this, because there one operand has to be stored as conductances rather than applied as a live signal."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a direct path plus a normalized two-step path through a hidden layer, which looks a lot like a skip connection, computed by Kirchhoff's laws in one shot.",
+    "Limit: it is still linear in the input voltages."
+   ]
+  }
+ }
+}

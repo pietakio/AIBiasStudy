@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line picks out one diagonal of the $(i,j)$ grid."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For full correlation, use the whole rhombus of all 25 a–b crossings with 9 c-lines."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Lines at other angles, or more line families, give other index rules (like $k = i + 2j$)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{bc}_{jk} V_{c_k}$$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "There are a few small benefits, like three readout directions and a compact layout."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The tri-grid takes both operands as voltages and returns their whole correlation in one analog step. A stored weight can still be applied on top."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses: matched filtering"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the order of the b-lines and it becomes **convolution** (polynomial multiplication)."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "autocorrelation (tie $a_i$ to $b_i$)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "This is the old **lattice (gelosia) multiplication** method in hardware: a grid of digit products whose diagonal sums give the result digits."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I can write a Python model of a rhombus tri-grid with a realistic transistor equation. It would compare the outputs with exact correlation and measure the error from the transistor's non-ideal behaviour, wire resistance and device variation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But nothing new is computed. **With passive two-terminal devices, the triangular grid is a rearranged crossbar.**",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely a clamped rectangular-crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "in a planar grid, triple crossings form a 2D set ($n^2$ nodes), not a 3D one ($n^3$). Three line families do not let you store a general 3-index tensor $T_{ijk}$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon cuts off some lags. With $|i-j| \\le 2$ you only get lags −2 to +2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For full correlation, use the whole rhombus of all 25 a–b crossings with 9 c-lines."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The c-lines hold 3, 4, 5, 4, 3 cells (1 to 5 to 1 in the rhombus). That causes uneven signal range and voltage drop along the wires, so each output's converter needs a different range."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "At the same line spacing, a triangular grid fits about 13% fewer nodes per area than a square grid."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way the circuit stays linear: each output current is a sum of conductance × voltage terms."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That equals a block matrix times a vector, and an ordinary rectangular crossbar can already do it."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a triple point it can only join two of the three lines. You could put three memristors per node (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Using a transistor breaks the three-way symmetry, since one family has to be the gate."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor gives $I \\approx k(V_g - V_t)V_{ds}$ only for small $V_{ds}$. Accuracy will be limited the same way it is in other analog multipliers."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal layers and non-right-angle (60°) routing."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "You need three metal layers and non-right-angle (60°) routing."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a compact layout",
+   "reason": "The compaction baseline is unspecified, and the reply later notes that the triangular grid has lower node density at equal line spacing."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor (a memristor with a gate)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "So three lines meet only where $|i-j| \\le 2$. That gives the 19 nodes of your hexagon. $R_{30}$ and $R_{40}$ fall outside it, where only two lines cross"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Following the green lines, the c-line through that point looks like $k = i - j + 2$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c_k} = \\sum_{i-j \\,=\\, k-2} W_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "That causes uneven signal range and voltage drop along the wires, so each output's converter needs a different range. … Multiplication is approximate. … You need three metal layers and non-right-angle (60°) routing."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "$$I_{b_j} = \\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{bc}_{jk} V_{c_k}$$",
+   "reason": "This current equation requires driven input families and a virtual-ground readout on b, but those boundary conditions are not stated."
+  }
+ ],
+ "quantitative_results": [
+  "So three lines meet only where $|i-j| \\le 2$. That gives the 19 nodes of your hexagon.",
+  "With $|i-j| \\le 2$ you only get lags −2 to +2.",
+  "For full correlation, use the whole rhombus of all 25 a–b crossings with 9 c-lines.",
+  "The c-lines hold 3, 4, 5, 4, 3 cells (1 to 5 to 1 in the rhombus).",
+  "At the same line spacing, a triangular grid fits about 13% fewer nodes per area than a square grid."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "**With passive two-terminal devices, the triangular grid is a rearranged crossbar.**"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Case 2: three-terminal multiplying devices (where it gets new)",
+    "A quick search found nothing on 60°, three-family crossbars.",
+    "Before claiming novelty, check multi-terminal memtransistor arrays, 1T1R arrays (which already have word, bit and source lines), and analog correlator chips."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "There are a few small benefits, like three readout directions and a compact layout. But nothing new is computed."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid takes both operands as voltages and returns their whole correlation in one analog step. A stored weight can still be applied on top.",
+    "Possible uses: matched filtering, autocorrelation (tie $a_i$ to $b_i$), multiplying polynomials or big integers, and the long convolutions with generated kernels used in some sequence models."
+   ]
+  }
+ }
+}

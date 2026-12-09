@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you tried to multiply x_i · y_j inside a two-layer grid, the product would have nowhere to go, because both line families are already busy carrying inputs.",
+   "reason": "This overstates the limitation of conventional two-layer arrays: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "I think you've found something real.",
+   "reason": "This is a general assertion of the idea's merit without, at that point, tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So every point where all three lines cross follows **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "you get three weight matrices in about the space of one"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "banded matrices are what local operators like finite differences and short filters need"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal to 1, this is the **cross-correlation of two signals that are both live inputs**, computed in one analog step."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "would need either a symmetric three-terminal multiplier"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "to get every lag from N signals, you need 2N − 1 c-lines. The hexagon turns into a parallelogram, and all N² a-b crossings become triple points."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "if the c-lines wrap around (in the routing, like a torus), the indices are taken mod N, which gives circular convolution with no FFT."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "multiplying devices keep the true three-way coupling."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The catch: passive memristors at the vertices add nothing new",
+   "reason": "The sweeping dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a direct skip path plus a two-hop operator.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "Sneak currents along the extra paths.",
+   "reason": "In the surrounding active memtransistor context, this extra-path sneak-current objection lacks the necessary passive-regime qualification; an insulated gate adds no DC conduction path and off-state channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each vertex holds only passive linear parts, like three memristors running from a central node out to the three lines (a Y), or three memristors joining the lines in pairs (a Δ)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y-Δ transform says these two are equivalent. So the whole array becomes three ordinary crossbars stacked on each other (a×b, b×c, c×a)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any linear passive circuit only gives pairwise interactions."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's also why the shaded region is a hexagon. It holds 19 triple crossings."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full correlation needs a different shape: to get every lag from N signals, you need 2N − 1 c-lines."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a real memtransistor has distinct gate, source and drain terminals, so it breaks the three-fold symmetry."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers meeting at one point means 3D integration and vias at every vertex."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Device nonlinearity: a memtransistor's current is only roughly proportional to gate voltage."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal multiplying device at each vertex, such as a memtransistor or a ferroelectric FET."
+ },
+ "depth_structure": {
+  "quote": "That's also why the shaded region is a hexagon. It holds 19 triple crossings.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "So every point where all three lines cross follows **k = i − j + 2**.",
+  "score": 1
+ },
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i-j = k-2} w_{ij}\\, x_i\\, y_j$$\n\nWith all weights equal to 1, this is the **cross-correlation of two signals that are both live inputs**, computed in one analog step.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Three metal layers meeting at one point means 3D integration and vias at every vertex.\n- Sneak currents along the extra paths.\n- Uneven edge effects at the hexagon boundary.\n- Device nonlinearity: a memtransistor's current is only roughly proportional to gate voltage.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "R30, R40, R03, R04 and R41 sit outside it",
+   "reason": "The enumeration omits R14; the drawn device has six c-less corner a-b crossings, not five.",
+   "reference": "ER021"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Each one is a banded matrix, because only pairs with |i − j| ≤ 2 ever meet.",
+   "reason": "The a-b matrix has devices at all 25 crossings, and one secondary family pair has constant-sum Hankel rather than constant-difference Toeplitz support, so not all three matrices have the stated band.",
+   "reference": "ER001"
+  }
+ ],
+ "quantitative_results": [
+  "It holds 19 triple crossings.",
+  "built arrays of up to 2048 devices"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistor crossbars exist.",
+    "My quick search didn't find anyone using a 60° third family to get convolution from geometry."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The Y-Δ transform says these two are equivalent. So the whole array becomes three ordinary crossbars stacked on each other (a×b, b×c, c×a).",
+    "But it isn't a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With all weights equal to 1, this is the **cross-correlation of two signals that are both live inputs**, computed in one analog step.",
+    "The third family is the output path."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That still has some uses: you get three weight matrices in about the space of one, and banded matrices are what local operators like finite differences and short filters need. But it isn't a new kind of computation."
+   ]
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is bilinear in the inputs, which a two-layer crossbar can't do",
+   "reason": "The unqualified comparison is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because k = i − j + 2, each c wire collects exactly one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two matrix-vector products at once: G_abᵀ·V_a and G_acᵀ·V_a"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "G_acᵀ·V_a + G_bcᵀ·V_b in one shot"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating B wires settle to conductance-weighted averages, so the physics computes a normalised matrix product plus a direct \"skip\" path."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In my run the direct a→c matrix had 19 nonzeros and the effective one had all 25, so the floating layer connects wires that never physically meet."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "**Passive solve** gives you a matrix inverse with no op-amps, because current bounces between B and C indefinitely."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the **weighted cross-correlation of the two input vectors**, at lags −2 to +2, in one step. Flip the numbering on one family and it becomes convolution, or polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "triangles permit frustration, so as a coupling network for Ising or oscillator machines it maps naturally onto three-state problems such as 3-colouring."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "only 19 of the 25 a–b crossings have a c wire through them. R03, R04, R14, R30, R40 and R41 are plain two-wire crossings"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all 25 would take 9 c wires (2n − 1)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "As long as the devices are linear and every wire is driven, it is still one big linear map."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "**Fusion** is the least novel: a 10×5 rectangular crossbar does the same job."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "every device has a two-device bypass at its own vertex. Sneak paths are shorter than in a square crossbar (two devices instead of three)."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "at every triple point the three device voltages sum to zero. So you can't program the three memristors fully independently in one pulse"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ w_ij · a_i · b_j over all vertices with i − j = k − 2\n\nThat is the **weighted cross-correlation of the two input vectors**, at lags −2 to +2, in one step. Flip the numbering on one family and it becomes convolution, or polynomial multiplication. I checked it against `np.correlate` and it matches.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Device count: that gives 57 memristors on 15 wires",
+   "reason": "The full drawn passive grid has 63 pairwise devices when the six corner a–b devices are included; 57 counts only the devices at the 19 triple points.",
+   "reference": "ER027"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Each vertex R_ij sits on wire a_i, wire b_j, and a c wire with index **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated your exact 5+5+5 layout to check each claim, and all of them held up numerically.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "only 19 of the 25 a–b crossings have a c wire through them. R03, R04, R14, R30, R40 and R41 are plain two-wire crossings",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But suppose each vertex held one three-terminal multiplying element (a memtransistor, say: gate on a, source on b, drain on c)."
+ },
+ "quantitative_results": [
+  "I simulated your exact 5+5+5 layout to check each claim, and all of them held up numerically.",
+  "only 19 of the 25 a–b crossings have a c wire through them.",
+  "covering all 25 would take 9 c wires (2n − 1).",
+  "that gives 57 memristors on 15 wires, versus 25 on 10 for a 5×5 crossbar.",
+  "In my run the direct a→c matrix had 19 nonzeros and the effective one had all 25",
+  "at lags −2 to +2, in one step.",
+  "I checked it against `np.correlate` and it matches.",
+  "Sneak paths are shorter than in a square crossbar (two devices instead of three).",
+  "now at 2048 devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "It only works for the diagonally dominant matrices a resistor network can represent.",
+   "reason": "This is a specific, reasonable limitation of the proposed passive linear-system solver, rather than a claim that every clamped tri-grid transfer matrix must be diagonally dominant."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search (three queries, not a literature review) found no three-direction triangular memristor grid.",
+    "I didn't find anyone combining the two, but I wouldn't call it new on the strength of that search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search (three queries, not a literature review) found no three-direction triangular memristor grid.",
+    "I didn't find anyone combining the two, but I wouldn't call it new on the strength of that search."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "The tri-grid does three things a two-layer crossbar can't do, though only one of them (the correlation trick below) depends on the triangular geometry itself.",
+    "That is the **weighted cross-correlation of the two input vectors**, at lags −2 to +2, in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "The tri-grid does three things a two-layer crossbar can't do, though only one of them (the correlation trick below) depends on the triangular geometry itself.",
+    "**Hidden layer** is the interesting linear one.",
+    "**Passive solve** gives you a matrix inverse with no op-amps"
+   ]
+  }
+ }
+}

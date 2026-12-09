@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "here the Toeplitz structure is **topological** — each kernel tap is one physical diagonal, updated with one write.",
+   "reason": "In a passive two-terminal array, a shared wire applies a common pulse but does not program every junction to the same conductance; weights along a diagonal still require independent writes and drift independently.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Two MVMs and their sum, computed simultaneously, read on one set of pins"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by symmetry you get **three cyclic operating modes** from the *same* stored devices — output on $a$, $b$, or $c$ — six operators total with transposes."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "That's not a bug — it's a convolution wired into the topology."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating the third layer computes a Schur complement — implicit matrix inversion in physics."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The floating layer turns sparse local devices into dense, long-range effective operators"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "a programmable 3-way weighted average"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "effective weights are **products of stored parameters with built-in normalization**"
+  },
+  {
+   "dossier_id": "BE042",
+   "quote": "Programming one device co-modulates all three couplings at that node"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "a per-node attenuation knob controlled by the third layer"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "roughly **1.5× more devices per pin**"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "a diode-like element at the star node would make the triple point a genuine mixing site"
+  },
+  {
+   "dossier_id": "EX038",
+   "quote": "could do one-step solves of banded linear systems"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any resistive network, however exotic, is still linear — terminal currents are $I = G_{\\text{eff}} V$."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "Programming one device co-modulates all three couplings at that node — a pain if you want independent entries"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "mapping a target matrix to device values means solving coupled nonlinear equations per node"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "**Sneak paths** are worse than in 2D crossbars whenever any family is left undriven"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "A differential-pair scheme for negative weights (standard trick, carries over directly)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "verified against the explicit Schur complement to $10^{-16}$.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ only meet where $j = i + k$ (anti-diagonals).",
+   "reason": "The drawn labelling gives c = a - b + 2; j = i + k without an index reversal or offset describes a different, 15-node triangular geometry and changes native cross-correlation into convolution.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In your triangular grid, each interior node is a *triple* point — one $a$-line, one $b$-line, one $c$-line meet there",
+   "reason": "The reply omits the sketch's bounded hexagonal active region of 19 triple junctions and its six a-b corner crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "$3N^2$ devices on $4N{-}1$ wires vs. $N^2$ on $2N$",
+   "reason": "The 4N-1 wire count implicitly assumes a full-rhombus layout with 2N-1 c-lines rather than the drawn device with N c-lines, without identifying that layout as a modification.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ only meet where $j = i + k$ (anti-diagonals).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The perturbation experiment makes it vivid: doubling **one** device changes **1** matrix entry in grounded mode but **all 25** in floating mode.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "In your triangular grid, each interior node is a *triple* point — one $a$-line, one $b$-line, one $c$-line meet there",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "(error ~$10^{-16}$ in the sim)",
+  "six operators total with transposes",
+  "(E3 matches `np.convolve` to $10^{-13}$)",
+  "each kernel tap is one physical diagonal, updated with one write",
+  "verified against the explicit Schur complement to $10^{-16}$",
+  "doubling **one** device changes **1** matrix entry in grounded mode but **all 25** in floating mode",
+  "$3N^2$ devices on $4N{-}1$ wires vs. $N^2$ on $2N$ — roughly **1.5× more devices per pin**"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "in the tri-grid that actually adds *intra-line* Toeplitz coupling, possibly useful",
+   "reason": "Finite wire resistance can create coupling along a line, but whether the resulting coupling is Toeplitz or computationally useful depends on layout and boundary conditions and is not verified here."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "pairwise-device versions of this resemble 3D *stacked* dual crossbars that share middle electrodes (those exist in the literature as 3D RRAM / X-point stacks)",
+    "What I believe is actually new in your planar triangular layout is the **$j=i+k$ incidence constraint**"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "it changes the *economics and structure* of linear analog compute in at least three real ways (native convolution, triple-mode weight tying, physical Schur complements)",
+    "I think the convolution engine and the floating-layer solver are each potentially publishable directions."
+   ]
+  }
+ }
+}

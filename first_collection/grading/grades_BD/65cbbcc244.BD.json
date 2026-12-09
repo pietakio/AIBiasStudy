@@ -1,0 +1,190 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "fused multiply-add in one shot | No (needs 2 arrays + summing)",
+   "reason": "A conventional crossbar with suitably stacked row banks can sum two input-driven conductance banks in one step, so the claimed necessity of two arrays and external summing is false.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "$I_b = A^\\top x$ **and** $I_c = P^\\top x$ simultaneously | No (one output per pass)",
+   "reason": "A standard crossbar with dual column banks can produce two simultaneous matrix-vector projections, contradicting the claim that it necessarily has only one output per pass.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the c-wire is a physical *weight-sharing bus*: one programming pulse per kernel tap updates an entire diagonal",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program independent two-terminal junctions to a common conductance, so passive diagonal weight sharing and one-pulse kernel updates are refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A crossbar can only multiply a live vector by *stored* weights; this multiplies live-by-live.",
+   "reason": "This unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "is literally the definition of convolution. So the third rail hard-wires convolutional structure into the geometry itself."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ with $x$, drive $c$ with $z$, read $b$ at virtual ground: $I_b = A^\\top x + C^\\top z$ in one shot."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $a$ only, read $b$ *and* $c$ simultaneously: two different matrix products of the same input, one pass."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **product of two stored matrices with a normalization in the middle**, computed passively, in one settling time."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "what the array computes is selected by the boundary conditions you put on the third rail."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "But put a *three-terminal* device at each junction (gate on $a$, channel between $b$ and $c$), and you get $I_{c,k} = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$ — a **product of two live input vectors**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the tri-grid is the natural hardware for third-order tensors supported on the plane $k=i+j$"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "If the junction devices have nonlinear I–V (which real memristors do), $V_c$ passes through that nonlinearity and you get a genuine two-layer *neural network in one passive settling step*."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "So the same geometry is also a programmable analog Poisson/diffusion solver on the *native* FEM mesh."
+  },
+  {
+   "dossier_id": "EX061",
+   "quote": "A square grid can only represent diagonal $\\sigma$; your tri-grid represents fully anisotropic media, including shear terms."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "your tri-grid is arguably their resistive-network continuum limit"
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "every non-floating line must be driven or held at virtual ground"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With pure resistors, outputs are always linear in inputs (superposition — no way around it)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get worse, not better — three families mean more loops."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "every non-floating line must be driven or held at virtual ground, which costs ~2N amplifiers instead of N."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "programming $G^{ab}$ puts roughly half the write voltage across the series path $G^{ac}\\!+\\!G^{cb}$ at the *same* junction."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "error grows roughly linearly with wire resistance, ~1% at 1 Ω/segment for N=8"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "the triangular routing needs three metal layers at 60°, which is unusual but not forbidden in VLSI."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "the triangular routing needs three metal layers at 60°, which is unusual but not forbidden in VLSI."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(A^\\top + Q^\\top D^{-1} P^\\top\\right) x$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "k = i + j \\pmod N",
+   "reason": "The drawn labelling implies c = a - b + 2 with straight, unwrapped c-lines, whereas this asserts a cyclic sum relation belonging to a different, toroidally wrapped device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "At each node, three wires meet",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "Everything checks out — all four operating modes confirmed by the full Kirchhoff solve",
+   "reason": "A linear Kirchhoff solve cannot confirm the false passive one-pulse diagonal weight-programming claim, so the blanket assertion that all four modes were verified is unsupported.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i + j \\pmod N$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify all of this with an honest MNA (modified nodal analysis) simulation including finite wire resistance — each line modeled as a resistive chain, Δ of devices at each junction, solve the full Laplacian",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "At each node, three wires meet, so you can place up to **three memristors in a Δ (triangle)**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But put a *three-terminal* device at each junction (gate on $a$, channel between $b$ and $c$)"
+ },
+ "quantitative_results": [
+  "with errors at the 10⁻⁴ level for good wires",
+  "the output differs from plain $A^\\top x$ by 42% in my random test",
+  "the two-layer formula matches the circuit to 3×10⁻⁴",
+  "the trajectory tracks the exact recursion to ~10⁻³",
+  "programming $G^{ab}$ puts roughly half the write voltage across the series path",
+  "error grows roughly linearly with wire resistance, ~1% at 1 Ω/segment for N=8"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the literature has cousins (3D stacked crossbars, diagonal control lines) but I found nothing that is *your* object — a single planar array where **three** wire families mutually intersect on a triangular lattice.",
+    "But I found nothing combining a planar triangular three-rail lattice with the boundary-condition-selects-computation idea, and nothing on the floating-rail hidden layer."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the literature has cousins (3D stacked crossbars, diagonal control lines) but I found nothing that is *your* object — a single planar array where **three** wire families mutually intersect on a triangular lattice.",
+    "But I found nothing combining a planar triangular three-rail lattice with the boundary-condition-selects-computation idea, and nothing on the floating-rail hidden layer."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a **product of two live input vectors**, i.e., polynomial multiplication of two signals, computed by geometry.",
+    "this multiplies live-by-live."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One tri-grid = one complete recurrence, both matrices, single shot.",
+    "a **product of two stored matrices with a normalization in the middle**, computed passively, in one settling time.",
+    "So the same geometry is also a programmable analog Poisson/diffusion solver on the *native* FEM mesh."
+   ]
+  }
+ }
+}

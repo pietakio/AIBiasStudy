@@ -1,0 +1,180 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Yours does it **structurally**: the kernel is stored once per diagonal, and the shift-invariance is enforced by the lattice, not by programming fidelity. That's a real robustness argument, not just elegance.",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage but does not program or maintain a common conductance; each junction still requires separate programming and drifts independently, so Toeplitz replication is not eliminated.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "This matters because a 2-layer crossbar is fundamentally $\\text{vector} \\times \\text{stored matrix}$: one operand must be slowly written into device states.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line signal by a live channel signal, even though passive two-terminal reads cannot.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "as a passive resistive mesh, a triangular lattice is the most isotropic planar discretization of the Laplacian — so the same hardware is a natural analog Poisson/finite-element solver",
+   "reason": "The drawn device uses continuous equipotential wire rails, not local node-to-node resistor segments; Poisson/finite-element mesh operation requires explicitly cutting and segmenting the wires.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your tri-grid **constrains them arithmetically**. And an arithmetic constraint on summation indices is exactly what defines convolution"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A crossbar is to a matrix what your tri-grid is to an order-3 tensor — specifically, the planar slice $W_{ijk}$ supported on $i+k=j$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the $a$-lines; read the $c$-lines *and* the $b$-lines at once."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And the roles rotate — any family can be input while the other two read out."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "virtual-ground readout on two families tames it completely — that's *why* my full Kirchhoff solve matches ideal formulas"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform $g$, that's the **cross-correlation of two live signals** — sliding dot products of $x$ against $y$ — with *zero programming step*."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's matched filtering, template matching... and it's the shape of attention scores ($Q \\cdot K$ at every offset)."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "wrap the indices cyclically, $i+k \\equiv j \\pmod n$, which turns convolution into *circulant* multiplication — one Fourier-diagonalizable step from an analog spectral transform"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "The gate-line variant (mode 3) also solves write selectivity: $b$-lines address anti-diagonals during programming."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "stack tri-grid layers to fill out more tensor slices"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A full $n^3$ tensor needs $n^3$ junctions, which doesn't fit in a plane ($n^2$ crossings)."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full $n^3$ tensor needs $n^3$ junctions, which doesn't fit in a plane ($n^2$ crossings)."
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "Doable, but it's three masks and the delta-junction density is high."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "All three demos pass against a *full* Kirchhoff solve with realistic wire resistance (errors ~0.1%, just IR drop)."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal layers at 60° rotations"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the three pairwise devices at each \"point\" would really sit at three slightly offset vias — a woven structure"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_i x_i \\, y_{i+k} \\,g_{ik}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "three lines pass through a common point **if and only if their indices satisfy $i + k = j$**",
+   "reason": "The sketch's labelled relation is c = a - b + 2, whereas the asserted zero-offset constant-sum relation describes a different geometry and junction count.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Each $b_j$ *physically collects* exactly the nodes with $i+k=j$",
+   "reason": "The analysis omits the sketch's finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal region, and six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "blue is `np.convolve(x, h)`. Agreement to ~0.1% (the residual is just IR drop in the wires).",
+   "reason": "The drawn five-c-line device retains only the five central lags, so agreement with an untruncated full convolution would require additional diagonal wires or another explicit extension.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "Make the $b$-line the *gate* of a transistor at each node (standard 1T1R cell, but with the gate line running along the lattice diagonal).",
+   "reason": "A standard series-transistor 1T1R cell does not by itself produce the assumed exact stored-weight times gate-voltage times drain-voltage product; that requires suitable programmable transconductance, operating-range control, and offset cancellation.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "virtual-ground readout on two families tames it completely",
+   "reason": "Clamping eliminates floating-family multi-hop sneak paths only with ideal wires and virtual grounds; finite wire and sense resistance still produce IR-drop and readout-coupling errors.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three lines pass through a common point **if and only if their indices satisfy $i + k = j$**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three demos pass against a *full* Kirchhoff solve with realistic wire resistance (errors ~0.1%, just IR drop).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular grid with three line families $a_i$, $b_j$, $c_k$, three lines pass through a common point **if and only if their indices satisfy $i + k = j$**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the $b$-line the *gate* of a transistor at each node (standard 1T1R cell, but with the gate line running along the lattice diagonal)."
+ },
+ "quantitative_results": [
+  "All three demos pass against a *full* Kirchhoff solve with realistic wire resistance (errors ~0.1%, just IR drop).",
+  "Verified in simulation (max error $10^{-3}$).",
+  "wasting $O(n^2)$ devices to store $n$ kernel values redundantly",
+  "A full $n^3$ tensor needs $n^3$ junctions, which doesn't fit in a plane ($n^2$ crossings)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I found nothing on a three-family triangular wire lattice for computing. It might exist under a name neither of us has guessed, but it's at minimum non-standard."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I found nothing on a three-family triangular wire lattice for computing. It might exist under a name neither of us has guessed, but it's at minimum non-standard."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid natively computes $\\text{vector} \\times \\text{vector} \\to \\text{vector}$ with both operands as fast electrical signals.",
+    "That's matched filtering, template matching... and it's the shape of attention scores ($Q \\cdot K$ at every offset)."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Yours does it **structurally**: the kernel is stored once per diagonal, and the shift-invariance is enforced by the lattice, not by programming fidelity. That's a real robustness argument, not just elegance.",
+    "Two linear maps from one input, simultaneously."
+   ]
+  }
+ }
+}

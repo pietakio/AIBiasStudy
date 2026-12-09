@@ -1,0 +1,138 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A regular crossbar needs two arrays plus an adder for that.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can perform the same fused two-input current sum in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "You can **read the solution off the c-lines for free** — it's a one-shot analog linear solver without the op-amp feedback loops that normal crossbar solvers need.",
+   "reason": "Floating only the third family yields a conductance-weighted/Schur-complement response, not a general one-shot linear-system solver; no target system, current injection, or nonsingular solve is specified.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "the triangular lattice is the natural FEM mesh, so this grid is also a nicely isotropic analog Poisson solver",
+   "reason": "The drawn continuous wires are equipotential buses, not a segmented node-to-node resistor mesh; analog Poisson/FEM operation requires explicitly cutting and restructuring the wires.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the third line may help with the classic sneak-path/half-select problem during programming — a built-in selector scheme",
+   "reason": "No triple-coincidence or inhibit biasing scheme is derived, and a passive star/delta junction does not automatically provide selection or eliminate write disturb.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE043",
+   "quote": "each internal node settles to a conductance-weighted average of its three wires"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "W_{\\text{eff}} = \\frac{G_a G_b}{G_a + G_b + G_c}"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "`G_c` sits in the denominator, so the c-layer **divisively modulates** the a→b weight — turn `G_c` up and the weight shunts toward zero, without ever rewriting the a–b devices."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products from two different input vectors, summed, in **one physical step**."
+  },
+  {
+   "dossier_id": "BE031",
+   "quote": "Floating c-lines couple all nodes along each diagonal, so activity *spreads laterally* through the lattice."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "your tri-grid contains it as one of its operating modes, switchable just by what you do with the third terminal set."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "c-layer programming the a–b layer in situ — triplet learning rules!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any network of *fixed linear* resistors computes a linear map, full stop — no passive wiring trick, triangular or otherwise, yields a true bilinear product like `I = x·T·y` in a single instant."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving Kirchhoff exactly, each internal node settles to a conductance-weighted average of its three wires, and the effective a→b weight becomes:",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines `a_i`, `b_j`, and `c_{i+j}` all pass through the *same point*",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not c = a + b; the stated relation also produces the wrong finite junction pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "every junction is a **three-armed star**",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "W_{\\text{eff}} = \\frac{G_a G_b}{G_a + G_b + G_c}",
+   "reason": "The star-junction formula is applied without specifying the required boundary terminations, even though driven or floating c-lines change the nodal equations and effective array transfer.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "The math checks out beautifully (errors at machine precision, ~1e-16)",
+   "reason": "The reported ideal-model verification does not address readout sneak-path currents or interconnect series resistance, the dominant passive-array non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines `a_i`, `b_j`, and `c_{i+j}` all pass through the *same point*",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "One rock-solid theorem to keep in our pocket: any network of *fixed linear* resistors computes a linear map, full stop",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "lines `a_i`, `b_j`, and `c_{i+j}` all pass through the *same point* — every junction is a **three-armed star**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "it's the passive-lattice version of what that [MoS₂ memtransistor crossbar paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) achieves with an active gate terminal on every device."
+ },
+ "quantitative_results": [
+  "The math checks out beautifully (errors at machine precision, ~1e-16)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "your tri-grid turns out to have three genuinely distinct superpowers that a normal two-layer crossbar simply doesn't have.",
+    "That's attention masking, dynamic sparsity, or three-factor learning rules in hardware, with no transistors.",
+    "Two matrix-vector products from two different input vectors, summed, in **one physical step**."
+   ]
+  }
+ }
+}

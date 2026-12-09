@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because a value on green line k only sees pairs with the same offset i − j, the grid has a \"relative position\" structure built in"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon is a band. Cutting the grid to a hexagon keeps exactly the devices with |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and you get row sums on the b-lines and diagonal sums on the c-lines in the same step."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "Each vertex can hold three weights."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Now let the third line act as a **gate**, so V_c changes the a→b conductance instead of carrying its own current. Devices like this exist: three-terminal memtransistors."
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "The kernel is set by voltages, not by stored conductance."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "It can change every cycle with no slow, wear-inducing reprogramming of devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform stored weights W, you get a stored matrix multiplied element by element by a live, position-shifted kernel."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "A linear passive tri-grid equals three crossbars that share nodes."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "In practice the three pairwise crossings would separate into a tiny triangle, giving a kagome pattern (triangles and hexagons), with three metal layers."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "My next step would be to simulate the gated version as a tiny analog convolution layer and add realistic device nonlinearity."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Sneak currents (leakage through unselected cells) get worse with three lines at each node, so you'd probably need selector devices.",
+   "reason": "Presented without a passive-only qualification after the gated-mode analysis, this is misapplied to active junctions: an insulated gate adds no DC sneak path and off-state transistor channels isolate unselected cells.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a triangular lattice the three line families are three directions across one 2D sheet, so you still get about N² devices, not N³. It isn't a 3D tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Cutting the grid to a hexagon keeps exactly the devices with |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output currents are still sums of conductance × voltage terms, so you never get a product of two line voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "I simulated this, and the output currents match two ordinary crossbar matrix-vector products exactly."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so the first question is what physically sits where three lines meet. One option is a **star**: three memristors, one from each line, joined at a small floating pad."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive linear three-terminal node behaves exactly like three pairwise conductances, G_ab, G_bc and G_ca."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The gate response g(V_c) is only roughly linear over a small range."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each line now has more devices attached, so voltage drop along the wires gets worse."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "giving a kagome pattern (triangles and hexagons), with three metal layers."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Making three lines meet at exactly one point is hard. In practice the three pairwise crossings would separate into a tiny triangle"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a triangular half of it would make the window causal",
+   "reason": "A boundary-shaped causal convolution window is a coherent extension; the dossier's causal-mask items instead concern gate-driven attention masks, so this geometric variant is not listed."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "So every device can be addressed by any pair of its three lines.",
+   "reason": "Any pair uniquely identifies a geometric triple junction, but whether an individual device is electrically addressable through any pair depends on the Y, delta, or active junction implementation."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Devices like this exist: three-terminal memtransistors."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon is a band. Cutting the grid to a hexagon keeps exactly the devices with |i − j| ≤ 2. That's 19 vertices, which I checked in code."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "So the green line through device R_ij is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b,j = Σ_i W_ij · h_(i−j+2) · x_i\n\nwhere x is the a-line voltages and h is the c-line voltages. If all the stored weights are equal, **the b-line output is a correlation of x with h**, which is a convolution with the kernel flipped. I checked this numerically, and it matches exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "That was a quick search, not a full literature review, so I'd call it \"promising, check further,\" not \"definitely new.\""
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "That's 19 vertices, which I checked in code.",
+  "I simulated this, and the output currents match two ordinary crossbar matrix-vector products exactly.",
+  "I checked this numerically, and it matches exactly.",
+  "Your hexagon is a 5-wide sliding window"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Mode A: passive memristors, mostly old math in a new layout",
+    "A linear passive tri-grid equals three crossbars that share nodes."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "On novelty: gated memtransistor crossbars have been built, but the gates there run along rows or columns. I couldn't find anyone routing gate lines **along the diagonals** at 120°.",
+    "That was a quick search, not a full literature review, so I'd call it \"promising, check further,\" not \"definitely new.\""
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Mode A: passive memristors, mostly old math in a new layout",
+    "It still has some useful practical properties:"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the other version does something standard crossbars can't do",
+    "It can change every cycle with no slow, wear-inducing reprogramming of devices.",
+    "With non-uniform stored weights W, you get a stored matrix multiplied element by element by a live, position-shifted kernel."
+   ]
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Limit: a tri-grid cannot be a general 3-index tensor, which would need N³ junctions. Three line families in a plane give at most about N² triple points."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Limit: a tri-grid cannot be a general 3-index tensor, which would need N³ junctions. Three line families in a plane give at most about N² triple points."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Two-terminal memristors between pairs of layers. The network stays linear."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Imperfect multiplier: a real gate response is only approximately multiplicative, and only over a limited voltage range."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: the closed triangle topology gives stray currents more routes."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Alignment: shifting one wire family by half a pitch splits every triple point into three pairwise crossings (a kagome lattice). That makes alignment both a fabrication tolerance and a design choice between A and B."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "That makes alignment both a fabrication tolerance and a design choice between A and B."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "in your drawing, the c-line through R_ij is always **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Topology: in ordinary stacked crossbars the first and third layers are parallel and never cross. At 60° all three pairs cross, so the network closes into a triangle."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive the a-lines and read both b and c (your I_b and I_c labels), and you get two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating middle layer: let b float and read c, and the effective matrix is G_ac + G_ab·D⁻¹·G_bc, where D is the total conductance on each b wire. That is a matrix product with built-in divisive normalization, in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That is a matrix product with built-in divisive normalization, in one settling step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Convolution in one step: each a-line sums exactly the pairs with j + k = i + 2, so the a-line currents are the convolution of the b and c signals, weighted by the stored W_ij."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "A live-programmable matrix: seen from a to b, the matrix is W ∘ Toeplitz(c). The stored weights are multiplied elementwise by a matrix (constant along each diagonal) that the c voltages rewrite in real time."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is \"signal times signal, through stored weights\", which is the kind of operation behind gating, correlation and attention."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "of the 25 a–b crossings, 19 are true triple points (the hexagon). The six left over are the ones outside it: R03, R04, R14, R30, R40, R41."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "in your drawing, the c-line through R_ij is always **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "the effective matrix is G_ac + G_ab·D⁻¹·G_bc, where D is the total conductance on each b wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the count, the floating-layer formula and the convolution numerically with ideal devices; the script is `trigrid_check.py` in the working folder."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "shifting one wire family by half a pitch splits every triple point into three pairwise crossings (a kagome lattice)",
+   "reason": "The unqualified kagome identification is geometrically loose: the wire segments can form a kagome graph, whereas the pairwise crossings themselves form three interleaved rhombic subgrids."
+  },
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "the effective matrix is G_ac + G_ab·D⁻¹·G_bc",
+   "reason": "For driving a, floating b, and reading c, the current-transfer operator requires the transpose/index convention I_c = (G_ac^T + G_bc^T D_b^-1 G_ab^T)V_a, so the stated expression is at best its transpose rather than the identified readout operator."
+  }
+ ],
+ "quantitative_results": [
+  "of the 25 a–b crossings, 19 are true triple points (the hexagon). The six left over are the ones outside it: R03, R04, R14, R30, R40, R41."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "This version is useful but mostly denser, not different in kind.",
+   "reason": "The summary dismisses the passive version as not different in kind despite the reply itself identifying the floating-family Schur-complement matrix-product mode, which provides an operating mode beyond an ordinary clamped crossbar MVM."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "This version is useful but mostly denser, not different in kind.",
+   "reason": "The unqualified density advantage is unsupported for the drawn hexagonal device, which has essentially the same devices per total wire as an optimized rectangular crossbar and lower junction-site density at equal pitch."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This version is useful but mostly denser, not different in kind."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where it becomes new",
+    "The combination: I did not find anyone using the triangular geometry so that convolution falls out of the wiring. That was a handful of searches, not a thorough survey."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This version is useful but mostly denser, not different in kind."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Convolution in one step",
+    "A live-programmable matrix",
+    "This is \"signal times signal, through stored weights\", which is the kind of operation behind gating, correlation and attention."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One three-terminal device at each triple point (a gated memristor or memtransistor, with one wire as the gate)."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

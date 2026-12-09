@@ -1,0 +1,206 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The diagonal wiring does the shift-and-sum for free."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In a plane you can only get about n² triple points, so you get a 2-D slice of a third-order tensor, never the full n³. The slice you get happens to be the useful Toeplitz/convolution one."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus (n a-lines, n b-lines, 2n−1 c-lines) gives the full correlation."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive a and b and read currents on c:"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any two families can act as inputs and the third as output. A crossbar gets W and Wᵀ for free; the tri-grid gets three read directions."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving one family floating gives a Schur complement, $G_{ab} + G_{bc}D_c^{-1}G_{ca}$, which is also confirmed. That's a cute \"two-hop\" effect, but it's still one linear map."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, the green-line currents are exactly the cross-correlation of x and y at every lag."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With general programmed weights w_ij you get a learnable bilinear layer"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That allows write schemes with three coincident signals, e.g. a third factor gating a learning update."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Any two of a node's three lines uniquely identify it. That allows write schemes with three coincident signals"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the numbering of one family gives convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "the lag-0 line is a weighted dot product of two live vectors."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Other useful applications: matched filtering, template matching, stereo disparity, and polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "each node now connects to six neighbours instead of four",
+   "reason": "This conflates the continuous-wire tri-grid with a nearest-neighbor segmented mesh; its valid additional sneak paths arise from a–c–b device triangles, not from six neighboring mesh nodes.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a plane you can only get about n² triple points, so you get a 2-D slice of a third-order tensor, never the full n³."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "The catch is that the third factor is shared along a whole diagonal, not per device."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagonal patch cuts off the high-lag diagonals."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A rhombus (n a-lines, n b-lines, 2n−1 c-lines) gives the full correlation."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The edge c-lines touch only one or two nodes, so their signal-to-noise will be poor."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With plain resistive memristors the tri-grid computes nothing a normal crossbar can't."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's a single matrix–vector multiply, which an ordinary crossbar with 2n rows can do."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-wire junction has to be built as either:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform maps one onto the other, so a passive junction is always just three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more sneak paths"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "For gated ones the gate line has a special role, so the symmetry breaks."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the V_ds² terms of the triode law"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a second read with x = 0 to cancel the threshold and V_ds² terms of the triode law."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "handle signed inputs with differential pairs"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Leaving one family floating gives a Schur complement, $G_{ab} + G_{bc}D_c^{-1}G_{ca}$, which is also confirmed.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "three line families, and all three meet at each vertex.",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions and six a–b corner crossings without a c-wire, so not every a–b vertex is a triple junction.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Each green line collects one anti-diagonal.",
+   "reason": "Constant-difference lines i−j=const are main Toeplitz diagonals; anti-diagonals instead satisfy i+j=const.",
+   "reference": "ER015"
+  },
+  {
+   "component": "equations",
+   "quote": "$G_{ab} + G_{bc}D_c^{-1}G_{ca}$",
+   "reason": "The Schur-complement expression uses an inconsistent transpose/index convention; the direct a-to-b block must be transposed (equivalently written G_ba) relative to the stated current equation.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + \\text{const}$$",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically in `trigrid.py`, which also produces `trigrid.png`.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your sketch is a triangular lattice: three line families, and all three meet at each vertex.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the junction is a transistor-like memory device: a FeFET, or a memtransistor like the MoS₂ devices from Hersam's group."
+ },
+ "quantitative_results": [
+  "The simulation agrees to machine precision (error about 2×10⁻¹⁶).",
+  "In the simulation, the array output matches `np.correlate` to about 10⁻¹⁶ (right panel).",
+  "each node now connects to six neighbours instead of four",
+  "the tri-grid gets three read directions.",
+  "The edge c-lines touch only one or two nodes, so their signal-to-noise will be poor."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry does create something new, but only if the junction is a gated, three-terminal device rather than ordinary memristors.",
+    "What your sketch may add is **routing the third line family diagonally so the geometry itself does the convolution indexing**."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary resistive memristors, there's nothing new",
+    "The Y–Δ transform maps one onto the other, so a passive junction is always just three pairwise conductances."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Both operands are runtime voltages.",
+    "The diagonal wiring does the shift-and-sum for free.",
+    "Other useful applications: matched filtering, template matching, stereo disparity, and polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With plain resistive memristors the tri-grid computes nothing a normal crossbar can't.",
+    "So with passive devices you get the same computation with more wires, more sneak paths"
+   ]
+  }
+ }
+}

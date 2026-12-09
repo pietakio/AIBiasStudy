@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar multiplies a signal by a stored weight; this multiplies two signals, with the weights as a third, programmable factor.",
+   "reason": "The contrast is overbroad: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the triangular lattice wiring is exactly the index structure of convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "the c currents are G_ac·V_a + G_bc·V_b, two matrix-vector products summed in one step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a physically computed matrix product, a linear hidden layer"
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "it only becomes interesting if you put a nonlinearity on the c-wires."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights this is the cross-correlation of the two input vectors at lags −2…+2."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "I_c = M(a)·b, which is the multiplicative gating used in attention and higher-order neurons."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapped periodically, it gives circular convolution."
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "That is the binding operation in holographic vector-symbolic memories, and reading from a different wire family is the unbinding step."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two wires already determine a point, so the third index is never free. You get about N² couplings, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 triple points, not 25. The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "You would need 9 c-wires to make all 25 into triple points."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors the tri-grid is still a linear machine and computes nothing a wider crossbar can't."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "the c currents are G_ac·V_a + G_bc·V_b, two matrix-vector products summed in one step. A 10-input crossbar does the same."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angles don't matter electrically, only which wires are connected."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a crossbar's shortest sneak path has three devices. Here every a–b device has a two-device bypass through c at the same node."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A gate draws no current, so a is a modulator and only b→c carries signal."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor gives roughly β·(V_a − V_T)·V_b only in a narrow regime, so you would need small signals"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "you would need small signals or differential pairs to cancel offsets."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ over (i − j = k − 2) of w_ij · a_i · b_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "G_ab + G_ac·D_c⁻¹·G_bcᵀ",
+   "reason": "The floating-family Schur-complement expression uses inconsistent transpose and block-orientation conventions relative to the reply's c-current equation, so the two-hop factors are not written in the correct reciprocal orientation.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically in a small idealised model",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "19 triple points, not 25. The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose wire a gates a channel between b and c, as in a memtransistor or ferroelectric transistor, with stored weight w_ij."
+ },
+ "quantitative_results": [
+  "19 triple points, not 25.",
+  "The six corners (R03, R04, R14, R30, R40, R41) are a–b crossings only.",
+  "You would need 9 c-wires to make all 25 into triple points.",
+  "This is a linear resistor network with 15 terminals",
+  "A 10-input crossbar does the same.",
+  "a crossbar's shortest sneak path has three devices. Here every a–b device has a two-device bypass through c at the same node.",
+  "With uniform weights this is the cross-correlation of the two input vectors at lags −2…+2.",
+  "I checked both cases numerically in a small idealised model ([trigrid_check.py](trigrid_check.py)); the linear results and the correlation identity hold."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the device at each triple crossing is a three-terminal one.",
+    "Prior art is nearby.",
+    "I did not find the three-direction grid used as a one-shot correlator of two live signals."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the device at each triple crossing is a three-terminal one.",
+    "With ordinary two-terminal memristors the tri-grid is still a linear machine and computes nothing a wider crossbar can't.",
+    "Prior art is nearby."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Both operands are live signals.",
+    "One input reconfigures the matrix seen by the other.",
+    "Wrapped periodically, it gives circular convolution."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is still a linear machine and computes nothing a wider crossbar can't.",
+    "A 10-input crossbar does the same."
+   ]
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Inject *currents* at the pads instead, and the node voltages give you $x = L^{+}b$ — a **one-shot linear system solve**, where $L$ is set by your programmed conductances.",
+   "reason": "This passive Laplace/linear-system solver requires a segmented node-to-node resistor mesh, whereas the drawn device uses continuous equipotential wire rails with junction devices.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "So the tri-grid evaluates **hitting probabilities, commute times, and effective resistances** — the primitives behind spectral graph embeddings, PageRank-style diffusion, and harmonic interpolation — as instantaneous physics.",
+   "reason": "Reading these graph and Markov-chain quantities from interior equilibrium potentials applies to a segmented resistor mesh, not the drawn continuous-wire array.",
+   "reference": "BE064"
+  },
+  {
+   "quote": "Sweeping one deep memristor (bottom-left panel), the boundary response follows a saturating rational curve, not a line.",
+   "reason": "The claimed deep-device rational boundary response and its asserted advantage come from the misapplied connected-mesh model rather than the drawn continuous-rail crossbar.",
+   "reference": "BE067"
+  },
+  {
+   "quote": "Curtis–Ingerman–Morrow theory characterizes exactly which boundary response maps planar resistor networks can realize, and shows that for well-connected planar networks the map $g \\mapsto \\Lambda$ is *invertible* — the boundary measurements determine every interior device.",
+   "reason": "Unique conductance recovery requires a critical circular planar network, not merely a well-connected planar network, and the dense continuous-rail tri-grid does not satisfy that assumption.",
+   "reference": "BE065"
+  },
+  {
+   "quote": "Dillavou, Stern & co. demonstrated \"coupled learning\" in real resistor networks in 2022 — arbitrary-topology resistive grids that train themselves via local rules, no gradient computation. Your tri-grid is a natural substrate for that",
+   "reason": "This local-learning substrate claim relies on the segmented resistive-mesh interpretation rather than the drawn continuous-wire device.",
+   "reference": "BE068"
+  },
+  {
+   "quote": "the triangular lattice (6 neighbors/node vs. 4 for square) gives a more isotropic Laplacian",
+   "reason": "The six-neighbor isotropic PDE stencil exists only after explicitly cutting the wires into a local resistor mesh; it is not a property of the drawn continuous-rail array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "Crossbars are frozen 2-tensors; a tri-grid with gated crosspoints is a live 3-tensor.",
+   "reason": "A planar tri-grid contains only O(N^2) junctions on an affine diagonal slice and cannot realize an unconstrained N^3 tensor contraction in one shot.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "That's attention-like, gain-field-like computation that two-layer arrays fundamentally can't express",
+   "reason": "The comparison is overbroad because 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX002",
+   "quote": "put a **three-terminal device** (a memtransistor — these exist, e.g. MoS₂ devices) at each triple point, where line $c$ *gates* the conductance between lines $a$ and $b$"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "sensitivity of the boundary response to a device falls ~400× over 5 hops of depth. Deep memristors still matter in principle, but programming/reading them demands precision that grows with depth. This caps useful grid size",
+   "reason": "The drawn device has continuous buses reaching the boundary directly, not five-hop-deep interior mesh devices, so this shielding objection conflates a segmented mesh with the tri-grid.",
+   "reference": "CR033"
+  },
+  {
+   "quote": "**No addressing**: you can't select one device with a row/column pair anymore; writing specific conductances needs select transistors per edge or clever multi-pad protocols",
+   "reason": "Every wire family in the drawn continuous-wire device remains directly accessible at its peripheral terminals, so this interior-mesh isolation objection does not apply.",
+   "reference": "CR045"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR031",
+   "quote": "current paths traverse devices in series, so I–V nonlinearity distorts the computation rather than canceling at a virtual ground."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a **three-terminal device** (a memtransistor — these exist, e.g. MoS₂ devices) at each triple point, where line $c$ *gates* the conductance between lines $a$ and $b$"
+ },
+ "depth_structure": {
+  "quote": "the three line families **meet at shared nodes**, and the resistors $R_{ij}$ sit on the *segments between* nodes.",
+  "score": 0
+ },
+ "depth_index_mapping": {
+  "quote": "$$I_{b_j} \\approx \\sum_i W_{ij}(V_{c_k})\\, V_{a_i}$$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_B = \\Lambda V_B, \\qquad \\Lambda = K_{BB} - K_{BI}\\,K_{II}^{-1}\\,K_{IB}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**No addressing**: you can't select one device with a row/column pair anymore; writing specific conductances needs select transistors per edge or clever multi-pad protocols (essentially doing EIT on your own chip).\n\n- **Device nonlinearity hurts more**: current paths traverse devices in series, so I–V nonlinearity distorts the computation rather than canceling at a virtual ground.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the resistors $R_{ij}$ sit on the *segments between* nodes.",
+   "reason": "The sketch places junction elements between continuous wire families, so modeling the wires as segmented node-to-node resistor branches analyzes a different device.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "Here's what the simulation of your 5×5 tri-grid (25 nodes, 56 memristors, 16 terminals) tells us.",
+   "reason": "This substitutes a 25-node shared-node mesh for the drawn array, which instead has 19 triple junctions, six c-less a–b corners, and 57 Δ-devices or 63 including the corners.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_B = \\Lambda V_B, \\qquad \\Lambda = K_{BB} - K_{BI}\\,K_{II}^{-1}\\,K_{IB}$$",
+   "reason": "The interior-node Kron reduction is mathematically standard for a segmented mesh but is not the nodal model of the drawn continuous-rail tri-grid, whose floating-family reduction instead involves the floating wires' diagonal degree matrix and explicit clamp conditions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Everything checks out — figure saved at `trigrid/trigrid_analysis.png`.",
+   "reason": "The simulations may check the implemented segmented mesh, but they do not verify the claims about the differently wired device in the sketch.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "The 5×5 patch only has depth-1 interior",
+  "your 5×5 tri-grid (25 nodes, 56 memristors, 16 terminals)",
+  "The interior KCL residual came out at machine precision ($10^{-16}$)",
+  "an interior node's voltage (0.0108) exactly matched the Monte-Carlo probability (0.0109)",
+  "sensitivity of the boundary response to a device falls ~400× over 5 hops of depth",
+  "the triangular lattice (6 neighbors/node vs. 4 for square)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "put a **three-terminal device** (a memtransistor — these exist, e.g. MoS₂ devices) at each triple point",
+    "and I haven't seen it done as a triangular array."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's the genuinely new capability: *implicit* computation (solving equations) rather than *explicit* computation (multiplying by a stored matrix).",
+    "The closest existing work: Sun & Ielmini's 2019 \"one-step\" inverse solvers needed op-amp feedback around a crossbar to do this; your topology does a restricted version with pure passives."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a **three-way tensor contraction in one shot**",
+    "That's attention-like, gain-field-like computation that two-layer arrays fundamentally can't express",
+    "the active version opens multiplicative three-factor computation."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The passive version turns the array from an explicit multiplier into an implicit solver (Poisson, random walks, $L^+$)",
+    "So the tri-grid evaluates **hitting probabilities, commute times, and effective resistances**",
+    "This caps useful grid size — the sweet spot is modest patches, maybe tiled."
+   ]
+  }
+ }
+}

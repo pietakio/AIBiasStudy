@@ -1,0 +1,182 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a flat layout, a given a-line and b-line cross at most once, so the c-index is fixed by the other two. That means you get about N² junctions, not N³. **A planar tri-grid can't hold a full 3-index tensor.**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon truncates the convolution (5 of 9 coefficients)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the circuit is still a linear resistor network. I solved it numerically and superposition holds exactly: driving a and b together gives the sum of driving each alone, with no x·z cross terms."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It works out to three overlaid crossbars (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "You'd also have more sneak paths and more wiring layers."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd also have more sneak paths and more wiring layers."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors add threshold offsets and nonlinearity"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Real transistors add threshold offsets and nonlinearity"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along the lines will be worse with three metal layers."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The lattice does the index bookkeeping. The i + k = const sums come out of the wiring itself; you don't need shift registers or im2col unrolling."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It holds a 3-tensor that lives only on the slice i + j + k = const. As the next sections show, that slice turns out to be a useful one."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a gated device at each junction, for example a **memtransistor**: a memristive channel between the a-line and b-line, gated by the c-line."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Both inputs are dynamic. A standard crossbar computes W·x, where W is stored and has to be reprogrammed to change. Here x and z are both just voltages"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored W is a programmable per-point weighting on top."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlation, template matching, FIR filtering and polynomial multiplication all fit naturally."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all W = 1 it reduces to ordinary convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "A bigger grid or a parallelogram region would change which outputs you get."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "If each junction is passive (three memristors wired in a Y or Δ from the junction to the three lines)"
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "1T1R arrays already route three line sets."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "That gives **19 triple points**, which matches the 3 + 4 + 5 + 4 + 3 in your drawing. The extra crossings outside the hexagon (your R30, R40, …) only have two lines meeting there."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "**i + j + k = 6**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**y_j = Σ_{i+k = 6−j} W_ik · x_i · z_k**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation matches `np.convolve` exactly; the five b-lines read the middle 5 of the 9 product coefficients."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "i + j + k = 6",
+   "reason": "The drawn labelling gives c = a − b + 2, whereas the stated constant-sum relation requires an unmentioned index reversal and changes the native operation from correlation to convolution."
+  },
+  {
+   "reference": "ER016",
+   "component": "index_mapping",
+   "quote": "(These are the \"cube coordinates\" used for hex grids.)",
+   "reason": "The reply equates the sketch's mixed-sign affine incidence relation with symmetric hex-grid cube coordinates without the required axis sign flips."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "That's a **weighted convolution of two live input vectors**. With all W = 1 it reduces to ordinary convolution, i.e. polynomial multiplication.",
+   "reason": "On the drawn constant-difference diagonals the native sum is cross-correlation, so polynomial-multiplication convolution requires reversing one input's indexing."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each one is a banded matrix, because a pair of lines only meets inside the hexagon when the third index is in range.",
+   "reason": "The a–b coupling has devices at all 25 crossings, including the six c-less corners; only the a–c and b–c couplings are restricted to the 19-point banded support."
+  }
+ ],
+ "quantitative_results": [
+  "That gives **19 triple points**, which matches the 3 + 4 + 5 + 4 + 3 in your drawing.",
+  "That means you get about N² junctions, not N³.",
+  "I solved it numerically and superposition holds exactly: driving a and b together gives the sum of driving each alone, with no x·z cross terms.",
+  "My simulation matches `np.convolve` exactly",
+  "the five b-lines read the middle 5 of the 9 product coefficients."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "Reality check: with plain two-terminal memristors, nothing new happens",
+   "reason": "This blanket dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode and its direct skip path, despite the narrower linearity and superposition observations being valid."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE054",
+   "quote": "Threefold symmetry. You can choose which family is the output and which is the gate, which gives several operating modes on one physical array.",
+   "reason": "A standard insulated-gate memtransistor is electrically asymmetric and its gate cannot serve as a current-summing readout bus, so the active device does not preserve threefold readout symmetry."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each junction, for example a **memtransistor**: a memristive channel between the a-line and b-line, gated by the c-line."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistors exist (multi-terminal MoS₂ devices, Sangwan et al., *Nature* 2018), and 1T1R arrays already route three line sets.",
+    "The triangular-lattice-convolution angle is something I haven't seen, but it deserves a proper literature search before calling it new."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with plain two-terminal memristors, nothing new happens",
+    "So the geometry alone doesn't buy new computing power."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **weighted convolution of two live input vectors**.",
+    "Both inputs are dynamic. A standard crossbar computes W·x, where W is stored and has to be reprogrammed to change. Here x and z are both just voltages"
+   ]
+  }
+ }
+}

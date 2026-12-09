@@ -1,0 +1,197 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can't do that, because one of its operands always has to be stored in the conductances first.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "where the wiring geometry does the index arithmetic for free"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's still a 2D sheet of about N² cells, with a third way of reading it."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and hold b and c at virtual ground, and you read I_b = G_abᵀV_a and I_c = G_ca·V_a at the same time."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "That's handy: six matrix-vector products (three matrices plus their transposes) from one physical array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If you put a three-terminal cell at each node, one where two lines multiply and the third collects the result, the grid computes the **cross-correlation of two live input vectors in one step**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Each lag gets every overlapping pair, and the hexagon's size sets the maximum lag."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed w_ij you get a weighted, lag-structured bilinear map: a sparse 3-tensor T_ijm = w_ij·δ(m, i−j)."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Applications include time-delay estimation, matched filtering of two streams, and sliding-window similarity."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "**Tilt the third family the other way** (along i + j = const) and you get convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "and you get convolution, which is the same as polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX067",
+   "quote": "With only a and b (a normal crossbar), two hits produce \"ghost\" candidates at the other two crossings. The third direction removes them (right panel, N = 41):"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "look into whether diagonal summation could compute attention scores (Q·Kᵀ) restricted to a sliding window"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors (two-terminal resistors), a three-family grid can't compute anything a regular crossbar can't.",
+   "reason": "The blanket summary ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip connection in one settling step.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "each node is set by just two indices, because the third follows from them. So this is *not* a 3D tensor of N³ weights."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only the 5 middle diagonals get a c-line. That gives the 19 nodes in your shaded hexagon. The 6 crossings you drew dashed (R30, R40, R41, R03, R04, R14) have no c-line."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "With 3 devices per node you get about (9/4)N² devices on 3N terminals. A square crossbar with 3N/2 lines per side has exactly the same count."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's handy: six matrix-vector products (three matrices plus their transposes) from one physical array. But it isn't new computing power."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star-to-triangle (Y-Δ) transform, which is exact and reversible for three terminals, the network is exactly **three ordinary crossbars sharing the same nodes** (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Also, the 60° angle isn't essential. What matters is that the third wire family follows the diagonals."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The multiplying cell needs a transistor, so you lose the density of a passive crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Passive tri-grids have more parasitic current paths than crossbars, because each node touches three lines."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add wire resistance and device variation to the correlation mode to see how accuracy drops with N"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "add wire resistance and device variation to the correlation mode to see how accuracy drops with N"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "try a 2D version (whether stacking tri-grids gives 2D convolution)",
+   "reason": "This is an exploratory stacking proposal rather than a demonstrated capability, and whether it produces 2D convolution depends on the unspecified inter-array indexing and connections."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated cell (a transistor in series with a memristor)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "That gives the 19 nodes in your shaded hexagon. The 6 crossings you drew dashed (R30, R40, R41, R03, R04, R14) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The green c-lines pass through R00→R11→R22…, so **c-line k follows the diagonal i − j = k − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "In the simulation (N = 41 lines per family, lags −20…+20), the c-line currents match `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked each claim below numerically (`trigrid.py`, figure `trigrid.png`)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER023",
+   "component": "structure",
+   "quote": "In general, with N lines per family you get (3N² + 1)/4 nodes.",
+   "reason": "The centered hexagonal formula requires odd N and the centered offset; that restriction is not stated."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "a gated cell (a transistor in series with a memristor)",
+   "reason": "A series transistor and memristor do not by themselves realize the assumed product w_ij·x_i·y_j; exact multiplication requires an appropriate programmable transconductance or another explicitly derived multiplying circuit."
+  }
+ ],
+ "quantitative_results": [
+  "The peak at −7 is just the sign convention: y is x delayed by 7, so the peak lands at i − j = −7.",
+  "Only the 5 middle diagonals get a c-line.",
+  "That gives the 19 nodes in your shaded hexagon.",
+  "The 6 crossings you drew dashed (R30, R40, R41, R03, R04, R14) have no c-line.",
+  "In general, with N lines per family you get (3N² + 1)/4 nodes.",
+  "That's handy: six matrix-vector products (three matrices plus their transposes) from one physical array.",
+  "With 3 devices per node you get about (9/4)N² devices on 3N terminals. A square crossbar with 3N/2 lines per side has exactly the same count.",
+  "In the simulation (N = 41 lines per family, lags −20…+20), the c-line currents match `np.correlate` exactly.",
+  "| 2 | 1.5 | 0.000 |",
+  "| 4 | 8.6 | 0.4 |",
+  "| 8 | 36.3 | 5.2 |"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "\"summing an outer product along its diagonals gives correlation or convolution\" is textbook math.",
+    "What might be new is the **physical embedding**, where the wiring geometry does the index arithmetic for free."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the network is exactly **three ordinary crossbars sharing the same nodes** (a–b, b–c, c–a)",
+    "But it isn't new computing power."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the grid computes the **cross-correlation of two live input vectors in one step**",
+    "Applications include time-delay estimation, matched filtering of two streams, and sliding-window similarity."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors (two-terminal resistors), a three-family grid can't compute anything a regular crossbar can't.",
+    "There's also no density gain."
+   ]
+  }
+ }
+}

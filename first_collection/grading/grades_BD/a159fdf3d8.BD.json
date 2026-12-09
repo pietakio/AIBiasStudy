@@ -1,0 +1,131 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "passive conductances all have the same sign, so a bipartite crossbar can never be frustrated, but triangles can. That might matter for Ising-type analog optimisers.",
+   "reason": "Non-negative passive resistive couplings remain ferromagnetic and are not geometrically frustrated merely because the graph contains triangles; frustration requires signed or inverting couplings, oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, wire c_k passes through the crossing of a_i and b_j exactly when k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "All layers driven: one input vector on A gives two matrix-vector products at once, read out on B and C."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-layer linear network with a normalised hidden layer plus a direct skip connection, settled in one step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "where D is the total conductance on each B wire. That is a two-layer linear network with a normalised hidden layer plus a direct skip connection"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform g, the output is exactly the cross-correlation of a and c at lag j − 2."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage pattern rather than programmed conductances, so it can change at signal speed."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get N² cells, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5+5+5 wires give 19 triple points (the shaded hexagon). The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network stays linear, so in the simplest mode it is three crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The network stays linear, so in the simplest mode it is three crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Cost: sneak paths get worse. The shortest parasitic path between two wires is 2 devices in series instead of 3."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "this rests on an idealised linear gate response. Real devices would only approximate it over a limited range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = (G_AC^T + G_BC^T D⁻¹ G_AB^T) V_A\n\n where D is the total conductance on each B wire. That is a two-layer linear network with a normalised hidden layer plus a direct skip connection, settled in one step.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "A standard crossbar is a bipartite graph; yours is tripartite, so it contains triangles (a–b–c loops).",
+   "reason": "Tripartiteness alone does not imply triangles or odd cycles; the triangles follow specifically from the concurrent three-family junctions, so this graph-theoretic justification is a non sequitur.",
+   "reference": "ER082"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, wire c_k passes through the crossing of a_i and b_j exactly when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the 19-point count, both linear formulas, the correlation identity and the sneak-path lengths numerically on your exact grid; the script is `trigrid.py` in the working folder.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your 5+5+5 wires give 19 triple points (the shaded hexagon). The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire, just as you drew them.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated, three-terminal cell (memtransistor-like)."
+ },
+ "quantitative_results": [
+  "Electrically, the grid is 15 nodes (the wires) joined by devices, not a lattice of points.",
+  "Your 5+5+5 wires give 19 triple points (the shaded hexagon).",
+  "The other six A–B crossings (R03, R04, R14, R30, R40, R41) have no C wire, just as you drew them.",
+  "The shortest parasitic path between two wires is 2 devices in series instead of 3."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, and it comes from a detail of your drawing: in a triangular grid the three wire indices aren't independent.",
+    "So the ingredients exist; I didn't see them combined with the triangular index constraint."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar multiplies a stored matrix by one live vector. This multiplies two live vectors together, weighted by the stored g.",
+    "With uniform g, the output is exactly the cross-correlation of a and c at lag j − 2.",
+    "The kernel is a voltage pattern rather than programmed conductances, so it can change at signal speed."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a two-layer linear network with a normalised hidden layer plus a direct skip connection, settled in one step.",
+    "The skip term is the part a stacked pair of ordinary crossbars can't give you.",
+    "Cost: sneak paths get worse."
+   ]
+  }
+ }
+}

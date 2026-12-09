@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a true trilinear form y_k = Σ T_ijk x_i h_j (a programmable **tensor contraction**, which would be a big deal — one-shot bilinear attention, Tucker/CP layers)",
+   "reason": "Even with ideal gated junctions, the planar array stores only an O(N^2) diagonal tensor slice and produces O(N) lag sums, not an unconstrained programmable T_ijk or general Tucker/CP contraction.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "One-shot elliptic PDE solving. Clamp boundary potentials; the mesh relaxes to the discrete harmonic interior solution in an RC time constant, with no iteration.",
+   "reason": "This relaxation PDE solver requires node-to-node segmented resistors, whereas the drawn device has continuous equipotential wire rails.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "The Schur complement over interior nodes is *exactly* the marginalization operation for a Gaussian Markov random field on the lattice.",
+   "reason": "This interior-node GMRF construction concerns a segmented resistor mesh, not the drawn continuous-wire tri-grid or its floating-wire-family Schur-complement mode.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "for critical well-connected graphs, the interior conductances are *uniquely recoverable* from Λ. Practically: you can calibrate/read out every memristor in the mesh purely from terminal measurements",
+   "reason": "Unique Curtis–Ingerman–Morrow recovery requires a critical circular planar network, which this dense patch is not, and the argument also concerns a segmented mesh rather than the drawn continuous-wire array.",
+   "reference": "BE065"
+  },
+  {
+   "quote": "the discrete Laplacian annihilates **all harmonic polynomials through degree 5**; the first anisotropy error enters at 6th order. A square grid is exact only through degree 3.",
+   "reason": "The sixth-order isotropic stencil result is a segmented triangular resistor-mesh property, not a capability of the drawn continuous-rail tri-grid.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "This is the regime of the \"coupled learning\" resistor-network experiments (Stern/Murugan; Dillavou, Liu & Durian's processor-free learning circuits) — and 6-connectivity gives you 50% more trainable edges per node than their square arrays.",
+   "reason": "The local coupled-learning construction and six-versus-four edge-count advantage apply to a segmented resistor mesh, not the drawn continuous-wire crossbar device.",
+   "reference": "BE068"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_ca·V_a + G_cb·V_b"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the three-fold symmetry lets you *rotate roles* (any pair of line families as inputs, the third as output) without rewiring"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "a gated memristor / memtransistor whose a–b conductance is modulated by the c-line"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A block-partitioned ordinary crossbar can emulate everything case (a) does.",
+   "reason": "The sweeping emulation claim ignores the passive cyclic floating-family Schur-complement mode with a direct skip path, even though equivalence is fair for the clamped MVM mode.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "realizable Λ's form a restricted cone (no positive off-diagonals, etc.), so it will never replace a crossbar for arbitrary MVM",
+   "reason": "This conflates a segmented mesh's Laplacian boundary response with the drawn tri-grid, whose clamped a–b conductance block is an arbitrary unrestricted matrix.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "in a mesh you can't select a single memristor with two lines; programming needs either selector devices or the coupled-learning route where physics does the programming",
+   "reason": "This is an interior-mesh addressing objection; in the drawn device every continuous wire is directly accessible at the periphery.",
+   "reference": "CR045"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive network obeys superposition, so no wiring topology — tri-grid, hex-grid, anything — can produce products of two inputs. The terminal map is always linear in the drive."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "A block-partitioned ordinary crossbar can emulate everything case (a) does."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "a gated memristor / memtransistor whose a–b conductance is modulated by the c-line"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Λ = K_bb − K_bi K_ii⁻¹ K_ib, I_boundary = Λ·V_boundary",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "this is what your R_ij labels on the segments suggest",
+   "reason": "The sketch places junction devices at wire crossings with continuous buses; it does not label segment resistors or license replacing the array with a segmented mesh.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "With all output lines held at virtual ground (standard TIA readout), the b–c devices carry no current",
+   "reason": "In the stated two-input/read-c mode the b–c devices connect driven b-lines to the grounded c-output and carry the G_cb·V_b current, so the zero-current assertion contradicts the accompanying equation.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "a passive network obeys superposition",
+   "reason": "Superposition follows only for linearized ohmic junctions; passive nonlinear memristors need not obey it, so the unqualified claim is an unstated small-signal idealization.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Three interleaved crossbars with conductance matrices G_ab, G_ac, G_bc.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Verified numerically on your lattice (10×10 patch, random conductances): Λ is exactly symmetric (reciprocity), rows sum to zero (KCL), off-diagonal entries ≤ 0, and it's PSD with one zero mode — machine-precision on all counts.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Then the wires genuinely merge at nodes and you have a **resistive mesh on a triangular lattice**. I'll take (b) as your intent",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated memristor / memtransistor whose a–b conductance is modulated by the c-line"
+ },
+ "quantitative_results": [
+  "Λ is exactly symmetric (reciprocity), rows sum to zero (KCL), off-diagonal entries ≤ 0, and it's PSD with one zero mode — machine-precision on all counts.",
+  "the relaxed mesh reproduced the continuum solution to ~10⁻¹⁶",
+  "the discrete Laplacian annihilates **all harmonic polynomials through degree 5**; the first anisotropy error enters at 6th order. A square grid is exact only through degree 3.",
+  "you have 261 edge knobs feeding a constrained 36×36 response matrix",
+  "6-connectivity gives you 50% more trainable edges per node than their square arrays",
+  "loss drops ~1800×",
+  "generalizes to unseen inputs with 0.4% median error"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the three-terminal-device-per-face tensor-contraction array — highest novelty, hardest",
+    "That, in my view, is the most exciting *device-level* version of your idea"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The tri-crossbar case: useful, but not fundamentally new",
+    "the fused dual-MVM tri-crossbar — incremental but practical"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "which would be a big deal — one-shot bilinear attention, Tucker/CP layers"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One-shot elliptic PDE solving.",
+    "Analog marginalization.",
+    "An inverse-problem testbed.",
+    "the tri-grid as a trainable/learnable analog solver exploiting the 6th-order-isotropic Laplacian — nearest-term and publishable on its own",
+    "I'd argue the solver is the more interesting machine"
+   ]
+  }
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The practical gains here are density and wiring, not function: 3N² device sites on 3N wires, against 2.25N² for a two-layer array with the same wire count.",
+   "reason": "The drawn hexagonal array has 57 delta devices, or 63 including the corner a–b devices, with asymptotic scaling of 2.25N² rather than 3N²; 3N² independent pairwise devices require the half-pitch kagome modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Shearing your drawing turns it into an ordinary a–b crossbar with the c wires running along its diagonals"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Uniform weights: this is the cross-correlation of the two input vectors at lags −2 to +2. Numbering the b wires in reverse gives the convolution; both match NumPy's \"same\" mode exactly."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus with 2N − 1 c wires would give the full result."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a; b and c at virtual ground (your I_b, I_c) | I_b = G_abᵀV_a and I_c = G_acᵀV_a simultaneously"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a; float b; read c | I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "The floating-layer mode becomes a physical hidden layer with a skip connection only if the b wires are given a nonlinearity."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each triple point is a gated device, so that the a-to-c current is proportional to w_ij·V_a,i·V_b,j, then each c wire sums one diagonal"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "Programmable weights: the array computes a position-dependent bilinear form."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Numbering the b wires in reverse gives the convolution"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting one family by half a cell (a kagome layout) gives clean pairwise crossings but removes the index constraint, and with it the convolution property."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Index constraint: any two wires determine the third, so the three indices are not independent."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Hexagon versus rhombus: your hexagon truncates the output to the central N lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A rhombus with 2N − 1 c wires would give the full result."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors it computes nothing a larger rectangular crossbar cannot"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Drive a; b and c at virtual ground (your I_b, I_c) | I_b = G_abᵀV_a and I_c = G_acᵀV_a simultaneously | An N × 2N crossbar"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear three-terminal junction, star or delta, is equivalent to three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: the graph contains triangles, so the shortest sneak path has two devices instead of three. Single-device reads are harder to isolate."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication: at a coincident triple point, an a–c device must pass the b wire."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offsetting one family by half a cell (a kagome layout) gives clean pairwise crossings but removes the index constraint, and with it the convolution property."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a ... I_c[k] = Σ_{i−j=k−2} w_ij a_i b_j ... both match NumPy's \"same\" mode exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "In your labelling, the c line through R_ij is k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically for your N = 5 layout; the prior-art search was brief. ... Sneak paths: the graph contains triangles, so the shortest sneak path has two devices instead of three. ... A proper patent and literature search is still needed before any novelty claim.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Counts: the hexagon has 19 triple points, and each pair of families has 6 further crossings with no third wire (your R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each triple point is a gated device, so that the a-to-c current is proportional to w_ij·V_a,i·V_b,j"
+ },
+ "quantitative_results": [
+  "the hexagon has 19 triple points",
+  "each pair of families has 6 further crossings with no third wire",
+  "3N² device sites on 3N wires, against 2.25N² for a two-layer array with the same wire count",
+  "this is the cross-correlation of the two input vectors at lags −2 to +2",
+  "both match NumPy's \"same\" mode exactly",
+  "A rhombus with 2N − 1 c wires would give the full result.",
+  "the shortest sneak path has two devices instead of three"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Setting b to all ones recovers the ordinary crossbar as a special case.",
+   "reason": "Fixing one live input to unity reduces the multiplicative junctions to a conventional weighted current-summing MVM mode on the supported band, a correct fallback operating mode not explicitly listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with three-terminal multiplicative junctions its geometry natively computes correlation and convolution",
+    "I found no description of the three-direction coincident layout. The ingredients do exist",
+    "A proper patent and literature search is still needed before any novelty claim."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The tri-grid does open something new, but only under one condition: with ordinary two-terminal memristors it computes nothing a larger rectangular crossbar cannot"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The sliding and weight-sharing of a convolution are done by the wiring in one settling step, where a two-layer array needs kernel replication or time-multiplexing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors it computes nothing a larger rectangular crossbar cannot",
+    "The practical gains here are density and wiring, not function"
+   ]
+  }
+ }
+}

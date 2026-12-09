@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar needs two full arrays plus duplicated input drivers for this.",
+   "reason": "A conventional crossbar with two column banks can compute two simultaneous projections from a shared input broadcast, so two full arrays and duplicated input drivers are not fundamentally required.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "if the three wires at each node actually *join* (merged nodes instead of insulated crossings), you instead get a triangular resistive mesh — which is the analog finite-element stiffness matrix for the Laplace equation",
+   "reason": "The drawn continuous-wire array does not become a local finite-element PDE mesh merely by merging nodes; that operation shorts continuous rails, while PDE operation requires explicitly segmented node-to-node resistors.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "with better isotropy than a square grid.",
+   "reason": "The claimed isotropic Laplacian discretization applies to a segmented triangular resistor mesh, not to the drawn continuous-rail crossbar or the unspecified merged-node modification.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "it's where the tri-grid stops being \"two crossbars stapled together\" and becomes something a flat grid fundamentally can't do.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals, so live bilinear operation is not fundamentally impossible for a two-layer flat grid.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "You get **two matrix products simultaneously from one set of input DACs**: `Ib = G_abᵀx` and `Ic = G_acᵀx`."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a with **x** *and* c with **u**, sense b: `Ib = G_abᵀx + G_bc·u`."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Rotate which family drives and which senses and the *same physical fabric* gives you six linear maps — each of the three matrices and each transpose"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Grounding c (virtual ground TIAs, even unused ones) restores exactness."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "That's your grid *minus the a–c coupling* — your planar triangular weave is the complete tripartite graph, which the stack can't do without vias."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the b–c device at each node can be *modulated* by the a-line (three-terminal memtransistor / ECRAM-style, or fast volatile memristors biased by a), then the output becomes `I_k ≈ Σᵢⱼ T_ijk · x_i · y_j`"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "And bilinear forms are exactly what attention scores (`xᵀWy`), gating, and Hadamard products are made of."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "as long as the devices are passive two-terminal resistors, the whole thing is still a **linear** map — the currents are linear in the voltages."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "In simulation, driving a and sensing b with c left dangling, sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%**"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "So the tri-grid costs you 3N amplifiers that must always be engaged — the price of the extra richness."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "That's your grid *minus the a–c coupling* — your planar triangular weave is the complete tripartite graph, which the stack can't do without vias."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If the b–c device at each node can be *modulated* by the a-line (three-terminal memtransistor / ECRAM-style, or fast volatile memristors biased by a), then the output becomes `I_k ≈ Σᵢⱼ T_ijk · x_i · y_j`"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive a with **x** *and* c with **u**, sense b: `Ib = G_abᵀx + G_bc·u`.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "the whole grid is one big symmetric 3N×3N conductance matrix with zero diagonal blocks (tripartite structure).",
+   "reason": "The nodal admittance matrix requires diagonal self-admittance blocks containing each wire's total incident conductance; zero diagonal blocks describe only the off-diagonal coupling adjacency.",
+   "reference": "ER054"
+  },
+  {
+   "component": "structure",
+   "quote": "your planar triangular weave is the complete tripartite graph",
+   "reason": "The drawn 5×5×5 device is not a complete tripartite coupling pattern: it has 19 triple junctions and six a–b corner crossings without a c-wire, with banded secondary coupling matrices.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three families of lines (the Va diagonals, the yellow Vb horizontals, the green Vc diagonals)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "In simulation, driving a and sensing b with c left dangling, sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%** — the c-lines drift to ~±10 mV and leak straight into your sense lines. Grounding c (virtual ground TIAs, even unused ones) restores exactness.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With three line families a, b, c, you now get three *kinds* of crossings: a–b, a–c, and b–c.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal memtransistor / ECRAM-style"
+ },
+ "quantitative_results": [
+  "the *same physical fabric* gives you six linear maps — each of the three matrices and each transpose",
+  "Simulation matches the ideal to 10⁻²¹.",
+  "sneak currents through the b–c and a–c devices corrupted the outputs by **50–107%**",
+  "the c-lines drift to ~±10 mV"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your triangular geometry is, I think, the natural *planar wiring diagram* for such three-terminal arrays",
+    "That's the genuinely new territory."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "But the block structure above already buys you genuinely new operating modes.",
+    "Industry already builds a degenerate version"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a genuine **bilinear form / 3-tensor contraction in analog**",
+    "And bilinear forms are exactly what attention scores (`xᵀWy`), gating, and Hadamard products are made of."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "But the block structure above already buys you genuinely new operating modes.",
+    "You get **two matrix products simultaneously from one set of input DACs**",
+    "That's a native block-matrix product `[A B][x; u]` — affine transforms, residual/skip connections, `Wx + Uh` in an RNN cell"
+   ]
+  }
+ }
+}

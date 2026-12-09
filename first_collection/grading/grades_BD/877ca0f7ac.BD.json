@@ -1,0 +1,177 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Since the third index is fixed by the other two, the nodes are a 2D slice of an N×N×N cube. You don't get N³ devices"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your hexagon trims off the edges of the convolution. A rhombus keeps all of it"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "| Rhombus patch | 25 | every (b, c) pair, with 9 diagonal lines |"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws are linear, so the output is still just a matrix times a vector."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The delta version is basically three crossbars (a–b, b–c, a–c) stacked on one footprint."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**Concurrent (your drawing):** needs three-terminal devices and gives convolution plus the three readout directions."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "this needs three metal layers with a via stack at every node. That's possible, but the hardest part to build."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So any two lines pick out a node, and the third line is already fixed."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A tri-grid is an ordinary b×c crossbar that has been skewed, plus a third layer of wires running along its anti-diagonals."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "your hexagon trims off the edges of the convolution. A rhombus keeps all of it"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the weights are equal, that's **discrete convolution** (polynomial multiplication). The whole thing is done in one analog step, and **both operands can be live signals**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If you program the weights, you get a weighted convolution: a learnable bilinear layer where two live signals meet and the stored weights act as a third factor."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "These are projections at 0°, 60° and 120°, which is a little hexagonal **Radon transform** (the math behind CT scans)."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "If you shift the green lines slightly so they don't meet at the same points, each triple point splits into a small triangle with three separate pairwise crossings."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Say each node holds memristors, either one between each pair of wires (a delta) or three joined at a floating center (a star)."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "If every node is a plain resistor, nothing new happens",
+   "reason": "The blanket passive dismissal overlooks the distinct cyclic three-family floating-wire Schur-complement operating mode with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar can't do this, because one operand has to be the stored matrix.",
+   "reason": "This is overbroad: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose instead each node is a **three-terminal device**, with c acting as a gate. Memtransistors like this have been demonstrated in MoS₂ (Sangwan et al., *Nature* 2018)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your sketch, all three line families pass through the **same** points, so every node is a triple junction."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "**a = b + c + constant**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_a = Σ over b + c = a of w_bc · x_b · y_c**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "My simulation agreed with `np.convolve` to machine precision. With 3% device variation plus a mild nonlinearity, the error was about 3%."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In your sketch, all three line families pass through the **same** points, so every node is a triple junction.",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "**a = b + c + constant**",
+   "reason": "The drawn labelling gives the constant-difference relation c = a − b + 2, not a constant-sum relation; five lines per family under the stated sum rule would not produce the reported 19-node hexagon."
+  },
+  {
+   "reference": "ER012",
+   "component": "equations",
+   "quote": "**I_a = Σ over b + c = a of w_bc · x_b · y_c**",
+   "reason": "The simulated equation sums over constant index sums and therefore describes a different incidence relation from the sketch's constant-difference diagonals."
+  },
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "That pattern is a **kagome lattice**.",
+   "reason": "This identification is geometrically loose and underived: the wire segments form a kagome graph, while the pairwise crossings form three interleaved rhombic subgrids."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Kirchhoff's laws are linear, so the output is still just a matrix times a vector.",
+   "reason": "Kirchhoff's laws alone do not make a memristive network's input-output map linear; that conclusion requires an explicit linear or small-signal device idealization."
+  }
+ ],
+ "quantitative_results": [
+  "| Crossbar (5×5) | 25 | the usual case |",
+  "| Your centered hexagon | **19** | a trimmed rhombus |",
+  "| Rhombus patch | 25 | every (b, c) pair, with 9 diagonal lines |",
+  "superposition holds to about 10⁻¹⁶.",
+  "My simulation agreed with `np.convolve` to machine precision.",
+  "With 3% device variation plus a mild nonlinearity, the error was about 3%."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If every node is a plain resistor, nothing new happens",
+    "The delta version is basically three crossbars (a–b, b–c, a–c) stacked on one footprint. That's handy for density, but it's the same kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets new: multiplying nodes",
+    "Memtransistors like this have been demonstrated in MoS₂ (Sangwan et al., *Nature* 2018).",
+    "The whole thing is done in one analog step, and **both operands can be live signals**."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's handy for density, but it's the same kind of computation.",
+    "That opens doors to discrete tomography, consistency checks and constraint-style problems."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If all the weights are equal, that's **discrete convolution** (polynomial multiplication). The whole thing is done in one analog step, and **both operands can be live signals**.",
+    "If you program the weights, you get a weighted convolution: a learnable bilinear layer where two live signals meet and the stored weights act as a third factor."
+   ]
+  }
+ }
+}

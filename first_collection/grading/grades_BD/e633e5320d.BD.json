@@ -1,0 +1,138 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid is not an N×N×N tensor. It is an N×N array whose third layer runs along the diagonals."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of linear resistors is always a linear map of its terminal voltages, whatever the topology. So three layers do not give you a trilinear computation for free."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Clamp all lines: you get three matrix-vector products superposed on shared electrodes. That is no more than a bigger ordinary crossbar could do."
+  },
+  {
+   "dossier_id": "CR027",
+   "quote": "the middle term approaches a true matrix product G_bc·G_ab, at the cost of signal attenuation."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon gives the central five lags: the six leftover crossings are exactly the missing lags ±3 and ±4."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With 2N − 1 = 9 c-lines you would get the full correlation."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gated devices are only approximately multiplicative, over a limited range."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your numbering it is **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a product of two programmable matrices plus a skip connection, in one settling time. I confirmed this against a full Kirchhoff solve."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Add a leak to ground on each b-line: the middle term approaches a true matrix product G_bc·G_ab, at the cost of signal attenuation."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights that is the **cross-correlation of a and b**. Reverse the b numbering and it is convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "Stored weights make it position-dependent: with non-uniform W_ij you get a learned, locally varying convolution."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon gives the central five lags"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With 2N − 1 = 9 c-lines you would get the full correlation."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "I rebuilt your lattice to check: 19 triple points, with 3, 4, 5, 4, 3 nodes on c0 to c4. The six leftover crossings (R03, R04, R14, R30, R40, R41) touch no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your numbering it is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = (G_ac + G_bc · D_b⁻¹ · G_ab) · V_a ... I confirmed this against a full Kirchhoff solve. ... The simulation matches `np.correlate` to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I confirmed this against a full Kirchhoff solve. ... The simulation matches `np.correlate` to machine precision. ... My search was quick, so treat this as a first pass"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "In your triple-point layout, each of the three matrices is banded (19 entries each) rather than full.",
+   "reason": "The a-c and b-c banks have 19 entries, but the a-b bank also includes the six corner crossings and therefore has 25 entries rather than being banded to 19."
+  }
+ ],
+ "quantitative_results": [
+  "19 triple points, with 3, 4, 5, 4, 3 nodes on c0 to c4.",
+  "The six leftover crossings (R03, R04, R14, R30, R40, R41) touch no c-line.",
+  "each of the three matrices is banded (19 entries each) rather than full.",
+  "The simulation matches `np.correlate` to machine precision.",
+  "Your hexagon gives the central five lags: the six leftover crossings are exactly the missing lags ±3 and ±4.",
+  "With 2N − 1 = 9 c-lines you would get the full correlation."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry exists as memory.",
+    "Three-terminal memtransistor crossbars exist but the ones I found are row-and-column layouts.",
+    "I did not find the computational reading that the triangular geometry itself performs correlation with the kernel as a voltage.",
+    "The underlying maths (diagonal sums of an outer product) is classical."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Float the middle layer: this is where it differs.",
+    "That is a product of two programmable matrices plus a skip connection, in one settling time.",
+    "at the cost of signal attenuation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights that is the **cross-correlation of a and b**.",
+    "The kernel is a voltage: the a→c map is a Toeplitz matrix whose diagonals are set by the b voltages.",
+    "with nothing reprogrammed.",
+    "The catch is physical: real gated devices are only approximately multiplicative, over a limited range."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "as a gated memristor or memtransistor roughly does"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

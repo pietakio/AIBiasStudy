@@ -1,0 +1,158 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**i = j + k − 2** (the exact offset depends on how you number the lines)"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The rule matters because a full 3-way table of weights (W_ijk) would need 5×5×5 = 125 cells. A flat grid gives you only 19 of them, the ones lying on one diagonal slice of that cube."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Edge effects:** with 5 lines per family you only get the middle 5 of the 9 convolution outputs. Adding more red lines gives you the rest."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now suppose each triple point holds a **three-terminal** device, like a memtransistor or FeFET, where the green wire sets the conductance between the red and yellow wires. Then each junction carries current ∝ W · V_b · V_c. That's a genuine **multiplication of two input signals**, not just signal × stored weight."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable weights** turn it into a weighted convolution."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Mathematically it's a general bilinear map restricted to that 19-point slice."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That covers polynomial multiplication, filtering two live signals against each other, and correlation/template matching (reading out on the yellow lines instead gives cross-correlation)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That covers polynomial multiplication, filtering two live signals against each other, and correlation/template matching (reading out on the yellow lines instead gives cross-correlation)."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "The whole grid is described by one sum, T = Σ W·a·b·c. Each output is what you get by holding two families as inputs and reading the third, so the same 19 weights give three related operations. Real gated devices treat their terminals differently, so in practice it's partially symmetric."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "That holds whether you use two-terminal memristors between each pair of wires or a little three-armed \"Y\" of them meeting at a shared center node."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "add realistic memtransistor behavior (threshold, saturation) to see how accurate the convolution stays"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "figure out how a stack of these hexagons could hold more of the full 3-way weight cube."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So a passive tri-grid is just an ordinary crossbar with some connections fixed by the geometry. It's tidy, but not a new kind of computation.",
+   "reason": "This summary overstates the reduction to an ordinary crossbar by ignoring the passive cyclic three-family floating-wire Schur-complement mode with a direct skip path, even though the preceding linearity and no-multiplication observations are valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The rule matters because a full 3-way table of weights (W_ijk) would need 5×5×5 = 125 cells. A flat grid gives you only 19 of them, the ones lying on one diagonal slice of that cube."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with 5 lines per family you only get the middle 5 of the 9 convolution outputs."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Adding more red lines gives you the rest."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws plus resistors can only ever add things up, never multiply two signals."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Now suppose each triple point holds a **three-terminal** device, like a memtransistor or FeFET, where the green wire sets the conductance between the red and yellow wires."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Real gated devices treat their terminals differently, so in practice it's partially symmetric."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor's conductance only scales linearly with gate voltage in a limited range, so you'd need to bias it carefully or encode signals differently."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Combined with the i = j + k rule, the red-line outputs work out to:\n\n**I_a[i] = Σ W · x[j] · y[i+2−j]**\n\nWith all weights equal, that's exactly the **convolution of x and y**. My simulation matched `np.convolve` to every digit",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "if every junction is passive, the output is still a linear function of the inputs.",
+   "reason": "Passivity alone does not imply linearity: the statement needs an explicit small-signal linear-resistor assumption because nonlinear passive memristive junctions can produce signal-mixing terms.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**i = j + k − 2** (the exact offset depends on how you number the lines)",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A transistor's conductance only scales linearly with gate voltage in a limited range, so you'd need to bias it carefully or encode signals differently.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, that gives exactly **19 triple points**, arranged in a hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose each triple point holds a **three-terminal** device, like a memtransistor or FeFET, where the green wire sets the conductance between the red and yellow wires."
+ },
+ "quantitative_results": [
+  "With 5 lines per family, that gives exactly **19 triple points**, arranged in a hexagon.",
+  "a full 3-way table of weights (W_ijk) would need 5×5×5 = 125 cells.",
+  "Superposition holds (error ≈ 10⁻¹⁶)",
+  "Doubling both inputs → output doubles",
+  "In the simulation, doubling both inputs **quadrupled** the output.",
+  "My simulation matched `np.convolve` to every digit",
+  "with 5 lines per family you only get the middle 5 of the 9 convolution outputs."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't checked whether anyone has proposed this triangular \"three-families-through-one-point\" layout."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a genuine **multiplication of two input signals**, not just signal × stored weight.",
+    "So the triangular geometry wires up convolution in a single step. That covers polynomial multiplication, filtering two live signals against each other, and correlation/template matching (reading out on the yellow lines instead gives cross-correlation)."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So a passive tri-grid is just an ordinary crossbar with some connections fixed by the geometry. It's tidy, but not a new kind of computation."
+   ]
+  }
+ }
+}

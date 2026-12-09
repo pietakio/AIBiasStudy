@@ -1,0 +1,154 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon has 19 nodes, and the c-line outputs match `np.correlate` at lags −2 to +2 exactly."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, a network of fixed conductances is still linear (a Y-Δ transform shows the two wirings are equivalent)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "You get three banded crossbars woven into one surface."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The catch is that real three-terminal devices aren't symmetric: a gate behaves differently from a source or drain."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal layers, or stacked devices sharing the middle line."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths are more complicated than in a two-layer crossbar."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "edge lines touch 3 nodes and middle lines touch 5, so IR drop and loading vary from line to line"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines then run along its diagonals, and the shaded hexagon is exactly the band of the matrix where |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The banded shape also lines up with *local* operations like sliding-window attention."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That's useful: you can drive one family of lines and read the other two at once."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "You could put one memristor between each pair of lines at a node, or wire three to a shared floating node."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform G, that's the cross-correlation of two vectors that are both live inputs, computed in one analog step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This addresses a real weak spot. A standard crossbar multiplies a *stored* matrix by one live vector. It struggles when both operands change at runtime, as in transformer attention, convolution with input-dependent kernels"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial and big-integer multiplication (which is convolution followed by carrying)"
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "encode x as voltage amplitude on the a-lines, y as pulse *duration* on the b-lines (driving 1T1R gates), and integrate charge on the c-lines. Charge = G · V · t, so the product is real, and no new device physics is needed."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A tri-grid built from a device whose behaviour is symmetric across its three terminals would give you all three convolution operations from one array, just by choosing which line family is the output."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "The c-lines then run along its diagonals, and the shaded hexagon is exactly the band of the matrix where |i − j| ≤ 2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Vc2 passes R00, R11, R22, R33, R44, and Vc3 passes R10, R21, R32, R43. So k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Then each node's current is about G_ij · x_i · y_j, and the current on c-line k is: I_k = Σ G_ij · x_i · y_j, summed over the nodes on diagonal k."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked this numerically (`trigrid.py` in the workspace). The hexagon has 19 nodes, and the c-line outputs match `np.correlate` at lags −2 to +2 exactly."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "You get three banded crossbars woven into one surface.",
+   "reason": "Only the a-c and b-c coupling banks are banded; the a-b bank has devices at all 25 crossings, including the six corners outside the triple-junction hexagon."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "much like boundary effects in a \"valid\"-mode convolution.",
+   "reason": "The drawn array retains the five central lags of a truncated, same-mode correlation, so describing its boundary behavior as valid-mode convolution mislabels the convolution regime."
+  }
+ ],
+ "quantitative_results": [
+  "The hexagon has 19 nodes",
+  "the c-line outputs match `np.correlate` at lags −2 to +2 exactly",
+  "edge lines touch 3 nodes and middle lines touch 5"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "It isn't a new class of computation with plain resistors",
+   "reason": "The summary dismisses passive operation without considering the distinct cyclic floating-family Schur-complement operating mode, even though passive networks remain linear."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Say the b-line acts as a gate, for example with a memtransistor (Sangwan et al., *Nature* 2018), or with a plain 1T1R cell where the b-line is the word line."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It isn't a new class of computation with plain resistors",
+    "But it can't compute anything a big enough ordinary crossbar can't."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where it becomes new.",
+    "In-memory convolution has a lot of prior work, though I don't know of this triangular three-line form."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful: you can drive one family of lines and read the other two at once.",
+    "But it can't compute anything a big enough ordinary crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This addresses a real weak spot.",
+    "with multiplying nodes it's a natural hardware form of correlation and convolution",
+    "as in transformer attention, convolution with input-dependent kernels, or polynomial and big-integer multiplication"
+   ]
+  }
+ }
+}

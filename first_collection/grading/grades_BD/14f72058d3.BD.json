@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b and read c to get I_c = G_ac·V_a + G_bc·V_b in a single step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "each c-line runs along one diagonal of the a–b layout, which suits structured (Toeplitz-like) weight patterns."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "The star–delta transform (Kron reduction) shows it behaves exactly like three two-terminal conductances, G_ab = g_a·g_b/Σg and similarly for the other pairs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with all W equal, the output is the cross-correlation of x and z in one analog step."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "if the lines wrapped around (a cylinder or torus routing), the operation would become circular convolution."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Other routings could in principle give other patterns, for example group-convolution structures, but that is speculative."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I can extend the script to include wire resistance and a realistic memtransistor model if that would be useful."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR035/CR036/CR037-misapplied",
+   "quote": "Model non-idealities for the gated case: how nonlinear the gating is, how γ varies between devices, wire resistance, and sneak paths through the third line.",
+   "reason": "This applies the passive triangle sneak-path objection to the gated regime, where an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The array is a linear network, I = L·V, where L is the graph Laplacian over the 15 lines."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star–delta transform (Kron reduction) shows it behaves exactly like three two-terminal conductances, G_ab = g_a·g_b/Σg and similarly for the other pairs."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "So inside the hexagon, each pair of families connects only near the diagonal (a banded matrix), not every row to every column."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "if the lines are three stacked metal layers, the middle b-line physically sits between a and c. You would naturally get a–b and b–c devices, but a direct a–c device would need a gap in the b-line at each junction."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "At most N² junctions: each pair (a_i, b_j) has at most one junction, which caps the number at N². A general N×N×N tensor has N³ entries, so no wire geometry, in a plane or in 3D, can store an arbitrary trilinear operator with N lines per family."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Model non-idealities for the gated case: how nonlinear the gating is"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "how γ varies between devices"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Cross-correlation in one step is only attractive if the gated term can be cleanly separated from the term that doesn't depend on V_c (for example, by measuring differentially with z and −z)."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line acts like a gate on the a–b device, as in a memtransistor"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "in the shaded hexagon all three families pass through the same points."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "line a_i, line b_j and line c_k meet only where k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_bj ∝ Σ_i W_ij · x_i · z_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked both cases in a small simulation (`trigrid.py` in the working directory)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "a_i only meets b_j when |i − j| ≤ 2. So inside the hexagon, each pair of families connects only near the diagonal (a banded matrix), not every row to every column.",
+   "reason": "All 25 a–b crossings exist, with six corner crossings merely lacking a c-wire; only the a–c and b–c supports are banded, and one secondary pairing has anti-diagonal rather than constant-difference support."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "if the lines wrapped around (a cylinder or torus routing), the operation would become circular convolution.",
+   "reason": "Wrapping the constant-difference indexing produces circular cross-correlation; circular convolution additionally requires reversing one sequence's index order."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "with all W equal, the output is the cross-correlation of x and z in one analog step. The simulated currents matched a direct cross-correlation exactly.",
+   "reason": "The stated model G_ab ≈ W_ij(1 + γV_c) also produces a V_c-independent baseline current, so the raw one-pass output is not exactly cross-correlation until that term is subtracted, as the reply itself later acknowledges."
+  }
+ ],
+ "quantitative_results": [
+  "that gives 3+4+5+4+3 = 19 junctions.",
+  "The simulation matches this to machine precision (about 4×10⁻¹⁶).",
+  "The array is a linear network, I = L·V, where L is the graph Laplacian over the 15 lines.",
+  "The simulated currents matched a direct cross-correlation exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Do a prior-art search on \"memtransistor crossbars\", \"multi-terminal memristive arrays\" and \"analog correlator crossbars\" before framing it as new. I haven't done that search yet and can do it if you'd like."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So nothing new is computed.",
+    "A passive version gives structured reuse of existing crossbars.",
+    "Without that, you essentially have a stacked double-layer crossbar, which already exists."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device where one line controls the conductance between the other two, it can compute something a standard crossbar can't do in one step.",
+    "with all W equal, the output is the cross-correlation of x and z in one analog step."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary passive memristors, the tri-grid can't compute anything a set of standard crossbars can't",
+    "It still has some practical benefits"
+   ]
+  }
+ }
+}

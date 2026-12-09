@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "analog division, which a 2-layer crossbar simply cannot do (it only ever computes products $G\\cdot V$)",
+   "reason": "The star junction forms a ratio of stored conductances rather than dividing two live signals, and a standard crossbar with floating columns can also produce a conductance-weighted normalized average, so this categorical comparison is inflated.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "The 2-layer crossbar has no analog of this: its output is always exactly the programmed matrix.",
+   "reason": "This overstates the distinction: an ordinary crossbar also has non-clamped operating modes, such as floating-column normalized averaging, even though it lacks the tri-grid's cyclic two-hop Schur-complement mode.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your geometry hard-wires convolution's index bookkeeping into metal."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "are **independently programmable** — 3 knobs, 3 couplings, and the map inverts (verified numerically)."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "it's a per-node divisive-gain / shunt knob that attenuates a stored weight without rewriting it."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "you get $W \\approx g^a g^b / g^c$ — **analog division**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "One array, one shot, computes `MVM + structured-MVM` summed in the analog domain: a hardware fused multiply-add with two different operand vectors."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the circuit *solves* for the c-potentials implicitly."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "the programmed matrix **plus one rank-1 update per c-line**"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "You get a *dense, structured* matrix of the \"sparse + sum-of-rank-ones\" family"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "switching a terminal family from grounded to floating switches which matrix you multiply by."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrap the c-lines around ($k = (i{+}j)\\bmod N$, a cylinder) and you get circulant structure — the array's natural eigenbasis becomes the DFT."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any of the three families can be input, output, or control — richer than the crossbar's transpose trick."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "**Programming selectivity gets harder**: the half-select problem now involves three line families; you'd need a selector-per-memristor (1T3R-ish nodes) or clever write schemes.",
+   "reason": "This overstates the selectivity problem: pairwise delta devices retain the standard V/2 half-select protocol, and three-family coincidence can improve rather than invalidate selection, although the chosen star junction does have genuine write coupling.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR007",
+   "quote": "the cell *count* is the same as unrolling a Toeplitz matrix on a normal crossbar"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "changing $g^c$ changes $W$ — that's the feature (gain control) and the bug (write crosstalk in the computation, not just in programming)."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "**Wire resistance and sneak paths** bite harder in Mode 3, where floating lines are load-bearing; real line resistance will perturb those rank-1 terms"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_b = M V_a, \\qquad M = W^{\\!\\top} + \\sum_k h_k\\, p_k^{\\!\\top}$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Line $a_i$, $b_j$, $c_k$ are concurrent **iff $k = i+j$** (up to orientation).",
+   "reason": "The sketch's labels give c = a - b + 2, whereas the asserted offset-free sum relation changes the native operation and, on indices 0 through 4, describes a 15-node triangle rather than the drawn hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In your triangular grid, three lines pass through every node — but only special triples.",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "Program $T_{ij} = h_i$ and you get exactly $I_c = h * x$ (matched `np.convolve` to 1e-16).",
+   "reason": "For the drawn five-c-wire device, the readout is restricted to the five central lags rather than a generally full linear convolution, so the claimed exact full np.convolve agreement relies on the misread geometry.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "Drive $b$ with a signal $x$, read currents on the c-lines",
+   "reason": "This exact passive current-sum mode leaves the a-family termination unspecified and does not state the required virtual-ground readout boundary conditions.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Line $a_i$, $b_j$, $c_k$ are concurrent **iff $k = i+j$** (up to orientation).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "all claims below checked to ~1e-16 against a full circuit solve ... real line resistance will perturb those rank-1 terms (simulable — we should add $R_{wire}$ to the model next).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your triangular grid, three lines pass through every node — but only special triples.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "adjacent art would be 3D stacked crossbars and three-terminal synaptic transistors, but neither has your incidence constraint."
+ },
+ "quantitative_results": [
+  "all claims below checked to ~1e-16 against a full circuit solve",
+  "3 knobs, 3 couplings, and the map inverts (verified numerically)",
+  "matched `np.convolve` to 1e-16"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That's the genuinely new ingredient.",
+    "I did a quick literature check and found standard two-family crossbar work (basics, sneak-path mitigation, hybrid tilings) but nothing on a planar three-wire-family triangular array",
+    "adjacent art would be 3D stacked crossbars and three-terminal synaptic transistors, but neither has your incidence constraint."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "What it computes — four distinct machines in one array",
+    "**Division/normalization as a primitive** (third terminal in the denominator), not just multiply-accumulate.",
+    "**Mode-switching by boundary condition**: ground / drive / float / read on each of three families gives you a whole algebra of operators from one physical array"
+   ]
+  }
+ }
+}

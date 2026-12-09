@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "one kernel update touches a line, not a diagonal, and drift/noise can never break the Toeplitz symmetry because geometry guarantees it.",
+   "reason": "A shared passive wire does not program identical conductances or prevent independent device drift; each two-terminal junction must be programmed and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "In a 2-layer crossbar, you can only multiply a *live signal* by *stored weights*.",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**The circuit correlates two live input signals against each other, in one shot, with no reprogramming** (Panel C — exact match to `np.correlate`).",
+   "reason": "With the stated conductance model G≈G0(1+αVc), the readout also contains an additive G0-weighted input term, and real gated junctions introduce bias and quadratic terms, so an exact single-read correlation is not established.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A memristive version would be a *programmable-coefficient* analog Poisson/diffusion solver with an order of magnitude better isotropy per node.",
+   "reason": "The drawn continuous-wire array does not become a local PDE mesh merely by merging wires at nodes; this capability requires explicitly cutting the rails into local node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular grid's equipotentials are circular to **0.23%**, versus **3.2%** anisotropy for the square grid",
+   "reason": "These segmented triangular-mesh isotropy results do not apply to the drawn continuous-rail crossbar or to simply shorting its wires together at nodes.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "*the third index is determined by the other two*. The wiring itself computes an index sum."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the three families are **co-planar and mutually concurrent**, and that changes what the wiring itself computes."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "to cover the full $N\\times N$ rhombus of nodes, the third family needs $2N-1$ lines"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "This is the structure of polynomial multiplication — your grid is literally a polynomial multiplier drawn in highlighter."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "**The circuit correlates two live input signals against each other, in one shot, with no reprogramming**"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Applications fall out immediately: matched filtering, synchronization, template matching"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "the $q_i k_{i+j}$-style products at the heart of attention mechanisms, done in analog without writing weights first."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The same physical sheet holds **three independent linear operators**, each revealed by a different rotation of the drive pattern."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "you get fused $z = Ax + By$ in a single readout — a hardware MAC across two input streams."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "your drawing's five $c$-lines cover the central diagonals"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full node coverage needs $2N-1$ lines in the third family"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "corrupts the output by **~11%** of signal scale"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "every non-driven, non-read line actively held at virtual ground."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "fabrication wants three metal layers at 60° with pairwise vias"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c(k) = \\sum_{i+j=k} h_j\\, x_i = (h * x)(k)$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j \\quad (\\text{or } i+j+k = \\text{const, depending on orientation})$$",
+   "reason": "The sketch's labeling gives c=a-b+2, a constant-difference relation, rather than the asserted constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Your grid is a convolution theorem drawn in highlighter.",
+   "reason": "The drawn constant-difference wiring natively collects cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence or explicitly changing the index orientation.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Three lines $a_i, b_j, c_k$ meet at one point **iff** $k = i+j$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me actually simulate all of this rather than hand-wave — including the sneak-path question, which is the serious engineering objection to your idea, and which I want to test honestly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Three lines $a_i, b_j, c_k$ meet at one point **iff** $k = i+j$.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the $a$–$b$ device at each node is a **memtransistor whose gate is tied to the third line** $c_{i+j}$"
+ },
+ "quantitative_results": [
+  "the third family needs $2N-1$ lines",
+  "At each node you now have **three pairwise devices** instead of one",
+  "circuit output sits exactly on `numpy.convolve` (error ~1e-17)",
+  "The same physical sheet holds **three independent linear operators**",
+  "corrupts the output by **~11%** of signal scale",
+  "Now it confirms the theory: **0.23% vs 3.16%** — the triangular lattice Laplacian is an order of magnitude more isotropic."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The correlator mode (#2) is where I'd stake the novelty claim if you ever wanted to develop this seriously",
+    "but nothing exploiting planar triple concurrency."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid is different in kind, because the three families are **co-planar and mutually concurrent**, and that changes what the wiring itself computes.",
+    "but nothing exploiting planar triple concurrency."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 2. The genuinely new computation: live bilinear products",
+    "**The circuit correlates two live input signals against each other, in one shot, with no reprogramming**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This has genuine cost appeal: three operators share one wiring footprint",
+    "one fabric, three personalities — Toeplitz-by-construction convolver, live bilinear correlator, isotropic field solver"
+   ]
+  }
+ }
+}

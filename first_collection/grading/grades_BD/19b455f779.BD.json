@@ -1,0 +1,164 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This is a linear resistor network"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A passive linear \"star\" device at the node doesn't help either: it is exactly equivalent to three pairwise conductances (Y–Δ)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Only that connection graph matters electrically"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a general three-way tensor. You get about N² programmable three-way weights, not N³ (19 of 125 here)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Case 2 depends on the gate response being reasonably linear, or at least well characterised."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication is harder. Three aligned layers at 60° go against standard Manhattan design rules"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Three aligned layers at 60° go against standard Manhattan design rules"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "you need three sets of peripheral circuits"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive a and clamp b and c at virtual ground, and you read two matrix–vector products from one input."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "Signed weights: drive c with −V_a and the b wires sum `(G_ab − G_cb)ᵀ V_a`, a vertically stacked version of the usual differential-pair trick."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let b float instead, and the a→c map becomes a direct path plus a normalised two-hop path through b"
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "it is the right topology for equilibrium-propagation-style learning if you add nonlinear elements"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each node multiplies two signals, and the readout is bilinear"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Every device along one c wire sees the same gate voltage, so a kernel applied on c slides across the a signal automatically. Normal crossbars have to copy the kernel into many devices."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Autocorrelation in one shot. Put the same signal on a and c, and b reads out its autocorrelation."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The same structure suggests three-factor learning (pre, post, modulator), with one modulator per diagonal."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your 5+5+5 hexagon, 19 of the 25 a–b crossings are triple points; the other 6 (your R03, R04, R14, R30, R40, R41) are plain two-wire crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, wire `c_k` passes through node `R_ij` exactly when `k = i − j + 2`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = [ G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ ] · V_a … I checked the Schur formula, the Y–Δ equivalence and the correlation result numerically for your 5×5×5 layout"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked the Schur formula, the Y–Δ equivalence and the correlation result numerically for your 5×5×5 layout … Two quick searches found no triangular three-family crossbar, which is not proof that none exists."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "every a wire connects to every b and c wire, and every b to every c",
+   "reason": "In the drawn 5×5×5 device only 19 a–c and 19 b–c pairwise crossings exist, so this contradicts the correctly identified hexagonal region and six c-less a–b corners."
+  }
+ ],
+ "quantitative_results": [
+  "In your 5+5+5 hexagon, 19 of the 25 a–b crossings are triple points; the other 6 (your R03, R04, R14, R30, R40, R41) are plain two-wire crossings.",
+  "You get about N² programmable three-way weights, not N³ (19 of 125 here)."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With ordinary two-terminal memristors, the tri-grid computes nothing a stack of normal crossbars can't.",
+   "reason": "The blanket dismissal overlooks the passive cyclic floating-family Schur-complement mode with a direct skip path, which the reply itself subsequently describes."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A two-layer crossbar cannot do this, because it only ever multiplies a signal by a stored weight.",
+   "reason": "This holds for passive two-terminal reads, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "The roles are interchangeable. Any two families can be the \"matrix\" and the third the modulator.",
+   "reason": "A physical FET or memtransistor has an asymmetric, insulated gate fixed in hardware, so the three families cannot be arbitrarily permuted into the modulator role without a specially symmetric device."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "the 60° triple coincidence buys density",
+   "reason": "The unqualified density claim is unsupported: the drawn hexagonal layout has essentially the same devices per wire as an optimized rectangular crossbar and fewer sites per area at equal wire pitch."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire sets the conductance of the a–b channel, as in a memtransistor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the device at each node is a true three-terminal element whose third wire gates the other two.",
+    "A passive linear \"star\" device at the node doesn't help either: it is exactly equivalent to three pairwise conductances (Y–Δ)."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal arrays do exist: 1T1R arrays already use three line families",
+    "Running it diagonally is what creates the `i − j` coupling, and that appears to be the new part of your idea."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid computes nothing a stack of normal crossbars can't.",
+    "the 60° triple coincidence buys density but no new computation"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Then each node multiplies two signals, and the readout is bilinear",
+    "Weight sharing comes from the geometry.",
+    "Autocorrelation in one shot.",
+    "The same structure suggests three-factor learning (pre, post, modulator), with one modulator per diagonal."
+   ]
+  }
+ }
+}

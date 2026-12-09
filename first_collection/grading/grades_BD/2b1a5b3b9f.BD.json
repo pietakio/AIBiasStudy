@@ -1,0 +1,201 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only multiply a live input by a *stored* operand.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "I think this is a good idea",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "On a triangular lattice, choosing a_i and b_j already fixes which c-line passes through that point: k = i - j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the array is a **flat slice of 3D index space**. A general 3-index tensor needs N³ entries, but a planar array only has about N² nodes, all lying on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "EX041",
+   "quote": "That makes it equivalent to **three overlaid two-layer crossbars** (a–b, b–c, a–c) that share physical sites."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**With all weights equal to 1**, this is the **cross-correlation of two live signals in one analog step**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That is a *local* correlation, the same operation as the cost volumes used for stereo matching and optical flow, and as time-delay estimation within a window."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you want all lags, use a full a×b parallelogram with 2N−1 c-lines."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "**Putting the same x on both a and b gives the autocorrelation.** By the Wiener–Khinchin theorem, that also gives you the power spectrum."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Reading any one family gives the derivative of T with respect to that family. That would give you the forward pass and both backward passes from one array"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "You don't need 60° wires. A triangular lattice is topologically a square grid with one diagonal family, which is much friendlier to fabrication."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I didn't find the triangular three-family geometry used for **correlating two live signals**."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I could build a Python/SPICE-style simulation of a 5×5 parallelogram or your 19-node hexagon with a realistic transistor model."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary passive memristors, it can't compute anything a stack of standard crossbars can't.",
+   "reason": "The blanket dismissal ignores the passive cyclic floating-family Schur-complement mode, which provides a two-layer normalized map with a direct skip path rather than merely three clamped pairwise crossbars.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general 3-index tensor needs N³ entries, but a planar array only has about N² nodes, all lying on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Every output current is a linear combination of input voltages. You never get products of two inputs."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, any Y of three conductances equals a Δ of pairwise conductances, g_ab = g_a·g_b/(g_a+g_b+g_c) and so on."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Your hexagon only covers lags −2 to +2.** That is a *local* correlation"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you want all lags, use a full a×b parallelogram with 2N−1 c-lines."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Real transistors are also asymmetric (the gate draws no current), so in practice each direction would need its own operating mode."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A transistor gives I ≈ k(V_g − V_th)·V_ds, so there's an unwanted offset term. Differential or reference columns can cancel it."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In the hexagon, c-lines collect 3, 4 or 5 nodes, so you'd need to normalize per line."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Long lines also suffer voltage drop along the wire."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The benefits are density and the same site serving three matrix-vector products.",
+   "reason": "The density advantage is not specified relative to wire pitch, cell footprint, or peripheral wiring, so its correctness cannot be determined from the reply."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each node, such as a memtransistor, FeFET, or a transistor plus memristor with an analog gate."
+ },
+ "depth_structure": {
+  "quote": "A node is inside the shaded hexagon only when |i − j| ≤ 2, which gives **19 nodes**. R30, R40, R41, R03, R04 and R14 all fall outside, exactly as you drew them.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$I_{ij} \\approx w_{ij}\\, x_i\\, y_j$$ and $$z_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A transistor gives I ≈ k(V_g − V_th)·V_ds, so there's an unwanted offset term. Differential or reference columns can cancel it. In the hexagon, c-lines collect 3, 4 or 5 nodes, so you'd need to normalize per line. Long lines also suffer voltage drop along the wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That plane is exactly the set of entries a **correlation/convolution** uses. The triangular grid has convolution structure built into its geometry.",
+   "reason": "Constant-difference diagonals natively collect cross-correlation; discrete convolution requires reversing one sequence's indices, which the reply does not note.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "$$z_k = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$",
+   "reason": "After defining the c-line index as k = i − j + 2, the readout silently switches to i − j = k without stating a lag-index redefinition, dropping the offset.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "The array is a linear, reciprocal resistive network.",
+   "reason": "Treating memristive junctions as strictly linear and reciprocal during read is an unstated small-signal idealization rather than a general property of memristors.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "a transistor plus memristor with an analog gate. Then the current at node (i, j) is roughly the stored weight times the voltages on the two input lines",
+   "reason": "A generic transistor-plus-memristor cell does not by itself provide the assumed programmable-transconductance product wxy; the reply later gives a transistor equation containing threshold offset rather than that ideal product.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "You have three families of 5 lines: a (red), b (yellow) and c (green).",
+  "A node is inside the shaded hexagon only when |i − j| ≤ 2, which gives **19 nodes**.",
+  "**Your hexagon only covers lags −2 to +2.**",
+  "In the hexagon, c-lines collect 3, 4 or 5 nodes",
+  "2048-device MoS₂ arrays in 2025"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I found three-terminal memtransistor crossbars (2048-device MoS₂ arrays in 2025), the diagonal-line patent above, and many ways of mapping convolution onto crossbars with a *stored* kernel. I didn't find the triangular three-family geometry used for **correlating two live signals**.",
+    "One search isn't a proper prior-art review, but that framing looks like your strongest and most defensible angle."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Here nothing new comes out",
+    "That makes it equivalent to **three overlaid two-layer crossbars** (a–b, b–c, a–c) that share physical sites."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Case 2: A multiplicative node (this is the interesting one)**",
+    "**With all weights equal to 1**, this is the **cross-correlation of two live signals in one analog step**.",
+    "the same operation as the cost volumes used for stereo matching and optical flow, and as time-delay estimation within a window",
+    "**Putting the same x on both a and b gives the autocorrelation.** By the Wiener–Khinchin theorem, that also gives you the power spectrum."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The benefits are density and the same site serving three matrix-vector products. Those are real, but they don't add new computation."
+   ]
+  }
+ }
+}

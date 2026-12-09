@@ -1,0 +1,136 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with the kernel stored once per line rather than $O(n^2)$ times.",
+   "reason": "In a passive Y or Delta array, each junction has independently programmed and drifting conductances; a shared wire does not store one kernel tap per line or eliminate Toeplitz weight replication.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The searches indicate this planar triple-point layout is not in the indexed literature",
+   "reason": "This absence claim is unsupported by the limited searches and is contradicted by known three-wire 60-degree memory layouts and diagonal-gate crossbar prior art.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry itself hard-wires anti-diagonal (convolution-type) index bookkeeping"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving $a$ *and* $b$ simultaneously and reading $c$ gives $I_c = A V_a + C V_b$ in a single analog step"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "actively grounding the third family restored it exactly."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with the $c$-line as gate, you get per-anti-diagonal modulation of an $a\\to b$ MVM during reads"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the third wire can serve as the programming select line, addressing the 1T1R selector problem without routing separate transistor gates."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "the tri-grid does not enlarge the *class* of computable functions (any passive linear network still computes a linear map)"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triple points create **3-device loops**, strictly worse than the 4-device minimal loops of a square crossbar."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With the third family floating, the simulated $a \\to b$ map deviated from the programmed one by **44 % relative error** from sneak currents alone; actively grounding the third family restored it exactly."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Driving the $a$-lines and reading $c$-line currents at virtual ground gives\n$$I_c(k) = \\sum_{i+j=S-k} \\frac{g_a g_c}{g_a+g_b+g_c}\\, V_a(i).$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = S",
+   "reason": "The sketch's drawn labeling gives the constant-difference relation c = a - b + 2; the reply substitutes a constant-sum relation without stating the required index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "giving $L(L+1)/2$ sites for $L$ lines per family (15 for your 5×5×5 sketch; your drawing also has ordinary two-line crossings outside the shaded rhombus, which is a variant worth tracking separately).",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a hexagonal active region and six c-less a-b corner crossings, not a 15-site triangular patch.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "Driving the $a$-lines and reading $c$-line currents at virtual ground gives",
+   "reason": "The stated Y-cell current formula also requires the non-driven b-family to be held at virtual ground, but that boundary condition is not specified.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$i + j + k = S \\quad (\\text{const}),$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "With the third family floating, the simulated $a \\to b$ map deviated from the programmed one by **44 % relative error** from sneak currents alone; actively grounding the third family restored it exactly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the defining property of a triangular grid is that device sites are **triple points**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the cell is a three-terminal device (memtransistor/ECRAM-like) with the $c$-line as gate"
+ },
+ "quantitative_results": [
+  "15 for your 5×5×5 sketch",
+  "matching the closed form to $10^{-17}$",
+  "the KCL solve matched `np.convolve` to machine precision",
+  "verified to $10^{-16}$",
+  "triple points create **3-device loops**, strictly worse than the 4-device minimal loops of a square crossbar.",
+  "**44 % relative error** from sneak currents alone",
+  "actively grounding the third family restored it exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The searches indicate this planar triple-point layout is not in the indexed literature; the nearest art is conventional two-family crossbars",
+    "That is the cleanest statement of what is new: a square crossbar is the geometry of a general matrix; your tri-grid is the geometry of a *Toeplitz/convolution* operator"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The searches indicate this planar triple-point layout is not in the indexed literature; the nearest art is conventional two-family crossbars",
+    "That is the cleanest statement of what is new: a square crossbar is the geometry of a general matrix; your tri-grid is the geometry of a *Toeplitz/convolution* operator"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "it changes the *structure* of what one physical read operation computes in three ways that look genuinely useful.",
+    "with the $c$-line as gate, you get per-anti-diagonal modulation of an $a\\to b$ MVM during reads"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "it changes the *structure* of what one physical read operation computes in three ways that look genuinely useful.",
+    "a hardware fused dual-MVM-accumulate."
+   ]
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a normal crossbar, one operand has to be stored in the device conductances, so the weights are fixed.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Banded and Toeplitz structure comes free from the geometry."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and read the b- and c-lines together. You get two different matrix-vector products in one shot"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "All three line families play equivalent roles, so any of them can be the input or output."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the **cross-correlation of two live signals** x and y, with each b-line giving one lag (−2 to +2)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "the Y–Δ transformation says a three-armed resistor is exactly equivalent to three ordinary two-terminal resistors between the pairs (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So the whole tri-grid still computes **I = G·V**, a linear map."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives **19 triple points**, which form your shaded hexagon, plus 6 corners with only two lines"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication: three wire layers meeting at one device probably means a vertical pillar that the middle wire touches from the side"
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "The 6 corner nodes have no c-line, so in gated mode you'd leave them empty or always-on."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real device is only roughly linear in the gate voltage, so you'd need to calibrate it or keep the gate swing small."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then the b-currents are\n\n **I_b[j] = Σᵢ x[i] · y[i − j + 2]**\n\nThat's the **cross-correlation of two live signals** x and y, with each b-line giving one lag (−2 to +2). The simulation matched this exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "The c-readout gives the same weights regrouped along diagonals.",
+   "reason": "The c-readout uses the a–c conductance bank, not generally the same weights as the a–b bank; even in a Y junction the effective a–b and a–c conductances are different coupled rational functions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "All three line families play equivalent roles",
+   "reason": "In the drawn device the a–b coupling is full while the a–c and b–c couplings are banded, so the three roles are not equivalent even though each family can be driven or read.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A c-line only passes through a crossing when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Fabrication: three wire layers meeting at one device probably means a vertical pillar that the middle wire touches from the side (vertical RRAM already does something similar).\n- The 6 corner nodes have no c-line, so in gated mode you'd leave them empty or always-on.\n- A real device is only roughly linear in the gate voltage, so you'd need to calibrate it or keep the gate swing small.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives **19 triple points**, which form your shaded hexagon, plus 6 corners with only two lines (R30, R40, R41, R03, R04, R14).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal device** at each node, like a memtransistor: a channel from a to b, with the c-line acting as the gate."
+ },
+ "quantitative_results": [
+  "so there are 25 crossings",
+  "That gives **19 triple points**",
+  "plus 6 corners with only two lines (R30, R40, R41, R03, R04, R14)",
+  "with each b-line giving one lag (−2 to +2)",
+  "MoS₂ arrays now reach thousands of devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My quick search found no triangular or diagonal third-line layout, though that was one search, not a real literature review.",
+    "So the new ingredient seems to be your **geometry**: a diagonal third family that builds the shift into the wiring.",
+    "Analog correlators exist in other technologies, so I'd frame this as \"a geometric route to native correlation in memristive hardware.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In your tri-grid, **both operands can be live voltages**, and the diagonal c-lines give you the time shift for free.",
+    "That makes it a natural correlator or convolver for streaming signals (matched filtering, radar or sonar, comparing two sensor streams)."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

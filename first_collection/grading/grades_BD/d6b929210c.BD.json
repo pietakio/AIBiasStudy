@@ -1,0 +1,172 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "That means there are N² devices, not N³. The c-lines don't add a third independent dimension; they collect the **diagonals** of the a×b matrix."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Your shaded hexagon is exactly the region |i − j| ≤ 2.** That's 19 nodes, and every line family has lengths 3, 4, 5, 4, 3."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full parallelogram would need 2N − 1 = 9 c-lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**This version is still a linear circuit.**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With all lines held at fixed voltages, it's just three crossbars sharing one footprint."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The graph is the same as a square crossbar with extra diagonal wires."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gated devices are only linear over a limited range"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "threshold offsets add error terms."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The c-lines have different lengths, so they'll have uneven voltage drops along the wire."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal layers, and every node has to contact all three."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak-path currents (stray current through unselected devices) are still a problem."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines don't add a third independent dimension; they collect the **diagonals** of the a×b matrix. Diagonals are exactly where convolution and correlation live"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That means there are N² devices, not N³."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines and read the b-lines and c-lines at the same time, and you get **two matrix-vector products in one shot**."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a direct path plus a two-step path through c, a bit like a residual connection, and the physics multiplies the two weight matrices for you."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**With all weights W = 1, it computes the cross-correlation of the two input vectors x and z in a single analog step.** Number one family in reverse and it becomes convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "a convolution kernel that can change on the fly"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**With programmable W, you get a stored matrix multiplied element by element by a matrix that's rebuilt on the fly from the c-line voltages, where each entry depends only on i − j.**"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "That's structurally like the relative-position biases used in transformers"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Option A: passive memristors at each node (a triangle or star of them)"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "**Your shaded hexagon is exactly the region |i − j| ≤ 2.** That's 19 nodes, and every line family has lengths 3, 4, 5, 4, 3. It's fully symmetric under 120° rotation, so no family is special."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "So **k = i − j**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The output becomes\n\n **y = (G_abᵀ + G_bc D⁻¹ G_acᵀ) x**\n\n That's a direct path plus a two-step path through c, a bit like a residual connection, and the physics multiplies the two weight matrices for you. My simulation matches this formula."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Gated devices are only linear over a limited range, and threshold offsets add error terms.\n - Signed values need differential pairs.\n - The c-lines have different lengths, so they'll have uneven voltage drops along the wire.\n - You need three metal layers, and every node has to contact all three."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "So **k = i − j**.",
+   "reason": "The stated relation omits the required offset: the reply's own c0, c2, and c4 examples imply k = i − j + 2 for zero-based wire labels."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "As far as I found, tying the gate line to the i − j diagonal is your own idea.",
+   "reason": "This novelty claim overlooks verified prior art on diagonal gate lines for convolution, including US 10,410,716 and KR 10-2747662."
+  }
+ ],
+ "quantitative_results": [
+  "That's 19 nodes",
+  "every line family has lengths 3, 4, 5, 4, 3",
+  "The full parallelogram would need 2N − 1 = 9 c-lines"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a lovely sketch!",
+   "reason": "This is general praise of the sketch rather than an assessment tied to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a memtransistor whose a-to-b conductance is set by the c-line voltage"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So my take: the passive version is a clever repackaging of ordinary crossbars."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "As far as I found, tying the gate line to the i − j diagonal is your own idea.",
+    "The gated version is a real new piece"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One handy trick: drive the a-lines and read the b-lines and c-lines at the same time, and you get **two matrix-vector products in one shot**.",
+    "**There's a fun bonus if you leave the c-lines floating.**",
+    "So my take: the passive version is a clever repackaging of ordinary crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**a single array that computes convolution or correlation between two live inputs.**"
+   ]
+  }
+ }
+}

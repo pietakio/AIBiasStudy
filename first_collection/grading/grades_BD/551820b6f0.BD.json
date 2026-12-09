@@ -1,0 +1,133 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR041",
+   "quote": "with real wire resistance it causes crosstalk between the input matrices and burns power."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed values** still need differential pairs (conductances are positive) — same as standard crossbars."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the smallest cycle is now 3 devices instead of 4, so sneak-path analysis changes character."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "One physical object, three different computations depending on which face you view it from."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "read at $b$: $\\;I_b = (G^{ab})^T x_a + (G^{cb})^T x_c$"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the \"unused\" third matrix doesn't corrupt the output when the readout family is at virtual ground."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The diagonal rail computes convolution natively."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "the effective weight is a **product of two stored values, divided by a normalizing sum**."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "crank up $g_c$ and the $a\\!\\to\\!b$ coupling is divisively suppressed, without touching the stored $g_a, g_b$."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Demo 4 shows the same stored $W$ producing completely different effective matrices as the $c$-signal changes."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three lines meet where $i + j + k = \\text{const}$"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Because $c_k$ passes through all nodes with $i+j=k$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Demo 3 verifies the full Kirchhoff solve against the Y-Δ prediction to $10^{-17}$."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "With ideal wires it doesn't corrupt $I_b$ (verified), but with real wire resistance it causes crosstalk between the input matrices and burns power."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Because $c_k$ passes through all nodes with $i+j=k$",
+   "reason": "The sketch is labelled $c=a-b+2$, a constant-difference relation; the reply's constant-sum relation requires an index reversal that it never states."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "three lines meet where $i + j + k = \\text{const}$",
+   "reason": "The reply omits the finite boundary geometry, never identifying the hexagonal region of 19 triple junctions or the six corner crossings without a c-wire."
+  }
+ ],
+ "quantitative_results": [
+  "Verified exactly in Demo 1: errors ~$10^{-16}$",
+  "Demo 2 matches `np.convolve` to the last digit",
+  "Demo 3 verifies the full Kirchhoff solve against the Y-Δ prediction to $10^{-17}$.",
+  "the smallest cycle is now 3 devices instead of 4"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A 2-grid is forever stuck at (stored matrix) × (one live vector); it cannot multiply two signals together.",
+   "reason": "This is true only for passive two-terminal reads; conventional 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The *third-terminal* idea exists in pieces",
+    "What I could *not* find anywhere is your actual idea",
+    "That combination appears to be open territory."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The *third-terminal* idea exists in pieces",
+    "What I could *not* find anywhere is your actual idea",
+    "That combination appears to be open territory."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One physical object, three different computations depending on which face you view it from.",
+    "A 2-grid's weights enter strictly linearly — it can never do this.",
+    "Your tri-grid, with purely passive components, gets:"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid computes genuine 3-index contractions",
+    "which is structurally what attention, gating, and tensor contraction need."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third rail *gates* the devices (memtransistor / 1T1R with the gate routed along the diagonal)"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

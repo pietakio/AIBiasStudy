@@ -1,0 +1,150 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR007",
+   "quote": "the kernel is still physically replicated across rows, as in Toeplitz-mapped crossbars"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any passive resistive network, whatever its geometry, computes $I = YV$ with $Y$ symmetric. The tri-grid changes the *structure* of $Y$, not the computational class. No passive geometry multiplies two live signals."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if the third family is left floating rather than virtual-grounded, it acts as a dense sneak network — my simulation shows a 55% distortion of the B-port currents for a random 5×5 array."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "Three families means every output scheme must terminate *two* families actively. This is the main engineering cost."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third family is not free — it reads out **anti-diagonal sums** of the array, topologically."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Two simultaneous, coupled MVMs from one array**"
+  },
+  {
+   "dossier_id": "BE042",
+   "quote": "Three device values per node parameterize three pairwise port matrices sharing denominators — a weight-sharing structure a 2-layer crossbar doesn't have"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a **programmable bilinear form whose output is the convolution of two live input vectors**, i.e., single-shot analog polynomial multiplication"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "directly relevant to attention-type multiplicative layers"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "Stacking planes ($i+j+k$ = const per layer) extends this to full rank-3 tensor contraction."
+  },
+  {
+   "dossier_id": "BE087",
+   "quote": "tri-grids have shorter current paths per unit area, which may partially offset the extra termination cost"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your triangular grid, every node is triply incident"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "where $a_i$ crosses $b_j$, the node necessarily also lies on line $c_k$ with $k = i+j$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$I_b = Y_{ba}V_a$ and $I_c = Y_{ca}V_a$, with $Y_{ba}(j,i) = \\frac{g_a g_b}{g_a+g_b+g_c}\\big|_{ij}$ and similarly for $Y_{ca}$, gathered along $k=i+j$. Verified to ~$10^{-16}$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Before I give you an assessment, let me check the prior-art landscape and then build a small nodal-analysis model of your tri-grid so the claims are verified rather than hand-waved."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In your triangular grid, every node is triply incident",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner a-b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the node necessarily also lies on line $c_k$ with $k = i+j$",
+   "reason": "The drawn labelling gives c = a - b + 2, whereas the stated offset-free sum relation describes a different triangular geometry."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Nobody appears to have combined gated devices with triangular routing",
+   "reason": "This prior-art conclusion is incorrect because diagonal gate lines for convolution are disclosed in the verified patent literature cited by the dossier."
+  }
+ ],
+ "quantitative_results": [
+  "Verified to ~$10^{-16}$.",
+  "exactly (verified against `np.convolve`)",
+  "my simulation shows a 55% distortion of the B-port currents for a random 5×5 array",
+  "single-shot analog polynomial multiplication (verified exactly in Mode 3)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "So a memristive tri-grid is a **programmable fully-anisotropic analog PDE solver**",
+   "reason": "The drawn continuous-wire device is not a local finite-element resistor mesh; this capability requires explicitly cutting the wires into node-to-node segments."
+  },
+  {
+   "reference": "BE063",
+   "quote": "three independent conductances per cell are exactly the 3 degrees of freedom of a symmetric 2×2 diffusion tensor. A square grid can only realize diagonal (axis-aligned) tensors.",
+   "reason": "The claimed anisotropic diffusion-tensor representation applies to a segmented resistor mesh, not to the drawn continuous equipotential wire buses."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "the index-sum constraint delivers something a 2-layer crossbar cannot",
+   "reason": "The comparison is overstated because conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The structural novelty is real, and it's the index-sum constraint",
+    "My searches found no existing three-family/triangular crossbar"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Nobody appears to have combined gated devices with triangular routing — that combination (Section 4) is, in my assessment, the strongest novelty claim here."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a weight-sharing structure a 2-layer crossbar doesn't have",
+    "a **programmable fully-anisotropic analog PDE solver** — a genuine capability gap versus square grids",
+    "The tri-grid changes the *structure* of $Y$, not the computational class."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a **programmable bilinear form whose output is the convolution of two live input vectors**",
+    "A standard crossbar computes fixed-matrix × vector; this computes vector ⊛ vector with programmable coefficients — directly relevant to attention-type multiplicative layers."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a gated device (memtransistor/floating-gate)"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

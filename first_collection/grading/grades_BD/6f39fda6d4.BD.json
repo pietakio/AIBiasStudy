@@ -1,0 +1,130 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Applying boundary currents/potentials makes the mesh physically relax to the solution of **L·v = i in one step** — matrix *inversion*, not multiplication",
+   "reason": "This one-shot mesh inversion requires local node-to-node resistor segments; the drawn device has continuous equipotential wire rails.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the tri-grid is the minimal programmable medium that realizes an arbitrary symmetric 2D conductivity tensor locally.",
+   "reason": "The claimed arbitrary local conductivity tensor is a property of a segmented triangular resistor mesh, not the drawn continuous-wire crossbar.",
+   "reference": "BE063"
+  },
+  {
+   "quote": "graph Laplacian primitives (spectral filtering, effective resistance) on a strictly richer graph family than the grid.",
+   "reason": "Reading such graph quantities from the equilibrium response presupposes the segmented local resistor mesh rather than the drawn device.",
+   "reference": "BE064"
+  },
+  {
+   "quote": "the triangular lattice supports exact **Y–Δ (star–triangle) transformations**, so programmed networks can be analytically reduced/renormalized — a tool the square grid lacks.",
+   "reason": "This lattice-reduction advantage applies to a local planar resistor mesh, not to continuous crossbar buses.",
+   "reference": "BE066"
+  },
+  {
+   "quote": "Mode B is a **planar** circuit — edges meet only at nodes — so unlike a 3-layer crossbar stack it needs no third metal layer",
+   "reason": "Shared conductive nodes would short the drawn continuous rails together; the single-layer layout is possible only for the segmented-mesh reinterpretation.",
+   "reference": "BE088"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving two families and reading the third at virtual ground gives I_a = G_ab·V_b + G_ac·V_c — a fused/concatenated MVM."
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "a tripartite coupling matrix, which is a nice native structure for three-population Hopfield-type dynamics"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "readout strategy (sensing interior node voltages without disturbing the solve)",
+   "reason": "This criticizes readout of a segmented PDE mesh; the drawn continuous-wire device has no such interior mesh nodes.",
+   "reference": "CR034"
+  },
+  {
+   "quote": "the standard V/2 write scheme relies on crossbar bipartiteness",
+   "reason": "Standard V/2 biasing remains available for pairwise two-terminal devices in the drawn grid, so non-bipartiteness does not invalidate it.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Useful, but mathematically equivalent to one wider crossbar"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive resistive network of *any* topology computes only **linear, reciprocal (symmetric-operator)** maps. Three line families do **not** give you trilinear/tensor contractions T_ijk x_j y_k"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights also still need the usual differential-pair trick, since gₖ ≥ 0."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "that would require multiplicative (nonlinear or actively gated) elements, e.g., three-terminal synaptic transistors at the triple points."
+ },
+ "depth_structure": {
+  "quote": "Your drawing — common blackened nodes, resistors labeled on segments — looks like this one, and it is the interesting case.",
+  "score": 0
+ },
+ "depth_index_mapping": {
+  "quote": "This is three interleaved crossbars (a–b, b–c, c–a).",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "the numerically extracted tensor matches Σ gₖeₖeₖᵀ elementwise to a single constant factor",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "equipotential ellipses on the tri-grid rotate continuously as you reprogram g₂ vs g₃ — measured major axes 51.4° and 128.4° vs. 51.9°/128.1° predicted from the tensor — while the square grid's ellipses stay locked to the x/y axes no matter what you program.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The three lines actually join at the triple intersections, and the R_jk devices sit on segments *between* nodes.",
+   "reason": "The reply reinterprets the drawn continuous-wire, three-layer crossing array as a shared-node segmented resistor mesh, so its principal analysis addresses a different circuit.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "the numerically extracted tensor matches Σ gₖeₖeₖᵀ elementwise to a single constant factor (≈1.13",
+  "converging toward the theoretical edge-density factor 2/√3 ≈ 1.155",
+  "measured major axes 51.4° and 128.4° vs. 51.9°/128.1° predicted from the tensor"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My searches found **no published true three-family triangular memristive lattice**",
+    "The classical ancestor is the 1940s–50s resistive network analyzer; the programmable-anisotropic-tensor framing appears open."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That makes it a natural analog engine for:",
+    "anisotropic Poisson/diffusion/Darcy problems (∇·(σ(x)∇V) = f) with full, spatially varying, *rotated* anisotropy",
+    "one-shot solution of FEM-type sparse SPD systems whose stencils live on triangular meshes",
+    "graph Laplacian primitives (spectral filtering, effective resistance) on a strictly richer graph family than the grid."
+   ]
+  }
+ }
+}

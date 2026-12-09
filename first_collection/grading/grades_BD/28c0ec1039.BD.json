@@ -1,0 +1,204 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The lattice's incidence pattern is the index pattern of a correlation/convolution"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b, hold c at virtual ground:** I_c = G_acᵀ x + G_bcᵀ y. This is the sum of two band-limited matrix-vector products"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a Schur complement: a fixed matrix product, normalized by D, computed in one step."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "The node voltage is a conductance-weighted average of the three line voltages."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading each family gives line sums of the stored pattern along 0°, 60° and 120°, i.e. three tomographic projections. A crossbar gives two."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "You would need to offset the families so they do not meet at one point. Each vertex then splits into three nearby pairwise crossings, which is a kagome pattern."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Which device did you have in mind at each triple point: pairwise two-terminal memristors, a shared pillar, or a gated (three-terminal) element?"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2. The simulation confirms this."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you use a rhombus instead of a hexagon (all n² a–b pairs, 2n−1 c lines along k = i + j), you get the full linear convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "2n−1 c lines along k = i + j"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "dynamic-by-dynamic products like this are a known weak point of crossbars (for example the QKᵀ step in attention, or matched filtering against a template that changes)."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Sneak paths are reduced by the transistor gating."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a useful next step would be a SPICE-level or behavioral model with realistic memtransistor I–V curves, to measure correlation accuracy against input range and line resistance."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Each vertex lies on exactly one line from each family, so a third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If each triple point holds ordinary two-terminal memristors, the tri-grid is still a linear resistive network. It can be rewritten as a sparse, block-structured standard crossbar, so it does not compute anything a crossbar cannot."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is the sum of two band-limited matrix-vector products, equivalent to a 2n × n crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "It is still linear, and the D⁻¹ coupling makes it hard to program independently."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "A crossbar with 3n/2 lines per side has the same count (57 vs. 56 for n = 5; equal asymptotically). The geometry gives no density gain."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "if a, b and c are stacked metal layers, an a–c device cannot sit exactly at a triple point because the b line lies between them."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Each vertex then splits into three nearby pairwise crossings, which is a kagome pattern."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, this is equivalent to a delta with G_xy = g_x·g_y / Σg."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "Programming a single contact is harder, because the node floats."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you use a rhombus instead of a hexagon (all n² a–b pairs, 2n−1 c lines along k = i + j), you get the full linear convolution"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a gate/channel device breaks the three-fold symmetry. You cannot freely choose which family is the output unless the device is symmetric under swapping its terminal roles."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "you would need differential lines or offset subtraction for V_T and sign handling (four-quadrant operation)."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "you would need differential lines or offset subtraction for V_T and sign handling (four-quadrant operation)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Triode linearity limits the usable input range."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along the lines still applies."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = [G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ] x ... With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2. The simulation confirms this.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "in general there are 3(n²−1)/4 + 1 for n lines per family.",
+   "reason": "The centered-hexagon count (3n²+1)/4 requires odd n and the centered offset; stating it for general n leaves even-n cases with a nonintegral, inapplicable count.",
+   "reference": "ER023"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2, and a vertex exists only when 0 ≤ k ≤ 4.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the main claims below with a short nodal-analysis script (`trigrid.py` in the working directory). ... One search is not a literature review, though; patent databases would need a more careful check.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives the shaded hexagon of 19 vertices; in general there are 3(n²−1)/4 + 1 for n lines per family.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Case C: a three-terminal multiplicative device per vertex (gate on a, channel b → c)."
+ },
+ "quantitative_results": [
+  "That gives the shaded hexagon of 19 vertices; in general there are 3(n²−1)/4 + 1 for n lines per family.",
+  "A crossbar with 3n/2 lines per side has the same count (57 vs. 56 for n = 5; equal asymptotically).",
+  "With equal g per node, reading each family gives line sums of the stored pattern along 0°, 60° and 120°, i.e. three tomographic projections. A crossbar gives two.",
+  "With w = 1, this is exactly the cross-correlation of x and y at lags −2 … +2. The simulation confirms this.",
+  "If you use a rhombus instead of a hexagon (all n² a–b pairs, 2n−1 c lines along k = i + j), you get the full linear convolution, which is the same as polynomial multiplication. This is also confirmed numerically."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the standard V/2 half-select scheme still works if all unselected lines in all three families are held at V/2.",
+   "reason": "This correctly states a valid passive pairwise-device programming protocol supported by IN016, but it does not match a distinct benefit or extension in Sections 3 or 5."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "my search found related work but nothing with this geometry.",
+    "Dual-gated MoS₂ memtransistor crossbars already multiply input-dependent quantities within a single device",
+    "I found no reports of triangular or hexagonal three-family layouts. One search is not a literature review, though; patent databases would need a more careful check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It can be rewritten as a sparse, block-structured standard crossbar",
+    "The answer decides whether this is a different layout of a standard crossbar (Cases A and B) or a different operation (Case C)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each triple point holds a three-terminal multiplicative device, the triangular geometry becomes useful.",
+    "both operands are input voltages",
+    "The tri-grid would give inner products at all shifts in one operation."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is a Schur complement: a fixed matrix product, normalized by D, computed in one step.",
+    "The geometry gives no density gain.",
+    "This is interesting but probably of limited use, though it could support three-direction parity checks."
+   ]
+  }
+ }
+}

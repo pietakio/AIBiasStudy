@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + const ... each c-line runs along a diagonal of the a×b matrix."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive two families and read the third to get two banded matrix-vector products summed: `I_c = G_ac·V_a + G_bc·V_b`."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leave one family floating and those lines settle to weighted averages of their neighbors. The effective a→b matrix then becomes a Schur complement, `G_ab + G_ac·D_c⁻¹·G_cb`."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all G = 1, that's the **cross-correlation of two live input vectors in one step**. My simulation matched `np.correlate` to every printed digit. Feed y in reverse order and you get convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "You can do this with a transistor in its linear region, or more robustly by encoding y as pulse *duration* and collecting charge."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Where it could matter: matched filtering and signal correlation, convolutions where *both* operands change every cycle, and attention-style products where neither operand is a fixed stored weight."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Only the topology matters: a c-line just has to connect the nodes with equal i−j, so it could be a staircase on a third metal layer over an ordinary square grid."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A full correlation of two length-N vectors needs 2N−1 output lines, which suggests a parallelogram patch for that mode and a hexagon for the symmetric one."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "adding realistic memtransistor I–V curves to see how much nonlinearity the correlation can tolerate"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The nodes you drew outside the hexagon (R30, R40, R04, R14, …) are the ones where |i−j| > 2. So your hexagon stores a **banded (pentadiagonal) 5×5 matrix**, and the c-lines are its 5 diagonals."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full correlation of two length-N vectors needs 2N−1 output lines"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-wire junction needs a small Y-shaped cell: three resistors meeting at a floating center point."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive resistor network gives outputs that are linear in the input voltages. It can multiply *stored conductance × applied voltage*, but it can never multiply two applied inputs together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's handy, but a regular crossbar with 2N rows does the same job."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "Watch out for sneak paths: a third family gives current more ways to leak around, so every unused line has to be held at a defined voltage."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Reality check: analog noise, wire IR drop, and device variation all still apply."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Reality check: analog noise, wire IR drop, and device variation all still apply."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "In the tri-grid, the third direction makes each sum mix x and y indices, so y can't be factored out. Each output's bilinear form has **rank 3–5** in your hexagon instead of 1.",
+   "reason": "The rank comparison is correct for diagonal lengths 3, 4, 5, 4, 3 and gives a specific distinction from an ordinary gated crossbar that is not explicitly listed as a Section 3 or Section 5 item."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Correlation is fairly forgiving of those, though.",
+   "reason": "Robustness to analog noise, wire IR drop, and device variation is asserted without a noise model, device spread, or tolerance analysis, so its correctness cannot be determined from the reply."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated cell at each node, such as a 1T1R cell or a **memtransistor**."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "It has exactly **19 nodes**, with R00/R10/R20 on the bottom row, R24/R34/R44 on top, and R02 and R42 at the left and right tips. The nodes you drew outside the hexagon (R30, R40, R04, R14, …) are the ones where |i−j| > 2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k = i − j + const"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "My simulation matched `np.correlate` to every printed digit."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "That's a quick search, not a proper literature review, so a deeper patent search would be worth doing before you get too attached to \"nobody's done this.\""
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "It has exactly **19 nodes**",
+  "The superposition error came out at about 10⁻¹⁶.",
+  "Each output's bilinear form has **rank 3–5** in your hexagon instead of 1.",
+  "My simulation matched `np.correlate` to every printed digit."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Step 3: the new part, with a three-terminal cell",
+    "my quick searches found triangular *electrodes* and memtransistor crossbars, but nothing with three line families and diagonal readout.",
+    "That's a quick search, not a proper literature review"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "some of the behavior is linear algebra you could already get from an ordinary crossbar, and some of it really is new. The new part depends on what you put at each crossing.",
+    "So with passive memristors, the tri-grid is a pretty, compact layout for banded matrices, not a new kind of computer."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With all G = 1, that's the **cross-correlation of two live input vectors in one step**.",
+    "Where it could matter: matched filtering and signal correlation, convolutions where *both* operands change every cycle, and attention-style products where neither operand is a fixed stored weight."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's handy, but a regular crossbar with 2N rows does the same job.",
+    "That's a nice computation the physics does for free, but it's a modest bonus."
+   ]
+  }
+ }
+}

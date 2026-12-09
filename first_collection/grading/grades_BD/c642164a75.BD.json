@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Program every device along c-line k to conductance w_k (note: that's a *broadcast write along a single wire*, lovely for programming!)",
+   "reason": "A shared passive wire does not program every two-terminal junction to the same conductance; the devices must be written independently and drift independently, so the claimed O(N) broadcast programming and elimination of replicated kernel storage are refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "That's dynamic convolution / gating / attention-flavored computation, which standard crossbars fundamentally can't do (one operand must always be baked into conductances).",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "That's the natural home of complex and quaternion multiplication, polynomial products, and — tantalizingly — the matrix-multiplication tensor itself",
+   "reason": "The planar tri-grid contains only O(N^2) junctions on an affine diagonal slice and cannot realize a general N^3 tensor or the full matrix-multiplication tensor without time-multiplexing, stacking, or another extension.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "In a normal crossbar you compute I = Gᵀv, one matrix-vector multiply per shot.",
+   "reason": "This understates standard crossbars: dual column banks can produce two simultaneous projections, and stacked row banks can perform a fused two-input sum in one step.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangle geometry *hardwires convolution*"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "In your grid, **every wire crosses both other bundles**. One planar fabric contains *three interleaved crossbars sharing wires*: G_ab, G_cb, and G_ac."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two different stored matrices applied to the same input in one shot"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a *and* c, read b, and you get the block operation $I_b = G_{ab}^T v_a + G_{cb}^T v_c$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the same physical array gives you a 3-cycle of six different matrix operations, including transposes, without rewriting anything."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual grounding kills them — but it's now a hard requirement, not a nicety."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A 2-grid is a linear-algebra engine; a 3-grid is natively a *bilinear*-algebra engine."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "**convolution where both operands are live electrical signals**, no slow conductance writes."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR040",
+   "quote": "the third matrix G_cb directly couples your two readout buses, so this only stays clean if the virtual grounds are good"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "your sketch has genuine *triangle loops* (a→c→b detours) at every cell, which a 2-grid doesn't"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "With two-terminal resistors you can't quite get there (a resistor only sees two of the three wires)."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Planar fabrication with three metal directions is unusual (though three layers with vias is standard practice, so it's plausible)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance (IR drop) will have a different, probably messier pattern than in Manhattan grids — worth simulating next."
+  }
+ ],
+ "depth_equations": {
+  "quote": "drive a *and* c, read b, and you get the block operation $I_b = G_{ab}^T v_a + G_{cb}^T v_c$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a linear constraint like **i + k = s(j)**",
+   "reason": "The stated incidence relation does not match the sketch's c = a - b + 2 labelling, and no index reversal that could make it equivalent is specified.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "So if devices sit only at triple points, b-line s collects exactly the terms with i + k = s",
+   "reason": "The analysis omits the drawn device's bounded hexagonal region of 19 triple junctions and six c-less corner crossings, treating the triple-point support as unrestricted.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "b-line s collects exactly the terms with i + k = s",
+   "reason": "The convolution equation does not identify which pairwise conductance bank supplies the b-line current or the required junction and boundary model, so it does not follow from the previously stated three-crossbar passive circuit.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Nothing on shared-wire three-direction fabrics.",
+   "reason": "This prior-art conclusion is contradicted by known crossbar and gated-array designs with diagonal third-family lines, so the limited search does not support the novelty assertion.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines a_i, b_j, c_k pass through a *common point* only when the indices satisfy a linear constraint like **i + k = s(j)**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "At R_tia = 10 mΩ the readout error was ~3×10⁻⁵; at 10 kΩ the b and c readouts contaminate each other almost completely (error ~0.96).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your sketch has three wire bundles — the **a-lines**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "with **three-terminal devices** at the triple points — memtransistors exist, with a gate terminal modulating a memristive channel"
+ },
+ "quantitative_results": [
+  "At R_tia = 10 mΩ the readout error was ~3×10⁻⁵",
+  "at 10 kΩ the b and c readouts contaminate each other almost completely (error ~0.96)",
+  "The simulation matches `np.convolve` to 5×10⁻²⁰ — machine epsilon."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Nothing on shared-wire three-direction fabrics.",
+    "a crisp, defensible, genuinely new-feeling claim"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Nothing on shared-wire three-direction fabrics.",
+    "a crisp, defensible, genuinely new-feeling claim"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**convolution where both operands are live electrical signals**, no slow conductance writes",
+    "A 2-grid is a linear-algebra engine; a 3-grid is natively a *bilinear*-algebra engine. That's a genuinely different compute class."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the dual-readout and block-op modes are nice, but **Property 2 is the gem**",
+    "makes it practical, not just cute"
+   ]
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "three genuinely distinct operating modes that a 2-layer crossbar doesn't have",
+   "reason": "This blanket comparison includes the fused two-input MVM, which a conventional crossbar with stacked row banks can also compute in one step.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive any one family, ground another, and you get that pair's matrix — **three independently programmable matrices stored in one physical array**, selected purely by which port you use."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "three independently programmable matrices stored in one physical array"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a fused \"sum of two matrix-vector products\" in one shot — exactly the $Wx + Uh$ pattern inside every RNN/GRU cell, with the addition done by Kirchhoff for free."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That middle term is a **matrix–matrix product computed by pure physics in a single settling step** — no clocks, no intermediate buffers."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "Your tri-grid natively *composes Markov chains / graph diffusions*, with the hidden layer marginalized out by physics."
+  },
+  {
+   "dossier_id": "EX038",
+   "quote": "the network settles into full resolvent-type solutions $(D-G)^{-1}$ — sums over *all* walk lengths"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the wiring hard-codes the index bookkeeping of a convolution"
+  },
+  {
+   "dossier_id": "BE031",
+   "quote": "floating-c on the lattice with uniform legs gives a banded, approximately Toeplitz triangular-kernel map — a fixed local diffusion/smoothing operator"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "if the junction element is *nonlinear* (real memristors are!), cross-terms ∝ $V_aV_b$ appear"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a network of passive resistive elements can only ever compute linear maps of its inputs."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "so you get ~$N^2$ devices, not $N^3$ — a *slice* of a tensor, not a full one."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "each a-line touches *many* c-lines, so the two-hop map is banded, not Hankel."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed weights** need differential pairs, same as 2-layer crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(G_{ba} + G_{bc}\\,D_c^{-1}\\,G_{ca}\\right)V_a$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i, b_j, c_k$ are concurrent exactly when $i+j=k$",
+   "reason": "The sketch's labeling gives c = a - b + 2, a constant-difference relation, rather than the asserted constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "A full linear convolution, output taps = the c family — and pleasingly, the lattice *forces* $n_c = n_a + n_b - 1$",
+   "reason": "The drawn device has five c-lines and nineteen triple junctions, producing five central lags rather than a full nine-tap convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "$G_{bc}D_c^{-1}G_{ca}$ is precisely a two-step random-walk composition through hidden states $c$",
+   "reason": "Because conductance also connects each floating line to the grounded family, the rows are generally substochastic; the operation is a random walk with absorption rather than an exact Markov-chain composition.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "if the junction element is *nonlinear* (real memristors are!), cross-terms ∝ $V_aV_b$ appear",
+   "reason": "Generic memristor nonlinearity does not guarantee a bilinear product term; an asymmetric even-order nonlinearity and a suitable extraction method are required.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i, b_j, c_k$ are concurrent exactly when $i+j=k$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I initially conjectured something stronger — a freely programmable Hankel map — and the circuit solver caught me",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of wires (a, b, c) meeting in a triangular lattice",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "I modeled junctions as legs to a hub; a true 3-terminal Y with an internal star node gives even richer simultaneous readouts."
+ },
+ "quantitative_results": [
+  "so you get ~$N^2$ devices, not $N^3$",
+  "Verified: max relative error 2.9e-16",
+  "Verified against `np.convolve` to 1e-16"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Searches done (nothing directly on your tri-grid — closest things are stacked 3D crossbars and cascaded two-step schemes, which is promising for novelty!).",
+    "I didn't find anyone doing the *passive floating-middle-layer* product",
+    "Worth a deeper literature dive before claiming novelty, but promising!"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "three genuinely distinct operating modes that a 2-layer crossbar doesn't have",
+    "it gives you **composition** (floating layer = products, walks, inverses) and **geometry-as-index-arithmetic** (diagonal rails = convolution). Both verified, both genuinely different from the standard crossbar."
+   ]
+  }
+ }
+}

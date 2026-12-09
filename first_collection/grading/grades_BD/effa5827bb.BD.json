@@ -1,0 +1,168 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Superposition holds no matter how clever the geometry, so with plain resistors you can never get products of two *live* inputs ($x_i y_k$ terms)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If three bare wires touched, everything shorts. Your drawing's per-crossing resistors are the right instinct; the clean abstraction is a 3-device star per node"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full convolution wants $2N-1$ b-lines for $N\\times N$ inputs"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths** get worse with three families, not better — the standard fix (virtual-ground readout on the sensed family, which I assumed above, plus selector devices) still applies."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "flattening forces the constraint $m = i+k$, i.e. $T_{ikm} = w_{ik}\\,\\delta_{m,i+k}$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "You don't get a bigger computational class from the planar geometry (that would need true 3D)"
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "a tri-grid naturally does 1D convolution, so does stacking tri-grids give separable 2D convs cheaply?"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add wire resistance to the model — the nodes then couple and we'd see how array size degrades the convolution fidelity"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A node can't carry an arbitrary triple (*i*, *j*, *k*): if node $(i,k)$ is the crossing of $a_i$ and $c_k$, then the horizontal line through it is forced to be"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a two-operand linear combine in one shot."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "for $N$ a-lines and $N$ c-lines, the anti-diagonals $i+k$ run over $2N-1$ values — exactly the length of a full convolution output. Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive the b-lines with a vector $z$ and read the a-lines instead, and the same array computes the **correlation** $I_{a,i} = \\sum_k \\gamma_k z_{i+k}$ — the transposed convolution (also verified exactly)."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "With nonlinear nodes: multiplication of two live signals."
+  },
+  {
+   "dossier_id": "EX033",
+   "quote": "The squares and linear terms are nuisance, but a four-measurement differential scheme"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "convolution of **two live inputs**, i.e., analog polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "is the cube flattened into the plane — and flattening forces the constraint $m = i+k$, i.e. $T_{ikm} = w_{ik}\\,\\delta_{m,i+k}$."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "the three line families (your $a$-diagonals, horizontal $b$-lines, $c$-diagonals) all pass through **shared triple points**."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "if node $(i,k)$ is the crossing of $a_i$ and $c_k$, then the horizontal line through it is forced to be\n\n$$j = i + k.$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "With one star of three devices per triple point and the conductances tied along the c-direction, driving the a-lines with $x$ and reading the b-lines at virtual ground gives exactly $I_{b,m} = (\\gamma * x)_m$, where the effective kernel is the current-divider expression $\\gamma_k = \\frac{G^a_k G^b}{G^a_k + G^b + G^c}$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Simulated with a $G_1 u + G_2 u^2$ device and full Newton solves per node: the extracted output matches $\\mathrm{conv}(x,y)$ to ~0.4% at 100 mV drive, improving to 0.02% at 10 mV (residual error is the third-order term, shrinking as expected)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$j = i + k.$$",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation; the stated sum relation requires an explicit index reversal and offset and changes the native correlation/convolution interpretation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "all pass through **shared triple points**",
+   "reason": "This omits the finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "driving the a-lines with $x$ and reading the b-lines at virtual ground gives exactly $I_{b,m} = (\\gamma * x)_m$",
+   "reason": "The star-junction transfer and current-divider kernel are stated without specifying the c-family boundary condition; the non-driven family must be appropriately grounded or clamped for this decoupled expression."
+  }
+ ],
+ "quantitative_results": [
+  "Your sketch has 5 b-lines for a 5×5 rhombus; the \"ideal\" version wants 9.",
+  "The nodal analysis matches `np.convolve` to $10^{-16}$.",
+  "the extracted output matches $\\mathrm{conv}(x,y)$ to ~0.4% at 100 mV drive",
+  "improving to 0.02% at 10 mV"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "In your geometry the weight-sharing is structural.",
+   "reason": "In a passive array, sharing a c-wire does not make the separate junction conductances equal or update them as one device; each device is programmed and drifts independently, so the claimed structural weight sharing and common tap programming are refuted."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "your 5 horizontal lines for a 5×5 rhombus are tapping every other anti-diagonal, which computes a stride-2 convolution.",
+   "reason": "The drawn five-wire third family covers the five central diagonals and 19 triple junctions, not every other anti-diagonal, so the claimed native stride-2 convolution is a false capability based on misread geometry."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the $i+j+k=\\text{const}$ dataflow is the same structure as Kung's classic systolic convolution arrays from the 1980s, and there's active work on memristive convolution accelerators and 3D crossbars.",
+    "What I haven't seen is exactly your move — the *planar triangular* passive array where the third wire family serves as the weight-tying/programming/backward-pass axis.",
+    "I'd bet the forward/backward/update-triad framing in particular is underexplored."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That's the genuinely new thing your geometry buys — the translation invariance is enforced by the drawing itself, not by programming.",
+    "This is tantalizing for learning hardware, because a convolutional layer's training loop needs precisely this triad",
+    "convolution of **two live inputs**, i.e., analog polynomial multiplication.",
+    "You don't get a bigger computational class from the planar geometry (that would need true 3D), but you get an important structured class — Toeplitz/convolutional operators — with the structure enforced physically rather than by redundant programming."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a variant worth exploring is putting the memristor *in series in the c-line itself* so each tap is physically one device.",
+   "reason": "This modification is not analyzed, and it is unclear how a single series c-line memristor would establish each kernel tap while preserving the proposed star-junction readout and addressing behavior."
+  }
+ ]
+}

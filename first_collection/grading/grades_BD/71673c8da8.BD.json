@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The rotations come for free. Any family can play source, gate or drain, giving six role assignments.",
+   "reason": "A standard FET or memtransistor has an insulated, asymmetric gate, so the same physical array cannot freely rotate all source, gate, and current-readout roles; at most two of the three readout directions are generally usable.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the triangular lattice ties the three line indices together with a linear rule."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your tri-grid uses those sites for the \"plane\" of the tensor where the index rule holds. That is exactly the structure convolutions and correlations need."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "one input family can feed two output families at once, so a single drive computes two products, W₁x and W₂x."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "And if you leave the c-lines floating, they act like a linear hidden layer between a and b."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each device therefore multiplies its two inputs, and each c-line adds up the products from its own diagonal"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products of two runtime signals, like matched filtering, autocorrelation, or the Q·Kᵀ step in transformer attention, are awkward for crossbars because one operand has to be reprogrammed into the array. Here both arrive as voltages, and the whole correlation happens in one analog step."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the b-lines in the other direction, it becomes a convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "it becomes a convolution, which is the same as multiplying two polynomials."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "In practice you'd offset each device a little, or use vertical transistors with the gate wrapped around."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a SPICE-level model with a realistic memtransistor I–V curve to estimate accuracy"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "And if you leave the c-lines floating, they act like a linear hidden layer between a and b. But no new kind of computation appears.",
+   "reason": "This dismisses the distinct cyclic floating-family Schur-complement operating mode, including its two-layer map and direct skip path, immediately after mentioning its hidden-layer behavior.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general three-index tensor needs N³ values, but a flat 2D lattice only has about N² sites."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon gives full coverage only near lag 0. Lags far from zero get fewer terms."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "To get a real three-way interaction you have to multiply two signals, and passive linear elements can't do that."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it connects one pair of lines. At a triple point you can place up to three of them (a–b, b–c, a–c), or a Y with a floating centre node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, the Y is equivalent to the three-device version."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A circuit depends only on which lines connect to which, not on the angles they cross at."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Suppose each triple point holds a gated device: a transistor-like memristor, called a memtransistor, or an ECRAM or FeFET cell."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The gate input only works above threshold and is only approximately linear, and the drain voltage must stay small."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "You'd likely need offsets or differential pairs for signed values, much like current crossbars."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A device connecting levels 1 and 3 has to pass through level 2."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i-j\\,=\\,k-2} w_{ij}\\, x_i\\, y_j$$ ... I checked this numerically against `np.correlate` and it matches exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "The simulation confirms superposition holds to machine precision.",
+   "reason": "The passive analysis is limited to ideal linear operation and does not address the dominant passive non-idealities of sneak-path currents and interconnect series resistance.",
+   "reference": "ER097"
+  },
+  {
+   "component": "rigor",
+   "quote": "you could build the same thing as a standard crossbar or as two stacked crossbars sharing a middle line",
+   "reason": "Two stacked crossbars sharing only the middle line provide an open a–b–c chain and cannot by themselves reproduce the direct a–c coupling and triangular loops of the delta tri-grid.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "That's fine for correlation (it's the natural \"valid\" region)",
+   "reason": "The five retained central lags of the drawn device constitute a truncated 'same'-mode output, not the 'valid'-mode region.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Line a_i, line b_j and line c_k pass through the same point only when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The gate input only works above threshold and is only approximately linear, and the drain voltage must stay small.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, that gives 19 triple points, all with |i − j| ≤ 2. That set is your shaded hexagon. The other 6 a–b crossings (R30, R40, R41 and the matching ones top-left) have no c-line through them",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a gated device: a transistor-like memristor, called a memtransistor, or an ECRAM or FeFET cell."
+ },
+ "quantitative_results": [
+  "With 5 lines per family, that gives 19 triple points, all with |i − j| ≤ 2.",
+  "The other 6 a–b crossings (R30, R40, R41 and the matching ones top-left) have no c-line through them",
+  "The simulation confirms superposition holds to machine precision.",
+  "I checked this numerically against `np.correlate` and it matches exactly.",
+  "Any family can play source, gate or drain, giving six role assignments.",
+  "reports 2048-device arrays"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal MoS₂ memtransistor crossbars do exist",
+    "Those arrays use square layouts, and the gate isn't used as an analog multiplicand with a diagonal summing line.",
+    "I found nothing describing a 60° three-family lattice."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Case 1: Passive two-terminal memristors give nothing new",
+    "you could build the same thing as a standard crossbar or as two stacked crossbars sharing a middle line (3D crossbars like that already exist)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each crossing, the triangular geometry gives you something useful: it computes a correlation between two live input vectors.",
+    "As a lattice of three-terminal multiplying devices, it is a compact, single-step hardware correlator or convolver for two live signals, and that is where I think your idea is worth pursuing."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid can't compute anything a normal crossbar can't.",
+    "As a resistor network, the tri-grid is a rearranged crossbar."
+   ]
+  }
+ }
+}

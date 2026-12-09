@@ -1,0 +1,144 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, wire c_k passes through R_ij when `k = i − j + 2`."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Your sketch as drawn (drive a, read currents on b and c): this gives two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective a→c matrix becomes `G_ac^T + G_bc^T · D^-1 · G_ab^T`, where D is the total conductance on each b wire. That is a passive two-layer cascade plus a skip connection, with each b wire settling at a weighted average."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "it still collapses to a single matrix unless you add a nonlinearity on the b wires. With one, you have a hidden layer with skip connections in one array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights this is the cross-correlation of the a and c voltage vectors. Driving b and c and reading a gives a true convolution; the script confirms both against numpy."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the c wires act as a convolution kernel that is set by voltages, so it can be changed instantly. Weight sharing is done by the wire geometry rather than by copying conductances."
+  },
+  {
+   "dossier_id": "BE058",
+   "quote": "a one-hot input on a and on c produces current on exactly one b wire, at the index given by their difference (or sum, read the other way)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The limits are that the tensor is not general (about N² of N³ entries exist)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Pair-only crossings: R03, R04, R14, R30, R40 and R41 have no c wire"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Everything remains one linear resistive network, so there is no new class of computation."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "It is equivalent to a folded 5×10 ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product is only clean for small signals. With a square-law transistor model the deviation from an ideal product was about 17% at 0.5 V drain signal, 3% at 0.1 V and under 1% at 0.02 V."
+  }
+ ],
+ "depth_equations": {
+  "quote": "the effective a→c matrix becomes `G_ac^T + G_bc^T · D^-1 · G_ab^T`, where D is the total conductance on each b wire. That is a passive two-layer cascade plus a skip connection, with each b wire settling at a weighted average. The nodal solve agrees with this formula to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "a tripartite graph contains triangles, which a normal crossbar cannot.",
+   "reason": "Tripartiteness alone does not imply triangles; the odd cycles here arise specifically from the K_3 triangles formed by the three intersecting wire families.",
+   "reference": "ER082"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling, wire c_k passes through R_ij when `k = i − j + 2`.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "With a square-law transistor model the deviation from an ideal product was about 17% at 0.5 V drain signal, 3% at 0.1 V and under 1% at 0.02 V.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Triple points: 19 of your 25 a–b crossings are true triple points (the shaded hexagon).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds one gated device: channel from a_i to b_j, gate on c_k, with current roughly proportional to gate voltage times channel voltage."
+ },
+ "quantitative_results": [
+  "19 of your 25 a–b crossings are true triple points",
+  "It is equivalent to a folded 5×10 ordinary crossbar.",
+  "The nodal solve agrees with this formula to machine precision.",
+  "about N² of N³ entries exist",
+  "about 17% at 0.5 V drain signal",
+  "3% at 0.1 V",
+  "under 1% at 0.02 V"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "That may matter for Ising or Hopfield-style machines, though I have not worked this through.",
+   "reason": "The reply does not specify signed or inverting couplings, coupled oscillators, or a concrete energy-based operating mode, so the proposed Ising/Hopfield relevance remains unresolved."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the distribution of a sum of two random variables all have this index structure.",
+   "reason": "For independent discrete random variables, the probability mass function of their sum is a discrete convolution, which is a correct additional application not separately listed in the dossier."
+  },
+  {
+   "kind": "benefit",
+   "quote": "each c wire touches one cell per row and per column, so it selects a diagonal set of cells with no shared lines.",
+   "reason": "Within the active region, a fixed c-line addresses cells on distinct a- and b-lines, giving a conflict-free diagonal selection pattern; this specific addressing observation is not a separate dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The multiplicative part is not new: dual-gated MoS2 memtransistor crossbars have been reported doing quadratic multiplications and single-step attention scoring.",
+    "My two quick searches found no 60° three-family layout and nothing tying that geometry to convolution, but that was a shallow look, not a literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal (gated) device it computes convolutions and correlations.",
+    "the c wires act as a convolution kernel that is set by voltages, so it can be changed instantly.",
+    "the product is only clean for small signals."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Everything remains one linear resistive network, so there is no new class of computation.",
+    "That is a passive two-layer cascade plus a skip connection, with each b wire settling at a weighted average."
+   ]
+  }
+ }
+}

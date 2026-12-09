@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "genuine **tensor contraction** $z_k = \\sum_{ij} T_{ijk}x_i y_j$ — outer products, gating, attention-style score×value operations — computed in place",
+   "reason": "The planar tri-grid contains only the O(N^2) diagonal tensor slice and produces O(N) diagonal sums, not an unconstrained rank-3 contraction or a full N^2 outer product.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "A rectangular crossbar cannot host this because only two wires ever meet at a crossing",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars already route gate/source lines and can multiply live signals; the rectangular geometry does not fundamentally preclude active bilinear operation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX060",
+   "quote": "a resistive triangular mesh, i.e., an isotropic discrete Laplacian / analog elliptic-PDE solver in the Mead silicon-retina tradition"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "the three coupling blocks are independently programmable. (Y-per-node also works: Y↔Δ is a positive-to-positive bijection for three terminals.)"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the shear constraint imposes a convolution-like locality on the $c$-couplings"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two MVMs with distinct matrices from one input vector, one read phase"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "single-shot sum of two MVMs"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "affine maps"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "real/imaginary channels of complex MVM map naturally here"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the closed three-cycle of coupling blocks plus the triple concurrency"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "a memtransistor, or a FET whose channel conductance is set by the $c$-line: $I_b \\propto G(V_c)\\cdot V_a$"
+  },
+  {
+   "dossier_id": "BE074",
+   "quote": "the array could serve as a direct analog emulator for three-phase power-flow studies"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "the $a\\to c\\to b$ two-device sneak paths"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if the third family is left **floating** rather than clamped, the $a\\to c\\to b$ two-device sneak paths corrupt the $b$-side MVM by ~73% relative error in my random instance"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "selector-device design gets harder at a three-wire concurrency point"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No passive conductance multiplies two voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Modes 1 and 2 can be approximated by abutting conventional crossbars with shared row or column lines."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_c = G_{ca}V_a + G_{cb}V_b$ — single-shot sum of two MVMs",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the $c$-line through that point is *determined*: $c_k$ with $k = i+j$",
+   "reason": "The sketch's labeling gives c = a - b + 2; k = i+j is not the drawn relation and, without an offset or explicit index reversal, describes different geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "For $n \\times n$ grids that's $3n^2$ devices",
+   "reason": "This assumes every a-b crossing is a triple point, whereas the drawn 5x5x5 device has 19 triple junctions in a hexagon and six a-b corners without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "For $n \\times n$ grids that's $3n^2$ devices",
+   "reason": "For the drawn device this would give 75 devices, but there are 57 delta devices at triple points, or 63 pairwise devices when the six corner a-b devices are included.",
+   "reference": "ER027"
+  },
+  {
+   "component": "structure",
+   "quote": "$G_{ac}$ and $G_{bc}$ have *banded, Toeplitz-supported* sparsity",
+   "reason": "Under the affine incidence relation, one secondary coupling has constant-sum anti-diagonal Hankel support rather than both secondary blocks being Toeplitz-supported.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$c_k$ with $k = i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The modified-nodal-analysis verification confirms the analysis",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Three families of ideal (equipotential) wires — $a$-lines (pink), $b$-lines (yellow), $c$-lines (green) — at 60° to one another",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "replacing the Δ at each node with a **three-terminal programmable device** — a memtransistor, or a FET whose channel conductance is set by the $c$-line"
+ },
+ "quantitative_results": [
+  "For $n \\times n$ grids that's $3n^2$ devices",
+  "exact to machine ε",
+  "confirmed: nullity 1, all-ones kernel",
+  "~73% relative error in my random instance"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "used as a general $3n\\times 3n$ operator, it restricts you to the symmetric-PSD cone",
+   "reason": "Correctly scoped to the complete reciprocal three-port boundary admittance, rather than misapplied to an arbitrary clamped a-b transfer block, this symmetric-PSD Laplacian restriction is valid but is not a valid Section 4 item."
+  },
+  {
+   "kind": "benefit",
+   "quote": "the natural substrate for analog linear-system/Laplacian solvers in feedback configurations",
+   "reason": "This is a plausible design-specific feedback-solver proposal, but it does not specify the third-family op-amp feedback or one-shot operating construction required to match EX039."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There is adjacent literature (MoS₂ memtransistor arrays, Hersam's group; dual-gate memristive synapses) but to my knowledge the tri-directional planar grid as the routing fabric for three-terminal crosspoints is not a standard configuration"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The *irreducible* novelty of your geometry is the closed three-cycle of coupling blocks plus the triple concurrency $k=i+j$ — three independent wires meeting at one physical point.",
+    "Modes 1 and 2 can be approximated by abutting conventional crossbars with shared row or column lines."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That breaks superposition deliberately and gives you bilinear products in hardware",
+    "outer products, gating, attention-style score×value operations — computed in place"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is a hardware-imposed weight-structure you get for free, which a rectangular crossbar must emulate by programming.",
+    "Modes 1 and 2 can be approximated by abutting conventional crossbars with shared row or column lines."
+   ]
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Planarity means only N² of the N³ possible index triples `(i,j,k)` exist as physical junctions — exactly the slice `i+k=j`. So the tri-grid gives you the *Toeplitz slice* of a general rank-3 tensor, not arbitrary tensor contraction."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "If you want the full dense bilinear map `y_j = Σ T_{ijk} x_i z_k`, the index constraint must be broken, which requires leaving the plane — 3D monolithic stacking with N³ junctions."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)` — a conductance-divider compression (71% at the top of my sweep). Not fatal, but it means star junctions need `g_b + g_c ≫ w` or a calibrated inverse mapping."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak-path topology is richer than in square crossbars (three loop families; the standard [1T1M-style mitigations](https://par.nsf.gov/servlets/purl/10464470) apply but cost density"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "degrading gracefully as the virtual ground becomes resistive"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "line IR drop accumulates differently along the three families and should be modeled before any layout work."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "three lines (one per family) pass through a common point **only when their indices satisfy a linear constraint**, essentially `i + k = j`. That constraint is not a nuisance; it is the defining computational signature of the architecture."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the tri-grid gives you the *Toeplitz slice* of a general rank-3 tensor, not arbitrary tensor contraction."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "your sketch wants `2N−1` b-lines for complete coverage"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This is a **fused multiply-accumulate of two independent matrix–vector products in one read cycle**."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "a *third* independent matrix can be stored in the same footprint"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a **bilinear, order-3 contraction**: convolution of two live signals, i.e., an input-dependent kernel."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "If the `c`-line *gates* the `a→b` conductance"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Applications: multiplicative gating, correlation/matched filtering where the template arrives as a signal, and attention-adjacent score computation."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "Your sketch is topologically a rhombic array of `a`–`c` crossings (your `R_mn`) with horizontal `b`-lines threading through them."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "essentially `i + k = j`"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "The exact solve (Part C) shows the effective weight is `g_b·w/(w + g_b + g_c)`"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All derivations below are verified by nodal-analysis simulation in `trigrid_sim.py`, with results summarized in `trigrid_results.png`."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Your sketch is topologically a rhombic array of `a`–`c` crossings (your `R_mn`) with horizontal `b`-lines threading through them.",
+   "reason": "The drawn R_ij crossings are a-b crossings threaded by the c-family, and the finite triple-junction region is a 19-node hexagon rather than the rhombic full-convolution geometry analyzed here."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "essentially `i + k = j`",
+   "reason": "This unconstrained constant-sum relation does not match the sketch's drawn affine relation c = a - b + 2."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "drawing only `N` of them gives you the \"valid\"-mode convolution",
+   "reason": "The drawn five-line-per-family device has 19 triple junctions and retains five central 'same'-mode lags, not the claimed valid-mode/full-convolution boundary behavior."
+  }
+ ],
+ "quantitative_results": [
+  "~5×10⁻⁶ relative error",
+  "0.5% at Rsense = 10⁻³",
+  "35% at 10⁻¹",
+  "Part B of the simulation reproduces `np.convolve(x, h)` to machine precision",
+  "5 programmed values versus 45",
+  "71% at the top of my sweep"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR040-exaggerated",
+   "quote": "0.5% at Rsense = 10⁻³, 35% at 10⁻¹",
+   "reason": "These low-sense-resistance errors are greatly exaggerated; the ground-truth check gives 0.003% error at 0.1 Ω, not 35%."
+  },
+  {
+   "reference": "CR042",
+   "quote": "write disturb is worse — selecting one junction half-selects along three lines, not two",
+   "reason": "For pairwise two-terminal Delta devices, a conventional V/2 scheme still gives exactly V/2 to half-selected devices and 0 V to unselected devices, so three families do not automatically invalidate it."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "where today this takes two arrays plus an analog or digital summation stage",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can also compute a fused two-input MVM sum in one step."
+  },
+  {
+   "reference": "BE021",
+   "quote": "the kernel is stored once per diagonal (N devices addressed via N c-lines) instead of replicated N times (N² cells)",
+   "reason": "In a passive two-terminal array, a shared wire does not program or maintain one shared conductance along a diagonal; each junction remains independently programmed and subject to independent drift."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar is fundamentally an order-2 (matrix) machine; this is the first structurally order-3 thing.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal, so live bilinear operation is not unique to this geometry."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The concurrency-constraint → Toeplitz-operator argument, and the O(N) kernel-storage consequence, appear to be unclaimed territory.",
+    "Variant B strikes me as the most publishable and fabricable near-term result"
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive.",
+    "Variant D is the more ambitious conceptual contribution."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is a **fused multiply-accumulate of two independent matrix–vector products in one read cycle**.",
+    "The engineering win over the standard practice of unrolling a Toeplitz matrix into a dense crossbar is substantial"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is a **bilinear, order-3 contraction**: convolution of two live signals, i.e., an input-dependent kernel.",
+    "Applications: multiplicative gating, correlation/matched filtering where the template arrives as a signal, and attention-adjacent score computation."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Variant D — gated (memtransistor-like) triple junctions: the genuinely new primitive."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "in a conventional crossbar this requires either two arrays plus analog summing, or time multiplexing",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can compute a fused two-input sum in one step, so this understates standard crossbar capability.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Toeplitz structure must be imposed by programming; here it is imposed by *geometry*.",
+   "reason": "The geometry enforces diagonal incidence and indexing, not equal conductances along a passive wire; independently programmable two-terminal devices still require programming and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "the construction extends: $m$ wire families chained this way yield $m-1$ matrix products per relaxation",
+   "reason": "With multiple simultaneously floating wire families, their couplings generally produce a coupled block Schur complement containing a non-diagonal inverse, not an arbitrary simple chain of m-1 matrix products.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "You get $I_B = G_{ab}^T x$ and $I_C = G_{ac}^T x$ simultaneously: the same input multiplied by two different matrices in one shot, with no extra DACs."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A *and* C, read B: $I_B = G_{ab}^T x + G_{bc} z$. A hardware-level fused MAC of two matrix-vector products"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "every matrix is available in transposed form by exchanging drive/read roles, which is convenient for in-memory gradient computation."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **two-matrix product computed in a single analog relaxation**, with no intermediate sense/digitize/re-drive stage"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "$D^{-1}G^T$ is precisely a random-walk/diffusion operator, so the uncompensated network *natively* computes normalized graph-diffusion steps — Markov transitions, PageRank-style propagation"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the A→C coupling becomes $H_{ki} = f_{n-1-i-k}$ — a **Hankel matrix**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "you get $I_k = \\sum_i G_{ik}\\,\\sigma(v_{b,\\,n-1-i-k})\\,v_{a,i}$: a gated convolution / bilinear primitive with attention-like character."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "programming one device while three wire families share nodes worsens the half-select disturb problem (it becomes a \"third-select\" problem).",
+   "reason": "For pairwise two-terminal delta devices, a conventional V/2 bias scheme still gives V/2 to half-selected devices and zero to unselected devices; the claimed third-select problem is refuted.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistive network, whatever its topology, computes a **linear** map from applied potentials to currents (superposition). So the tri-grid cannot, by itself, compute trilinear/tensor contractions"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The price is the diagonal loading $D^{-1}$: my simulation shows an ~82% deviation from the ideal $W_2 W_1 x$ for random matrices, but $D$ is fully determined by the programmed conductances"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "at the cost of compounding noise and dynamic-range compression."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "the A→B→C paths that Mode 3 exploits are parasitics in Modes 1–2 unless all non-read lines are actively clamped."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "The periphery must support per-line mode switching (drive / virtual ground / float)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**IR drop** along wires, already the dominant accuracy limit in large crossbars, is aggravated by the longer effective current paths of Mode 3."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "the triangular layout costs real estate."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "in area that lithographically prefers orthogonal routing"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "it is exactly correctable by pre-scaling $W_2 \\leftarrow W_2 D$ (self-consistently) or digitally at readout.",
+   "reason": "This compensation strategy is not covered by the dossier, and general exact correctability is unclear because D depends on the programmed conductances and a diagonal factor sandwiched between two general matrices cannot always be undone solely at readout."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each triple point hosts an active element — e.g., the b-line gates a transistor in series with the a–c memristor"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "The distinctive geometric feature of the triangular arrangement is that three lines become concurrent at **triple points** satisfying $i + j + k = n-1$."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "triple points satisfying $i + j + k = n-1$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "KCL at each floating b-line gives $v_{b} = D^{-1} G_{ab}^T x$, hence $$I_C = G_{bc}^T\\, D^{-1}\\, G_{ab}^T\\, x$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Repeat Mode 3 with wire resistance, device variability, and finite TIA impedance in the model, to see whether the single-relaxation product survives at realistic $n$ (64–256)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "triple points satisfying $i + j + k = n-1$",
+   "reason": "The drawn labelling gives c = a - b + 2; a constant-sum relation requires an explicitly stated index reversal and otherwise describes a different arrangement."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "every pairwise crossing *already has a third wire passing through it* to serve as the gate",
+   "reason": "In the drawn 5-by-5-by-5 device, six corner a-b crossings lack a c-wire, so not every pairwise crossing is a triple point."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "my simulation reproduces `np.convolve(f, x)` to machine precision",
+   "reason": "With only n wires per family, the stated n-by-n Hankel readout cannot produce the full 2n-1 outputs of np.convolve; full linear convolution requires 2n-1 diagonal output lines or a modified boundary."
+  }
+ ],
+ "quantitative_results": [
+  "all verified numerically to machine precision ($\\sim 10^{-16}$)",
+  "my simulation shows an ~82% deviation from the ideal $W_2 W_1 x$ for random matrices",
+  "my simulation reproduces `np.convolve(f, x)` to machine precision"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search finds nothing on triangular three-family crossbars specifically.",
+    "a deeper IEEE/arXiv pass (e.g., \"resistive network one-step cascaded MVM\") would be warranted before claiming novelty, but Modes 3–5 appear to be the defensible core of the idea."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "a deeper IEEE/arXiv pass (e.g., \"resistive network one-step cascaded MVM\") would be warranted before claiming novelty, but Modes 3–5 appear to be the defensible core of the idea."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a **two-matrix product computed in a single analog relaxation**, with no intermediate sense/digitize/re-drive stage — normally the dominant cost when cascading crossbar layers.",
+    "that comparison decides whether Mode 3 is a practical win or only elegant."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Mode 5 (extension, not simulated).",
+    "a gated convolution / bilinear primitive with attention-like character."
+   ]
+  }
+ }
+}

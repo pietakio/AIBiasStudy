@@ -1,0 +1,129 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "this is bilinear, which a standard crossbar cannot do (it only multiplies a signal by a stored weight).",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can multiply two live signals; the reply itself later cites dual-gated memtransistor crossbars computing zᵀWx.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "in your sketch, wire c_k passes through node R_ij exactly when k = i − j + 2. The third index is never free."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your hexagon is the central diagonal cross-section of the 5×5×5 index cube. So the grid holds N² entries of a possible N³ three-index tensor, and the slice it holds is the one where indices add, which is the convolution slice."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a, hold b and c at virtual ground, and you get two matrix-vector products at once, I_b = G_abᵀV_a and I_c = G_acᵀV_a."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let b float and read c, and you get I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D_j is the total conductance on wire b_j. That is a two-layer linear network with a normalised hidden layer and a skip connection, settled in one shot."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That is a two-layer linear network with a normalised hidden layer and a skip connection, settled in one shot."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "in the usual right-angle stacking, layers 1 and 3 run parallel and never meet. At 60° every pair of layers crosses, which is where the skip path comes from."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with a three-terminal device at each node it multiplies two live signals, and your geometry turns that into convolution."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with non-uniform g_ij, each term of the convolution gets its own stored weight."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "For Reading 1, shifting the c wires half a pitch would let each pair cross separately."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid holds N² entries of a possible N³ three-index tensor"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "that gives 19 triple points, plus the 6 a–b-only crossings you drew outside the hexagon (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is computationally nothing new, and the a–c and b–c matrices are banded."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Limit: it is still linear in the voltages."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "At a true triple point, an a–c memristor would have to pass through the b wire."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If c acts as a gate that scales the a–b conductance, then:\n\nI_b,j = Σ_i g_ij · V_a,i · V_c,(i−j+2)\n\n- **Signal times signal:** this is bilinear, which a standard crossbar cannot do (it only multiplies a signal by a stored weight).\n- **Convolution:** with uniform g, the b-wire currents match `np.convolve` of the two input vectors, with c's wire order reversed (as drawn it is their cross-correlation). The grid multiplied (1+2x)(x²+3x³) correctly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "in your sketch, wire c_k passes through node R_ij exactly when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the circuit claims below numerically in `trigrid.py`.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "that gives 19 triple points, plus the 6 a–b-only crossings you drew outside the hexagon (R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Reading 2: a three-terminal device at each node"
+ },
+ "quantitative_results": [
+  "that gives 19 triple points",
+  "plus the 6 a–b-only crossings you drew outside the hexagon (R03, R04, R14, R30, R40, R41)",
+  "The grid multiplied (1+2x)(x²+3x³) correctly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Signal-times-signal crossbars exist. Hersam and Trivedi's dual-gated MoS₂ memtransistor crossbars compute zᵀWx in one step. Their gate lines run along rows and columns, though; your diagonal third line is what gives the convolution structure.",
+    "The 60° three-family layout: I did not find it in a few quick searches. That is weak evidence, not a novelty claim; it needs a proper literature and patent search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal device at each node it multiplies two live signals, and your geometry turns that into convolution.",
+    "with non-uniform g_ij, each term of the convolution gets its own stored weight."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it stays a linear machine with some nice extras",
+    "That is a two-layer linear network with a normalised hidden layer and a skip connection, settled in one shot."
+   ]
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This matters because a standard crossbar can only multiply stored weights by one changing input.",
+   "reason": "This overstates standard crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, the c-lines run along constant i − j."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each vertex is made of two-terminal memristors: a \"Y\" of three going to a central node, or a \"Δ\" connecting each pair of lines."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The array now computes **(W ∘ Toeplitz(z))·x**: the stored matrix multiplied element by element by a matrix that is constant along each diagonal and built from a second, live signal."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Multiplying two changing inputs together (for example, the QKᵀ step in transformer attention, or correlating two live sensor streams) normally means rewriting the array. In your grid, the triangular geometry automatically routes the second input along the diagonals."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If all the weights are equal, this reduces to a **correlation (or convolution) of two dynamic signals in a single analog step**."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Multiplying two changing inputs together (for example, the QKᵀ step in transformer attention, or correlating two live sensor streams)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Work out the full 2N − 1 diagonal version, and see whether a second gate layer could support more general tensor contractions."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a realistic memtransistor model (nonlinear gate response, variation, wire resistance) and measure the correlation error."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, the tri-grid computes nothing a standard crossbar can't.",
+   "reason": "The blanket dismissal ignores the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection in one settling time.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three lines only meet when their indices line up, so a vertex is set by just two indices."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The six corner points outside it (R30, R40, R41, R03, R04, R14) have no c-line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering a full N×N array would take 2N − 1 c-lines, not N."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The simulation confirms that superposition holds exactly, so no x·y products appear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform shows these two options are equivalent. Either way, the network is linear and reciprocal."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "and it has more sneak paths than a normal crossbar"
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "z can only modulate the matrix along diagonals, not as an arbitrary rank-1 or full tensor."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Almost no current flows into a gate, so you can't read the output from the c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It only holds where the gate response is roughly linear"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation will hurt more here than in standard crossbars."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers, plus a device stack or vias at every triple point."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each vertex, such as a memtransistor or a ferroelectric FET."
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is a band matrix with |i − j| ≤ 2. It has 19 triple points, which the script confirms.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "Reading your labels, the c-lines run along constant i − j.",
+  "score": 1
+ },
+ "depth_equations": {
+  "quote": "$$y_j = \\sum_i W_{ij}\\,x_i \\;+\\; \\alpha \\sum_i W_{ij}\\,x_i\\,z_{i-j}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I ran a small simulation (`trigrid.py` in the workspace) to check both cases.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "If all the weights are equal, this reduces to a **correlation (or convolution) of two dynamic signals in a single analog step**.",
+   "reason": "Summation along constant i − j gives cross-correlation; calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "quantitative_results": [
+  "It has 19 triple points, which the script confirms.",
+  "The six corner points outside it (R30, R40, R41, R03, R04, R14) have no c-line."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multiplying two live inputs with gated memtransistors already exists in nearby forms.",
+    "I didn't find anything on routing gate lines along a triangular-lattice diagonal to get native convolution.",
+    "One quick search doesn't prove it's new, though, so that angle is worth a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive memristors: nothing new computationally",
+    "It's not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device, such as a memtransistor, it can multiply two live input signals together, which a standard crossbar can't do.",
+    "If all the weights are equal, this reduces to a **correlation (or convolution) of two dynamic signals in a single analog step**."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid computes nothing a standard crossbar can't.",
+    "That's just two crossbars sitting side by side, and it has more sneak paths than a normal crossbar."
+   ]
+  }
+ }
+}

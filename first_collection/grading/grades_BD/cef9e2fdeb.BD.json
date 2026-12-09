@@ -1,0 +1,151 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon shape gives the \"same\"-mode convolution (the middle five coefficients) without any extra design. A rhombus-shaped region would give the full convolution"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then the whole thing is still a **linear, reciprocal network**: I = G·V, with G symmetric. ... Passive resistors can't multiply two input signals together."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Using Y–Δ equivalence, each junction acts as three independent pairwise conductances (a↔b, b↔c, c↔a). So you get three banded crossbars sharing one footprint."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A square crossbar plus a family of diagonal lines connects the same way. The triangular layout is the symmetric version, not new connectivity."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A memtransistor's gate behaves differently from its channel, so the clean role rotation in my simulation is idealized."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The device only acts as a multiplier over a limited voltage range"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a triple junction needs three metal layers plus a vertical node."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In every case, **a = b + c − 2**. Your shaded hexagon has exactly 19 triple junctions (3+4+5+4+3), and every one of them follows this rule."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon shape gives the \"same\"-mode convolution (the middle five coefficients) without any extra design."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus-shaped region would give the full convolution, which is also analog polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In its linear region, the current is roughly w·V_gate·V_channel, so each junction multiplies two input voltages by a stored weight. ... **I_a[k] = Σ w · x[b] · y[c], summed over all b + c = k + 2**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**The kernel can be a live input instead of stored weights.** ... In your grid, the kernel can be a voltage you change in real time (dynamic convolution, template matching)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored weights then act as a position-dependent window on top of that."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "With three lines meeting at a junction, you could require all three to coincide. That gives a pre × post × modulator update, which looks a lot like the three-factor (dopamine-gated) plasticity rules in neuroscience."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Your grid has three roles, so convolution and both correlations live in the same array. Those are exactly the operations needed for the forward pass and the gradients of a convolution layer."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The honest part: passive memristors give you nothing new mathematically",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer matrix product with a direct skip path and termination-reconfigurable operation."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal memristive device** at each junction, such as a memtransistor where one line acts as the gate."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your shaded hexagon has exactly 19 triple junctions (3+4+5+4+3), and every one of them follows this rule. The points you labelled R30, R40, R41, R03 and R04 sit outside the hexagon, where only two families cross."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In every case, **a = b + c − 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_a[k] = Σ w · x[b] · y[c], summed over all b + c = k + 2** ... I simulated it with all weights set to 1, and the a-line currents match `np.convolve(x, y, 'same')` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**The three roles aren't truly symmetric in hardware.** A memtransistor's gate behaves differently from its channel, so the clean role rotation in my simulation is idealized. The device only acts as a multiplier over a limited voltage range, and a triple junction needs three metal layers plus a vertical node."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "The points you labelled R30, R40, R41, R03 and R04 sit outside the hexagon, where only two families cross.",
+   "reason": "The enumeration omits R14, although the drawn device has six c-less corner crossings."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "So you get three banded crossbars sharing one footprint.",
+   "reason": "The a–b bank has devices at all 25 crossings; only the a–c and b–c banks are restricted to the 19-junction banded support."
+  }
+ ],
+ "quantitative_results": [
+  "Your shaded hexagon has exactly 19 triple junctions (3+4+5+4+3)",
+  "Then the whole thing is still a **linear, reciprocal network**: I = G·V, with G symmetric. I checked this in simulation.",
+  "I simulated it with all weights set to 1, and the a-line currents match `np.convolve(x, y, 'same')` exactly.",
+  "Your hexagon shape gives the \"same\"-mode convolution (the middle five coefficients) without any extra design.",
+  "Read the c-lines instead and you get a **correlation** (also verified)."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The honest part: passive memristors give you nothing new mathematically",
+    "The triangular layout is the symmetric version, not new connectivity."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I didn't find anyone using a three-family lattice to compute convolution, but my search was quick, so treat that as a lead rather than a novelty claim.",
+    "The pieces are real. Your new ingredient is the **incidence geometry** that turns a bilinear operation into convolution."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's neat for density, but every output is still a matrix-vector product.",
+    "Passive resistors can't multiply two input signals together."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the geometry gives you a third-order (bilinear) operation that a standard crossbar doesn't do directly.",
+    "In your grid, the kernel can be a voltage you change in real time (dynamic convolution, template matching)."
+   ]
+  }
+ }
+}

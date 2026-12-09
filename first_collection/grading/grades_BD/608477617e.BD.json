@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In your grid, **weight-sharing is enforced by the wiring itself**: the b-line physically strings together all the devices that must share the value q_j, so one programming pulse down a b-line updates an entire kernel coefficient everywhere at once.",
+   "reason": "A shared passive wire applies a common voltage, not a common conductance; separate two-terminal junctions program and drift independently, and an a–c device has no b-line terminal through which to enforce weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "This is exactly the *divisive normalization* operation that shows up in models of cortical computation and (loosely) in attention mechanisms — something a 2-layer crossbar fundamentally cannot do, since it's strictly bilinear.",
+   "reason": "The comparison is overstated: a conventional crossbar with floating columns can produce a conductance-weighted average, and the passive tri-grid also remains linear in its applied terminal voltages.",
+   "reference": "ER059-overstatement"
+  },
+  {
+   "quote": "Bonus property: because each fused node touches each line through exactly one device, the nodes decouple and **there are no sneak paths at all** in this mode — arguably better than a square crossbar.",
+   "reason": "Ideal clamping can decouple the nodes, but this does not make the three-family lattice inherently better-behaved than a similarly clamped square crossbar; unclamped third-family wires introduce additional coupling paths.",
+   "reference": "ER100-unbacked"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "three lines a_i, b_j, c_k all pass through the *same point* only when their indices satisfy a linear relation"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So a planar tri-grid does *not* give you a general 3-index tensor T_ijk (there aren't enough points in a plane — a true 3-tensor engine would need a 3D stack of layers). What it gives you is the *slice* of a 3-tensor where k = i + j."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "Each node is a programmable analog blender: u = αV_a + βV_c with α, β set by conductance ratios."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "because each fused node touches each line through exactly one device, the nodes decouple"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The grid has a built-in ℤ₃ symmetry: any family can play input, output, or program/select. Drive a, read b; or drive b, read c; same stored state, three different linear maps — including transpose-like access without rebuilding anything."
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "What does the hexagonal *dual* of your grid (devices on edges, three-direction readout) compute — it smells like a three-angle Radon/tomographic transform of the stored state."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So a planar tri-grid does *not* give you a general 3-index tensor T_ijk (there aren't enough points in a plane — a true 3-tensor engine would need a 3D stack of layers). What it gives you is the *slice* of a 3-tensor where k = i + j."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a true 3-tensor engine would need a 3D stack of layers"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triangles = loops = potential sneak-path nightmare, but virtual-ground readout plus the mode-A decoupling tames it"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "selecting one device at a fused node means half-selecting its two neighbors at the same node"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "With **1 Ω per wire segment**: 0.5% error. With **10 Ω**: 5% error. So IR drop degrades it at about the same rate as a square crossbar of similar size"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$u_{ij} = \\frac{G_a V_{a_i} + G_c V_{c_{i+j}}}{G_a + G_b + G_c}, \\qquad I_{b_j} = \\sum_i G_b\\, u_{ij}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "with natural labeling, **k = i + j**",
+   "reason": "The sketch's labels imply c = a − b + 2; asserting k = i + j without an index reversal and offset mismatches the drawn geometry and its native correlation indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "three lines a_i, b_j, c_k all pass through the *same point* only when their indices satisfy a linear relation",
+   "reason": "The analysis omits the sketch's finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions in a hexagonal active region, while six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "That's the full coefficient set of the polynomial product p(x)·q(x), all 2N−1 coefficients in one shot.",
+   "reason": "The drawn five-c-wire device outputs only five central lags; obtaining all 2N−1 coefficients requires an extended boundary with 2N−1 third-family wires.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "$$u_{ij} = \\frac{G_a V_{a_i} + G_c V_{c_{i+j}}}{G_a + G_b + G_c}, \\qquad I_{b_j} = \\sum_i G_b\\, u_{ij}$$",
+   "reason": "The node-voltage expression omits the b-line voltage term without stating that the b-lines are held at virtual ground, leaving a necessary boundary condition implicit.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "but only as a *select* mechanism, never as a computational port with this concurrency geometry",
+   "reason": "This absolute prior-art claim is unsupported and is contradicted by known crossbar structures using diagonal gate lines for convolution.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with natural labeling, **k = i + j**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I built the full circuit (MNA solve, all three families, resistive wires, memristors at 1–20 kΩ) rather than trusting the ideal formulas",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your triangular grid, something special happens: three lines a_i, b_j, c_k all pass through the *same point* only when their indices satisfy a linear relation",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "With ideal wires, the closed-form expressions above are exact (deviation ~10⁻⁹, numerical noise).",
+  "With **1 Ω per wire segment**: 0.5% error.",
+  "With **10 Ω**: 5% error."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's the genuinely new thing a tri-grid computes that a square crossbar doesn't do natively.",
+    "Your version promotes the third wire to a full participant."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "The wins are *structural*: wiring-enforced weight tying, one-pulse kernel updates, the division nonlinearity, and three-port access — not raw FLOP density.",
+    "a square crossbar is a matrix engine; your tri-grid is natively a convolution engine (Mode 1) and a divisive-normalization engine (Mode 2) — the two operations that square crossbars handle worst."
+   ]
+  }
+ }
+}

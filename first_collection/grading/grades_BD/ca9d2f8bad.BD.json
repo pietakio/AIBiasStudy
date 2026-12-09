@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "where you can choose any family as output and get convolution or correlation",
+   "reason": "With the green lines fixed as insulated memtransistor gates, they cannot serve as current-summing readout lines; only the two channel families provide usable readout directions, so claiming that any family can be output overstates the symmetry.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2, or equivalently i = j + k − 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It holds N², not N³. A flat sheet can only fit the \"plane\" i = j + k of a full 3-tensor. A general trilinear tensor would need a 3D lattice. That plane happens to be exactly the convolution structure, which is lucky, but it is a restriction."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A staircase-routed diagonal gate line on an ordinary square crossbar gives the same index rule."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two MVMs in one shot: drive the reds, read yellow and green together, and you get two different matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Fused sums: drive two families and read the third to get W·x + U·h in a single read. That's the core of an RNN cell."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating a family: if you let the green lines float, they settle on their own, and the red→yellow map becomes a Schur complement, A − B·D⁻¹·C. That's a matrix inverse computed by Kirchhoff's laws for free (also verified)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Make each node a memtransistor with the green line as the gate, so I_ab ≈ g(V_c)·(V_a − V_b). Now each node multiplies two signals. Because red = yellow + green at every node, the current collected on red line i is I_a[i] = Σ_{j+k=i+2} v_j · w_k, which is the convolution v ∗ w. Reading the yellow lines instead (drive red, gate green) gives the cross-correlation."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Both inputs can change on the fly. A normal crossbar multiplies stored weights by an incoming vector. Here both v and w are live signals, so you get signal×signal products (gating, attention-style interactions), which crossbars handle poorly."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Three-factor learning: if a node's update needs all three lines pulsed at once, you get Δw ∝ pre × post × modulator. That's the reward- or error-modulated plasticity rule from neuroscience, and it's hard to do in a crossbar."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "If the green lines wrapped around a cylinder, the convolution would become circular, which brings in Fourier-domain computing."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Programming with triple coincidence (V/3 instead of V/2). Partially selected cells might be better protected from accidental writes than in crossbars. I haven't checked this yet"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "the whole array is still a linear resistive network"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, each node is equivalent to three independent two-terminal conductances: a–b, b–c and c–a. So a passive tri-grid is exactly three overlapping crossbars (banded 5×5 matrices here)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It holds N², not N³. A flat sheet can only fit the \"plane\" i = j + k of a full 3-tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general trilinear tensor would need a 3D lattice."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "the angles don't matter, only the connectivity. A staircase-routed diagonal gate line on an ordinary square crossbar gives the same index rule."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° wiring is awkward on chip"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_a[i] = Σ_{j+k=i+2} v_j · w_k, which is the convolution v ∗ w. Reading the yellow lines instead (drive red, gate green) gives the cross-correlation. The simulation checks both.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "It's the same coordinate system as cube coordinates on hex grids (x+y+z = const).",
+   "reason": "The cube-coordinate analogy omits the axis sign reversals and offset needed to convert the drawn mixed-sign relation into x+y+z = const, so it is not a direct identity in the drawn indices.",
+   "reference": "ER016"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2, or equivalently i = j + k − 2",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "It holds N², not N³. A flat sheet can only fit the \"plane\" i = j + k of a full 3-tensor. A general trilinear tensor would need a 3D lattice. That plane happens to be exactly the convolution structure, which is lucky, but it is a restriction. Fabrication: 60° wiring is awkward on chip, though the angles don't matter, only the connectivity.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Keeping only nodes where all three families exist gives |i − j| ≤ 2, which is exactly your shaded hexagon of 3+4+5+4+3 = 19 nodes.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each node a memtransistor with the green line as the gate, so I_ab ≈ g(V_c)·(V_a − V_b)."
+ },
+ "quantitative_results": [
+  "3+4+5+4+3 = 19 nodes",
+  "The simulation confirms this to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Prior art is close.",
+    "the diagonal-gate convolution may not be fully new",
+    "I didn't find anyone treating it as a symmetric three-family lattice, where you can choose any family as output and get convolution or correlation. That symmetric framing seems to be your own."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With passive memristors only: less new than it looks",
+    "So a passive tri-grid is exactly three overlapping crossbars (banded 5×5 matrices here). It computes no new kind of function."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices: this is where it gets interesting",
+    "Both inputs can change on the fly.",
+    "Three-factor learning: if a node's update needs all three lines pulsed at once, you get Δw ∝ pre × post × modulator."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It still has some useful tricks",
+    "That decides whether this is a packaging trick or a new primitive."
+   ]
+  }
+ }
+}

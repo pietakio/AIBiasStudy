@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Triangles are the smallest unit of frustration, so the tri-grid can host problems of the Ising or max-cut kind that are trivial on a crossbar.",
+   "reason": "In the passive two-terminal case under discussion, non-negative conductances remain ferromagnetic and do not become frustrated merely because the graph contains triangles; no signed or inverting couplings or coupled oscillators are proposed.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "a parallelogram or wrapped layout would give all of them.",
+   "reason": "A parallelogram with enough diagonal wires can provide all nine linear-convolution terms, but cyclic wrapping with five third-family wires produces five-output circular convolution, not all nine linear-convolution terms.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire is determined by the other two."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c, read b | I_b = G_ba·V_a + G_bc·V_c"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Yes: a two-layer product plus a skip connection, in one settling step."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "The network settles to the solution of a coupled linear system."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Here D_b is the diagonal matrix of total conductance on each b wire, so the floating layer computes a normalised weighted average."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "The gain comes when the floating layer is nonlinear (selectors, diode-like I–V curves). Then you have a hidden layer with residual connections"
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "which is the kind of network equilibrium propagation trains."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that is the discrete convolution of the two input vectors, which is also polynomial multiplication, computed in one step by the geometry alone."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Your hexagon returns the 5 central terms of the 9-term convolution; a parallelogram or wrapped layout would give all of them."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "shifting one family by half a pitch splits each triple point into three separate pairwise crossings. That suits Case A; coincident nodes suit Case B."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "No, this is a folded crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with purely linear devices, two layers collapse into one matrix, so there is no gain in expressive power."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon returns the 5 central terms of the 9-term convolution"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical stack, the middle wire shields top from bottom at a triple point. You naturally get G_ab and G_bc but not G_ac."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "these are shorter than in a crossbar (two devices instead of three), so selectors matter more."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_ca + G_cb·D_b⁻¹·G_ba)·V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = constant",
+   "reason": "The sketch's labels imply c = a − b + 2; a constant-sum relation requires reversing a wire family's indexing, which the reply neither states nor derives.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform weights, that is the discrete convolution of the two input vectors, which is also polynomial multiplication",
+   "reason": "On the sketch's constant-difference diagonals, the weighted sum is cross-correlation; polynomial multiplication requires constant-sum diagonals or an explicit reversal of one input sequence.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "i + j + k = constant",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked the main claims below in a small simulation (`trigrid.py` in the workspace).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "For your 5+5+5 wires, that gives 19 triple points in the hexagon. Each pair of families also has 6 crossings with no third wire",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node holds a gated device, such as a memtransistor, where one wire modulates the conductance between the other two."
+ },
+ "quantitative_results": [
+  "For your 5+5+5 wires, that gives 19 triple points in the hexagon.",
+  "Each pair of families also has 6 crossings with no third wire",
+  "Your hexagon returns the 5 central terms of the 9-term convolution",
+  "shifting one family by half a pitch splits each triple point into three separate pairwise crossings",
+  "these are shorter than in a crossbar (two devices instead of three)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the new thing is.",
+    "Two quick searches found nothing with three wire families at 60°, which is not proof that it doesn't exist."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "No, this is a folded crossbar.",
+    "Yes: a two-layer product plus a skip connection, in one settling step.",
+    "Partly: it is an equilibrium network with input injection and no op-amps."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights, that is the discrete convolution of the two input vectors, which is also polynomial multiplication, computed in one step by the geometry alone.",
+    "A crossbar is linear in its inputs and needs kernels unrolled into rows to do convolution; here it comes from the wiring."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yes: a two-layer product plus a skip connection, in one settling step.",
+    "with purely linear devices, two layers collapse into one matrix, so there is no gain in expressive power."
+   ]
+  }
+ }
+}

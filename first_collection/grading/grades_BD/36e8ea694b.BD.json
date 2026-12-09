@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a two-crossbar operation for one crossbar's latency",
+   "reason": "A conventional crossbar with stacked row banks and shared readout columns can also compute the fused sum Ax + Bz in one Kirchhoff-current step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "The kernel is stored once per row, so updating a conv filter touches $O(N)$ devices instead of the $O(N^2)$ a crossbar-Toeplitz-matrix needs.",
+   "reason": "Each passive junction still contains an independently programmed and independently drifting conductance, so a shared wire does not reduce a physical kernel update to O(N) device writes.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "then reading the $c$-lines gives $I_{c,k} = \\sum_i h_{k-i}x_i$ — a **circular convolution, in one analog step**",
+   "reason": "Finite straight diagonals produce truncated linear sums rather than circular convolution; circular operation requires the wrap-around modification introduced only later.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A 2D crossbar is *fundamentally* linear in its input; it can't do this at all.",
+   "reason": "This blanket comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply live gate and channel signals; the restriction applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That incidence relation, \"$i + j + k = \\text{const}$,\" is the whole magic. It's the index pattern of *convolution* (and of polynomial multiplication, Toeplitz matrices, diagonal sums...). Your geometry hard-wires it."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "And with wrap-around diagonals (easy routing trick), it's exactly circulant → the hardware is natively \"Fourier-friendly.\""
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ with $x$, drive $c$ with $z$, read $b$: you get $I_b = A x + B z$ in a single step, from a single array"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "one physical array really does hold three matrices and six operating modes, cycled just by re-assigning which family drives/reads."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "in each mode, the two unused device families carry current (or sit between equal potentials) without corrupting the readout — virtual grounds isolate everything."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "this one computes *ratios* $\\frac{g^a g^b}{g^a+g^b+g^c}$, a built-in normalization"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the node computes products of two line voltages — **bilinear forms** $y_j = \\sum_i t_{ij}\\, x_i z_{i+j}$, i.e. gated convolutions"
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "That triangle implements multiplication by the complex number $p + q\\omega + r\\omega^2$ — and since $1,\\omega,\\omega^2$ positively span the plane, **every complex weight is reachable with purely non-negative conductances**."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "Three times the device density, three coupled matrices in one array."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "At each triple-crossing you now have a choice of device motif"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The classic \"half-select\" write-disturb problem now has *three* line families to juggle; you'd likely need selector devices (1T or 1S per memristor), same as dense 2D arrays but with trickier addressing.",
+   "reason": "For pairwise delta devices, conventional V/2 biasing still places exactly V/2 across half-selected devices and 0 V across unselected devices, so the third family does not itself invalidate standard half-select addressing or establish a need for additional selectors.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "A crossbar's graph is bipartite (no odd cycles); your triangles introduce 3-cycles everywhere. With ideal virtual grounds this doesn't matter (as the sim shows), but during *programming*, or with finite wire resistance, those loops bite harder."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along lines is the usual crossbar scaling wall and applies here too."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication:** three metal routing layers at 60° is unusual but not exotic"
+  }
+ ],
+ "depth_equations": {
+  "quote": "then reading the $c$-lines gives $I_{c,k} = \\sum_i h_{k-i}x_i$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each node sits on one line from each family",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "its index is tied to $i+j$. That incidence relation, \"$i + j + k = \\text{const}$,\"",
+   "reason": "The drawn labelling gives c = a - b + 2; a constant-sum relation requires an explicit index reversal that the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Results from the Kirchhoff simulation of your exact geometry** (N=5, delta nodes, diagonal $c$-lines with wrap-around)",
+   "reason": "Wrap-around diagonals are a modified toroidal device, so calling this the exact drawn geometry invalidates the simulation as verification of the unwrapped array's native circular-convolution equation.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "All three claims check out to machine precision!",
+   "reason": "Machine-precision agreement within an idealized, modified linear network establishes numerical self-consistency, not the claimed passive programming advantage or real-device performance.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the $c$-line through node $(i,j)$ is the **diagonal**, i.e. its index is tied to $i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "With ideal virtual grounds this doesn't matter (as the sim shows), but during *programming*, or with finite wire resistance, those loops bite harder. IR drop along lines is the usual crossbar scaling wall and applies here too.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid has three families — let's use your labels $a$, $b$, $c$ — and the key *geometric* fact is visible right in your sketch: each node sits on one line from each family",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With active three-terminal devices** (ECRAM-style, gate = the third line), the node computes products of two line voltages"
+ },
+ "quantitative_results": [
+  "Three times the device density, three coupled matrices in one array.",
+  "And by symmetry there are **six operating modes** (3 choices of readout family × 2 input assignments), versus a crossbar's two (forward/transpose).",
+  "Drive $a,c$ → read $b$ | fused $y = Ax + Bz$ in one shot | ~$10^{-16}$",
+  "Drive $a$ → read $c$ | **circular convolution** $h * x$ | exactly 0",
+  "Three-phase triples + circulant triangles | **complex MVM** $y = Wx$, all conductances ≥ 0 | ~$10^{-16}$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I did a quick literature check and found nothing on triangular three-family crossbars for analog computing",
+    "So this may genuinely have an unclimbed on it."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I did a quick literature check and found nothing on triangular three-family crossbars for analog computing",
+    "So this may genuinely have an unclimbed on it."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the node computes products of two line voltages — **bilinear forms** $y_j = \\sum_i t_{ij}\\, x_i z_{i+j}$, i.e. gated convolutions / multiplicative-attention-flavored ops.",
+    "A 2D crossbar is *fundamentally* linear in its input; it can't do this at all."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Fused two-input MVM in one shot.",
+    "Native convolution.",
+    "Complex MVM = FFTs, beamforming, phasor math... in one analog step.",
+    "That's a qualitatively new capability, not just a density win."
+   ]
+  }
+ }
+}

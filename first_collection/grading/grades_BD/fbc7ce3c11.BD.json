@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**the physics performs an inversion that the crossbar cannot.**",
+   "reason": "The unqualified comparison is false: conventional crossbars with feedback amplifiers can perform one-step matrix inversion, a point the reply itself later acknowledges.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "The 15×15 response matrix $\\Lambda$ is 100% dense: every $a_i \\to c_k$ coupling is nonzero even though no device connects them directly",
+   "reason": "This fully dense Green's-function-like response results from the invented segmented interior-node mesh, not from the drawn continuous-wire tri-grid.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Your tri-grid is natively a **Poisson/Laplace solver**",
+   "reason": "The drawn continuous equipotential rails do not form a local finite-element PDE mesh; this capability would require explicitly segmenting the wires, which the reply does not propose as a modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular stencil is actually *better* than a square grid here: it gives more isotropic discretization of $\\nabla\\cdot(\\sigma\\nabla u)$",
+   "reason": "This triangular-stencil advantage applies to a segmented local resistor mesh, not to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "for well-connected circular planar networks the map from boundary measurements back to individual conductances is *unique and recoverable*, with an explicit algorithm",
+   "reason": "Unique Curtis–Ingerman–Morrow recovery requires a critical circular planar network; the dense tri-grid patch does not satisfy that requirement, and the reply conflates it with a segmented planar mesh.",
+   "reference": "BE065"
+  },
+  {
+   "quote": "Your three-port geometry maps naturally onto that paradigm: inputs at $a$, outputs at $b$, clamping/teaching signals at $c$.",
+   "reason": "This three-port contrastive/coupled-learning substrate claim is based on the segmented shared-node resistor mesh rather than an established capability of the drawn continuous-rail device.",
+   "reference": "BE068"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE038",
+   "quote": "Injecting currents at the $a$ terminals with $c$ grounded and reading voltages solves $\\Lambda_{red}\\,V = I$ to machine precision in a single settling event"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "grounding $c$ gives $\\Lambda_{ba}$; floating $c$ gives the Schur complement $\\Lambda_{ba} - \\Lambda_{bc}\\Lambda_{cc}^{-1}\\Lambda_{ca}$"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "And *driving* $V_c$ adds an input-independent term: $I_b = M V_a + \\beta V_c$, i.e. **weights and bias vector in one fabric** — directly the affine form of a neural-network layer."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In your mesh, programming one device perturbs its neighbors through shared nodes",
+   "reason": "This is an interior-node segmented-mesh addressing objection; in the drawn device every continuous wire family is directly accessible at its peripheral terminals.",
+   "reference": "CR045"
+  },
+  {
+   "quote": "71 devices vs. 105 free entries in a general 15-terminal response — you get a *structured* family of dense matrices (Green's-function-like), not arbitrary ones.",
+   "reason": "The asserted response-matrix parameter restriction concerns the misread segmented mesh; the drawn device's clamped MVM block can contain an arbitrary unrestricted matrix.",
+   "reference": "CR023"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistors give linear maps regardless of wiring; nonlinearity must come from the devices themselves."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "With two-port devices, a crossbar's matrix is fixed until you rewrite conductances."
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "three resistive segments meet at each lattice point, with the $R_{ij}$ on the segments between nodes"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "I built your topology exactly: 25 interior nodes on a triangular lattice"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$\\Lambda \\;=\\; L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}$"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "The write problem is the real engineering obstacle."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "three resistive segments meet at each lattice point, with the $R_{ij}$ on the segments between nodes",
+   "reason": "This replaces the sketch's continuous wire families and 19 triple junctions with a segmented 25-node resistor mesh, fundamentally misreading the geometry."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "$\\Lambda \\;=\\; L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}$",
+   "reason": "The Dirichlet-to-Neumann formulation is applied to the invented interior-node mesh rather than derived for the drawn continuous-wire tri-grid."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "71 memristors with random programmed conductances in a realistic 10–100 µS range",
+   "reason": "The numerical verification uses the wrong topology and device count, so its quantitative results do not verify claims about the drawn 57-device delta array, or 63 devices including corners."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "crossbar-patent landscape is firmly two-direction",
+   "reason": "This blanket prior-art characterization is unsupported and overlooks known diagonal and third-family crossbar layouts."
+  }
+ ],
+ "quantitative_results": [
+  "71 devices, not 75",
+  "25 interior nodes on a triangular lattice",
+  "15 terminals ($V_{a0..4}$, $V_{b0..4}$, $V_{c0..4}$)",
+  "random programmed conductances in a realistic 10–100 µS range",
+  "The 15×15 response matrix $\\Lambda$ is 100% dense",
+  "residual ~$10^{-22}$ in the ideal simulation",
+  "In the simulation these differ by ~26% in norm",
+  "105 free entries in a general 15-terminal response"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my searches found nothing on a *three-family memristive* triangular fabric per se",
+    "The combination — reconfigurable-by-port-gating + solver-native + memristive adaptation on a recoverable circular-planar topology — looks like open territory."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "your tri-grid is genuinely a different computational object from a crossbar",
+    "The third family is a genuinely new control knob — this is, to me, the most novel property.",
+    "A memristive tri-grid could plausibly be a self-training analog solver"
+   ]
+  }
+ }
+}

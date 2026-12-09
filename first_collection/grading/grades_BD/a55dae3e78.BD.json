@@ -1,0 +1,194 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "On a flat triangular lattice, any two lines meet at most once. So the node count grows like N², not N³."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "Your geometry returns a vector, but only along diagonals."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon, with N *c*-lines, gives the central N outputs (\"same\"-mode convolution)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines carry different numbers of devices (3 to 5), so line resistance (IR drop) and output gain will vary between lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, Ohm's and Kirchhoff's laws keep everything **linear**: I = L·V"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The two layouts are interchangeable by the standard star–triangle conversion."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "The structure of that correction is limited, though: here it has rank ≤ 5."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Making the multiplication accurate requires the transistor to stay in its linear region"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "its threshold-voltage offset to be cancelled. A differential pair is the usual fix."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers are needed."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A device connecting the top and bottom layers must pass through the middle one."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "If you shear the picture into a square grid, the *c*-lines are just the **diagonals** of an ordinary crossbar (all nodes where i − j is the same). A diagonal of a matrix is where a Toeplitz (convolution-type) matrix is constant."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products summed in one read. For example, the *c*-line currents equal (a–c weights)·Va + (b–c weights)·Vb."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the output. You get three input/output configurations from one array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a node device that multiplies two inputs, it computes the **convolution or correlation of two live input vectors in one step**."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "applying a kernel computed at run time, all without reprogramming"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform w you get a position-dependent (locally varying) convolution."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon, with N *c*-lines, gives the central N outputs (\"same\"-mode convolution)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapping the grid onto a torus would give circular convolution."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Standard 1T1R arrays already have three line families (word, bit and source lines). The new part here is routing the third family **diagonally**."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Numbering the *c*-lines in reverse makes it a convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That suits correlating two live signals, multiplying polynomials, or applying a kernel computed at run time, all without reprogramming."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Each node could hold three memristors in a triangle (a–b, b–c, c–a) or in a star around a small floating pad."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "That rule allows 19 nodes, arranged 3–4–5–4–3 along the *b*-lines. A square 5×5 grid has 25."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The index of that line is fixed by the other two: **k = i − j + 2** (or its mirror image, depending on which way you number the *c*-lines)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b,j = Σᵢ w·xᵢ·y₍ᵢ₋ⱼ₊₂₎**\n\nThat is the **cross-correlation of x and y**. Numbering the *c*-lines in reverse makes it a convolution. Both checks match NumPy exactly in the script."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I went through your sketch, worked out its structure, and checked the main claims numerically (`trigrid.py` in the working directory)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "Your nodes R30, R40 and R41, which you drew outside the shading, are exactly the points with no *c*-line.",
+   "reason": "This incompletely enumerates the six c-less corners, omitting R03, R04 and R14 while saying these are exactly the points."
+  }
+ ],
+ "quantitative_results": [
+  "That rule allows 19 nodes, arranged 3–4–5–4–3 along the *b*-lines.",
+  "A square 5×5 grid has 25.",
+  "The superposition test in the script passes to about 10⁻¹⁹.",
+  "here it has rank ≤ 5.",
+  "Both checks match NumPy exactly in the script.",
+  "Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution, also checked in the script.",
+  "Lines carry different numbers of devices (3 to 5)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "Programming a whole diagonal at once through the *c*-lines, which would suit weight-shared (Toeplitz) layers.",
+   "reason": "A shared passive wire applies a common pulse but does not program identical conductances or eliminate independent cell programming and drift."
+  },
+  {
+   "reference": "BE054",
+   "quote": "Choosing the output family switches the operation. Convolution and its two transposes come from the same array. These are exactly the forward pass and the two gradient computations of a convolution layer",
+   "reason": "For the stated insulated-gate memtransistor/FeFET junction, the gate cannot serve as a DC current-summing readout, so all three contractions are not available without a specially symmetric device."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the node is something like a memtransistor or FeFET: the *c*-line acts as a gate on an a–b channel"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still a linear matrix machine with some extra wiring.",
+    "These are real conveniences, but not a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That second version seems to be where the new capability is.",
+    "I found no published triangular or three-diagonal-family crossbar in a quick search, but that is not a full patent or literature review.",
+    "The case for your design has to rest on both operands being live, or on having all three port configurations in one array."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What this version adds over a normal crossbar:",
+    "These are real conveniences, but not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That suits correlating two live signals, multiplying polynomials, or applying a kernel computed at run time, all without reprogramming.",
+    "With non-uniform w you get a position-dependent (locally varying) convolution.",
+    "Extending to 2N − 1 *c*-lines (a rhombus with all N² nodes) gives the full linear convolution, also checked in the script. Wrapping the grid onto a torus would give circular convolution."
+   ]
+  }
+ }
+}

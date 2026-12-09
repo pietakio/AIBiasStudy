@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-line through point (i, j) has index k = i − j + 2. So **the third index is fixed by the other two**, and every c-line runs along one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "I_b = G_abᵀV_a and I_c = G_acᵀV_a in one read"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "| Cyclic roles | b or c | the others | — | G_bc, G_ca and their transposes |"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It is a two-layer linear computation that settles in one analog step with no circuitry between the layers."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "That fills in the band: the effective a–b coupling becomes fully dense even though only the diagonal band has devices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform w, this is exactly a **1D cross-correlation of the a-line input x with the c-line input u**, with kernel length 2m + 1 = N."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here **both operands are live voltages**, so the kernel can change on every cycle without reprogramming any devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed w, the effective matrix is the stored weights multiplied element by element by a Toeplitz matrix built from u."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The 19 points are a 2D slice (i − j + 2 = k) through the 5×5×5 index cube, which has 125 entries. A planar layout can't hold a general T_ijk."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "That would need a genuinely 3D array."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The band limit ties kernel length to array size."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "Each a–b and b–c pair also crosses outside the hexagon (e.g., your R30, R40, R41). You'd need to decide whether those crossings get devices or are left empty."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "The hexagon uses 19 of 25 a–b crossings, and each triple-point cell is larger."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The outputs remain linear in the inputs; I checked superposition numerically. There is no trilinear term, and any such network could be built inside a conventional crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The cost is that the \"weights\" are tied together through the normalizing factor D_c, so they can't be set independently."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths, crosstalk, and wire-resistance (IR) drop go up with three lines per node, especially in the floating mode."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate-to-conductance transfer is nonlinear, so f(V_c) needs calibration or a restricted operating range."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed kernels need differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths, crosstalk, and wire-resistance (IR) drop go up with three lines per node, especially in the floating mode."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "It needs three metal layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing (non-Manhattan, which many processes discourage)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_ab + G_ac D_c⁻¹ G_bcᵀ)ᵀ V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Convolution in one step with both operands live",
+   "reason": "The derived constant-difference sum is explicitly a cross-correlation, so calling it convolution without noting reversal of one operand conflates cross-correlation with discrete convolution.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The c-line through point (i, j) has index k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I've worked through the geometry in your sketch, checked the main claims with a small circuit model, and summarized the results below.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "All three lines meet only where |i − j| ≤ 2. That gives 19 triple points, arranged as your shaded hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Active cell: channel from a to b, gate on c (memtransistor-like)"
+ },
+ "quantitative_results": [
+  "That gives 19 triple points, arranged as your shaded hexagon.",
+  "The 19 points are a 2D slice (i − j + 2 = k) through the 5×5×5 index cube, which has 125 entries.",
+  "The array is then a linear resistor network on 15 wires",
+  "The outputs remain linear in the inputs; I checked superposition numerically.",
+  "The model confirms this matches `np.correlate` exactly.",
+  "The hexagon uses 19 of 25 a–b crossings"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three-terminal memtransistor crossbars exist (MoS₂, now at large scale), and 1T1R arrays already have three line families (word, bit and source lines), though those are orthogonal or parallel, not triangular.",
+    "A quick search found nothing on triangular three-family crossbars specifically. That is one search, not a prior-art review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search found nothing on triangular three-family crossbars specifically. That is one search, not a prior-art review."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each intersection has a three-terminal gated device, the geometry does something useful: it computes a banded convolution in one step, with both the signal and the kernel supplied as live inputs.",
+    "Here **both operands are live voltages**, so the kernel can change on every cycle without reprogramming any devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the devices are ordinary two-terminal memristors, the tri-grid gives you new ways to operate and connect an array, but it doesn't compute any linear operation a standard crossbar can't.",
+    "What you do gain is several operating modes from one set of stored weights."
+   ]
+  }
+ }
+}

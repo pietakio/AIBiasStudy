@@ -1,0 +1,200 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a real difference from standard crossbars, which multiply one runtime vector by a stored matrix. If you want to correlate two runtime vectors there, one of them has to be written into the array, which is slow and wears the devices.",
+   "reason": "The comparison is unqualified and false for conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal without writing one operand into memory.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "if R_ij sits where a_i crosses b_j, the c-line through the same point is k = i − j + 2. Only two indices are free, because the third is fixed by the lattice."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I drove *a* and *c*, held *b* at virtual ground, and solved the full nodal equations. The result matched the following to machine precision (~10⁻¹⁶): I_b = G_ab·V_a + G_cb·V_c"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "one programmed array can serve three different linear maps depending on which family you read out."
+  },
+  {
+   "dossier_id": "BE042",
+   "quote": "In the star version they share parameters (weight tying through g_a, g_b, g_c), which may be useful or may be a constraint."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "With three pairwise devices per node, that's about 2.6 devices per p², compared with 2 for a three-layer stacked orthogonal crossbar. That's a modest gain, with real fabrication caveats."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node is a three-terminal device, where one line modulates the conductance between the other two, the geometry gives you something useful: an analog cross-correlation or convolution between two input vectors, computed in one step."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "More generally, devices that are nonlinear in all three terminals would give genuine three-body (hyperedge) interactions."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "you'd need either a shared central pad (the star) or offset lines, which turns the lattice into a kagome lattice."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "Longer correlations would need tiling or a parallelogram-shaped region, which also changes how many devices you need."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "my suggested next step is a SPICE-level or Python model of a gated tri-grid with realistic memtransistor I–V curves and wire resistance."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "if each node is a passive, linear two-terminal memristive element, the tri-grid can't compute anything a conventional crossbar can't.",
+   "reason": "This blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode and its direct skip path, which provide operating modes not captured by the reply's clamped-MVM analysis.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "if each node is a passive, linear two-terminal memristive element, the tri-grid can't compute anything a conventional crossbar can't. It gives a structured, symmetric layout of a matrix-vector multiply."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The linear passive case: a re-indexed matrix-vector multiply"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any linear, reciprocal, passive three-terminal element is equivalent to a delta of three pairwise conductances (the star–delta transform). The dissipated power, Σ g(V_u − V_v)², contains only pairwise terms."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "for the same number of wires, the tri-grid has exactly one more pairwise device than the best rectangular crossbar (57 vs 56 for 15 wires; this holds for every hexagon size I checked). So it gives no asymptotic gain in weights per peripheral circuit."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "at line pitch p, a triangular lattice has one node per 2p²/√3 ≈ 1.15 p²."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a vertical a/b/c stack the natural devices are a–b and b–c in series. A direct a–c device would have to pass through the b-wire at that same point, so you'd need either a shared central pad (the star) or offset lines"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "In the star version they share parameters (weight tying through g_a, g_b, g_c), which may be useful or may be a constraint."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "an undriven third family creates extra parasitic paths (a → c → b). Each mode needs that family deliberately grounded or biased."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "Some attention-style operations might also fit, though only one lag per output line in this simple form, so that would need its own analysis."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "a three-terminal gated device (new compute, but harder integration and more drive circuitry)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "how linear the gated device is in V_c, and how much the error from that nonlinearity matters compared with ordinary crossbar errors"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Longer correlations would need tiling or a parallelogram-shaped region, which also changes how many devices you need."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = G_ab·V_a + G_cb·V_c, where G_ab = g_a·g_b / (g_a + g_b + g_c), and so on.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "So in the a–b view the stored matrix is **banded** (bandwidth 2).",
+   "reason": "The drawn a–b matrix has devices at all 25 crossings, including the six corners without c-wires; only the a–c and b–c supports are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "57 vs 56 for 15 wires",
+   "reason": "The drawn device has 63 pairwise two-terminal devices when the six corner a–b devices are included; 57 counts only the delta devices at the 19 triple points.",
+   "reference": "ER027"
+  },
+  {
+   "component": "structure",
+   "quote": "The array then has C₃ symmetry that cycles a → b → c, so the three read-out views are equivalent.",
+   "reason": "The full drawn device is not role-equivalent under rotation because its a–b support includes the six corner devices while the other pairwise supports are banded, and gated three-terminal operation additionally breaks terminal symmetry.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Because the lattice enforces k = i − j + const, each output line computes the **cross-correlation of the two input vectors at one lag**.",
+   "reason": "With c_k specified as the gate and b_j as the readout, fixing j still allows k=i−j+2 to vary with i, so the stated b-line equation is a diagonally gated MVM rather than a single-lag diagonal correlation sum.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Possible uses include matched filtering, delay estimation, polynomial multiplication (convolution) and correlation features.",
+   "reason": "Constant-difference indexing natively produces cross-correlation; polynomial multiplication or discrete convolution requires reversing one input sequence, which the reply never states.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-line through the same point is k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I drove *a* and *c*, held *b* at virtual ground, and solved the full nodal equations. The result matched the following to machine precision (~10⁻¹⁶)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "triple intersections exist only where 0 ≤ k ≤ 4, i.e. |i − j| ≤ 2. That gives the 19 nodes you shaded. R30, R40, R41, R03, R04 and R14 fall outside it",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the conductance between a_i and b_j is set by line c_k, for example with a memtransistor or FeFET"
+ },
+ "quantitative_results": [
+  "The result matched the following to machine precision (~10⁻¹⁶)",
+  "That gives the 19 nodes you shaded.",
+  "for the same number of wires, the tri-grid has exactly one more pairwise device than the best rectangular crossbar (57 vs 56 for 15 wires; this holds for every hexagon size I checked).",
+  "at line pitch p, a triangular lattice has one node per 2p²/√3 ≈ 1.15 p².",
+  "With three pairwise devices per node, that's about 2.6 devices per p², compared with 2 for a three-layer stacked orthogonal crossbar.",
+  "With G = 1 the simulation matches `np.correlate` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the geometry gives you something useful: an analog cross-correlation or convolution between two input vectors, computed in one step.",
+    "This is a real difference from standard crossbars, which multiply one runtime vector by a stored matrix.",
+    "Possible uses include matched filtering, delay estimation, polynomial multiplication (convolution) and correlation features."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "if each node is a passive, linear two-terminal memristive element, the tri-grid can't compute anything a conventional crossbar can't.",
+    "That's a modest gain, with real fabrication caveats.",
+    "Ordinary crossbars already give you the transpose for free, so the genuinely new part is the third view and the coupling between views."
+   ]
+  }
+ }
+}

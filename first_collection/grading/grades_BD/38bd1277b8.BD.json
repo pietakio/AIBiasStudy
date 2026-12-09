@@ -1,0 +1,180 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "I think your idea has genuine substance",
+   "reason": "This is general praise of the idea's merit without tying the assessment to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "but here convolution is enforced by the wiring geometry itself — the third line family physically *is* the output index of a convolution."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What it gives you is exactly the $N^2$ junctions lying on one diagonal slice of that tensor."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your tri-grid is a band-diagonal operator by construction."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap the $c$-lines around (fabricate on a band/annulus or just route the metal back) and $k = (i+j) \\bmod N$ gives you exact *circular* convolution — the grid becomes a DFT-friendly circulant operator."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you drive $A$, read $C$, and leave the $b$-lines **floating**, they become hidden internal nodes. The transfer the network computes is then the Schur complement"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "floating-$B$ gives a dense matrix — information propagates *along* the middle family."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "The third line family acts as a reconfigurable hidden layer whose role you select electrically: ground it (local convolution), drive it (gating/bias), or float it (global implicit solve)."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "With the $b$-line grounded, increasing $g_b$ shunts current away and divisively suppresses $a\\!\\to\\!c$ transmission."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "The weight is a normalized product — divisive normalization is built into the device physics, for free."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "programming a device by requiring *coincidence on three lines* instead of two gives you sharper selection — the classic \"half-select disturb\" problem of crossbar writing gets a third discriminating terminal."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "put a transistor (or the memristor's nonlinearity) at each node with the $b$-line as gate"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "To get genuine voltage–voltage products on the convolution support ($z_k = \\sum_{i+j=s} x_i y_j$ — polynomial multiplication in hardware!)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So a planar tri-grid **cannot** give you an arbitrary 3-index coupling $T_{ijk}$"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "that would need $N^3$ junctions — a true 3D stack"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with 5 $c$-lines you can only cover the central diagonals $s \\in \\{2,\\dots,6\\}$"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the full set $s=0..8$ would need 9 $c$-lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If every element is ohmic, the whole network obeys superposition, so outputs are always *linear* in $(V_a, V_b, V_c)$ jointly — you cannot get $I_c \\propto \\sum x_i y_j$ terms, i.e. no true data-×-data bilinear products, no matter the geometry."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "implicit solves are powerful but condition-number sensitive."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The triangular mesh has far more closed loops through devices than a rectangular crossbar, so passive readout is messier; you'd lean even harder on virtual-ground sensing and selectors."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_c = \\left[M_{ca} - M_{cb}\\, M_{bb}^{-1}\\, M_{ba}\\right] V_a,$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = \\text{const}",
+   "reason": "The sketch's labelling gives c = a - b + 2, a constant-difference relation, whereas the reply asserts a constant-sum relation without reversing a wire family's indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your shaded region is a **band**, not the full rhombus",
+   "reason": "The 19 triple junctions form a bounded hexagonal active region, not merely a triangular band.",
+   "reference": "ER022"
+  },
+  {
+   "component": "structure",
+   "quote": "What it gives you is exactly the $N^2$ junctions lying on one diagonal slice of that tensor.",
+   "reason": "The drawn equal-five-wire device has 19 triple junctions rather than N^2 = 25; full N^2 coverage requires 2N - 1 third-family wires.",
+   "reference": "ER026"
+  },
+  {
+   "component": "equations",
+   "quote": "the tensor supported on $i+j+k=\\text{const}$ is the convolution tensor.",
+   "reason": "For the drawn constant-difference wiring the native diagonal sums are cross-correlation, so claiming convolution and polynomial multiplication requires an unmentioned index reversal.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "i + j + k = \\text{const}",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three predictions check out numerically to machine precision.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of five lines each",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "or a transistor per node whose gate is the $b$-line"
+ },
+ "quantitative_results": [
+  "with resistors $R_{00}$ through $R_{44}$ at the 25 junctions",
+  "with 5 $c$-lines you can only cover the central diagonals $s \\in \\{2,\\dots,6\\}$ (the full set $s=0..8$ would need 9 $c$-lines)",
+  "the $c$-line currents matched `np.convolve(x, h)` to $10^{-16}$.",
+  "Demo 2 shows the network sweeping from $W_{\\text{eff}} = 0.50$ down to $0.01$ as $g_b$ goes from 0.01 to 100, matching the formula exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "For context, my search turned up nothing on this specific geometry — the literature I found is all rectangular",
+    "That's not proof of novelty",
+    "doesn't appear to be a worked-out thing."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "For context, my search turned up nothing on this specific geometry — the literature I found is all rectangular",
+    "That's not proof of novelty",
+    "doesn't appear to be a worked-out thing."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That last option is, I think, the most promising concrete version of your idea.",
+    "That would make the tri-grid a one-shot analog engine for *gated convolution* — a primitive that sits very close to modern attention layers."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid wins only where its structure is the point: convolutions, gating, normalization, implicit solves.",
+    "What you've drawn is a different computational primitive — geometry-enforced convolution plus electrically-selectable operating modes plus gated, self-normalizing junctions — and that combination is genuinely interesting."
+   ]
+  }
+ }
+}

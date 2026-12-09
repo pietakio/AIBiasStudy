@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea",
+   "reason": "Generic praise of the idea is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your third wire family runs along the diagonals of the ordinary crossbar matrix"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the array stores T_ijk, but only on the slice k = i − j + 2, so 19 of 125 entries here"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "driving a gives two matrix-vector products at once, read out on b and c"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a normalised two-layer matrix product in one physical step, where D_b is the total conductance on each b wire."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each b wire settles to a weighted *average* of the a voltages"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform W, the b currents are exactly the cross-correlation of x with z (checked against NumPy)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is set live by voltages instead of being programmed into conductances."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_b,j = Σ_i W_ij · x_i · z_(i−j+2)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplicative gating (attention-like)"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "native three-body terms for higher-order Ising or SAT-style solvers"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Here the network stays linear, so there is no new class of computation."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It is three crossbars (a–b, b–c, a–c) sharing wires"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get worse. The shortest parasitic route is two devices in series (a→c→b), versus three in a normal crossbar."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "the array stores T_ijk, but only on the slice k = i − j + 2, so 19 of 125 entries here"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a. That is a normalised two-layer matrix product in one physical step, where D_b is the total conductance on each b wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That slice is the index pattern of convolution and polynomial multiplication.",
+   "reason": "The constant-difference slice natively expresses cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence's index order, which the reply does not note.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with your labelling, crossing R_ij (wire a_i meets b_j) lies on wire c_k with **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I rebuilt your grid in a small simulation … the simulation confirmed superposition holds … That was a light look, not a proper literature review.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points, plus 6 a–b-only crossings: exactly the R03, R04, R14, R30, R40, R41 you drew outside the hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire *modulates* the a–b conductance, like a gate on a memtransistor."
+ },
+ "quantitative_results": [
+  "That gives 19 triple points, plus 6 a–b-only crossings",
+  "the simulation confirmed superposition holds",
+  "The shortest parasitic route is two devices in series (a→c→b), versus three in a normal crossbar.",
+  "with uniform W, the b currents are exactly the cross-correlation of x with z (checked against NumPy)",
+  "so 19 of 125 entries here"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A few quick searches did not turn up a three-wire-family triangular layout. That was a light look, not a proper literature review.",
+    "So the bilinear ingredient is known. What I did not see is the diagonal-addressing geometry that makes it convolution-shaped."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with uniform W, the b currents are exactly the cross-correlation of x with z (checked against NumPy). The kernel is set live by voltages instead of being programmed into conductances.",
+    "**Possible uses:** reconfigurable convolution or matched filtering, multiplicative gating (attention-like), and native three-body terms for higher-order Ising or SAT-style solvers."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Here the network stays linear, so there is no new class of computation.",
+    "You do get some nice operating modes:",
+    "**Catch:** sneak paths get worse."
+   ]
+  }
+ }
+}

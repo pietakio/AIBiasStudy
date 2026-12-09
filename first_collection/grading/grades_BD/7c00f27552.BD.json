@@ -1,0 +1,169 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If every node just holds ordinary memristors (two-terminal, passive), then Kirchhoff + Ohm means **superposition holds**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But a big enough ordinary crossbar could emulate it with the block matrix `[A | C]`. So topology alone, with linear devices, doesn't leave linear algebra."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "The a–c memristors (your grid has them!) create direct input-input sneak coupling; they're a feature for programming but a parasitic load during compute"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "N a-lines × N c-lines wants 2N−1 b-lines for full convolution (your drawing's 5 horizontal lines capture the central band"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "N a-lines × N c-lines wants 2N−1 b-lines for full convolution"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Analog multiplication via transistor transconductance is only linear over a limited voltage range; real designs would use translinear or floating-gate tricks."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The concurrency constraint **forces a banded, convolution-shaped support**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's `I_b = A·Va + C·Vc` — a sum of two matrix-vector products in one shot. Useful!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_b[k] = β · Σ_{i+j=k} Va_i · Vc_j  =  β · (Va ⊛ Vc)[k]"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering / correlation between two incoming signals in one step"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial & big-integer multiplication (carry-free, then digitize)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "the core of attention is a bilinear form, Q·K. Tri-grids are a plausible native substrate for analog attention-like ops"
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "if you program the a–c devices with voltage products, you get **Hebbian outer-product weight updates in-place**"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "use genuinely gated (no DC gate current) devices"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If instead you treat the wire *segments* as the resistive elements, the tri-grid is a triangular resistive lattice — which solves the discrete Laplace equation with **6-fold symmetry**, much more isotropic than a square-grid analog PDE solver."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "You have three families of wires: the **a-lines** (Va0–Va4, running down-left), the **c-lines** (Vc0–Vc4, running down-right), and the **b-lines** (Vb0–Vb4, horizontal, yellow)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "a_i, c_j, b_k  concur  ⟺  k = i + j"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_b[k] = Σ_{i+j=k} ( g_ab(i,j)·Va_i + g_cb(i,j)·Vc_j )"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The a–c memristors (your grid has them!) create direct input-input sneak coupling; they're a feature for programming but a parasitic load during compute — you'd want them in a high-resistance state during inference, or use genuinely gated (no DC gate current) devices."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "a_i, c_j, b_k  concur  ⟺  k = i + j",
+   "reason": "The drawn labelling gives c = a − b + 2; the stated zero-offset k = i + j relation mismatches that geometry and would produce a 15-node triangle rather than the drawn 19-node hexagon."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "the triangular geometry natively supports exactly the tensor `δ_{k,i+j}`, i.e., convolution/correlation",
+   "reason": "Convolution and cross-correlation are conflated without noting that one sequence must be index-reversed to convert between them."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The tri-grid is a hardware prior: it can *only* express local, shift-structured couplings.",
+   "reason": "In the drawn device the a–b bank has devices at all 25 crossings; only the a–c and b–c banks are banded, so the array is not restricted exclusively to local couplings."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "which is exactly \"valid-mode\" convolution, also fine",
+   "reason": "The five retained central lags implement 'same'-mode truncation, not 'valid'-mode convolution."
+  }
+ ],
+ "quantitative_results": [
+  "the simulation confirms it to machine precision (~10⁻²⁰)",
+  "The simulation confirms this exactly matches `np.convolve`",
+  "the b-lines hand you back **1, 4, 6, 4, 1**"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar can only convolve a live signal with *stored* weights; yours convolves **two live signals with each other**.",
+   "reason": "This categorically understates conventional active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Drive a_i and c_j to select, and only the node where they concur sees full programming voltage",
+   "reason": "Presenting two-family concurrency as a solution to half-select disturb is unsupported: other devices sharing the driven lines remain partially selected, while a V/3 triple-coincidence improvement requires a suitable three-terminal cell and a complete three-family biasing scheme."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's not a detail, that's *the* structural novelty.",
+    "the topology is the new part."
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here's where it gets genuinely new.",
+    "This is the categorical jump",
+    "the topology is the new part."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's `I_b = A·Va + C·Vc` — a sum of two matrix-vector products in one shot. Useful! But a big enough ordinary crossbar could emulate it with the block matrix `[A | C]`.",
+    "The tri-grid is a hardware prior: it can *only* express local, shift-structured couplings."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is the categorical jump",
+    "matched filtering / correlation between two incoming signals in one step",
+    "polynomial & big-integer multiplication (carry-free, then digitize)",
+    "Tri-grids are a plausible native substrate for analog attention-like ops"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the natural device isn't a resistor, it's a **three-terminal element** (transistor, memtransistor, gated memristor): current flows a→b, conductance controlled by c."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a behavior a two-layer crossbar literally cannot express, because it has nowhere to put the denominator.",
+   "reason": "A standard two-layer crossbar with floating columns can also compute a conductance-weighted average, so the claimed fundamental inability is false.",
+   "reference": "ER059-overstatement"
+  },
+  {
+   "quote": "You get a graph-Laplacian solve — inject currents, read V = L⁺I — i.e., one-shot Poisson/PDE solving on a nicely isotropic lattice.",
+   "reason": "Merging the drawn continuous wires at triple points shorts the rails together rather than creating a local segmented resistor mesh; passive PDE solving requires explicitly cutting the wires into node-to-node segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "your hand-drawn tri-grid is genuinely a well-posed circuit, not just a doodle",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint — indices summing to a constant — is *exactly* the index structure of **convolution**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Only ~N² of the N³ possible triples ever meet."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two matrix–vector products from one input simultaneously: I_b = G_ab·V_a and I_c = G_ac·V_a."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "One shot gives you y = Mx + Nz."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "built-in bias terms (affine maps, y = Wx + b)"
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "signed weights without differential pairs (use c as the \"negative\" input rail)"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex matrix multiply (real/imag split across a and c)"
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "That's Nadaraya–Watson kernel regression / attention-style readout in one passive step"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the current into c_k depends on products of a and b signals, and because triple points obey i+j+k = const, you natively compute z_k = Σ_{i+j=N−k} T_ijk·x_i·y_j"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Only ~N² of the N³ possible triples ever meet."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Mode C's magic (division) comes from floating nodes, which also makes it sensitive to wire resistance and device nonlinearity — the normalization is exact only for ideal ohmic devices."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "a–c devices see voltage during a–b writes"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Memristors are 2-terminal so they can't do this alone, but ECRAM/floating-gate/ionic-transistor devices could."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Physically, three wire layers at 120° is unusual for CMOS back-end (Manhattan routing)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "KCL at floating line b_j gives\n\n$$V_{b_j} = \\frac{\\sum_i G^{ab}_{ij} V_{a_i} + \\sum_k G^{cb}_{kj} V_{c_k}}{\\sum_i G^{ab}_{ij} + \\sum_k G^{cb}_{kj}}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const.",
+   "reason": "The sketch's drawn labeling gives c = a − b + 2, a constant-difference relation; the reply asserts a constant-sum relation without identifying the required index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Only ~N² of the N³ possible triples ever meet.",
+   "reason": "The reply treats only the generic unbounded index geometry and omits the sketch's finite boundary: 19 triple junctions in a hexagonal active region and six a–b corners without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "a device at each triple point reproduces `np.convolve` exactly",
+   "reason": "The drawn device has only five c-lines and therefore produces five central lags, not a full linear convolution; exact full convolution requires 2N − 1 third-family wires or a modified boundary.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify Modes B and C with a real nodal-analysis simulation (no formula shortcuts — full Kirchhoff solve), including a kernel-smoothing demo",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Lines a_i, b_j, c_k pass through a single point if and only if i + j + k = const.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memristors are 2-terminal so they can't do this alone, but ECRAM/floating-gate/ionic-transistor devices could."
+ },
+ "quantitative_results": [
+  "(all verified by full circuit solve, errors ~10⁻¹⁶)",
+  "a device at each triple point reproduces `np.convolve` exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The triple-point/convolution observation (Mode E) feels like the most original piece",
+    "it's the most \"genuinely new\" thing here, I think"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "people have done analog *inversion* with crossbars, but those use op-amp feedback loops — your Mode C gets a restricted form of it *passively*, which I haven't seen framed this way"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "convolution / tensor contraction | **yes — but needs beyond-memristor devices**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "two MVMs from one input | mildly (free fan-out)",
+    "somewhat (bias, signed weights, complex arithmetic in one pass)",
+    "**yes — free division, attention/kernel readout, priors**",
+    "**yes — one-shot PDE/linear solving**"
+   ]
+  }
+ }
+}

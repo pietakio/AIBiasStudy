@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a multiplying junction, you get something a crossbar can't do",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply live gate and drain signals; the tri-grid's distinctive advantage is diagonal lag-resolved accumulation, not live multiplication itself.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**k = i − j + 2**\n\nThe third index is always fixed by the other two."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What it holds is the diagonal slice i − j + k = constant, and that slice is exactly the **convolution/correlation tensor**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your grid correlates **two live signals** in a single step, with neither one stored."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "For a convolution layer, the forward pass, the gradient with respect to the input, and the gradient with respect to the kernel are exactly those three readings."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "Since (x+y)² − (x−y)² = 4xy, you get the correlation exactly (verified)."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Encode a as voltage and b as pulse width, then integrate charge on c. Charge ∝ V·t·g, which is a product."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That could be useful for correlating two live signals (time-delay estimation, matched filtering against a changing template)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "for attention-like similarity across lags"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "if the c-lines wrap around (laid out on a cylinder), you get circular convolution, the kind the Fourier transform diagonalizes."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "a passive tri-grid works out to [W_a W_b]·[x; y], an ordinary crossbar with a band structure.",
+   "reason": "This clamped-mode reduction is presented too generally and ignores the passive floating-family Schur-complement mode, which produces a two-hop normalized operator together with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid doesn't hold an arbitrary N×N×N tensor. That would need N³ devices, and a flat plane only gives about N²."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "R30, R40 and R41 in the bottom right (and R03, R04 and R14 in the top left) would need k outside 0–4, so they're only a–b crossings, which is why you drew those dashed. You get 19 triple junctions, which is the hexagonal number for N=5."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output obeys **superposition** (verified): f(x,y) = f(x,0) + f(0,y). There are no products."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "a passive tri-grid works out to [W_a W_b]·[x; y], an ordinary crossbar with a band structure."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any network of linear resistors reduces to pairwise conductances (that's the Y–Δ equivalence)"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The catch is that a transistor's gate doesn't output current, so you'd probably lose the perfect three-way readout symmetry."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "how resistance along long lines distorts the result in a hex array"
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c[k] = Σ_{i−j=k−2} g_ij · x_i · y_j** → the cross-correlation of the a-inputs and the b-inputs (verified)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "What it holds is the diagonal slice i − j + k = constant",
+   "reason": "This sign convention contradicts the correctly stated k = i − j + 2, which implies a constant i − j − k relation rather than i − j + k.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "that slice is exactly the **convolution/correlation tensor**",
+   "reason": "Constant-difference diagonals natively produce cross-correlation; calling the same slice convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "and for polynomial multiplication",
+   "reason": "Polynomial multiplication requires discrete convolution along constant index sums, or an explicit sequence reversal that the reply never specifies for its constant-difference readout.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**k = i − j + 2**",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked what happens if each junction is just three ordinary (ohmic) memristors meeting at a node. The output obeys **superposition** (verified): f(x,y) = f(x,0) + f(0,y).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "The third index is always fixed by the other two. That's why the active region is a hexagon. R30, R40 and R41 in the bottom right (and R03, R04 and R14 in the top left) would need k outside 0–4, so they're only a–b crossings, which is why you drew those dashed. You get 19 triple junctions, which is the hexagonal number for N=5.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "These could be gated memristors or the multi-terminal MoS₂ memtransistors I believe the Hersam group reported around 2018; I'd want to check the details."
+ },
+ "quantitative_results": [
+  "You get 19 triple junctions, which is the hexagonal number for N=5."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What's genuinely new, as far as I can tell: a planar array whose wiring itself is the convolution tensor, with both operands live, and possibly three-way readable."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That could be useful for correlating two live signals (time-delay estimation, matched filtering against a changing template), for attention-like similarity across lags, and for polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "a passive tri-grid works out to [W_a W_b]·[x; y], an ordinary crossbar with a band structure. The triangle on its own isn't enough."
+   ]
+  }
+ }
+}

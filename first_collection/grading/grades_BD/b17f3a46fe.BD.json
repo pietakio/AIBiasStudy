@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only convolve a signal with *stored* weights. Here both operands can change in real time",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**Every c-line runs along a diagonal of the a×b crossbar.** c₀ passes R02, R13, R24; c₂ passes R00…R44; c₄ passes R20, R31, R42. So k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**The hexagon is a slice of a cube.** If you flip one index (i′ = 4−i), every node satisfies i′ + j + k = 6."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "or drive one and read two. That's several matrix-vector products in one shot."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You can drive any two families and read the third, or drive one and read two. That's several matrix-vector products in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family floating, the network settles to a Kron reduction (a Schur complement). The effective a→b map then picks up a product term G_ac·D⁻¹·G_cb, a two-step matrix product done passively."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, I confirmed numerically that it's exactly the **cross-correlation of two live input vectors**."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "signal-against-signal matching"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With learned weights w_ijk you get a structured multiplicative layer, the kind of x·y interaction that attention and gating rely on."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "a cell that only changes when its a, b and c lines are all active at once would be a **native three-factor learning rule** (pre × post × modulator)."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Stacking offset tri-grids (i′+j+k = 5, 6, 7, …) might tile the whole cube, but that's speculative."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If each junction is plain two-terminal memristors, for example three of them meeting at a shared central node, Kirchhoff's laws keep everything linear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transformation, any three-way junction is equivalent to three pairwise conductances. So electrically you have **three crossbars folded into one footprint.**"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "**Only a slice of the tensor:** you get about N² of the N³ possible tensor entries."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you need three metal levels"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a-to-c coupling has to pass through the b level, maybe as vertical pillars."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "**Lost symmetry:** a transistor's gate is special, so the beautiful three-fold symmetry is broken in the multiplicative version."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Practical limits:** sneak paths, threshold-voltage offsets, and handling negative inputs."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "threshold-voltage offsets"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "handling negative inputs"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i-j+2=k} w_{ijk}\\, x_i\\, y_j$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The third family of wires follows the matrix diagonals, which is the indexing of a **convolution**.",
+   "reason": "Constant-difference diagonals natively collect cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Kirchhoff's laws keep everything linear. I checked superposition numerically and it holds.",
+   "reason": "Kirchhoff's laws alone do not imply linearity or superposition; the calculation requires an explicit linear or small-signal ohmic junction model.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "I didn't find any triangular, three-family crossbar.",
+   "reason": "The prior-art conclusion overlooks established 60-degree three-wire memory layouts and diagonal-control-line crossbar disclosures, so it overstates how unexplored the geometry is.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication:** you need three metal levels, and a-to-c coupling has to pass through the b level, maybe as vertical pillars.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**19 triple points** form the hexagon, where an a-line, a b-line and a c-line all cross at one spot.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose the cell at each triple point is a **three-terminal device**, like a memtransistor, with the b-line acting as a gate."
+ },
+ "quantitative_results": [
+  "**19 triple points** form the hexagon, where an a-line, a b-line and a c-line all cross at one spot.",
+  "I checked superposition numerically and it holds.",
+  "With all weights equal, I confirmed numerically that it's exactly the **cross-correlation of two live input vectors**."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The closest things I found are a patent that adds a control line along one diagonal of a crossbar, and dual-gate memtransistor work that computes quadratic products for attention scoring.",
+    "So your geometry looks unexplored, and the device physics for the multiplicative version already exists."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I didn't find any triangular, three-family crossbar.",
+    "So your geometry looks unexplored, and the device physics for the multiplicative version already exists."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here both operands can change in real time, which covers things like polynomial multiplication and signal-against-signal matching.",
+    "With learned weights w_ijk you get a structured multiplicative layer, the kind of x·y interaction that attention and gating rely on.",
+    "a cell that only changes when its a, b and c lines are all active at once would be a **native three-factor learning rule** (pre × post × modulator)."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That still gives you some things",
+    "You can drive any two families and read the third, or drive one and read two. That's several matrix-vector products in one shot.",
+    "If you leave one family floating, the network settles to a Kron reduction (a Schur complement).",
+    "What it doesn't give you is a new *class* of computation."
+   ]
+  }
+ }
+}

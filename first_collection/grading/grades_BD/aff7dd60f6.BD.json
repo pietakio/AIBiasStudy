@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Density and several outputs at once.",
+   "reason": "The unqualified density gain is unsupported for the drawn device: its hexagonal layout provides essentially the same device count per wire as a comparable rectangular crossbar and has lower junction density at equal wire pitch.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "But the rule \"a − b − c = constant\" is exactly the indexing of convolution and correlation."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A general three-way array of weights (a tensor) would need N³ = 125 entries for five lines per family. Here the third index is fixed by the other two, so there are 19 nodes: the shaded hexagon."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and you can read currents on the b-lines and c-lines simultaneously, getting two matrix-vector products in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "They settle to weighted averages, and the effective a→b conductance becomes G_ab + G_ac·D_c⁻¹·G_cb. That's a product of conductance matrices, a two-step path through the third layer, computed by Kirchhoff's laws alone."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a **weighted cross-correlation of two input signals**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored weights w_ab still add a programmable layer. You get a learned, position-dependent correlation."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Data-times-data products, like the attention scores in transformers or correlating two incoming signals, normally require rewriting the memristors, which is slow and wears them out. Your grid does them in a single read."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "Roughly, I ≈ w·(V_c − V_th)·V_a."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the c-lines in reverse, the same array computes **convolution**, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "Work out a boundary or padding scheme that gives the full correlation."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Write down a specific three-terminal device model and run a circuit-level simulation that includes wire resistance."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Usual crossbar problems (wire resistance, sneak paths, device variability) also get worse with a third set of lines.",
+   "reason": "In the active gated regime under discussion, the unqualified claim that the third family worsens sneak paths is misapplied: an insulated gate adds no DC conduction path and off-state channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get far fewer than N³ nodes."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive two-terminal memristors give nothing new mathematically"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A standard Δ–Y conversion shows the two layouts are equivalent. In effect you have three ordinary crossbars (a×b, b×c, a×c) sharing the same footprint."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The catch is that every term is positive and normalized by the c-line's total conductance, so it isn't a general matrix multiply."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The catch is that every term is positive and normalized by the c-line's total conductance, so it isn't a general matrix multiply."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The V_th term is just an ordinary matrix-vector product, which a reference column can subtract."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon cuts off the output. Two length-5 inputs have a full correlation of length 9; five b-lines only capture the 5 central lags."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "With gated devices the gate line is fixed, so you can't freely choose which family is the output, unlike the passive case."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "\"Three lines meeting at a point\" really means three metal layers stacked vertically with a device spanning them. 3D integration makes this plausible but difficult."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Usual crossbar problems (wire resistance, sneak paths, device variability) also get worse with a third set of lines."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Usual crossbar problems (wire resistance, sneak paths, device variability) also get worse with a third set of lines."
+  }
+ ],
+ "depth_equations": {
+  "quote": "They settle to weighted averages, and the effective a→b conductance becomes G_ab + G_ac·D_c⁻¹·G_cb. That's a product of conductance matrices, a two-step path through the third layer, computed by Kirchhoff's laws alone. The simulation confirms this exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your drawing every point where an a-line crosses a b-line also has a c-line passing through it. So each node is a **triple junction**.",
+   "reason": "This asserts triple coverage at every a–b crossing, contradicting the reply's own subsequent enumeration of the six corner crossings that lack a c-line.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "When I read off the labels, the c-line through node R_ab is always c = a − b + 2. For example, c₂ runs through R00, R11, R22, R33 and R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Here's what I found from your drawing and a small simulation (`trigrid.py` in the workspace).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Here the third index is fixed by the other two, so there are 19 nodes: the shaded hexagon. The 6 (a, b) pairs outside it (R03, R04, R14, R30, R40, R41) have no c-line, which matches your dashed lines.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose one line acts as a **gate**, for example a memtransistor or a 1T1R cell with its gate on the c-line."
+ },
+ "quantitative_results": [
+  "A general three-way array of weights (a tensor) would need N³ = 125 entries for five lines per family.",
+  "so there are 19 nodes: the shaded hexagon.",
+  "The 6 (a, b) pairs outside it (R03, R04, R14, R30, R40, R41) have no c-line",
+  "Then the whole array is a linear resistor network with 15 terminals.",
+  "The simulation confirms this exactly.",
+  "With uniform weights it's plain correlation (lags −2 to +2 here)",
+  "my simulation matches the direct sum exactly.",
+  "Two length-5 inputs have a full correlation of length 9; five b-lines only capture the 5 central lags."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A three-terminal device at each junction does something new",
+    "Pieces of this may already exist, though I haven't seen this triangular-lattice framing."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive two-terminal memristors give nothing new mathematically",
+    "In effect you have three ordinary crossbars (a×b, b×c, a×c) sharing the same footprint."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both operands are live signals.",
+    "Your grid does them in a single read.",
+    "You get a learned, position-dependent correlation. That fits sensor fusion, template matching and similar tasks."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Drive the a-lines and you can read currents on the b-lines and c-lines simultaneously, getting two matrix-vector products in one shot.",
+    "That's useful, but two stacked crossbars could also do it."
+   ]
+  }
+ }
+}

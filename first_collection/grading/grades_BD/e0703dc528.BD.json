@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies an input by stored weights, so to correlate two live signals it has to write one of them into the conductances first.",
+   "reason": "This overstates the limitation of standard crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The new feature is that the c-index is the difference i − j, which gives the array a built-in \"shift\" structure."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the array is not an N×N×N structure. It still has about N² devices, and every pair of line families crosses at most once."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Your design is essentially a two-deck stack with the top layer rotated 60°, so that families a and c also cross."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c, read b:** you get I_b = G_abᵀ V_a + G_cb V_c. That is two matrix–vector products summed on the same outputs"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Threefold symmetry:** any family can be the input, output or modulator, so the same array can be read in three ways (a→b, b→c, c→a), each with its own shift relation."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Leave c floating:** the c-lines create indirect a–b paths, so the effective a→b matrix becomes fully dense, including the six corner crossings."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all W_ij equal, this is the **cross-correlation of two input vectors, x and u, at lags −2…+2**. The simulation confirms this. Both vectors are inputs supplied at run time, so neither has to be stored as weights."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform W you get a weighted, position-dependent correlation."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the array is not an N×N×N structure. It still has about N² devices, and every pair of line families crosses at most once."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The simulation finds 19 three-way crossings out of the 25 a–b crossings. The six without a c-line are (3,0), (4,0), (4,1), (0,3), (0,4), (1,4)"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "each line carries terms of different lengths at the hexagon edges. This would need normalisation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It does not compute a new class of function."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is two matrix–vector products summed on the same outputs, which a 10×5 crossbar with some entries missing can also do."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive three-terminal cell, whether three devices in a star or one per pair of lines, can be redrawn as three pairwise conductances (a–b, b–c, a–c) using the Y–Δ transform."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "So in this regime the tri-grid is a compact, symmetric arrangement of three crossbars sharing wiring."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths:** a third set of lines adds more parasitic current paths. Selectors or careful biasing of unused lines will matter more than in a two-layer array."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The cell only multiplies over the range where it behaves linearly. Real gated devices tend to give f(V_c)·V_a with f nonlinear and varying between devices."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real gated devices tend to give f(V_c)·V_a with f nonlinear and varying between devices."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication:** this needs three metal layers with a vertical stack at each crossing"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "the 60° angles are less convenient for layout than orthogonal lines."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**Drive a and c, read b:** you get I_b = G_abᵀ V_a + G_cb V_c. That is two matrix–vector products summed on the same outputs, which a 10×5 crossbar with some entries missing can also do. The simulation confirms this.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Only 2N−1 lags fit, and each line carries terms of different lengths at the hexagon edges.",
+   "reason": "The drawn five-c-wire device produces only the five central lags −2…+2; fitting all 2N−1 = 9 lags would require nine c-wires rather than five.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "The whole array is then just a linear resistive network on 3N terminals, with three crossbar matrices limited to the hexagon.",
+   "reason": "Only the a–c and b–c matrices are restricted to the 19 triple junctions; the a–b matrix also includes the six corner crossings and therefore has devices at all 25 a–b crossings.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "From your labels (R_ij at the crossing of line a_i with line b_j), the c-line through each point is\n\n **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The cell only multiplies over the range where it behaves linearly. Real gated devices tend to give f(V_c)·V_a with f nonlinear and varying between devices.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The simulation finds 19 three-way crossings out of the 25 a–b crossings. The six without a c-line are (3,0), (4,0), (4,1), (0,3), (0,4), (1,4), which are exactly the R30, R40, R41, R03, R04, R14 that you drew outside the grey hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line acts as a gate that scales the a–b conductance, for example with a memtransistor or a dual-gated synaptic transistor."
+ },
+ "quantitative_results": [
+  "The simulation finds 19 three-way crossings out of the 25 a–b crossings.",
+  "The six without a c-line are (3,0), (4,0), (4,1), (0,3), (0,4), (1,4), which are exactly the R30, R40, R41, R03, R04, R14 that you drew outside the grey hexagon.",
+  "That is two matrix–vector products summed on the same outputs, which a 10×5 crossbar with some entries missing can also do.",
+  "With all W_ij equal, this is the **cross-correlation of two input vectors, x and u, at lags −2…+2**. The simulation confirms this."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it could be new: a three-terminal multiplicative cell",
+    "If multiplicative, compare it against memtransistor crossbar work (Sangwan, Hersam et al., *Nature* 2018) and existing in-memory convolution and correlation schemes."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Your design is essentially a two-deck stack with the top layer rotated 60°, so that families a and c also cross.",
+    "The case for novelty depends almost entirely on this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both vectors are inputs supplied at run time, so neither has to be stored as weights.",
+    "With non-uniform W you get a weighted, position-dependent correlation.",
+    "The limits are significant:"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, though, the tri-grid can't compute anything a standard crossbar can't.",
+    "It does not compute a new class of function."
+   ]
+  }
+ }
+}

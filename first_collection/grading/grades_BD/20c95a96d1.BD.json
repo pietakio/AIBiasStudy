@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "here the geometry supplies the Toeplitz structure and the devices only store the kernel content.",
+   "reason": "Passive wiring does not program or tie junction conductances together; each two-terminal device must still be programmed independently, so the geometry does not eliminate Toeplitz kernel replication.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE086",
+   "quote": "every pair of families has its own $N\\times N$ set of crossings, so you program three independent conductance matrices $A$ (a–b), $B$ (c–b), $C$ (a–c) — $3N^2$ devices."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two simultaneous matrix–vector products from one input broadcast"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That is a one-shot $y = Wx + Uz$ — exactly the shape of a sensor-fusion step, a Kalman update, an RNN cell's pre-activation, or a residual connection."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a passive, single-step product of two programmed matrices"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "KCL on each floating $c_k$ makes the c-rail settle to a conductance-weighted average of its neighbors"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "two-hop message-passing / random-walk step"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "that constraint is exactly the index structure of **convolution** (polynomial multiplication)"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If each node is a transistor-like three-terminal device with the c-line on the gate, the a→b channel conductance becomes a function of $V_c$, and the output is *bilinear*"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Bilinear forms $y = x^{\\mathsf T} T z$ are exactly the kernel of attention mechanisms, gating, and Hopfield-type binding"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "the gate rail could carry error signals for in-situ outer-product learning ($\\Delta G_{ij} \\propto x_i \\delta_j$ via pulse coincidence) while a/b carry the forward pass"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the tripartite *connectivity* can be re-embedded in orthogonal routing — the graph, not the drawing angle, is what matters electrically."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "which amounts to hardware-level weight tying — a constrained, factorized parameterization.",
+   "reason": "A three-memristor Y junction has three degrees of freedom and is related to positive delta conductances by an exact bijection, not a rank-1 factorized constraint with fewer degrees of freedom.",
+   "reference": "CR020"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "So the tri-grid cannot escape linear algebra — no third-order tensor contraction $y_k = \\sum_{ij} T_{ijk}\\,x_i z_j$ falls out of passive resistors"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "with symmetric $L$ and non-negative conductances (differential pairs needed for signed weights, as usual)."
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "the b–c devices directly couple two output families unless both are held at virtual ground"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions at 60° is non-Manhattan and fab-unfriendly"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "the tripartite *connectivity* can be re-embedded in orthogonal routing — the graph, not the drawing angle, is what matters electrically."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "selecting one device for write now disturbs three line families; the select scheme (half-voltage or per-device selector) needs real thought.",
+   "reason": "The write-disturb mechanism and severity depend on whether the junction is pairwise, delta, or Y and on the bias protocol; the reply does not establish that every implementation disturbs all three families."
+  },
+  {
+   "kind": "benefit",
+   "quote": "as a *mesh* rather than a *multiplier*, a triangular resistive lattice is the 6-neighbor discretization of the Laplacian, which is more rotationally isotropic than the square 4-neighbor stencil",
+   "reason": "This is correct for a local segmented triangular resistor mesh, but the reply does not explicitly say that the drawn continuous equipotential rails must be cut into node-to-node segments."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a transistor-like three-terminal device with the c-line on the gate, the a→b channel conductance becomes a function of $V_c$"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Then each node is a three-terminal junction (e.g., a wye of three resistors)"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines $a_i$, $b_j$, $c_k$ meet at a single point only when $i+j+k = \\text{const}$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "All three mode formulas check out against the exact network solve to machine precision"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me verify all three modes against a full network solve rather than trust my algebra"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ meet at a single point only when $i+j+k = \\text{const}$.",
+   "reason": "The drawn labelling gives c = a - b + 2; a constant-sum relation requires an explicitly stated index reversal and offset rather than matching the sketch as written."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "If your drawing intends true triple points, then lines $a_i, b_j, c_k$ only meet where $i + j + k = \\text{const}$",
+   "reason": "The reply omits the drawn finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal active region, while six corners lack a c-wire."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "If the weights are programmed separably, $w_{ij} = u_i v_j$, this is literally a correlation of $(u \\odot x)$ with $v$ in one step",
+   "reason": "Summation over constant i+j produces discrete convolution; cross-correlation requires reversing one sequence's index order."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "driving the a-lines with $x$ and sensing the c-lines gives",
+   "reason": "The stated Y-junction effective weight and independent anti-diagonal current sum require the remaining wire family to be held at virtual ground, but that boundary condition is not specified."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any network built purely from resistive (memristive) elements, regardless of geometry, computes $\\mathbf{I} = L\\mathbf{V}$",
+   "reason": "A linear graph-Laplacian model assumes ohmic or small-signal-linear junctions; general memristive I-V characteristics need not be linear."
+  }
+ ],
+ "quantitative_results": [
+  "All three mode formulas check out against the exact network solve to machine precision ($\\sim 10^{-16}$)."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "1T1R arrays already have three line families",
+    "could become a genuinely new compute primitive"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "at least three structurally new one-shot operations"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The most promising extension, in my view",
+    "That is a true tensor contraction — multiplicative interaction of two live signals"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The answer turns out to be nontrivial.",
+    "it does deliver at least three structurally new one-shot operations — fused dual-matrix transforms, passive two-hop matrix products, and geometry-native convolution"
+   ]
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar computes one MVM; yours **fuses two MVMs with different inputs into one read operation**",
+   "reason": "This overstates the standard crossbar limitation: a conventional crossbar with stacked row banks sharing output columns can also compute a fused two-input sum in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "one write pulse per $b$-line programs an entire kernel diagonal in parallel — $O(N)$ write operations instead of the $O(N^2)$ individual writes a Toeplitz-structured square crossbar needs",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Even when you're just using it as an ordinary $a\\to b$ crossbar, the $c$-lines passively collect weighted sums along diagonals. Since those sums are predictable from the computation, deviation on a $c$-line flags a faulty or drifted device",
+   "reason": "With separate pairwise devices, the c-line current is a projection of the a-c conductance bank, not a predictable checksum of the a-b computation, so it cannot generally flag a faulty a-b device as claimed.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "your grid is secretly dual to a *hexagonal* three-terminal-device lattice",
+   "reason": "Local Y-delta equivalence does not turn the drawn continuous-wire crossbar into a dual hexagonal resistor lattice; that mapping belongs to a segmented planar mesh rather than the drawn device.",
+   "reference": "BE066"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your geometry has convolution baked into its wiring, which a square crossbar simply doesn't."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$\\vec{I}_c = A\\vec{x} + B\\vec{y} \\quad \\text{in a single shot}$$"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "**Complex arithmetic**: $\\mathrm{Im}[(A+iB)(x+iy)] = Bx + Ay$ is precisely this fused form. Two tri-grids give you full complex MVMs with the real and imaginary rails living on physically separate wire families"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by symmetry you can rotate the roles — read on $a$ instead, or $b$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you upgrade the triple points to *three-terminal* devices (gated memristors / floating-gate transistors, which exist!), where terminal $b$ modulates the $a\\to c$ conductance, you get genuine one-shot **bilinear forms**"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "triangular resistive meshes are also the native discretization for finite-element Laplace/Poisson solving, if you ever want to point this at analog PDEs instead"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the half-select problem becomes a \"third-select\" problem — writing one device partially biases two wire families' worth of neighbors",
+   "reason": "For pairwise two-terminal delta devices, holding all unselected wires across all three families at V_write/2 preserves the standard V/2 half-select scheme; the claimed third-select problem is refuted.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your tri-grid is the planar shadow of a **rank-3 tensor** $T_{ijk}$ — but passivity restricts you to the slice $i+j+k=\\text{const}$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "two-terminal resistors restrict you to linear (not bilinear) maps"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse, not better** — the delta loop at every triple point always conducts, so static power and crosstalk are higher than a 1T1R square array; you'd likely want selector devices."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60°/120° routing breaks every standard EDA tool's heart."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you upgrade the triple points to *three-terminal* devices (gated memristors / floating-gate transistors, which exist!), where terminal $b$ modulates the $a\\to c$ conductance"
+ },
+ "depth_structure": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *common point* exactly when",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "$$i + j + k = \\text{const}$$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$\\vec{I}_c = A\\vec{x} + B\\vec{y} \\quad \\text{in a single shot}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "let me build your grid in Python with full Kirchhoff nodal analysis (including realistic wire resistance, not just the idealized algebra)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}$$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2; a constant-sum relation requires an explicit index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *common point* exactly when",
+   "reason": "The reply treats concurrency as a global condition and omits the sketch's finite hexagonal active region, in which only 19 of 25 a-b crossings are triple junctions and six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "where $A$ and $B$ are *independent, arbitrary* programmable matrices",
+   "reason": "In the drawn device only the a-b bank has full 25-entry support, while the a-c and b-c banks are restricted to the 19-entry banded support, so the two fused matrices are not arbitrary full matrices.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{c_k} = g_0 \\sum_{i+j=k} w_j\\, x_i = g_0\\,(x * w)_k$$",
+   "reason": "The exact c-line convolution sum is stated without specifying the required clamped boundary conditions and junction circuit model, leaving out other current contributions and the necessary virtual-ground setup.",
+   "reference": "ER039"
+  }
+ ],
+ "quantitative_results": [
+  "full Kirchhoff solve matches the theory to ~0.01%",
+  "$O(N)$ write operations instead of the $O(N^2)$ individual writes a Toeplitz-structured square crossbar needs"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "But the *structure* is new.",
+    "this isn't just a decorated crossbar"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "But the *structure* is new.",
+    "this isn't just a decorated crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you get genuine one-shot **bilinear forms**",
+    "multiplying two *live analog signals*, which no passive crossbar can do",
+    "That's attention-mechanism-shaped math, in analog, in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "yours **fuses two MVMs with different inputs into one read operation**",
+    "the concurrency condition $i+j+k=\\text{const}$ gives it convolution structure, fused dual-input reads, broadcast programming, and built-in checksums that a square grid genuinely lacks"
+   ]
+  }
+ }
+}

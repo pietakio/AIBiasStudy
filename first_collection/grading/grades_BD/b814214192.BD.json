@@ -1,0 +1,202 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal memristor crossbar multiplies a live vector by *stored* weights. Products of two live signals, such as the attention step in transformers or matched filtering against a changing template, are a known weak spot because the array has to be rewritten.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal without rewriting the array.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the **third family of lines collects the diagonals of the ordinary a×b crossbar.**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For the full correlation (all 9 lags), use 2N−1 c-lines. Every crossing then becomes a triple node and the hexagon becomes a full rhombus."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The output obeys superposition exactly (error about 4×10⁻¹⁶). So it computes I_c = A·x + B·y."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One modest benefit: you can drive any two families and read the third, so there are three read directions instead of the usual forward and transpose."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal to 1, **the c-line currents equal the cross-correlation of the two input vectors at lags −2…+2.**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products of two live signals, such as the attention step in transformers or matched filtering against a changing template, are a known weak spot because the array has to be rewritten. Here x and y are both just voltages."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "If the stored weight is a threshold shift, as in a ferroelectric FET (FeFET) or memtransistor, then I ∝ (x_i − θ_ij)·y_j. The output becomes the correlation minus a stored matrix applied to y."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Your geometry is close to existing one-transistor-one-memristor (1T1R) arrays, which already have three line families (word, bit and source lines). The new step would be running one of them diagonally and using it as the summed output."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "Your drawing looks like a static, analog version of that geometry, which is a good sign it's a natural structure."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "The new step would be running one of them diagonally and using it as the summed output."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Run a SPICE simulation of a 5×5 tri-grid with a real MOSFET or FeFET model, to see how accurate the correlation stays."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If the nodes are ordinary two-terminal memristors, the tri-grid computes nothing a normal crossbar can't, which is less than you were hoping for.",
+   "reason": "The blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized operator with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three line families does **not** give you a 3D tensor (5×5×5 = 125 cells). You get a flat 2D slice of that cube, the plane where i − j − k is constant."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "This explains your hexagon: 5 c-lines cover only the middle 5 of the 9 diagonals. That leaves 19 triple nodes out of the 25 crossings"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For the full correlation (all 9 lags), use 2N−1 c-lines."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "The cell gets bigger and the shaded corners of the hexagon are wasted area."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "Three lines meeting at one point need three metal layers plus vias in each cell. The cell gets bigger"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, the circuit is just resistors obeying Kirchhoff's laws."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is two banded matrix–vector products added together. A normal crossbar that is twice as tall does the same thing."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal device can't touch three lines. So each node needs either a triangle of three memristors (one per pair of lines) or a \"Y\" of three memristors meeting at a floating middle point."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y and triangle versions are interchangeable through the standard Y–Δ conversion."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Triode current is really (V_g − V_T)·V_ds − V_ds²/2. The V_ds² term spoils the clean product unless y stays small or you use differential pairs."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Spread in V_T between devices acts directly as a stored error term."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three lines meeting at one point need three metal layers plus vias in each cell."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the stored weight is a threshold shift, as in a ferroelectric FET (FeFET) or memtransistor, then I ∝ (x_i − θ_ij)·y_j."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "This explains your hexagon: 5 c-lines cover only the middle 5 of the 9 diagonals. That leaves 19 triple nodes out of the 25 crossings"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "c-line k passes through exactly the nodes where i − j = k − 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c_k} = \\sum_{i-j=k-2} w_{ij}\\,x_i\\,y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Triode current is really (V_g − V_T)·V_ds − V_ds²/2. The V_ds² term spoils the clean product unless y stays small or you use differential pairs."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "That leaves 19 triple nodes out of the 25 crossings, and R30, R40, R03 and R04 sit outside the shaded region.",
+   "reason": "The enumeration lists only four of the six c-less corner crossings, omitting R14 and R41."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Either way, the circuit is just resistors obeying Kirchhoff's laws.",
+   "reason": "The passive analysis treats memristors as strictly linear without stating the small-signal read idealization or acknowledging the consequences of intrinsic memristor I–V nonlinearity."
+  }
+ ],
+ "quantitative_results": [
+  "This explains your hexagon: 5 c-lines cover only the middle 5 of the 9 diagonals.",
+  "That leaves 19 triple nodes out of the 25 crossings, and R30, R40, R03 and R04 sit outside the shaded region.",
+  "Three line families does **not** give you a 3D tensor (5×5×5 = 125 cells).",
+  "The output obeys superposition exactly (error about 4×10⁻¹⁶).",
+  "so there are three read directions instead of the usual forward and transpose",
+  "With all weights equal to 1, **the c-line currents equal the cross-correlation of the two input vectors at lags −2…+2.**",
+  "The simulation matches `np.correlate` to every printed digit.",
+  "For the full correlation (all 9 lags), use 2N−1 c-lines.",
+  "c-lines carry 3 to 5 devices, so voltage drop along the wires and output scaling differ from line to line."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multiplying three-terminal nodes: this is new",
+    "The new step would be running one of them diagonally and using it as the summed output.",
+    "So \"tri-grid with multiplying nodes = analog correlator for two live inputs\" looks like a reasonable new angle, but I'd do a proper literature search before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive memristors at the nodes: still linear, nothing new",
+    "That is two banded matrix–vector products added together. A normal crossbar that is twice as tall does the same thing."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each node is a three-terminal device that multiplies two inputs, it does something an ordinary crossbar can't.",
+    "**Both operands are live signals.**",
+    "**Programmable weights give windowed or weighted correlation.**"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One modest benefit: you can drive any two families and read the third, so there are three read directions instead of the usual forward and transpose. That's handy, but it isn't new computing power."
+   ]
+  }
+ }
+}

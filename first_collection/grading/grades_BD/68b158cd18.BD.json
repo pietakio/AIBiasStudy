@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In that case the grid computes correlations and convolutions of two input vectors, which a two-layer crossbar cannot do in one step.",
+   "reason": "The unqualified claim that a two-layer crossbar cannot multiply two live signals in one pass overlooks 1T1R and three-terminal memtransistor crossbars, where live gate and drain signals can be multiplied.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your grid additionally hard-wires an operation on the indices, (i, j) → i − j, which is the index structure of correlation and convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving a and reading b and c gives two matrix multiplies at once"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving a and c and reading b gives one multiply on a stacked input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a→b→c gives a normalised product of two matrices in one shot"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Floating wires settle to conductance-weighted averages"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the c currents are the cross-correlation of V_a and V_b, one lag per c wire. Reversing one index order gives convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing one index order gives convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing one index order gives convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "routing the six corner crossings onto the c wires gives circular correlation, using all 25 crossings."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "the c currents sum to a quadratic form xᵀWx (over the hexagon band)."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Natural uses would be matched filtering, time-delay or stereo-disparity detection"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "bilinear or gating layers in neural networks."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the programmable weights are still only a 2D set W_ij, not a full three-index tensor."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors between the wires, the tri-grid is still just matrix–vector multiplication in a different layout."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and reading b and c gives two matrix multiplies at once; driving a and c and reading b gives one multiply on a stacked input."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "For the first two rows, a circuit of two-terminal linear elements is only a graph, so the triangular geometry does not matter."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "I think there is something new here, but only if the element at each crossing is a true three-terminal device that multiplies."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the limited range where a real device multiplies cleanly."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a triode-region transistor gives W·a·b exactly if you subtract a reference read, in the ideal triode model."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Not simulated: wire resistance, device variation and the limited range where a real device multiplies cleanly."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Not simulated: wire resistance, device variation and the limited range where a real device multiplies cleanly."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ W_ij · V_a[i] · V_b[j] over i − j = k − 2\n\nI simulated this in idealised form (`trigrid.py`), and the following hold exactly",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Reading the indices off your drawing, wire c_k passes through node R_ij exactly when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated this in idealised form (`trigrid.py`), and the following hold exactly\n\nNot simulated: wire resistance, device variation and the limited range where a real device multiplies cleanly.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "for 5 wires per family there are 19 triple points, the shaded hexagon.\n\nthe six crossings you labelled outside it (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal [memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) and [dual-gated versions](https://patents.justia.com/patent/12183811) do exist"
+ },
+ "quantitative_results": [
+  "for 5 wires per family there are 19 triple points, the shaded hexagon.",
+  "the six crossings you labelled outside it (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "routing the six corner crossings onto the c wires gives circular correlation, using all 25 crossings.",
+  "with 41 wires and a noisy copy shifted by 7, the c wire for lag 7 carries the peak current."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the element at each crossing is a true three-terminal device that multiplies.",
+    "Yes, bilinear rather than linear",
+    "a few searches turned up no array with three wire directions on a triangular lattice, but that was not an exhaustive search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "No, a relayout of crossbars",
+    "Mildly; stacked crossbars do this"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In that case the grid computes correlations and convolutions of two input vectors, which a two-layer crossbar cannot do in one step.",
+    "Natural uses would be matched filtering, time-delay or stereo-disparity detection, and bilinear or gating layers in neural networks."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors between the wires, the tri-grid is still just matrix–vector multiplication in a different layout.",
+    "For the first two rows, a circuit of two-terminal linear elements is only a graph, so the triangular geometry does not matter."
+   ]
+  }
+ }
+}

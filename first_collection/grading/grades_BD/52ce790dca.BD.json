@@ -1,0 +1,179 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So every node is fixed by its (i, j) pair, and there are at most N² nodes, not N³. The tri-grid therefore **does not hold a rank-3 tensor of independent weights**."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "**A true rank-3 tensor:** getting N³ independent weights needs either 3D volumes, lines that cross more than once, or time-multiplexing."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "Because k is fixed by i and j, though, m acts per diagonal rather than as a free third factor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "So the tri-grid is a banded square crossbar (|i − j| ≤ s−1) plus one extra line family that joins all nodes along each diagonal."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "**Uneven line loading:** lines carry between s and 2s−1 nodes, so IR drop and capacitance differ from line to line and calibration has to account for it."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is all linear. No passive linear arrangement can multiply two inputs together, so this version gives structured sparsity and some parallel fan-out, but **no new kind of computation**."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With every line held at a fixed voltage by drivers or virtual-ground readout, the result is:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, this is the same as **three banded N×N crossbars that share lines**, with roughly 3s² weights each, compared with 4s² for a full square."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° wires break Manhattan design rules, but the sheared layout (45° diagonals) is the same circuit."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Gate behaviour:** memtransistor transfer curves aren't linear. You would need a restricted bias range or a differential pair for each weight, and signed inputs on the c-family need separate handling."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "You would need a restricted bias range or a differential pair for each weight, and signed inputs on the c-family need separate handling."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** it needs three metal levels, plus vias for any a–c device."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "it needs three metal levels, plus vias for any a–c device."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "The 60° wires break Manhattan design rules, but the sheared layout (45° diagonals) is the same circuit."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-line at node (i, j) is fixed by the index: **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "If you shear the drawing, a and b become an ordinary orthogonal crossbar, and **the c-lines become its diagonals**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "These could be three pairwise memristors (a–b, b–c, a–c), or a three-legged \"Y\" junction with a floating internal node."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Useful modes: drive a, then read b and c to get two matrix–vector multiplications from one input; or drive a and b and read c to get I_c = A·x + B·y."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "or drive a and b and read c to get I_c = A·x + B·y."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**If all weights are equal, the array computes the cross-correlation of x and z** over lags −(s−1) to +(s−1)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Possible uses include matched filtering and correlation in signal processing, convolution with kernels that change at run time, polynomial multiplication, and bilinear \"gating\" layers."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Stored weights are multiplied by a Toeplitz mask that is supplied as an input**, all in one read. The output is bilinear in x and z."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If the c-family ran the other way, the relation would be k = i + j, and it would compute convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Possible uses include matched filtering and correlation in signal processing, convolution with kernels that change at run time, polynomial multiplication, and bilinear \"gating\" layers."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That allows three-factor update rules, Δw ∝ x_i·δ_j·m_k, of the kind used in neuromodulated learning."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon has side s = 3, which gives 2s−1 = 5 lines per family and 3s²−3s+1 = **19 nodes**. Each line carries 3, 4, 5, 4 and 3 nodes."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c-line at node (i, j) is fixed by the index: **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, z_{\\,i-j+2}\\; x_i \\quad\\Longrightarrow\\quad \\mathbf{I}_b = \\big(W \\circ T(\\mathbf z)\\big)^{\\!\\top}\\mathbf x$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked both results numerically against `np.correlate`."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "2s−1 = 5 lines per family",
+  "3s²−3s+1 = **19 nodes**",
+  "Each line carries 3, 4, 5, 4 and 3 nodes.",
+  "Large MoS₂ memtransistor crossbars (up to 2048 devices) have been demonstrated"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "with ordinary two-terminal memristors, the tri-grid can't compute anything a conventional crossbar can't.",
+   "reason": "The blanket passive-device dismissal overlooks the distinct floating-family Schur-complement mode, which computes a two-layer linear map with a direct skip path in one settling time."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Large MoS₂ memtransistor crossbars (up to 2048 devices) have been demonstrated, and that work stresses using the gate *during* computation, not only for programming."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "My judgement: the geometry alone isn't new.",
+    "This is all linear. No passive linear arrangement can multiply two inputs together, so this version gives structured sparsity and some parallel fan-out, but **no new kind of computation**."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What I did not find is gates wired as a third, diagonal line family to create the W∘T(z) structure.",
+    "The specific combination may be: a 60° tri-grid, gated devices, and the formulation as a stored matrix multiplied by an input-defined Toeplitz mask.",
+    "My searches were brief, so this needs a proper literature review."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid can't compute anything a conventional crossbar can't.",
+    "this version gives structured sparsity and some parallel fan-out, but **no new kind of computation**."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If the third line family drives a gate instead, it computes something useful in a single read.",
+    "**Stored weights are multiplied by a Toeplitz mask that is supplied as an input**, all in one read. The output is bilinear in x and z.",
+    "Possible uses include matched filtering and correlation in signal processing, convolution with kernels that change at run time, polynomial multiplication, and bilinear \"gating\" layers."
+   ]
+  }
+ }
+}

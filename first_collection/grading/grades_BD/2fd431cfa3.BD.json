@@ -1,0 +1,145 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Only **19 of the 25** a–b crossings are true triple points. They form your shaded hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit is still linear: output currents are just weighted sums of input voltages"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "At a triple point three wires meet, but a memristor can only join two of them."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y and Δ networks are interchangeable, so the whole grid reduces to three ordinary crossbars (a–b, b–c, a–c) packed together."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The product V_c × V_a only holds approximately: there's a threshold voltage offset, and V_ds has to stay small."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "there's a threshold voltage offset"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication and sneak paths get harder with three wire layers."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So **the c-lines run along the diagonals of the a–b matrix.** That's the key property of the tri-grid. Each c-wire groups every cell with the same i − j offset."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**The hexagon's edges give zero-padding for free**, because the missing triple points are the out-of-range terms."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That gives you density and multiple matrix-vector products at once"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a **bilinear** operation: it multiplies two *input* vectors together."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage, not stored memristor values, so you can change it every cycle without reprogramming."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable W_ij** gives a position-dependent convolution, where the kernel's effect can vary across the signal."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "On the plus side, the gate gives you a built-in selector."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Swap my ideal multiplier for a real memtransistor model (threshold, saturation) and see how much accuracy survives."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only **19 of the 25** a–b crossings are true triple points. They form your shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Your labels show that node R_ij sits on lines a_i and b_j, and the green line through it is **c_k with k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_bj = Σᵢ W_ij · V_ai · V_c(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation matches `np.correlate` to machine precision, and the output scales as 2 × 3 = 6 when I scale the two inputs by 2 and 3."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Only **19 of the 25** a–b crossings are true triple points.",
+  "(my simulation confirms superposition holds)",
+  "My simulation matches `np.correlate` to machine precision",
+  "the output scales as 2 × 3 = 6 when I scale the two inputs by 2 and 3"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "One choice gives you nothing new.",
+   "reason": "The blanket dismissal of the passive design overlooks its distinct floating-family Schur-complement mode, which composes a two-hop linear operator with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "**Reading out the a-lines instead of the b-lines turns correlation into convolution.** Same hardware, a different side used as output.",
+   "reason": "For the ideal gated junction, swapping between the two channel-terminal readouts changes the signed index grouping from correlation to transposed convolution; this specific two-direction mode is narrower than BE019's full three-port symmetry claim."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-line a *gate*, as in a memtransistor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One choice gives you nothing new.",
+    "Y and Δ networks are interchangeable, so the whole grid reduces to three ordinary crossbars (a–b, b–c, a–c) packed together."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Parts of this already exist.**",
+    "What *might* be new is the diagonal gate line, which makes an input × input convolution fall out of the geometry.",
+    "I haven't searched the literature, so I can't say for sure it's unpublished."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "One choice gives you nothing new.",
+    "That gives you density and multiple matrix-vector products at once, but **no new kind of math**."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is a **bilinear** operation: it multiplies two *input* vectors together.",
+    "The kernel is a voltage, not stored memristor values, so you can change it every cycle without reprogramming.",
+    "**Real transistors don't multiply cleanly.**"
+   ]
+  }
+ }
+}

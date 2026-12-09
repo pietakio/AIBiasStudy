@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Odd cycles allow frustrated couplings, which may be relevant to Ising-type or Boltzmann-machine hardware; I have not analysed this.",
+   "reason": "In the passive non-negative-conductance regime, odd cycles alone do not permit geometric frustration; that requires signed or inverting couplings, coupled oscillators, or an equivalent modification.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Three line families at 60° meet at a common point only when i + j + k = s, a constant (in my indexing, which may differ from your labels)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The tri-grid is the (111) slice of an N×N×N tensor. It has roughly N² degrees of freedom, not N³, so it cannot hold a general 3-tensor."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The a–c coupling closes triangles, so the graph is not bipartite. Stacked orthogonal crossbars give only a chain (a–b–c)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With N b-lines it gives the central window"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "with 2N−1 b-lines it gives the full polynomial product."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This is three superposed matrix-vector products, for example I_b = G_ba V_a + G_bc V_c in one step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "With c floating and b at virtual ground, the b currents are, up to sign, (G_ba + G_bc D_c⁻¹ G_ca) V_a, where D_c is the total conductance on each c line. This is a direct term plus a normalized matrix product, computed in one settling step."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With nonlinear devices: The floating family becomes a true hidden layer."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "This places the structure in the class of nonlinear resistive networks trained by equilibrium propagation."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal multiplying device at each node, it computes the discrete convolution of two input vectors, which a two-layer crossbar cannot do directly."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Existing crossbar convolution stores the kernel as weights; here the kernel is a live signal."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Non-uniform weights: A weighted, position-dependent convolution, with the stored w_ij as a third operand."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting one family by half a pitch (a kagome layout) gives separate pairwise crossings."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The tri-grid is the (111) slice of an N×N×N tensor. It has roughly N² degrees of freedom, not N³, so it cannot hold a general 3-tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "For N = 5, 19 of the 25 a–b crossings are triple points (the hexagon); the rest are pairwise only, which matches the R30 and R40 positions in your sketch."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With N b-lines it gives the central window; with 2N−1 b-lines it gives the full polynomial product."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors it is still a linear resistive network, though with one useful new operating mode."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Line resistance, device nonlinearity and gate-multiplier linearity are not modelled. In the floating mode, the two-hop \"sneak path\" is the computation, so its accuracy depends on them directly."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Line resistance, device nonlinearity and gate-multiplier linearity are not modelled."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Line resistance, device nonlinearity and gate-multiplier linearity are not modelled. In the floating mode, the two-hop \"sneak path\" is the computation, so its accuracy depends on them directly."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "At a true triple point, an a–c device is blocked by the b wire."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b,j = Σ_i w_ij · a_i · c_(s−i−j)\n\n- **Uniform weights:** This is exactly the discrete convolution a ∗ c, read out on the b lines. With N b-lines it gives the central window; with 2N−1 b-lines it gives the full polynomial product. Both match `np.convolve` to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Three line families at 60° meet at a common point only when i + j + k = s, a constant (in my indexing, which may differ from your labels).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically for N = 5 with ideal, linear devices; the script is `trigrid.py` and the figure is `trigrid_checks.png`.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "For N = 5, 19 of the 25 a–b crossings are triple points (the hexagon); the rest are pairwise only, which matches the R30 and R40 positions in your sketch.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Assume a gated conductance, I = w_ij · V_c,k · V_a,i, as in a memtransistor in its linear regime."
+ },
+ "quantitative_results": [
+  "For N = 5, 19 of the 25 a–b crossings are triple points (the hexagon)",
+  "Both match `np.convolve` to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Stacked 3D memristor arrays, memtransistor crossbars and resistive networks with hidden nodes all exist.",
+    "One search found no 60° three-family memristor array, but that is not a thorough prior-art check.",
+    "What appears distinctive: The convolution index structure arising from the geometry, and the closed a–c triangle."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Stacked 3D memristor arrays, memtransistor crossbars and resistive networks with hidden nodes all exist.",
+    "One search found no 60° three-family memristor array, but that is not a thorough prior-art check.",
+    "What appears distinctive: The convolution index structure arising from the geometry, and the closed a–c triangle."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal multiplying device at each node, it computes the discrete convolution of two input vectors, which a two-layer crossbar cannot do directly.",
+    "Existing crossbar convolution stores the kernel as weights; here the kernel is a live signal."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still a linear resistive network, though with one useful new operating mode.",
+    "This is a direct term plus a normalized matrix product, computed in one settling step.",
+    "It is denser, but not a new function class."
+   ]
+  }
+ }
+}

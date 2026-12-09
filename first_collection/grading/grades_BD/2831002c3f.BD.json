@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**One-pulse diagonal programming** — natural for Toeplitz matrices, where every diagonal is constant. Toeplitz MVM *is* convolution, so this is a convolution engine whose kernel you update with O(kernel length) pulses instead of O(N·kernel).",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions still program and drift independently, so the claimed one-pulse weight sharing requires an active gated mode.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "That's precisely the shape of a recurrent/state-space update ($W_x x + W_h h$), which normally takes two crossbars plus summation.",
+   "reason": "A conventional crossbar with stacked row banks can fuse two matrix-vector contributions by current summation in one step, so this overstates the passive tri-grid's advantage.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "In a standard crossbar, one operand is always frozen into slowly-programmed conductances.",
+   "reason": "This is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "This `i + j = d` constraint is the *index structure of convolution* (the Cauchy product rule for multiplying polynomials: $c_d = \\sum_{i+j=d} a_i b_j$). Your geometry hard-wires convolution indexing into the metal."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A full grid needs N a-lines, N c-lines, and 2N−1 b-lines (your drawing has 5/5/5, which is a clipped version of this)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So one tri-grid computes **y = A·x + C·h in a single analog step** — no digital adder, no second array pass."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**That's the full convolution of two live analog signals in one shot** — polynomial multiplication, cross-correlation, matched filtering — where *both* operands enter at signal speed as voltages."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "with b-lines at virtual ground, outputs stay *exact* despite direct a↔c coupling through the stars"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the *connectivity* is what matters — it could be laid out as a skewed rectangular array where the third wire runs along diagonals."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "The memtransistor people use their third terminal for programming, not for feeding a second live operand through diagonal-aligned gate lines."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "wrapping the three families gives *circular* convolution, which is the FFT's native operation."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "the bilinear mode with a realistic memtransistor I–V"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network made of resistors/memristors is a **linear** circuit: outputs are always some matrix times the input voltages, no matter the topology."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full grid needs N a-lines, N c-lines, and 2N−1 b-lines (your drawing has 5/5/5, which is a clipped version of this)."
+  },
+  {
+   "dossier_id": "CR005",
+   "quote": "The constraint is that the A-entry and C-entry sharing a junction are co-located (entry $A[d,i]$ pairs with $C[d, d-i]$), which is a real but navigable restriction."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "the coupling only loads the input drivers"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**IR drop:** error grows linearly with wire resistance — ~0.5% at 1 Ω/segment with 1–5 kΩ devices, ~20% at 50 Ω."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "**Costs:** 3N−1 wires and 3N² devices for N² junctions vs. 2N wires, N² devices for a crossbar"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "you pay ~3× device count for the fused/bilinear capability"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Negative weights still need differential pairs, as usual."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "And the three operating modes (which family is the output) share the same physical conductances, so the three realizable matrices are coupled, not independent."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "planar triangular routing with three metal directions is unusual for fabs (Manhattan routing dominates)"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "the *connectivity* is what matters — it could be laid out as a skewed rectangular array where the third wire runs along diagonals."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "nonlinearity will distort the product — how much, and can differential encoding cancel it?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b[d] = \\sum_{i+j=d}\\left[\\frac{g_b g_a}{g_a+g_b+g_c}V_{a,i} + \\frac{g_b g_c}{g_a+g_b+g_c}V_{c,j}\\right] \\;\\;\\Rightarrow\\;\\; \\mathbf{I}_b = A\\,\\mathbf{v}_a + C\\,\\mathbf{v}_c$$\n\nMy simulation matches this to ~10⁻¹² relative error.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "In a triangular grid, the horizontal b-line through junction `(i,j)` is the one with index **d = i + j**.",
+   "reason": "The drawn labelling gives c = a − b + 2; the reply asserts an unoffset constant-sum relation without specifying the index reversal and offset that could make a sum relation equivalent.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "A full grid needs N a-lines, N c-lines, and 2N−1 b-lines (your drawing has 5/5/5, which is a clipped version of this).",
+   "reason": "The reply omits the sketch's actual finite boundary geometry: 19 triple junctions in a hexagonal active region and six a–b corner crossings without a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In a triangular grid, the horizontal b-line through junction `(i,j)` is the one with index **d = i + j**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I ran a full circuit-level simulation (modified nodal analysis, including wire resistance) to check my claims before making them.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "In a triangular grid, the horizontal b-line through junction `(i,j)` is the one with index **d = i + j**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (memtransistor — e.g., the MoS₂ memtransistor arrays that already exist) at each triple junction: a-line on the drain, b-line on the source, c-line on the *gate*."
+ },
+ "quantitative_results": [
+  "My simulation matches this to ~10⁻¹² relative error.",
+  "set $g_a = 2p,\\; g_c = 2q,\\; g_b = 2(p+q)$ — exact to machine precision in the sim.",
+  "I verified the behavioral model reproduces `np.convolve` exactly (bottom-right panel).",
+  "with b-lines at virtual ground, outputs stay *exact* despite direct a↔c coupling through the stars — the coupling only loads the input drivers (superposition verified to 10⁻²⁰).",
+  "~0.5% at 1 Ω/segment with 1–5 kΩ devices",
+  "~20% at 50 Ω",
+  "you pay ~3× device count for the fused/bilinear capability"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "to hit target entries $(p, q)$ at a junction, set $g_a = 2p,\\; g_c = 2q,\\; g_b = 2(p+q)$ — exact to machine precision in the sim.",
+   "reason": "This is a correct closed-form prescription for two target effective weights of a Y-star junction, but it does not claim or establish BE023's independent programmability of all three pairwise matrices and is not otherwise listed."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "nothing on a planar three-wire-family triangular grid as a compute topology",
+    "The memtransistor people use their third terminal for programming, not for feeding a second live operand through diagonal-aligned gate lines.",
+    "Your specific insight — that triangular geometry aligns the third family with convolution's index structure — may actually be unexplored."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "nothing on a planar three-wire-family triangular grid as a compute topology",
+    "Your specific insight — that triangular geometry aligns the third family with convolution's index structure — may actually be unexplored.",
+    "Worth a deeper search before claiming novelty, but the standard search came up empty."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**That's the full convolution of two live analog signals in one shot**",
+    "This is, to me, the genuinely new computational capability your geometry unlocks: the `i+j=d` wiring does the \"shift-and-align\" of convolution for free, and the gating does the multiply."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So one tri-grid computes **y = A·x + C·h in a single analog step** — no digital adder, no second array pass.",
+    "The interesting question is therefore: **which structured computations does the triangular geometry make natural, cheap, or one-shot?**"
+   ]
+  }
+ }
+}

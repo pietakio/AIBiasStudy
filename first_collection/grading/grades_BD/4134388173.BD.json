@@ -1,0 +1,168 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the tri-grid doesn't store a dense 3-tensor — it stores a *diagonal slice* of one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a network of *linear* resistors — any topology, triangular or otherwise — obeys superposition, so outputs are always **linear** in the input voltages."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "If you program devices naively, nudging *one* memristor by +50% moved all three effective weights at that node (+18.7%, −20.8%, +18.7% in my test). Bug: programming requires the inverse transform above."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Triangles are the shortest possible loops — 3 devices — so this topology is maximally sneak-prone."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "Leaving layer C floating during an A→B multiply corrupted the result by **18.8%** in my sim"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "extending the c-family to 2n−1 lines so M_ab gets full square support"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE002",
+   "quote": "That constraint i+j+k = const is exactly the index structure of **convolution and polynomial multiplication**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's hardware-native z = Ax + By — a residual/skip connection in a single read."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three coupled matrices live in one array, cyclically addressable"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "any three positive target matrices (on the triangular support) are exactly realizable."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "same device count, but **3n wires instead of 6n**, one planar array, and simultaneous operation."
+  },
+  {
+   "dossier_id": "BE042",
+   "quote": "it's built-in **weight tying** across three maps — a hardware prior, a bit like how convolutional nets share weights."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Rule of the tri-grid: *all three layers must always be clamped* (driven or virtually grounded). Never let one dangle."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "true **bilinear computation: Iₖ = Σ T_kij·xᵢ·zⱼ, a one-shot tensor contraction**"
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "balanced 120°-shifted sinusoids represent complex numbers, so a tri-grid might do complex-valued MVMs natively"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if instead the memristors sit on the *segments between* nodes (also readable from your drawing!), you get a triangular resistive mesh — an analog Poisson/PDE solver"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "lines aᵢ, bⱼ, cₖ are concurrent at a single point **only when i + j + k = const** (for n=5, that's 15 triple points, matching the triangular patch in your sketch)."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "only when i + j + k = const"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "That's hardware-native z = Ax + By — a residual/skip connection in a single read. The sim matches the prediction to 5×10⁻¹⁷."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "If you program devices naively, nudging *one* memristor by +50% moved all three effective weights at that node (+18.7%, −20.8%, +18.7% in my test)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "only when i + j + k = const",
+   "reason": "Without an explicit index reversal, this sum relation mismatches the sketch's drawn affine relation c = a − b + 2 and leads to the wrong triangular 15-node geometry."
+  },
+  {
+   "reference": "ER022",
+   "component": "structure",
+   "quote": "for n=5, that's 15 triple points, matching the triangular patch in your sketch",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagonal active region, with six corner a–b crossings lacking a c-wire, not a 15-node triangular patch."
+  }
+ ],
+ "quantitative_results": [
+  "for n=5, that's 15 triple points",
+  "My sim confirms this to 4×10⁻¹⁷.",
+  "The sim matches the prediction to 5×10⁻¹⁷.",
+  "nudging *one* memristor by +50% moved all three effective weights at that node (+18.7%, −20.8%, +18.7% in my test)",
+  "Leaving layer C floating during an A→B multiply corrupted the result by **18.8%** in my sim"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "plus free outer-product weight updates (the thing 2D crossbars have to serialize)",
+   "reason": "Standard two-layer crossbars already perform in-place two-factor outer-product updates, so the claimed serialization contrast is false and is not a unique tri-grid advantage."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "but nothing on a coplanar tri-wire grid. This tile of the looks genuinely unclaimed.",
+   "reason": "This is an overbroad novelty claim: three-wire and diagonal-select/gate-line layouts exist in prior art, and the reported searches cannot establish that the whole architecture is unclaimed."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "I think this idea is *better* than it first looks",
+   "reason": "This asserts general merit for the idea without tying the praise to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "third line gating a memristive channel between the other two"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the novelty lives in *which* linear maps it computes, how many at once, and what the third terminal makes possible.",
+    "nothing on a coplanar tri-wire grid"
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The genuinely-new frontier",
+    "If you put a **three-terminal device** at each triple point",
+    "This tile of the looks genuinely unclaimed."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's hardware-native z = Ax + By — a residual/skip connection in a single read.",
+    "Three coupled matrices live in one array, cyclically addressable",
+    "same device count, but **3n wires instead of 6n**, one planar array, and simultaneous operation.",
+    "The sneak-path tax is real."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "true **bilinear computation: Iₖ = Σ T_kij·xᵢ·zⱼ, a one-shot tensor contraction**",
+    "that's where the \"computes something a 2D crossbar can't\" claim gets sharpest."
+   ]
+  }
+ }
+}

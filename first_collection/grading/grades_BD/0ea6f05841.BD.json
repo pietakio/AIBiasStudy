@@ -1,0 +1,197 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Why this matters: a standard crossbar is weight-stationary, so one operand must be stored as conductances.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads are weight-stationary, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Node (aᵢ, b_j, c_k) exists iff **k = i − j + 2**, with 0 ≤ k ≤ 4."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "That is a 5-tap 1-D \"same\" convolution/correlation, with zero padding supplied automatically by the hexagonal cut-off."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "That also helps with layout: you don't need 60° routing, just diagonal or staircase wiring over an ordinary array."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two matrix-vector products from one input, e.g. drive a, read b and c at the same time."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "57 programmable pairwise conductances on 15 lines, compared with 75 devices on 30 lines for three separate 5×5 crossbars."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put x on the a-lines, z on the c-lines, and hold b at virtual ground. The index rule then gives:"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel z is a live voltage."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Stored weights wᵢⱼ still scale each product, so you get a weighted variant as well."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That gives a native **activation × activation** product, which crossbars handle poorly (attention scores, adaptive filters, correlation-based matching)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Use a SPICE-level model with real triode nonlinearity and IR drop to measure how accurate the convolution is in effective bits."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If each node holds ordinary two-terminal memristors, the tri-grid computes nothing a conventional crossbar can't.",
+   "reason": "This summary dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path rather than merely the clamped overlaid-crossbar operation analyzed here.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Only 19 of them are triple intersections, which form the shaded hexagon. The other 6 are your R30, R40, R04, R14 corners, which have no c-line."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output is still linear in the line voltages; superposition holds to machine precision. No V_b·V_c product can arise."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The whole array is therefore three overlaid crossbars (a–b, b–c, a–c)"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "What it can't do: a general trilinear contraction T_ijk·x_i·y_j·z_k. You have only n² nodes, so you can't realise n³ independent coefficients."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "a 2-D array supports only 1-D convolution. 2-D kernels would need tiling or unrolling."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "the gate draws no current, so the three line families aren't interchangeable as they are in the passive case."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Multiplier accuracy: triode-region linearity, threshold-voltage variation, and the requirement V_c > V_t (needs offset encoding) all limit it."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "the requirement V_c > V_t (needs offset encoding)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold-voltage variation"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "long lines drop voltage (IR drop)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b,j = Σ_k z_k · x_{j+k−2}",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The other 6 are your R30, R40, R04, R14 corners, which have no c-line.",
+   "reason": "The enumeration names only four of the six c-less corners and omits R03 and R41.",
+   "reference": "ER021"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The whole array is therefore three overlaid crossbars (a–b, b–c, a–c), each with a banded pattern (|i − j| ≤ 2):",
+   "reason": "The a–b bank has devices at all 25 crossings, and under k=i−j+2 the b–c support is a constant-sum Hankel band, so all three pairwise banks cannot have the displayed constant-difference Toeplitz band.",
+   "reference": "ER001"
+  },
+  {
+   "component": "rigor",
+   "quote": "57 programmable pairwise conductances on 15 lines",
+   "reason": "The count 57=3×19 omits the six corner a–b devices; the drawn passive array has 63 pairwise two-terminal devices when those corners are included.",
+   "reference": "ER027"
+  },
+  {
+   "component": "equations",
+   "quote": "That is a 5-tap 1-D \"same\" convolution/correlation",
+   "reason": "The stated constant-difference sum is cross-correlation; calling it convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Node (aᵢ, b_j, c_k) exists iff **k = i − j + 2**, with 0 ≤ k ≤ 4.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically (`trigrid.py` in the working directory).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Only 19 of them are triple intersections, which form the shaded hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "e.g. a memtransistor, FeFET, or 1T1R-type cell."
+ },
+ "quantitative_results": [
+  "Five lines in each of three directions (a, b, c) give 25 a–b crossings.",
+  "Only 19 of them are triple intersections, which form the shaded hexagon.",
+  "The other 6 are your R30, R40, R04, R14 corners, which have no c-line.",
+  "The simulation matches this to 4×10⁻¹⁶.",
+  "superposition holds to machine precision",
+  "57 programmable pairwise conductances on 15 lines, compared with 75 devices on 30 lines for three separate 5×5 crossbars.",
+  "That is a 5-tap 1-D \"same\" convolution/correlation, with zero padding supplied automatically by the hexagonal cut-off.",
+  "The simulation matches `np.correlate` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Third line as a gate: a genuinely different operation",
+    "None combined a diagonal gate line with dynamic-operand convolution, but that is a single search, not a patent review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This idea is worth pursuing, but the device at each node decides whether it's new.",
+    "Passive two-terminal devices: nothing new"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the third line acts as a **gate**, it does something a crossbar can't: it computes a 1-D convolution where **both** operands are input voltages.",
+    "That gives a native **activation × activation** product, which crossbars handle poorly (attention scores, adaptive filters, correlation-based matching)."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If each node holds ordinary two-terminal memristors, the tri-grid computes nothing a conventional crossbar can't.",
+    "The real gains are packaging ones:",
+    "Two matrix-vector products from one input, e.g. drive a, read b and c at the same time."
+   ]
+  }
+ }
+}

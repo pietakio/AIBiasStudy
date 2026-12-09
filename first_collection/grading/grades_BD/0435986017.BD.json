@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "It solves PDEs in one shot.",
+   "reason": "This requires a segmented local resistor mesh, whereas the drawn device has continuous equipotential wire rails and devices at crossings.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "So the grid also *is* an analog Markov-chain engine — interior voltages are hitting probabilities.",
+   "reason": "Reading random-walk hitting and absorption quantities from interior mesh voltages is not an operation of the drawn continuous-wire array.",
+   "reference": "BE064"
+  },
+  {
+   "quote": "the output current follows $(ag+b)/(cg+1)$ to machine precision",
+   "reason": "The claimed per-segment Möbius response belongs to the reply's connected local resistor mesh, not to the drawn continuous-wire tri-grid.",
+   "reference": "BE067"
+  },
+  {
+   "quote": "For your three families at 0°/60°/120°, I confirmed the span is **rank 3 — the complete space of symmetric 2×2 tensors**, including the off-diagonal $\\sigma_{xy}$.",
+   "reason": "Programming an arbitrary anisotropic diffusion tensor requires segmented node-to-node resistors, not the drawn continuous rails.",
+   "reference": "BE063"
+  },
+  {
+   "quote": "Curtis–Ingerman–Morrow proved that for *critical circular planar* networks (your triangular patch is in this family), the conductances are **uniquely recoverable** from the D2N map.",
+   "reason": "The dense tri-grid patch is not established to be a critical circular planar network, and this argument also conflates it with a segmented planar resistor mesh.",
+   "reference": "BE065"
+  },
+  {
+   "quote": "your tri-grid would be the natural hardware: a self-adjusting analog PDE solver whose training signal enters through the same pads as the data.",
+   "reason": "The proposed physical-learning PDE solver is built on the reply's segmented local mesh rather than the drawn continuous-wire device.",
+   "reference": "BE068"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "That's useful (two MVMs summed for free, e.g. $Wx + b$ or two-operand accumulation)"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "e.g. $Wx + b$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "You'd need a three-terminal nonlinear device at each junction (memtransistor, gated memristor) to get true bilinear computation. That's a legitimate research direction"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "You can no longer isolate paths with virtual grounds — the \"sneak paths\" become the computation itself.",
+   "reason": "In the drawn passive continuous-wire array, driving or clamping every family pins terminal potentials and decouples junctions, eliminating multi-hop sneak errors under ideal clamping.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "the graph is still multipartite and everything stays one-hop linear",
+   "reason": "This ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-hop operator with a direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "It realizes symmetric, diagonally-dominant M-matrices (Laplacians) — not arbitrary $A$.",
+   "reason": "This conflates a segmented planar resistor mesh with the drawn crossbar, whose clamped a-b coupling block can be an arbitrary unrestricted matrix.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "Without virtual-ground isolation, writing one memristor without disturbing or misreading its neighbors is a real selectivity problem — the price of giving up bipartiteness.",
+   "reason": "The objection is based on inaccessible interior edges of a connected mesh, while every wire family in the drawn device is directly accessible at peripheral terminals.",
+   "reference": "CR045"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "it's mathematically equivalent to one wider crossbar $[G_{ab}\\,|\\,G_{cb}]$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive resistive node can't *multiply two signals*; superposition forbids it."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "You'd need a three-terminal nonlinear device at each junction (memtransistor, gated memristor) to get true bilinear computation."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "You'd need a three-terminal nonlinear device at each junction (memtransistor, gated memristor) to get true bilinear computation."
+ },
+ "depth_structure": {
+  "quote": "Your pink, yellow, and green lines all pass through the *same* intersection points, with the $R_{ij}$ on the segments between junctions.",
+  "score": 0
+ },
+ "depth_index_mapping": {
+  "quote": "In your drawing, the three wire families (a-diagonals in pink, b-horizontals in yellow, c-diagonals in green) meet at **shared triple junctions**.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "The effective 16×16 \"matrix\" between pad voltages and pad currents is $\\Lambda = A - BD^{-1}B^\\top$ — symmetric, zero row sums, non-positive off-diagonals, all confirmed numerically.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I verified this independently with zero linear algebra: the voltage at junction (2,2) matched the conductance-weighted random-walk absorption average to Monte Carlo precision (0.5320 vs 0.5320 ± 0.0025).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "This is the interesting one, and it's what I simulated (25 junctions, 56 programmable resistive segments).",
+   "reason": "The drawn device has 19 triple junctions plus six a-b corner crossings without c-wires, not 25 equivalent segmented-mesh junctions.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [
+  "25 junctions",
+  "56 programmable resistive segments",
+  "0.5320 vs 0.5320 ± 0.0025",
+  "effective 16×16 \"matrix\"",
+  "$4\\times10^{-16}$ fit error",
+  "rank 2 of 3",
+  "rank 3 — the complete space of symmetric 2×2 tensors"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "It changes the character of the computation in a deep way.",
+    "your instinct that this \"opens up something genuinely new\" is right, though in a different direction than one might first guess."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "It solves PDEs in one shot.",
+    "So the grid also *is* an analog Markov-chain engine — interior voltages are hitting probabilities.",
+    "You can program a synthetic Riemannian metric — diffusion on curved or transformed geometry, transformation-optics-style, in a way a Manhattan crossbar fundamentally cannot.",
+    "It won't replace a crossbar for general MVM; it complements it."
+   ]
+  }
+ }
+}

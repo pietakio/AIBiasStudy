@@ -1,0 +1,187 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Why this matters — what a 2-layer crossbar **cannot** do: a memristor crossbar computes (stored matrix) × (live vector).",
+   "reason": "The comparison is overbroad: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "That's cleaner than a 2-layer crossbar, where sneak paths are the perennial headache.",
+   "reason": "A standard crossbar with driven rows and virtual-ground columns also decouples its junctions, while an unclamped third family can introduce additional tri-grid crosstalk paths.",
+   "reference": "ER100-unbacked"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your grid hard-wires convolution structure into the wiring itself."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "the output is exactly $I_c = A\\,V_a + B\\,V_b$ — two simultaneous matrix-vector products"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "every wire at every node is pinned, so the nodes decouple exactly — zero sneak paths"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**The grid computes the full convolution — the polynomial product — of two live input vectors in a single analog step.**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's precisely the known pain point for analog **attention** ($Q \\cdot K$ is bilinear in two live operands"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your grid is the cube's diagonal slice $i+j+k=\\text{const}$ — the convolution subalgebra — flattened into 2D at $N^2$ cost."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "ECRAM and FeFETs — the devices people actually want for analog training — need three wires per cell, and nobody has a beautiful dense wiring for them. Your triangular grid *is* that wiring."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "gives you correlation instead of convolution — matched filtering"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "It's also the core primitive of post-quantum lattice crypto (Kyber = polynomial multiplication), matched filters, and correlators."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your grid is the cube's diagonal slice $i+j+k=\\text{const}$ — the convolution subalgebra — flattened into 2D at $N^2$ cost."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full rank-3 contraction $\\sum_{ij} T_{ijk}x_i y_j$ would need an $N^3$ cube of devices in 3D fabrication."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Honest caveats: edge truncation (full convolution needs $2N-1$ output lines — your drawing's 5 yellow lines give \"valid mode\")"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full convolution needs $2N-1$ output lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "linear networks can only ever do linear maps, no matter how clever the wiring."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "it degrades gracefully (~2.7% error under 2% device mismatch)."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "translinear encoding handles positive values only, so signed inputs need a differential pair of grids"
+  },
+  {
+   "dossier_id": "CR054",
+   "quote": "exponential devices need temperature compensation"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire IR drop limits $N$ as always."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c(k) = \\sum_{i+j=k} x_i\\, y_j = (x * y)_k$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Three lines — one red ($a_i$), one yellow ($b_j$), one green ($c_k$) — pass through each node",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the indices of concurrent lines satisfy a **linear constraint**, something like $i + j = k$ (up to orientation convention).",
+   "reason": "The drawn labelling gives c = a - b + 2, whereas the unoffset i+j=k relation would produce a different 15-node triangular patch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Anti-diagonals $i+j = \\text{const}$ are exactly how polynomial multiplication and correlation are indexed.",
+   "reason": "Polynomial convolution sums over index sums, while cross-correlation uses index differences unless one sequence is explicitly reversed.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "where $A$ and $B$ have the banded anti-diagonal support",
+   "reason": "Under c=a-b+2, one secondary pairwise coupling has Toeplitz constant-difference support and the other has Hankel constant-sum support; both are not anti-diagonal.",
+   "reference": "ER001"
+  },
+  {
+   "component": "structure",
+   "quote": "your drawing's 5 yellow lines give \"valid mode\"",
+   "reason": "The five retained central lags implement same-mode truncation, not valid-mode convolution.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "something like $i + j = k$ (up to orientation convention)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Honest caveats: edge truncation (full convolution needs $2N-1$ output lines — your drawing's 5 yellow lines give \"valid mode\"); translinear encoding handles positive values only, so signed inputs need a differential pair of grids (standard trick); exponential devices need temperature compensation; wire IR drop limits $N$ as always.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the shaded hexagonal region where all three colors actually overlap",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "ECRAM and FeFETs — the devices people actually want for analog training — need three wires per cell"
+ },
+ "quantitative_results": [
+  "My simulation confirms it to machine precision",
+  "~2.7% error under 2% device mismatch"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Put a transistor-like (translinear) element at each node — emitter on $a_i$, base on $b_j$, collector on $c_k$ — so the junction current goes as $e^{(V_{b_j}-V_{a_i})/V_T}$.",
+   "reason": "A suitably log-encoded and biased translinear circuit can produce products, but the reply does not specify the encoding and collector biasing needed to establish that this particular single-transistor junction implements the reported exact sum."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Regime 2: nonlinear junctions — this is where it gets new",
+    "ECRAM and FeFETs — the devices people actually want for analog training — need three wires per cell, and nobody has a beautiful dense wiring for them. Your triangular grid *is* that wiring."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**The grid computes the full convolution — the polynomial product — of two live input vectors in a single analog step.**",
+    "It's also the core primitive of post-quantum lattice crypto (Kyber = polynomial multiplication), matched filters, and correlators.",
+    "A bilinear analog engine is a genuinely different computational class."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Useful (two MVMs in one shot, with the band structure free), but no fundamentally new *computation*",
+    "One genuinely nice property, though: when you drive the $a$'s and $b$'s and hold all $c$-lines at virtual ground, **every wire at every node is pinned, so the nodes decouple exactly — zero sneak paths**."
+   ]
+  }
+ }
+}

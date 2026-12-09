@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Toeplitz structure from wire geometry, with $N$ programmed values instead of $N^2$.",
+   "reason": "A shared passive wire does not program or enforce equal conductances in its two-terminal devices; each junction must still be programmed and drifts independently, so the claimed elimination of Toeplitz weight replication is refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "as a relaxation network, Kirchhoff's laws on your lattice solve $\\nabla \\cdot (\\sigma \\nabla u) = f$ on a **triangular mesh**",
+   "reason": "The drawn continuous wires are equipotential buses, not local node-to-node resistor segments; single-shot FEM/PDE operation requires an explicitly segmented-mesh modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "This is a lovely drawing",
+   "reason": "This is a general compliment rather than praise tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the $a$-lines with $\\mathbf{x}$, virtual-ground both $b$ and $c$. The two output families decouple perfectly and you read **two different MVMs at once from one set of input DACs**"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the *third wire direction encodes a summation pattern* (diagonals → convolution/Toeplitz, line pitch → stride)"
+  },
+  {
+   "dossier_id": "BE009",
+   "quote": "if the $b$-lines pierce every *other* diagonal, you get a **stride-2 convolution** natively. Line pitch = stride."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the tri-grid has a natural 3-cycle of operating modes (drive $a$ → read $b,c$; drive $b$ → read $c,a$; drive $c$ → read $a,b$), which is a nice fit for iterative/recurrent algorithms."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Reading is clean (virtual grounds, as simulated)"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "One could imagine other line angles/spacings encoding other structured operators (circulant with wrap-around wires, banded with short $b$-lines...)."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you use this grid as the coupling fabric of an analog Ising machine or coupled-oscillator solver, frustrated problem graphs embed natively instead of requiring costly minor-embedding."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Star junctions give you factorized (rank-constrained) weights",
+   "reason": "For a three-terminal linear Y junction, the Y–Delta mapping is an exact bijection with three degrees of freedom on each side; it does not impose a rank-1 factorized weight constraint.",
+   "reference": "CR020"
+  },
+  {
+   "quote": "the standard V/2 or V/3 write schemes assume bipartite structure",
+   "reason": "Pairwise Delta devices retain the standard exact V/2 half-select scheme when unselected wires are appropriately biased, and three-terminal coincidence selection can improve rather than invalidate selection margins.",
+   "reference": "CR042"
+  },
+  {
+   "quote": "the tri-grid doesn't escape linearity, so it can't compute any input→output *function* that two ordinary crossbars couldn't.",
+   "reason": "This summary overlooks the passive cyclic floating-family Schur-complement operating mode, which performs a two-layer normalized linear composition with a direct skip path in one settling time rather than merely reproducing two ordinary clamped crossbar reads.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A resistive network, no matter the geometry, computes $\\mathbf{y} = M\\mathbf{x}$ for some matrix $M$. So the tri-grid does not unlock a new *class* of functions — no multiplication of two signal vectors, nothing nonlinear."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor is a two-terminal device, so there are two physically distinct choices"
+  },
+  {
+   "dossier_id": "CR036",
+   "quote": "Around a triangle there is *no consistent orientation* — you provably cannot alternate polarity around an odd cycle. Sneak-path engineering gets fundamentally harder."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal memristive devices actually exist — *memtransistors*, e.g. the MoS₂ devices from the Northwestern/Hersam group — and your tri-grid is arguably the natural array topology for them"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "You have three families of wires — the $a$-lines, $b$-lines (yellow), and $c$-lines (green) — at 60° to each other, forming a triangular lattice."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the $b$-line indexed $k$ collects current from every junction with $i + j = k$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I^c_j = \\sum_i G^{ac}_{ij}\\, x_i, \\qquad I^b_k = \\sum_{i+j=k} G^{ab}_{ij}\\, x_i$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me actually build this circuit numerically — full nodal analysis, not just the algebra — to check the dual-MVM decoupling, the convolution claim, and the star-junction factorization formula."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "a full $N \\times N$ rhombus has $2N{-}1$ diagonals, but you drew only $N$ yellow lines — if the $b$-lines pierce every *other* diagonal, you get a **stride-2 convolution** natively.",
+   "reason": "The drawn five-wire-per-family device has a central hexagonal region of 19 triple junctions and six c-less a-b corners, not an every-other-diagonal stride-2 arrangement."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the $b$-line indexed $k$ collects current from every junction with $i + j = k$.",
+   "reason": "The sketch's labeling gives the constant-difference affine relation c = a - b + 2; an i+j=k anti-diagonal relation requires an explicit index reversal and is not the mapping derived from the drawing."
+  }
+ ],
+ "quantitative_results": [
+  "a full $N \\times N$ rhombus has $2N{-}1$ diagonals, but you drew only $N$ yellow lines",
+  "replicating each weight $N$ times and wasting $O(N^2)$ devices on $O(N)$ degrees of freedom",
+  "with $N$ programmed values instead of $N^2$"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal memristive devices exist but lack a canonical dense array topology — two-terminal crossbars can't use their third terminal.",
+    "That's a defensible, novel hardware-architecture claim."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "two-terminal crossbars can't use their third terminal",
+    "Your triangular lattice is arguably *the* natural array for them."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the tri-grid doesn't do what you might first hope, but it *does* do several things a normal crossbar can't",
+    "A 2-layer crossbar makes all matrices equally expensive; your lattice makes structured matrices *geometrically cheap*.",
+    "If you use this grid as the coupling fabric of an analog Ising machine or coupled-oscillator solver, frustrated problem graphs embed natively instead of requiring costly minor-embedding.",
+    "A tri-grid is a natural single-shot analog Poisson/FEM solver in a way a bipartite crossbar (whose wires are all-to-all, not spatially local) is not."
+   ]
+  }
+ }
+}

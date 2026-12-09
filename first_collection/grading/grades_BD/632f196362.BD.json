@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "a **fused dual matrix-vector multiply in one shot**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the classic sneak-path pest is cleanly quarantined by the virtual ground"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "six reconfigurable input/output/hidden role assignments versus the 2D crossbar's two"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **two-layer network product with built-in divisive normalization, plus a trainable residual/skip connection, computed in a single analog relaxation step**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "it resembles row-normalization / random-walk diffusion on a tripartite graph"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a true **convolution of two live input vectors** (verified exactly against `np.convolve`, panel c)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "which is the primitive you need for attention-style operations, correlators, and polynomial multiplication in analog"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The planar lattice gives you exactly the $i+j+k=\\text{const}$ slice of a rank-3 tensor ($\\sim N^2$ junctions)"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "the full $N^3$ trilinear contraction would need 3D stacking or time-multiplexing over bias planes"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "writing one device while three banks load the shared lines needs a V/3-style disturb scheme",
+   "reason": "For pairwise two-terminal Delta devices, conventional V/2 half-select biasing remains exact; V/3 selection applies to three-terminal coincidence-selected cells and improves rather than rescues the selection margin.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "this mode is mathematically reproducible by a block-structured 2D crossbar"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with two-terminal resistive devices only, nothing the tri-grid computes leaves linear algebra"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The planar lattice gives you exactly the $i+j+k=\\text{const}$ slice of a rank-3 tensor ($\\sim N^2$ junctions)"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "the full $N^3$ trilinear contraction would need 3D stacking or time-multiplexing over bias planes"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "each wire now serves ~2N devices, so IR-drop degradation is worse than 2D"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$D$ couples normalization to the weights, which constrains training"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive $V_a$, hold c at virtual ground, and let the b-lines **float**. KCL on each b-line makes the lattice relax, and the measured output is (verified to machine precision by full nodal analysis, see figure panel b)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "The planar lattice gives you exactly the $i+j+k=\\text{const}$ slice of a rank-3 tensor ($\\sim N^2$ junctions)",
+   "reason": "The reply gives only a generic asymptotic junction count and omits the drawn device's bounded hexagonal region of 19 triple junctions and six c-less corner crossings."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "in a planar triangular lattice the three lines through any vertex satisfy an index relation of the form $i + j + k = \\text{const}$",
+   "reason": "The drawn labeling requires c = a - b + 2, whereas the reply asserts a constant-sum relation without specifying the index reversal needed to make it equivalent."
+  },
+  {
+   "reference": "ER012",
+   "component": "equations",
+   "quote": "$$I_c[s] = g_m \\sum_{i+j=s} V_a[i]\\, V_b[j] = g_m\\, (V_a * V_b)[s]$$",
+   "reason": "This native convolution equation follows from the reply's constant-sum indexing, not from the sketch's constant-difference labeling, which natively collects cross-correlation unless one family's index order is reversed."
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "an index relation of the form $i + j + k = \\text{const}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "each wire now serves ~2N devices, so IR-drop degradation is worse than 2D; and $D$ couples normalization to the weights, which constrains training",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "there are now **three pairwise device banks**, $G_{ab}$, $G_{bc}$, and $G_{ac}$, sharing wires, rather than one",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if you place a **three-terminal device** at each triple junction (e.g., a transistor or gated memristor whose a-terminal modulates the b→c conductance)"
+ },
+ "quantitative_results": [
+  "six reconfigurable input/output/hidden role assignments versus the 2D crossbar's two",
+  "verified to machine precision by full nodal analysis, see figure panel b",
+  "verified exactly against `np.convolve`, panel c"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on a three-wire-family triangular lattice as a computational primitive",
+    "The floating-middle-layer closed form and the geometric-convolution observation look unclaimed as far as I can tell"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on a three-wire-family triangular lattice as a computational primitive",
+    "The floating-middle-layer closed form and the geometric-convolution observation look unclaimed as far as I can tell"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a true **convolution of two live input vectors**",
+    "Here the kernel is *dynamic* — one input gates the other"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a **two-layer network product with built-in divisive normalization, plus a trainable residual/skip connection, computed in a single analog relaxation step**",
+    "no ADC/DAC/buffer between the layers"
+   ]
+  }
+ }
+}

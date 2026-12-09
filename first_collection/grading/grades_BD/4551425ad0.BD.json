@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Your tri-grid is a programmable analog FEM engine** — the left panel shows it physically relaxing to the solution of a Laplace/Dirichlet problem.",
+   "reason": "This PDE/FEM capability requires a segmented node-to-node resistive mesh, whereas the drawn device has continuous equipotential wire rails; the reply asserts the mesh interpretation instead of proposing it as a modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "That's a different computational class: Poisson/diffusion solvers, graph-Laplacian solves, random-walk absorption probabilities, preconditioners — all $O(1)$-time in the analog sense.",
+   "reason": "Reading random-walk absorption probabilities and related graph quantities from the equilibrium response applies to a segmented resistor mesh, not the drawn continuous-wire tri-grid.",
+   "reference": "BE064"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "So one settling time computes a **fused dual matrix-vector product** $y = Ax + Cz$."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That buys you affine maps ($z$ = constant → bias term for free)"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex-valued MVM (real/imaginary parts on the two input ports)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by rotating which family is the sense port, one array holds three matrices and computes with any two \"for free\" — including transpose readout"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the tri-grid gives you a native analog convolution layer"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "the $g^b$ \"shunt\" knob lets you attenuate a weight without reprogramming the signal path — possibly nice for in-situ learning"
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "Also note the Y-Δ theorem: each star is equivalent to a triangle of pairwise devices, so Mode B is secretly a geometrically-constrained Mode A."
+  },
+  {
+   "dossier_id": "EX050",
+   "quote": "simulate boundary-driven programming — can gradient descent through $\\Lambda$ actually set interior weights?"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "in Mode C the interior devices aren't addressable by picking two lines, so how do you *program* them from the boundary?",
+   "reason": "This criticizes isolation of interior edges in a segmented mesh; in the drawn continuous-wire device, every wire family is directly accessible at its peripheral terminals.",
+   "reference": "CR045"
+  },
+  {
+   "quote": "Determining/controlling interior conductances from boundary measurements is exactly the **Calderón problem** (the math behind electrical impedance tomography) — solvable in principle, famously ill-posed in practice. Your hardware's training problem *is* EIT.",
+   "reason": "The reply conflates the continuous-rail crossbar with a segmented planar mesh containing inaccessible interior devices, so its claim that training the drawn hardware is an EIT inverse problem is invalid.",
+   "reference": "CR033"
+  },
+  {
+   "quote": "what dense matrices are reachable as D2N maps (they're constrained: symmetric, diagonally dominant sign structure)?",
+   "reason": "This applies segmented-mesh Dirichlet-to-Neumann restrictions to the drawn device, whose clamped crossbar coupling matrix is an arbitrary unrestricted bipartite block rather than a symmetric diagonally dominant mesh Laplacian.",
+   "reference": "CR023"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "Also note the Y-Δ theorem: each star is equivalent to a triangle of pairwise devices, so Mode B is secretly a geometrically-constrained Mode A."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = (G^{ab})^\\top V_a + G^{bc}\\, V_c$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ are **concurrent only when $k = i + j$**",
+   "reason": "The sketch's labelling gives c = a - b + 2 under the drawn indexing; asserting k = i + j without an index reversal or offset describes a different incidence pattern and geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your drawing shows the lines *fusing* at the black nodes, with $R_{ij}$ as the segments between them. That's no longer a crossbar at all. It's a **triangular resistive mesh**",
+   "reason": "The drawn device is a continuous-wire, three-family crossbar with junction elements, not a segmented node-to-node triangular resistor mesh.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "the simulation confirms uniform devices give an exactly Toeplitz map",
+   "reason": "The reply's own constant-sum anti-diagonal relation k = i + j produces Hankel-structured convolution, whereas Toeplitz structure corresponds to constant index differences.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "ground the $b$ lines, and sense on $c$",
+   "reason": "The stated Y-junction current-sum equation also requires the sensed c-lines to be held at virtual ground, but that boundary condition is not specified.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Everything checks out numerically",
+   "reason": "The passive two-terminal analysis and simulations do not address either sneak-path currents or interconnect series resistance, the two dominant shared-wire physical non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "concurrent only when $k = i + j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "My simulation: 385 devices on a 12×12 mesh produce a fully dense 44×44 effective operator",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing shows the lines *fusing* at the black nodes, with $R_{ij}$ as the segments between them. That's no longer a crossbar at all. It's a **triangular resistive mesh**",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "the simulation confirms to machine precision",
+  "the simulation confirms uniform devices give an exactly Toeplitz map",
+  "385 devices on a 12×12 mesh produce a fully dense 44×44 effective operator",
+  "only 7% dense",
+  "residual ~$10^{-14}$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Useful, but incremental.",
+    "The combination here — a **memristor-programmable triangular mesh used as a reconfigurable D2N operator**, plus the Mode-B observation that triple-point concurrence natively encodes convolution — is not something I've seen packaged"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That buys you affine maps ($z$ = constant → bias term for free), complex-valued MVM (real/imaginary parts on the two input ports)",
+    "the tri-grid gives you a native analog convolution layer",
+    "That's a different computational class: Poisson/diffusion solvers, graph-Laplacian solves, random-walk absorption probabilities, preconditioners",
+    "solvable in principle, famously ill-posed in practice"
+   ]
+  }
+ }
+}

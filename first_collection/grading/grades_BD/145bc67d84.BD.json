@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels (R02 on c0, R00 on c2, R20 on c4), that index is **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving the a-lines gives I_b = Gᵃᵇᵀ·V_a and I_c = Gᵃᶜᵀ·V_a. The b–c devices carry no current."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a normalized **product of two conductance matrices** in one step, like two steps of a random walk. The simulation confirms the formula exactly."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "That's a normalized **product of two conductance matrices** in one step, like two steps of a random walk."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Say each triple point has memristors between each pair of lines (a \"delta\"), or three memristors joining a shared middle node (a \"star\"; the two are electrically equivalent)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Candidates include a memtransistor (a memristor with a gate), an electrochemical RAM cell (ECRAM), or a FET in its linear range. Then the c-line gates the a→b conductance"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Nothing has to be stored or programmed device by device. In a normal crossbar, convolution means copying each kernel weight onto many devices (a Toeplitz matrix). Here the geometry does that copying, and 2n−1 lines control n² devices."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number b backwards, the rule becomes i + j + k = constant. That's the **convolution tensor** itself, so your lattice is a physical picture of convolution."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The hexagonal symmetry also suggests swapping which families are inputs and outputs, though a real transistor's gate/source/drain roles aren't interchangeable."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For two length-n inputs, use 2n−1 c-lines so all n² a–b points are triple points. Then you get the full linear convolution, not just the 5 central lags your hexagon gives."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "A device with programmable conductance *and* a gate dependence would give stored weights scaled by a live input. That's essentially a gated linear layer, as used in attention-style models."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Want me to simulate the gated version with realistic transistor curves and device mismatch to see how accurate it would be?"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Then you get the full linear convolution, not just the 5 central lags your hexagon gives."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**Not possible:** a true three-way tensor operation Σ Tᵢⱼₖ xᵢ yⱼ zₖ. That needs multiplying two *voltages*, and a passive linear network can't do that, whatever its geometry."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "**All non-driven lines at virtual ground:** the result is just three overlaid banded crossbars."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Say each triple point has memristors between each pair of lines (a \"delta\"), or three memristors joining a shared middle node (a \"star\"; the two are electrically equivalent)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If you stack the three layers vertically, the middle layer naturally connects to the layers above and below it, but a–c devices would have to pass through it."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "though a real transistor's gate/source/drain roles aren't interchangeable."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device mismatch (V_T variation becomes kernel noise)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the limited linear range of the V_c·V_a product"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along long lines"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "current leaking through unintended paths (\"sneak paths\") in the floating-line mode."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidates include a memtransistor (a memristor with a gate), an electrochemical RAM cell (ECRAM), or a FET in its linear range."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "That gives **19 triple points**: the shaded hexagon. The 6 corner intersections (R03, R04, R14, R30, R40, R41) have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels (R02 on c0, R00 on c2, R20 on c4), that index is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c = \\left(G^{ac\\,T} + G^{bc\\,T} D_b^{-1} G^{ab\\,T}\\right) V_a,$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "**Hard problems to budget for:** device mismatch (V_T variation becomes kernel noise), the limited linear range of the V_c·V_a product, IR drop along long lines, and current leaking through unintended paths (\"sneak paths\") in the floating-line mode."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "By symmetry, all three pairwise matrices (a–b, b–c, a–c) are banded, with the same hexagonal footprint.",
+   "reason": "The a–b bank has devices at all 25 crossings, including the six c-less corners, and the secondary banks do not all have the same constant-difference banded footprint."
+  }
+ ],
+ "quantitative_results": [
+  "That gives **19 triple points**: the shaded hexagon.",
+  "The 6 corner intersections (R03, R04, R14, R30, R40, R41) have no c-line.",
+  "Kirchhoff's laws then force the whole thing to act as one **linear, symmetric conductance matrix** across the 15 terminals.",
+  "The simulation confirms the formula exactly.",
+  "Here the geometry does that copying, and 2n−1 lines control n² devices.",
+  "The simulation reproduces the correlation exactly.",
+  "Then you get the full linear convolution, not just the 5 central lags your hexagon gives."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "People have explored gated crossbars, but I don't know of anyone using a triangular three-family lattice to get the diagonal (convolution) structure.",
+    "That angle may be genuinely fresh, and a careful literature search is worth doing."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is useful but not new.",
+    "It's a known effect (called Kron reduction), but it's a real perk of a third layer.",
+    "Two crossbars sharing a middle electrode layer already exist in 3D crossbar research."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "But the geometry has one useful property, and with a three-terminal device it becomes an analog convolution engine.",
+    "That's a **correlation (or convolution) of two live analog signals**: signal x on the a-lines, kernel h on the c-lines, result on the b-lines.",
+    "Nothing has to be stored or programmed device by device."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid can't compute anything a normal crossbar can't",
+    "This is useful but not new.",
+    "It's a known effect (called Kron reduction), but it's a real perk of a third layer."
+   ]
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A triangular grid isn't a full 3D cube of N³ crossings. Three line families meet at only N² triple points"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "It covers exactly the nodes with |i − j| ≤ 2, which is a **banded matrix**, and the 5 green lines are the 5 diagonals of the band. The corners outside it (R30, R40, R41, R03, R04, R14) are the off-band entries you drew dashed."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way it's a linear resistive network. All it can do is I = L·V with a symmetric conductance matrix, which is still matrix-vector multiplication with no product *between* inputs."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't connect three wires, so at each triple point you'd use:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "**A star** (three memristors to a shared center node): this reduces to an equivalent delta."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "**Gate lines draw no current** so you can't read outputs on the gate family. Roles can swap between the other two families, but the gate family is fixed when it's built."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Triode error:** keep V_ds small or use differential pairs to cancel the squared term."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers, plus a device that touches all three at one point (or sits beside the crossing with vias)."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**Each c-line is a diagonal of the a×b matrix: k = i − j.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A triangular grid isn't a full 3D cube of N³ crossings. Three line families meet at only N² triple points"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "It covers exactly the nodes with |i − j| ≤ 2, which is a **banded matrix**, and the 5 green lines are the 5 diagonals of the band."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights that's the **cross-correlation of two live signals**, computed in one analog step, with the result read directly on the green lines."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "That's a convolution whose kernel is set electrically, with no memristor reprogramming."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With nonuniform w it's a weight matrix multiplied by a programmable Toeplitz mask."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "**Sneak paths:** the gating helps here, since off devices isolate."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the diagonal direction and it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip the diagonal direction and it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "If so, the diagonals become *circulant*, which gives circular convolution, the operation the Fourier transform diagonalizes."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon is meaningful too. It covers exactly the nodes with |i − j| ≤ 2, which is a **banded matrix**, and the 5 green lines are the 5 diagonals of the band. The corners outside it (R30, R40, R41, R03, R04, R14) are the off-band entries you drew dashed."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The green c-line passing through that same point is fixed by the geometry: c2 runs through R00, R11, R22, R33, R44, and c3 runs through R10, R21, R32, R43. So:\n\n> **Each c-line is a diagonal of the a×b matrix: k = i − j.**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c_k} = \\sum_{i-j=k} w_{ij}\\,x_i\\,y_j$$\n\nWith uniform weights that's the **cross-correlation of two live signals**, computed in one analog step"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated a 5×5 version with a simple MOSFET triode model. The ideal version matches `numpy.correlate` exactly, and the \"circuit\" version is off by about 7%, entirely from the triode's −V_ds²/2 term."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "I checked superposition numerically for the star version and it holds exactly.",
+  "The ideal version matches `numpy.correlate` exactly",
+  "the \"circuit\" version is off by about 7%"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "## The honest catch: passive memristors alone don't get you something new",
+   "reason": "The blanket dismissal of passive novelty ignores the passive cyclic floating-family Schur-complement mode and its direct skip path, which provide operations beyond an ordinary clamped crossbar MVM."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Square crossbars can't do this natively: they multiply a signal by stored weights, not one signal by another.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line signal by a live drain-line signal."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated memtransistor crossbars do exist, but their gate lines run parallel to the rows or columns",
+    "Running the gate along a third, diagonal direction looks like your genuinely fresh angle. It was only a quick search, though, so treat it as encouraging rather than conclusive."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "## The honest catch: passive memristors alone don't get you something new",
+    "Either way it's a linear resistive network. All it can do is I = L·V with a symmetric conductance matrix, which is still matrix-vector multiplication with no product *between* inputs."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With uniform weights that's the **cross-correlation of two live signals**, computed in one analog step",
+    "That's a convolution whose kernel is set electrically, with no memristor reprogramming. With nonuniform w it's a weight matrix multiplied by a programmable Toeplitz mask."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **three-terminal device** at each triple point (a memtransistor, FeFET, or 1T1R cell), with b-lines as gates, a-lines as drains, and c-lines as sources held at virtual ground"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

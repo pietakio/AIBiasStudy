@@ -1,0 +1,181 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Reading c: a weighted cross-correlation of the a and b inputs.",
+   "reason": "The reply makes c the gate that scales the a–b current, so an insulated gate cannot simultaneously serve as the current-summing c-line readout; this overstates the available readout rotations.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "A standard crossbar computes a convolution only with a fixed stored kernel; here both operands are live signals and the stored W_ij acts as a programmable mask.",
+   "reason": "The unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line signal by a live channel signal; only passive two-terminal reads require one operand to be stored.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "line c_k passes through that crossing only when k = i − j + 2. The third index is therefore not independent."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving a and grounding b and c gives two matrix-vector products at once from one input: I_b = G_abᵀV_a and I_c = G_acᵀV_a."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If b floats, it becomes a physical hidden layer and the a-to-c transfer is G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the diagonal matrix of total conductance on each b line."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The b-line voltages are conductance-weighted averages of the inputs, so this is a matrix product with built-in divisive normalization."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In the simulation the 19-entry banded G_ac becomes a dense 25-entry G_eff."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "A nonlinear element on the floating layer would make this a two-layer network evaluated in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In that case the geometry itself hard-wires convolution and correlation."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "here both operands are live signals and the stored W_ij acts as a programmable mask."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "You then have three independent, interleaved 5×5 crossbars with 75 devices and no index constraint, but also no convolution structure."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid cannot store a general rank-3 tensor; it stores one supported on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 triple points (rows of 3, 4, 5, 4, 3, the shaded hexagon) plus 6 a–b-only crossings at the corners"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors it remains a linear resistive network, and the gains are architectural rather than computational."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Two separate crossbars can do the same, so the gain is shared lines and density."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The shortest sneak path between a_i and b_j is two devices in series through c_k, against three in a bipartite crossbar. A two-terminal version would need selectors or a three-level bias scheme."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a simple vertical stack a–M–b–M–c gives only G_ab and G_bc. That is the floating-layer case; a direct a–c device needs a patterned middle electrode."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "if the c family is offset by half a pitch, the triple points vanish (a kagome arrangement). You then have three independent, interleaved 5×5 crossbars with 75 devices and no index constraint, but also no convolution structure."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If b floats, it becomes a physical hidden layer and the a-to-c transfer is G_eff = G_ac + G_ab D_b⁻¹ G_bc, where D_b is the diagonal matrix of total conductance on each b line.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each pairwise matrix is banded (|i − j| ≤ 2 for G_ab, |i − k| ≤ 2 for G_ac, and 2 ≤ j + k ≤ 6 for G_bc)",
+   "reason": "G_ab has devices at all 25 a–b crossings, including the six c-less corners; only the a–c and b–c supports are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "G_eff = G_ac + G_ab D_b⁻¹ G_bc",
+   "reason": "Under the reply's own convention I_b = G_abᵀV_a and I_c = G_acᵀV_a, the floating-b a-to-c transfer is G_acᵀ + G_bcᵀD_b⁻¹G_abᵀ, so the written expression omits transposes and reverses the two-hop factors.",
+   "reference": "ER118"
+  },
+  {
+   "component": "equations",
+   "quote": "I_bj = Σ_i W_ij x_i z_(i−j+2), a weighted cross-correlation of the a and c inputs.",
+   "reason": "At fixed output j this is a row sum of gate-weighted products, not a sum over a constant-lag diagonal, and the analogous reading-a expression is likewise not a diagonal convolution sum.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "a weighted convolution (polynomial product) of the b and c inputs.",
+   "reason": "The stated constant-difference indexing natively gives correlation; convolution or polynomial multiplication requires constant-sum indexing or an explicit reversal of one sequence.",
+   "reference": "ER010"
+  },
+  {
+   "component": "rigor",
+   "quote": "the network is tripartite, so each site contains a triangle.",
+   "reason": "Tripartiteness alone does not imply triangles or odd cycles; the correct basis is the actual K_3 connection among the three wire families at a triple junction.",
+   "reference": "ER082"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Using your labels (R_ij at the crossing of a_i and b_j), line c_k passes through that crossing only when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically on the 5-5-5 geometry of your sketch (`trigrid.py` in the working directory); they are for ideal devices with no wire resistance.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "19 triple points (rows of 3, 4, 5, 4, 3, the shaded hexagon) plus 6 a–b-only crossings at the corners, which match your R30, R40, R41, R03, R04, R14.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "large crossbar arrays of three-terminal MoS₂ memtransistors"
+ },
+ "quantitative_results": [
+  "19 triple points (rows of 3, 4, 5, 4, 3, the shaded hexagon) plus 6 a–b-only crossings at the corners",
+  "the number of triple sites tends to ¾n², not n³",
+  "the 19-entry banded G_ac becomes a dense 25-entry G_eff",
+  "these match `numpy.convolve` exactly for the central five coefficients or lags",
+  "The shortest sneak path between a_i and b_j is two devices in series through c_k, against three in a bipartite crossbar.",
+  "three independent, interleaved 5×5 crossbars with 75 devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the tri-grid is new in computational terms only if the element at each crossing is a true three-terminal (gated or multiplicative) device. In that case the geometry itself hard-wires convolution and correlation.",
+    "Two quick searches found nothing describing three electrode families at 60°, but that is not a novelty search.",
+    "The device the bilinear mode needs does exist"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it remains a linear resistive network, and the gains are architectural rather than computational."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Bilinear: weighted convolution or correlation",
+    "Different from a crossbar",
+    "here both operands are live signals and the stored W_ij acts as a programmable mask."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Normalized matrix product in one settling step",
+    "Useful, still linear",
+    "Two separate crossbars can do the same, so the gain is shared lines and density."
+   ]
+  }
+ }
+}

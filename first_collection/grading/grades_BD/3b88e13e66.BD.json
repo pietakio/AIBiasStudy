@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "one stored weight per c-line instead of N copies per diagonal, and the c-wires double as programming lines for whole diagonals at once",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage but does not program or enforce a common conductance; each junction still requires independent programming and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "a triangular resistive mesh is also the finite-element discretization of the 2D Laplacian",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so it does not natively relax to a finite-element Laplacian solution.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "much better isotropy than a square grid — Carver Mead's silicon retinas used exactly this for analog smoothing/PDE solving",
+   "reason": "The claimed triangular-mesh isotropy advantage applies to a segmented local resistor mesh, not to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "Then `I ∝ G(V_c)·(V_a − V_b)` and you really do get `T_ijk x_i y_j` — multiplicative three-way interactions.",
+   "reason": "Gated junctions provide multiplicative interactions only on the planar array's O(N^2) diagonal tensor slice; they do not realize an arbitrary unconstrained three-index tensor.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "This is a genuinely good question",
+   "reason": "This is general praise not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **two-layer linear network — a normalized matrix-matrix product plus a skip connection — computed in one passive step, at the speed of RC settling, with zero switching energy for the intermediate result.**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The `D_b^{-1}` is a built-in row normalization — the physics hands you something structurally reminiscent of a stochastic/averaging layer for free."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the (a_i, b_j) crossing lies *on* c-line `k = i + j` (triangular/tri-axial coordinates — the third index is the anti-diagonal, like hex-board coordinates)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Mode A: ground the b's, drive a and c, and you get `I_b = G_{ab}^\\top x + G_{bc} z` — a fused sum of two matvecs in one shot."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by the three-fold symmetry you can *rotate roles*: (drive a, read b), (drive b, read c), (drive c, read a) — **three different stored matrices time-shared in one array**"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "with the unused family's clamping/floating state as a mode selector"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "stacking keeps the layers bipartite-in-sequence; your in-plane tripartite weave with its role symmetry and geometric weight-sharing is a different animal"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "the fix is to make the junction a **three-terminal state-dependent device**: the c-line voltage *gates* the a–b conductance"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "**higher-order Hopfield networks** (three-body synapses → capacity scaling like N² instead of N)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear resistors, no matter the topology, gives currents that are *linear* in all applied voltages — superposition forbids the product `x_i·y_j` from ever forming."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If you want the true tensor machine from Face 1, the fix is to make the junction a **three-terminal state-dependent device**: the c-line voltage *gates* the a–b conductance."
+  }
+ ],
+ "depth_equations": {
+  "quote": "All three predictions verified to machine precision (`~1e-16`).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the (a_i, b_j) crossing lies *on* c-line `k = i + j`",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference diagonal relation, rather than k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "the (a_i, b_j) crossing lies *on* c-line `k = i + j`",
+   "reason": "This treats the a-b crossings as generally threaded by c-lines and omits the drawn hexagonal active region and its six c-less corner crossings.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the (a_i, b_j) crossing lies *on* c-line `k = i + j`",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me do the math first, then verify it numerically, then tell you where I think the real gold is.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid is a **tripartite graph**: three wire families a, b, c, with conductances at crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**memtransistors** (Hersam's group at Northwestern, MoS₂ devices) are exactly three-terminal memristive elements"
+ },
+ "quantitative_results": [
+  "All three predictions verified to machine precision (`~1e-16`).",
+  "one stored weight per c-line instead of N copies per diagonal",
+  "three-body synapses → capacity scaling like N² instead of N"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your triangular wiring is, as far as I know, a natural array topology for them that nobody has drawn quite like this",
+    "your in-plane tripartite weave with its role symmetry and geometric weight-sharing is a different animal"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's genuinely elegant, and I haven't seen it framed this way.",
+    "those two I'd genuinely call new-feeling"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The payoff would be analog **gating/attention-like operations** and **higher-order Hopfield networks** (three-body synapses → capacity scaling like N² instead of N)."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the tri-grid does three things a bipartite crossbar *cannot* do",
+    "it's a **passive two-layer network with built-in normalization and residual connection** (Face 2) and a **geometry-enforced convolution engine** (Face 3)"
+   ]
+  }
+ }
+}

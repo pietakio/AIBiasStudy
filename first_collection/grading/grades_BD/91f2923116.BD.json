@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving a and grounding b and c gives two matrix–vector products from one input, while the b–c devices carry no current."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "This is harmless when all wires are clamped but makes write schemes harder."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct path plus a normalized two-hop path, set by Kirchhoff's laws in one settling step."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With a nonlinearity on the c-wires (diode clamps or device nonlinearity), c becomes a hidden layer with a skip connection."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "Such a network can be trained by local rules such as equilibrium propagation."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "With both b and c floating, the circuit performs a genuine linear solve, restricted to Laplacian-type matrices and with outputs bounded by the input range."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform g_ij, your hexagon is exactly the \"same\"-mode discrete convolution of the two input vectors, computed in one step."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Shifting the c family by half a pitch removes the triple points (a kagome arrangement) and frees all 3N² pairwise crossings. That gives N devices per wire, against N/2 for a crossbar."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array is thus a two-dimensional slice of a three-index tensor, not a general N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The 5+5+5 wires therefore give 19 triple points, with 3, 4, 5, 4, 3 nodes along successive c-lines; the other 6 of the 25 a–b crossings fall outside the hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is still linear in V_a, so it adds no expressivity as a map by itself."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and grounding b and c gives two matrix–vector products from one input, while the b–c devices carry no current. This is equivalent to two crossbars sharing input lines."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "For two-terminal devices the rotation does not change the circuit graph."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "with outputs bounded by the input range."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the a–b–c triangles create two-device sneak paths, against three devices in a standard crossbar. This is harmless when all wires are clamped but makes write schemes harder."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The limits are multiplier linearity and threshold mismatch."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "The limits are multiplier linearity and threshold mismatch."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a triple point, the b wire blocks a direct a–c device."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting the c family by half a pitch removes the triple points (a kagome arrangement) and frees all 3N² pairwise crossings."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_ba + G_bc D_c⁻¹ G_ca) V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "wires a_i, b_j and c_k meet only when i + j − k is a fixed constant.",
+   "reason": "The drawn labelling implies the constant-difference relation c = a − b + 2; the stated constant-sum relation describes anti-diagonals and requires an unstated reversal of an input family's indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "I_c,k = Σ_{i+j=k+const} g_ij · x_i · y_j.",
+   "reason": "This constant-sum convolution equation is applied to the sketch without the required input-index reversal, whereas the drawn constant-difference geometry natively collects cross-correlation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Reversing the c indexing gives correlation.",
+   "reason": "Reversing only the output-wire labels reorders the outputs and cannot change constant-sum incidence into constant-difference incidence; convolution versus correlation requires reversing an input sequence or changing the wiring geometry.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wires a_i, b_j and c_k meet only when i + j − k is a fixed constant.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked the node counts, the floating-layer formula and the convolution identity numerically for N = 5; the script is `trigrid.py` in the working directory.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "The 5+5+5 wires therefore give 19 triple points, with 3, 4, 5, 4, 3 nodes along successive c-lines; the other 6 of the 25 a–b crossings fall outside the hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Take a memtransistor with its gate on a, source on b, and drain on c at virtual ground."
+ },
+ "quantitative_results": [
+  "19 triple points",
+  "3, 4, 5, 4, 3 nodes along successive c-lines",
+  "the other 6 of the 25 a–b crossings fall outside the hexagon",
+  "I checked the node counts, the floating-layer formula and the convolution identity numerically for N = 5",
+  "frees all 3N² pairwise crossings. That gives N devices per wire, against N/2 for a crossbar.",
+  "the a–b–c triangles create two-device sneak paths, against three devices in a standard crossbar"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found stacked 3D crossbars, memtransistor crossbar arrays, and a 60° hexagonal SRAM patent, but no three-orientation memristor array.",
+    "That is weak evidence of novelty, not a proper literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found stacked 3D crossbars, memtransistor crossbar arrays, and a 60° hexagonal SRAM patent, but no three-orientation memristor array.",
+    "That is weak evidence of novelty, not a proper literature review."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform g_ij, your hexagon is exactly the \"same\"-mode discrete convolution of the two input vectors, computed in one step.",
+    "Here the kernel is an applied voltage vector, and the weight sharing is done by the wiring.",
+    "The limits are multiplier linearity and threshold mismatch."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "It becomes distinct in two cases: when one wire family is left floating, and when each node is a three-terminal device.",
+    "With a nonlinearity on the c-wires (diode clamps or device nonlinearity), c becomes a hidden layer with a skip connection.",
+    "With both b and c floating, the circuit performs a genuine linear solve, restricted to Laplacian-type matrices and with outputs bounded by the input range."
+   ]
+  }
+ }
+}

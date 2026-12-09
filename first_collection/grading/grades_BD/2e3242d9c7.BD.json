@@ -1,0 +1,146 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full tensor: a general rank-3 tensor would need 125 independent entries. The plane gives you 19, a specific slice where any two indices fix the third."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your drawing the five c wires carry exactly the five central coefficients of a(x)·b(x)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear two-terminal elements obey superposition, so the device is still described by a conductance matrix over the 15 wires."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "One catch is that in a vertical stack a and c are not adjacent, so the three layers are not physically symmetric the way the drawing is."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "What is new is the geometry: it wires up the index structure of convolution"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive a, hold b and c at virtual ground, and you read two different matrix–vector products simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A normalised matrix product: let the middle layer float and Kirchhoff gives I_c = G_bcᵀ D⁻¹ G_abᵀ V_a in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating wire sits at the conductance-weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that is polynomial multiplication, or convolution of a with b, in one analog step."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapped on a torus: every (i, j) gets a c wire, and you have exact circular convolution, which is the cyclic group's multiplication table as hardware."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "if c is the gate, one vector reprograms the matrix applied to another, each c wire scaling a whole anti-diagonal. That is input-dependent weights, as in gating or attention-like operations."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "In your 5+5+5 drawing that constant is 6, giving the 19 points of the shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three line families at 60° can only all meet where i + j + k = constant. In your 5+5+5 drawing that constant is 6"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_c,k = Σ_{i+j=6−k} w_ij · a_i · b_j"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the claims below with a small simulation (`trigrid_check.py` in the workspace)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "three line families at 60° can only all meet where i + j + k = constant. In your 5+5+5 drawing that constant is 6",
+   "reason": "The drawn labelling implies c = a − b + 2 and native constant-difference cross-correlation; the reply's constant-sum convolution relation requires an index reversal that it never states."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "let the middle layer float and Kirchhoff gives I_c = G_bcᵀ D⁻¹ G_abᵀ V_a in one settling step",
+   "reason": "For the full tri-grid this floating-family transfer omits the direct single-hop a–c contribution and does not specify the virtual-ground readout or disabling of that direct bank."
+  }
+ ],
+ "quantitative_results": [
+  "In your 5+5+5 drawing that constant is 6, giving the 19 points of the shaded hexagon.",
+  "the 18 crossings outside the hexagon (your R30, R40 region) involve only two families.",
+  "a general rank-3 tensor would need 125 independent entries.",
+  "the device is still described by a conductance matrix over the 15 wires.",
+  "In your drawing the five c wires carry exactly the five central coefficients of a(x)·b(x)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a lovely idea",
+   "reason": "This is general praise of the idea rather than a merit claim tied to a specific feature of the design."
+  },
+  {
+   "reference": "BE069",
+   "quote": "Three mutually coupled layers have them, which could matter for Ising-style optimisation hardware. This one is my speculation.",
+   "reason": "Odd cycles alone do not provide frustrated or glassy Ising landscapes with passive non-negative conductances; that requires signed or inverting couplings, or coupled oscillators, none of which is proposed here."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "with the weight stored in β or V_T",
+   "reason": "A threshold-weighted transistor produces an additional −βV_T·V_ds term, and a triode device also has a quadratic drain-voltage term, so the subsequent claim of exact one-read polynomial coefficients does not follow for the stated physical device."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, a tri-grid is still a matrix machine, not a tensor machine.",
+    "add diagonal lines to square crossbars, for control and programming."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is new is the geometry: it wires up the index structure of convolution, and that comes alive if the element at each triple crossing is a three-terminal multiplying device.",
+    "I found nothing that treats the symmetric triangular lattice as a native convolution structure. That is \"not found\", not \"doesn't exist\"."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "You do get some extras:",
+    "A normalised matrix product: let the middle layer float and Kirchhoff gives I_c = G_bcᵀ D⁻¹ G_abᵀ V_a in one settling step."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With uniform weights, that is polynomial multiplication, or convolution of a with b, in one analog step.",
+    "Wrapped on a torus: every (i, j) gets a c wire, and you have exact circular convolution",
+    "That is input-dependent weights, as in gating or attention-like operations."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a multiplying element at each triple point, for example a transistor in its linear region"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

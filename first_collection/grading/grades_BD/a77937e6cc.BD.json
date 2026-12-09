@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your tri-grid has one defining property: the third wire family runs along the diagonals of the matrix."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "An untested extension for Case 2 is tying c_k to c_{k+n} on a rhombus-shaped grid, which should give circular convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and hold b and c at virtual ground, and you get two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The output becomes −(G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a, where D_c is the diagonal matrix of total conductance on each c wire. That is a direct path plus a matrix product through the floating layer, settled in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with a three-terminal multiplying device the grid becomes a natural convolution/correlation engine."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel is an applied voltage, not something programmed into devices. A standard crossbar has to write n copies of each kernel weight; here both operands are signals."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with arbitrary stored W, the effective matrix is W multiplied entry by entry by a matrix whose diagonals are set by c. So n gate voltages retune n² weights, one diagonal at a time."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "| c wires, same signal on a and b | autocorrelation |"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A device that needs all three wires selected would get a better disturb margin."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a planar grid has about n² nodes, so it cannot hold a general three-index tensor. Yours holds 19 of the 125 possible entries."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 of the 25 a–b crossings are triple points, forming your hexagon. The other 6 (your R30, R40, R41, R03, R04, R14) are a–b only."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "it is still a linear map from voltages to currents."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "three memristors meeting at a shared internal node are equivalent to three memristors between the wire pairs, so that choice does not change the computation."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Without amplifiers there is no gain and no signed weights."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Here the 60° angle does nothing electrically; the circuit only sees which wires are connected. You get three ordinary crossbars sharing electrodes"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "Without amplifiers there is no gain and no signed weights."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The c-wire readout needs a device that delivers current to c, which is a different device from a gate."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gates are not linear multipliers"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values would need differential encoding."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The output becomes −(G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a … All four matched NumPy's `convolve`/`correlate` in \"same\" mode on the hexagon.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "the floating wires sit at weighted averages of the driven voltages (non-negative weights summing to 1).",
+   "reason": "With c floating and b clamped, each floating line's degree also includes its conductances to b, so the weights on the driven a-voltages generally sum to less than one rather than exactly one.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the wire c_k passes through exactly the nodes with k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The hard part is the device: real gates are not linear multipliers, and signed values would need differential encoding. I did not model any of that.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "19 of the 25 a–b crossings are triple points, forming your hexagon. The other 6 (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire gates the channel between a and b, so the current is W_ij · c_k · (V_a − V_b)."
+ },
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are triple points, forming your hexagon.",
+  "The other 6 (your R30, R40, R41, R03, R04, R14) are a–b only.",
+  "All four matched NumPy's `convolve`/`correlate` in \"same\" mode on the hexagon.",
+  "Yours holds 19 of the 125 possible entries."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal crossbars and three-operand multiplication in one cell already exist.",
+    "The diagonal third wire, which is what produces the convolution structure, did not turn up. That was three quick searches, so treat it as \"not found\", not \"doesn't exist\"."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This case is useful, but it is essentially a stacked crossbar, which is established territory."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal multiplying device the grid becomes a natural convolution/correlation engine.",
+    "the kernel is an applied voltage, not something programmed into devices."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it buys little",
+    "This case is useful, but it is essentially a stacked crossbar"
+   ]
+  }
+ }
+}

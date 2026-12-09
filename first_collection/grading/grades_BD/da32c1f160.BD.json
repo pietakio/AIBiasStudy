@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If each junction is a device that multiplies two signals, the triangular layout does something a normal crossbar doesn't: it computes the correlation (or convolution) of two input vectors that both change at run time.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply two live signals; the tri-grid's distinctive addition is geometrically diagonal lag summation, not live-signal multiplication itself.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "If each node has a junction with an exponential current–voltage curve (diode- or selector-like) and the inputs are encoded as logarithms, the centre node adds the voltages and the exponential turns that sum into a product. The script confirms this matches correlation exactly (ratio 1.000000).",
+   "reason": "A passive floating Y-node produces a loaded conductance-weighted average rather than an unweighted voltage sum and does not, as described, form a translinear multiplier loop, so the claimed exact product is refuted.",
+   "reference": "BE044"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-lines run along the diagonals of that a–b grid: c-line k passes through every node where **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Covering all 25 nodes would take 2N − 1 = 9 c-lines, which is exactly the number of outputs in a full correlation of two length-5 vectors."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Your grid works out to I_c = A·x + B·y, which is just a standard crossbar with 2N inputs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Its current is roughly w_ij · x_i · y_j. Each c-line adds up one diagonal"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "bilinear: a sparse 3-way tensor applied to x and y"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlation, convolution, matched filtering, polynomial or integer multiplication, gradients of convolution kernels, second-order (Volterra) filters"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flipping the order of the b-lines turns it into convolution, or equivalently polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial or integer multiplication"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "gradients of convolution kernels"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "The third line also enables writing a node only when all three of its lines are pulsed at once."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "That could make weight updates along a whole diagonal easy, which is exactly what weight sharing in convolutional networks needs."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "sketching a dense three-dimensional version where the wires are planes instead of lines, which would give a true N³ tensor"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With passive memristors only: nothing new",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path in one settling step even though it remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three line families in a plane can't give you an N×N×N grid of junctions. The third index is fixed by the other two, so you get about N² nodes (19 here), not N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "sketching a dense three-dimensional version where the wires are planes instead of lines, which would give a true N³ tensor"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The six corner nodes are left out. R30, R40, R41, R03, R04 and R14 aren't on any c-line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 nodes would take 2N − 1 = 9 c-lines"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The c-lines contain 3, 4, 5, 4 and 3 devices, so each output's range and its error from wire resistance (IR drop) are different. You'd need to normalise per line."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of fixed resistors gives a linear, symmetric mapping from voltages to currents."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Your grid works out to I_c = A·x + B·y, which is just a standard crossbar with 2N inputs."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a triple crossing you'd connect three of them to a floating centre node (a Y junction)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y junction is also equivalent to three pairwise conductances (the Y-Δ transform), so electrically you have three sparse crossbars (a–b, b–c, c–a) overlaid in one footprint."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "the gate/drain/source assignment makes the device asymmetric"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three wire levels crossing at one point is harder to build than two"
+  }
+ ],
+ "depth_equations": {
+  "quote": "With w = 1, the simulation's output matches `np.correlate(x, y)` exactly for lags −2…2.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "c-line k passes through every node where **k = i − j + 2**. For example, c₂ passes through R00, R11, R22, R33 and R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Three wire levels crossing at one point is harder to build than two, and the gate/drain/source assignment makes the device asymmetric.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The third index is fixed by the other two, so you get about N² nodes (19 here), not N³.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Gate-tunable three-terminal memristive devices also exist: memtransistors (Sangwan et al., *Nature* 2018), electrochemical RAM (ECRAM) and ferroelectric transistors."
+ },
+ "quantitative_results": [
+  "so you get about N² nodes (19 here), not N³",
+  "The six corner nodes are left out.",
+  "Covering all 25 nodes would take 2N − 1 = 9 c-lines, which is exactly the number of outputs in a full correlation of two length-5 vectors.",
+  "It finds none (about 10⁻¹⁶).",
+  "With w = 1, the simulation's output matches `np.correlate(x, y)` exactly for lags −2…2.",
+  "The script confirms this matches correlation exactly (ratio 1.000000).",
+  "The c-lines contain 3, 4, 5, 4 and 3 devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the parts are known. Whether this exact planar triangular layout, used as a correlator with stored weights, has been published is something I haven't searched."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With passive memristors only: nothing new",
+    "That might help with density, but it adds no new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each junction is a device that multiplies two signals, the triangular layout does something a normal crossbar doesn't: it computes the correlation (or convolution) of two input vectors that both change at run time.",
+    "Natural uses | neural-network layers | correlation, convolution, matched filtering, polynomial or integer multiplication, gradients of convolution kernels, second-order (Volterra) filters"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If every junction is an ordinary passive memristor, the tri-grid can't compute anything a normal crossbar can't.",
+    "That might help with density, but it adds no new kind of computation."
+   ]
+  }
+ }
+}

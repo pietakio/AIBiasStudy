@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar only multiplies a voltage by a stored weight.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads have that limitation, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "an a-wire, b-wire and c-wire meet at one point only when their indices satisfy `i + j + k = constant`."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the grid cannot hold a general 3-index tensor. It holds one confined to the slice `i + j + k = const`, which is the index structure of convolution."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "What you gain is three independent N×N matrices (G_ab, G_bc, G_ca) in one footprint"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and ground b and c, and you get two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b and read c, and you get `G_ca·V_a + G_cb·V_b` in one step, which is the shape of a recurrent-network update (Wx + Uh)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a physically computed matrix product, like a skip connection around a hidden linear layer."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each c-wire settles to a normalized weighted average of its inputs"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a period (a kagome pattern) makes every crossing pairwise, which is much easier to build."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all W equal, the output is the discrete convolution of a and c (polynomial multiplication) in one step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "It arrives as voltages, so it can change at electronic speed with no memristor rewriting."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It has N² parameters and could serve multiplicative operations such as gating, attention-style products and second-order filters."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "N wires per family give at most N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still a linear resistor network, so it computes nothing a block-structured ordinary crossbar could not."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gated devices are not clean multipliers; the gate response is nonlinear and has a threshold."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "real gated devices are not clean multipliers; the gate response is nonlinear and has a threshold."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a third layer adds more unintended current paths."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires at one point means three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the a-to-c connection has to get past b."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_j = Σ_i W_ij · a_i · c_(n−i−j)`",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "an a-wire, b-wire and c-wire meet at one point only when their indices satisfy `i + j + k = constant`.",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation; a constant-sum relation requires an index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With all W equal, the output is the discrete convolution of a and c (polynomial multiplication) in one step. The simulation matches `np.convolve`.",
+   "reason": "The drawn five-c-wire device retains only five central lags, whereas an unrestricted np.convolve of two length-five inputs produces nine lags and requires nine diagonal wires.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "`G_ab + G_ac·D_c⁻¹·G_cb`",
+   "reason": "The matrix indices and transposes are inconsistent with the reply's own read-c convention and reverse the stated a-to-b Schur-complement transfer.",
+   "reference": "ER118"
+  },
+  {
+   "component": "equations",
+   "quote": "leave c unconnected and Kirchhoff's law solves for it.",
+   "reason": "The quoted floating-family readout formula also requires the sensed wire family to be held at virtual ground, but that boundary condition is not specified.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "an a-wire, b-wire and c-wire meet at one point only when their indices satisfy `i + j + k = constant`.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below with a small simulation (`trigrid_check.py` in the working directory); all of them held for your 5-wires-per-family layout.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your sketch has 19 triple points, plus 6 pair-only crossings per pair of families outside the hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a-to-b conductance, as in a memtransistor"
+ },
+ "quantitative_results": [
+  "Your sketch has 19 triple points",
+  "6 pair-only crossings per pair of families outside the hexagon",
+  "The simulation matches `np.convolve`.",
+  "arrays of up to 2048 MoS2 memtransistors"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the new part is.",
+    "one quick search found no three-direction 60° crossbar, which is not enough to establish novelty.",
+    "Memtransistor crossbars on ordinary grids do exist"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two voltage vectors get multiplied.",
+    "Uniform weights give exact convolution.",
+    "The kernel is a signal.",
+    "Programmable weights give a bilinear layer."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is still a linear resistor network, so it computes nothing a block-structured ordinary crossbar could not.",
+    "What you gain is three independent N×N matrices (G_ab, G_bc, G_ca) in one footprint, and some useful operating modes"
+   ]
+  }
+ }
+}

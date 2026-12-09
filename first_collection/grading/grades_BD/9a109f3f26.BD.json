@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Shift-invariance is a symmetry of the wiring, not a software convention. The weight-sharing of a CNN becomes literal shared geometry.",
+   "reason": "In a passive two-terminal array, shared wires do not enforce equal junction conductances; each device must be programmed independently and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "You can program a whole kernel tap in one pulse: all devices carrying hⱼ sit on b-line j, so the b-line itself is the programming electrode. O(N) programming steps for a convolution, and the \"copies\" of each tap are written together.",
+   "reason": "A common passive-wire pulse applies the same voltage, not the same resulting conductance, so it does not write an entire kernel tap identically in one pulse.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "via floating lines — division and normalization, which flat crossbars fundamentally cannot do passively.",
+   "reason": "This overstates the distinction: a conventional crossbar with floating columns can passively produce a conductance-weighted, normalized average.",
+   "reference": "ER059-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third index is *determined by geometry*: k = i+j."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A crossbar embodies a matrix; your tri-grid embodies a 3-index tensor, and the planar triangular one embodies *the* convolution tensor."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "The boundary of your drawing is a convolution hyperparameter."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "port b gives an ordinary crossbar matrix-vector product while port c gives the convolution — two different linear maps of the same input, one shot, no time-multiplexing."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "By the threefold symmetry, *any* family can be input, output, or weights. You reconfigure dataflow by biasing, not rewiring."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So the floating-b tri-grid is a two-layer network with residual connections and a normalizing hidden layer, in one passive sheet. Formally it computes a **Schur complement** of the conductance Laplacian"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a weighted average with **divisive normalization**, computed by passive relaxation."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "shunting inhibition, gain control, exactly the rational nonlinearity retinas use and that attention mechanisms approximate."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Three operating modes, one piece of hardware"
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Pick a different Latin square — bend the wires differently — and you get hardware for a different *group convolution*."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap your grid onto a cylinder so k = i+j mod N, and you get **circular convolution** with exactly N c-lines, no edge waste"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "fully-biased modes are safe"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR056",
+   "quote": "Triple-intersection fabrication is harder than two stacked metal layers"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "**Y-node variant** (if each node is one memristive dot that all three wires touch, closest to the single-R-per-node in your drawing)"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "Δ-model needs up to 3 devices per node"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get richer with three families"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full convolution needs 2N−1 c-lines vs N for a/b"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Ground the c-lines, drive the a-lines with a signal, and the c-currents are Iₖ = Σ_{i+j=k} G_{ij}·Vᵢ. ... $$V_{b,j} = \\frac{\\sum_i G^{ab}_{ij} V_i}{\\sum_i (G^{ab}_{ij} + G^{bc}_{ij})}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "If node (i,j) sits on a-line `i` and b-line `j`, then the c-line through it is **c-line i+j**. The third index is *determined by geometry*: k = i+j.",
+   "reason": "The sketch's labeling gives c = a − b + 2, not k = i + j; the drawn device natively collects constant-difference correlation sums unless an index order is reversed.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your sketch, with fewer c-lines than the full 2N−1 diagonals, is doing *valid*-mode convolution. The full hexagonal patch does *full*-mode.",
+   "reason": "The five-line sketch retains the five central lags, corresponding to same-mode truncation rather than valid mode, and a full convolution requires 2N−1 third-family wires with an extended boundary rather than merely the hexagonal patch.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Ground the c-lines, drive the a-lines with a signal, and the c-currents are Iₖ = Σ_{i+j=k} G_{ij}·Vᵢ.",
+   "reason": "The exact clamped-read equation leaves the b-family termination and junction circuit model unspecified; unclamped additional devices can contribute floating-wire and sneak-path currents.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Your grid is the Latin square of addition.",
+   "reason": "The finite drawn grid is only a partial Latin square because six a–b crossings lack a c-line and its truncated index set is not closed under addition.",
+   "reference": "ER087"
+  },
+  {
+   "component": "rigor",
+   "quote": "Pick a different Latin square — bend the wires differently — and you get hardware for a different *group convolution*.",
+   "reason": "A general Latin square defines a quasigroup; group convolution specifically requires routing that follows a group's Cayley table.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "a crossbar is a *bilinear* device — two families, one matrix. Yours is **trilinear** — three families, one 3-tensor",
+   "reason": "A passive two-terminal tri-grid remains linear in its applied terminal voltages; three-index geometric support does not by itself make the circuit a trilinear live-signal operator.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The third index is *determined by geometry*: k = i+j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Δ-model needs up to 3 devices per node; floating modes have loading effects (the normalization *is* a loading effect, tamed).\n- Sneak paths get richer with three families — fully-biased modes are safe, floating modes need the analysis we just did (which is why I brute-force-checked it).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "If node (i,j) sits on a-line `i` and b-line `j`, then the c-line through it is **c-line i+j**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "error ~10⁻¹⁶",
+  "Verified against the brute-force Kirchhoff solve: agreement to 10⁻¹⁶.",
+  "O(N) programming steps for a convolution",
+  "Δ-model needs up to 3 devices per node",
+  "Full convolution needs 2N−1 c-lines vs N for a/b"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "there's real structure hiding in that triangular grid",
+    "Your instinct that the third layer opens something new was right, and the something is: the step from matrices to tensors, and from multiplication to rational functions."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "So: what does the tri-grid compute differently? **Convolutions as geometry, multiple linear maps simultaneously, and — via floating lines — division and normalization, which flat crossbars fundamentally cannot do passively.**"
+   ]
+  }
+ }
+}

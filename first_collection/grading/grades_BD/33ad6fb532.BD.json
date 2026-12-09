@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The gain is density and the fact that any family can be input, output or hidden.",
+   "reason": "The unqualified density advantage is unsupported for the drawn hexagonal device: it has no asymptotic device-per-wire gain over an optimal crossbar on the same 15 wires and has lower junction density at equal wire pitch.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**k = i − j + 2**, so each c wire runs along one diagonal of the R matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your hexagon is a diagonal slice through a cube (left panel of `trigrid_geometry.png`). A full 5×5×5 tensor needs 125 sites; three wire families in a plane give 19 triple points"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two matrix-vector products at once, I_b = G_abᵀx and I_c = G_ca x."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = Wx + Uh, which is one recurrent-network step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any family can be input, output or hidden."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_c = (G_ca + G_cb D⁻¹ G_ba)x, a skip connection plus a normalized two-layer product in one settle."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c[k] = Σ w_ij x_i y_j over i − j = k − 2. With all weights equal, that is the cross-correlation of two signal vectors in one shot"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "That is a filter whose 5-tap kernel sits on the c wires and can change at signal speed, with one voltage setting a whole diagonal."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the a→b matrix becomes G_ij·g[i−j+2]."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "These are handy, but a two-layer crossbar with a bigger block matrix (or a stacked one) can do the same.",
+   "reason": "This overgeneralizes clamped-mode crossbar equivalence to the explicitly listed floating-family Schur-complement mode with a direct skip path, dismissing the passive tri-grid's distinct cyclic three-family operating mode.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "At a triple point the third index isn't free."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full 5×5×5 tensor needs 125 sites; three wire families in a plane give 19 triple points"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With all weights equal, that is the cross-correlation of two signal vectors in one shot (the central 5 of 9 lags)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays linear, because Kirchhoff's laws can't multiply two voltages."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "My check used ideal multipliers; real gated devices are only roughly bilinear over a limited range."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each site delivers a current proportional to w_ij·x_i·y_j onto its c wire (a gated memristor or transistor-like device)"
+ },
+ "depth_structure": {
+  "quote": "three wire families in a plane give 19 triple points, plus the 6 a-b-only corners you labelled (R04, R14, R03, R30, R40, R41).",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "site R_ij is touched by wire c_k with **k = i − j + 2**, so each c wire runs along one diagonal of the R matrix.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I_c = (G_ca + G_cb D⁻¹ G_ba)x, a skip connection plus a normalized two-layer product in one settle.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "My check used ideal multipliers; real gated devices are only roughly bilinear over a limited range.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each matrix is also banded: only 19 of 25 entries exist.",
+   "reason": "The a-b matrix retains all 25 crossings because the six corner a-b devices still exist; only the a-c and b-c coupling matrices are restricted to the 19 triple-junction entries.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "All six checks pass.",
+  "A full 5×5×5 tensor needs 125 sites",
+  "three wire families in a plane give 19 triple points",
+  "plus the 6 a-b-only corners you labelled",
+  "(the central 5 of 9 lags)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, though it's not quite \"matrix → 3-tensor\".",
+    "A few searches (not exhaustive) turned up no crossbar with three wire directions. The closest neighbours are stacked 3D crossbars and three-terminal memtransistor crossbars"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, though it's not quite \"matrix → 3-tensor\".",
+    "A few searches (not exhaustive) turned up no crossbar with three wire directions."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With all weights equal, that is the cross-correlation of two signal vectors in one shot",
+    "That is a filter whose 5-tap kernel sits on the c wires and can change at signal speed, with one voltage setting a whole diagonal.",
+    "An ordinary crossbar multiplies a signal by stored weights. This one multiplies signal by signal, with stored weights on top."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "These are handy, but a two-layer crossbar with a bigger block matrix (or a stacked one) can do the same. The gain is density and the fact that any family can be input, output or hidden."
+   ]
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar cannot do this.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "At 60° they do, so the network has triangles, which matters for Ising or Hopfield-style machines where triangles allow frustration.",
+   "reason": "In the passive non-negative-conductance regime being discussed, resistive couplings are ferromagnetic and triangular cycles alone do not produce geometric frustration; that requires signed or inverting couplings, oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading it off your sketch, node R_ij sits on c_k with k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "In a conventional stacked crossbar, layers 1 and 3 run parallel and never cross. At 60° they do, so the network has triangles"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your 5-wire hexagon gives the middle 5 of the 9 product coefficients"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "the full product needs 2N−1 c-wires."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and ground b and c, and you read I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective a→b map becomes G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each c-wire settles to a weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the c-wire gates the a–b channel, as in a memtransistor, so the node current is roughly G_ij · V_c,k · V_a,i."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed G it is a stored matrix whose diagonals are rescaled live. The effective matrix is G multiplied element-wise by a Toeplitz matrix set by V_c."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "So a selected node sees three active lines while every other node sees at most one, a 3:1 margin against the crossbar's 2:1. This only helps if the device responds to the coincidence of all three lines."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only ~N² sites, so a general N×N×N tensor cannot fit."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A fully general three-index machine needs a truly 3D arrangement."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 triple points, not 25. The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your 5-wire hexagon gives the middle 5 of the 9 product coefficients; the full product needs 2N−1 c-wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear resistors obeys superposition, so the currents are always a linear function of the voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is useful, but equivalent to a wider ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Your tri-grid does open something new, but only if the element at each crossing is a three-terminal device that multiplies"
+  }
+ ],
+ "depth_equations": {
+  "quote": "If c carries no net current, each c-wire settles to a weighted average of its neighbours, and the effective a→b map becomes G_abᵀ + G_bc·D_c⁻¹·G_acᵀ, where D_c is the diagonal matrix of total conductance on each c-wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With uniform G it is convolution. The output is the cross-correlation of the a-vector with the c-vector, which is polynomial multiplication.",
+   "reason": "The constant-difference relation k = i − j + 2 natively produces cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence so that products are summed over constant index sums.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading it off your sketch, node R_ij sits on c_k with k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "That is my reasoning from the topology, not something I simulated.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has 19 triple points, not 25. The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a–b channel, as in a memtransistor, so the node current is roughly G_ij · V_c,k · V_a,i."
+ },
+ "quantitative_results": [
+  "Your hexagon has 19 triple points, not 25.",
+  "The six corner cells (R03, R04, R14, R30, R40, R41) have no c-wire.",
+  "The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar.",
+  "Your 5-wire hexagon gives the middle 5 of the 9 product coefficients; the full product needs 2N−1 c-wires.",
+  "Any two distinct nodes share at most one wire (checked by enumeration).",
+  "So a selected node sees three active lines while every other node sees at most one, a 3:1 margin against the crossbar's 2:1."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid does open something new, but only if the element at each crossing is a three-terminal device that multiplies",
+    "I ran two quick searches and did not find a memristor array with this layout, but that is far from a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors it stays a linear matrix machine, just a richer one."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "It is a bilinear map of two input vectors.",
+    "With programmed G it is a stored matrix whose diagonals are rescaled live.",
+    "That suggests tunable filters, or weights modulated by relative position (i − j)."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One layer floating: this is the interesting passive mode.",
+    "it is a normalised matrix product plus a skip connection, computed by Kirchhoff's laws with no op-amps.",
+    "The cost is sneak paths: the shortest one is two devices (a→c→b) instead of three in a crossbar."
+   ]
+  }
+ }
+}

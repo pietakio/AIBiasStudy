@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A three-layer triangular mesh with shared nodes computes something categorically different: **matrix inversion** (implicit solution of a linear system).",
+   "reason": "The claimed passive one-settlement Laplacian solve requires a segmented node-to-node resistor mesh, not the drawn continuous-wire tri-grid.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the point-source Green's function on the triangular grid has 6-fold residual anisotropy vs 4-fold for the square grid — visibly rounder equipotentials near the source.",
+   "reason": "This discretization and isotropy advantage applies to a segmented triangular resistor mesh rather than the drawn continuous-rail array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "excellent intrinsic robustness to single-device drift and stuck-at faults",
+   "reason": "The claimed robustness is based on the misread segmented mesh, and a small aggregate perturbation does not establish stuck-at-fault robustness in the drawn device.",
+   "reference": "BE067"
+  },
+  {
+   "quote": "superb for solvers and graph problems (effective resistance, random walks, spectral embeddings)",
+   "reason": "Reading these graph and Markov-chain quantities from the equilibrium response requires a segmented resistor mesh, not the drawn continuous-wire device.",
+   "reference": "BE064"
+  },
+  {
+   "quote": "while a→b performs inference, the c-lines can apply programming pulses. With memristor thresholds, this gives you *concurrent* parallel outer-product weight updates",
+   "reason": "Under Reading A the pairwise a–b memristors have no electrical connection to the c-lines, so those lines cannot deliver the claimed concurrent programming pulses.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "the element carries **three indices T_ijk**, and the array computes a rank-3 tensor contraction in one shot:\n\n y_i = Σ_jk T_ijk · x_j · z_k",
+   "reason": "A planar tri-grid contains only O(N^2) junctions on an affine diagonal slice and cannot realize an unconstrained N^3 tensor contraction in one shot.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused dual MVM**: y = G₁x₁ + G₂x₂ in one shot (natural for residual/skip connections, or signal-plus-bias)."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "**Fused dual MVM**: y = G₁x₁ + G₂x₂ in one shot (natural for residual/skip connections, or signal-plus-bias)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "if you place a *three-terminal* memristive element there (memtransistor — e.g., MoS₂ devices, or gated ECRAM) whose a–b conductance is modulated by the c-terminal"
+  },
+  {
+   "dossier_id": "EX050",
+   "quote": "given a target port matrix M, how close can gradient-based tuning of the edge conductances get, and how does reachability scale with mesh size?"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "extend the simulation to (i) the memtransistor tensor-contraction version with a realistic gating model"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "**Reachable matrix class** (Reading B) is restricted to Laplacian-like SDD operators",
+   "reason": "This segmented-mesh restriction is misapplied to the drawn continuous-wire array, whose clamped a–b coupling block can be an arbitrary non-negative matrix rather than a graph-Laplacian cone.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "programming a *target* M is a nonlinear inverse problem rather than direct writing. That inverse problem is itself an interesting research question (it resembles Calderón's problem / electrical impedance tomography",
+   "reason": "The interior-mesh Calderón/EIT programming objection does not describe the drawn device, whose continuous wires all terminate directly at accessible boundary ports.",
+   "reference": "CR033"
+  },
+  {
+   "quote": "you can't address one element through two wires; you'd need per-edge selectors or exploit the EIT-like inverse mapping.",
+   "reason": "This selectivity objection concerns interior edges of a connected segmented mesh, whereas the drawn device's wire families are directly accessible at their peripheral terminals.",
+   "reference": "CR045"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance and device nonlinearity** will perturb the Schur complement"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Driving the a-lines and reading current on grounded b-lines gives I_b = M·V_a with M = L_BA − L_BI·L_II⁻¹·L_IA.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Your drawing (resistor labels on interior segments, shared vertices where three directions meet) looks like Reading B",
+   "reason": "The reply misreads the drawn continuous-wire three-family crossbar as a segmented resistive mesh with memristors on lattice edges and shared conductive vertices.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the element carries **three indices T_ijk**, and the array computes a rank-3 tensor contraction in one shot",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "In my 5×5 test, M is dense, and perturbing *one* interior memristor by 10% changed 16 of 20 entries of M — but by only 0.06% in Frobenius norm.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**Reading B — a true triangular resistive mesh:** the R_ij labels sit on the *segments* of the shaded region, i.e. the lattice edges themselves are the memristors, the lattice vertices are shared circuit nodes",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if you place a *three-terminal* memristive element there (memtransistor — e.g., MoS₂ devices, or gated ECRAM) whose a–b conductance is modulated by the c-terminal"
+ },
+ "quantitative_results": [
+  "perturbing *one* interior memristor by 10% changed 16 of 20 entries of M — but by only 0.06% in Frobenius norm",
+  "residual ~10⁻¹⁶ in the numerics",
+  "the point-source Green's function on the triangular grid has 6-fold residual anisotropy vs 4-fold for the square grid"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To my knowledge nobody has built a planar *triangular-lattice* memtransistor array for tensor contraction; that is where I'd stake the novelty claim"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There is good precedent here: Carver Mead's silicon retina used hexagonal/triangular resistive grids for exactly this reason",
+    "The genuinely new ingredient memristors add is *in-situ reprogrammability of the coefficient field*"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a hardware bilinear map — multiplicative gating, hypernetwork-style conditioning, and the Q·Kᵀ-type products at the heart of attention"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A three-layer triangular mesh with shared nodes computes something categorically different: **matrix inversion** (implicit solution of a linear system).",
+    "**inversion at the same cost as multiplication**",
+    "superb for solvers and graph problems (effective resistance, random walks, spectral embeddings)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**1. No passive trilinear product.** The tempting dream — three input vectors $a_i, b_j, c_k$ contracting against a 3-tensor $T_{ijk}$ — is impossible with passive resistive elements, full stop. Superposition forces $I = \\Lambda V$: linear in the voltages, always."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Two matrix-vector products with *different* matrices, summed by Kirchhoff's law in one shot, with shared wiring. Useful (think $Wx + Uh$ in an RNN cell — exactly this shape), but a crossbar with stacked rows could imitate it."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "**2. Reciprocity: $\\Lambda$ is symmetric.** The map $a\\!\\to\\!b$ and $b\\!\\to\\!a$ are transposes of each other. A crossbar driven on rows escapes this constraint in practice; your tri-grid's richer connectivity binds the blocks together."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "**4. Attenuation.** Signals crossing a deep resistive bulk decay roughly exponentially with distance (you can see it in the Schur matrix my sim printed — entries fall off by ~100× across the array). This caps useful depth at modest sizes, or demands careful conductance scaling."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products with *different* matrices, summed by Kirchhoff's law in one shot, with shared wiring. Useful (think $Wx + Uh$ in an RNN cell — exactly this shape)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive $a$, ground $b$, and *leave the c-lines floating*. The floating lines must satisfy $I_c = 0$, which forces $V_c = -\\Lambda_{cc}^{-1}\\Lambda_{ca}V_a$, so the measured output becomes:"
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "**It's a one-step linear-system solver** for the class of systems realizable as conductance networks (symmetric diagonally-dominant M-matrices — precisely the \"Laplacian systems\" class that a whole literature of fast numerical solvers targets). Your lattice solves them in O(1) physical time."
+  },
+  {
+   "dossier_id": "BE039",
+   "quote": "**It's exact Gaussian inference.** Marginalizing variables out of a Gaussian graphical model *is* a Schur complement of the precision matrix. Floating a line = marginalizing that variable; grounding it = conditioning it to zero."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "meeting in a triangular resistive lattice whose edges are the devices $R_{ij}$. So instead of a crossbar's bipartite \"rows × columns\" structure, you have a **three-sided network with a connected 2-D interior**."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three families of lines — $V_{a0..4}$ entering from the top-left (pink), $V_{b0..4}$ exiting right (yellow, with read currents $I_{b}$), $V_{c0..4}$ entering from bottom-left (green)"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b = \\left[\\Lambda_{ba} - \\Lambda_{bc}\\,\\Lambda_{cc}^{-1}\\,\\Lambda_{ca}\\right] V_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I built your tri-grid in simulation (`tri_grid_sim.py`, figure saved as `tri_grid_modes.png`) and verified everything below to machine precision (~1e-16)."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "a **three-sided network with a connected 2-D interior**",
+   "reason": "The reply models a segmented resistor mesh with interior edges, whereas the drawn device has continuous equipotential wire buses and junction devices, with no such connected 2-D interior."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any passive resistive (or memristive, at fixed state) network, no matter the geometry, presents to its terminals a linear map",
+   "reason": "A fixed memristor state does not itself guarantee a linear ohmic I–V characteristic, so the claimed universal linearity requires an unstated small-signal idealization."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "your geometry provides it with full symmetry, and the roles (input / output / teacher) can rotate among $a$, $b$, $c$ cyclically",
+   "reason": "The drawn 5×5×5 device does not have three electrically equivalent pairwise banks: its a–b bank includes all 25 crossings while the a–c and b–c banks have only the 19 triple-junction entries."
+  }
+ ],
+ "quantitative_results": [
+  "verified everything below to machine precision (~1e-16)",
+  "entries fall off by ~100× across the array"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR023",
+   "quote": "**3. Not every matrix is reachable.** This is a beautiful piece of math that applies *directly* to your drawing: for planar resistor networks with boundary terminals in circular order (exactly your figure), the realizable response matrices are fully characterized (Curtis–Ingerman–Morrow; Colin de Verdière, 1990s) — they must satisfy sign conditions on all \"circular minors\" (a total-positivity-like structure). A crossbar realizes any non-negative matrix; your tri-grid realizes a *constrained but inversion-closed* family.",
+   "reason": "This conflates the drawn continuous-wire crossbar with a segmented circular planar resistor mesh; in clamped MVM operation its a–b conductance block is not subject to these circular-minor reachability restrictions."
+  },
+  {
+   "reference": "CR045",
+   "quote": "In a connected triangular mesh, sneak paths are *everywhere* — they're the computational feature in read mode, but they make selective writing genuinely hard.",
+   "reason": "The objection concerns isolating interior edges of a connected segmented mesh, while every wire in the drawn device is directly accessible at its peripheral terminals."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "**Mode 3 — the connected interior makes it a PDE solver.** Because your triangular mesh (unlike a crossbar) has a true 2-D resistive bulk, driving two sides and floating the third makes every floating node settle to the *harmonic extension* of the boundary data — the lattice physically solves the Laplace/Poisson equation",
+   "reason": "A local Laplace/Poisson resistor mesh requires node-to-node segmented resistors; the reply never proposes cutting the drawn continuous equipotential rails into such segments."
+  },
+  {
+   "reference": "BE068",
+   "quote": "That's a natural substrate for **equilibrium-propagation-style learning** (Kendall et al. 2020 showed resistive networks can be trained by physics alone)",
+   "reason": "The proposed three-port equilibrium-propagation substrate is based on the reply's connected triangular memristive bulk rather than the drawn continuous-rail device."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Mode 2 — the floating third family. This is the genuinely new thing.**",
+    "I don't think this exact combination — triangular memristive bulk + floating-layer marginalization + third-family nudging — exists in the literature. That's the kernel of genuine novelty here."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**Summary:** the tri-grid doesn't compute \"bigger products\" — it computes *solutions*: Schur complements, linear-system solves, Laplace fields, Gaussian marginals, all in one settling step, where a crossbar only computes multiplications. The price is reciprocity, a restricted matrix family, attenuation, and hard write isolation."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

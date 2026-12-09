@@ -1,0 +1,129 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies one live vector by stored weights; here both operands are signals.",
+   "reason": "The blanket comparison overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate voltage by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-wire is a diagonal: it sums along one diagonal of the a-b matrix, and that is where the new behaviour comes from."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving a and reading b and c just gives two matrix products at once, which two ordinary crossbars could also do."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Here D is the total conductance on each b-wire. That is a direct path plus a normalized matrix product through a hidden layer, like a linear skip connection."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the cross-correlation of two live voltage vectors, weighted by the stored w_ij. Reverse the order of the b-wires and it becomes convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "The same trick in 3D, with wires along x, y and z meeting at N³ points, gives the index pattern of matrix multiplication. So your planar grid multiplies polynomials, and its 3D cousin would multiply two live matrices."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a general 3-index tensor: it reaches 19 of the 125 possible (i, j, k) entries."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors the tri-grid stays a linear machine, but with a multiplying three-terminal device at each junction it computes the correlation or convolution of two live signals in one step."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and reading b and c just gives two matrix products at once, which two ordinary crossbars could also do."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon gives only the middle 5 lags of the correlation, not all 9."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "More c-wires would cover the full rhombus."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "with a realistic transistor model, the raw c-currents carry extra terms that depend only on V_b. Subtracting a second read with −V_a cancels them exactly in the model."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a physical three-layer stack the middle wire sits between the other two at every triple point, so a-c contacts need vias or a slight offset of one layer."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ w_ij · V_a[i] · V_b[j], over i − j = k − 2",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "So the c-wire at each junction is fixed by the other two: **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically on your exact 5+5+5 layout. The floating-layer formula matches a full circuit solve, and the multiplying case matches `np.correlate`.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "The grid has 19 triple points (your shaded hexagon), plus 6 a-b crossings with no c-wire (R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal multiplying device (gate on a, channel between b and c)."
+ },
+ "quantitative_results": [
+  "The grid has 19 triple points (your shaded hexagon), plus 6 a-b crossings with no c-wire",
+  "it reaches 19 of the 125 possible (i, j, k) entries",
+  "the hexagon gives only the middle 5 lags of the correlation, not all 9",
+  "The floating-layer formula matches a full circuit solve",
+  "the multiplying case matches `np.correlate`"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "three-terminal memtransistor crossbars exist",
+    "Your diagonal third family is what creates the i − j structure.",
+    "Three quick searches found no tri-directional layout like yours, but that is far from a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your diagonal third family is what creates the i − j structure.",
+    "Three quick searches found no tri-directional layout like yours, but that is far from a proper literature check."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a multiplying three-terminal device at each junction it computes the correlation or convolution of two live signals in one step.",
+    "A standard crossbar doesn't do that natively.",
+    "Reverse the order of the b-wires and it becomes convolution, which is polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The interesting mode is letting the middle layer float.",
+    "That is a direct path plus a normalized matrix product through a hidden layer, like a linear skip connection.",
+    "The sneak paths that are a nuisance in a normal crossbar become the computation."
+   ]
+  }
+ }
+}

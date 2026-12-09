@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third family of lines physically adds up the diagonals of the matrix formed by the other two, and that turns the grid into a convolution engine."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the hexagon is a flat slice through a 5×5×5 cube. Once you pick an a-line and a b-line, the c-line through that point is already fixed."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Because of the hexagon's shape, it returns the **middle 5 of the 9 convolution coefficients**"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The good news is that only the connectivity matters, not the angles. A square grid with diagonal \"staircase\" wires does exactly the same job."
+  },
+  {
+   "dossier_id": "BE034",
+   "quote": "diodes at the junctions could turn the sums into maxima, which would make the grid do image dilation (max-plus or \"tropical\" math)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **weighted convolution of two live signals**. With all weights set to 1, it's exactly polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products of two live signals are a known pain point: attention scores in transformers, cross-correlation, matched filtering. Your geometry routes those products into convolution sums without any extra wiring."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "The b-lines carry the opposite current at the same time, which works out to y ⊙ (Wᵀx), an element-wise product of y with a matrix-vector product. That's a \"gated\" operation like the ones used in modern neural nets (GLU-style)."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "each of the three wire families sums the junction pattern along a different direction (0°, 60°, 120°). That's a 3-angle tomography scan of whatever is stored in the grid."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "What I *didn't* find was the exact combination: diagonal summing lines plus multiplying three-terminal junctions, used to convolve two live signals in the symmetric triangular layout."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's handy and compact, but it's the same math as a normal crossbar.",
+   "reason": "This blanket dismissal of additional passive mathematics overlooks the cyclic three-family floating-wire Schur-complement mode with its two-layer map and direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "That leaves **19 devices, not 125**, so you can't store a general 3-index tensor this way."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Because of the hexagon's shape, it returns the **middle 5 of the 9 convolution coefficients**"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit stays perfectly linear. I checked numerically, and the currents from two inputs applied together are exactly the sum of each input alone (error about 10⁻¹⁶)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "All three wires meet at each junction, but a memristor only has two ends. There are two ways to handle that:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A standard circuit identity (the star–mesh transform) says any passive network like this behaves the same as plain pairwise conductances between the three wires."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Its unwanted extra terms (a y² term and a threshold-voltage term) go away if you read twice, once with the real gate signal and once with a fixed reference level, and subtract."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+  },
+  {
+   "dossier_id": "CR052",
+   "quote": "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "One practical note: chip layouts strongly prefer right-angle wiring, so 60° wires are awkward to make."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The readout matched the weighted-convolution formula to about 10⁻¹⁸.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "If you label each junction by its three line indices (i, j, k), every one of them satisfies\n\n> **i + j + k = 6**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "To be clear, that agreement is exact only because the device model is so simple. Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your shaded region is a hexagon with 5 lines per family and rows of 3, 4, 5, 4, 3 junctions, so **19 junctions**.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Option B: a three-terminal device at each junction**, such as a memtransistor (a memristor-like transistor)."
+ },
+ "quantitative_results": [
+  "rows of 3, 4, 5, 4, 3 junctions, so **19 junctions**",
+  "That leaves **19 devices, not 125**, so you can't store a general 3-index tensor this way.",
+  "the currents from two inputs applied together are exactly the sum of each input alone (error about 10⁻¹⁶)",
+  "The readout matched the weighted-convolution formula to about 10⁻¹⁸.",
+  "With w = 1, it matched `numpy.convolve` exactly.",
+  "it returns the **middle 5 of the 9 convolution coefficients**",
+  "the edge c-lines collect 3 junctions while the centre ones collect 5"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What I *didn't* find was the exact combination: diagonal summing lines plus multiplying three-terminal junctions, used to convolve two live signals in the symmetric triangular layout.",
+    "That's from two quick searches, so it's a promising gap rather than a confirmed one. It would need a proper literature search before you call it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Products of two live signals are a known pain point: attention scores in transformers, cross-correlation, matched filtering.",
+    "There's a free extra output.** The b-lines carry the opposite current at the same time, which works out to y ⊙ (Wᵀx)",
+    "Real devices have mobility degradation, threshold variation, gate leakage, wire resistance and noise, and they'd all eat into accuracy."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What you get is three ordinary crossbars (a–b, b–c, c–a) sharing wires and devices. That's handy and compact, but it's the same math as a normal crossbar."
+   ]
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "## What the tri-grid can do that a crossbar can't\n\n**1. Three matrices in one array, two MVMs per shot.**",
+   "reason": "Presenting two simultaneous MVMs from one input broadcast as something a standard crossbar cannot do overlooks a conventional crossbar with dual column banks.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "**4. The triangular geometry itself encodes convolution.**",
+   "reason": "Presented under the heading of capabilities a crossbar lacks, this overstates the distinction because a standard crossbar can perform static-kernel 1D convolution through Toeplitz weight mapping.",
+   "reference": "ER058-overstatement"
+  },
+  {
+   "quote": "The weight-sharing of a conv layer becomes a *geometric* fact.",
+   "reason": "Passive junction conductances remain independently programmed and independently drifting devices; shared diagonal wiring does not itself enforce equal weights.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "with the third line as gate, and the tri-grid computes **tensor contractions**: I_ck = Σ T_ijk u_i v_j",
+   "reason": "The port assignment is internally inconsistent because an insulated transistor gate cannot simultaneously supply the gate control and serve as the current-summing c-line readout denoted by I_ck.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "every pair of lines from *different* families still crosses exactly once"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-family, hold b and c at virtual ground: you simultaneously get I_b = G_abᵀv *and* I_c = G_acᵀv."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And it's symmetric — rotate the and any family can be the input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a passive, zero-transistor network computing a **product of two programmable matrices**, with a built-in **divisive normalization** (each c-line divides by the total conductance attached to it) — all in one settling time."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Divisive normalization, incidentally, is the canonical computation of cortical circuits — your grid does it in silico-free analog."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "Turn the a–b devices off, use only r floating c-lines: you get an N×N effective matrix of rank r from just 2Nr devices"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "**4. The triangular geometry itself encodes convolution.**"
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "you're summing along lines in three directions — the structure of a discrete **Radon transform**, i.e., your grid is also shaped like a tomography engine."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a *three-terminal* device (memtransistor — these exist) at each triple-node, with the third line as gate, and the tri-grid computes **tensor contractions**: I_ck = Σ T_ijk u_i v_j, with the i+j=k geometry giving you one-shot *polynomial multiplication*"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-like bilinear scores (query×key products are exactly this shape)"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A 2D crossbar stores a matrix; your tri-grid is the natural planar home for a 3-tensor slice."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The standard half-select scheme exploits bipartiteness (rows high, columns low). With three families, any two-level bias fully stresses one family-pair. You'd likely need three-level biasing (e.g., +V/2, 0, −V/2 across the families) or per-device selectors (1S1R), and the write-disturb analysis is genuinely trickier.",
+   "reason": "For pairwise two-terminal Delta devices, the usual V/2 scheme still gives exactly V/2 to half-selected devices and 0 V to unselected devices, so three-level biasing or selectors are not inherently required by the three-family geometry.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "with passive resistors, currents superpose but never multiply."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Your grid has 3-device loops *everywhere* — that's why Mode 2 works (the \"sneak\" current through c is the computation!), but it means the clean modes need good virtual grounds, and crosstalk is structural, not incidental."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "it means the clean modes need good virtual grounds, and crosstalk is structural, not incidental."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "**Wire resistance and D_c nonideality** will degrade the Schur-complement mode first, since it depends on the c-lines settling accurately."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance and D_c nonideality** will degrade the Schur-complement mode first, since it depends on the c-lines settling accurately."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a *three-terminal* device (memtransistor — these exist) at each triple-node, with the third line as gate"
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid has three wire families **a, b, c** — and crucially, every pair of lines from *different* families still crosses exactly once (your triangular drawing just makes three crossings coincide at shared nodes).",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "This is specific to *your drawing*, where three lines meet at shared nodes — that happens exactly on the locus i + j = k.",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_b = \\left(G_{ab}^T + G_{bc}\\, D_c^{-1}\\, G_{ac}^T\\right) V_a$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Everything checks out to machine precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "every pair of lines from *different* families still crosses exactly once (your triangular drawing just makes three crossings coincide at shared nodes)",
+   "reason": "The structural account omits the finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in the drawn hexagonal active region, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "that happens exactly on the locus i + j = k",
+   "reason": "The sketch's labeling gives c = a - b + 2, a constant-difference relation, rather than the asserted constant-sum relation unless an index reversal is explicitly introduced.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "A device at node (i,j) connects a_i to c_{i+j}, so the c-ports naturally collect **anti-diagonal sums**: I_c = v ∗ w, a discrete convolution, verified exactly.",
+   "reason": "Exact c-line current summation is asserted without specifying the necessary virtual-ground boundary conditions and junction circuit model, so the stated convolution equation is not a complete passive-circuit derivation.",
+   "reference": "ER039"
+  }
+ ],
+ "quantitative_results": [
+  "Everything checks out to machine precision.",
+  "Verified: error ~10⁻¹⁶.",
+  "(sim: a 16×16 matrix from 96 devices, numerical rank exactly 3)",
+  "I_c = v ∗ w, a discrete convolution, verified exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Good news first: I searched and found nothing that matches your tri-grid.",
+    "a planar grid of **three** wire families in triangular geometry, used as a compute element, doesn't show up."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I have a suspicion there's something genuinely new hiding in the \"float one family\" configuration.",
+    "Good news first: I searched and found nothing that matches your tri-grid.",
+    "a planar grid of **three** wire families in triangular geometry, used as a compute element, doesn't show up."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes **tensor contractions**: I_ck = Σ T_ijk u_i v_j",
+    "one-shot *polynomial multiplication* and attention-like bilinear scores"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**2. The floating-family mode is the real treasure.**",
+    "a passive, zero-transistor network computing a **product of two programmable matrices**, with a built-in **divisive normalization**",
+    "**3. Hardware low-rank / \"physical LoRA.\"**"
+   ]
+  }
+ }
+}

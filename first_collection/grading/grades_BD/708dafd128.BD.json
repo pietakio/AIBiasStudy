@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only convolve input against *stored* weights (reprogramming memristors is slow and wears them out).",
+   "reason": "The unqualified claim that a normal crossbar can only convolve against stored weights ignores active 1T1R and three-terminal memtransistor crossbars, which can combine live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "each node's delta is exactly the pairwise expansion of a 3-variable hyperedge — the natural fabric for analog 3-SAT-style constraint solvers",
+   "reason": "A passive linear delta of two-terminal memristors reduces to pairwise two-body conductances and does not provide an irreducible three-variable interaction.",
+   "reference": "BE071-passive"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your lattice physically hardwires convolution's bookkeeping into its geometry."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your planar tri-grid is precisely the **slice of the 3-tensor"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "a cyclic triple, like a 3-cycle in a tensor network"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your drawing with 5 b-lines is the \"same-padding\" version."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products summed in a single analog step."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "This is *exactly* the primitive you need for complex-valued matmul"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any family can be input, output, or hidden layer — reconfigurable by biasing alone, no rewiring."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "three independent, fully programmable matrices sharing one fabric"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **two-layer linear network computed in a single physical relaxation**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with a built-in normalization $D_c^{-1}$ (which smells faintly of attention)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**True analog convolution where *both* operands are live runtime signals.**"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "the gated version solves this"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "it's a natural *select line*, and its diagonal routing gives a novel addressing scheme"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "with 3N wires instead of the 6N three separate crossbars would need"
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "It's a systolic array with the clocking replaced by geometry."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "your planar tri-grid is precisely the **slice of the 3-tensor"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "would need $N^3$ junctions — a 3D stack."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With purely **linear** resistive elements, the whole network is still one big conductance matrix"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The richer connectivity means richer sneak paths in passive mode"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "passive tri-grids will need care with wire resistance and finite TIA impedance"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "passive tri-grids will need care with wire resistance and finite TIA impedance"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(M_{ba} + M_{bc}\\, D_c^{-1}\\, M_{ca}\\right) V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "That constraint — *i + j + k = const*",
+   "reason": "The drawn labelling gives c = a - b + 2, a constant-difference relation; the reply asserts a constant-sum relation without the required index reversal and therefore does not derive the sketch's mapping.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "A line from family **a** and a line from family **b** can't cross *without* a **c**-line passing through that exact point.",
+   "reason": "In the drawn 5-by-5-by-5 device only 19 of the 25 a-b crossings are triple junctions, while R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "the number of taps per b-line goes 1, 2, 3, 4, 5, 4, 3, 2, 1",
+   "reason": "The full nine-tap profile belongs to an extended array with 2N-1 diagonal lines; the drawn five-c-line device retains only five central lags with overlap profile 3, 4, 5, 4, 3.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So every node satisfies $$i + j + k = s\\ (\\text{const})$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The richer connectivity means richer sneak paths in passive mode — the gated version solves this, but passive tri-grids will need care with wire resistance and finite TIA impedance",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**In a triangular grid, every pairwise crossing is automatically a triple point.**",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a three-terminal device (the c-line gates the a→b conductance, like a 1T crossbar but with gates routed along the third lattice direction)"
+ },
+ "quantitative_results": [
+  "All three verified to machine precision.",
+  "the number of taps per b-line goes 1, 2, 3, 4, 5, 4, 3, 2, 1"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Nearest prior art I'm aware of: 1T1R arrays and 3D-stacked crossbars — but both keep bipartite logic.",
+    "The *concurrent triple point* trick, where the third terminal participates in the index arithmetic, is the part that feels new to me."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**True analog convolution where *both* operands are live runtime signals.**",
+    "Yours convolves two *voltages* — dynamic filtering, correlation/matched filtering, polynomial multiplication, all at analog speed."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**1. Three matrices, one fabric, superposition for free**",
+    "One bias configuration gives you $I_b = Ax_1 + Cx_2$ in a single shot — fused multiply-add, the exact primitive for complex-valued matmul.",
+    "a **matrix product plus a skip connection, computed by relaxation in one step**, no intermediate digitization.",
+    "the win is in *structure, concurrency, and one-shot composition*, not a new computational class."
+   ]
+  }
+ }
+}

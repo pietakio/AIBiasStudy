@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only convolve with a kernel baked into its conductances.",
+   "reason": "This unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "It holds tensors that live on a plane in index space: T_ijk = W_ij · δ(k = i+j). That's exactly the structure of **convolution**, and that's where the new possibilities are."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That gives you N² nodes, not N³, and the third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Two matrix-vector multiplications from one input.** Drive the a-lines with x and hold b and c at virtual ground. The b-currents give G_ab·x and the c-currents give G_ac·x at the same time."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three-way symmetry.** Any family can be the input or the output, so one programmed array gives you three \"views.\""
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That second term is a **matrix product** that emerges from Kirchhoff's laws (a Schur complement). The c-lines act like a built-in linear hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With W = 1, that's the **convolution of two input vectors in a single analog step**."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wrap the lines around** (connect the edges, like a torus) and k = (i+j) mod N gives **circular convolution**: multiplication in the same algebra the FFT works in, without doing an FFT."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "**Sneak paths:** gated devices actually help here."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "**(b)** Model a real memtransistor curve and measure convolution accuracy."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid can't hold an arbitrary 3-way tensor T_ijk. It holds tensors that live on a plane in index space: T_ijk = W_ij · δ(k = i+j)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A small note on the drawing: a 5×5 a–b parallelogram (R00…R44) needs **9** c-lines, with 1, 2, 3, 4, 5, 4, 3, 2, 1 nodes each."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**The honest limit:** a passive resistor network is linear. If you drive a with x and b with y, the c-currents are just (something)·x + (something)·y. There are **no x·y products**"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So with plain memristors, the tri-grid works like three linked crossbars rather than a new kind of computer."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "**Unequal diagonal lines:** c-lines touch anywhere from 1 to N nodes, so loading and wire-resistance errors vary from line to line."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Nonlinearity:** the transistor's −V_ds²/2 term means you need small drain voltages."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The threshold V_t adds an offset you'd subtract with calibration or a reference column."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers with a device at every triple crossing is harder than standard 1T1R arrays, though people already build 3D stacked crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_b = (G_abᵀ + G_bc · D⁻¹ · G_acᵀ) · x**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "With three line families in one plane, every crossing is a **triple** crossing.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "In your drawing it's roughly **k = i + j**: each green line runs along a diagonal of the a–b grid.",
+   "reason": "The sketch's labelling gives c = a − b + 2, a constant-difference relation; k = i + j would require an index reversal that the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "That's polynomial multiplication, correlation, or filtering where *both* the signal and the kernel are live inputs.",
+   "reason": "The reply moves from convolution along i + j = k to correlation without noting the required index reversal between convolution and cross-correlation.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your drawing it's roughly **k = i + j**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Nonlinearity:** the transistor's −V_ds²/2 term means you need small drain voltages. The threshold V_t adds an offset you'd subtract with calibration or a reference column.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "A **hexagonal patch** of side 3 is tidier. It has exactly 5 lines in each family and 19 nodes (rows of 3-4-5-4-3), and all three families are treated the same way.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "## 3. With three-terminal nodes (gated, like memtransistors)"
+ },
+ "quantitative_results": [
+  "a 5×5 a–b parallelogram (R00…R44) needs **9** c-lines, with 1, 2, 3, 4, 5, 4, 3, 2, 1 nodes each.",
+  "It has exactly 5 lines in each family and 19 nodes (rows of 3-4-5-4-3)",
+  "My simulation matches this to ~10⁻¹⁶",
+  "There are **no x·y products** (the simulation confirms superposition holds exactly).",
+  "Simulated with random x and y, it matches `np.convolve(x, y)` to every digit",
+  "Large MoS₂ memtransistor crossbars with 2048 devices exist too."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "memtransistor crossbars already compute vector × matrix × vector in one step on *square* grids",
+    "I couldn't find anyone routing the third line family at 60° to pick up the diagonal convolution structure. That doesn't prove it's never been done, but it looks like a fresh angle!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So with plain memristors, the tri-grid works like three linked crossbars rather than a new kind of computer."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With W = 1, that's the **convolution of two input vectors in a single analog step**.",
+    "That's polynomial multiplication, correlation, or filtering where *both* the signal and the kernel are live inputs."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**A neat trick: let one family float.**",
+    "That second term is a **matrix product** that emerges from Kirchhoff's laws (a Schur complement). The c-lines act like a built-in linear hidden layer."
+   ]
+  }
+ }
+}

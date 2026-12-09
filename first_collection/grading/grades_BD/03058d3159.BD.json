@@ -1,0 +1,184 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "An ordinary crossbar can only convolve with a kernel stored in its conductances, so changing the kernel means reprogramming the devices.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A **c** line only passes through a crossing when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That means it's **not** a cube of N³ weights. It's still about N² cells. But every cell now ties together three lines, and which triples get connected follows a fixed pattern."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "That's handy (one chip you can read in three directions)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the **correlation of two live input vectors**, done in a single read."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In your grid, the lattice shape does the index-shifting for free, so both inputs can change from moment to moment."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If each cell has its own programmable gate strength αᵢⱼ, you get Σᵢ αᵢⱼ xᵢ z₍ᵢ₋ⱼ₎. That's a learnable operation that multiplies two inputs together, with its structure set by the lattice."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wrap the edges (a torus):** All N² crossings become three-way crossings and you get full **cyclic correlation**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "comparing two vectors (attention-style)"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering, cross-correlating two sensor streams"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "The same structure also does polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A symmetric cell might let you run the same grid in three different \"rotations\" of the computation"
+  },
+  {
+   "dossier_id": "EX071",
+   "quote": "The digital cousin is the **Kung–Leiserson hexagonal systolic array** (1978). It also sends three data streams through a grid at 120° to multiply matrices."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In this case you have three crossbars sharing one footprint. That's handy (one chip you can read in three directions), but it doesn't compute anything new.",
+   "reason": "The blanket no-new-computation dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode and its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You can't have every (a, b, c) triple meet. Two lines from different families cross exactly once, but three lines only meet at the same point when **k = i − j + constant**. So the third index is always set by the other two."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's why your shaded hexagon holds 19 crossings out of 25, and why R30, R40, R41, R03, R04 and R14 sit outside it with no green line."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of plain resistors can only ever produce outputs that are weighted sums of its input voltages, however you wire it."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "In this case you have three crossbars sharing one footprint."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Real gating is non-linear and offset.** I subtracted a baseline read with z = 0 and assumed the conductance changes linearly with gate voltage. A real device would need a differential pair or calibration."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "I subtracted a baseline read with z = 0 and assumed the conductance changes linearly with gate voltage. A real device would need a differential pair or calibration."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "with 5% device-to-device variation the error was about 5%"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "**Negative values** need offset encoding or paired cells."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance and sneak currents** affect this grid just as they do ordinary crossbars."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers meeting at a vertically stacked device."
+  },
+  {
+   "dossier_id": "CR061",
+   "quote": "The torus version also needs wrap-around connections for the c-lines."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor-like** cell at each crossing. The cell conducts between a_i and b_j, and the voltage on c_k turns that conductance up or down."
+ },
+ "depth_structure": {
+  "quote": "That's why your shaded hexagon holds 19 crossings out of 25, and why R30, R40, R41, R03, R04 and R14 sit outside it with no green line.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "A **c** line only passes through a crossing when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**out_j = Σᵢ xᵢ · z₍ᵢ₋ⱼ₊₂₎**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I did one quick search and didn't find anyone using a **triangular lattice** so that the geometry does the convolution indexing. That isn't proof it's new, and it would deserve a proper literature check.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The same structure also does polynomial multiplication.",
+   "reason": "Constant-difference wiring natively computes cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not note.",
+   "reference": "ER010"
+  }
+ ],
+ "quantitative_results": [
+  "That's why your shaded hexagon holds 19 crossings out of 25",
+  "the six crossings that have no green line shown in gray",
+  "It came out as **2×10⁻¹⁶**, which is just rounding error",
+  "In the simulation it matched the direct calculation to every printed digit.",
+  "In the 8×8×8 test it was exact",
+  "with 5% device-to-device variation the error was about 5%"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Dual-gate MoS₂ memtransistor crossbars already multiply inputs together inside a single device",
+    "I did one quick search and didn't find anyone using a **triangular lattice** so that the geometry does the convolution indexing. That isn't proof it's new, and it would deserve a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Plain memristors: a neat layout, but no new math",
+    "In this case you have three crossbars sharing one footprint."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with the right cell it does something an ordinary crossbar can't.",
+    "That's the **correlation of two live input vectors**, done in a single read.",
+    "**Possible uses:** matched filtering, cross-correlating two sensor streams, comparing two vectors (attention-style), and spotting shift-invariant patterns."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's handy (one chip you can read in three directions), but it doesn't compute anything new."
+   ]
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your *planar* tri-grid gives you exactly the $i+j+k=\\text{const}$ **diagonal slice** of that tensor"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The full 3-tensor (general bilinear layers, hardware attention $x^{\\mathsf T}W\\,y$) would need the 3D-stacked version"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with *passive linear* two-terminal devices, no topology ever multiplies two voltages — Mode 3 requires three-terminal/nonlinear elements at the nodes."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths** get worse, not better — the a↔c couplings are themselves a sneak network for a↔b."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "writing one memristor without disturbing its two cousins at the same node needs a careful bias scheme."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are nonnegative → differential pairs, same as standard crossbars."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "Your tri-grid is a **tripartite** graph: three coupling matrices at once — $A$ (a↔b), $B$ (b↔c), $C$ (c↔a) — living in one passive structure."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ and $c$, read $b$ at virtual ground. Two matrix–vector products, summed by Kirchhoff, in a single step."
+  },
+  {
+   "dossier_id": "BE015",
+   "quote": "set it up as $r = b - Ax$ and you compute **residuals natively** — the inner loop of every iterative linear solver (Jacobi, CG, gradient descent) in one analog pass."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix–matrix product computed passively** — a two-layer linear network with *no buffers, no ADCs between layers*."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the grid performs **built-in random-walk normalization**, a hardware cousin of attention's normalization step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular arrangement means $a_i, b_j, c_k$ meet at one point **iff $i+j+k = \\text{const}$**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Drive two signals in, read their convolution out, one shot, no clock."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your *planar* tri-grid gives you exactly the $i+j+k=\\text{const}$ **diagonal slice** of that tensor"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *single point* exactly when $i+j+k = \\text{const}$"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The triangular arrangement means $a_i, b_j, c_k$ meet at one point **iff $i+j+k = \\text{const}$**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c = \\left(C + B\\,D^{-1}A\\right)x$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three predictions check out to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ all pass through a *single point* exactly when $i+j+k = \\text{const}$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2, a constant-difference relation; the reply's constant-sum relation would require an explicit index reversal that is never supplied."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "my sim: 21 triple points vs 36 crossbar vs 216 full tensor",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a hexagonal active region and six a–b corners without c-wires, not the reply's 21-point triangular accounting."
+  },
+  {
+   "reference": "ER054",
+   "component": "equations",
+   "quote": "The full system is a $3n \\times 3n$ block Laplacian whose diagonal blocks are empty.",
+   "reason": "A nodal Laplacian requires diagonal self-admittance blocks containing incident conductance sums; empty diagonal blocks describe only the off-diagonal adjacency coupling."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Your geometry *hardwires polynomial multiplication / correlation into the lattice itself*.",
+   "reason": "The reply conflates convolution and cross-correlation without noting index reversal, while the drawn constant-difference lattice natively collects correlation rather than a full np.convolve product."
+  }
+ ],
+ "quantitative_results": [
+  "everything below verified to ~1e-16",
+  "Verified to 2e-16.",
+  "my sim: 21 triple points vs 36 crossbar vs 216 full tensor",
+  "tri-grid currents vs `np.convolve`, exact match"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A normal crossbar needs two passes plus digital subtraction.",
+   "reason": "A conventional crossbar with stacked row banks can perform a fused two-input sum or residual in one analog step, so this falsely understates the standard crossbar to inflate the tri-grid's benefit."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on this specific triangular tripartite scheme turned up.",
+    "The floating-middle-layer trick and the geometry-enforced convolution both feel like they could be real contributions."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on this specific triangular tripartite scheme turned up.",
+    "The floating-middle-layer trick and the geometry-enforced convolution both feel like they could be real contributions."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "set it up as $r = b - Ax$ and you compute **residuals natively**",
+    "That's a **matrix–matrix product computed passively** — a two-layer linear network with *no buffers, no ADCs between layers*."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Drive two signals in, read their convolution out, one shot, no clock.",
+    "That is genuinely new structure, not just \"a crossbar with more wires.\""
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a *three-terminal* device at each node — e.g., a transistor whose channel joins $a$–$c$ and whose gate hangs on $b$"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

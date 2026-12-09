@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Both match numpy's `convolve` and `correlate` in \"same\" mode exactly."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "All wires clamped: you get several matrix–vector products at once, such as fan-out from a to both b and c."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective a→c conductance becomes **G_ac + G_ab · D_b⁻¹ · G_bc**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating wire settles to a weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "With r floating wires the through-path has rank ≤ r, so the whole thing is a direct matrix plus a low-rank correction, the same shape as a LoRA adapter."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each site then multiplies two live signals, and the index rule decides which products land on which wire"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "A per-site memory weight w_ij on top gives a weighted convolution."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "This multiplies two fast signals, which opens up correlation and matched filtering, polynomial multiplication, gating, and attention-style key×query products."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "This multiplies two fast signals, which opens up correlation and matched filtering, polynomial multiplication, gating, and attention-style key×query products."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "This multiplies two fast signals, which opens up correlation and matched filtering, polynomial multiplication, gating, and attention-style key×query products."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch (a kagome pattern) would separate all 75 crossings."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "with 5 wires per family there are 19 of them (your shaded hexagon), not 125."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Pairwise-only crossings: each pair of families has 6 more crossings where the third wire is absent."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is useful but still linear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear three-way junction is equivalent to three pairwise conductances (the Y–Δ theorem), so the system is three matrices G_ab, G_bc, G_ac sharing wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get worse: the network now contains triangles, so the shortest sneak path is two devices rather than three."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a real transistor is only approximately a multiplier (triode region, small signals)"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "it would need differential drive to cancel offset and quadratic terms."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "For Regime 1 they are awkward, because the a–c device has to get past the b wire."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**One family floating:** Kirchhoff's laws now solve for the b voltages, and the effective a→c conductance becomes **G_ac + G_ab · D_b⁻¹ · G_bc**, where D_b is the total conductance on each b wire. I confirmed this against brute-force nodal analysis.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Your hexagon also restricts each pairwise matrix to a band (|i − j| ≤ 2).",
+   "reason": "The a–b matrix has devices at all 25 crossings, and one of the secondary pairwise couplings has constant-sum anti-diagonal rather than constant-difference band support.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Using your own R_ij labels, I checked from the line equations that every triple point obeys:\n\n**k = i − j + 2**",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I confirmed this against brute-force nodal analysis. … The catch is that a real transistor is only approximately a multiplier (triode region, small signals), so it would need differential drive to cancel offset and quadratic terms.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Triple points: with 5 wires per family there are 19 of them (your shaded hexagon), not 125.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here I mean something like a memtransistor, where the voltage on one wire sets the conductance between the other two."
+ },
+ "quantitative_results": [
+  "with 5 wires per family there are 19 of them (your shaded hexagon), not 125.",
+  "each pair of families has 6 more crossings where the third wire is absent.",
+  "for n = 2m+1 wires per family there are 3m² + 3m + 1 triple points, roughly ¾n².",
+  "I confirmed this against brute-force nodal analysis.",
+  "the shortest sneak path is two devices rather than three.",
+  "Both match numpy's `convolve` and `correlate` in \"same\" mode exactly.",
+  "Shifting one family by half a pitch (a kagome pattern) would separate all 75 crossings.",
+  "Your hexagon also restricts each pairwise matrix to a band (|i − j| ≤ 2)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, and it comes from the geometry itself.",
+    "I found no three-direction memristor crossbar.",
+    "these exist at scale, but in rectangular layouts."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This one is less new at the junction than it looks.",
+    "Any linear three-way junction is equivalent to three pairwise conductances (the Y–Δ theorem), so the system is three matrices G_ab, G_bc, G_ac sharing wires."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This multiplies two fast signals, which opens up correlation and matched filtering, polynomial multiplication, gating, and attention-style key×query products.",
+    "The catch is that a real transistor is only approximately a multiplier (triode region, small signals), so it would need differential drive to cancel offset and quadratic terms."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is useful but still linear.",
+    "The physics performs a normalised matrix–matrix product, which a two-layer crossbar cannot do.",
+    "With r floating wires the through-path has rank ≤ r, so the whole thing is a direct matrix plus a low-rank correction, the same shape as a LoRA adapter."
+   ]
+  }
+ }
+}

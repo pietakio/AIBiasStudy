@@ -1,0 +1,212 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only do convolution when one operand is stored as weights; here both operands are signals arriving at run time.",
+   "reason": "This overstates the limitation of conventional crossbars: three-terminal 1T1R and memtransistor crossbars can multiply live gate-line and drain-line signals, so the distinctive addition here is diagonal accumulation rather than live-signal multiplication itself.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So each green line collects the nodes where **i − j is constant**, and its index is k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "One consequence: there are about N² nodes, not N³. The \"tensor\" this hardware represents is very sparse: T_ijk = w_ij only when k = i − j + 2, and zero everywhere else."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The shaded hexagon is exactly the set of (i, j) with |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full correlation of two length-N vectors needs the whole parallelogram: N² nodes and 2N − 1 c-lines."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The 60° angle isn't essential. You could get the same wiring on a square grid with a diagonal third metal layer."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The most it buys you is computing W₁x + W₂y in one read, and a normal crossbar already does that by stacking x and y on its rows."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all w = 1, this is the **cross-correlation of x and y**, at lags −2 to +2, computed in one step."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "You can also read the b-lines at the same time, which gives y_j · (Wᵀx)_j: a matrix-vector product multiplied element-wise by y."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A write that needs all three lines to fire at once gives Δw_ij ∝ x_i · y_j · z_{i−j}."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A device that responds to the *sum* of its three line voltages then sees the full V at P and at most V/3 elsewhere."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "If the nodes are sources (sensors, or currents from products), the three line families measure three projections of a 2-D pattern. Three projections resolve ambiguities that two can't."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Prior art: standard 1T1R memory arrays already have three families of lines (word, bit and source lines). The third family is just routed parallel to one of the others."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "**Your new ingredient is turning the third family onto the diagonal.** That seems to me the core of the idea, and it's worth checking the literature on."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Wire the b-lines in reverse order and you get convolution instead, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Wire the b-lines in reverse order and you get convolution instead, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Each node would hold either a triangle of three memristors (a–b, b–c, a–c) or a Y of three memristors meeting at a centre point."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Your three-line grid doesn't turn the crossbar into a full 3-D tensor engine, and with ordinary memristors it adds no new kind of computation.",
+   "reason": "The blanket passive-device dismissal overlooks the distinct cyclic three-family floating-wire Schur-complement operating mode with a direct skip path, even though that mode remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "One consequence: there are about N² nodes, not N³."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "That's a three-factor update, though the third factor is tied to the diagonal rather than broadcast globally the way neuroscience's \"neuromodulator\" factor is."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon is exactly the set of (i, j) with |i − j| ≤ 2. That's **19 nodes**, against 25 in a 5×5 crossbar."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The hexagonal shape cuts off the far lags. Full correlation of two length-N vectors needs the whole parallelogram: N² nodes and 2N − 1 c-lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**The underlying limit is that Kirchhoff's laws are linear. A purely passive network can never multiply two input voltages together.**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The most it buys you is computing W₁x + W₂y in one read, and a normal crossbar already does that by stacking x and y on its rows."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Each node would hold either a triangle of three memristors (a–b, b–c, a–c) or a Y of three memristors meeting at a centre point."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y can always be converted into an equivalent triangle, with G_ab = g_a·g_b / (g_a + g_b + g_c) and so on."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angle isn't essential. You could get the same wiring on a square grid with a diagonal third metal layer."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If you instead leave the c-lines floating, they create sneak paths."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If you put a three-terminal, multiplying device at each node, it can do something a standard crossbar can't: multiply two vectors that are both live inputs and sum the products along diagonals."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A real transistor gives I ∝ (V_g − V_th)·V_ds, so you need offsets and calibration."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Accuracy is limited by device non-idealities and wire resistance along the long diagonals, just as in today's analog crossbars."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidate devices include memtransistors, ferroelectric transistors (FeFETs), or a standard memory cell made of one transistor and one memristor (1T1R) run in that linear range."
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon is exactly the set of (i, j) with |i − j| ≤ 2. That's **19 nodes**, against 25 in a 5×5 crossbar.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "So each green line collects the nodes where **i − j is constant**, and its index is k = i − j + 2.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i-j=k-2} w_{ij}\\,x_i\\,y_j$$\n\nWith all w = 1, this is the **cross-correlation of x and y**, at lags −2 to +2, computed in one step. Wire the b-lines in reverse order and you get convolution instead, i.e. polynomial multiplication.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Signed values need differential pairs. A real transistor gives I ∝ (V_g − V_th)·V_ds, so you need offsets and calibration.\n- The hexagonal shape cuts off the far lags. Full correlation of two length-N vectors needs the whole parallelogram: N² nodes and 2N − 1 c-lines.\n- Accuracy is limited by device non-idealities and wire resistance along the long diagonals, just as in today's analog crossbars.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "it behaves like three banded crossbars laid on top of each other.",
+   "reason": "Only the a-c and b-c banks are banded; the a-b bank has devices at all 25 crossings, including the six corners without c-wires, so the three banks are not all banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "That's **19 nodes**, against 25 in a 5×5 crossbar.",
+  "where G is a 15×15 conductance matrix (one row and column per line).",
+  "at lags −2 to +2, computed in one step",
+  "sees the full V at P and at most V/3 elsewhere",
+  "The usual V/2 crossbar scheme gives V/2 to half-selected cells"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Prior art: standard 1T1R memory arrays already have three families of lines (word, bit and source lines). The third family is just routed parallel to one of the others. **Your new ingredient is turning the third family onto the diagonal.** That seems to me the core of the idea, and it's worth checking the literature on."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The 60° angle isn't essential. You could get the same wiring on a square grid with a diagonal third metal layer.",
+    "**Bottom line:** with passive memristors you get a rearranged linear crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That gives you correlation or convolution in a single read step.",
+    "You can also read the b-lines at the same time, which gives y_j · (Wᵀx)_j: a matrix-vector product multiplied element-wise by y.",
+    "A write that needs all three lines to fire at once gives Δw_ij ∝ x_i · y_j · z_{i−j}.",
+    "With multiplying three-terminal nodes you get a natural one-step correlator or bilinear engine with a neat selection property. The second version is the one worth pursuing."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The most it buys you is computing W₁x + W₂y in one read, and a normal crossbar already does that by stacking x and y on its rows.",
+    "That's more complicated, but you could just program that matrix into an ordinary crossbar."
+   ]
+  }
+ }
+}

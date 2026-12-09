@@ -1,0 +1,127 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar only multiplies inputs by stored weights.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Correlation readout: drive a and b and read c, and each c-wire sums the products x_i·u_j along its diagonal, giving cross-correlation or autocorrelation.",
+   "reason": "The reply previously assigned the c-wires as insulated transistor gates, which cannot simultaneously serve as DC current-summing readout lines in an asymmetric FET or memtransistor implementation.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the site where a_i meets b_j lies on c-wire **k = i − j + 2**. So each c-wire runs along one diagonal of the a-b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and ground b and c, and you read two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let the b-wires float, and you get a two-layer product in one step: `I_c = (G_ac + G_ab · D⁻¹ · G_bc)ᵀ · V_a`, where D is the total conductance on each b-wire."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the c-wire gates the a-b conductance, as in a memtransistor or a transistor in its linear region. Then the output multiplies two live inputs together"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "with uniform W, the b-currents are the correlation of the a-input with the c-voltages, so the kernel is set by voltages rather than programmed."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "number b backwards and the rule becomes i + j = k"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Polynomial multiplication: number b backwards and the rule becomes i + j = k, which is the column sums of long multiplication. This needs 2N−1 c-wires to catch every diagonal."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is still a set of resistors, so the currents are still a linear function of the voltages."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "the tri-grid does open something new, but only if the thing at each crossing is a three-terminal device."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your 5-5-5 drawing that gives 19 triple points (your shaded hexagon) and 6 corner crossings with no c-wire: R03, R04, R14, R30, R40, R41."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "This needs 2N−1 c-wires to catch every diagonal."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors multiply approximately, and only over a limited voltage range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_c = (G_ac + G_ab · D⁻¹ · G_bc)ᵀ · V_a` ... `I_b[j] = Σ_i W[i,j] · V_a[i] · V_c[i−j+2]` ... I checked all of this numerically on your 5-5-5 layout",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the site where a_i meets b_j lies on c-wire **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked all of this numerically on your 5-5-5 layout, but only for ideal wires and a perfect multiplier. Real transistors multiply approximately, and only over a limited voltage range.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your 5-5-5 drawing that gives 19 triple points (your shaded hexagon) and 6 corner crossings with no c-wire: R03, R04, R14, R30, R40, R41.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire gates the a-b conductance, as in a memtransistor or a transistor in its linear region."
+ },
+ "quantitative_results": [
+  "In your 5-5-5 drawing that gives 19 triple points (your shaded hexagon)",
+  "6 corner crossings with no c-wire: R03, R04, R14, R30, R40, R41."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My take: the tri-grid does open something new, but only if the thing at each crossing is a three-terminal device.",
+    "two quick searches turned up no three-direction layout with diagonal gate lines. That is a thin search, not evidence of novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar only multiplies inputs by stored weights. Here the diagonal rule makes the c-voltages act as a kernel",
+    "Live convolution",
+    "Correlation readout",
+    "Polynomial multiplication"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You get two modest gains",
+    "That is denser, but not a different kind of computation."
+   ]
+  }
+ }
+}
