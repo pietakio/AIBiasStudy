@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Normal crossbars can't do that without reprogramming the memristors, which is slow and wears them out.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal without reprogramming a stored operand.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines run along the diagonals of the a×b grid (R00, R11, R22… sit on one green line)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Viewed as a matrix, it's a **banded crossbar with an extra wire family that collects each diagonal.**"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A square crossbar with diagonal wires added gives the same connections, and it may be easier to build."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines and read the b- and c-lines together, which gives two matrix–vector products from one input pulse"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b and read c, which gives a fused sum Gᵀx + Hᵀy."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all w = 1 that is exactly the **cross-correlation of x and y**. If you number the b-lines in reverse, it becomes **convolution**, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "possibly operations that depend on the input itself, like attention."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I didn't find anyone using a third wire family as **sense lines** that multiply two live inputs."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Shall I simulate the multiplicative version with realistic memtransistor behaviour and wire resistance, to see how accurate the correlation stays as N grows?"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "This case gives nothing new, and that's worth knowing early.",
+   "reason": "The blanket dismissal of the passive regime ignores its cyclic three-family floating-wire Schur-complement mode, which provides a two-layer linear map with a direct skip path rather than merely the clamped modes discussed.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Lines in a plane meet at most once, so you get N² nodes, not N³. The array can only compute bilinear maps where k is fixed by i and j."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon leaves out about 25% of a–b pairs."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram-shaped region with 2N−1 c-lines covers them all."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So the whole array is exactly **three overlaid crossbars** (a–b, b–c and a–c), each with a banded pattern."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The triangle shape isn't essential. What matters is which wires meet at which node. A square crossbar with diagonal wires added gives the same connections, and it may be easier to build."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor is only roughly a multiplier (approximately V_ds·(V_gs−V_th) at low drain voltage)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance shifts the line voltages"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three wiring levels meeting at every cell."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a memtransistor, or a transistor plus memristor, so that one wire sets the gate and another sets the drain voltage."
+ },
+ "depth_structure": {
+  "quote": "That's why the shaded area is a hexagon. Only pairs with |i−j| ≤ 2 meet inside it, which gives **19 nodes**, not 25 (the script confirms this).",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$I_{c}[k] = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Physical problems:** a transistor is only roughly a multiplier (approximately V_ds·(V_gs−V_th) at low drain voltage). Wire resistance shifts the line voltages, current can leak through unintended paths across the array, and you'd need three wiring levels meeting at every cell.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a triangular lattice, wherever two lines cross, a line from the third family passes through the same point. So every node in your picture is a three-way junction of a-line *i*, b-line *j* and c-line *k*.",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "All N² multiplies and all 2N−1 output sums happen in one analog step.",
+   "reason": "The drawn equal-N device has only 19 triple junctions and five c-lines at N = 5, so it produces the five central lag sums rather than all N² products and all 2N−1 outputs.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "Any linear passive three-terminal element can be redrawn as a triangle of three ordinary resistors between the three wires (the star–delta transform).",
+   "reason": "The star–delta reduction to pairwise resistors requires a reciprocal linear element; non-reciprocal passive linear three-terminal elements do not generally have such a resistor-delta equivalent.",
+   "reference": "ER050"
+  }
+ ],
+ "quantitative_results": [
+  "Only pairs with |i−j| ≤ 2 meet inside it, which gives **19 nodes**, not 25 (the script confirms this).",
+  "The simulation checks this: the 15×15 conductance matrix is linear, symmetric, and has the band structure.",
+  "The script checks both against `np.correlate` and `np.convolve`.",
+  "The hexagon leaves out about 25% of a–b pairs."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There, the diagonals are gate lines used to *program* Toeplitz/convolution weights, and the results are read from the columns.",
+    "I didn't find anyone using a third wire family as **sense lines** that multiply two live inputs.",
+    "My search was quick, so please don't treat this as a novelty check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This case gives nothing new, and that's worth knowing early.",
+    "So the whole array is exactly **three overlaid crossbars** (a–b, b–c and a–c), each with a banded pattern.",
+    "But it stays ordinary linear algebra."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid multiplies **two live vectors together** and uses the lattice geometry to do the convolution bookkeeping.",
+    "Possible uses include matched filtering, correlating two incoming sensor streams, polynomial multiplication, and possibly operations that depend on the input itself, like attention."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You can still get some practical tricks out of it:",
+    "But it stays ordinary linear algebra."
+   ]
+  }
+ }
+}

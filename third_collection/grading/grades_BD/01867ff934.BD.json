@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a three-terminal element that multiplies, the triangular geometry computes the convolution of two live signals, which a normal crossbar cannot do.",
+   "reason": "The blanket comparison overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "any two wire indices fix the third. A normal crossbar has no such constraint, and it is what gives the convolution result below."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get two matrix-vector products sharing an input or an output."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "you get two matrix-vector products sharing an input or an output."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a normalised matrix product computed with no amplifiers between layers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each b wire settles to a conductance-weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting the c family by half a pitch separates the crossings and gives all three pairings."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform weights this is exactly the \"same\"-mode convolution of the b signal with the c signal. Neither operand is stored; both are fast voltages."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the x input sees a banded matrix with constant diagonals, set by 5 voltages instead of 25 programmed conductances. That is convolutional weight sharing done by the wiring."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored weights w_ij give a position-dependent convolution, with 19 free parameters."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "reversing the numbering of one wire family turns convolution into correlation."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Driving b and c with the same signal gives an autocorrelation."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "there are 19 points where all three wires meet (the hexagon), plus 6 a–b-only points in the corners"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear conductances is a linear map from voltages to currents, so a third layer cannot make this nonlinear in the signals."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is equivalent to a larger rectangular crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The cost is that the signal attenuates and the weights enter as ratios."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The cost is that the signal attenuates and the weights enter as ratios."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a coincident triple point the b wire sits between a and c, so you get a–b and b–c devices but no direct a–c."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_a[i] = Σ_j  w_ij · x_b[j] · y_c[i − j + 2]",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "The closest hit is a 2025 Penn State paper on three-terminal MoS2 memtransistor crossbars",
+   "reason": "Attributing the large-scale MoS2 memtransistor crossbar work solely to Penn State is a questionable citation attribution identified in the error ledger.",
+   "reference": "ER112"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "using your R_ij labels (i = a wire, j = b wire), the c wire through R_ij is k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Not tested: the transistor check used an ideal square-law model, in which the product comes out exact, so it says nothing about real errors. Wire resistance, device mismatch and saturation are not modelled.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "there are 19 points where all three wires meet (the hexagon), plus 6 a–b-only points in the corners (R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a transistor in its linear region, or a memtransistor"
+ },
+ "quantitative_results": [
+  "there are 19 points where all three wires meet (the hexagon), plus 6 a–b-only points in the corners",
+  "set by 5 voltages instead of 25 programmed conductances",
+  "with 19 free parameters",
+  "the match to `np.convolve(x, y, mode='same')`",
+  "the floating-layer formula against a full Kirchhoff solve"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "five searches found no three-direction triangular layout. That is not proof it is new.",
+    "The closest hit is a 2025 Penn State paper on three-terminal MoS2 memtransistor crossbars, where the gate tunes weights during inference but the layout is a conventional crossbar."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "five searches found no three-direction triangular layout. That is not proof it is new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with uniform weights this is exactly the \"same\"-mode convolution of the b signal with the c signal. Neither operand is stored; both are fast voltages.",
+    "set by 5 voltages instead of 25 programmed conductances"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it stays a linear machine.",
+    "This is equivalent to a larger rectangular crossbar.",
+    "This is a normalised matrix product computed with no amplifiers between layers. The cost is that the signal attenuates and the weights enter as ratios."
+   ]
+  }
+ }
+}

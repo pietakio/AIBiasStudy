@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "the triangular lattice is to 3-tensors what the crossbar is to matrices, but only if the crosspoint device is itself three-ported.",
+   "reason": "The reply presents the planar tri-grid as natural hardware for a general rank-3 contraction, but the planar array has only O(N^2) junctions on an affine diagonal slice and cannot store or contract an arbitrary T_ijk.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "a triangular resistive mesh is the natural finite-element discretization of the Laplace/elliptic operator in 2D, with better isotropy than a square grid.",
+   "reason": "This finite-element mesh advantage requires local node-to-node resistor segments, not the drawn continuous equipotential wire rails.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "inject $f$ as currents, read $u$ as node voltages — a one-shot, reconfigurable elliptic PDE solver. Your drawing is almost exactly that machine.",
+   "reason": "The drawn continuous-wire crossbar is not a segmented 2D finite-element resistor mesh, so this PDE-solver capability is misapplied without explicitly cutting the wires into local segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "structured operations (products, inverses, solves) happen in one settling time with O(1) energy per solve",
+   "reason": "A single analog settling step does not establish size-independent O(1) energy; energy depends on array size, device and wire impedances, peripheral drivers, and operating conditions.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "If you offset the third family by half a pitch, triple points split into separate pairwise crossings, which is easier to fabricate and reason about."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Then $I_b = (G^{ab})^T V_a + (G^{cb})^T V_c$. This is just a block-concatenated MVM"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That bracket is a **matrix product plus a direct term** — structurally it's a two-layer linear network *with a skip connection*, computed in a single passive settling step."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "— a one-shot analog computation of $A^{-1}B\\,x$. That's a solve *and* a multiply, with both operands co-located."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "you'd need a *three-terminal* device at each node whose current depends multiplicatively on two of its terminals — memtransistor-like devices."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The closest existing hardware relative is the 3D stacked crossbar (two crossbars sharing a middle electrode layer), which gives the $BD^{-1}C$ product term. What your planar triangular version adds is the third coupling $G^{ab}$"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "same physical array acting as $A\\!+\\!BD^{-1}C$, or $A^{-1}B$, or a plain concatenated MVM, depending on what you clamp"
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "the balanced subspace ($V_a+V_b+V_c=0$) is two-dimensional and could encode complex numbers"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "V/2 half-select schemes now disturb along three line families",
+   "reason": "For pairwise two-terminal Delta devices, holding all unselected wires across all three families at V_write/2 preserves the standard V/2 half-select condition; the third family does not invalidate that scheme.",
+   "reference": "CR042"
+  },
+  {
+   "quote": "in a finite triangular window, line $a_i$ only crosses $b_j$ for a limited range of $j-i$. A triangular patch natively implements *banded* matrices",
+   "reason": "In the drawn device all 25 a-b crossings exist and G_ab can be dense; the banded restriction concerns coverage by the c-family and the secondary couplings, not direct a-b crossings.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "passive reciprocity means you only get real scalings on it, not rotations, without active elements.",
+   "reason": "Passive reciprocity does not reduce the balanced three-phase subspace to real scalings; the Z_3 three-phase conductance encoding can represent complex weights, including rotational phase, with non-negative conductances.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "This is just a block-concatenated MVM — a bigger ordinary crossbar could do it. Nothing new here, and it's good to be honest about that."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The $D_c^{-1}$ normalization is the tax: rows of the product get rescaled, like a stochastic-matrix product — though you can compensate for it since you know $D_c$ from the programmed state."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With two-terminal linear devices, superposition holds no matter the topology: the whole network is one linear map from drives to currents. You never get terms like $x_i y_j$."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "you'd need a *three-terminal* device at each node whose current depends multiplicatively on two of its terminals — memtransistor-like devices."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The classic crossbar sneak problem now has two-hop routes through the third family ($a \\to c \\to b$)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Shared-wire IR drop** couples all three matrices through the same metal resistance, so calibration is a joint problem, not three independent ones."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "you'd need a *three-terminal* device at each node whose current depends multiplicatively on two of its terminals — memtransistor-like devices."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your triangular grid has **three families of wires** (your $a$, $b$, $c$ lines), so it's a **tripartite** conductance network. ... in a true triangular lattice of three line families at 60°, *every* intersection is a triple point"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "in a finite triangular window, line $a_i$ only crosses $b_j$ for a limited range of $j-i$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b = \\left[ (G^{ab})^T + (G^{cb})^T D_c^{-1} (G^{ac})^T \\right] V_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Both claims check out against a brute-force KCL solve (script saved as `tri_grid_sim.py`). Mode 2 matches to machine precision; mode 3 matches to ~10⁻⁶ with a finite op-amp gain of 10⁷, and the virtual-ground residual goes to zero like 1/gain, as it should."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "in a true triangular lattice of three line families at 60°, *every* intersection is a triple point — all three wires meet there",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagonal region and six a-b corner crossings without a c-wire, so every intersection is not a triple point."
+  }
+ ],
+ "quantitative_results": [
+  "Mode 2 matches to machine precision",
+  "mode 3 matches to ~10⁻⁶ with a finite op-amp gain of 10⁷"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your mode 3 is that idea, but with both operand matrices merged into a single array",
+    "plus the ability to re-route which family is input/output/floating *at runtime*.",
+    "is the most defensible \"new\" claim, I think."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With two-terminal linear devices, superposition holds no matter the topology: the whole network is one linear map from drives to currents. You never get terms like $x_i y_j$.",
+    "the triangular lattice is to 3-tensors what the crossbar is to matrices, but only if the crosspoint device is itself three-ported."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "it does do something a standard crossbar doesn't",
+    "structurally it's a two-layer linear network *with a skip connection*, computed in a single passive settling step.",
+    "That's a solve *and* a multiply, with both operands co-located."
+   ]
+  }
+ }
+}

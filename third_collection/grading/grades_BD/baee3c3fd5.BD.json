@@ -1,0 +1,126 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects one diagonal of the a–b matrix, so the third family works as a lag bus."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number the b-lines in the opposite direction and you get i + j = k, which is convolution instead of correlation."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's a structured trilinear operation: a 3-tensor whose nonzero entries lie on the plane k = i − j + 2, with n² trainable weights."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "z_k = \\sum_{i-j=k-2} w_{ij}\\, x_i\\, y_j"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two live signals is a known weak spot of in-memory computing; the attention step in transformers needs this kind of operation, for example."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Useful targets include correlation with stored weights, matched filtering against a template that changes, time-delay estimation, and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "The difference is that theirs is clocked digital hardware and yours is analog circuit physics, so that paper is the comparison to position against, not a reason to drop the idea."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "To go further, I could write a proper circuit simulation with a realistic memtransistor model and wire resistance, to see how accurate the correlation stays at larger sizes."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A plain crossbar with 2n rows can already do all of that.",
+   "reason": "This blanket dismissal of passive operation ignores the cyclic floating-family Schur-complement mode and its two-hop transfer with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon is exactly the band |i − j| ≤ 2 of an ordinary 5×5 a–b crossbar. That gives 19 triple junctions."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Superposition holds, so x_i·y_j terms can never appear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star junction turns into an equivalent triangle of pairwise conductances, so you just get sparse versions of the a–b, a–c and b–c crossbars."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat layout only has about n² crossing points, so it can never store a general n×n×n tensor of weights."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Two of the three directions are available. The channel conducts both ways, so you can drive a and read c, or drive c and read a. The third direction needs gate current, which the device doesn't pass."
+  }
+ ],
+ "depth_equations": {
+  "quote": "z_k = \\sum_{i-j=k-2} w_{ij}\\, x_i\\, y_j … My simulation matched `np.correlate` exactly at lags −2…+2.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "If R_ij is where a-line i crosses b-line j, then a c-line passes through that same point only when\n\n$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The simulation confirms this: the superposition error was about 10⁻¹⁶. … The third direction needs gate current, which the device doesn't pass. That asymmetry may matter if you want to train the array on-chip.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon is exactly the band |i − j| ≤ 2 of an ordinary 5×5 a–b crossbar. That gives 19 triple junctions.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real options include memtransistors (MoS₂), FeFETs and floating-gate cells."
+ },
+ "quantitative_results": [
+  "That gives 19 triple junctions.",
+  "The six crossings outside the band (R03, R04, R14, R30, R40, R41) are only double crossings.",
+  "The simulation confirms this: the superposition error was about 10⁻¹⁶.",
+  "My simulation matched `np.correlate` exactly at lags −2…+2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it does become new: multiplying junctions",
+    "The difference is that theirs is clocked digital hardware and yours is analog circuit physics, so that paper is the comparison to position against, not a reason to drop the idea."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both inputs can change on the fly.",
+    "Here the wiring geometry does the index alignment, with no data shuffling."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The limit: passive memristors give nothing new",
+    "A plain crossbar with 2n rows can already do all of that."
+   ]
+  }
+ }
+}

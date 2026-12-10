@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your sketch, that wire is c = a − b + 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, sense b and c (as your I_b and I_c labels suggest): this is just two independent matrix multiplies, equivalent to one 5×10 matrix."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, float b, sense c: each b-wire settles to the weighted average of its neighbours, giving a normalised matrix product in one shot"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each b-wire settles to the weighted average of its neighbours, giving a normalised matrix product in one shot"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each cell multiplies two signals, and the geometry decides which pairs meet"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus layout gives the full product. With 5 a-wires, 5 c-wires and 9 b-wires you get the complete convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Tying the b-wires together mod 5 gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Each c-wire scales one diagonal of the a→b matrix. In a standard transistor-plus-memristor array the gate line scales a row, so this is the part the 60° angle buys you."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "the tri-grid computes something different only if each triple crossing holds a three-terminal device. With ordinary two-terminal memristors it reduces to things that already exist.",
+   "reason": "This blanket dismissal contradicts the reply's own passive floating-family normalized matrix-product mode, which is a distinct tri-grid operating mode rather than merely an existing stacked-crossbar readout."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid holds about N² cells, not N³, and it cannot store a general three-way tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 of the 25 a–b crossings are triple points. The other six (your R03, R04, R14, R30, R40, R41) have no c-wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With 5 a-wires, 5 c-wires and 9 b-wires you get the complete convolution"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still a linear map of the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "this is just two independent matrix multiplies, equivalent to one 5×10 matrix."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A resistor network only sees which wires are connected, not the angles between them."
+  }
+ ],
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_b[j] = Σ_i w_ij · V_a[i] · V_c[i − j + 2]"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "I_c = G_bcᵀ · D⁻¹ · G_abᵀ · V_a",
+   "reason": "For the drawn tri-grid, driving a and sensing c while b floats also leaves the direct a–c skip term G_acᵀV_a, so the stated transfer equation is incomplete."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "With 5 a-wires, 5 c-wires and 9 b-wires you get the complete convolution, which is polynomial multiplication. Tying the b-wires together mod 5 gives cyclic convolution.",
+   "reason": "The stated constant-difference indexing produces full or circular cross-correlation; convolution and polynomial multiplication require reversing one sequence's indices."
+  },
+  {
+   "reference": "ER108",
+   "component": "rigor",
+   "quote": "Chakrabarti & Strukov, monolithic 3D memristor crossbar (2017)",
+   "reason": "The 2017 shared-middle-electrode memristor-crossbar paper is misattributed; its first author is Adam et al., not Chakrabarti."
+  }
+ ],
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your sketch, that wire is c = a − b + 2."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked all three statements numerically against numpy for ideal multiplying cells. I did not model real device behaviour: the textbook transistor model I tried is exactly multiplicative after baseline subtraction, so it says nothing about real non-linearity."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 of the 25 a–b crossings are triple points. The other six (your R03, R04, R14, R30, R40, R41) have no c-wire."
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-wire modulates the conductance between a and b, as in a memtransistor or gated cell."
+ },
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are triple points. The other six (your R03, R04, R14, R30, R40, R41) have no c-wire.",
+  "this is just two independent matrix multiplies, equivalent to one 5×10 matrix.",
+  "With equal weights, this is the cross-correlation of the a-signal and the c-signal, at lags −2 to +2.",
+  "With 5 a-wires, 5 c-wires and 9 b-wires you get the complete convolution, which is polynomial multiplication."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three quick searches found the pieces separately but not the combination",
+    "That is far from a proper literature check, so treat \"new\" as open."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it reduces to things that already exist.",
+    "Three layers with a memristor between adjacent layers is electrically a stacked crossbar with shared middle wires, which has been built."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Then each cell multiplies two signals, and the geometry decides which pairs meet",
+    "In a standard transistor-plus-memristor array the gate line scales a row, so this is the part the 60° angle buys you."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes something different only if each triple crossing holds a three-terminal device. With ordinary two-terminal memristors it reduces to things that already exist."
+   ]
+  }
+ }
+}

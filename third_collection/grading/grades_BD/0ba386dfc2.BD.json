@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies a live vector by stored weights. Making both operands live is a known pain point for analog hardware (attention's Q·Kᵀ is the famous example). The tri-grid handles one structured case of it in a single step.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live drain signal; the tri-grid's distinction is its diagonal index structure and summation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The 60° c-lines aren't decoration; they do the index arithmetic k = i − j for free."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, your lattice is a **square crossbar with diagonal wires added**, which is good news for fabrication."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "In the 1T1R version, the a-line drives the transistor gate with a pulse of width xᵢ. The b-line applies a read voltage yⱼ. The charge flowing into the c-line is then about wᵢⱼ·xᵢ·yⱼ."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Applications:** template matching, time-delay estimation, polynomial multiplication (convolution gives the coefficients of a product of polynomials), and carry-free big-number multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication (convolution gives the coefficients of a product of polynomials), and carry-free big-number multiplication"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a SPICE-style Kirchhoff simulation with realistic wire resistance and device spread, to see how accurate the correlation stays."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's compact and tidy, but anything it computes, a rewired ordinary crossbar can also compute.",
+   "reason": "The blanket dismissal of passive operation overlooks the cyclic three-family floating-wire Schur-complement mode and its direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "With three line families, sneak paths need extra care in the 1T1R design.",
+   "reason": "This misapplies passive triangle-sneak-path concerns to the active gated regime, where an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "there are n² junctions, not n³, so this is a structured bilinear operation, not a general 3-tensor contraction."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only the 19 junctions with |i − j| ≤ 2 land on one of your five c-lines."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With 2n − 1 = 9 c-lines, all 25 junctions are covered."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then the whole array is still a linear resistive network, so it can only compute **I = G·V**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each junction is ordinary two-terminal memristors, either a \"Y\" (three devices meeting at a center node) or a \"Δ\" (one device between each pair of lines)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y and Δ are interchangeable, which means each junction is really three pairwise conductances (a–b, b–c, c–a). The tri-grid becomes three interleaved, banded crossbars that share space."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Encode x by pulse width rather than gate voltage, because gate-to-conductance response is very nonlinear."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "The usual analog headaches (IR drop along wires, sneak paths, device variation) apply."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual analog headaches (IR drop along wires, sneak paths, device variation) apply."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Three metal layers all meeting at one via is hard; a shear makes it standard."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "And with the gate-pulse version, the x input is really time-encoded.",
+   "reason": "This correctly identifies the additional pulse-width encoding and charge-integration caveat of the proposed 1T1R mode, rather than treating it as a purely voltage-mode multiplication."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor (Hersam's group has built multi-terminal MoS₂ ones)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "That rule explains your shaded hexagon. Only the 19 junctions with |i − j| ≤ 2 land on one of your five c-lines. R30, R40, R03 and R04 fall outside."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "**junction (aᵢ, bⱼ) lies on c-line k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Q_k = \\sum_{i - j = k-2} w_{ij}\\, x_i\\, y_j ... I checked this numerically: the nine c-line charges match `np.correlate(x, y, 'full')` exactly"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Three metal layers all meeting at one via is hard; a shear makes it standard.\n- Encode x by pulse width rather than gate voltage, because gate-to-conductance response is very nonlinear."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "R30, R40, R03 and R04 fall outside.",
+   "reason": "The enumeration of c-less corner crossings is incomplete: R14 and R41 are also excluded, giving six corners in total."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "I checked this numerically: the nine c-line charges match `np.correlate(x, y, 'full')` exactly (script in `trigrid/trigrid.py`).",
+   "reason": "The drawn device has five c-lines and therefore five central output lags; nine full-correlation outputs require the separately extended nine-c-line array, which is not identified as the simulated configuration here."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Your diagonal c-lines add up the diagonals of the outer product x·yᵀ, and summing those diagonals is what correlation and convolution are.",
+   "reason": "Constant-difference diagonal sums implement cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence and summing over constant index sums."
+  }
+ ],
+ "quantitative_results": [
+  "Only the 19 junctions with |i − j| ≤ 2 land on one of your five c-lines.",
+  "With 2n − 1 = 9 c-lines, all 25 junctions are covered.",
+  "the nine c-line charges match `np.correlate(x, y, 'full')` exactly"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't checked yet, and I'd want to before we call it genuinely new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The honest catch: passive memristors alone don't get you anything new",
+    "Kirchhoff keeps everything linear in the inputs."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The tri-grid handles one structured case of it in a single step.",
+    "**Applications:** template matching, time-delay estimation, polynomial multiplication (convolution gives the coefficients of a product of polynomials), and carry-free big-number multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's compact and tidy, but anything it computes, a rewired ordinary crossbar can also compute."
+   ]
+  }
+ }
+}

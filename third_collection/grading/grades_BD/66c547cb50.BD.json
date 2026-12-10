@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products summed in one shot."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Drive it, ground it, or leave it floating. Each choice is a different computer."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It computes a product of two programmed matrices in a single shot."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "So the structure is exactly $W + UV^\\top$: a base matrix plus a programmable low-rank update, where the rank is set by how many third-layer wires you fab."
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "Then the floating $c$-lines settle to a *nonlinear* function of the input, and the output is a composition — a two-layer nonlinear network, $a \\to \\sigma(\\cdot) \\to b$, evaluated in one physical relaxation."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any of the three families can be driver/sensor/floating, so the same physical weights serve six different operators"
+  },
+  {
+   "dossier_id": "BE035",
+   "quote": "each forward map comes with its exact transpose by swapping roles."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "by the Y-Δ transform a 3-wire star is *exactly equivalent* to a triangle of pairwise resistors"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Useful, but honestly equivalent to one bigger crossbar acting on the concatenated vector $[V_a; V_c]$. Not new physics."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ideal linear resistors, any passive network collapses to *some* single effective matrix — so the linear tri-grid, while structured, can't compute anything a (bigger) 2-grid can't."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$D$ is the total conductance on each $c$-line, so changing *any* device on $c_k$ rescales that line's entire contribution."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "all conductances are positive, so like any crossbar you'll need differential pairs for signed weights."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "But wire resistance and the usual crossbar non-idealities still apply, and a denser planar grid makes routing harder."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\boxed{\\,I_b = \\left(P^\\top + Q\\, D^{-1} R^\\top\\right) V_a\\,}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Every crossing holds a resistive device, so you get **three programmable conductance matrices** instead of one:",
+   "reason": "The reply reduces the sketch to a generic tripartite network and omits its finite boundary geometry: 19 triple junctions in a hexagonal active region and six corner a-b crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "by the Y-Δ transform a 3-wire star is *exactly equivalent* to a triangle of pairwise resistors",
+   "reason": "The unqualified exact equivalence holds for static linear reciprocal resistors, not for the nonlinear sinh memristive junctions analyzed elsewhere in the reply.",
+   "reference": "ER049"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Graph-theoretically it's a **tripartite resistive network**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "The simulation shows this cleanly: at small amplitude the output matches the linear formula (0.008% error at amp 0.01), at large amplitude it deviates by 53%, and superposition fails by 87%.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Each line in your sketch is an equipotential wire, and there are three families: the $a$-lines, $b$-lines, and $c$-lines.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Every crossing holds a resistive device"
+ },
+ "quantitative_results": [
+  "The simulation confirms the formula to $2\\times 10^{-16}$.",
+  "(confirmed: rank 3 with 3 $c$-lines)",
+  "at small amplitude the output matches the linear formula (0.008% error at amp 0.01)",
+  "at large amplitude it deviates by 53%",
+  "superposition fails by 87%",
+  "the same physical weights serve six different operators"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "To get a *full* matrix inverse (not just the diagonal $D^{-1}$) in the Schur complement, the floating lines would need to couple to *each other* — a fourth matrix. That could be an extension: then the tri-grid solves genuine linear systems passively.",
+   "reason": "Adding intra-family couplings could make the eliminated block non-diagonal, but the reply does not specify the current injection, boundary conditions, and readout needed to establish that the port operation itself solves a general linear system."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I don't know of existing crossbar work that does this with a floating interlayer — this strikes me as the most publishable angle.",
+    "a planar tripartite grid with a deliberately floating family is a different beast. Worth a careful search before you invest more."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "It computes a product of two programmed matrices in a single shot.",
+    "It's hardware low-rank adaptation.",
+    "With real memristors, the floating layer becomes a genuine hidden layer.",
+    "Six transpose modes with shared weights."
+   ]
+  }
+ }
+}

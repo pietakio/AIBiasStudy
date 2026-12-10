@@ -1,0 +1,141 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**k = i − j + 2**\n\n- **Diagonals:** each c line touches exactly one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the grid holds about ¾·N² triple points, not N³. It is a 3-index tensor that is nonzero only where the index rule holds, not a general one."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "**Three matrices sharing wires:** G_ab, G_bc and G_ac all live in one footprint."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if you float the b lines, drive a and read c, the readout is (G_ac + G_ab·D_b⁻¹·G_bc)ᵀ·x, where D_b is the total conductance on each b line. That is a direct path plus a normalized path through a hidden layer, computed by Kirchhoff's laws in one settling time."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform weights, driving b, gating with c and reading a reproduces `np.convolve(x, y, 'same')` exactly."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel is applied as voltages on the c lines, so changing it needs no reprogramming of the memristors. N voltages set a whole translation-invariant matrix."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the w_jk give a position-dependent convolution on top, which is more general than a standard convolution layer."
+  },
+  {
+   "dossier_id": "BE053",
+   "quote": "i = j + k is the same selection rule as three-wave momentum conservation, so this structure matches the quadratic term in a spectral solver, Σ_(p+q=k) u_p·u_q."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the hexagon gives a truncated (\"same\"-mode) convolution, so the boundary outputs are zero-padded."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Natural uses are filters, matched filtering, polynomial multiplication, and stencil operators for PDEs."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "A cyclic convolution would need the wires to wrap around."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the grid holds about ¾·N² triple points, not N³. It is a 3-index tensor that is nonzero only where the index rule holds, not a general one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear two-terminal conductances obeys I = L·V, with L a symmetric Laplacian matrix, so superposition forbids any product of two inputs."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon gives a truncated (\"same\"-mode) convolution, so the boundary outputs are zero-padded."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor has a threshold offset and is only approximately multiplicative"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A real transistor has a threshold offset and is only approximately multiplicative"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "negative values need differential pairs."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a gated device, such as a memtransistor or ferroelectric transistor, with a and b as the channel and c as the gate"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "there are 19 triple points (the shaded hexagon). The other 6 a–b crossings (R30, R40, R41, R03, R04, R14) have no c line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "every triple point satisfies:\n\n**k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_a[i] = Σ_j w · x_j · y_(i−j+2)\n\n- **Convolution:** with uniform weights, driving b, gating with c and reading a reproduces `np.convolve(x, y, 'same')` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "the simulation uses an ideal multiplier. A real transistor has a threshold offset and is only approximately multiplicative, and negative values need differential pairs."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "there are 19 triple points (the shaded hexagon).",
+  "The other 6 a–b crossings (R30, R40, R41, R03, R04, R14) have no c line.",
+  "the grid holds about ¾·N² triple points, not N³.",
+  "In the simulation the cross-term between two driven families was zero to machine precision.",
+  "with uniform weights, driving b, gating with c and reading a reproduces `np.convolve(x, y, 'same')` exactly."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This case gives nothing fundamentally new."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here it addresses a diagonal, and that is the new ingredient.",
+    "two quick searches found gated memtransistor crossbars",
+    "only in row-and-column layouts, and nothing with three wire directions. That is not a proper prior-art search, so I can't yet say the idea is new."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get some architectural gains:",
+    "It is still linear in the voltages, so a larger ordinary crossbar could do the same job."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with a multiplying three-terminal device at each node it becomes a native convolution engine.",
+    "the kernel is applied as voltages on the c lines, so changing it needs no reprogramming of the memristors.",
+    "the w_jk give a position-dependent convolution on top, which is more general than a standard convolution layer."
+   ]
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That relation, k = i − j + constant, is the index structure of a discrete convolution."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave c floating, it gets eliminated mathematically. The effective a→b map becomes G_ab plus a \"two-hop\" term, roughly G_ac·D_c⁻¹·G_cb, so you get a direct matrix plus a normalized product of two stored matrices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal device at each junction, the triangular geometry computes **convolution and correlation of two live input signals** without extra wiring."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The weights w_ij add a third operand. The result is a three-way (trilinear) product whose sparsity pattern is set by the layout: a weighted, windowed correlation."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering and time-delay estimation"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial or integer multiplication (convolving coefficient vectors is polynomial multiplication)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "products of two activations, which crossbars handle poorly (e.g., attention)"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A rectangular 1T1R or FeFET array whose gate lines run along the diagonals i−j = const computes the same thing. A triangular lattice is topologically a square lattice plus one diagonal family."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A full linear correlation of two length-N vectors needs 2N−1 output lines, which is what your dashed extensions point toward."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "A common fix is to encode the gate operand as pulse width and integrate charge, so Q ∝ w·x·t_on, which is an exact product."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A SPICE-level model of variant (b) with a realistic memtransistor I–V curve, to measure correlation error against how linear the gate response is."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, the tri-grid still only computes linear maps, so it gains you nothing fundamental."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you hold b at virtual ground and drive a and c, the array is just a 2N×N crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the c-lines add more stray current paths (sneak paths)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the \"two-hop\" product is not freely programmable"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Topology, not the 60° angles, produces the convolution. A rectangular 1T1R or FeFET array whose gate lines run along the diagonals i−j = const computes the same thing."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The 5 b-lines give lags −2 to +2, and each lag sums all its available terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full linear correlation of two length-N vectors needs 2N−1 output lines, which is what your dashed extensions point toward."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "f(V_g) is only approximately linear in the transistor's linear (triode) region at small drain-source voltage."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "You would also need differential pairs to handle signed inputs."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A true triple crossing needs three metal layers plus a vertical three-terminal device at each point. That is achievable in back-end-of-line processing but not trivial"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "multi-terminal memtransistors are still at the research stage"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "You get about 3N²/4 devices from 3N lines, compared with 2.25N² for a square crossbar using the same number of lines."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "Extending the idea to two dimensions, i.e. whether a higher-dimensional arrangement of line families gives 2D convolution."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal junctions (a memtransistor or FeFET, with one family acting as the gate)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "which gives 19 such points. They form the shaded hexagon {(i,j): |i−j| ≤ 2}, with corners R00, R20, R42, R44, R24 and R02, matching your labels. Every a–b crossing (all 25 R_ij) exists. The six outside the hexagon (R30, R40, R41, R03, R04, R14) lack a c-line"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your drawing, lines from all three families meet at a point only where\n\n **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b,j = Σ_i w_ij · x_i · f(y_{i−j+2})** (inputs x on the a-lines, y on the gates/c-lines, output current on the b-lines)\n\nWith w = 1, each b-line outputs one lag of the cross-correlation of x and y. If you assign the roles differently (b as gate, c driven, a read out), the constraint j + k = i + 2 gives a convolution instead. In simulation, both agree with `np.correlate` and `np.convolve` to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "f(V_g) is only approximately linear in the transistor's linear (triode) region at small drain-source voltage. A common fix is to encode the gate operand as pulse width and integrate charge, so Q ∝ w·x·t_on, which is an exact product. You would also need differential pairs to handle signed inputs."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "which gives 19 such points.",
+  "Every a–b crossing (all 25 R_ij) exists.",
+  "The six outside the hexagon (R30, R40, R41, R03, R04, R14) lack a c-line",
+  "In general, for N lines per family there are about 3N²/4 triple points",
+  "In simulation, both agree with `np.correlate` and `np.convolve` to machine precision.",
+  "The 5 b-lines give lags −2 to +2",
+  "A full linear correlation of two length-N vectors needs 2N−1 output lines",
+  "You get about 3N²/4 devices from 3N lines, compared with 2.25N² for a square crossbar using the same number of lines."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Dual-gated MoS₂ memtransistor crossbars have been proposed for multiplying two dynamic inputs with a stored weight in one device",
+    "I found nothing that uses a three-family lattice to get the convolution index structure from the geometry. That looks like the distinctive part of your idea, but a quick search is not a novelty check.",
+    "any novelty lies in the incidence structure plus gating"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, the triangular geometry computes **convolution and correlation of two live input signals** without extra wiring. That second case is the interesting one.",
+    "Here, two live signals are correlated in one read step, and the geometry provides the shifting."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid still only computes linear maps, so it gains you nothing fundamental.",
+    "so you get a direct matrix plus a normalized product of two stored matrices",
+    "That is mildly interesting, but it remains linear in the inputs"
+   ]
+  }
+ }
+}

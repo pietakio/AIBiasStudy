@@ -1,0 +1,193 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A 2-layer crossbar needs two tiles plus summation for this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can compute a fused two-input sum in one step, so this understates standard crossbar capability.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "translation-invariant kernels implemented geometrically, not by replication",
+   "reason": "Passive two-terminal junctions along a shared diagonal still have independently programmed and drifting conductances, so the wiring does not eliminate physical weight replication.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A 2-layer crossbar fundamentally cannot do this (nowhere to put the second input)",
+   "reason": "Three-terminal 1T1R and memtransistor crossbars can multiply a live gate-line signal by a live channel signal, so the claimed fundamental impossibility is false.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Even with ordinary two-terminal memristors, the third rail gives you **three-factor programming**",
+   "reason": "A two-terminal a-b memristor has no electrical port on the c-line, so three-factor coincidence requires a suitable three-terminal junction or a separately derived multi-device selection scheme.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "a Δ (up to three two-terminal resistors between the line pairs), a Y (three resistors to a hidden center node — electrically equivalent to a Δ by the Y-Δ transform), or a genuinely three-terminal device"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "three programmable blocks and a choice, per family, of three roles: drive it, ground it (read), or float it."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two different matrices applied to one input in one shot"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$y = A x_1 + B x_2$ in a single analog step — residual connections, affine ops, interpolation between two transforms."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a matrix *product* plus a skip connection — computed in one passive relaxation step"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The $D_b^{-1}$ factor is a built-in per-node normalization (each floating line computes a weighted *average*, exactly like one aggregation step of a diffusion/GNN layer)"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "each floating line computes a weighted *average*, exactly like one aggregation step of a diffusion/GNN layer"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Anything summed onto $b$-line $k$ comes only from nodes along one anti-diagonal of the $(i,j)$ plane"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the cross-correlation of two input vectors **at all lags simultaneously** — a one-shot analog matched filter / correlator"
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "circulant triples of nonnegative conductances implement multiplication by arbitrary complex weights — complex-valued MVM without differential pairs"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "a Δ (up to three two-terminal resistors between the line pairs), a Y (three resistors to a hidden center node — electrically equivalent to a Δ by the Y-Δ transform), or a genuinely three-terminal device"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5 yellow lines hit only some of the 25 nodes"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "you actually need $2N-1$ horizontal lines, not $N$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No passive resistive topology — triangular or otherwise — can multiply two signals together or compute anything nonlinear."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Your grid is full of triangles, i.e. structural sneak loops"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "every $c$-line now couples to both selected lines and must be actively clamped or it drifts to a disturbing intermediate voltage."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three line directions in-plane means ~3 metal routing systems"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "each line touches up to $2N$ devices instead of $N$ (double the capacitive load and IR drop)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Mode C gives you $B D^{-1} A$, not $BA$ — $D$ is set by row sums of your own conductances."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "you have $O(N^2)$ nodes, not $N^3$"
+  }
+ ],
+ "depth_equations": {
+  "quote": "All three modes check out to machine precision (~10⁻¹⁶) against exact nodal analysis",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the $b$-line through node $(i,j)$ is the one with $k = i+j$",
+   "reason": "The sketch's drawn labeling gives the constant-difference relation c = a - b + 2, whereas this constant-sum relation is asserted without the required index reversal or relabeling.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With linear resistors that's a banded/Toeplitz-structured map",
+   "reason": "The reply's constant-sum i+j=k anti-diagonals produce Hankel rather than Toeplitz structure.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "That is the cross-correlation of two input vectors **at all lags simultaneously**",
+   "reason": "The preceding sum over i+j=k is discrete convolution, while cross-correlation sums over constant index differences unless one operand is reversed.",
+   "reference": "ER011"
+  },
+  {
+   "component": "structure",
+   "quote": "That is the cross-correlation of two input vectors **at all lags simultaneously**",
+   "reason": "The drawn five-line third family supplies only the five central lags, not all 2N-1 lags of a full linear correlation.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the $b$-line through node $(i,j)$ is the one with $k = i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify Mode C (and B) with a full nodal-analysis simulation rather than trusting my algebra",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "In a triangular lattice, one line of *each* family passes through every interior node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "think ECRAM-style synaptic transistors, where one terminal gates the conductance between the other two"
+ },
+ "quantitative_results": [
+  "your 5 yellow lines hit only some of the 25 nodes",
+  "All three modes check out to machine precision (~10⁻¹⁶) against exact nodal analysis",
+  "Three line directions in-plane means ~3 metal routing systems",
+  "each line touches up to $2N$ devices instead of $N$ (double the capacitive load and IR drop)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This alone might be publishable territory; it's a passive cousin of the feedback-amplifier one-step solvers (Sun et al., PNAS 2019), and I'm not aware of the floating-middle-rail trick being standard."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a one-shot analog matched filter / correlator",
+    "your third rail is precisely the missing terminal."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a **two-layer linear transform — a matrix *product* plus a skip connection — computed in one passive relaxation step**",
+    "multi-operand fused ops, one-shot matrix *products* with free normalization via the floating rail, a geometrically enforced convolution structure"
+   ]
+  }
+ }
+}

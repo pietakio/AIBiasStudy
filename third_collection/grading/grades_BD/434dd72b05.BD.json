@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "in a crossbar, one operand must be stored in the device conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal without reprogramming the stored conductance.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "I think you've found something real.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "When I mapped your labels, they follow a rule: **R_ij sits on c-line k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon gives the 5 middle lags of the correlation."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full rhombus, with your dashed lines added, matches the complete `np.correlate` result exactly."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the lines wrap around (a torus), you get circular correlation. On that torus, every pair of lines from different families crosses exactly once, which is a Latin-square structure."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input on the a-lines gives two different matrix–vector products at once, read on the b-lines and the c-lines."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "It has three-fold rotational symmetry, so any family of lines can be the input."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "It reads three projections of the same 2D pattern, like tomography from three angles."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**With all weights equal to 1, that's exactly the cross-correlation of x and y**, computed in one step."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "With arbitrary stored weights, adding up all the c-currents gives the full bilinear form xᵀWy."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "To multiply two *changing* signals (like the q·k products in attention, or a convolution where both signals vary)"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But it can't compute anything fundamentally new.",
+   "reason": "This blanket dismissal of the passive regime ignores its distinct floating-family Schur-complement operating mode, rather than merely stating the valid restriction to linear transfer maps.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your shaded hexagon has exactly **19 triple junctions**: rows of 3, 4, 5, 4, 3. The other 6 corners of the rhombus (R30, R40, R41, R03, R04, R14) only have two lines crossing."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals. Any passive, linear connection between three wires works the same as three resistors, one for each pair (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Even a \"star\" junction, where all three wires connect to a shared middle point, can be redrawn that way (the Y–Δ transform). So in this mode the tri-grid is three sparse crossbars sharing junctions."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A gate draws almost no current, so the gate family can't be an output. Which family is the gate is decided when the chip is built."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**The multiplication is approximate.** The device has to stay in its linear region, and threshold drift adds error terms."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold drift adds error terms."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers meeting at one device, which is harder than a crossbar's two layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The current on c-line k is **I_k = Σ w_ij · x_i · y_j**, summed over the junctions on line k (where i − j is fixed).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "using a triangular layout so that the index rule gives convolution directly is a different idea.",
+   "reason": "The stated constant-difference index rule directly produces cross-correlation; discrete convolution requires reversing one sequence's index order, which the reply does not note.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**R_ij sits on c-line k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**The symmetry breaks.** A gate draws almost no current, so the gate family can't be an output. Which family is the gate is decided when the chip is built.\n- **The multiplication is approximate.** The device has to stay in its linear region, and threshold drift adds error terms.\n- **Fabrication is harder.** You'd need three metal layers meeting at one device, which is harder than a crossbar's two layers.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon has exactly **19 triple junctions**: rows of 3, 4, 5, 4, 3. The other 6 corners of the rhombus (R30, R40, R41, R03, R04, R14) only have two lines crossing.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Use a device where the third wire gates the current: a memtransistor, or a FeFET (a transistor whose threshold can be programmed)."
+ },
+ "quantitative_results": [
+  "Your shaded hexagon has exactly **19 triple junctions**: rows of 3, 4, 5, 4, 3.",
+  "The other 6 corners of the rhombus (R30, R40, R41, R03, R04, R14) only have two lines crossing.",
+  "The hexagon gives the 5 middle lags of the correlation.",
+  "The full rhombus, with your dashed lines added, matches the complete `np.correlate` result exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "multi-terminal MoS₂ memtransistors (Sangwan et al., *Nature* 2018) and memtransistor crossbar arrays exist.",
+    "As far as I know, using a triangular layout so that the index rule gives convolution directly is a different idea."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, it's mostly a crossbar in disguise",
+    "But it can't compute anything fundamentally new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices, it computes something crossbars can't",
+    "Your tri-grid multiplies two live voltage signals, with a learned weight at each junction, all in place."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It still has some nice properties:",
+    "But it can't compute anything fundamentally new."
+   ]
+  }
+ }
+}

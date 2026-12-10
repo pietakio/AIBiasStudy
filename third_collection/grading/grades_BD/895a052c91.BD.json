@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In the second case your triangular geometry computes a weighted cross-correlation, which a two-layer crossbar cannot do in one step.",
+   "reason": "The unqualified comparison is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal; only passive two-terminal reads are so restricted.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-line through that point is c_k with k = i − j + 2. Each c-line therefore runs along a diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "driving a and reading b and c gives I_b = −G_abᵀV_a and I_c = −G_ca V_a."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "with b floating and c grounded, I_c = −(G_ca + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the diagonal matrix of total conductance on each b-line. One settling step gives a direct map plus a normalized matrix product, with no amplifiers in between."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The network behaves as a linear hidden layer with skip connections and built-in normalization."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the a–c conductance is gated by the b-line, as in a memtransistor in its linear regime. Then I(c_k) = Σ_{i−j=k−2} w_ij · a_i · b_j"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "three-factor learning rules with the c-line as the modulatory signal"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "the only gain is wiring density (three weight matrices on 15 wires)"
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "With unit weights, the centre line c_2 returns the inner product ⟨a, b⟩ and the other lines return the shifted lags."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting the c family by half a pitch turns every junction into an ordinary two-wire cross-point (a kagome lattice). That is the natural layout for Case 1; the coincident lattice you drew suits Case 2."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar layout gives 19 independent weights (about N²), not the 125 of a general third-order tensor. It is a structured bilinear operator, not arbitrary tensor contraction."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Constraint: inside the hexagon each of the three matrices is banded (|i − j| ≤ 2). Full matrices need the crossings outside it."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "five c-lines cover 5 of the 9 lags; all lags need 2N − 1 lines."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "wires carry 3, 4, 5, 4, 3 junctions, so the loading is non-uniform."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary linear two-terminal memristors it remains a linear resistive network."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is the same as a 5×10 two-layer crossbar, so the only gain is wiring density (three weight matrices on 15 wires)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Three wires meeting at one point is awkward for two-terminal devices, because the a–c cell has to pass through the b layer."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offsetting the c family by half a pitch turns every junction into an ordinary two-wire cross-point (a kagome lattice). That is the natural layout for Case 1; the coincident lattice you drew suits Case 2."
+  }
+ ],
+ "depth_equations": {
+  "quote": "with b floating and c grounded, I_c = −(G_ca + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the diagonal matrix of total conductance on each b-line.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "inside the hexagon each of the three matrices is banded (|i − j| ≤ 2)",
+   "reason": "Under k = i − j + 2, one secondary pairwise coupling has constant-sum Hankel support rather than constant-difference support, and the a–b matrix also has devices at the six corners outside the hexagon.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "Possible uses: correlators and matched filters, polynomial multiplication, bilinear scoring, and three-factor learning rules with the c-line as the modulatory signal.",
+   "reason": "The stated constant-difference sums compute cross-correlation; polynomial multiplication requires discrete convolution along constant index sums, or an explicit reversal of one input sequence.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with R_ij as the crossing of a_i and b_j, the c-line through that point is c_k with k = i − j + 2.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "That is weak evidence, not a novelty finding; it needs a proper literature search.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "15 wires give 19 three-wire junctions inside the hexagon. The six crossings you labelled outside it (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the a–c conductance is gated by the b-line, as in a memtransistor in its linear regime."
+ },
+ "quantitative_results": [
+  "15 wires give 19 three-wire junctions inside the hexagon.",
+  "The six crossings you labelled outside it (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "wires carry 3, 4, 5, 4, 3 junctions, so the loading is non-uniform.",
+  "five c-lines cover 5 of the 9 lags",
+  "A planar layout gives 19 independent weights (about N²), not the 125 of a general third-order tensor."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It becomes new in two cases: when one layer is left floating, or when the cell at each junction is a three-terminal device.",
+    "As far as I know, these use the gate for tuning and sneak-current suppression in a rectangular layout, not as a third computational axis.",
+    "That is weak evidence, not a novelty finding; it needs a proper literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It becomes new in two cases: when one layer is left floating, or when the cell at each junction is a three-terminal device.",
+    "one quick search found no memristor crossbar with three electrode families on such a lattice. That is weak evidence, not a novelty finding; it needs a proper literature search."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In the second case your triangular geometry computes a weighted cross-correlation, which a two-layer crossbar cannot do in one step.",
+    "It is a structured bilinear operator, not arbitrary tensor contraction."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the same as a 5×10 two-layer crossbar, so the only gain is wiring density (three weight matrices on 15 wires).",
+    "One settling step gives a direct map plus a normalized matrix product, with no amplifiers in between."
+   ]
+  }
+ }
+}

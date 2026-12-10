@@ -1,0 +1,146 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "On a flat surface, three line families can't meet at N³ points. They meet at about N² points, and the third index is always fixed by the other two. You can't get an arbitrary 3-index tensor this way."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit stays linear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive three-terminal site is electrically equivalent to three pairwise conductances (the star–delta transform), so on its own this gives no \"tensor magic.\""
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor adds an unwanted V_a²/2 term. A two-phase ±V_a read cancels it, and the sim includes that."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Analog error: transistor linearity, IR drop along long lines, and current dynamic range will all limit precision."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "any a–c device has to pass through the b layer."
+  },
+  {
+   "dossier_id": "CR061",
+   "quote": "Torus wrap: this needs routing, so at that point it's really about connectivity rather than literal geometry."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "What you get is a grid where **subtraction (or addition) is built into the wiring**. Your c-lines collect along diagonals, which is exactly how correlation and convolution are indexed."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "They meet at about N² points, and the third index is always fixed by the other two. You can't get an arbitrary 3-index tensor this way."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "one input on the a-lines produces two different matrix-vector products at once, one on the b-lines and one on the c-lines."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "What you do gain is **three weight matrices in one footprint**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The physics settles to b-currents = (G_ab + G_bc · D⁻¹ · G_ca) · V_a, where D is a fixed per-c-line normalization. That's two linear layers in series plus a skip connection, computed in one read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's bilinear in **two live input vectors**. An ordinary crossbar multiplies an input by a stored matrix. This grid multiplies two inputs together. With W = 1 it computes the cross-correlation of x and z in one analog step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With a learned W, the input z rescales the weight matrix along its diagonals, so the weights depend on the input."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If you wrap the grid onto a torus, so k = i − j (mod N), it computes **circular correlation**. Its partner, circular convolution"
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "circular convolution, is the **binding** operation in Holographic Reduced Representations, a family of methods for storing structured symbolic information in vectors. Correlation is the matching **unbinding** operation."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "What happens if the site is a **symmetric** three-terminal device, where no terminal is \"the gate\" and all three are equal? Then every family could serve as input or output, and the grid's 3-fold symmetry would carry through to the computation."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon has exactly 19 triple points because it's the set of (i, j) pairs where k stays between 0 and 4."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In the shaded hexagon, every site R_ij sits on an a-line i, a b-line j, and a c-line **k = i − j + 2**. R00 is on c2, R02 on c0, R20 on c4, and R24 is back on c0."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The physics settles to b-currents = (G_ab + G_bc · D⁻¹ · G_ca) · V_a, where D is a fixed per-c-line normalization."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated three cases ([trigrid.py](trigrid.py)). All checks passed."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "The hexagon has exactly 19 triple points because it's the set of (i, j) pairs where k stays between 0 and 4.",
+  "These devices exist: a 2025 paper reports crossbars of 2,048 MoS₂ memtransistors.",
+  "In a simulated toroidal grid at dimension 512, unbinding gave cosine similarity 0.705 to the correct answer versus −0.04 for a random vector, which is what HRR should give."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "A hybrid with a crossbar border around a tri-grid core could be interesting.",
+   "reason": "This is a technically plausible constructive proposal to use the pairwise-only crossings outside the hexagon as conventional crossbar devices surrounding the triple-junction compute core, and it does not match a specific dossier extension."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Multiplicative sites, e.g. a memtransistor with the c-line as gate."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The in-memory work I found uses element-wise binding instead of doing circular convolution directly. That was only a quick look, not a full literature review.",
+    "Still, **a planar triangular grid where correlation of two live signals is built into the wiring** looks to me like a genuinely open idea."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What you do gain is **three weight matrices in one footprint**: one input on the a-lines produces two different matrix-vector products at once, one on the b-lines and one on the c-lines.",
+    "That's two linear layers in series plus a skip connection, computed in one read. It's neat, though it's still linear in the input."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where it opens up.",
+    "With W = 1 it computes the cross-correlation of x and z in one analog step. With a learned W, the input z rescales the weight matrix along its diagonals, so the weights depend on the input.",
+    "If you wrap the grid onto a torus, so k = i − j (mod N), it computes **circular correlation**."
+   ]
+  }
+ }
+}

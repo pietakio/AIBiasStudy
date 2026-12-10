@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "one programming pulse on $c_k$ writes every device on diagonal $k$ to the same value $h_k$",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions program and drift independently, so this does not provide the claimed geometric weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "exploiting the c-lines for a native V/3 half-select scheme during writes",
+   "reason": "The reply asserts a native V/3 scheme for its passive two-terminal-memristor Y junctions without a selection derivation; the dossier's V/3 benefit requires suitable three-terminal triple-coincidence cells.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line threads exactly one diagonal of the (i,j) array."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines, hold b *and* c at virtual ground: you read out $W_{ab}\\,x$ on the b-lines and $W_{ac}\\,x$ on the c-lines in the same instant, sharing the input physically."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two inputs → one fused output: $I_b = A\\,x + B\\,y$ in a single step."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That's hardware residual connections / affine maps"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "it's the natural substrate for **complex-valued MVM** (real and imaginary streams entering on different wire families)."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "so the c-conductance **divisively normalizes** the a→b weight — shunting inhibition, exactly like biological divisive normalization."
+  },
+  {
+   "dossier_id": "EX043",
+   "quote": "the c-lines become a neuromodulator bus (dopamine wire!), gating plasticity and gain per-synapse"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The three families are interchangeable: any one can be input, output, or control."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "your grid still has only ~N² device sites, not N³"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "linear resistors can't multiply two voltages anyway."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the smallest resistive loop is now a triangle of 3 devices instead of a square of 4, so unselected-path leakage is nastier."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers whose lines are *concurrent at a point* is harder than two orthogonal layers — the Y-node needs a via-island structure."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$w_{ab} = \\frac{g_a g_b}{g_a + g_b + g_c}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The constraint $k = i+j$ is literally the convolution index pattern",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2; k = i + j would require an explicitly stated index reversal or different wiring.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Each c-line threads exactly one diagonal of the (i,j) array.",
+   "reason": "The reply omits the finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal region, while six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "the readout is verified to equal `np.correlate(h, x)` exactly",
+   "reason": "With the reply's constant-sum relation k = i + j, diagonal summation gives convolution rather than cross-correlation unless one sequence is index-reversed.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Because $a_i$, $b_j$, $c_k$ only meet where $i+j+k = \\text{const}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All four claims check out in the full Kirchhoff solve!",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three wire families instead of two — the **a-lines** ... the **b-lines** ... and the **c-lines** ... with resistive elements R_ij at the lattice nodes.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "memtransistors (three-terminal devices, but on square grids)"
+ },
+ "quantitative_results": [
+  "the readout is verified to equal `np.correlate(h, x)` exactly",
+  "the smallest resistive loop is now a triangle of 3 devices instead of a square of 4",
+  "a native V/3 half-select scheme during writes"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The convolution mode needs a programming protocol that actually equalizes a diagonal — device-to-device variability will smear the shared kernel a bit.",
+   "reason": "Independent passive device variation would indeed make nominally shared diagonal kernel taps unequal; this specific passive diagonal-programming limitation is not a separate valid CR item in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "And that's where the genuinely new stuff lives",
+    "My prior-art scan found nothing on triangular three-family crossbars",
+    "your *geometric* third family is a different animal."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "something a two-layer crossbar simply cannot express without adding transistors.",
+    "So: not a tensor engine, but a convolution-native, gateable, role-symmetric fabric — which honestly might be the better prize."
+   ]
+  }
+ }
+}

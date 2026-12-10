@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With uniform weights this is **exactly circular cross-correlation of the two input vectors**",
+   "reason": "Circular correlation requires modular wrap-around routing; the drawn finite, straight-wire array only provides truncated central lags.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A two-layer crossbar fundamentally cannot do this in one pass, because a crossbar is linear in its input: it multiplies a signal by a *stored* matrix.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "same silicon, three different mathematical objects, chosen by what you connect to ground",
+   "reason": "Regime 3 requires replacing the passive Y junctions with three-terminal multiplying devices, so all three regimes cannot be obtained on the same hardware merely by changing boundary conditions.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "this is a genuinely good question",
+   "reason": "This is general praise of the question rather than an assessment tied to a specific feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "This matters enormously, because **i + j + k = const is the index structure of convolution**."
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "**Regime 1 — ground the c-layer:** You get a clean matrix-vector multiply, $I_b = G_{ba}V_a$, exactly like a standard crossbar. The grounded c-lines act as current sinks that isolate the a→b paths."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That second term is a **matrix–matrix product** — a two-layer linear network, computed in one physical step, with no ADCs/DACs/buffers between the layers."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the product term is literally a **two-step random walk** through the hidden layer"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "In your tri-grid, the sneak path **is the computation**, and you can switch it on and off with a ground connection."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your triangular geometry natively computes convolution/correlation of two *live analog signals*"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "matched filtering, polynomial multiplication, attention-score-like bilinear products — in a single shot"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "The third gate line also inherits the 1T1R benefit for free — write selectivity (address a node by *two* coordinates, enable with the third)"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "Build this with threshold/oscillatory devices instead of static memristors and you may have an annealing machine for hard combinatorial optimization whose frustration comes from the wiring itself."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "All-passive regimes give only positive, substochastic effective matrices",
+   "reason": "Nonnegativity is general, but substochasticity is not: a clamped passive MVM can implement an arbitrary nonnegative conductance matrix whose row or column sums need not be at most one.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR024",
+   "quote": "All-passive regimes give only positive, substochastic effective matrices (current dividers can't amplify or negate) — you'd need differential pairs for signed weights, same as crossbars."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "All-passive regimes give only positive, substochastic effective matrices (current dividers can't amplify or negate)"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "In regime 2 you can't read $G_{ba}$ *contaminated-free* while floating — but that's fine, since grounding recovers it exactly."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "more floating layers → longer random walks → deeper passive linear networks",
+   "reason": "This constructively proposes additional floating layers to deepen the passive matrix-product/random-walk cascade, rather than merely reusing the drawn three-family array in sequential floating phases."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node device is three-terminal — the c-line voltage modulates the a–b conductance, like a memtransistor"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "At every node, exactly one line from each family is concurrent"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "This matters enormously, because **i + j + k = const is the index structure of convolution**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "My simulation: the product term was ~40% the magnitude of the direct term with random conductances, and the formula matched the full circuit solve to 5×10⁻¹⁷."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Everything below is verified against a full circuit solve (Kirchhoff, no approximations)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "At every node, exactly one line from each family is concurrent",
+   "reason": "The drawn 5×5×5 array has 19 triple junctions and six a–b corner crossings without a c-wire, so not every pairwise crossing is a three-family node."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "i + j + k = \\text{const}",
+   "reason": "The sketch's labels imply c = a − b + 2; the reply asserts a constant-sum relation without deriving the required index reversal."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "the concurrency constraint $k = i+j$",
+   "reason": "This is not consistent with the previously stated i + j + k = const relation as written, nor with the sketch's constant-difference labelling."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Your triangular geometry natively computes convolution/correlation of two *live analog signals* — matched filtering, polynomial multiplication",
+   "reason": "The reply conflates correlation with convolution and polynomial multiplication without noting the required reversal of one sequence's indices."
+  }
+ ],
+ "quantitative_results": [
+  "agreement to machine precision (~10⁻¹⁶)",
+  "the product term was ~40% the magnitude of the direct term with random conductances",
+  "the formula matched the full circuit solve to 5×10⁻¹⁷",
+  "verified against FFT to 3×10⁻¹⁶"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Mostly, yes.",
+    "The triangular concurrency constraint, the floating-layer passive matrix product, and the mode-switching-by-boundary-condition framing: I found no prior art on any of those."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The closest relative to Regime 3 is recent work on dual-gated memtransistor crossbars for transformer attention, which extracts bilinear products on single devices — but still in rectangular crossbar topology.",
+    "The triangular concurrency constraint, the floating-layer passive matrix product, and the mode-switching-by-boundary-condition framing: I found no prior art on any of those."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That second term is a **matrix–matrix product** — a two-layer linear network, computed in one physical step, with no ADCs/DACs/buffers between the layers.",
+    "In a conventional crossbar system, computing $B(Ax)$ requires two arrays with active electronics between them."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your triangular geometry natively computes convolution/correlation of two *live analog signals* — matched filtering, polynomial multiplication, attention-score-like bilinear products — in a single shot.",
+    "That's the genuinely new computational class your third layer opens up: going from matrix (2-tensor) operations to **3-tensor contractions**."
+   ]
+  }
+ }
+}

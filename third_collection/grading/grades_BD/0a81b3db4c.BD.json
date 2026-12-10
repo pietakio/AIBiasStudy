@@ -1,0 +1,198 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If each junction is a three-terminal device where one line's voltage scales the current between the other two, the triangular geometry does do something distinctive: it multiplies two runtime input vectors together (a convolution or correlation), which a standard crossbar can't do.",
+   "reason": "The comparison is unqualified and false for conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your labels fit one rule: lines a_i, b_j and c_k meet at a single point only when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat tri-grid can never store a full n×n×n tensor; it stores one 2-D slice, T_ijk = w_ij·δ(k, i−j+2)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With all 9 c-lines and the c-lines used as outputs, you get the full length-(2n−1) correlation, which is equivalent to convolution or polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get I_b = G_abᵀV_a and I_c = G_acᵀV_a. That's two matrix-vector products at once"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The modest real advantage is that you can store three matrices and pick which two to read (a→bc, b→ca, c→ab)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a product of two stored matrices computed in one settling step, but it's still a fixed linear map with positive entries."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, this is exactly the **cross-correlation of the two input vectors V_a and V_c**, for lags −2 to +2."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**both operands are applied as voltages at run time**, and the stored w_ij add position-dependent weighting."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat tri-grid can never store a full n×n×n tensor; it stores one 2-D slice, T_ijk = w_ij·δ(k, i−j+2)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The a- and b-lines cross at all 25 points, but no c-line reaches the six corners (R30, R40, R41, R03, R04, R14)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Reaching all 25 takes 2n−1 = 9 c-lines"
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "15 lines hold 57 conductances, about the same as a 7×8 crossbar (56)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "if the junctions are ordinary two-terminal memristors, the third layer doesn't add a new kind of computation. It's still linear algebra, just with a different layout."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's two matrix-vector products at once, which a 5×10 crossbar already does."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The whole array therefore reduces to three ordinary crossbars that share their wires: a–b, b–c and c–a."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "but it's still a fixed linear map with positive entries."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "It's the same mechanism behind the sneak-path problem in standard crossbars."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A vertical stack (a/memristor/b/memristor/c) gives a–b and b–c junctions at *every* crossing, not just the triple points."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b[j] = Σ_i w_ij · V_a[i] · V_c[i−j+2]\n\nWith uniform weights, this is exactly the **cross-correlation of the two input vectors V_a and V_c**, for lags −2 to +2. The simulation matches `np.correlate`.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each is limited to a diagonal band (|i−j| ≤ 2).",
+   "reason": "The a–b bank has devices at all 25 crossings, and one secondary pair follows a constant-sum Hankel band rather than all three pairs having constant-difference Toeplitz bands.",
+   "reference": "ER001"
+  },
+  {
+   "component": "structure",
+   "quote": "In general, n lines per family give (3n²+1)/4 junctions.",
+   "reason": "This formula requires odd n and a centered offset, restrictions that are not stated.",
+   "reference": "ER023"
+  },
+  {
+   "component": "structure",
+   "quote": "15 lines hold 57 conductances, about the same as a 7×8 crossbar (56).",
+   "reason": "The 57-device count covers only the triple-point delta devices and omits the six corner a–b devices; the drawn pairwise total is 63 when those corners are included.",
+   "reference": "ER027"
+  },
+  {
+   "component": "equations",
+   "quote": "the triangular lattice's built-in rule k = i − j + const is the same index pattern as convolution.",
+   "reason": "Constant index differences give cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence or summing over constant index sums.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "the a→b map becomes G_ab + G_ac D_c⁻¹ G_cb",
+   "reason": "The direct term and factor ordering are inconsistent with the reply's earlier G_abᵀ convention and with the virtual-ground floating-family Schur-complement transfer.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines a_i, b_j and c_k meet at a single point only when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I searched all ways of splitting the 15 lines into driven and sensed: the maximum is 38 of 57, below the 56 a 7×8 crossbar uses at once.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives **19 triple junctions** arranged in a hexagon. ... The a- and b-lines cross at all 25 points, but no c-line reaches the six corners (R30, R40, R41, R03, R04, R14).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose one line acts as a gate at each junction, for example a memtransistor with the gate on c."
+ },
+ "quantitative_results": [
+  "That gives **19 triple junctions** arranged in a hexagon.",
+  "The a- and b-lines cross at all 25 points",
+  "no c-line reaches the six corners (R30, R40, R41, R03, R04, R14)",
+  "Reaching all 25 takes 2n−1 = 9 c-lines",
+  "The simulation confirms this to machine precision.",
+  "15 lines hold 57 conductances",
+  "about the same as a 7×8 crossbar (56)",
+  "the maximum is 38 of 57, below the 56 a 7×8 crossbar uses at once",
+  "for lags −2 to +2",
+  "The simulation matches `np.correlate`."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Self-learning resistor networks (Dillavou et al., 2022) suggest another use for a passive tri-grid: as a lattice that trains itself rather than one that computes matrix products.",
+   "reason": "This is a speculative self-training extension with no learning mechanism or mapping to the drawn continuous-wire array, so its applicability cannot be verified from the reply."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "In any single read, only conductances between a driven line and a sensed line contribute. I searched all ways of splitting the 15 lines into driven and sensed: the maximum is 38 of 57, below the 56 a 7×8 crossbar uses at once.",
+   "reason": "This identifies a distinct per-read utilization limitation: stored conductances within the driven or sensed partition do not contribute, so total storage overstates simultaneously usable weights."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each junction is a three-terminal device where one line's voltage scales the current between the other two, the triangular geometry does do something distinctive",
+    "A quick search turned up no direct precedent for a 60° three-family memristive lattice, but it was not a thorough search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's still linear algebra, just with a different layout.",
+    "The whole array therefore reduces to three ordinary crossbars that share their wires: a–b, b–c and c–a."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**both operands are applied as voltages at run time**, and the stored w_ij add position-dependent weighting.",
+    "The analysis supports §3 as the more promising direction."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The modest real advantage is that you can store three matrices and pick which two to read (a→bc, b→ca, c→ab).",
+    "That's a product of two stored matrices computed in one settling step, but it's still a fixed linear map with positive entries."
+   ]
+  }
+ }
+}

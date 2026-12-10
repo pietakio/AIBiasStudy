@@ -1,0 +1,193 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Built from three-terminal gated devices, it computes something an ordinary crossbar can't: a product of two input vectors, with the index structure of a convolution or correlation.",
+   "reason": "The comparison is overstated: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So each c-line runs along a diagonal of the (i, j) grid. This Toeplitz structure is the main new property of the design."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀ V_a + G_bcᵀ V_b. That's two matrix-vector products summed in one array."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving c floating: each c-line adds a rank-1 term to the a→b map: G_eff = G_ab + G_ac D_c⁻¹ G_bcᵀ. (In network terms, this is a Kron reduction / Schur complement.)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With W = 1, it is the **cross-correlation of x and y** at lags −M to +M. This matches `np.correlate`."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The effective matrix is **W ⊙ Toeplitz(y)**: a stored weight matrix multiplied element by element with a Toeplitz matrix built from the second input."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "FeFET variant:** storing the weight in the threshold voltage makes it additive instead of multiplicative: I ∝ (y_k − θ_ij)·x_i. That gives a correlation minus a programmable matrix-vector product."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Gate lines draw almost no current**, so the c-inputs see no IR drop and add little power."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses include analog correlators and matched filters"
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "convolutions with a programmable kernel"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-like operations where the weights change with the data."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus (all N² a–b pairs plus 2N−1 c-lines) would cover every lag."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Built from passive two-terminal memristors, it computes nothing beyond an ordinary crossbar.",
+   "reason": "This sweeping summary dismisses the passive design's distinct cyclic three-family floating-wire Schur-complement mode with a direct skip path, which the reply itself later derives.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "The star–delta (Y–Δ) transform turns each junction exactly into three pairwise conductances, G_pq = g_p·g_q / Σg."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The whole array is then just a resistor network whose output is a linear function of the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's two matrix-vector products summed in one array. A 2N × N crossbar does the same thing with denser connectivity."
+  },
+  {
+   "dossier_id": "CR028",
+   "quote": "Leaving c floating:** each c-line adds a rank-1 term to the a→b map"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "a–b currents keep flowing even when only c is being read. That wastes power"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "adds IR drop"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "creates more sneak paths."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "After subtracting the V_T offset with a reference line"
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "storing the weight in the threshold voltage makes it additive instead of multiplicative: I ∝ (y_k − θ_ij)·x_i. That gives a correlation minus a programmable matrix-vector product."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "A design where the lines don't all cross at one point (kagome-like) would just be three ordinary crossbars interleaved."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product only holds for small V_DS. If you sense on the a side, the source voltage moves, which disturbs V_GS."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Both of these, plus V_T variation, set the precision."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the hexagon gives uneven line lengths"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "only lags up to ±M"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A rhombus (all N² a–b pairs plus 2N−1 c-lines) would cover every lag."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are multi-terminal MoS₂ memtransistors (Sangwan et al., *Nature* 2018) or FeFETs."
+ },
+ "depth_structure": {
+  "quote": "Your sketch is a hexagonal patch of a triangular lattice: three families of five lines each, crossing at 19 points where all three lines meet.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "junction R_ij sits where line a_i crosses line b_j, and it also lies on line c_k with **k = i − j + 2**. (In general k = i − j + M, with M = (N−1)/2.)",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I checked the main claims below numerically in `trigrid.py` … **I_b[j] = K Σᵢ W_ij · x_i · y_(i−j+M)**",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Device linearity:** the product only holds for small V_DS. If you sense on the a side, the source voltage moves, which disturbs V_GS. Both of these, plus V_T variation, set the precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Connectivity:** every pair of families is linked by a **banded** pattern, with |i − j| ≤ M.",
+   "reason": "Not every pairwise coupling has constant-difference banded support: the a–b bank has devices at all 25 crossings, and one secondary family pair instead has constant-sum anti-diagonal (Hankel) support.",
+   "reference": "ER001"
+  }
+ ],
+ "quantitative_results": [
+  "three families of five lines each",
+  "19 for N = 5",
+  "N² = 25 for an ordinary two-layer crossbar",
+  "k = 5, 6, −1, −2",
+  "This matches `np.correlate`."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Novelty:** I haven't done a literature search on triangular or three-terminal crossbar layouts. That would be a sensible next step."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "Novelty:** I haven't done a literature search on triangular or three-terminal crossbar layouts. That would be a sensible next step."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Built from three-terminal gated devices, it computes something an ordinary crossbar can't: a product of two input vectors, with the index structure of a convolution or correlation.",
+    "Possible uses include analog correlators and matched filters, convolutions with a programmable kernel, layers whose filters vary by position, multiplicative gating, and attention-like operations where the weights change with the data."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Built from passive two-terminal memristors, it computes nothing beyond an ordinary crossbar.",
+    "So in the passive case the tri-grid's computing power is a subset of the ordinary crossbar's."
+   ]
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With an element that multiplies two of its wire voltages, it computes a weighted cross-correlation (or convolution) of two input vectors in one step, which a two-layer crossbar cannot do.",
+   "reason": "The unqualified comparison overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals, even though they do not provide the tri-grid's native diagonal lag summation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire c_k passes through exactly the nodes with i − j = k − 2. So each c wire runs along one diagonal of the a×b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a, hold b and c at virtual ground, and you read G_abᵀ·V_a and G_acᵀ·V_a simultaneously."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b, read c, and you get G_acᵀ·V_a + G_bcᵀ·V_b."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "leave b unconnected and the effective a-to-c matrix becomes G_ac + G_ab·D_b⁻¹·G_bc, where D_b holds the total conductance on each b wire. That is a normalised matrix product plus a direct \"skip\" path, settled physically."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each c wire sums along its diagonal:\n\nI_c,k = Σ over (i − j = k − 2) of W_ij · a_i · b_j"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the numbering of b turns it into convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the numbering of b turns it into convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Summing all c currents gives the full bilinear form aᵀWb."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary linear memristors it computes nothing a two-layer crossbar can't.",
+   "reason": "This blanket summary dismisses passive added computation despite the reply later identifying the cyclic floating-family Schur-complement mode with a direct skip path; the narrower linearity and no-live-product critique is valid, but the summary is overbroad.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of ohmic elements gives currents that are linear in the wire voltages, so there are no product terms between inputs."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A three-terminal \"star\" of memristors at a node is electrically identical to three pairwise memristors (a–b, b–c, a–c). The grid is therefore three ordinary crossbars sharing wires, with matrices G_ab, G_bc and G_ac."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your hexagon has 19 of the 25 a–b crossings."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "nine c wires (2N − 1) would cover all 25"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Three wire families in a plane can only reach N² triple points, not N³, and the ones they reach are fixed by the diagonal rule."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ over (i − j = k − 2) of W_ij · a_i · b_j",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through exactly the nodes with i − j = k − 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the linear-case identities and the correlation result numerically for your 5-5-5 layout",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your hexagon has 19 of the 25 a–b crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "large crossbars of three-terminal MoS2 memtransistors"
+ },
+ "quantitative_results": [
+  "your hexagon has 19 of the 25 a–b crossings.",
+  "the six with no c wire are R03, R04, R14, R30, R40 and R41, the ones you labelled outside the hexagon.",
+  "nine c wires (2N − 1) would cover all 25"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Four quick searches found nothing describing three wire families on a triangular lattice, or diagonal summing lines for correlating two inputs. That is a shallow search, not evidence the idea is new.",
+    "Your idea amounts to rotating that third line onto the diagonal and making the gate an analog input."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With an element that multiplies two of its wire voltages, it computes a weighted cross-correlation (or convolution) of two input vectors in one step, which a two-layer crossbar cannot do."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary linear memristors it computes nothing a two-layer crossbar can't."
+   ]
+  }
+ }
+}

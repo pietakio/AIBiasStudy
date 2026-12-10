@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**The geometry does the bookkeeping.** Ordinary 1T1R arrays already have three line families (word, bit and source lines), but the third one runs parallel to one of the others, so its index is just k = i or k = j. Tilting it to 60° is what produces k = i ± j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Correlating two live signals (matched filtering, radar/sonar, attention-style scores, polynomial multiplication) normally means reprogramming conductances, which is slow and wears the devices out. Here both signals are just voltages, and the result appears in one analog step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Stored weights still work.** Programmed W_ij gives a learnable mask on that correlation, a bit like a convolution layer whose kernel is itself an input."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon's cut-off corners act exactly like zero-padding, so it computes numpy's `'same'`-mode correlation."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the c lines in reverse, it becomes convolution, which is the same as multiplying two polynomials."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full parallelogram (all 9 c lines) would give complete correlation."
+  },
+  {
+   "dossier_id": "BE034",
+   "quote": "with diode-like nonlinear junctions instead of linear ones, a node can take the min of its a and b inputs and the c line the max over its nodes. That would compute max-min correlation, which is the operation behind grayscale morphological dilation, on the same lattice."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors the tri-grid gives you nothing new.",
+   "reason": "This blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode and its direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "It actually stores fewer independent weights than a standard crossbar would",
+   "reason": "For the star/delta model being discussed, the drawn device has 57 triple-point devices, or 63 including corners, versus 56 for an optimal 7-by-8 crossbar on the same 15 wires, so an unqualified claim of fewer weights is false.",
+   "reference": "ER056-dismissal"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A plain memristor can't connect to three lines at once. At a triple point you'd need, for example, three memristors joined at a shared node (a star)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of resistors is electrically identical to three pairwise resistors (the Y–Δ transform). So the network is just three bipartite crossbars (a–b, b–c, a–c) overlapping in one plane."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law and Kirchhoff's laws are linear in voltage, so the output is always a linear function of the inputs. In my simulation, superposition holds to 1e-16, meaning there is no x·y term at all."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "it adds sneak paths, since current also leaks from a to c"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A fully general 3-way tensor wouldn't fit either: it needs N³ entries, and a flat grid only has N² junctions."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Gates draw almost no current, so you can't read out on the c lines. The 3-way symmetry of the drawing doesn't carry over to the electronics."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The current also has a −V_ds²/2 term. Driving +x and −x and subtracting cancels it exactly."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each output only sees lags up to ±2 (the hexagon's width)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full parallelogram (all 9 c lines) would give complete correlation."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers plus vertical gate access at every node, which is harder than a two-layer crossbar."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, x_i\\, y_{i-j+2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The corner points outside the hexagon (R03, R04, R30, R40, R41) are the a–b crossings that no green line reaches.",
+   "reason": "The enumeration omits R14; there are six c-less corner crossings, namely R03, R04, R14, R30, R40, and R41.",
+   "reference": "ER021"
+  },
+  {
+   "component": "equations",
+   "quote": "In the low-voltage (triode) regime the current is roughly K·(V_gate − V_T)·V_ds, which is a product of two voltages.",
+   "reason": "This device law contains a threshold-dependent linear V_ds term as well as the quadratic term, so the subsequent single-read W_ij*x_i*y_k equation and exact-correlation claim omit an unwanted ordinary MVM/bias contribution that ±x subtraction alone does not remove.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through it is **k = i − j + 2**: c0 passes through R02, R13 and R24, and c2 runs along the diagonal R00 … R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Readout is lopsided.** Gates draw almost no current, so you can't read out on the c lines. The 3-way symmetry of the drawing doesn't carry over to the electronics.\n- **Triode distortion.** The current also has a −V_ds²/2 term. Driving +x and −x and subtracting cancels it exactly. Without that, my simulation shows an error of about 3e-3.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is exactly the set |i − j| ≤ 2, which gives 19 triple junctions.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each junction (a memtransistor, FeFET, or ECRAM cell): channel between a_i and b_j, gate on c_k."
+ },
+ "quantitative_results": [
+  "which gives 19 triple junctions",
+  "In my simulation, superposition holds to 1e-16, meaning there is no x·y term at all.",
+  "My simulation matches `np.correlate(x, y, 'same')` to about 1e-18.",
+  "Without that, my simulation shows an error of about 3e-3.",
+  "Each output only sees lags up to ±2 (the hexagon's width).",
+  "The full parallelogram (all 9 c lines) would give complete correlation."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "or a 2D version (a stack of tri-grids) for image convolution with a runtime kernel",
+   "reason": "Stacking one-dimensional tri-grid slices is a plausible constructive route to two-dimensional image convolution with a runtime kernel, and this specific extension is not listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Those use a rectangular layout. I found no 60°/triangular-lattice version",
+    "Tilting it to 60° is what produces k = i ± j. That is the new part of your idea.",
+    "Two quick searches don't prove novelty, but nothing obviously claims it."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors the tri-grid gives you nothing new.",
+    "A star of resistors is electrically identical to three pairwise resistors (the Y–Δ transform)."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal cells, the 60° geometry builds in a specific, useful operation.",
+    "Here is what that gives you that a normal crossbar doesn't:",
+    "Correlating two live signals (matched filtering, radar/sonar, attention-style scores, polynomial multiplication)",
+    "Programmed W_ij gives a learnable mask on that correlation, a bit like a convolution layer whose kernel is itself an input."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors the tri-grid gives you nothing new.",
+    "So with passive memristors the tri-grid still only does matrix–vector multiplication."
+   ]
+  }
+ }
+}

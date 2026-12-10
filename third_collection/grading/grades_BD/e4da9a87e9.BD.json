@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only multiply a stored weight by a live input.",
+   "reason": "This stored-weight-only claim is too broad because conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live drain signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green line through vertex R_ij is **c_k with k = i − j + 2**: R02 is on c0, R00 on c2, R20 on c4."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The 60° angle doesn't matter. Only the connections do: your tri-grid is the same as a square crossbar with a third layer of lines running diagonally. That's useful, because it's much easier to fabricate."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "One read gives the correlation of two live signals."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "That's a correlation layer's forward pass plus both backpropagation gradients, from one physical array."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "the full three-way rotation needs a device with three equivalent terminals. As far as I know, that's an open device question."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That's a three-factor learning rule (pre-synaptic × post-synaptic × modulator). The unusual part is that the third factor is specific to each lag instead of being one global signal."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If the vertex is passive and linear** (three memristors meeting at a node, or three pairwise ones), nothing new happens.",
+   "reason": "The blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection even though it remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The device count is still about n², not n³.** Any two lines already fix a vertex, so the third index is determined (k = i − j + 2). This is a 3-index tensor that lives on a flat plane, not a full cube."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The 19 shaded triple points are exactly the vertices where |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines have different lengths**, so their wire resistance and capacitance differ."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I checked this numerically: the c-line current with both a and b driven equals the sum of the currents with each driven alone. There's no a × b term."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star-delta transform turns any such vertex into three pairwise conductances, so the array is just three ordinary crossbars stacked on each other."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angle doesn't matter. Only the connections do: your tri-grid is the same as a square crossbar with a third layer of lines running diagonally."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "More connections mean more sneak currents.** You'd need a selector at each vertex, and a transistor would serve as one."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The transistor isn't symmetric.** A gate line can't easily act as an output, so the full three-way rotation needs a device with three equivalent terminals."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The whole array computes T(a,b,c) = Σ W_ij a_i b_j c_k over the vertices. If you drive two families and read the third, you get the derivative of T with respect to the family you read.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "read b → the gradient for the other input (a convolution)",
+   "reason": "Under k = i − j + 2, reading b gives Σ_i W_ij a_i c_(i−j+2), a constant-difference correlation, whereas reading a gives the constant-index-sum convolutional adjoint, so the convolution label conflates the two without an index reversal.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through vertex R_ij is **c_k with k = i − j + 2**: R02 is on c0, R00 on c2, R20 on c4.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "They matched exactly in the ideal model, and with about 4% error in a rough transistor model.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "The 19 shaded triple points are exactly the vertices where |i − j| ≤ 2.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Example: a transistor whose gate is on line a, operated in its linear (triode) region, with a memristor setting its weight."
+ },
+ "quantitative_results": [
+  "The 19 shaded triple points are exactly the vertices where |i − j| ≤ 2.",
+  "The six two-line crossings outside the hexagon (R03, R04, R14, R30, R40, R41) are where your dashed lines are.",
+  "Your c-lines carry 3, 4, 5, 4, 3 devices.",
+  "That matches the lengths of the diagonals of a 5×5 matrix at offsets −2 to +2, which are the **lags of a cross-correlation**.",
+  "I checked this numerically: the c-line current with both a and b driven equals the sum of the currents with each driven alone.",
+  "With every weight equal to 1, the c-line currents equal `np.correlate(a, b)` at lags −2 to +2.",
+  "They matched exactly in the ideal model",
+  "with about 4% error in a rough transistor model",
+  "I checked all three against numerical gradients and they agreed."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Arrays with three line families already exist: standard 1T1R arrays (one transistor plus one memristor per cell) have a word line, a bit line, and a source line.",
+    "Multi-terminal memtransistors and heterosynaptic devices exist too.",
+    "I didn't find anyone using the third, skewed family as a **computational output** carrying two live inputs."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One read gives the correlation of two live signals.",
+    "That's a correlation layer's forward pass plus both backpropagation gradients, from one physical array.",
+    "That's a three-factor learning rule (pre-synaptic × post-synaptic × modulator)."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the vertex is passive and linear** (three memristors meeting at a node, or three pairwise ones), nothing new happens.",
+    "the array is just three ordinary crossbars stacked on each other."
+   ]
+  }
+ }
+}

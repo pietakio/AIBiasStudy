@@ -1,0 +1,194 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "You can program a whole CNN kernel's matrix in $N$ writes instead of $N^2$.",
+   "reason": "In the passive plain-crossbar regime, a shared diagonal wire applies a common pulse but does not program every junction to the same conductance; the cells still require independent programming and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "your sketch is doing something sneakily deep",
+   "reason": "This is general praise of the sketch's merit before any specific technical feature has been identified.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "a tri-grid is a crossbar whose third wire family runs along the diagonals of the matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your planar version is the \"light cone slice\" of that tensor, and convolution is what lives on it."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Full analog convolution of two live signals in one step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel can change every clock cycle at zero wear."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "a **programmably-weighted convolution** (like a locally-connected CNN layer)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Your geometry natively computes relative-position attention scores."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "sneak paths are actually *better* than naive three-wire resistive meshes because gates draw no DC current."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your third wire is exactly the missing modulatory terminal — the hardware analog of neuromodulated (dopamine-gated) plasticity."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "literally a standard 1T1R cell with its word-line rerouted diagonally — that last one means this is buildable with today's foundry processes"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "that's **correlation / matched filtering / sliding dot-products**"
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "Drive $a$ and $c$, read $b$: convolution ($j = i+k$). Drive $b$ and $c$, read $a$: the constraint becomes $i = j-k$"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "1. **Linear star/delta of resistors**"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "that requires going 3D, stacking your grids"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three line families: triple points are constrained to the slice $i + k = j$ of index space"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full third-order tensor contraction $T_{ijk}$ would need all $N^3$ triples — that requires going 3D, stacking your grids."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Output needs $2N-1$ lines for full convolution length"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with purely linear resistors at triple points, superposition *forbids* input-input products — you'd only get additive mixing."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "a two-terminal resistor can't connect three wires, so at each triple point you must choose"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The magic requires the third wire to be a **gate** (ECRAM, synaptic transistor, floating-gate, or literally a standard 1T1R cell with its word-line rerouted diagonally"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate response must be linear-ish in $V_c$ (triode-region transistors genuinely are, roughly)."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The $G_0$ baseline term needs the standard **differential-pair** trick"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "18% residual — that's the honest face of analog computing (wire IR-drop couples the big common-mode currents into the signal)."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "as my KCL sim showed, also cancels most of the wire-drop error for free.",
+   "reason": "Differential readout suppression of common-mode wire-IR-drop error is a specific mitigation reported from the reply's simulation and is not explicitly listed as a dossier benefit."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**A three-terminal gated device** (ECRAM, synaptic transistor, floating-gate cell, or just a 1T1R cell with its word-line *re-routed diagonally*) — where the $c$-wire is a **gate** that modulates the $a$→$b$ conductance"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "If $a$-line $i$ and $c$-line $k$ cross at a point, the $b$-line through that same point is forced: $j = i + k$."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the $b$-line through that same point is forced: $j = i + k$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_j = \\sum_{i+k=j}(G_0 + \\beta h_k)\\,x_i = G_0(\\text{known baseline}) + \\beta\\,(x * h)_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Verified: machine-precision exact in the ideal case, and ~1% accurate in a full Kirchhoff solve with realistic wire resistance (error scales linearly with wire R: 18% → 5% → 1% as wires improve — so it's an engineering knob, not a wall)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the $b$-line through that same point is forced: $j = i + k$",
+   "reason": "The drawn labelling implies c = a - b + 2, a constant-difference relation native to cross-correlation, rather than the reply's offset-free constant-sum relation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Three line families: triple points are constrained to the slice $i + k = j$ of index space",
+   "reason": "The reply omits the sketch's finite boundary geometry: 19 triple junctions in a hexagonal active region and six a-b corner crossings without a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "From what I found, nobody has published this specific thing",
+   "reason": "This categorical prior-art claim is unsupported and overlooks verified orthogonal-crossbar and diagonal-gate-line disclosures relevant to the active design."
+  }
+ ],
+ "quantitative_results": [
+  "Verified: machine-precision exact in the ideal case, and ~1% accurate in a full Kirchhoff solve with realistic wire resistance (error scales linearly with wire R: 18% → 5% → 1% as wires improve — so it's an engineering knob, not a wall).",
+  "You can program a whole CNN kernel's matrix in $N$ writes instead of $N^2$."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three-terminal synaptic devices exist, crossbar convolution exists, but the *diagonal third wire layer* as a compute structure appears genuinely underexplored.",
+    "From what I found, nobody has published this specific thing"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I searched and found nothing on this specific geometry — three wire families in a triangular grid.",
+    "From what I found, nobody has published this specific thing"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Full analog convolution of two live signals in one step.",
+    "The kernel can change every clock cycle at zero wear.",
+    "Your third wire is exactly the missing modulatory terminal"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Useful for tied-weight double matrix ops, but no convolution.",
+    "you'd only get additive mixing"
+   ]
+  }
+ }
+}

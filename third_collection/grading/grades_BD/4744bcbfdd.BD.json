@@ -1,0 +1,199 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with the Toeplitz replication done by geometry rather than by software.",
+   "reason": "In the passive model, G_ij = h_j still requires separately programmed and independently drifting conductances; the wiring provides diagonal summation, not physical weight sharing or elimination of replicated kernel storage.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "one programming pulse updates the whole diagonal at once, and the copies *can't* drift apart because they share the control line.",
+   "reason": "A shared gate or control voltage does not force separate junction devices to have identical conductances or prevent their independent device-to-device drift.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Put presynaptic pulses x on the a-lines, error pulses δ on the b-lines, and the charge accumulated along the shared c-line j is the *exact weight-shared gradient*, summed by Kirchhoff.",
+   "reason": "The reply has just assigned the c-lines as shared device gates, but then also uses them as current/charge-summing readout lines; an insulated gate cannot simultaneously provide that channel-current readout.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "a triangular resistive lattice is also the most *isotropic* discretization of the 2D Laplacian — so as an analog PDE/diffusion fabric, your geometry beats the square grid on fidelity.",
+   "reason": "This local PDE-mesh capability and its isotropy advantage require cutting the continuous buses into segmented node-to-node resistors; it is not a property of the drawn continuous-wire crossbar.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Set G_ij = h_j (kernel tap stored along each c-line) and that *is* the convolution (x ∗ h)_k"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your planar tri-grid is the diagonal slice of it — and the slice i+j=k is precisely the index structure of **convolution**."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "other projections of the 3D crossbar give *other* index equations (i+j−k=0, 2i+j=k → dilated convolutions...)."
+  },
+  {
+   "dossier_id": "BE009",
+   "quote": "Reading only every other row is a **strided convolution** — downsampling built into the wiring."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive two families, read the third: I_c = A·Va + B·Vb in one shot."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "whichever family isn't being driven or read must be actively clamped (cheap — same virtual-ground trick crossbars already use)."
+  },
+  {
+   "dossier_id": "BE034",
+   "quote": "The tri-grid then computes b_k = min_{i+j=k}(x_i + w_j): the **(min,+) convolution**"
+  },
+  {
+   "dossier_id": "BE055",
+   "quote": "With Toeplitz structure baked in, injecting currents on the b-lines and reading settled voltages solves a Toeplitz system — i.e., **inverse filtering/deconvolution in a single relaxation**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A standard crossbar does rank-1 outer-product updates; yours does **three-factor updates** (pre × post × modulator)"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "c-line j is the shared gate for every copy of that tap: one programming pulse updates the whole diagonal at once"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A full 3D crossbar with n³ devices would compute general bilinear tensor contractions; your planar tri-grid is the diagonal slice of it"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the linear-resistor version computes *structured* linear maps rather than fully general ones — you trade generality for structure."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "**c-lines floating:** errors of order 0.3 on signals of order 1 — that's the sneak-path tax of adding a third family"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "more sneak paths than a 2-layer crossbar (manageable with clamping, but it costs drivers)"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "triple-point layout is harder to fabricate than orthogonal crossbars"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_k} = \\sum_{i+j=k} G_{ij}\\,x_i$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The resistors R_ij sit where a-line *i* crosses c-line *j*.",
+   "reason": "The drawn R_ij elements are at a-b crossings, not a-c crossings, so the reply misreads the basic junction arrangement.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "Your triangular grid is *maximally degenerate* — every crossing is a triple point",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The b-line passing through node (i, j) is the one with index k = i + j.",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not a sum-indexed b-line, so the stated affine relation is wrong.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "a 2D triangular grid is exactly the **shadow of a 3D cubic crossbar projected along its (1,1,1) diagonal**",
+   "reason": "The body-diagonal projection framing does not match the drawn mixed-sign affine relation without axis reversals and overlooks the concurrency limitations of a physical 3D wire crossbar.",
+   "reference": "ER016"
+  },
+  {
+   "component": "structure",
+   "quote": "5 a-lines × 5 c-lines make 25 crossings on **9** horizontal rows, so catching every node needs 9 b-lines — your 5 pass through alternating rows.",
+   "reason": "This substitutes a 25-crossing, 2N-1-line geometry for the drawn five-lines-per-family device with 19 triple junctions and six c-less corners.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "but each matrix is *banded*",
+   "reason": "The drawn a-b matrix has devices at all 25 crossings; only the secondary couplings are banded, and one has anti-diagonal rather than constant-difference support.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b_k} = \\sum_{i+j=k} G_{ij}\\,x_i$$",
+   "reason": "The readout equation is built on the incorrect sum-indexed incidence relation rather than the sketch's c = a - b + 2 relation, so its subsequent verification does not analyze the drawn device.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The b-line passing through node (i, j) is the one with index k = i + j.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "more sneak paths than a 2-layer crossbar (manageable with clamping, but it costs drivers); triple-point layout is harder to fabricate than orthogonal crossbars",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your triangular grid is *maximally degenerate* — every crossing is a triple point",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the crosspoint device is three-terminal (ECRAM-style, where a gate electrode modulates the a→b conductance)"
+ },
+ "quantitative_results": [
+  "the b-line currents reproduce `np.convolve(x, h)` to machine precision (error ~10⁻¹⁷).",
+  "errors of order 0.3 on signals of order 1",
+  "5 a-lines × 5 c-lines make 25 crossings on **9** horizontal rows, so catching every node needs 9 b-lines — your 5 pass through alternating rows.",
+  "You accidentally drew a conv layer with stride 2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the part I find genuinely new.",
+    "Hardware weight sharing + three-factor learning — the c-line as shared gate/broadcast line, with Kirchhoff summing the weight-shared gradient along each diagonal. I haven't seen this proposed anywhere"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where I think the genuinely new territory is, ranked by my excitement:",
+    "One-shot (min,+) convolution with rectifying devices — analog dynamic programming.",
+    "One-shot Toeplitz solving / deconvolution in the feedback configuration."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar does rank-1 outer-product updates; yours does **three-factor updates** (pre × post × modulator)",
+    "Your third wire is a built-in broadcast channel for the third factor.",
+    "one programming pulse updates the whole diagonal at once"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**1. Convolution as a native geometric primitive.**",
+    "Drive two families, read the third: I_c = A·Va + B·Vb in one shot.",
+    "**inverse filtering/deconvolution in a single relaxation**",
+    "the linear-resistor version computes *structured* linear maps rather than fully general ones — you trade generality for structure."
+   ]
+  }
+ }
+}

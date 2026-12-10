@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That means **the c-lines are the diagonals of the a–b matrix**. Each c-line connects every junction with the same i − j, which is a \"lag\" or offset."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Using the full a–b parallelogram from your dashed extensions (R30, R40, R41) instead of the hexagon. That gives 2N − 1 c-lines, so every lag gets covered."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Fan-out.** You can drive one family and read the other two at the same time."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving a with x and b with y and reading c gives **no x·y term**, only the sum of two separate matrix-vector products."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three read directions with 3-fold symmetry.** A normal crossbar gives you W and Wᵀ, which is handy for on-chip training. This gives you three pairwise relationships from one physical array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, the b-currents are exactly the cross-correlation of x with u."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "That's a convolution engine where the kernel is just a set of voltages, so you can change it instantly without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The array computes (W ∘ Toeplitz(u))·x, meaning the stored matrix multiplied element by element with a pattern set by u along each diagonal."
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "One neat connection: \"relative position\" tricks in transformer attention (like ALiBi or T5's bias) are also Toeplitz patterns along diagonals. Your c-lines are basically a hardware version of that."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "A memristor has only two ends, so a triple point needs either a small \"island\" with one memristor to each line, or three memristors (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A SPICE-style simulation with realistic memtransistor curves and wire resistance, to see how accurate the correlation stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So you don't get 5×5×5 = 125 independent junctions."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each pair of line families only meets inside the hexagon, so each pairwise matrix is **banded** (|i − j| ≤ 2), not a full 5×5."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Using the full a–b parallelogram from your dashed extensions (R30, R40, R41) instead of the hexagon. That gives 2N − 1 c-lines, so every lag gets covered."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So a passive tri-grid can't do a 3-tensor contraction or multiply two inputs. Ohm's law won't allow it."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has only two ends, so a triple point needs either a small \"island\" with one memristor to each line, or three memristors (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform says those two are equivalent from the outside."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "**More sneak paths.** Every line has to be held at a defined voltage. A floating c-line quietly connects a and b."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The transistor's threshold voltage adds an offset term (subtract it with a reference column)."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values need differential pairs of devices."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance becomes a bigger issue with three dense wiring layers."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabricating three crossing metal layers at 60° is harder than two at 90°."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabricating three crossing metal layers at 60° is harder than two at 90°."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_i W_{ij}\\, u_{\\,i-j+2}\\, x_i$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each pair of line families only meets inside the hexagon, so each pairwise matrix is **banded** (|i − j| ≤ 2), not a full 5×5.",
+   "reason": "The a–b bank has devices at all 25 crossings, and the two secondary banks are not both constant-difference Toeplitz bands: under c = a − b + 2, one has constant-sum Hankel support.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform weights, the b-currents are exactly the cross-correlation of x with u. That's a convolution engine where the kernel is just a set of voltages, so you can change it instantly without reprogramming any memristors.",
+   "reason": "Constant-difference diagonals produce cross-correlation; calling it convolution without noting sequence reversal or constant-sum indexing conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Either way, the whole array is a passive resistive network, so it obeys superposition.",
+   "reason": "Passivity alone does not imply superposition; treating two-terminal memristors as linear requires an explicit small-signal or ohmic read idealization.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading off your sketch (c₀ runs through R02, R13, R24), the node where aᵢ meets bⱼ always sits on line **c₍ᵢ₋ⱼ₊₂₎**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The transistor's threshold voltage adds an offset term (subtract it with a reference column).\n- Negative values need differential pairs of devices.\n- Wire resistance becomes a bigger issue with three dense wiring layers.\n- Fabricating three crossing metal layers at 60° is harder than two at 90°.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has **19 triple points**, which the code confirms.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now say each triple point is a **three-terminal device**, such as a memtransistor: a and b are the channel ends, and c is the gate."
+ },
+ "quantitative_results": [
+  "So you don't get 5×5×5 = 125 independent junctions.",
+  "Your hexagon has **19 triple points**, which the code confirms."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "There is closely related work.",
+    "But their gate lines run along rows and columns. In my quick search I didn't find any design that runs the gate line **diagonally** in a three-family triangular layout. That's encouraging, but two searches aren't a proper prior-art review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary memristors, a third layer turns out to be less new than it looks."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The real opportunity: make the third line a gate",
+    "The array computes (W ∘ Toeplitz(u))·x, meaning the stored matrix multiplied element by element with a pattern set by u along each diagonal.",
+    "That's a convolution engine where the kernel is just a set of voltages, so you can change it instantly without reprogramming any memristors.",
+    "Your c-lines are basically a hardware version of that."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It does have some real perks:",
+    "A normal crossbar gives you W and Wᵀ, which is handy for on-chip training. This gives you three pairwise relationships from one physical array.",
+    "**Fan-out.** You can drive one family and read the other two at the same time.",
+    "**More sneak paths.** Every line has to be held at a defined voltage."
+   ]
+  }
+ }
+}

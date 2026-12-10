@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "something a crossbar needs $O(N)$ sequential passes for, because one of its \"inputs\" is frozen into the weights",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads freeze one operand, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the three families are role-interchangeable ($C_3$ symmetry — which input, which gate, which output is purely a biasing choice)",
+   "reason": "For the ECRAM/memtransistor implementation proposed in the reply, the insulated gate is electrically asymmetric, draws negligible DC current, and cannot be interchanged with the current-carrying input and output roles purely through biasing.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "\"Output index = sum of input indices\" is exactly the index structure of convolution"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "cranking the yellow conductance up *steals* current and attenuates the a→c coupling"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "virtual-ground discipline on all non-driven families fixes it, same as crossbars"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node is a genuinely three-terminal device whose c-current goes like $w_{ij} V_{a_i} V_{b_j}$"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "One-shot analog applications: correlators (GPS, radio astronomy), matched filtering"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial/large-integer multiplication"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "the $q \\cdot k$ products at the core of attention"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the three families are role-interchangeable ($C_3$ symmetry — which input, which gate, which output is purely a biasing choice)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "addressing a cell for programming can require *triple* coincidence ($a_i$ AND $b_j$ AND their meeting point), which should suppress half-select disturb compared to two-line schemes"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "your drawing has 5 green lines, but full coverage of a 5×5 rhombus needs $2N-1 = 9$"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "The full version wants three orthogonal families of *plane* electrodes in a 3D stack, with a device at each lattice point"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two straight lines meet only once, so you can't have every triple $(i,j,m)$ meet — the plane gives you bilinear maps with $O(N^2)$ parameters structured as generalized convolutions, *not* a full $N^3$-parameter order-3 tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The full version wants three orthogonal families of *plane* electrodes in a 3D stack, with a device at each lattice point"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "When I let the yellow lines float instead of grounding them, outputs shifted by up to **36%** — nodes sharing a b-line couple through it."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "your drawing has 5 green lines, but full coverage of a 5×5 rhombus needs $2N-1 = 9$"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_m = \\sum_{i+j=m} w_{ij}\\, x_i\\, y_j$$ With $w \\equiv 1$, this is **exact one-shot polynomial multiplication**: my simulation matches `np.convolve` to machine precision",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "in your tri-grid, every node sits on **three** wires",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the green line through node $(i,j)$ is forced to be $m = i + j$",
+   "reason": "The sketch's labeling gives the constant-difference affine relation c = a - b + 2; a constant-sum relation applies only after reversing an index convention and is not the relation drawn here.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "The resulting matrix is **banded with Toeplitz support**",
+   "reason": "Under the reply's own m = i + j relation, the relevant constant-sum support is anti-diagonal/Hankel rather than Toeplitz, so the stated support structure is inconsistent with its equations.",
+   "reference": "ER001"
+  },
+  {
+   "component": "rigor",
+   "quote": "Your rhombic shape is actually *right* for full convolution — the output is naturally length $2N-1$, exactly like `np.convolve`.",
+   "reason": "The drawn device has only five c-lines and therefore supplies only the five central lags; a full length-nine output for N = 5 requires nine c-lines, so the reported full-convolution verification does not describe the drawn device.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "because the wires are straight lines in a plane, the green line through node $(i,j)$ is forced to be $m = i + j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "When I let the yellow lines float instead of grounding them, outputs shifted by up to **36%** … your drawing has 5 green lines, but full coverage of a 5×5 rhombus needs $2N-1 = 9$ … I'd want to do a deeper, more adversarial search before calling it novel",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three wire families (pink `Va` diagonals, yellow `Vb` horizontals, green `Vc` diagonals) meeting at shared nodes with a resistor at each",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**ECRAM** and **MoS₂ memtransistors** are three-terminal memristive devices — channel between two terminals, conductance set/modulated by a gate."
+ },
+ "quantitative_results": [
+  "my simulation matches `np.convolve` to machine precision (panel d)",
+  "outputs shifted by up to **36%**",
+  "your drawing has 5 green lines, but full coverage of a 5×5 rhombus needs $2N-1 = 9$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Routing the third family **diagonally**, so each gate line cuts a fresh cross-section of the array, is the move I couldn't find in the literature.",
+    "I'd want to do a deeper, more adversarial search before calling it novel, but the first pass is encouraging."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your tri-grid computes a *programmable bilinear* contraction of **two live input vectors at once**",
+    "**the crossbar stores a matrix; the tri-grid stores a bilinear operator and lets both arguments be live signals.**"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the wiring itself enforces convolution structure, which a square crossbar can only get by wastefully replicating the kernel along diagonals",
+    "The third wire family gives every weight a built-in volume knob that's addressable along an independent direction.",
+    "That's multiplicative gating — the hardware primitive behind LSTM gates, GLU, FiLM, attention masking — living *inside* the array rather than in peripheral circuitry."
+   ]
+  }
+ }
+}

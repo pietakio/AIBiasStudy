@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "It's the first passive one-step matrix–matrix engine (in this mode).",
+   "reason": "This is an unsupported priority claim: floating-wire elimination and Kron reduction are established circuit techniques, and the reply provides no prior-art basis for claiming the first passive implementation.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "becomes genuinely *trilinear*: outer products, Hadamard gating, attention-like $QK^T V$ ops, tensor contraction — things people currently emulate with multiple crossbar passes.",
+   "reason": "The gated equation is at most bilinear in its two live inputs under linear gating, and the planar array only contracts its O(N^2) diagonal-supported junctions into summed outputs; it does not thereby deliver general tensor contraction or a full one-pass QK^T V computation.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "In a standard 2-layer crossbar there's no natural third wire direction to route gates without breaking the array pitch",
+   "reason": "This overstates the advantage over conventional arrays: 1T1R, ECRAM, and memtransistor crossbars already route word, bit, and source/gate wire families without requiring a 60-degree lattice.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "since the triangle currents are products of pre/post signals",
+   "reason": "Currents in passive linear memristive branches depend on conductances and terminal-voltage differences, not on products of pre- and post-synaptic signals; multiplicative Hebbian updates require an appropriate gated device and write protocol.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "You get **two different MVMs of the same input simultaneously**: $I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's a fused sum of two matrix products in one step — no extra summing amps."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "full affine map $Wx + b$ in one shot"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective a→b coupling becomes a **Schur complement**"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "If you make the shunts dominate"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One physical array, rotated electrically, gives you six different fused operations ($A + BC$ in all orderings)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the element at each crossing is a memtransistor or 1T1R cell whose a–b conductance is modulated by the voltage on the c-line passing through that same crossing"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Pure two-terminal resistors can never give you a true three-way product $T_{ijk}x_i y_j$"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y–Δ transformations guarantee any purely resistive network collapses to an effective pairwise conductance matrix"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "in modes where you *don't* want the third layer participating, you must actively clamp it (virtual ground), or those triangle paths contaminate your MVM."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If the element at each crossing is a memtransistor or 1T1R cell whose a–b conductance is modulated by the voltage on the c-line passing through that same crossing"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "the usual crossbar IR-drop analysis needs redoing for triangular routing"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Let me verify all three modes with a real Kirchhoff solve rather than trust my algebra",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "your 60° triangular lattice gives every crossing a third wire *geometrically for free*.",
+   "reason": "In the drawn 5-by-5-by-5 device only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 have no c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "G_{ij}(V_{c_k})",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "the matrix fused-multiply-add approximation converges like $1/g_0^2$, so with shunts ~100× the memristor conductances you're already at 0.05% error",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "three families of lines (a, b, c) at 60°, with memristors R_ij at the crossings",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the element at each crossing is a memtransistor or 1T1R cell whose a–b conductance is modulated by the voltage on the c-line passing through that same crossing"
+ },
+ "quantitative_results": [
+  "All three modes check out to machine precision",
+  "the matrix fused-multiply-add approximation converges like $1/g_0^2$",
+  "with shunts ~100× the memristor conductances you're already at 0.05% error"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the hexagonal geometry might actually *shorten* worst-case wire paths vs. Manhattan routing.",
+   "reason": "This is explicitly speculative and layout-dependent; no routing derivation is supplied, and the dossier instead notes that diagonal wires can be longer and unequal."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "cascading/iterating this is the hardware skeleton of LU decomposition → analog linear solvers and matrix inversion.",
+   "reason": "This proposes cascaded or iterated Schur-complement stages as an LU/linear-solver architecture, distinct from the dossier's two-floating-family inverse mode and op-amp feedback solver, and is framed appropriately as a speculative extension."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your geometry is **exactly the routing you'd want for gated crossings**",
+    "the **geometric slot for a third terminal**"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It's the first passive one-step matrix–matrix engine (in this mode).",
+    "the novelty isn't richer *static* linear algebra (linearity caps that), it's the **floating-layer elimination trick**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "outer products, Hadamard gating, attention-like $QK^T V$ ops, tensor contraction — things people currently emulate with multiple crossbar passes."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A bipartite crossbar fundamentally can't do that; it needs two sequential array passes with ADC/DAC in between.",
+    "That's a fused sum of two matrix products in one step — no extra summing amps."
+   ]
+  }
+ }
+}

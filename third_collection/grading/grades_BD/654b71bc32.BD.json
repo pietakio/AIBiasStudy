@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "every node where all three wires meet obeys **k = i − j + 2** (a-line i, b-line j, c-line k), so the c-lines run along the diagonals of the matrix that a and b index."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The tri-grid is a 2D slice of a 3-index tensor, not the whole tensor."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Bilinear: I_b[j] = Σ G_ij · V_c[i−j+2] · V_a[i]. This is convolution and correlation done natively."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the effective matrix is G_ij · c[i−j+2], so 5 gate voltages set all 19 entries as a banded Toeplitz matrix. The kernel is set by voltages, and translation symmetry is built into the wiring."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "With all a-lines at 1 V, the centre c-line reads the trace of G in one step, and the other c-lines read the off-diagonal sums."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Wired differently, the same idea would give convolution over other groups (cyclic, rotations), which is what equivariant neural networks need."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear: you cannot multiply two signals."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "The b and c contacts need isolating at each node (a second device or a selector), or the wires short together."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "For pairwise two-terminal devices the 60° angle changes nothing topologically. It is equivalent to stacked crossbars sharing a layer, which already exist."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A general bilinear map from two 5-vectors to one has 125 coefficients; this has 19. It is a structured tensor, not a universal one."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon truncates the edges, so you get the \"same\"-size convolution and the outer lines carry fewer nodes."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values, gate linearity and wire resistance all still need solving."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Signed values, gate linearity and wire resistance all still need solving."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Signed values, gate linearity and wire resistance all still need solving."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "If G stores an outer product p qᵀ, the c-lines read the correlation of p and q.",
+   "reason": "For G_ij = p_i q_j, the diagonal sums are indeed cross-correlation lags; this passive stored-operand correlation use is more specific than the dossier's trace and off-diagonal-sum item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A transistor in its linear region gives roughly this product, so memtransistors, FeFETs or electrochemical transistors are the candidate devices."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple points: 19 nodes have all three wires, which is the shaded hexagon. Each line carries 3, 4, 5, 4, 3 nodes."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "every node where all three wires meet obeys **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Bilinear: I_b[j] = Σ G_ij · V_c[i−j+2] · V_a[i]."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I rebuilt your 5+5+5 layout numerically with your labels (script is `trigrid.py` in the workspace)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER087",
+   "component": "rigor",
+   "quote": "Three wire families where any two wires from different families meet exactly once is, mathematically, a Latin square",
+   "reason": "Pairwise crossings alone do not establish a Latin square, and the drawn array is only a partial Latin square because six a–b crossings lack a c-line."
+  },
+  {
+   "reference": "ER088",
+   "component": "rigor",
+   "quote": "Your straight-line version is the table for integer addition, hence convolution.",
+   "reason": "The finite truncated index set is not closed under integer addition or subtraction, so the drawn array is a partial group-like structure rather than the full integer-addition table."
+  }
+ ],
+ "quantitative_results": [
+  "19 nodes have all three wires",
+  "Each line carries 3, 4, 5, 4, 3 nodes.",
+  "Convolution: drive b, gate with c, read a, and you get exactly `np.convolve(b, c, 'same')`.",
+  "Correlation: drive a, gate with c, read b, and you get `np.correlate(a, c, 'same')`.",
+  "5 gate voltages set all 19 entries as a banded Toeplitz matrix",
+  "A general bilinear map from two 5-vectors to one has 125 coefficients; this has 19."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-body case. This is where I think the new thing is.",
+    "As far as I know, their gate lines follow rows or columns rather than diagonals."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "For pairwise two-terminal devices the 60° angle changes nothing topologically. It is equivalent to stacked crossbars sharing a layer, which already exist."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is convolution and correlation done natively.",
+    "The kernel is set by voltages, and translation symmetry is built into the wiring."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With all a-lines at 1 V, the centre c-line reads the trace of G in one step, and the other c-lines read the off-diagonal sums.",
+    "For pairwise two-terminal devices the 60° angle changes nothing topologically."
+   ]
+  }
+ }
+}

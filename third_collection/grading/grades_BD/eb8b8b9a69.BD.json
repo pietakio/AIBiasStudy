@@ -1,0 +1,173 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It's still a flat, two-index object. It can't store a general three-index array of N×N×N numbers; that would need a stacked 3D design."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "It's still a flat, two-index object. It can't store a general three-index array of N×N×N numbers; that would need a stacked 3D design."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your nodes R30, R40, R03 and R04 sit outside the hexagon, and the dashed lines on the right suggest you'd noticed this. Those nodes have no c-line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "You'd need 2N−1 c-lines to cover the whole 5×5 grid."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With passive memristors, it's still linear"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's useful, but it isn't a new kind of computation."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any three-terminal resistor junction is equivalent to three plain pairwise resistors (the Y-Δ transform)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In my toy model, the transistor's non-ideal behaviour added about 5% error."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Simulate the effects that limit real arrays: voltage drop along the wires, device-to-device variation, and the transistor's non-ideal behaviour."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Simulate the effects that limit real arrays: voltage drop along the wires, device-to-device variation, and the transistor's non-ideal behaviour."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "You'd get two crossbars sharing the b-layer, with no direct a–c path."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along one diagonal of the a–b grid. That's exactly the indexing behind correlation and convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive the a-lines and read both the b-lines and the c-lines, one input gives two matrix-vector products at once"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Both x and y are live signals. Neither has to be programmed into the memristors first."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That gives an update proportional to $x_i\\, y_j\\, z_{i-j+2}$, a relative of three-factor learning rules in neuroscience."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses include matched filtering, estimating the time delay between two sensor signals, and other cases where both inputs change on the fly."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "One c-line reaches every node on a diagonal, so you could program them all together. That's a natural way to enforce shared weights (a Toeplitz matrix, as in convolution)."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the order of the b-lines and you get convolution, which is the same as multiplying polynomials."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reverse the order of the b-lines and you get convolution, which is the same as multiplying polynomials."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your drawing, all three wires meet only inside the shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Your labels follow a simple rule: node $R_{ij}$ sits on c-line $k = i - j + 2$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$z_k = \\sum_{i-j=k-2} G_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "If you just stack three wire layers with a memristor between each pair, the middle b-wire is itself a conductor. You'd get two crossbars sharing the b-layer, with no direct a–c path."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "Your nodes R30, R40, R03 and R04 sit outside the hexagon",
+   "reason": "The enumeration omits R14 and R41, two of the six a–b corner crossings that lack a c-line."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Both matrices are banded (see `trigrid.png`).",
+   "reason": "The a–b matrix has devices at all 25 crossings, including the six corners; only the a–c matrix in this dual-readout mode is banded."
+  }
+ ],
+ "quantitative_results": [
+  "Your grid has 19 nodes, not 125",
+  "fewer than the 25 of a 5×5 crossbar",
+  "an ordinary symmetric resistor network between the 15 wires",
+  "The simulation matches `np.correlate` at lags −2 to 2.",
+  "the transistor's non-ideal behaviour added about 5% error"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "if every junction is a passive memristor, the tri-grid can't compute anything a normal crossbar can't",
+   "reason": "This summary dismissal ignores the passive floating-family Schur-complement mode, which provides a two-layer normalized linear map with a direct skip connection in one settling time."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar always needs one operand stored as conductances.",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal active device, like a transistor plus a memristor"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful, but it isn't a new kind of computation.",
+    "passive (a nice layout, but nothing beyond standard linear algebra)"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The part that's genuinely new",
+    "I think the active version is where the novelty is."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "There is one modest practical gain.",
+    "That's useful, but it isn't a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It becomes genuinely interesting if the junction is a three-terminal active device, like a transistor plus a memristor.",
+    "Possible uses include matched filtering, estimating the time delay between two sensor signals, and other cases where both inputs change on the fly."
+   ]
+  }
+ }
+}

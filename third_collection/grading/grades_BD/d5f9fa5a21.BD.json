@@ -1,0 +1,143 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Mathematically this is just a block MVM — equivalent to one bigger crossbar, so nothing new *computationally*."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "no negative effective weights without differential-pair tricks, same as crossbars"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Then $I_b = G_{ba}V_a + G_{bc}V_c$, etc."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "three MVMs sharing one footprint"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "Mathematically this is just a block MVM — equivalent to one bigger crossbar, so nothing new *computationally*.",
+   "reason": "The blanket dismissal of the pairwise passive version overlooks its floating-family Schur-complement mode with a direct skip path."
+  },
+  {
+   "reference": "CR033",
+   "quote": "bump one interior segment by 10% and *every entry* of the 15×15 response matrix shifts",
+   "reason": "This global interior-segment sensitivity and subsequent impedance-tomography framing conflate a segmented resistor mesh with the drawn continuous-wire array."
+  },
+  {
+   "reference": "CR045",
+   "quote": "segments sit in series along a line with no direct access to interior nodes — you can't select one device the easy way",
+   "reason": "The drawn device has continuous, peripherally accessible wire buses and pairwise junction devices, not inaccessible interior mesh segments."
+  },
+  {
+   "reference": "CR023",
+   "quote": "conductances are positive, so realizable response maps are M-matrices",
+   "reason": "In clamped crossbar operation the drawn device's a–b coupling block is an arbitrary nonnegative matrix, not restricted to a symmetric graph-Laplacian/M-matrix response cone."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "One-shot solvers for Laplace/Poisson-type systems",
+   "reason": "Passive one-shot PDE solving through interior node relaxation requires a segmented local resistor mesh, whereas the drawn wires are continuous equipotential rails."
+  },
+  {
+   "reference": "BE064",
+   "quote": "Graph quantities in constant time: effective resistances, random-walk hitting statistics, harmonic interpolation, diffusion kernels",
+   "reason": "These interior-mesh graph quantities are not capabilities established for the drawn continuous-wire crossbar device."
+  },
+  {
+   "reference": "BE068",
+   "quote": "That's the equilibrium-propagation condition: a tri-grid could in principle *train itself* by local physics, which crossbars can't do as naturally.",
+   "reason": "The claimed locally measurable mesh-learning advantage is based on the misread segmented-mesh device rather than the drawn continuous-rail array."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "you can run a forward pass (a→b) and a transpose/backward pass (b→c or c→a) simultaneously",
+   "reason": "Neither b→c nor c→a is the transpose of the a→b map, and simultaneous port operations share and couple through the same wires and conductances."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Version A — three insulated layers, pairwise coupled."
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "In your picture the resistors sit *on the wire segments between crossings*, and the three families meet at common nodes."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "5 a-lines, 5 b-lines, 5 c-diagonals"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "N = L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "bump one interior segment by 10% and *every entry* of the 15×15 response matrix shifts"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "In your picture the resistors sit *on the wire segments between crossings*, and the three families meet at common nodes.",
+   "reason": "This misreads the drawn continuous-wire, three-family junction array as a segmented shared-node resistor mesh and omits its 19 triple junctions and hexagonal active region."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "I built your exact 15-terminal tri-grid (5 a-lines, 5 b-lines, 5 c-diagonals, 69 memristive segments)",
+   "reason": "The simulated 69-segment shared-node mesh is not the drawn device, so its numerical checks do not verify the reply's claims about the actual tri-grid."
+  }
+ ],
+ "quantitative_results": [
+  "at RC speed (~ns), passively",
+  "I built your exact 15-terminal tri-grid (5 a-lines, 5 b-lines, 5 c-diagonals, 69 memristive segments)",
+  "symmetric to 1e-16, zero row sums, all off-diagonals ≤ 0 (an M-matrix)",
+  "the effective resistance (2.27 in my run)",
+  "bump one interior segment by 10% and *every entry* of the 15×15 response matrix shifts",
+  "the perturbation $\\Delta N$ is **exactly rank-1** (singular values: 1.1e-3, then machine zero)",
+  "a curved 69-dimensional manifold inside the 105-dimensional space of response matrices",
+  "your 69 unknowns < 105 measurable dof, so it passes the counting test"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Prior art exists for the fixed-weight version.",
+    "What's *not* classic is making every segment programmable",
+    "Version A (insulated layers) is incremental, but Version B — the one you actually drew — is a real idea"
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's the genuinely new capability.",
+    "One-shot solvers for Laplace/Poisson-type systems",
+    "Graph quantities in constant time: effective resistances, random-walk hitting statistics, harmonic interpolation, diffusion kernels",
+    "a tri-grid could in principle *train itself* by local physics"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

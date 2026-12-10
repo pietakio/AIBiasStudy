@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar always needs one operand programmed as conductances.",
+   "reason": "This absolute comparison is false: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-index is k = i − j + n, with N = 2n + 1 wires per family."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "you get three independent matrix-vector products sharing 3N wires. This is a density gain, not a new computation."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct path plus a normalised two-matrix product, in effect a passive skip connection."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "That matters for Ising or Hopfield-type hardware, where frustration requires odd cycles, though signed couplings would still need differential pairs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the output is the cross-correlation of two voltage vectors, with neither operand stored."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "a convolution kernel is supplied on N wires instead of being replicated across N² programmed devices, so translation invariance is enforced by layout, not by programming accuracy."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "a stored N² matrix is modulated along its diagonals in real time by an N-vector. This is a multiplicative, input-dependent weighting of the kind used in bilinear and attention-style models."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting one family by half a pitch (a kagome arrangement) separates all crossings into pairwise ones and suits Case A."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the tri-grid does not give you a general three-index (N×N×N) tensor processor, because a planar layout only has on the order of N² sites."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is still a single linear map, so it adds no expressive power without a nonlinearity at the floating nodes."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "All wires driven: you get three independent matrix-vector products sharing 3N wires. This is a density gain, not a new computation."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "though signed couplings would still need differential pairs."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the shortest parasitic path drops from three devices to two (a→c→b)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "the layout is symmetric under permuting the three families, but a real gated device is not, since the gate differs from source and drain."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a coincident triple point the middle wire physically blocks a direct device between the top and bottom layers."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offsetting one family by half a pitch (a kagome arrangement) separates all crossings into pairwise ones and suits Case A. Coincident points suit Case B."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° wiring is non-Manhattan, which is feasible for research-scale lithography but awkward in standard process flows."
+  }
+ ],
+ "depth_equations": {
+  "quote": "the effective a→b matrix becomes G_eff = A + C·D_c⁻¹·Bᵀ ... I_b,j = Σ_i w_ij · V_a,i · V_c,(i−j+n), that is, I_b = (W ∘ Toeplitz(V_c))ᵀ · V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "That index relation is the one for convolution and correlation.",
+   "reason": "The constant-difference relation natively collects cross-correlation; discrete convolution requires reversing one sequence or index order, which the reply does not note.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "G_eff = A + C·D_c⁻¹·Bᵀ",
+   "reason": "With A denoting a–b, B denoting b–c, and C denoting a–c conductances, the floating-c two-hop a→b factor should use B·D_c⁻¹·Cᵀ under the corresponding orientation convention, not C·D_c⁻¹·Bᵀ.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-index is k = i − j + n, with N = 2n + 1 wires per family.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically for your N = 5 case ... Two quick searches found no three-family 60° crossbar, but that is not a thorough novelty check.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has 19 triple points (3n² + 3n + 1) out of 25 a–b crossings. The six corner sites (R30, R40, R41, R03, R04, R14) are a–b crossings only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Assume the c-wire gates the a–b channel, with conductance roughly w_ij·V_c (a memtransistor or electrochemical transistor in its linear range)."
+ },
+ "quantitative_results": [
+  "Your hexagon has 19 triple points (3n² + 3n + 1) out of 25 a–b crossings.",
+  "The six corner sites (R30, R40, R41, R03, R04, R14) are a–b crossings only.",
+  "The three-index tensor is T_ijk = w_ij·δ(k, i − j + n), which is 19 of 125 entries here.",
+  "the shortest parasitic path drops from three devices to two (a→c→b)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "A V/2 programming scheme still works with the third family held at V/2.",
+   "reason": "This correctly states that pairwise passive devices retain the standard V/2 half-select write scheme when the remaining wires are biased at V/2, a specific operating assurance not separately listed in Sections 3 or 5."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Bilinear in-memory computing is therefore not new in itself.",
+    "The candidate novelty is the shared diagonal gate line that the triangular coincidence produces, giving the convolution index structure for free."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with gated three-terminal devices it computes a convolution-structured bilinear product of two live voltage vectors",
+    "a convolution kernel is supplied on N wires instead of being replicated across N² programmed devices"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is a density gain, not a new computation.",
+    "This is a direct path plus a normalised two-matrix product, in effect a passive skip connection."
+   ]
+  }
+ }
+}

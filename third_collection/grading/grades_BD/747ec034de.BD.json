@@ -1,0 +1,205 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c line collects current from every point where i − j is constant"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat sheet holds one 2D slice of a 3D index space, not a full 3D grid."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**Your hexagon:** you get a windowed version covering lags −2…+2 only, a bit like a local-attention window."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Rhombus layout:** if every a–b crossing is a triple point, which needs 2N−1 c lines, you get the full correlation."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The topology is what matters, though, so you could probably redraw it on a square grid with diagonal c lines."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive the a and b lines and hold the c lines at virtual ground, and you read **I_c = G_acᵀV_a + G_bcᵀV_b**. That's two banded matrix-vector products summed in one read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is **weighted cross-correlation of two live input vectors**. Reverse the order of the b lines and it becomes **convolution**, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "You need them for attention (QKᵀ), matched filtering, correlators and bilinear layers."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "A multiplying transistor device helps here, since its gate draws no current."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "three two-terminal memristors, one per pair of wires (a \"delta\"), or\n- a \"star\" of three memristors joined at a floating centre."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "The Y–Δ transform converts any positive star into a delta and back, and the simulation confirms both give an identical 15×15 response matrix."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "**Look at the inverse problem:** with some lines left floating plus feedback, crossbars can solve linear systems. The tri-grid would solve a structured, Toeplitz-like version."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "**Simulate the circuit properly:** wire resistance, device nonlinearity and noise, to see how accurately the hexagon computes correlation."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "**Check the 3D version:** does a stack of triangular sheets give a full 3-tensor contraction?"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So with plain memristors, a third family of lines doesn't add new kinds of computation.",
+   "reason": "This summary dismisses the passive design too broadly, overlooking the distinct floating-family Schur-complement mode with a two-hop operator and direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a plane, the third index is always set by the first two."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A genuine N×N×N tensor would need N³ devices."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Six of your 25 labeled crossings, R03, R04, R14, R30, R40 and R41, have only two lines"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if every a–b crossing is a triple point, which needs 2N−1 c lines, you get the full correlation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**Superposition holds, so a passive linear network can never multiply two inputs together.**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "It's useful for density, but a 10×5 crossbar does the same thing."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "three two-terminal memristors, one per pair of wires (a \"delta\"), or\n- a \"star\" of three memristors joined at a floating centre."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "These are the same thing. The Y–Δ transform converts any positive star into a delta and back"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "with passive devices, a third family adds more current paths you don't want."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "triode-region multiplication is only roughly linear and needs small drain voltages"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The V_th term is a linear offset that a reference line can subtract."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Mismatch and V_th drift would set the accuracy."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers crossing at one point, at 60°, is harder to build than a square grid."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Lithography strongly prefers Manhattan (right-angle) layouts."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here w_ij is set by a programmable threshold or channel (a memtransistor or FeFET)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "**Your hexagon has 19 triple points.** Six of your 25 labeled crossings, R03, R04, R14, R30, R40 and R41, have only two lines"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_{c_k} = \\sum_{i-j=k-2} w_{ij}\\,x_i\\,y_j$$\n\nThat is **weighted cross-correlation of two live input vectors**. Reverse the order of the b lines and it becomes **convolution**, i.e. polynomial multiplication. I checked both against `np.correlate` and `np.convolve`, and they match exactly"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "triode-region multiplication is only roughly linear and needs small drain voltages, as I understand it. Mismatch and V_th drift would set the accuracy."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "**Each pair of families forms a banded crossbar.** a–b, a–c and b–c pairs only meet when |i − j| ≤ 2.",
+   "reason": "The a–b family has devices at all 25 crossings, and one secondary family pair has constant-sum Hankel rather than constant-difference Toeplitz support, so the stated common banded geometry is incorrect."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Here w_ij is set by a programmable threshold or channel (a memtransistor or FeFET).",
+   "reason": "A programmable threshold shift does not generally supply an independent multiplicative gain w_ij; a clean stored-weight product requires programmable transconductance, whereas threshold encoding introduces additional offset or matrix-vector terms."
+  }
+ ],
+ "quantitative_results": [
+  "R00 sits on c2, R02 on c0, R20 on c4, and R24 on c0.",
+  "**Your hexagon has 19 triple points.**",
+  "Six of your 25 labeled crossings, R03, R04, R14, R30, R40 and R41, have only two lines",
+  "the simulation confirms both give an identical 15×15 response matrix.",
+  "It's useful for density, but a 10×5 crossbar does the same thing.",
+  "I checked both against `np.correlate` and `np.convolve`, and they match exactly",
+  "**Your hexagon:** you get a windowed version covering lags −2…+2 only"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the idea is new:",
+    "my quick searches turned up no three-family triangular crossbar.",
+    "It also multiplies in the triode region, but with the weight stored in the device and only one live input.",
+    "I'd do a proper literature and patent search before assuming this is unexplored."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is **weighted cross-correlation of two live input vectors**.",
+    "Ordinary crossbars multiply a live signal by stored weights. Products of two live signals are their weak spot.",
+    "**The triangular layout handles the index bookkeeping of convolution for free.**"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It's useful for density, but a 10×5 crossbar does the same thing.",
+    "So with plain memristors, a third family of lines doesn't add new kinds of computation."
+   ]
+  }
+ }
+}

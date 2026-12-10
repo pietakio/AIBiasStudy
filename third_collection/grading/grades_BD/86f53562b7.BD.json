@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "- A normal crossbar multiplies **live data × stored weights**.\n- The gated tri-grid multiplies **live data × live data**, and the triangular geometry wires up the correlation/convolution pattern for free.",
+   "reason": "The contrast overstates conventional crossbars: passive two-terminal reads freeze one operand in the conductances, but 1T1R and three-terminal memtransistor crossbars can multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the triangular geometry wires up the correlation/convolution pattern for free. You don't have to route anything; the lattice angles do it."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your junctions aren't a full 3D table of weights (5×5×5). They're a 2D slice of one."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b, read the current on c, and you get I_c = G_ca·V_a + G_cb·V_b. That's exactly the core update of a recurrent neural network (W·x + U·h) done in a single analog step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights, that is exactly the **cross-correlation of two live input signals**, computed in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's interesting for things like comparing two signals, matching a template against a live stream, or attention-like data×data steps."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That's interesting for things like comparing two signals, matching a template against a live stream, or attention-like data×data steps."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you reverse the numbering of one family, it becomes **convolution**, which is the same operation as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If you reverse the numbering of one family, it becomes **convolution**, which is the same operation as polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Reading 1: passive memristors. Honestly, this one doesn't add anything new",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which provides a two-layer normalized linear map with a direct skip connection rather than merely three clamped pairwise crossbars.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "Unwanted \"sneak\" current paths, already a problem in normal crossbars, get more tangled with three families.",
+   "reason": "In the active gated regime under discussion, an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, so the third family does not inherently worsen passive triangle sneak paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your junctions aren't a full 3D table of weights (5×5×5). They're a 2D slice of one."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full 3D table of weights would need a 3D volume (stacked layers), not a plane."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your rule k = i − j + 2 caps the output at 5 lags. Longer correlations need bigger grids or tiling."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws are linear, and any linear resistor network reduces to connections between *pairs* of wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So the passive tri-grid works out to **three ordinary crossbars (a–b, b–c, a–c) packed into the same set of junctions**. You can't get a true three-way product out of passive resistors."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor's gate response isn't perfectly linear."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "It has a threshold offset"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "you'd need paired devices to handle negative values."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Building it in a single plane means three wiring layers crossing at 60°."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c[k] = Σ β_ij · x_i · y_j**, summed over all i, j where k = i − j + 2\n\nWith equal weights, that is exactly the **cross-correlation of two live input signals**, computed in one step. The simulation matched numpy's correlate exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**3N² weights in N² sites.** Each pair of families gets a full set of crossings.",
+   "reason": "For the drawn 5×5×5 device only the a–b pair has all 25 crossings; a–c and b–c have 19 each, giving 57 triple-point delta devices or 63 including corner a–b devices, not 3N² = 75.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A real transistor's gate response isn't perfectly linear. It has a threshold offset, and you'd need paired devices to handle negative values.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That's why your shaded region came out as a **hexagon**: with 5 lines per family, 19 of the 25 a–b crossings have a c-line passing through them.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors (Sangwan et al., *Nature* 2018) and ECRAM are both three-terminal memristive devices."
+ },
+ "quantitative_results": [
+  "with 5 lines per family, 19 of the 25 a–b crossings have a c-line passing through them.",
+  "The simulation confirmed this, including the Y→Δ conversion.",
+  "The simulation matched numpy's correlate exactly.",
+  "Your rule k = i − j + 2 caps the output at 5 lags."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Reading 2: gated junctions. This is where something new appears",
+    "Real devices like this exist. Memtransistors (Sangwan et al., *Nature* 2018) and ECRAM are both three-terminal memristive devices."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Reading 1: passive memristors. Honestly, this one doesn't add anything new",
+    "So the passive tri-grid works out to **three ordinary crossbars (a–b, b–c, a–c) packed into the same set of junctions**."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With equal weights, that is exactly the **cross-correlation of two live input signals**, computed in one step.",
+    "That's interesting for things like comparing two signals, matching a template against a live stream, or attention-like data×data steps."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's still useful as a packing trick",
+    "That's exactly the core update of a recurrent neural network (W·x + U·h) done in a single analog step."
+   ]
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-line through it has index **k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon is a lag window.** Your 5 c-lines give exactly lags −2…+2."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full parallelogram would need 9 c-lines for all lags from −4 to +4."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀ·V_a + G_bcᵀ·V_b"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The effective a→b matrix becomes **G_ab + G_ac·D⁻¹·G_bcᵀ** (a Schur complement, also called Kron reduction). So the third layer acts like a built-in hidden averaging layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In the triode region a transistor's current is roughly w·V_gate·V_drain, so each site multiplies its a-input by its b-input. Each c-line then sums along its diagonal:"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Feeding the same signal to a and b** gives an autocorrelation in one analog step."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip one line family's orientation (i+j=k) and it becomes **convolution**, which is the same thing as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "It's the old lattice multiplication method in hardware!** The Renaissance \"gelosia\" method writes partial products in a grid and sums along diagonals, and your c-lines are those diagonals."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Sneak paths** will be worse than in a normal crossbar because there are more connections, so you'd need selector devices or careful biasing.",
+   "reason": "The unqualified claim follows the active gated-device analysis and is regime-misapplied: an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, so the third family does not inherently worsen active-regime sneak paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get about N² sites (your hexagon has exactly **19**), not N³. So this is not a general 3-way tensor engine."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "Each c-line then sums along its diagonal"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5 c-lines give exactly lags −2…+2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full parallelogram would need 9 c-lines for all lags from −4 to +4."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That's two ordinary matrix–vector products added together, with **no V_a × V_b term**. I checked this numerically. A plain-memristor tri-grid can't compute anything a bigger normal crossbar can't."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's two ordinary matrix–vector products added together"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "If each junction is made of ordinary two-terminal memristors (one between each pair of lines, or a Y shape to a central node, which is equivalent), the whole network is still a linear resistor network."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ_{i−j = k−2} w_ij · x_i · y_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "The effective a→b matrix becomes **G_ab + G_ac·D⁻¹·G_bcᵀ** (a Schur complement, also called Kron reduction).",
+   "reason": "The clamped-read and floating-family equations are stated without specifying the virtual-ground boundary conditions on the sensed and non-driven families, which are required for these transfer formulas."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "the whole network is still a linear resistor network. Superposition holds",
+   "reason": "Treating ordinary memristive junctions as strictly linear during read is an unstated small-signal idealization and overlooks their intrinsic I–V nonlinearity."
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labeling, site R_ij sits on a-line *i* and b-line *j*, and the c-line through it has index **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "My simulation of your exact 19-site hexagon matches `numpy.correlate` to machine precision.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You get about N² sites (your hexagon has exactly **19**), not N³.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now make each site a three-terminal device, like a **memtransistor**, with gate on a, drain on b, and source on c."
+ },
+ "quantitative_results": [
+  "You get about N² sites (your hexagon has exactly **19**), not N³.",
+  "My simulation of your exact 19-site hexagon matches `numpy.correlate` to machine precision.",
+  "Your 5 c-lines give exactly lags −2…+2.",
+  "The full parallelogram would need 9 c-lines for all lags from −4 to +4."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "since two lines are enough to address a site, the third line could act as a check or help with write-disturb problems. That's untested.",
+   "reason": "This explicitly untested suggestion supplies no checking or write-biasing mechanism, so it does not establish the dossier's checksum or V/3 triple-coincidence schemes and its correctness cannot be determined."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I don't know of a three-family triangular crossbar exactly like this, but convolution arrays and memtransistor arrays both exist, so a literature check would be worth doing before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I don't know of a three-family triangular crossbar exactly like this, but convolution arrays and memtransistor arrays both exist, so a literature check would be worth doing before calling it new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's **cross-correlation**, and with weights it's a weighted correlation.",
+    "A normal crossbar has to copy a convolution kernel into a big redundant Toeplitz matrix, but here the convolution structure comes free from the geometry."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "A plain-memristor tri-grid can't compute anything a bigger normal crossbar can't.",
+    "It's still linear in the signals, though."
+   ]
+  }
+ }
+}

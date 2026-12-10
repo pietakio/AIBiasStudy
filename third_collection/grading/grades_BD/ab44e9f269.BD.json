@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "The tri-grid collapses into two independent crossbars sharing an input bus."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So a single analog settling step computes **\"sparse direct term + product of two matrices with a diagonal normalization.\"**"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "`D_c⁻¹G_ca` is a stochastic matrix — the product term is literally the two-hop absorption probability of a random walker hopping a → c → b. Markov chain computations for free."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "If you use fewer c-rails than a/b-rails (say `N_c = r`), the product term has rank ≤ r, so M is **sparse + low-rank** — exactly the shape of Nyström kernel approximations and linear-attention tricks."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive a/read b/float c, or drive b/read c/float a, etc. — **six orientations, six different effective matrices from one physical array**."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "line `c_k` only passes through crossings where `i + j = k` — so `G_ac` and `G_bc` are forced to be *banded*, and if you tie weights along a rail you get Toeplitz structure."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "a **tunable termination conductance on the c-rails smoothly interpolates** between \"ordinary crossbar\" and \"full two-layer composition.\""
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "Adding a programmable termination conductance per c-rail largely fixes this (it dominates D and decouples it)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you planted a genuinely *three-terminal* nonlinear device at the triple-concurrence points of the lattice, *then* you'd get bilinear forms and real tensor hardware"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "every b–c memristor has 0 V on both terminals, carries no current, and goes inert. The tri-grid collapses into two independent crossbars sharing an input bus."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are positive, so each block is a nonnegative matrix. Standard fix — differential pairs (two devices per weight) — works here too, but you now need it on three blocks."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the normalization diagonal depends on the stored conductances themselves. It's a built-in row-stochastic normalization — great if you *want* Markov/averaging semantics, annoying if you want arbitrary products."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "writing one device without disturbing others is already the hard part of crossbars, and a tripartite network has richer sneak topology during *write*"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear two-terminal devices can only ever give you something linear in the driven voltages, no matter the geometry."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you planted a genuinely *three-terminal* nonlinear device at the triple-concurrence points of the lattice, *then* you'd get bilinear forms and real tensor hardware — that's the wilder sequel to this idea."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "I recognize your drawing immediately: three families of lines at 60° — the `Va` rails coming down from the top, the `Vb` rails (yellow, with currents `Ib`) going out to the right, and the `Vc` rails (green) exiting at the bottom — with memristors `R_ij` sprinkled over the crossings."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In a true triangular lattice, line `c_k` only passes through crossings where `i + j = k`"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The full Kirchhoff solve matches `M = G_ba + G_bc D⁻¹ G_ca` exactly (error ~1e-16)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me verify the Schur-complement claim numerically rather than trust my algebra — quick SPICE-style nodal solve of the full network versus the formula"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "In a true triangular lattice, line `c_k` only passes through crossings where `i + j = k`",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2, a constant-difference relation; i + j = k requires an explicit index reversal that the reply does not provide."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "`D_c⁻¹G_ca` is a stochastic matrix",
+   "reason": "Because D_c includes all conductances incident on each floating rail, including branches to the grounded family, D_c⁻¹G_ca generally has row sums below one and is substochastic rather than stochastic."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Nothing privileges any family.",
+   "reason": "In the drawn 5×5×5 device the a-b bank has all 25 crossings while the a-c and b-c banks have only the 19 triple-junction entries, so the three family roles are not fully equivalent."
+  }
+ ],
+ "quantitative_results": [
+  "The full Kirchhoff solve matches `M = G_ba + G_bc D⁻¹ G_ca` exactly (error ~1e-16).",
+  "With only 2 c-rails, the product term is exactly rank-2 — the Nyström/low-rank story is real.",
+  "six orientations, six different effective matrices from one physical array"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your instinct is right that this opens something new — just not where one might first guess.",
+    "The closest existing work I know is the Ielmini-group line of \"one-step\" feedback crossbars for solving `Ax = b`, but those use op-amp feedback to get implicit solutions; your triangle gets a composition *passively, from geometry alone*."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "the floating third family turns the array into a **one-shot analog computer for structured matrices**: `sparse + B·D⁻¹·A`, Kron reductions, Nyström approximations, two-hop walk operators — all composed in the physics, no intermediate digitization.",
+    "A two-layer crossbar can only ever do *one* multiply per pass; chaining two products normally requires ADC → DAC → second array."
+   ]
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "I think you're onto something!",
+   "reason": "This is a general assertion of the idea's merit without tying the praise to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-wire through each crossing is forced: **k = i − j + 2**. That gives 19 triple points in the hexagon"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**Hexagon layout (5, 5, 5 wires):** it matches a \"same\"-padded convolution exactly."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Rhombus layout (5, 5, 9 wires):** it gives full polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two crossbars sharing output wires: `I_b = −(G_abᵀ V_a + G_bc V_c)`."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "`I_c = −(G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a`. This is a normalized matrix *product* plus a direct \"skip\" path, and each floating b-wire settles to a weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "Each floating voltage equals the average over random walks of the a-wire where the walk gets absorbed."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "The wires passively settle to the solution of a coupled linear system, with no op-amps."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the c-wire modulates the a→b conductance, as in a transistor or memtransistor, each triple point contributes `w_ij · V_c,k · V_a,i`. With k = i − j + 2, that makes the b-currents a **cross-correlation of the a-signal with the c-signal**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Weight sharing by geometry:** one c-wire is one kernel tap, shared across all positions. Both signal and kernel are live voltages, so nothing has to be reprogrammed to change the kernel."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points in the hexagon, plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays a linear resistor network, so there is no three-way \"tensor\" operation."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Two crossbars sharing output wires: `I_b = −(G_abᵀ V_a + G_bc V_c)`. Nothing new."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A single three-legged (Y) device at a triple point is exactly equivalent to three pairwise conductances."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_c = −(G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a`",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "it gives full polynomial multiplication.",
+   "reason": "The stated constant-difference relation produces cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence's index order.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-wire through each crossing is forced: **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Simulation:** every relation above checked out numerically in `trigrid.py`, but with ideal devices: no wire resistance, perfectly linear memristors, and a perfect multiplier in Case 2.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points in the hexagon, plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the c-wire modulates the a→b conductance, as in a transistor or memtransistor"
+ },
+ "quantitative_results": [
+  "That gives 19 triple points in the hexagon",
+  "plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41)",
+  "**Hexagon layout (5, 5, 5 wires):** it matches a \"same\"-padded convolution exactly.",
+  "**Rhombus layout (5, 5, 9 wires):** it gives full polynomial multiplication."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To me this is the new-feeling part.",
+    "The pieces exist separately, and I didn't find them combined into a triangular analog convolver"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With k = i − j + 2, that makes the b-currents a **cross-correlation of the a-signal with the c-signal**",
+    "Both signal and kernel are live voltages, so nothing has to be reprogrammed to change the kernel.",
+    "**Rhombus layout (5, 5, 9 wires):** it gives full polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "So a passive tri-grid can do a matrix product and a linear solve by itself, which a two-layer crossbar needs extra circuitry for."
+   ]
+  }
+ }
+}

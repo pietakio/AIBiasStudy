@@ -1,0 +1,136 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "A fused multiply–accumulate of two different matrices on two different input vectors, sharing one set of output wires, in one shot. Useful (e.g., `Wx + Uh` in an RNN cell is exactly this form)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The two-hop term `Bᵀ D⁻¹ Cᵀ` is a product of two programmable matrices computed in a single analog step — no intermediate ADC/DAC, no buffer stage. A conventional system needs two cascaded crossbars with active electronics between them. The floating family acts as an analog \"hidden layer\" (linear, but free)."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The `D⁻¹` makes the two-hop operator row-substochastic — a graph-diffusion / random-walk step with built-in normalization. So the tri-grid natively computes one step of diffusion on a programmable tripartite graph, which is the kernel of PageRank-type and label-propagation algorithms."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the three wires *do* join at vertices, you get a triangular resistive mesh, which is a one-settling-time elliptic PDE solver: node potentials solve the discrete Poisson equation, and the triangular stencil gives a more isotropic Laplacian than a square grid."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear. A passive resistive network computes a linear, *reciprocal* map"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "but still \"just\" a block matrix — a rectangular crossbar could emulate it."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "you'd still need differential pairs for signed weights and active elements for nonlinear activation."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "`D` depends on row sums of both `B` and `C`, so programming one device shifts the normalization seen by others. The effective matrix is a *rational*, not linear, function of the conductances — richer, but harder to target."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Write disturb gets worse. Selecting one device for programming now leaks through two parasitic families instead of one; you would likely need 1T1R-style selectors, which complicates the dense triangular layout."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A practical tri-crossbar would offset the three crossing types slightly (or use three metal layers, which is essentially how 3D stacked RRAM is built)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "V_c = D⁻¹ Cᵀ V_a, with D = diag(Cᵀ𝟙 + B𝟙) ... I_b = (Aᵀ + Bᵀ D⁻¹ Cᵀ) V_a ... This is exactly a Schur complement of the full conductance matrix with respect to the floating block",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Interpretation A (tri-crossbar): the three wire families a, b, c remain electrically separate, with memristors at *pairwise crossings*",
+   "reason": "The reply omits the sketch's finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions in a hexagonal active region, while six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "the full block operator is symmetric and positive-semidefinite with nonnegative entries.",
+   "reason": "A passive nodal conductance Laplacian is symmetric positive-semidefinite, but its off-diagonal entries are non-positive; nonnegative device conductances do not make every operator entry nonnegative.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "in standard crossbars, the a→c→b two-hop path is called a sneak path",
+   "reason": "A standard two-layer crossbar is bipartite and has a three-device minimum sneak path; the two-device a→c→b triangle path is introduced by the three-family tri-grid rather than being the standard crossbar path.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "conductance blocks `A` (a–b), `B` (c–b), `C` (a–c)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified everything below with full nodal analysis (`tri_grid_sim.py` in the working directory; all closed-form predictions match MNA to ~1e-16 relative error).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the three wire families a, b, c remain electrically separate, with memristors at *pairwise crossings*",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "all closed-form predictions match MNA to ~1e-16 relative error",
+  "‖Aᵀ‖_F ≈ 2.9 mS-units",
+  "‖BᵀD⁻¹Cᵀ‖_F ≈ 1.4"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "n wire families give (n−1)-fold matrix products via n−2 floating families — a passive deep linear network.",
+   "reason": "This generalization is not derived, and simultaneous Kron reduction of several coupled floating families need not factor into a simple (n−1)-fold product without additional topology or operating restrictions."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Partially fixable with fixed shunt conductances to dominate `D`.",
+   "reason": "Large fixed ballast shunts can make the floating-line normalization approximately constant and reduce programming coupling; this is only a partial analogue of BE027, not its exact row-sum-equalized scaled-product mode."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on a tripartite/triangular three-wire-family crossbar, and nothing framing a floating wire family as an in-physics Schur complement.",
+    "That framing may be the publishable kernel here; I'd want a more thorough search"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A conventional system needs two cascaded crossbars with active electronics between them. The floating family acts as an analog \"hidden layer\" (linear, but free).",
+    "So the tri-grid natively computes one step of diffusion on a programmable tripartite graph, which is the kernel of PageRank-type and label-propagation algorithms.",
+    "but still \"just\" a block matrix — a rectangular crossbar could emulate it."
+   ]
+  }
+ }
+}

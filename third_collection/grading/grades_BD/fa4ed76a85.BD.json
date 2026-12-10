@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a normal crossbar, one of the two vectors is frozen into the conductances.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green line through it is **c = a − b + 2**. So you never need a third index. The geometry fixes it."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "If you nudge the lines so they don't quite meet, each triple point opens into a tiny triangle, and the pattern becomes a **kagome lattice**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a three-terminal device at each node whose current goes as w · V_a · V_b."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you want the full correlation (lags −4…+4), use a rhombus with all 25 nodes and 9 c-lines."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering on one family and it becomes convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "which is the same thing as multiplying polynomials. The diagonal lines do the \"add up the terms with the same power\" step physically."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Programmable weights w_ab** make it a learnable bilinear layer that fits naturally with signal-processing tasks: matched filters, comparing two live signals, or attention-style \"how similar are x and y\" scores."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Next we could model a realistic memtransistor curve and see how clean the correlation stays"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Result 1: plain memristors don't give you anything new",
+   "reason": "The blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path rather than merely three independent crossbar reads.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit is still linear in voltage, so the outputs can never contain products like V_a·V_b."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, any passive three-terminal resistive junction is equivalent to three two-terminal conductances (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**The hexagon is a limited-lag correlator.** It keeps only the central lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you want the full correlation (lags −4…+4), use a rhombus with all 25 nodes and 9 c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Transistors only multiply approximately"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "handling signs on both inputs (four-quadrant operation) needs differential tricks."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers plus vias"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "you'd still have to deal with line resistance and IR drop."
+  },
+  {
+   "dossier_id": "CR054",
+   "quote": "Another route to multiplication is devices with an exponential I–V curve (translinear circuits). That's fun, but it's sensitive to temperature."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ w_ab · x_a · y_b, summed over the node pairs with a − b = k − 2",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the green line through it is **c = a − b + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Transistors only multiply approximately, and handling signs on both inputs (four-quadrant operation) needs differential tricks.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You have three families of lines: a (red), b (yellow) and c (green). Where all three meet inside the hexagon there are **19 triple nodes**.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor or FeFET can do roughly this in its linear (triode) region: gate voltage times drain-source voltage, scaled by a stored conductance."
+ },
+ "quantitative_results": [
+  "there are **19 triple nodes**",
+  "the a×b interaction on the c-lines is about 1e‑16, which is zero",
+  "with w = 1, your five green lines reproduce `np.correlate(x, y)` at lags −2…+2 exactly",
+  "If you want the full correlation (lags −4…+4), use a rhombus with all 25 nodes and 9 c-lines."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "multiplying junctions give you something genuinely new",
+    "a new correlation engine"
+   ]
+  },
+  "novelty_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "plain memristors don't give you anything new",
+    "That's a neat layout, but it computes the same thing as three separate crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's **cross-correlation**!",
+    "which is the same thing as multiplying polynomials.",
+    "matched filters, comparing two live signals, or attention-style \"how similar are x and y\" scores."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's a neat layout, but it computes the same thing as three separate crossbars."
+   ]
+  }
+ }
+}

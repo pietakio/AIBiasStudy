@@ -1,0 +1,156 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear, so nothing a differently shaped crossbar couldn't do"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Worse sneak paths: they now pass through only two devices instead of three."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Gate asymmetry: a real gate draws no current, so the gate family can't be an output. You get two of the three roles for free, not all three."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Truncation: full convolution needs 9 c-wires for 5+5 inputs. That would also give your corner crossings (`R30`, `R40`, …) a third wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Truncation: full convolution needs 9 c-wires for 5+5 inputs. That would also give your corner crossings (`R30`, `R40`, …) a third wire."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "One-dimensional only: this is 1D convolution; 2D kernels would need another trick."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Fabrication: three layers must line up at every triple point, which is harder than a two-layer crossing."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Yours adds a third readout along anti-diagonals, and \"sum everything where i + j is fixed\" is the definition of convolution (and of polynomial multiplication)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Fused multiply-add: drive a and b, read c, and you get `A·x + B·z` in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A hidden layer: let the b-wires float and each settles to a weighted average of its neighbours, so a→c becomes `G_ac + G_cb·D⁻¹·G_ba`. That is a normalized two-layer product plus a skip connection."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "The three wire families read out three projections of the same stored pattern at 0°, 60° and 120°. That is a tiny tomography setup"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Convolution: the c-currents come out as the convolution of the a and b voltage vectors."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon reproduces `np.convolve(a, b, 'same')` exactly."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Weight sharing by geometry: five gate voltages set all 19 weights at once, constant along anti-diagonals. The kernel is a live signal instead of stored copies."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Role swapping: read on a different family and the same array gives cross-correlation, the adjoint of convolution. That is what backpropagation through a convolution layer needs."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Truncation: full convolution needs 9 c-wires for 5+5 inputs. That would also give your corner crossings (`R30`, `R40`, …) a third wire."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your 5+5+5 layout gives 19 triple points in rows of 3-4-5-4-3."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Three wires meet at a point exactly when their indices satisfy `i + j + k = constant` (6 in your drawing)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "let the b-wires float and each settles to a weighted average of its neighbours, so a→c becomes `G_ac + G_cb·D⁻¹·G_ba`. That is a normalized two-layer product plus a skip connection."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I simulated three cases in `trigrid_check.py` … Gate asymmetry: a real gate draws no current, so the gate family can't be an output."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Three wires meet at a point exactly when their indices satisfy `i + j + k = constant` (6 in your drawing).",
+   "reason": "The drawn labelling gives c = a − b + 2, whereas a constant-sum relation requires an explicitly stated index reversal and does not have the asserted offset in the drawing."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "let the b-wires float and each settles to a weighted average of its neighbours, so a→c becomes `G_ac + G_cb·D⁻¹·G_ba`.",
+   "reason": "The floating-family Schur-complement expression is stated without specifying that the output family must be held at virtual ground, leaving the boundary conditions incomplete."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "five gate voltages set all 19 weights at once, constant along anti-diagonals.",
+   "reason": "The stated junction has b as its gate, so those gate voltages select fixed-b lines rather than the c-family anti-diagonals; diagonal live-kernel control would require a different gate assignment incompatible with reading c as described."
+  }
+ ],
+ "quantitative_results": [
+  "Your 5+5+5 layout gives 19 triple points in rows of 3-4-5-4-3.",
+  "they now pass through only two devices instead of three.",
+  "Your hexagon reproduces `np.convolve(a, b, 'same')` exactly.",
+  "five gate voltages set all 19 weights at once",
+  "You get two of the three roles for free, not all three.",
+  "full convolution needs 9 c-wires for 5+5 inputs."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick, non-exhaustive search found no crossbar with three wire directions on a triangular lattice."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the genuinely new one",
+    "Memtransistor crossbars (Hersam's group) already use three-terminal devices in arrays.",
+    "A quick, non-exhaustive search found no crossbar with three wire directions on a triangular lattice."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Still linear, so nothing a differently shaped crossbar couldn't do, but the layout gives you:"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Convolution: the c-currents come out as the convolution of the a and b voltage vectors.",
+    "The kernel is a live signal instead of stored copies.",
+    "Role swapping: read on a different family and the same array gives cross-correlation, the adjoint of convolution."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal multiplying device (current into c proportional to V_a × V_b, like a transistor with b as gate)."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

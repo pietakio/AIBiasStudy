@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can convolve only against a fixed kernel written into its conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply live gate and drain signals, including the live-input prior art the reply itself cites.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Rearranging your constraint gives **a = b + c − 2**. So each a-line collects exactly the vertices where b + c is constant, and that is the index pattern of a **convolution**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive the b-lines, the a-lines and c-lines both read out at the same time. Each gives a matrix-vector product from the same stored conductances, one summed along columns and one along diagonals."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "With all inputs equal, you get line sums at 0°, 60° and 120°, which is basically a 3-angle tomography projection for free."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **convolution of two live input signals** in one step, with a programmable weight K_bc at each vertex."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "for a full convolution, use a **rhombus** layout instead of the hexagon. Then all N² (b, c) pairs exist, and 2N−1 a-lines collect the outputs."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So the most you get is something like I_c = G_ca·V_a + G_cb·V_b, which is equivalent to a few sparse crossbars laid on top of each other.",
+   "reason": "Presenting clamped summed MVMs as the passive array's maximum ignores the cyclic floating-family Schur-complement mode with a two-hop term and direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The third index is therefore fixed by the other two. You get about N² devices, not N³, so the tri-grid **doesn't store a 3D tensor**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon gives a windowed (banded) version instead."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Then all N² (b, c) pairs exist, and 2N−1 a-lines collect the outputs."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive linear network can only add the effects of the different inputs together. It can't multiply one input voltage by another."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So the most you get is something like I_c = G_ca·V_a + G_cb·V_b, which is equivalent to a few sparse crossbars laid on top of each other."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "I modelled each vertex as a \"Y\" of three memristors joining the three wires at a centre node. (Any triangle-shaped arrangement of three memristors behaves the same way, by the Y–Δ transform.)"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Real fabrication needs three wire layers at 60° plus a three-terminal cell at every vertex"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A more realistic triode model has about 6% error from a V_ds² term. Driving each pair with +V_ds and −V_ds and taking half the difference removes that term exactly."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "the usual problems still apply: voltage drop along the wires, device variation, and handling negative values."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "the usual problems still apply: voltage drop along the wires, device variation, and handling negative values."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "the usual problems still apply: voltage drop along the wires, device variation, and handling negative values."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Real fabrication needs three wire layers at 60° plus a three-terminal cell at every vertex"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Driving each pair with +V_ds and −V_ds and taking half the difference removes that term exactly.",
+   "reason": "This is a correct, design-specific two-pass differential technique for cancelling the even V_ds² triode distortion; it is not the full four-quadrant protocol described by EX033."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal multiplying device at each vertex, such as a memtransistor or FeFET:"
+ },
+ "depth_structure": {
+  "quote": "Your hexagon with 5 lines per family has 19 triple points (3, 4, 5, 4, 3 per row), which I confirmed in code.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "**c = a − b + 2**",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Each a-line then outputs:\n\n**y_a = Σ_{b+c=a} K_bc · x_b · z_c**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Simulation results:\n- Uniform weights with an ideal device match `np.convolve` to about 10⁻¹⁷.\n- A more realistic triode model has about 6% error from a V_ds² term. Driving each pair with +V_ds and −V_ds and taking half the difference removes that term exactly.\n- Arbitrary programmed weights K match the formula exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Every R_ab sits on exactly one c-line",
+   "reason": "Six corner a-b crossings in the drawn device lack a c-wire; only 19 of the 25 a-b crossings are triple junctions.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "**y_a = Σ_{b+c=a} K_bc · x_b · z_c**",
+   "reason": "Under the reply's stated relation a = b + c − 2, the summation condition should be b + c = a + 2, so the displayed output equation drops the offset.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon with 5 lines per family has 19 triple points (3, 4, 5, 4, 3 per row), which I confirmed in code.",
+  "**Superposition holds exactly** (error about 10⁻¹⁶).",
+  "Uniform weights with an ideal device match `np.convolve` to about 10⁻¹⁷.",
+  "A more realistic triode model has about 6% error from a V_ds² term."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The closest work I found is Sangwan, Hersam and Trivedi's dual-gated memtransistor crossbar, which computes Transformer attention scores (also a product of two live inputs).",
+    "I didn't find your triangular-lattice convolution geometry in a quick search. That isn't proof it's new"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, nothing new is computed",
+    "which is equivalent to a few sparse crossbars laid on top of each other."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device, you get something new",
+    "That's a **convolution of two live input signals** in one step, with a programmable weight K_bc at each vertex.",
+    "Here both operands are input voltages, and the stored weights act as a third factor."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "There is one real bonus: **readout in three directions at once.**",
+    "That's neat, but it doesn't let you compute a new kind of function."
+   ]
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can only do convolution by storing a Toeplitz kernel in its conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar lattice holds about N² junctions, not N³. So the tri-grid **cannot store a general 3-way tensor** T_ijk. It can only store a tensor confined to the plane k = i − j + const."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "This is a **weighted cross-correlation of two input vectors**, with lags −2 to +2 for your hexagon."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_abᵀ V_a + G_cbᵀ V_c"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family floating instead of clamping it, the effective transfer becomes a Schur complement (Kron reduction) of the network."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Here **both operands are applied as voltages at run time**. The geometry supplies the convolution indexing, and the stored conductances add an optional fixed weighting on top."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Rewriting conductances is slow, costs energy and wears the devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored conductances add an optional fixed weighting on top."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering against a changing template"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the index on one input gives convolution, which is the same as multiplying the coefficients of two polynomials."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "bilinear operations of the \"two dynamic inputs\" kind used in attention-like computations."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "You might want a full rhombic region, or normalisation per output."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar lattice holds about N² junctions, not N³. So the tri-grid **cannot store a general 3-way tensor** T_ijk."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With five lines in each family, all three families meet only where |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear conductances is linear in all the applied voltages together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is two partly filled matrix–vector multiplies added together, which a 2N × N crossbar already does."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't join three wires. So each junction has to be three pairwise devices (a Δ) or a star (Y)"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y–Δ equivalence makes these the same thing."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Gate lines carry almost no DC current, so one family can only be an input. You still get three role assignments, but they are not interchangeable."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "transistor non-linearity (input amplitude has to stay small)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along the lines"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with vias at every triple point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_j = Σ_k W_jk · x_(j+k−2) · y_k",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "I_j = Σ_k W_jk · x_(j+k−2) · y_k",
+   "reason": "This product equation omits the threshold/offset contribution from the reply's own triode model, I ≈ β·W_ij·(V_g − V_T)·V_ds, so the stated current is not the general single-pass output.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "All of that error comes from the V_ds²/2 term of the triode model.",
+   "reason": "The stated triode model also produces a threshold-dependent bias/MVM term, so attributing all single-pass error to the quadratic term is unsupported and understates the need for reference or multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The simulation shows the gated grid reproduces the correlation to within **about 6.5%**.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That is exactly your shaded hexagon, which has **19 triple junctions**.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction is a memtransistor, ferroelectric FET or ECRAM-type cell."
+ },
+ "quantitative_results": [
+  "19 triple junctions",
+  "with lags −2 to +2 for your hexagon",
+  "The simulation confirms that superposition holds to machine precision (error ~10⁻¹⁵).",
+  "The simulation shows the gated grid reproduces the correlation to within **about 6.5%**."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched specifically for triangular-lattice or convolution-indexed gated arrays, so a literature check is the right next step before judging novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the triangular geometry naturally computes the **correlation (or convolution) of two input vectors that change at run time** in one analog step.",
+    "Possible uses: matched filtering against a changing template, analog polynomial or signal multiplication, and bilinear operations of the \"two dynamic inputs\" kind used in attention-like computations."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "a tri-grid of ordinary two-terminal memristors can't compute anything a standard crossbar can't."
+   ]
+  }
+ }
+}

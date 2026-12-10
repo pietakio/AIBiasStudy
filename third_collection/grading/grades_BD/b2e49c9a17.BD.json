@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because one index is set by the other two, the triangle doesn't just add a dimension. It **builds a sum-over-diagonals (correlation-shaped) structure straight into the wiring.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A triangular grid still has only ~N² nodes, because any two lines fix the node. So it is **not** a full N×N×N tensor. It's a particular slice of one."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you hold the b-lines at virtual ground and drive a and c, you get I_b = G_abᵀ·V_a + G_cbᵀ·V_c. That's two matrix-vector products added together"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **programmable weighted cross-correlation**, computed in one analog step."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "autocorrelation (x = y)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the lattice has 3-fold symmetry, so in principle any two families can be inputs and the third the output."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "any two lines pick out a node, so the third line might help with half-select disturbance (something like a V/3 scheme?)."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "You'd get neat packing and banded sparsity, but nothing new to compute.",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely an ordinary clamped crossbar MVM.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "sneak paths through off-state devices are worse with three wire families.",
+   "reason": "In the active gated regime an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, so the third family does not inherently worsen passive-style sneak paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A triangular grid still has only ~N² nodes, because any two lines fix the node. So it is **not** a full N×N×N tensor. It's a particular slice of one."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 19-node hexagon gives exactly the central lags −2…+2, a band-limited correlator."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "That version needs **9** c-lines (2N−1), and that number turns out to matter."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The reason is that a resistor gives you a voltage *difference* times a conductance, and it never multiplies two signals together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's two matrix-vector products added together, which a slightly bigger ordinary crossbar can already do."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A transistor's gate, drain and source aren't interchangeable, though. How much of the symmetry survives depends on the device."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "triode linearity only holds over a limited voltage range"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Each junction also needs three metal layers meeting at a via stack."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c(d) = Σᵢ kᵢ,ᵢ₋d · xᵢ · yᵢ₋d**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "You also drew dashed extensions (R04, R14, R30, R40, R41)",
+   "reason": "The enumeration omits R03, whereas the drawn 5×5×5 device has six c-less corner crossings: R03, R04, R14, R30, R40, and R41.",
+   "reference": "ER021"
+  },
+  {
+   "component": "equations",
+   "quote": "matched filtering, polynomial multiplication, autocorrelation (x = y), multiplicative gating in neural nets",
+   "reason": "Polynomial multiplication is discrete convolution along constant index sums, whereas the stated constant-difference readout computes cross-correlation unless one input sequence is index-reversed.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Going up a green line, *i* and *j* both increase, so **c-line k ↔ lag d = i − j**. For example, Ic4 runs through R20, R31 and R42.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked it in `trigrid.py`: with uniform weights on the full parallelogram, the 9 c-line currents match `np.correlate(x, y, 'full')` exactly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon has 3+4+5+4+3 = **19 nodes**, which covers lags −2…+2.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor** at each node."
+ },
+ "quantitative_results": [
+  "Your shaded hexagon has 3+4+5+4+3 = **19 nodes**, which covers lags −2…+2.",
+  "That version needs **9** c-lines (2N−1), and that number turns out to matter.",
+  "My little sim confirms the passive tri-grid obeys superposition exactly.",
+  "with uniform weights on the full parallelogram, the 9 c-line currents match `np.correlate(x, y, 'full')` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "analog correlators and memtransistor arrays both exist. I haven't searched whether this triangular three-family layout has been published."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You'd get neat packing and banded sparsity, but nothing new to compute.",
+    "with plain resistors it's a pretty rearrangement of a crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **programmable weighted cross-correlation**, computed in one analog step.",
+    "With a device that multiplies at the node, the triangle's geometry turns into a bilinear correlation engine."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's two matrix-vector products added together, which a slightly bigger ordinary crossbar can already do.",
+    "You'd get neat packing and banded sparsity, but nothing new to compute."
+   ]
+  }
+ }
+}

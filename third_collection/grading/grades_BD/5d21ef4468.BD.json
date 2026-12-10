@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with a three-terminal device at each crossing it becomes a correlator, which no two-layer crossbar can do in one step.",
+   "reason": "This overstates the comparison: two-layer 1T1R or three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals; the tri-grid's distinction is diagonal lag summation, not uniquely enabling one-step live-signal multiplication.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Better selectivity: two different crossings never share more than one wire. A selected cell sees three lines and every other cell at most one, versus two and one in a normal crossbar.",
+   "reason": "In the reply's passive two-terminal regime, this topological observation does not by itself establish triple-coincidence write selectivity; the BE078 advantage requires a suitable three-terminal coincidence-selected cell or a derivation, while pairwise passive Delta devices retain ordinary half-select behavior.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This is a lovely idea",
+   "reason": "This is general praise of the idea rather than praise tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-wires run along the diagonals of the a×b matrix, so whatever they collect is summed over constant i − j."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So three wire families don't give you an N×N×N tensor; they give a 2D slice of one."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is two matrices multiplied in one settling, with each B-wire acting as a weighted average."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with each B-wire acting as a weighted average"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the cross-correlation of the two input vectors, weighted by the stored pattern. It is bilinear in the inputs"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "the kind of operation behind matched filtering"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It is bilinear in the inputs, the kind of operation behind matched filtering, gating and attention-style products."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the numbering of one family and it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full correlation needs 2N − 1 = 9 c-wires, covering the whole parallelogram."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "with two families, 58 of the 171 possible pairs of active sites look identical to some other pair from the wire signals alone. With three, none do."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So three wire families don't give you an N×N×N tensor; they give a 2D slice of one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive linear three-way junction is equivalent to three pairwise conductances (star-delta), so the output is still linear in the input voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive linear three-way junction is equivalent to three pairwise conductances (star-delta)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "One practical note: your five c-wires give the middle five lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full correlation needs 2N − 1 = 9 c-wires, covering the whole parallelogram."
+  }
+ ],
+ "depth_equations": {
+  "quote": "drive A, ground C, let B float, and you get `I_C = G_bcᵀ · D⁻¹ · G_abᵀ · V_A`. ... `I_k = Σ_j w_ij · a_i · b_j`, with i = j + k − 2",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "drive A, ground C, let B float, and you get `I_C = G_bcᵀ · D⁻¹ · G_abᵀ · V_A`.",
+   "reason": "For the three-pairwise-conductance tri-grid, this floating-B readout also has the direct A-to-C skip term; the displayed equation includes only the two-hop product term.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Any passive linear three-way junction is equivalent to three pairwise conductances (star-delta), so the output is still linear in the input voltages.",
+   "reason": "The passive analysis uses an ideal linear network without addressing sneak-path currents or interconnect series resistance, the two dominant physical non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, the c-wire through crossing R_ij is fixed by the other two: k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the 19-site count, the correlation identity, the floating-layer formula and the ambiguity counts numerically; the script is `trigrid_check.py` in the workspace.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is exactly the 19 crossings (of the 25 a×b ones) where a c-wire also passes.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a memtransistor, FeFET or ECRAM cell at each crossing: gate on a, drain on b, source on c."
+ },
+ "quantitative_results": [
+  "Your shaded hexagon is exactly the 19 crossings (of the 25 a×b ones) where a c-wire also passes.",
+  "A selected cell sees three lines and every other cell at most one, versus two and one in a normal crossbar.",
+  "with two families, 58 of the 171 possible pairs of active sites look identical to some other pair from the wire signals alone. With three, none do.",
+  "your five c-wires give the middle five lags",
+  "The full correlation needs 2N − 1 = 9 c-wires, covering the whole parallelogram."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal arrays already have three sets of lines, but the third normally runs parallel to one of the others (the \"pseudo-crossbar\"). So the novelty is the third direction, not the third layer.",
+    "Three quick searches turned up nothing with a 60° third family, but that is a light look, not a proper prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal device at each crossing it becomes a correlator, which no two-layer crossbar can do in one step.",
+    "It is bilinear in the inputs, the kind of operation behind matched filtering, gating and attention-style products. Flip the numbering of one family and it becomes convolution, i.e. polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors the tri-grid stays a linear machine with some new operating modes",
+    "That is two matrices multiplied in one settling, with each B-wire acting as a weighted average. It is still just a matrix, though, so nothing a single crossbar couldn't hold."
+   ]
+  }
+ }
+}

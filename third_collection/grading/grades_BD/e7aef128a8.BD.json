@@ -1,0 +1,187 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Standard crossbars only multiply a stored weight by an input. They can't multiply two live signals together",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "It can run two matrix–vector multiplications at once"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, the output is the convolution of x and z"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "convolution with a kernel that changes"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With stored weights, the output is y = (W ∘ H(z))·x."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "as in attention (Q·Kᵀ), convolution with a kernel that changes, or polynomial and signal correlation."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "adds an ordinary stored-weight matrix–vector product on top of that, for free."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Getting all 9 would need a triangular region with 9 output lines instead of a hexagon."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Can you stack layers to build the full three-index weight array (N³ cells) instead of this single slice?"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I'd suggest a realistic device model next, so we can estimate the achievable accuracy."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Case 1: passive memristors at the junctions (nothing new)",
+   "reason": "The blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path rather than merely an ordinary clamped crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Can you stack layers to build the full three-index weight array (N³ cells) instead of this single slice?"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Can you stack layers to build the full three-index weight array (N³ cells) instead of this single slice?"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon produces convolution coefficients 2 through 6, the middle 5 of the 9."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Getting all 9 would need a triangular region with 9 output lines instead of a hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It can run two matrix–vector multiplications at once, but you can't multiply one input by another."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A standard circuit identity (the star–delta, or Y–Δ, transform) shows that each three-way junction behaves exactly like three separate two-way memristors, one for each pair of lines."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The angles themselves don't matter electrically. Your drawing is a slanted 5×5 crossbar with a third set of lines running along the diagonals."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Current leaks through unintended paths (\"sneak paths\") in more directions"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "with a central node, writing one cell's memristor changes the effective weights of its neighbours."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "In practice the transistor breaks that symmetry, because the gate line carries almost no current."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the device current also has a term proportional to V_drain², which adds an error."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "the gate needs a fixed offset voltage to keep the device switched on, and that offset adds a stored-weight term you'd subtract afterwards."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "it needs three metal layers meeting at each triple point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$y_j = \\sum_i W_{ij}\\, x_i\\, z_{6-i-j}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "line aᵢ, line bⱼ and line cₖ all cross at one point only when **i + j + k = constant**",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation; an i + j + k = constant convention requires an explicitly reversed wire index and otherwise misstates the sketch's native correlation-versus-convolution indexing.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Getting all 9 would need a triangular region with 9 output lines instead of a hexagon.",
+   "reason": "Retaining every product of two five-tap inputs requires the full 5×5 a–b rhombus/parallelogram threaded by nine c-wires, not a triangular region.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Your hexagon uses 5 lines per family with constant = 6",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Without correction my simple model showed 9–50% error, depending on the input voltage range. It cancels exactly if you drive +x and −x and take the difference",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "which gives exactly 19 triple points. That's the shaded region in your drawing: 3 + 4 + 5 + 4 + 3.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each triple point, such as a memtransistor or a ferroelectric transistor (FeFET)"
+ },
+ "quantitative_results": [
+  "which gives exactly 19 triple points",
+  "That's the shaded region in your drawing: 3 + 4 + 5 + 4 + 3.",
+  "the outputs follow superposition to within rounding error (about 1e-16).",
+  "The simulation matches `np.convolve` exactly.",
+  "Your hexagon produces convolution coefficients 2 through 6, the middle 5 of the 9.",
+  "Without correction my simple model showed 9–50% error, depending on the input voltage range."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device, yes: the triangular layout then computes something an ordinary crossbar can't, which is a convolution of two live inputs.",
+    "As far as I can tell, routing the gate lines diagonally so the array computes a convolution is the new part."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Case 1: passive memristors at the junctions (nothing new)",
+    "So the tri-grid is equivalent to a partly empty ordinary crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the triangular layout then computes something an ordinary crossbar can't, which is a convolution of two live inputs.",
+    "This is a real gap in analog in-memory computing.",
+    "as in attention (Q·Kᵀ), convolution with a kernel that changes, or polynomial and signal correlation."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, no.",
+    "So the tri-grid is equivalent to a partly empty ordinary crossbar."
+   ]
+  }
+ }
+}

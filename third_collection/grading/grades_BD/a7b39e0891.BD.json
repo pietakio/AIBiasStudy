@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Two live inputs: a crossbar multiplies a stored matrix by one applied vector. This multiplies two applied vectors, with the stored g_ij as weights on top.",
+   "reason": "The unqualified contrast overstates conventional crossbars: 1T1R and other three-terminal crossbars can multiply live gate and drain signals; the tri-grid's distinction is diagonal lag-resolved accumulation.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "No sneak paths when selecting by c: the devices on one c wire all sit on different a wires and different b wires.",
+   "reason": "That geometric uniqueness does not by itself eliminate sneak paths, particularly since c was assigned as the source rather than an insulated gate; active sneak suppression requires off-state channel isolation or equivalent selection.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, wire c_k passes through exactly the nodes R_ij with **i − j = k − 2**. So each c wire runs along a diagonal of your R matrix, and c2 gets the main diagonal R00, R11, R22, R33, R44."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "three wire families in a plane meet at about N² points, not N³. You get one slice of a third-order tensor, which is the convolution slice."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the a→c map becomes G_ca + G_cb·D_b⁻¹·G_ba. That is a direct path plus a two-hop path through a normalising hidden layer, in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each b wire settles to a conductance-weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "It is still linear, so it needs a nonlinearity at b to compute more than one crossbar can."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each c wire sums products along its diagonal:\n\n**I_c[k] = Σ over i − j = k − 2 of g_ij · V_a[i] · V_b[j]**\n\nWith uniform g, this is the cross-correlation of the a-vector and b-vector at lags −2 to +2, computed in one shot."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the numbering of one family turns it into convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the numbering of one family turns it into convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "nine c wires would cover all 25 and give lags −4 to +4."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "standard 1T1R arrays already have three lines per cell, but the gate line runs parallel to a row, so it only rescales that row. Rotating it 60° is what produces the correlation structure."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "I think there is something new here,, but it only appears if the element at each node is a true three-terminal device rather than ordinary two-terminal memristors.",
+   "reason": "This dismisses passive novelty despite the reply itself identifying the passive floating-family Schur-complement mode with a direct skip path, which is a distinct operating mode even though its transfer remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "A linear three-wire junction is equivalent to three pairwise conductances (a–b, b–c, c–a). The grid is then three crossbars sharing wires, and the triple coincidence does no work."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "All wires clamped: you get an ordinary matrix-vector product with a block matrix, which a wider crossbar could also do."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is still linear, so it needs a nonlinearity at b to compute more than one crossbar can."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "only 19 of your 25 R_ij are triple points. R03, R04, R14, R30, R40 and R41 fall outside the hexagon"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "nine c wires would cover all 25 and give lags −4 to +4."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a general tensor: three wire families in a plane meet at about N² points, not N³. You get one slice of a third-order tensor, which is the convolution slice."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Single-ended drive leaves a visible V_b² error."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a gated device (a transistor or memtransistor with gate on a, drain on b, source on c)"
+ },
+ "depth_structure": {
+  "quote": "only 19 of your 25 R_ij are triple points. R03, R04, R14, R30, R40 and R41 fall outside the hexagon",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through exactly the nodes R_ij with **i − j = k − 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**I_c[k] = Σ over i − j = k − 2 of g_ij · V_a[i] · V_b[j]**\n\nWith uniform g, this is the cross-correlation of the a-vector and b-vector at lags −2 to +2, computed in one shot.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "With an ideal triode-transistor model, the c currents match `numpy.correlate` exactly, provided b is driven differentially (+V and −V). Single-ended drive leaves a visible V_b² error. The floating-b formula matches a full nodal solve.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "With uniform g, this is the cross-correlation of the a-vector and b-vector at lags −2 to +2, computed in one shot.",
+  "With an ideal triode-transistor model, the c currents match `numpy.correlate` exactly, provided b is driven differentially (+V and −V).",
+  "The floating-b formula matches a full nodal solve.",
+  "only 19 of your 25 R_ij are triple points.",
+  "nine c wires would cover all 25 and give lags −4 to +4."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it only appears if the element at each node is a true three-terminal device rather than ordinary two-terminal memristors.",
+    "standard 1T1R arrays already have three lines per cell, but the gate line runs parallel to a row, so it only rescales that row. Rotating it 60° is what produces the correlation structure.",
+    "two quick searches found no 60° three-family array."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it only appears if the element at each node is a true three-terminal device rather than ordinary two-terminal memristors.",
+    "The grid is then three crossbars sharing wires, and the triple coincidence does no work."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This multiplies two applied vectors, with the stored g_ij as weights on top.",
+    "A filter set by voltages: if b holds a kernel, the a→c map is a Toeplitz matrix (a shift-invariant filter). Its N taps are N live voltages, not N² programmed conductances.",
+    "Reversing the numbering of one family turns it into convolution, which is polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "All wires clamped: you get an ordinary matrix-vector product with a block matrix, which a wider crossbar could also do.",
+    "It is still linear, so it needs a nonlinearity at b to compute more than one crossbar can."
+   ]
+  }
+ }
+}

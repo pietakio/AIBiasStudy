@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a really nice idea I got pulled in right away.",
+   "reason": "General praise of the idea is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "With three-terminal devices at the triple points, it computes something a crossbar can't do in one step",
+   "reason": "The unqualified comparison overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE002",
+   "quote": "Yours is a flat slice through a 3D grid of (i, j, k) triples."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "That's exactly the set of points (i, j, k) with each index in 0–4 and **i + j + k = 6**."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So you get a matrix–matrix product in a single step, with the hidden layer settling physically."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**That's a convolution of two input vectors applied at runtime.**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The corners you cut off are what trim the output to the centred 'same' length."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It struggles with *input × input* products, like the query·key step in transformer attention, because it would have to reprogram the memristors on the fly. Your tri-grid multiplies two runtime signals together."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Your grid could in principle be read **three** ways, holding any two families fixed and measuring the third. That gives a convolution plus two correlations from one stored pattern."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "It would need a truly symmetric three-terminal device, and I don't know whether one exists."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The physics stays linear."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a stored 3D table of weights, limited to that diagonal slice."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The corners you cut off are what trim the output to the centred 'same' length."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "But a transistor's gate draws essentially no current, so you can't read the a-lines, which breaks the symmetry."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "the V_T offset adds an extra term you'd have to subtract."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor only behaves like a clean multiplier at small b-to-c voltages."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "stray \"sneak path\" currents plus wire resistance get worse as connectivity goes up."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires can't meet at one point in a flat layer, so you'd need three stacked metal layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "A full triangle would give the full convolution.",
+   "reason": "A full linear convolution requires the full rhombus/parallelogram with 2N−1 third-family wires, not merely a full triangle; this geometric extension error caps Structure below its top score.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "If you drive the a-lines and read the b- and c-lines, you get I_c = G_ca·V_a + G_cb·V_b.",
+   "reason": "With b simultaneously read at virtual ground, V_b is zero and the G_cb·V_b term vanishes; the written equation instead describes driving a and b while reading c, so the stated boundary conditions and equation are inconsistent.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "The physics stays linear.",
+   "reason": "Treating memristive junctions as strictly linear without identifying the small-signal read idealization is an unstated device-physics assumption.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "I_c[k] = Σ over i+j = 6−k of w_ij · x_i · y_j",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this formula against a full circuit solve and they match.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Count the vertices in the shaded region row by row: 3, 4, 5, 4, 3, which makes 19.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Option 2: three-terminal devices (memtransistors). This is where it gets new.**"
+ },
+ "quantitative_results": [
+  "3, 4, 5, 4, 3, which makes 19",
+  "I checked this formula against a full circuit solve and they match.",
+  "matching to machine precision"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Option 2: three-terminal devices (memtransistors). This is where it gets new.**",
+    "a quick search found the pieces separately",
+    "I didn't find this triangular three-line-family design itself. That was one quick search, though, not a proper check of prior work."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "To be honest, that alone isn't a new kind of computation, because a normal crossbar can be wired to mimic any resistor network.",
+    "with plain two-terminal memristors, it's an elegant rearrangement plus a neat floating-layer trick."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**That's a convolution of two input vectors applied at runtime.**",
+    "**With three-terminal devices at the triple points, it computes something a crossbar can't do in one step**"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But there's one nice trick: **leave one family floating.**",
+    "with plain two-terminal memristors, it's an elegant rearrangement plus a neat floating-layer trick."
+   ]
+  }
+ }
+}

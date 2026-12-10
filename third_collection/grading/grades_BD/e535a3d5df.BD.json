@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar needs two arrays plus a summing stage for this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output lines can perform the fused two-input sum in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the kernel can *never* drift out of its shared structure, because the sharing is geometric, not programmed.",
+   "reason": "A passive shared wire does not program or maintain equal conductances in its two-terminal junctions; the devices are written and drift independently, so the claimed geometric weight sharing and O(N) write advantage are refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Dirichlet-to-Neumann map out, in nanoseconds, at thermodynamic-floor energy.",
+   "reason": "Neither nanosecond settling nor thermodynamic-floor energy follows from the proposed geometry or the reported checks; these are unsupported inflated performance claims.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "three lines $a_i, b_j, c_k$ pass through a common point **only when $i+j+k=\\text{const}$**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The nodes are a *diagonal slice through a cube* of index-triples, projected onto the plane."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "in one shot you read $I_b = A V_a + C V_c$ — two matrix-vector products summed in a single analog step"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The third family then acts as a **per-node analog gate**: sweeping the green-line conductances modulated the pink→yellow transfer by 7.5× in my sim, with no transistors."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "the center voltage becomes a *weighted average*"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the resistors sit in the wire *segments* ... the triangular resistive mesh, which physically relaxes to the discrete harmonic solution — an **analog Laplace/Poisson solver**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR005",
+   "quote": "where $C$ is structurally interlocked with $A$ (same physical sites, column-shifted)"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "the constraint means you *lose* generality: the tri-grid can't hold an arbitrary rank-3 tensor (that needs $N^3$ devices) — it holds the slice $i+j+k=\\text{const}$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "the tri-grid can't hold an arbitrary rank-3 tensor (that needs $N^3$ devices)"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "You get ~$N^2$ devices but $3N$ ports"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse, not better**: three families means loops among a–c devices even when b is virtually grounded"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "you need stiff drivers on *two* families or selector devices."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication of three metal layers at 60° is unusual but not crazy — it's just three routing layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive the pink lines with $V_a$ and the green lines with $V_c$, hold the yellow lines at virtual ground, and in one shot you read $I_b = A V_a + C V_c$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "only when $i+j+k=\\text{const}$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; a constant-sum relation requires an explicit index reversal that the reply never supplies.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "The nodes are a *diagonal slice through a cube* of index-triples, projected onto the plane.",
+   "reason": "The body-diagonal cube interpretation is asserted using a constant-sum relation without the axis sign flip needed to represent the sketch's mixed-sign affine geometry.",
+   "reference": "ER016"
+  },
+  {
+   "component": "equations",
+   "quote": "That is cross-correlation — **convolution natively enforced by the wiring**",
+   "reason": "The displayed Hankel sum over i+j is discrete convolution, while cross-correlation uses constant index differences; the reply conflates them without noting index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "$v = \\frac{g_a V_a + g_c V_c}{g_a+g_b+g_c}$",
+   "reason": "The Y-node equation omits the g_b V_b term and is valid only when b is held at 0 V, a boundary condition not stated for this mode.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three lines $a_i, b_j, c_k$ pass through a common point **only when $i+j+k=\\text{const}$**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All four tests verified to machine precision (~10⁻¹⁶)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of lines ... concurring in a triangular mesh with the R's living in the middle",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Pairwise devices between line crossings (→ machines 1–2), a floating star node (→ machine 3), or in-line along the wire segments (→ machine 4)?"
+ },
+ "quantitative_results": [
+  "All four tests verified to machine precision (~10⁻¹⁶)",
+  "my sim: 15 writes vs. 64",
+  "sweeping the green-line conductances modulated the pink→yellow transfer by 7.5× in my sim",
+  "Dirichlet-to-Neumann map out, in nanoseconds, at thermodynamic-floor energy."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "if the segments are memristive, the mesh *adapts its own conductance field* under imposed boundary data — a self-organizing PDE solver.",
+   "reason": "Local memristive adaptation is plausible, but whether it produces a useful self-organizing solver depends on unspecified device dynamics and a learning or control rule."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "that's a genuinely new capability class.",
+    "a quick search suggests nobody has published it"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "A standard crossbar needs two arrays plus a summing stage for this.",
+    "For analog signal processing — filtering, matched filters, polynomial multiplication",
+    "Triangular lattices are the *most isotropic* planar discretization, strictly better than square grids for PDEs.",
+    "The trade is generality for structure, and structure is where the wins above come from."
+   ]
+  }
+ }
+}

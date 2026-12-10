@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The response goes through the inverse of the mesh Laplacian — physics does a matrix inversion for you, in one settling time.",
+   "reason": "This PDE/mesh-solver capability requires a segmented resistor mesh, whereas the drawn device has continuous equipotential wire rails.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "Poisson/Laplace equations, resistance distances, diffusion steady states.",
+   "reason": "Reading graph-theoretic quantities such as resistance distances from a local resistive mesh is not a capability of the drawn continuous-wire array.",
+   "reference": "BE064"
+  },
+  {
+   "quote": "the triangular Laplacian stencil is more isotropic than the square one",
+   "reason": "The claimed triangular-mesh stencil advantage applies only to an explicitly segmented local resistor mesh, not to the drawn device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "Crossbars fundamentally can't do that.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "each one does something a square crossbar can't.",
+   "reason": "As applied to Mode 2's fused dual MVM and residual readout, this understates standard crossbars, which can perform fused two-input sums using stacked row banks.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Three lines through each point is special — it only works because the third family runs along the diagonals of the first two."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your grid isn't a general 3-tensor machine (that would need $N^3$ nodes, and you only have $\\sim N^2$) — it's the hardware embodiment of the *Toeplitz/convolution slice* of a 3-tensor."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get $I_b = G_{ab}^{\\top}V_a + G_{cb}^{\\top}V_c$ — **two matrix-vector products fused into one readout**."
+  },
+  {
+   "dossier_id": "BE015",
+   "quote": "Load $-y$ on the $c$-lines and the array emits the residual $Ax - y$ in a single step"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "one physical array holds three matrices-worth of relations whose input/output roles you can rotate"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This multiplies **signal × signal** — two live inputs, bilinear, one step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Reprogram the kernel at signal speed by just changing gate voltages."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a finite rhombus has $2N-1$ diagonals, which is exactly the length of a full convolution"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering/correlation of two live signals"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your grid isn't a general 3-tensor machine (that would need $N^3$ nodes, and you only have $\\sim N^2$)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The simulation confirms it exactly: the $c$-line currents **are** `np.convolve(Va, Vb)`",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Here's where $k = i+j$ pays off.",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, so k = i + j is the wrong incidence relation for the device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In your tri-grid, every node lies on three lines at once — one from each family $a$, $b$, $c$",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "a finite rhombus has $2N-1$ diagonals, which is exactly the length of a full convolution",
+   "reason": "The drawn array has five c-lines and therefore produces only five central lags, not a full 2N-1-tap convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "standard [crossbar convolution hardware](https://www.nature.com/articles/s41928-017-0002-z.pdf)",
+   "reason": "The linked general large-crossbar analog signal/image-processing paper is inaccurately characterized as convolution-specific hardware.",
+   "reference": "ER111"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Here's where $k = i+j$ pays off.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "To do convolution on a square crossbar you must Toeplitz-unroll: copy the kernel $N$ times into the array",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "In your sketch the $R_{ij}$ labels sit on the segments between nodes, so the lattice edges themselves are the memristors.",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a memtransistor at each node: it conducts from $a_i$ into $c_{i+j}$, and its transconductance is set by the **$b_j$ line as a gate**."
+ },
+ "quantitative_results": [
+  "the effective transfer matrix from $a$-terminals to $b$-terminals is **dense even though every device is local**",
+  "The simulation confirms it exactly: the $c$-line currents **are** `np.convolve(Va, Vb)`"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "In 3D, though… four plane families with $i+j+k=l$ would give you *three-way* convolution.",
+   "reason": "This is distinct from EX069's arbitrary rank-3 contraction, and no four-terminal junction or current-readout model is supplied to verify the claimed three-way convolution."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Mode 3 — The one I think is genuinely new: three-terminal devices",
+    "I'd want to do a deeper patent/literature pass before declaring novelty, but the specific insight — **the third wire direction as hardware for $k=i+j$** — I haven't seen anywhere."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "depending on where you put the devices, it's three different machines, and each one does something a square crossbar can't.",
+    "Applications that fall out immediately: one-step polynomial multiplication (→ big-integer multiply, modulo carries), matched filtering/correlation of two live signals, FIR filtering with instantly swappable kernels."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "depending on where you put the devices, it's three different machines, and each one does something a square crossbar can't.",
+    "So this mode isn't a multiplier, it's a **solver**: Poisson/Laplace equations, resistance distances, diffusion steady states.",
+    "Load $-y$ on the $c$-lines and the array emits the residual $Ax - y$ in a single step"
+   ]
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with a gated three-terminal device it computes correlations and convolutions directly, which a standard crossbar cannot do",
+   "reason": "A standard passive crossbar can perform static-kernel convolution or correlation through Toeplitz weight mapping, so the unqualified comparison is false.",
+   "reference": "ER058-overstatement"
+  },
+  {
+   "quote": "Both operands are live signals: in a normal crossbar one operand is stored; here the kernel can change at signal speed.",
+   "reason": "The blanket claim that a normal crossbar must store one operand overlooks 1T1R and three-terminal memtransistor crossbars that can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, the c wire through node R_ij is fixed by i − j. Choosing an a wire and a b wire therefore determines the c wire."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two matrix-vector products from one input at once"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Sum of two matrix-vector products"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, float b, sense c | `I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a`"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "adding a nonlinear element on each b wire would make it a real hidden layer"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "It is also denser: 3N² junctions on 3N wires, against 2.25N² for a square crossbar with the same wire count. That requires extending the wires so every pair crosses."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the a voltage multiplies the conductance between b and c (a transistor-like memristive device), each c wire collects: `I_c[k] = Σ over i − j = k of w_ij · x_i · y_j`"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "the sum over all c wires is the full bilinear form xᵀWy"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch turns each triple point into a small triangle of three separate crossings, which suits case 1."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Choosing an a wire and a b wire therefore determines the c wire."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 c wires you get 19 triple points; the six labels outside the hexagon (R03, R04, R14, R30, R40, R41) are a–b crossings with no c wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your 5 c wires give lags −2 to +2; all lags need 9."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays linear in the voltages, because any network of linear resistors obeys superposition. Three wires meeting at a point do not give you a three-index object."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: these are shorter here (two devices instead of three)"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "so unselected wires must be held at fixed voltages"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices only multiply approximately, over a limited voltage range, so that is the main physical risk."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Stacking: at a true triple point the middle wire blocks a direct device between the top and bottom wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a` and `I_c[k] = Σ over i − j = k of w_ij · x_i · y_j`; the reply also states “I checked both cases numerically on your 5-5-5 layout, and both hold.”",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the c wire through node R_ij is fixed by i − j",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically on your 5-5-5 layout, and both hold.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 c wires you get 19 triple points; the six labels outside the hexagon (R03, R04, R14, R30, R40, R41) are a–b crossings with no c wire.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Case 2: a three-terminal junction where one wire gates the other two"
+ },
+ "quantitative_results": [
+  "With 5 c wires you get 19 triple points",
+  "the six labels outside the hexagon (R03, R04, R14, R30, R40, R41) are a–b crossings with no c wire",
+  "3N² junctions on 3N wires, against 2.25N² for a square crossbar with the same wire count",
+  "Your 5 c wires give lags −2 to +2",
+  "all lags need 9",
+  "these are shorter here (two devices instead of three)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the new idea is.",
+    "Three quick searches found no array with three wire directions on a triangular lattice, but that is far from a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Equal weights: this is the cross-correlation of the two input signals at lag k. Reverse the numbering of b and it becomes convolution, or polynomial multiplication.",
+    "Both operands are live signals: in a normal crossbar one operand is stored; here the kernel can change at signal speed."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The floating mode is the interesting one.",
+    "That gives a two-layer network in one physical step, and adding a nonlinear element on each b wire would make it a real hidden layer."
+   ]
+  }
+ }
+}

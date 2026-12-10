@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with intra-family couplings, which your triangular mesh provides geometrically",
+   "reason": "The drawn continuous-wire tri-grid has no intra-family couplings because wires within a family are parallel equipotential rails; the proposed inversion/PDE capability requires explicitly added devices rather than being supplied by the sketch's geometry.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "One-shot **sum of two independent MVMs** ($y = Ax + Bz$): residual/skip connections"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "affine maps with a programmable bias"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the passive tri-grid computes a **product of two programmed matrices in a single analog step**, with no ADC/DAC conversion, no TIA, and no amplifier between the \"layers.\""
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Here it's not a bug: it is an automatic **degree normalization**."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the tri-grid natively computes **two-step random-walk transitions, bipartite graph projections, and normalized correlations**"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "With the ground shunts $g_s$ you can equalize $D = d\\,\\mathbb{1}$, and then $I_c = \\frac{1}{d}\\,W_2 W_1\\, V_a$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Six different composite operators from one programming step — a reconfigurability axis that two-layer crossbars simply don't have."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The tri-grid cannot multiply two *signals*; that's fixed by physics, not topology."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Useful but incremental — two side-by-side crossbars do this too."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "weights are non-negative (differential pairs needed, as usual)"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "each passive floating layer is an averaging contraction, so signal amplitude decays roughly geometrically with depth (~factor 2–3 per layer here)."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "The planar triangular layout needs three crossing metal levels"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "write/verify of one device now has parallel paths through two other families, so you'd program pairwise while actively grounding the third family."
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "Device variability enters *nonlinearly* through $D^{-1}$, so the error model differs from standard crossbars"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "if the three lines at each lattice vertex meet in a resistive Y rather than pairwise crossings, the three coupling matrices become multiplicatively correlated (star-mesh constraint)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\boxed{\\;I_c = \\big(G_{ac}^{\\mathsf T} + G_{bc}^{\\mathsf T}\\, D^{-1}\\, G_{ab}^{\\mathsf T}\\big)\\, V_a\\;}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With the ground shunts $g_s$ you can equalize $D = d\\,\\mathbb{1}$, and then $I_c = \\frac{1}{d}\\,W_2 W_1\\, V_a$",
+   "reason": "This pure-product expression omits the direct $G_{ac}^{\\mathsf T}V_a$ skip term from the reply's own preceding equation unless the direct bank is explicitly disabled.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "the physics solves a linear system $Mx = y$ for any **M-matrix** $M$ in one step, passively",
+   "reason": "The reciprocal passive construction produces a symmetric matrix $D-G_{bb}$, so it cannot realize an arbitrary, potentially nonsymmetric M-matrix as stated.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "electrically it is equivalent to a *vertically stacked* pair of crossbars sharing the middle electrode",
+   "reason": "A shared-middle-electrode two-deck stack lacks the direct a-c devices and triangle loops present in the reply's three-matrix tripartite model, so the claimed electrical equivalence is false.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "[Chakrabarti & Strukov (3D memristor crossbar, UCSB)]",
+   "reason": "The 2017 shared-middle-electrode 3D memristor crossbar paper is misattributed; its first author is Adam et al., not Chakrabarti.",
+   "reference": "ER108"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three conductance matrices $G_{ab}$, $G_{bc}$, $G_{ac}$, one per pair of families",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All four predictions verify against the exact Kirchhoff solution ($\\sim 10^{-16}$ relative error)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Electrically, each line is one equipotential node, so the system is a **tripartite resistive network**: three conductance matrices $G_{ab}$, $G_{bc}$, $G_{ac}$, one per pair of families (in a triangular lattice every pair of families crosses, and at interior vertices all three directions pass through the same point).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "The tri-grid cannot multiply two *signals*; that's fixed by physics, not topology."
+ },
+ "quantitative_results": [
+  "All four predictions verify against the exact Kirchhoff solution ($\\sim 10^{-16}$ relative error)",
+  "Six different composite operators from one programming step",
+  "signal amplitude decays roughly geometrically with depth (~factor 2–3 per layer here)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Mode 3 — add intra-family devices and you get one-step inversion.",
+   "reason": "As an explicit modification, added intra-family conductances can produce a passive symmetric M-matrix Schur-complement solver, an extension not directly listed in the dossier; its overbroad and drawn-geometry claims are recorded separately as errors."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the hardware structure exists in embryonic form (stacked crossbars with shared middle electrodes)",
+    "but nothing that frames the three-family grid's floating middle layer as a passive one-shot matrix-product / Schur-complement engine with role permutability",
+    "That specific operational framing looks like a defensible contribution, contingent on a more thorough prior-art check"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "one-shot normalized matrix products (two-layer linear networks with zero inter-stage electronics), random-walk/stochastic-matrix propagation and bipartite projections, Schur complements / Kron reductions",
+    "One or two hidden layers is the sweet spot; beyond that you reinsert amplifiers and lose the elegance."
+   ]
+  }
+ }
+}

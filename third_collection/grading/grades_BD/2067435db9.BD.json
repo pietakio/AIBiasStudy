@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labeling it's **k = i − j + 2**: c2 runs through R00, R11, R22, R33, R44, and c0 runs through R02, R13, R24."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's a 2D slice of a 3D index space, not a full cube."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's two matrix-vector products summed in one read, which is handy for something like a recurrent-network update, h = Wx + Uh."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **correlation (or convolution) of two live signals**. The input x is on the red wires and the kernel u arrives electrically on the green wires."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Weight-sharing comes for free, because each green wire is one kernel tap."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If you also make the β_ij programmable, each node holds a stored weight that a live signal modulates."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It shows up in attention-style operations, matched filtering and signal correlation, and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "During writes, the green line could act as a third factor, so a node only updates when red, yellow, and green signals coincide."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "It shows up in attention-style operations, matched filtering and signal correlation, and polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "With three families of lines, you don't get N³ crossing points. You get about N², because once you pick a red line `a_i` and a yellow line `b_j`, the green line through that point is already decided."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "So for 5 lines per family there are **19 triple nodes** (your shaded hexagon) plus **6 corners where only a and b cross** (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "it never multiplies two input signals together. The cross-term in the simulation came out at exactly 0, so you don't get a \"three-way tensor contraction\" from plain memristors."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-way node needs something like a little star of three memristors meeting at a floating center point."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "a star of three conductances is mathematically equivalent to a triangle of three pairwise conductances (the Y–Δ transform). So a passive tri-grid is **three banded crossbars sharing one footprint**."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "a triangular lattice is topologically just a square grid with one family of diagonals added. The 60° angles are lovely, but anything new has to come from how the diagonal wires are used."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor only behaves as a clean multiplier over a small voltage range and above threshold."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The transistor only behaves as a clean multiplier over a small voltage range and above threshold."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values would need differential pairs or offsets."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance and stray current paths across the array get more complicated."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers plus vias"
+  }
+ ],
+ "depth_equations": {
+  "quote": "the green currents give **G_acᵀV_a + G_bcᵀV_b** ... **I_b,j = Σᵢ β_ij · u_(i−j+2) · x_i** ... My simulation matches the math exactly",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "If you look at only the a–b connections, they form a **banded matrix**: entry (i, j) exists only when |i − j| ≤ 2.",
+   "reason": "The drawn a–b matrix has devices at all 25 crossings; the six corner crossings lack a c-wire, not an a–b device, so only the secondary family couplings are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "By symmetry, the same holds for every pair of families.",
+   "reason": "Under k = i − j + 2, at least one secondary coupling has constant-sum anti-diagonal/Hankel support rather than the same constant-difference Toeplitz band.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "That's a **correlation (or convolution) of two live signals**.",
+   "reason": "The constant-difference sum natively expresses cross-correlation, and calling it convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labeling it's **k = i − j + 2**",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I simulated that ... The cross-term in the simulation came out at exactly 0 ... The transistor only behaves as a clean multiplier over a small voltage range and above threshold ... That was only a quick search, not a proper literature review.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "So for 5 lines per family there are **19 triple nodes** (your shaded hexagon) plus **6 corners where only a and b cross** (R03, R04, R14, R30, R40, R41).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each node, such as a memtransistor, ferroelectric transistor (FeFET), or electrochemical RAM (ECRAM) cell. The green line becomes the gate."
+ },
+ "quantitative_results": [
+  "there are **19 triple nodes** (your shaded hexagon)",
+  "plus **6 corners where only a and b cross**",
+  "The cross-term in the simulation came out at exactly 0",
+  "My simulation matches the math exactly (right panel)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets genuinely new: make the third wire a gate",
+    "Neither search turned up your idea of gate lines running along the diagonals of a triangular lattice. That was only a quick search, not a proper literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Reality check: with ordinary memristors it stays linear",
+    "So a passive tri-grid is **three banded crossbars sharing one footprint**.",
+    "anything new has to come from how the diagonal wires are used."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Why that matters: a normal crossbar only multiplies a live input by stored weights.",
+    "It shows up in attention-style operations, matched filtering and signal correlation, and polynomial multiplication.",
+    "There's a bonus for learning, too."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's two matrix-vector products summed in one read, which is handy for something like a recurrent-network update, h = Wx + Uh.",
+    "So a passive tri-grid is **three banded crossbars sharing one footprint**."
+   ]
+  }
+ }
+}

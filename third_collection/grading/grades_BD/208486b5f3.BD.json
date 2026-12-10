@@ -1,0 +1,136 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "All three lines meet at 19 points (your shaded hexagon), and the 6 corner crossings (R03, R04, R14, R30, R40, R41) are a-b only."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit still obeys superposition (my simulation confirms it), so all you get is sums of ordinary matrix-vector multiplies."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear passive three-terminal element can be redrawn (Y–Δ transform) as three pairwise conductances: a↔b, b↔c and c↔a. So the tri-grid becomes three overlapping crossbars, two of them sparse and banded."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Roles aren't symmetric: gates draw almost no current, so the gate family is input-only. Your three families end up with three distinct jobs."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "transistors only multiply approximately, and only in part of their operating range."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "The usual crossbar problems (voltage drop along the wires, device variability) still apply."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Handling negative values needs differential pairs or offset tricks."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual crossbar problems (voltage drop along the wires, device variability) still apply."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "The hard part is a three-terminal device with a via landing at every triple crossing."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, c-line k passes through crossing R_ij when k = i − j + 2. So the tri-grid is a square crossbar with a third set of wires running diagonally."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon's tapering edges match how the extreme lags have fewer overlapping terms."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a three-terminal memory device at each junction, like a memtransistor or FeFET. In its linear (triode) region, the current is roughly I ≈ w · V_gate · V_drain. Let the a-lines carry signal x (drain), the c-lines carry signal y (gate), and read currents on the b-lines"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "All three lines meet at 19 points (your shaded hexagon), and the 6 corner crossings (R03, R04, R14, R30, R40, R41) are a-b only."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From your labels, c-line k passes through crossing R_ij when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_j = Σᵢ w_ij · xᵢ · y₍ᵢ₋ⱼ₊₂₎ ... I checked this numerically against `np.correlate` and it matches."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Roles aren't symmetric: gates draw almost no current, so the gate family is input-only. ... transistors only multiply approximately, and only in part of their operating range. Handling negative values needs differential pairs or offset tricks. The usual crossbar problems (voltage drop along the wires, device variability) still apply."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER050",
+   "component": "rigor",
+   "quote": "Any linear passive three-terminal element can be redrawn (Y–Δ transform) as three pairwise conductances",
+   "reason": "Y–Δ equivalence into pairwise resistive conductances requires reciprocity as well as linearity, so the statement is overbroad for arbitrary passive linear three-terminal elements."
+  }
+ ],
+ "quantitative_results": [
+  "All three lines meet at 19 points (your shaded hexagon)",
+  "the 6 corner crossings (R03, R04, R14, R30, R40, R41) are a-b only",
+  "The circuit still obeys superposition (my simulation confirms it)",
+  "I checked this numerically against `np.correlate` and it matches."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "so all you get is sums of ordinary matrix-vector multiplies. That's useful, but it's not a new kind of computation.",
+   "reason": "This summary dismisses the passive design as only summed ordinary MVMs while overlooking the cyclic three-family floating-wire Schur-complement operating mode."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar computes (programmed weights) × (live data). It can do convolution, but only if you first program one signal into the array as a matrix. Your tri-grid with gated junctions multiplies two live signals against each other in one step, with no reprogramming.",
+   "reason": "The unqualified comparison understates conventional 1T1R and three-terminal memtransistor crossbars, which can also multiply a live gate-line signal by a live drain-line signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal memory device at each junction, like a memtransistor or FeFET."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful, but it's not a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I don't know whether a diagonal-gate triangular layout has been explored. I haven't searched yet and can do that next."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So the tri-grid becomes three overlapping crossbars, two of them sparse and banded.",
+    "so all you get is sums of ordinary matrix-vector multiplies. That's useful, but it's not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid with gated junctions multiplies two live signals against each other in one step, with no reprogramming.",
+    "That fits tasks like matched filtering, comparing two sensor streams, or fast polynomial products."
+   ]
+  }
+ }
+}

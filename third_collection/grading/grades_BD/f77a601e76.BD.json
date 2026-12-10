@@ -1,0 +1,189 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid has $\\sim N^2$ triple points, so it stores the constrained slice $i+k=m$ of $T_{ikm}$, not a general rank-3 tensor ($N^3$ devices)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "things a resistive crossbar fundamentally cannot do in one pass because its device current is (conductance × one voltage), never (voltage × voltage)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This degenerates into two crossbars sharing input lines ($I_b = G^{ab\\,T} V_a$, $I_c = G^{ac\\,T} V_a$). Useful for fan-out but not new."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Nonnegativity** of conductances still forces differential pairs for signed weights, exactly as in 2D crossbars."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The $D^{-1}$ normalization makes the product term row-stochastic-like (a two-step random-walk/diffusion operator), which is a limitation for arbitrary linear algebra"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The third family adds parasitic current loops; Regime B deliberately *uses* those paths"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "The virtual-ground discipline that saves rectangular crossbars still works, but now two families must be clamped."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Regime C needs analog-gate three-terminal memory. MoS₂ memtransistors (Sangwan et al., *Nature* 2018) and ECRAM are the natural candidates; both are less mature than RRAM."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That index arithmetic, \"output index = sum of input indices,\" is exactly the index structure of **polynomial multiplication / convolution**."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a $5\\times 5$ rhombus of vertices is threaded by $2N-1 = 9$ horizontal lines, not 5"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "This degenerates into two crossbars sharing input lines ($I_b = G^{ab\\,T} V_a$, $I_c = G^{ac\\,T} V_a$). Useful for fan-out but not new."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So a *passive* tri-grid computes a **normalized product of two stored matrices plus a skip connection** — structurally a two-layer linear network with a residual term, in one physical relaxation, no inter-layer buffers or ADCs."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The $D^{-1}$ normalization makes the product term row-stochastic-like"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "precisely the right object for Markov-chain propagation, diffusion maps, and graph-based smoothing."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "hardware low-rank factorization: store $W \\approx BA$ in $O(NM + MP)$ devices instead of $NP$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform $G$, this is **full linear convolution $x * w$ of two *live analog signals* in one step**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the geometry does the weight-sharing, and *both* operands are instantaneous voltages."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That makes it a one-shot analog **correlator/matched filter** with electronically steerable reference"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With $G_{ik}$ programmed non-uniformly, the array computes a general **bilinear form** $I_m = \\sum_{ik} T_{ikm}\\, x_i w_k$ with the rank-3 tensor $T$ supported on the slice $i+k=m$. So: multiplicative gating, attention-like similarity products, quadratic forms"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The triple point gives you coincidence of *three* signals, $\\Delta G \\propto x_i w_k z_m$ on the slice — a hardware-native neuromodulated (three-factor) Hebbian rule"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "a tri-grid version solving tripartite-Laplacian systems would be a natural extension."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "One small correction to the sketch that is actually a feature: a $5\\times 5$ rhombus of vertices is threaded by $2N-1 = 9$ horizontal lines, not 5"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "m = i + k"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I verified this against a full graph-Laplacian KCL solve in `trigrid_analysis.py` (agreement to $10^{-16}$)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I verified this against a full graph-Laplacian KCL solve in `trigrid_analysis.py` (agreement to $10^{-16}$)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "m = i + k",
+   "reason": "The drawn labelling implies the constant-difference relation c = a - b + 2; the reply instead asserts a constant-sum relation and treats the sketch as misdrawn rather than deriving an equivalent relation by reversing an index."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "a $5\\times 5$ rhombus of vertices is threaded by $2N-1 = 9$ horizontal lines, not 5",
+   "reason": "The sketch has five wires per family, 19 triple junctions in a hexagonal active region, and five central lags; assuming nine lines and full linear convolution describes a modified layout, not the drawn device."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "The rank of the effective operator is capped at the size of the middle family",
+   "reason": "Only the indirect two-hop product term has rank at most the number of floating wires; the direct skip term generally makes the complete effective operator full rank."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "With uniform $G$, this is **full linear convolution $x * w$ of two *live analog signals* in one step** — verified in the script against `np.convolve`, exact.",
+   "reason": "The stated junction current contains an unspecified g(w_k), so exact convolution requires an ideal linear-through-zero multiplying response; real gated devices also introduce bias and quadratic terms that the claimed exact verification does not address."
+  }
+ ],
+ "quantitative_results": [
+  "a $5\\times 5$ rhombus of vertices is threaded by $2N-1 = 9$ horizontal lines, not 5",
+  "(agreement to $10^{-16}$)",
+  "verified in the script against `np.convolve`, exact"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR035/CR036/CR037-misapplied",
+   "quote": "**Sneak paths get worse, not better.** The third family adds parasitic current loops; Regime B deliberately *uses* those paths, but Regimes A/C need the unused pairwise couplings to be absent or gated off.",
+   "reason": "The objection is valid for passive two-terminal junctions but is misapplied to Regime C: an insulated transistor gate adds no DC conduction path, and off-state channels isolate unselected active cells."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar can only convolve by storing a Toeplitz matrix with $O(N^2)$ redundant copies of the kernel, and the kernel is frozen in conductances.",
+   "reason": "This understates conventional active 1T1R and three-terminal crossbars, which can combine live gate-line and drain-line signals; the frozen-Toeplitz restriction applies to passive two-terminal resistive reads, not standard crossbars generally."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (memtransistor, gated RRAM, ECRAM-style cell) at each triple point"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Regime A is not new, Regime B is a modest but publishable twist on known 3D-stacking ideas (the passive normalized-product reading seems underexplored)"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the real novelty lies.",
+    "Regime C is where I'd place the bet"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So a *passive* tri-grid computes a **normalized product of two stored matrices plus a skip connection** — structurally a two-layer linear network with a residual term, in one physical relaxation, no inter-layer buffers or ADCs."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "geometric weight-sharing plus live bilinear operands",
+    "the VSA-binding and three-factor-plasticity applications give it two distinct audiences."
+   ]
+  }
+ }
+}

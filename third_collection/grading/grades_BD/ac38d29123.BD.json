@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "whichever family you drive and whichever you read, you get a different product",
+   "reason": "After fixing the c-lines as transistor gates, this overstates the active device's directional symmetry: an insulated gate cannot generally serve as a current-summing readout, leaving only two of the three readout directions usable.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**k = i − j + constant**"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "What you do get is **three coupled matrices** (a↔b, b↔c, c↔a) packed into one plane."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "reading the c-lines gives **I_c = G_ca·V_a + G_cb·V_b**, so the sum of two matrix-vector products comes out in one step."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A general three-index tensor has N³ entries, but a flat array only has about N² devices, so it can only hold one N²-sized slice of the tensor."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all W = 1, this is exactly the **cross-correlation of x and z**. My simulation matched numpy's correlation (right panel)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With a general W, you get a **weighted correlation**."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**Three-factor learning:** neuroscience has learning rules of the form pre × post × modulator. The diagonal lines could carry that third signal, which would let you update weights along one diagonal at a time."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors, the third layer doesn't let the grid compute anything new.",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which provides a distinct cyclic three-family operating mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Superposition holds, so it's **purely linear**. With linear passive parts, Kirchhoff's laws always give a linear map, however the wires are arranged."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So in this version, the tri-grid packs three crossbars into one plane. That's convenient, but it doesn't compute anything new."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So in this version, the tri-grid packs three crossbars into one plane."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A general three-index tensor has N³ entries, but a flat array only has about N² devices, so it can only hold one N²-sized slice of the tensor."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers stacked at every node, so fabrication is harder."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors aren't perfectly linear in the gate voltage, and the source voltage also matters."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values would need differential encoding."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and sneak currents still apply, as in normal crossbars."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon boundary means the lags near the edges get fewer terms."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The whole array reduces to **I = L·V**, a 15×15 matrix that is symmetric and has rows summing to zero (a Laplacian).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In a triangular grid, every crossing sits on exactly one line from each family.",
+   "reason": "Six corner a–b crossings in the drawn device lack a c-wire, so not every crossing is a triple junction.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "(R30, R40 and R41 in your sketch fall outside it, where only two wires cross.)",
+   "reason": "The enumeration omits the other three c-less corners, R03, R04 and R14.",
+   "reference": "ER021"
+  },
+  {
+   "component": "equations",
+   "quote": "That **i − j** is the index pattern of convolution and correlation.",
+   "reason": "Constant-difference indexing natively gives cross-correlation, whereas discrete convolution requires constant-sum indexing or reversal of one sequence.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**k = i − j + constant**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "My simulation matched numpy's correlation (right panel).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, the region where all three overlap is a hexagon of **19 triple nodes**, which matches your shaded area.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Devices like this exist (memtransistors, ECRAM-style synapses)."
+ },
+ "quantitative_results": [
+  "With 5 lines per family, the region where all three overlap is a hexagon of **19 triple nodes**, which matches your shaded area.",
+  "The whole array reduces to **I = L·V**, a 15×15 matrix that is symmetric and has rows summing to zero (a Laplacian).",
+  "My simulation matched numpy's correlation (right panel)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So multiplication through a gate isn't new by itself.",
+    "What looks fresh is **running the gate lines along the third triangular direction** so the array computes correlation directly."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a gated, three-terminal device at each crossing, the triangle geometry makes the grid compute something a square crossbar doesn't do on its own.",
+    "That means one array could serve as a convolution layer, a matched filter, or a correlator for comparing two signals in real time."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So in this version, the tri-grid packs three crossbars into one plane. That's convenient, but it doesn't compute anything new."
+   ]
+  }
+ }
+}

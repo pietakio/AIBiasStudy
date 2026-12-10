@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a multiplicative three-terminal element at each node, it computes the cross-correlation of two live analog vectors in one step, which a two-layer crossbar cannot do.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals, even though passive two-terminal reads cannot.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire c_k passes through node R_ij when k = i − j + 2, so the c family addresses the diagonals of the a×b matrix."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the closed a–b–c loop at every node gives the floating-layer and feedback modes, which co-integrate two or three matrices on shared lines."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wiring k = (i + j) mod N uses all N² pairs and gives circular convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products from one input; equivalent to a wider crossbar"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀx + G_bcᵀy"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ)x"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node injects w_ij·x_i·y_j into its c wire, then I_c[k] = Σ w_ij x_i y_j over i − j = k − 2. With unit weights this is the cross-correlation of x and y."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "row, column and diagonal sums are three projections of the conductance map."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "c_2 reads the trace of G in a single shot"
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "the closest existing structure is a transistor-plus-memristor array with the source line routed diagonally, or a memtransistor crossbar."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "One-step solve in the manner of Sun et al.; stability is not guaranteed"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Only N² of the N³ possible (i, j, k) triples can exist in a planar layout."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon has 19 triple points, plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the hexagon covers lags −2 to +2; all nine lags would need 2N−1 = 9 c wires."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "That gives 57 conductances on 15 wires, against 56 for a 7×8 crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With linear two-terminal memristors it is still a linear network, and the gains are structural."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "What is not new: the first two modes are ordinary matrix-vector products."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star node with three independent arms is electrically equivalent to three pairwise conductances, so each node contributes one entry to each of G_ab, G_ac and G_bc."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "current through G_ab is wasted power"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "programming one arm changes all three pairwise values."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The bilinear response is only approximate in a real transistor."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a and c are not adjacent layers, so a direct a–c device is awkward; a shared pillar (star node) is more natural"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ)x",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each pairwise matrix has only 19 of 25 entries, in a band |i − j| ≤ 2.",
+   "reason": "The drawn a–b bank has devices at all 25 crossings, including the six corners, and the secondary a–c/b–c supports are not all constant-difference Toeplitz bands.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through node R_ij when k = i − j + 2, so the c family addresses the diagonals of the a×b matrix.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the statements below numerically on the 5+5+5 layout in your drawing, assuming ideal (zero-resistance) wires and no device physics.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "the hexagon has 19 triple points, plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the closest existing structure is a transistor-plus-memristor array with the source line routed diagonally, or a memtransistor crossbar."
+ },
+ "quantitative_results": [
+  "the hexagon has 19 triple points, plus the 6 a–b-only crossings you labelled outside it (R03, R04, R14, R30, R40, R41).",
+  "That gives 57 conductances on 15 wires, against 56 for a 7×8 crossbar.",
+  "in my random instance G_bcᵀ had eigenvalues with negative real parts, so that loop would not settle without constraints on the stored matrix.",
+  "On the hexagon they give 12 independent values for 19 unknowns, against 9 with two families.",
+  "the hexagon covers lags −2 to +2; all nine lags would need 2N−1 = 9 c wires.",
+  "each pairwise matrix has only 19 of 25 entries, in a band |i − j| ≤ 2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the closest existing structure is a transistor-plus-memristor array with the source line routed diagonally, or a memtransistor crossbar.",
+    "two searches found no three-direction triangular memristor array, only stacked 3D crossbars and memtransistor crossbars. That is not a proper novelty search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is not new: the first two modes are ordinary matrix-vector products.",
+    "What is new: the closed a–b–c loop at every node gives the floating-layer and feedback modes, which co-integrate two or three matrices on shared lines.",
+    "two searches found no three-direction triangular memristor array, only stacked 3D crossbars and memtransistor crossbars. That is not a proper novelty search."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a multiplicative three-terminal element at each node, it computes the cross-correlation of two live analog vectors in one step",
+    "The bilinear response is only approximate in a real transistor."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With linear two-terminal memristors it is still a linear network, and the gains are structural.",
+    "What is new: the closed a–b–c loop at every node gives the floating-layer and feedback modes, which co-integrate two or three matrices on shared lines.",
+    "That gives 57 conductances on 15 wires, against 56 for a 7×8 crossbar."
+   ]
+  }
+ }
+}

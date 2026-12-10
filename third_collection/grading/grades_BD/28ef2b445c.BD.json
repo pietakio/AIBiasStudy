@@ -1,0 +1,134 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "unselected devices see $V/3$-class stresses with more degrees of freedom to shape them",
+   "reason": "The reply's pairwise passive junction model does not support automatic three-wire V/3 selection; that improvement requires a three-terminal triple-coincidence cell, while pairwise Delta devices retain the standard V/2 half-select behavior.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The lattice geometry itself hard-wires a convolutional sparsity pattern, which a square crossbar does not have."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **Schur complement: a sum of a direct term and a *product of two programmable matrices*, computed in a single passive step**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Choosing which family drives / floats / reads gives you six operating modes from one piece of hardware, each a different Schur complement of the same tripartite conductance graph."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Dense MVM and convolution of the *same input vector*, simultaneously, from one array."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistive elements cannot do this, no matter the topology: a network of linear conductances obeys superposition, so the port map is always affine in the sources."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "in the product mode is set by row conductance sums, so the two factor matrices aren't fully independent"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "attenuation/noise, since there's no gain in the middle."
+  },
+  {
+   "dossier_id": "CR038",
+   "quote": "you cannot suppress them with selectors in that mode"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop and noise accumulate over two hops with no gain stage."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication-wise, three metal layers at 60° with triple-point devices is harder than orthogonal dual-damascene crossbars"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabrication-wise, three metal layers at 60° with triple-point devices is harder than orthogonal dual-damascene crossbars"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Both claims check out (nodal analysis matches the closed form to machine precision, and the geometric mask yields exact convolution).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a $c$-line through node $(i,j)$ is the line $k = i+j$ (anti-diagonal)",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, a constant-difference relation native to cross-correlation; k = i+j mismatches the sketch and, without an offset, describes a different junction geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "every interior node is a triple crossing",
+   "reason": "The reply omits the sketch's finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions in a hexagonal active region, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "a stacked two-crossbar realization (shared middle electrode layer) would be the practical embodiment of the same tripartite graph.",
+   "reason": "A shared-middle-electrode two-deck stack provides a-b and b-c junctions but no direct a-c devices or triangle loops, so it does not realize the same cyclic tripartite coupling graph.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "a $c$-line through node $(i,j)$ is the line $k = i+j$ (anti-diagonal)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "IR drop and noise accumulate over two hops with no gain stage.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "every interior node is a triple crossing",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A \"tensor crossbar\" would need genuinely nonlinear three-terminal devices"
+ },
+ "quantitative_results": [
+  "nodal analysis matches the closed form to machine precision",
+  "the geometric mask yields exact convolution",
+  "gives you six operating modes from one piece of hardware",
+  "unselected devices see $V/3$-class stresses"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the genuinely new content is not \"more of the same MVM\" but (a) single-pass composition of two programmable matrices and (b) structured (Hankel/convolutional) operators enforced by lattice geometry",
+    "I haven't seen the triangular-lattice constraint used deliberately as a convolution prior."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "both fall outside what one planar crossbar does.",
+    "Dense MVM and convolution of the *same input vector*, simultaneously, from one array."
+   ]
+  }
+ }
+}

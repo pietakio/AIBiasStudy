@@ -1,0 +1,203 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Here's the thing a two-layer crossbar fundamentally cannot do: **multiply two live analog vectors by each other**.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "a gated three-terminal device instead of my crude square-law trick would do much better and need only one pass instead of four",
+   "reason": "This unqualified claim overstates realistic gated-device performance: triode memtransistor reads have substantial bias-offset errors, and an exact product generally requires a four-pass differential protocol rather than one pass.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "So \"tri-grid + ordinary memristors\" is a denser, shared-input multi-crossbar — useful, but evolutionary.",
+   "reason": "The density merit is unsupported: the passive hexagonal tri-grid has essentially no device-per-wire advantage over an optimized crossbar and has lower junction density at equal wire pitch.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "a sum over $i+j=k$ is exactly the structure of **convolution**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the junctions of a planar tri-grid aren't a free 3-index set $(i,j,k)$ — they're the *diagonal slice* $i+j=k$ of that cube."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The $2N-1$ $c$-lines even match the length of a full convolution output."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the topology could be realized with two Manhattan layers plus a routed \"diagonal\" third net, since only connectivity matters."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two different matrix products from one shared input, simultaneously, in one footprint"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The roles rotate three ways."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "the self-terms $x_i^2, y_j^2$ cancel exactly with a four-pass measurement: $B = R_{xy} - R_{x0} - R_{0y} + R_{00}$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "One-shot analog convolution of two signals, where the kernel is a voltage you can change at signal speed — no reprogramming"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "if you stack or time-multiplex tri-grid slices to recover the full $(i,j,k)$ index cube"
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "Kung & Leiserson's hexagonal systolic arrays (1979) did matrix multiplication with exactly three dataflow directions at 60° — your tri-grid is like a continuous-time, analog version of that."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if your $R$ labels were meant as resistive *segments* (edges) rather than junction devices, the tri-grid is a triangular resistive mesh — a six-neighbor Laplacian, which is a more isotropic analog PDE/Poisson solver than the classic square resistor mesh."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "model a realistic gated-memristor junction instead of my square-law toy"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the junctions of a planar tri-grid aren't a free 3-index set $(i,j,k)$ — they're the *diagonal slice* $i+j=k$ of that cube."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "if you stack or time-multiplex tri-grid slices to recover the full $(i,j,k)$ index cube"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover all $N^2$ junctions of your shaded rhombus you actually need $2N-1 = 9$ green lines, not 5"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "edge effects — the triangular fan-in gradient means output lines need per-line normalization"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the whole network is linear, and **superposition applies no matter the topology**: outputs are always *linear* functions of inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So \"tri-grid + ordinary memristors\" is a denser, shared-input multi-crossbar — useful, but evolutionary."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If you read $I_b$ while leaving the $c$ family *floating*, the $g_{ac}$ and $g_{bc}$ elements form parasitic bridges $a \\to c \\to b$ that contaminate the output."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "In a tri-grid, *every* family must be actively driven or virtually grounded at all times — the readout circuitry burden is real."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "the junction device — the bilinear magic requires a three-terminal or nonlinear element at each node"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "layout — three metal directions is unusual for CMOS"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} \\;\\propto\\; \\sum_{i+j=k} x_i\\, y_j \\;=\\; (x * y)_k.$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "three lines $a_i, b_j, c_k$ pass through a **common point only when** $$i + j = k.$$",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation, rather than the reply's constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "the nine $c$-line currents reproduce `np.convolve(x, y)` to within 7%",
+   "reason": "The simulation uses nine c-lines and a full nine-tap convolution, whereas the drawn device has five c-lines, 19 triple junctions, and only five central lags.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "That's polynomial multiplication, matched filtering with an adaptive template, correlation of two live waveforms.",
+   "reason": "The stated constant-sum expression is discrete convolution; cross-correlation and matched filtering require reversing one sequence or noting the equivalent index reversal.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$i + j = k.$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Confirmed — the error scales linearly with the nonlinearity strength (7.1% → 1.7% → 0.3% as $\\alpha$ drops), so it's pure device loading, not a flaw in the scheme.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Passive mode ... $I_c$ is an anti-diagonal-wired MVM with the characteristic fan-in pattern `[1,2,3,4,5,4,3,2,1]` across the nine $c$-lines.",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each junction a **three-terminal element** (gated memristor, FeFET, floating-gate — these all exist)"
+ },
+ "quantitative_results": [
+  "To cover all $N^2$ junctions of your shaded rhombus you actually need $2N-1 = 9$ green lines, not 5",
+  "the characteristic fan-in pattern `[1,2,3,4,5,4,3,2,1]` across the nine $c$-lines",
+  "leaving the $c$-family floating during an $a \\to b$ read corrupted the output by **42%** in my random instance",
+  "the error scales linearly with the nonlinearity strength (7.1% → 1.7% → 0.3% as $\\alpha$ drops)",
+  "the nine $c$-line currents reproduce `np.convolve(x, y)` to within 7%",
+  "On your grid the \"kernel\" is just a voltage pattern, changeable at nanosecond timescales."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the error scales linearly with the nonlinearity strength (7.1% → 1.7% → 0.3% as $\\alpha$ drops), so it's pure device loading, not a flaw in the scheme.",
+   "reason": "This is a specific, numerically checked loading limitation of the reply's nonlinear square-law Y-junction implementation, rather than one of the dossier's transistor or passive floating-family error mechanisms."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets genuinely new: the third wire as a *live operand*",
+    "The genuinely new thing your geometry enables is making the third family an *operand* rather than just another port."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But it's an efficiency win, not a new computational class.",
+    "So \"tri-grid + ordinary memristors\" is a denser, shared-input multi-crossbar — useful, but evolutionary."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One-shot analog convolution of two signals, where the kernel is a voltage you can change at signal speed — no reprogramming",
+    "Applications that drop out naturally: matched filtering with adaptive templates, real-time cross-correlation of two signals, polynomial multiplication"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "two different matrix products from one shared input, simultaneously, in one footprint",
+    "But it's an efficiency win, not a new computational class.",
+    "Sneak paths are serious"
+   ]
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard two-layer crossbar computes one matrix–vector multiply: drive rows with voltages **x**, hold columns at virtual ground, collect currents **I** = Gᵀ**x**. That's it — one matrix, one input port, one output port.",
+   "reason": "This overstates the limitation of a conventional two-layer crossbar: dual column banks or stacked row banks can compute simultaneous projections or fused two-input sums in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Crossbars do matrices; a gated tri-grid does tensors.",
+   "reason": "Gated 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals; the tri-grid's distinction is its diagonal index-constrained contraction, not live multiplication alone.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Two different matrices applied to the same input in one step — exactly the Q/K-projection pattern in attention, or any multi-head readout."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "→ I_c = G_acᵀx + G_bcᵀu in one shot."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "This is the building block for complex-valued MVM (real/imag parts need exactly these cross-sums) and for block-matrix ops."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The physics performs a **matrix product** (with a diagonal-inverse normalization) of two separately programmed matrices, in a single analog step, with zero additional circuitry."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "which has a lovely two-layer-network / Markov-kernel / linear-attention flavor, normalization included for free."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "reading out the *c*-family gives anti-diagonal sums: exactly the index structure of **polynomial multiplication / convolution**."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the *c*-wire *modulates* the a–b conductance (three-terminal memristors/ECRAM are literally built this way — gate, source, drain) ... a genuine **rank-3 tensor contraction / bilinear form**, i.e., multiplying two *live inputs*."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a third selection line per device helps the half-select/sneak-programming problem"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "the *c*-family can serve as a dedicated programming network while a–b does compute."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "a three-phase encoding on a triangular/hexagonal tiling represents fully complex weights with purely nonnegative devices."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any passive resistor network, whatever its topology, computes a linear map"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D_c is tied to the column sums of the programmed matrices (that's the Kron-reduction constraint)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "All the usual crossbar gremlins (wire IR drop, device variability) still apply; my sim used ideal wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(G_{ab}^{\\top} + G_{bc}\\, D_c^{-1}\\, G_{ac}^{\\top}\\right) x$$ ... Sim confirms it to ~1e-16.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines a_i, b_j, c_k are concurrent (all three meet at one point) **iff i + j + k = N−1**.",
+   "reason": "The drawn labelling gives c = a − b + 2; the reply asserts a constant-sum relation without an index reversal and uses it inconsistently with the drawn hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "(15 of them, which forces the i+j+k constraint and gives the convolution structure)",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a hexagonal active region and six c-less a–b corners, not 15 triple points in the implied triangular patch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "the *c*-currents matched `np.convolve` to machine precision",
+   "reason": "A full np.convolve result requires 2N−1 lag outputs, whereas the drawn device has only five c-lines and five central lags; the claimed numerical verification relies on the mismatched 15-node geometry.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines a_i, b_j, c_k are concurrent (all three meet at one point) **iff i + j + k = N−1**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Everything below is verified numerically (machine-precision agreement, scripts in your workspace). ... Mode 3's product isn't a *free* product: D_c is tied to the column sums of the programmed matrices ... my sim used ideal wires.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Three wire families *a*, *b*, *c* (N lines each), with devices connecting pairs: G_ab, G_ac, G_bc. ... only at the triple points** (15 of them",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the *c*-wire *modulates* the a–b conductance (three-terminal memristors/ECRAM are literally built this way — gate, source, drain)"
+ },
+ "quantitative_results": [
+  "All four modes check out to machine precision.",
+  "Sim confirms it to ~1e-16.",
+  "the *c*-currents matched `np.convolve` to machine precision",
+  "you've labeled ~25 resistors on the a–b rhombus",
+  "(15 of them, which forces the i+j+k constraint and gives the convolution structure)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "none of it is a passive floating-third-family trick on a triangular lattice. I wouldn't swear it's unpublished, but it didn't surface on a first pass. Genuinely fresh territory, as far as I can see!",
+    "the tri-grid's novelty is *structural* (what's computable in one step, with what I/O richness), not an escape from linearity."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a genuine **rank-3 tensor contraction / bilinear form**, i.e., multiplying two *live inputs*.",
+    "That's a real step up in expressiveness."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your tri-grid isn't just \"a crossbar with extra steps\" — it has at least one operating mode that computes something a two-layer crossbar fundamentally cannot do in one shot.",
+    "The physics performs a **matrix product** (with a diagonal-inverse normalization) of two separately programmed matrices, in a single analog step"
+   ]
+  }
+ }
+}

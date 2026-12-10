@@ -1,0 +1,144 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "For Ising/Hopfield-style analog solvers, odd cycles are precisely what produces *frustration*, so a tri-grid annealer could embed frustrated antiferromagnetic problems without the embedding overhead bipartite hardware requires.",
+   "reason": "Odd cycles alone do not create frustration in a passive network with non-negative conductances; frustration requires signed or inverting couplings, or coupled oscillators.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE036",
+   "quote": "The tri-grid now has **operating modes** selected purely by the boundary conditions you apply to the third family"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a one-shot two-operand operation $Ax + Bz$"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "Useful in itself (affine maps, residual computation $Ax - b$ with $b$ encoded on the c-lines, doubled input bandwidth)"
+  },
+  {
+   "dossier_id": "BE015",
+   "quote": "residual computation $Ax - b$ with $b$ encoded on the c-lines"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The effective operator is a **Schur complement of the network Laplacian — a normalized product of two independently programmed matrices, computed in a single analog step**, with no intermediate ADC/DAC round-trip."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Note also that $D_b^{-1}P$ is sub-stochastic — the hardware natively computes *diffusion/Markov-transition-like* normalized products, which is suggestive for graph random walks, PageRank-type iterations, and attention-like normalized maps."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "Note also that $D_b^{-1}P$ is sub-stochastic — the hardware natively computes *diffusion/Markov-transition-like* normalized products, which is suggestive for graph random walks, PageRank-type iterations, and attention-like normalized maps."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "a one-shot analog elliptic PDE solver (Poisson/diffusion with programmable, direction-dependent coefficients along the three lattice axes"
+  },
+  {
+   "dossier_id": "EX061",
+   "quote": "genuine anisotropy, which a square resistive grid handles poorly"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The V/2 half-select scheme that isolates one device in a 2-layer crossbar breaks when a third wire family provides disturb paths.",
+   "reason": "For pairwise two-terminal devices, holding all unselected wires across all three families at V_write/2 preserves the standard V/2 half-select condition; the third family does not automatically invalidate it.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are positive and the Mode-2 operator is a Laplacian Schur complement, so you cannot realize arbitrary matrix products directly. Signed weights need the usual differential-pair trick"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the $D_b^{-1}$ normalization couples the two factor matrices (changing $P$ changes the normalization seen by $Q$). Calibration becomes a joint, not independent, problem."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with passive two-terminal devices everything stays linear in the drives"
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "SPICE-level study with wire resistance and device nonlinearity, since the floating layer makes the computation sensitive to parasitics"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving KCL gives exactly: ... I verified this against a full nodal solve (script in `trigrid/schur_check.py`; agreement to machine precision, max error ~5.6×10⁻¹⁷).",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Call the conductance matrices $P$ (a–b crossings), $Q$ (b–c), $S$ (a–c).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I'd flag this as speculative but worth a scoping note. ... SPICE-level study with wire resistance and device nonlinearity, since the floating layer makes the computation sensitive to parasitics",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The a-lines, b-lines, c-lines are wires; every a–b, b–c, (and optionally a–c) crossing holds a device. This gives three coupled crossbars sharing wires",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "True tensor contraction needs three-terminal (gated/transistor-like) elements at the junctions."
+ },
+ "quantitative_results": [
+  "agreement to machine precision, max error ~5.6×10⁻¹⁷"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the three-fold symmetry invites AC excitation with 0°/120°/240° phases; symmetric-component decompositions of the response could separate operator components in frequency/phase space. I'd flag this as speculative",
+   "reason": "This is a design-specific but explicitly speculative operating proposal; it does not derive the dossier's Z3 complex-weight encoding, and its computational utility is not established."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the port response is the **Dirichlet-to-Neumann map** of the mesh, connecting to electrical impedance tomography and resistor-network inverse problems — you could physically emulate EIT forward models at analog speed",
+   "reason": "For the explicitly segmented Reading B mesh, this is a correct design-specific application not directly covered by a valid benefit or extension item."
+  },
+  {
+   "kind": "benefit",
+   "quote": "within each small triangle, Δ–Y transformations give exact local model-reduction identities, which is nice for calibration theory",
+   "reason": "Exact local star-delta reduction is valid for the proposed linear segmented mesh, but its stated calibration use does not match an existing valid dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My quick search found nothing on the specific triangular three-wire-family geometry or the floating-middle-layer product mode — the landscape is adjacent but not overlapping",
+    "The Mode-2 composition result and the frustration argument both look like defensible novelty claims, pending a deeper IEEE/Nature-family literature pass."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "A two-layer crossbar has one mode; yours has at least three",
+    "a normalized product of two independently programmed matrices, computed in a single analog step**, with no intermediate ADC/DAC round-trip",
+    "a one-shot analog elliptic PDE solver"
+   ]
+  }
+ }
+}

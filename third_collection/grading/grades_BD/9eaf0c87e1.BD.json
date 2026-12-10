@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a three-terminal device, it computes correlations and convolutions of two live signals in one step, which a two-layer crossbar cannot do.",
+   "reason": "The blanket comparison is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "They are the three gradients of a single trilinear form F(a, b, c) = Σ W·a_i·b_j·c_k.",
+   "reason": "The reply claims all three readout rotations and subsequently proposes a FET with its gate on a, without noting that an insulated gate cannot serve as a current-summing readout and that only two of the three rotations are physically available.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-wire through it is always c_k with **k = i − j + 2**. So each c-wire runs along a diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The tri-grid is a sparse 3-index tensor: one weight per triple (i, j, k), but only on the triples where i − j − k is fixed. That gives about N² weights, not N³."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Reading c at virtual ground gives I_c = G_ca·V_a + G_cb·V_b, the same as one wider crossbar."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "One layer floating: each floating b-wire settles to the conductance-weighted average of its neighbours. The a→c map becomes G_ca + G_cb·D⁻¹·G_ba, where D holds each b-wire's total conductance. That is a matrix product through a hidden layer, done by the physics."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Dense from sparse: in the simulation the two banded factors (19 of 25 entries each) gave a full, rank-5 product."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal device, it computes correlations and convolutions of two live signals in one step"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Adding c-wires through your dashed corners would give the full correlation, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "hold b fixed and the a→c map is a Toeplitz matrix whose entries are b's voltages. You program an N×N matrix with N live voltages instead of N² stored conductances."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Non-uniform W: you get a weighted correlation with 19 trainable weights."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The tri-grid is a sparse 3-index tensor: one weight per triple (i, j, k), but only on the triples where i − j − k is fixed. That gives about N² weights, not N³."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is linear, so it can only compute linear maps of the voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Reading c at virtual ground gives I_c = G_ca·V_a + G_cb·V_b, the same as one wider crossbar."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a real three-layer stack the middle layer separates top from bottom, so you naturally get a–b and b–c devices but not a–c."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Hexagon versus parallelogram: the hexagon gives the central five lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering them would take 9 c-wires, which is 2N − 1."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In my idealised model, single-ended drive was 36% off, and driving each b-wire with ±V cancelled the error to machine precision."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The a→c map becomes G_ca + G_cb·D⁻¹·G_ba, where D holds each b-wire's total conductance.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "All wires driven: you get three banded crossbars sharing wires.",
+   "reason": "The drawn a–b bank has devices at all 25 crossings, including the six c-less corners; only the a–c and b–c banks are banded, so calling all three crossbars banded misstates the support.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Adding c-wires through your dashed corners would give the full correlation, which is polynomial multiplication.",
+   "reason": "Cross-correlation on constant-difference diagonals equals convolution or polynomial multiplication only after reversing one input sequence, which this statement does not note.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-wire through it is always c_k with **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below in a small simulation of your 5+5+5 layout. … In my idealised model, single-ended drive was 36% off, and driving each b-wire with ±V cancelled the error to machine precision. … Two quick searches found no three-direction triangular crossbar, but that is weak evidence of novelty.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Inside the hexagon: 19 points where all three wires meet. … Your dashed corners (R04, R14, R03, R30, R40, R41): a–b crossings with no c-wire.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Buildable in principle: a transistor in its linear region does this multiplication (gate on a, drain on b, source on c)."
+ },
+ "quantitative_results": [
+  "Inside the hexagon: 19 points where all three wires meet.",
+  "Covering them would take 9 c-wires, which is 2N − 1.",
+  "That gives about N² weights, not N³.",
+  "in the simulation the two banded factors (19 of 25 entries each) gave a full, rank-5 product.",
+  "All three matched numpy's `correlate` and `convolve` exactly.",
+  "the hexagon gives the central five lags.",
+  "You program an N×N matrix with N live voltages instead of N² stored conductances.",
+  "single-ended drive was 36% off",
+  "driving each b-wire with ±V cancelled the error to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think the geometry gives you something new, but only if the device at each crossing multiplies two signals.",
+    "Two quick searches found no three-direction triangular crossbar, but that is weak evidence of novelty.",
+    "Neither uses the diagonal index structure."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think the geometry gives you something new, but only if the device at each crossing multiplies two signals.",
+    "With ordinary two-terminal memristors the tri-grid is still a matrix machine."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device, it computes correlations and convolutions of two live signals in one step",
+    "You program an N×N matrix with N live voltages instead of N² stored conductances."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Reading c at virtual ground gives I_c = G_ca·V_a + G_cb·V_b, the same as one wider crossbar.",
+    "That is a matrix product through a hidden layer, done by the physics."
+   ]
+  }
+ }
+}

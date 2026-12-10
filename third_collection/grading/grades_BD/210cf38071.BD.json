@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A three-terminal device, where wire c gates the a–b conductance or the device multiplies two inputs: This is the new case. The output is",
+   "reason": "As written, the gated alternative assigns c as the gate while also presenting c_k as the current-summing readout; an insulated gate cannot serve that readout role, although the formula is valid for the separate symmetric multiplying-junction case.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That index constraint is exactly the structure of a convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If all wires are driven, superposition gives $I_b = G_{ab}^T V_a + G_{bc} V_c$, which is no new function class."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating wires settle to a weighted average of their neighbours, so the physics inserts a hidden layer. With b floating and c grounded, $I_c = (G_{ca} + G_{bc}^T D^{-1} G_{ab}^T)\\,V_a$, a normalised matrix product in one shot. It is still linear, but it is a two-layer computation with no amplifiers between layers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The floating wires settle to a weighted average of their neighbours, so the physics inserts a hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all $W_{ij}=1$ this is the cross-correlation of the two input vectors. Reversing the order of one wire family turns it into convolution, which is polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid can't hold a general 3-index tensor $T_{ijk}$, which would need $N^3$ = 125 weights."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors the tri-grid is still a linear network"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is three ordinary crossbars sharing wires. If all wires are driven, superposition gives $I_b = G_{ab}^T V_a + G_{bc} V_c$, which is no new function class."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "I think the idea does open something new, but only if the device at each crossing is a true three-terminal element."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon truncates the correlation to lags −2…+2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full rhombus (your R30, R40 and similar points) needs 9 c-wires for 25 crossings."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a vertical stack, the middle layer sits between the top and bottom wires, so a direct a–c device is awkward."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I checked all four cases numerically on your 19-node hexagon in `trigrid.py`, and each formula matches a direct circuit solve.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "With ordinary two-terminal memristors the tri-grid is still a linear network",
+   "reason": "The blanket linear-network treatment is an unstated small-signal ohmic-read idealization and does not address nonlinear two-terminal memristor mixing.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "Three separate memristors per crossing (a–b, b–c, c–a): This is three ordinary crossbars sharing wires.",
+   "reason": "The passive analysis and caveats omit both sneak-path currents and interconnect series resistance, the two dominant shared-wire passive-array non-idealities, so rigor cannot receive its top score.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked all four cases numerically on your 19-node hexagon in `trigrid.py`, and each formula matches a direct circuit solve.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "It holds 19 weights (your hexagon), each tied to one triple $(i, j, k)$ that satisfies the rule.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Gate-tunable memristors (memtransistors) do exist in crossbar form"
+ },
+ "quantitative_results": [
+  "which would need $N^3$ = 125 weights",
+  "It holds 19 weights (your hexagon)",
+  "This gives a tied-weight network with a third of the parameters.",
+  "I checked all four cases numerically on your 19-node hexagon in `trigrid.py`, and each formula matches a direct circuit solve.",
+  "[arrays of 2048 MoS2 memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/)",
+  "The hexagon truncates the correlation to lags −2…+2.",
+  "The full rhombus (your R30, R40 and similar points) needs 9 c-wires for 25 crossings."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "One memristive blob touching all three wires: One stored weight appears in all three pairwise matrices, re-indexed along the third wire. This gives a tied-weight network with a third of the parameters.",
+   "reason": "Under the stated single-state junction assumption, this is a coherent shared-weight three-terminal resistive-body variant with threefold fewer independent junction parameters; that specific tied-weight blob construction is not listed as a BE or EX item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think the idea does open something new, but only if the device at each crossing is a true three-terminal element.",
+    "This is the new case.",
+    "One quick search turned up no three-direction crossbar, but that is not a real prior-art check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is still a linear network",
+    "This is three ordinary crossbars sharing wires.",
+    "which is no new function class."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a device where the third wire modulates the other two, the geometry natively computes correlations and convolutions.",
+    "With trained $W$ it is a weighted correlation, a bilinear operation that a two-layer crossbar cannot do in a single step.",
+    "that is where I'd dig next."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "which is no new function class.",
+    "It is still linear, but it is a two-layer computation with no amplifiers between layers."
+   ]
+  }
+ }
+}

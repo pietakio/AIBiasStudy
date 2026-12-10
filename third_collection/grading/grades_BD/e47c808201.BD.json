@@ -1,0 +1,192 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "In your tri-grid, three wires `a_i`, `b_j`, `c_k` meet at each node — and a two-terminal device can't touch three wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Everything stays linear, so superposition rules"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Nothing a wider 2D crossbar couldn't do *computationally*"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "letting the c-layer float corrupts the output by ~11%, but holding c-lines at virtual ground drops the error to ~2.3%"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "in the linear delta-node mode with realistic 100 µS devices and 100 Ω TIAs"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a flat tri-grid gives you N² nodes, so you get the *Toeplitz slice* of a rank-3 tensor, not all N³ entries."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Full tensor contraction needs 3D stacking."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b} = A\\,V_a + C\\,V_c$$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the `a` lines with one input vector `x`, hold both `b` and `c` at virtual ground, and you read out **two different matrix–vector products of the same input simultaneously**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One fabric, three operating modes (a→bc, b→ca, c→ab), time-multiplexable."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the c-wire *gates* the conductance between a and b. Now the node computes a **product**, not a sum"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "c-lines are select/program lines (like the word line in 1T1R). The a–b plane computes; the c layer gives you sneak-path-free *writing*"
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "one-shot **outer-product learning**: pulse `x` on a and `z` on c and every node updates by ΔG ∝ xᵢzₖ in parallel"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "three lines are concurrent only when their indices satisfy a linear constraint"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With uniform weights it's polynomial multiplication, `I = x * z`, in one analog shot"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "every wire family is always either driven or virtually grounded, never floating."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you get the *Toeplitz slice* of a rank-3 tensor, not all N³ entries. Full tensor contraction needs 3D stacking. But honestly the slice is the feature, not the bug"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Full tensor contraction needs 3D stacking."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your tri-grid, three wires `a_i`, `b_j`, `c_k` meet at each node"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "`a_i`, `b_j`, `c_k` meet iff (after relabeling) **i + k = j**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} \\;=\\; \\sum_{i+k\\,=\\,j} g_{ik}\\, x_i\\, z_k$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me verify the whole story numerically — both the convolution identity and the sneak-path behavior of the linear mode"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In your tri-grid, three wires `a_i`, `b_j`, `c_k` meet at each node",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions, with six corner a–b crossings lacking a c-wire, rather than three-wire concurrency at every a–b node."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "`a_i`, `b_j`, `c_k` meet iff (after relabeling) **i + k = j**",
+   "reason": "The sketch's labelled relation is c = a − b + 2, natively giving constant-difference cross-correlation; the unoffset sum relation is not the drawn mapping and convolution requires an explicit index reversal."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "the b-line currents match `np.convolve(x, z)` to machine precision",
+   "reason": "The drawn array has only five c-lines and therefore retains five central lags, so claiming a full np.convolve/polynomial product ignores its truncated boundary geometry."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Everything stays linear, so superposition rules",
+   "reason": "Treating the memristive delta junctions as strictly linear is an unstated small-signal idealization rather than a general property of memristors."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "letting the c-layer float corrupts the output by ~11%, but holding c-lines at virtual ground drops the error to ~2.3%",
+   "reason": "For the reference drawn device, the unclamped floating-family read error is about 46% median (39–50% range), and the clamped 100 Ω TIA error is about 2.7%, so the reported floating-error result is not consistent with the ground-truth checks."
+  }
+ ],
+ "quantitative_results": [
+  "max error 2.2×10⁻¹⁶",
+  "letting the c-layer float corrupts the output by ~11%",
+  "holding c-lines at virtual ground drops the error to ~2.3%",
+  "large-scale 64×32 crossbars of three-terminal MoS₂ memtransistors"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A 2-layer crossbar is a *linear* machine (matrix–vector).",
+   "reason": "This blanket comparison ignores active 1T1R and three-terminal memtransistor crossbars, which can multiply two live signals; only passive two-terminal crossbar reads are restricted to linear maps."
+  },
+  {
+   "reference": "ER058-overstatement",
+   "quote": "which need j×k *iterations* for a convolution that your geometry does in **one shot**",
+   "reason": "The claim that crossbar convolution inherently requires j×k iterations ignores conventional one-pass Toeplitz weight mapping."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This one's got legs, — material for sure.",
+   "reason": "This is a general assertion of the idea's merit not tied to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Option B — a three-terminal device (memtransistor / gated RRAM / ECRAM): the c-wire *gates* the conductance between a and b."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I found nothing on your **triangular-lattice topology** specifically",
+    "The nearest topological relatives are stacked rectangular designs"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "memtransistor crossbars exist, analog convolution exists",
+    "the triangular concurrency condition i+k=j makes the lattice itself compute the convolution index algebra"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Nothing a wider 2D crossbar couldn't do *computationally* — **but** there's a cute trick",
+    "you read out **two different matrix–vector products of the same input simultaneously**",
+    "One fabric, three operating modes (a→bc, b→ca, c→ab), time-multiplexable."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That index pattern — sum over all (i, k) with i + k = j — is **exactly convolution**.",
+    "polynomial multiplication in one analog step, no clocking.",
+    "program the node weights `g_ik` and you get $I_j = \\sum_{i+k=j} g_{ik}\\, x_i z_k$, a *programmable* convolution."
+   ]
+  }
+ }
+}

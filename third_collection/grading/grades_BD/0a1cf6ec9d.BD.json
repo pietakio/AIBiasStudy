@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "You can drive any two families and read the third. A crossbar has two directions (forward and transpose, which backpropagation uses); this has a three-way symmetry, which might suit learning rules that update along all three directions.",
+   "reason": "The unqualified three-way readout symmetry is false for the reply's own gated implementation: the c-line is an insulated gate and cannot serve as a third current-readout port, leaving at most two of the three active readout directions usable.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Following the labels, vertex R_ij sits on a-line i, b-line j, and c-line **k = i − j + 2**. A triangular lattice always has one linear rule like this tying the three indices together."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "This is the same lattice you get by slicing a 3D cubic lattice along the diagonal plane where i + j + k is constant. So the tri-grid is a flat slice of a 3D tensor, and I think that's the right way to see what it can and can't do."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If you put a three-terminal multiplying device at each triple point instead, the triangular geometry produces convolution on its own, which is an interesting result."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "convolution, or filters whose taps are set by an input signal"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_{b,j} = \\sum_k w_{jk}\\, x_k\\, V_{a,\\,j+k-2}"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "A fully general three-way operation would need a real 3D structure, or several slices with different constants."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "With every line held at a fixed voltage, the a–b couplings just waste power between driven lines; they don't corrupt the reading."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all weights equal, the a-lines would pick up products of b and c entries whose indices add up correctly, which is the same bookkeeping as multiplying two polynomials."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Look at other index rules, like i + j + k = N. Those come from relabelling the line directions and give true convolution rather than correlation."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Treat the tri-grid as a hardware convolution or multiplicative-interaction engine and simulate it with realistic memtransistor behaviour rather than ideal resistors."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If each triple point is a passive memristor, the tri-grid can't compute anything a normal crossbar can't, and in some ways it's worse.",
+   "reason": "This blanket passive dismissal ignores the distinct passive floating-family Schur-complement mode, which provides a two-hop operator with a direct skip path even though the network remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law plus Kirchhoff's law give I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero. You can't get a product like V_a·V_b·V_c from linear resistors, however you arrange the wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The standard Y-to-Δ (star-to-triangle) conversion turns each junction into three separate two-terminal conductances: a–b, b–c and a–c. The tri-grid behaves exactly like three overlapping ordinary crossbars."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each pair (i, j) meets at only one point, so each pairwise matrix can only have nonzero entries where |i − j| ≤ 2. That's 19 entries instead of 25."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If you built it by stacking layers (a / switching film / b / switching film / c), you'd also lose the direct a–c coupling."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The limit is that you only get one slice of a full three-way weight table (19 of 125 entries for size 5)."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A fully general three-way operation would need a real 3D structure, or several slices with different constants."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "With every line held at a fixed voltage, the a–b couplings just waste power between driven lines; they don't corrupt the reading."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance would turn that into an accuracy error."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three wires meeting at one point means three metal layers that all have to reach a single device. That's the main practical obstacle."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Summing currents on b-line j and using the lattice rule i = j + k − 2 gives $$I_{b,j} = \\sum_k w_{jk}\\, x_k\\, V_{a,\\,j+k-2}$$ That's a weighted sliding-window correlation (a convolution), and the wiring does the index shifting for you.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "R30, R40, R03 and R04 fall outside it, which matches your drawing.",
+   "reason": "The enumeration of c-less corner crossings is incomplete: R14 and R41 are also outside the 19-junction hexagon, giving six corners in total.",
+   "reference": "ER021"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "This is the same lattice you get by slicing a 3D cubic lattice along the diagonal plane where i + j + k is constant.",
+   "reason": "The drawn mixed-sign relation k = i − j + 2 is equivalent to an i + j + k constant slice only after an axis sign reversal, which the reply does not state.",
+   "reference": "ER016"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Each pair (i, j) meets at only one point, so each pairwise matrix can only have nonzero entries where |i − j| ≤ 2. That's 19 entries instead of 25.",
+   "reason": "The a–b bank has devices at all 25 crossings, and one secondary pair has constant-sum Hankel rather than constant-difference Toeplitz support, so not every pairwise matrix is a 19-entry |i − j| ≤ 2 band.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Following the labels, vertex R_ij sits on a-line i, b-line j, and c-line **k = i − j + 2**.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "**Sneak paths.** With every line held at a fixed voltage, the a–b couplings just waste power between driven lines; they don't corrupt the reading. Wire resistance would turn that into an accuracy error.\n- **Fabrication.** Three wires meeting at one point means three metal layers that all have to reach a single device. That's the main practical obstacle.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Only 19 of the 25 a–b crossings are true triple points, which gives you the shaded hexagon. R30, R40, R03 and R04 fall outside it, which matches your drawing.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gate-controlled memristive device at each triple point: c-line as gate, a and b as source and drain."
+ },
+ "quantitative_results": [
+  "Only 19 of the 25 a–b crossings are true triple points, which gives you the shaded hexagon.",
+  "I = L·V, where L is a symmetric 15×15 matrix with rows summing to zero.",
+  "The limit is that you only get one slice of a full three-way weight table (19 of 125 entries for size 5)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's basically the stacked 3D crossbar design already used in commercial memory (e.g. Intel's 3D XPoint)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If you put a three-terminal multiplying device at each triple point instead, the triangular geometry produces convolution on its own, which is an interesting result.",
+    "The likely advantage is that both signals are live inputs rather than one being frozen in as weights."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If each triple point is a passive memristor, the tri-grid can't compute anything a normal crossbar can't, and in some ways it's worse.",
+    "So as a matrix multiplier, it's an ordinary crossbar with fewer adjustable weights and more fabrication difficulty."
+   ]
+  }
+ }
+}

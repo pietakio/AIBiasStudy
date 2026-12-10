@@ -1,0 +1,162 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Addressing a device still only needs two indices (the third is determined), so no selectivity gain there"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Edge truncation**: with 5+5+5 lines like your drawing, the outer diagonals are short"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "you need $2N-1$ b-lines for full coverage"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse**, not better — three wire families means more closed loops per node."
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "The 6% deviation in experiment 1 is real physics (loading from the finite sense resistor)"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A sum-of-indices constraint is the signature of **convolution**. Your wiring diagram has convolution built into its geometry, for free."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your triangular grid is a **planar slice of a 3D crossbar**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_b = A\\,x + B\\,z$$"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex-valued matvecs (real and imaginary parts sharing output wires)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "because every family can play driver or reader, one physical grid supports **six** directional operations instead of a crossbar's two"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "$A$ and $B$ are independently programmable **banded matrices** — effectively position-varying FIR filters"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the node is a three-terminal device — b-line gating an a→c channel, like a 1T structure or a gated memristor — the output becomes *bilinear* in two live inputs"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's the operation at the heart of attention ($QK^T$-style similarity) and matched filtering"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The gated version largely fixes this (the gate blocks sneak currents)"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**wrap the b-lines around** cyclically — then every node has a full triple, and your correlations become *circular* correlations, which drops you right into Fourier/DFT territory."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Geometrically, three lines are concurrent at a node only when their indices satisfy a linear constraint"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$k = i + j \\quad (\\text{or } i - j + \\text{const, depending on orientation})$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "driving the a-lines with $x$, the c-lines with $z$, and reading the b-lines gives — verified by the Kirchhoff solve above:"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Beautiful — error scales linearly to zero with the sense resistance, exactly as it should."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "devices exist only at triples $(i, j, k)$ with $k = i+j$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; asserting k = i + j without reversing an index order mismatches the device and its native correlation indexing."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "You get three-wire nodes with only $3N$ terminals and $N^2$ devices",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions rather than N² three-wire nodes, with six corner a–b crossings lacking a c-wire."
+  }
+ ],
+ "quantitative_results": [
+  "The 6% deviation in experiment 1 is real physics (loading from the finite sense resistor)",
+  "error scales linearly to zero with the sense resistance",
+  "computed to machine precision in my sim (error ~1e-16, it's exact algebra)",
+  "one physical grid supports **six** directional operations instead of a crossbar's two"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "and 2-layer crossbars genuinely can't do it in one pass.",
+   "reason": "This overstatement holds only for passive two-terminal reads; conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "BE061",
+   "quote": "Un-ground everything and it's a triangular resistive lattice",
+   "reason": "Un-grounding continuous equipotential wire rails does not create the segmented node-to-node resistor mesh required for passive PDE solving."
+  },
+  {
+   "reference": "BE062",
+   "quote": "the most isotropic discrete Laplacian there is",
+   "reason": "The claimed triangular-mesh Laplacian isotropy applies to a segmented local resistor mesh, not to the drawn continuous-wire crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "though biasing the third line during writes should meaningfully cut write-disturb.",
+   "reason": "Whether third-line biasing reduces write disturb depends on the Δ/Y or three-terminal junction implementation and the bias protocol, which the reply does not specify or derive."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node is a three-terminal device — b-line gating an a→c channel, like a 1T structure or a gated memristor"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**1. Linear mode: multi-matrix fused operations.**",
+    "That $Ax + Bz$ form is exactly what you want for residual connections, state-space updates",
+    "one physical grid supports **six** directional operations instead of a crossbar's two"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid computes *live vector × live vector*.",
+    "Convolution, correlation, polynomial multiplication, template matching — with **no write step at all**.",
+    "Both operands arrive as voltages at speed."
+   ]
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon happens to keep the middle 5 of the 9 full-convolution terms"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Each output line also sums 3 to 5 products, so the in-line summing pattern isn't uniform."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of two-terminal conductances is still linear: currents = L·V, where L is the conductance (Laplacian) matrix of the network."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a triple point you can only connect pairs of lines (a delta, Δ) or join all three through a centre node (a Y)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform turns it into a Δ, so either way you get three ordinary crossbars (a–b, b–c, c–a) that share wires."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The triangular lattice is also just a slanted square grid with diagonals added. The real ingredient is the third set of lines running diagonally, not the 60° angles."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a transistor's gate, drain and source aren't interchangeable."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the transistor output also includes a −βV_drain²/2 term and a V_T offset."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The usual fix is differential inputs (±x) plus a reference subtraction."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "how bad does voltage drop along the long lines get?"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Using your labels, the green line through Rᵢⱼ is **k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon happens to keep the middle 5 of the 9 full-convolution terms, which is exactly numpy's `'same'` mode."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put one at each triple point, with two families as inputs and the third summing the current."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With unequal programmed weights you get a weighted convolution: each product carries its own stored factor."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A familiar example is attention in transformers, where Q·Kᵀ would otherwise mean rewriting slow devices constantly."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlating two live signals (all lags at once, in one analog step) is useful for sensing, matched filtering and polynomial products."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Correlating two live signals (all lags at once, in one analog step) is useful for sensing, matched filtering and polynomial products."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "could the third line help write to a single cell without disturbing its neighbours? Magnetic-core memory did something similar by threading several wires through each core."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Then model the real transistor current, not the ideal product, and see how much accuracy survives."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With ordinary two-terminal memristors, I don't think the tri-grid computes anything a normal crossbar can't.",
+   "reason": "This blanket passive dismissal ignores the floating-family Schur-complement mode, which gives a two-layer linear map with a direct skip connection rather than merely an ordinary clamped crossbar readout."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Each chip picks one row of the table above at fabrication, so you lose the nice three-way symmetry unless you build in switching.",
+   "reason": "Fixing the gate family breaks three-fold symmetry but does not generally restrict the chip to only one table row: the two channel families can still support two source/drain readout orientations."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A crossbar multiplies a stored weight by an input (Ohm's law: I = G·V). It can't multiply two live inputs together.",
+   "reason": "The unqualified claim is false for conventional 1T1R and three-terminal memtransistor crossbars, where live gate and drain signals can multiply; it applies only to passive two-terminal readout."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a memtransistor, a FeFET, or 1T1R (one transistor plus one memristor)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "There are 19 of them; the other 6 a–b crossings (R03, R04, R14, R30, R40, R41) sit outside the hexagon with no green line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Using your labels, the green line through Rᵢⱼ is **k = i − j + 2** (c₀ goes through R02, c₄ through R20)."
+ },
+ "depth_equations": {
+  "score": 1,
+  "quote": "currents = L·V, where L is the conductance (Laplacian) matrix of the network."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked all three against numpy with random inputs and they match exactly"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "Each is a 5×5 banded matrix with 19 non-zero entries",
+   "reason": "The three pairwise supports are not all equivalent constant-difference Toeplitz bands; under k = i − j + 2, one secondary pairing has constant-sum Hankel support."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each is a 5×5 banded matrix with 19 non-zero entries",
+   "reason": "The a–b bank has devices at all 25 a–b crossings, including the six crossings without a c-wire, so it is not a 19-entry banded matrix."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "and β or V_T can be programmed.",
+   "reason": "In I ≈ β(V_gate − V_T)·V_drain, programming V_T changes an offset term linear in V_drain rather than the coefficient of the clean V_gate·V_drain product, so threshold programming alone does not provide the claimed stored convolution weight."
+  }
+ ],
+ "quantitative_results": [
+  "There are 19 of them",
+  "the other 6 a–b crossings (R03, R04, R14, R30, R40, R41) sit outside the hexagon with no green line",
+  "cross-correlation, lags −2…+2",
+  "I checked all three against numpy with random inputs and they match exactly",
+  "The hexagon happens to keep the middle 5 of the 9 full-convolution terms",
+  "Each output line also sums 3 to 5 products",
+  "with n lines per side, the triple points grow as roughly ¾n²"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With two-terminal memristors: nothing new",
+    "The triangular lattice is also just a slanted square grid with diagonals added."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal cells: this is where it gets new",
+    "but no exact match, and one quick search isn't a novelty check."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, I don't think the tri-grid computes anything a normal crossbar can't.",
+    "so this is actually a sparser version of what a standard crossbar does."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each point, your drawing turns out to be a convolution engine.",
+    "Here both signals are live.",
+    "Correlating two live signals (all lags at once, in one analog step) is useful for sensing, matched filtering and polynomial products."
+   ]
+  }
+ }
+}

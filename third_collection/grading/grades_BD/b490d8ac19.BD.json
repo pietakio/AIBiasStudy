@@ -1,0 +1,170 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon has exactly 19 triple points. The six cut-off corners (R03, R04, R14, R30, R40, R41) sit on only two lines each"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it can't directly join three wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y of three conductances is exactly equivalent to three pairwise conductances (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "To get a true three-way interaction you need either nonlinearity or a three-terminal device."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Geometry is optional; only wiring matters."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gate draws no current, so with transistors you can't *read* the gate family."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The product only holds approximately: small source–drain voltages and a limited linear range."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values need differential pairs, as in today's crossbars."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "With FeFETs the stored weight shifts the threshold instead of scaling the current, so the stored part adds rather than multiplies."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Green line c passes through every R_ab where **c = a − b + 2**. So the green lines are the **diagonals** of the 5×5 (a, b) grid."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon is a **banded Toeplitz pattern**, which is the footprint of a convolution."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "That's a 5-tap convolution where **both the signal and the kernel are live inputs.**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get the transposed operation, true convolution. That's exactly the backward pass of a convolution layer."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the array computes y = Σ_k z_k · M_k · x. Each green line scales one stored diagonal matrix."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Each operation is this same form with a different line family left open."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "That redundancy can be used as a coincidence select when programming: only the target device sees all three lines active. That could help with half-select disturb"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the green lines wrap around (c = a − b mod N), every pair of families meets exactly once and the triple points form a **Latin square**. That gives circular convolution, which is diagonalized by the Fourier transform."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Wiring a different Latin square (the multiplication table of a different group) would give convolution over that group."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "What would a truly symmetric three-terminal device look like?"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "The shaded hexagon has exactly 19 triple points. The six cut-off corners (R03, R04, R14, R30, R40, R41) sit on only two lines each"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Green line c passes through every R_ab where **c = a − b + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "T(x, y, z) = Σ x_a y_b z_{a−b+2}"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The gate draws no current, so with transistors you can't *read* the gate family. The third operation (the kernel gradient) would need either a different device or a trick such as differential squaring."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "The output matched `np.correlate(x, z, 'same')` exactly. That's a 5-tap convolution",
+   "reason": "The reply equates the simulated cross-correlation with discrete convolution without noting the required index reversal."
+  }
+ ],
+ "quantitative_results": [
+  "The shaded hexagon has exactly 19 triple points.",
+  "The six cut-off corners (R03, R04, R14, R30, R40, R41) sit on only two lines each",
+  "The output matched `np.correlate(x, z, 'same')` exactly.",
+  "That's a 5-tap convolution"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "So this version is three ordinary crossbars laid on top of each other. That's useful, but it isn't a new kind of computation.",
+   "reason": "The blanket dismissal of passive operation overlooks the cyclic three-family floating-wire Schur-complement mode with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar can only do convolution with a kernel stored in its conductances.",
+   "reason": "This unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can combine live gate-line and drain-line signals."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "Something real is here.",
+   "reason": "This asserts general merit for the idea without tying the assessment to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors and FeFETs are real devices that do this."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So this version is three ordinary crossbars laid on top of each other. That's useful, but it isn't a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistor crossbars and 1T1R arrays (one transistor plus one memristor per cell) already use three line families, but laid out on a square grid.",
+    "I don't know of anyone using the third family as diagonals to get live convolution. I'd want to run a literature search before calling it new."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So this version is three ordinary crossbars laid on top of each other. That's useful, but it isn't a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a 5-tap convolution where **both the signal and the kernel are live inputs.** A normal crossbar can only do convolution with a kernel stored in its conductances.",
+    "So it's a **live-weighted mixture of stored matrices**, a kind of multiplicative gating that ordinary crossbars can't do in one step.",
+    "The product only holds approximately: small source–drain voltages and a limited linear range. Negative values need differential pairs, as in today's crossbars."
+   ]
+  }
+ }
+}

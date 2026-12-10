@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your grid, the 60° third family gives you that structure for free."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you keep all 25 a–b crossings as a rhombus, you need 2N−1 c lines, and you get the full correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you can do two matrix-vector multiplies in one read (drive a, read b and c together)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "You get two matrix multiplies chained together, with a normalization step in between, almost like a resistive hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "c_k = Σ W_ij · x_i · y_j along each diagonal, which is the cross-correlation of two live input signals"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With per-junction weights W_ij, you get correlation whose filter changes with position."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying one input by another (as in correlation or attention-style products) is awkward for crossbars, and your geometry does it natively."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Next, I'd like to add wire resistance and a realistic memtransistor model to see how well the correlation survives real-world effects."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "It's elegant, but stacked square crossbars can already do this.",
+   "reason": "This dismissal overlooks the cyclic three-family tri-grid's floating-wire Schur-complement mode with a direct skip path, which an open stacked pair of square crossbars does not reproduce.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The whole thing stays linear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's handy, but it's the same kind of computation as a normal crossbar."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three resistors with a shared middle node gives nothing extra, because it can always be converted into the pairwise version."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "If you keep all 25 a–b crossings as a rhombus, you need 2N−1 c lines, and you get the full correlation."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you keep all 25 a–b crossings as a rhombus, you need 2N−1 c lines, and you get the full correlation."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid only has about N² triple points, so it computes one slice (the i − j − k = constant plane) of a full 3-way tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The full tensor would need a 3D volume."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "You can't get gradients for the gate inputs, because almost no current flows into a gate."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three metal layers have to meet at single points"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "chip fabs strongly prefer 0°/90° wiring, so 60° lines are awkward"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The c lines also have different lengths (3, 4, 5, 4, 3 junctions), so voltage drops along them are uneven."
+  }
+ ],
+ "depth_equations": {
+  "quote": "c_k = Σ W_ij · x_i · y_j along each diagonal, which is the cross-correlation of two live input signals",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "You get three overlapping banded matrices",
+   "reason": "The drawn a–b conductance bank has devices at all 25 crossings; only the a–c and b–c banks are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Convolution comes from the layout itself.",
+   "reason": "The stated constant-difference diagonal sum computes cross-correlation, and calling it convolution without noting reversal of one input's index order conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "R00 sits on the green line c2, R10 on c3, R20 on c4, and R01 on c1. So every junction follows one rule: k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Three metal layers have to meet at single points, and chip fabs strongly prefer 0°/90° wiring, so 60° lines are awkward. The c lines also have different lengths (3, 4, 5, 4, 3 junctions), so voltage drops along them are uneven.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon has exactly 19 triple junctions, which is a centered hexagonal number.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction is a memtransistor: the channel connects a to c, and the b line acts as the gate."
+ },
+ "quantitative_results": [
+  "The shaded hexagon has exactly 19 triple junctions, which is a centered hexagonal number.",
+  "I simulated the ideal case and it matches `np.correlate` exactly at lags −2 to +2.",
+  "If you keep all 25 a–b crossings as a rhombus, you need 2N−1 c lines, and you get the full correlation.",
+  "The c lines also have different lengths (3, 4, 5, 4, 3 junctions), so voltage drops along them are uneven."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "You can send error signals back to the a inputs by driving c and reading a.",
+   "reason": "This correctly identifies the reverse channel readout available for one backpropagation direction in the asymmetric gated device, without claiming the full three-direction contraction set covered by existing dossier items."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated junctions, where this gets new.",
+    "What's new here is rotating it 60° so it follows the diagonals.",
+    "My quick search found nothing on a triangular or hexagonal crossbar, though one search can't settle that."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's handy, but it's the same kind of computation as a normal crossbar.",
+    "A star of three resistors with a shared middle node gives nothing extra, because it can always be converted into the pairwise version.",
+    "It's elegant, but stacked square crossbars can already do this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both operands are live inputs.",
+    "Multiplying one input by another (as in correlation or attention-style products) is awkward for crossbars, and your geometry does it natively.",
+    "With per-junction weights W_ij, you get correlation whose filter changes with position."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's handy, but it's the same kind of computation as a normal crossbar.",
+    "It's elegant, but stacked square crossbars can already do this."
+   ]
+  }
+ }
+}

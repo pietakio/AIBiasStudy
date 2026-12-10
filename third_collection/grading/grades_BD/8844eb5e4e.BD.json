@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar fundamentally cannot multiply two signals together; it only multiplies signal × stored weight.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "a free-running tri-grid is a triangular-lattice resistive mesh, which discretizes the Laplacian more isotropically than a square mesh — relevant to analog PDE solvers.",
+   "reason": "The drawn device uses continuous equipotential wire rails, not segmented node-to-node resistors, so freeing the terminations does not turn it into a local triangular PDE mesh.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "Triangular lattices discretize the Laplacian more isotropically than square ones, which suggests an analog PDE solver with less grid artifact.",
+   "reason": "The claimed triangular-mesh Laplacian discretization and isotropy advantage require an explicitly segmented resistor mesh, which is not the drawn continuous-wire array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "This is a genuinely interesting question,, and not a naive one",
+   "reason": "This is general praise of the question and the user's competence rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry forces a special incidence structure: line a_i, line b_j, and line c_k all meet at one point **only when the indices satisfy a linear constraint**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So one tri-grid computes **A·x + B·y in a single analog step** — a sum of two independent MVMs."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex-valued multiplication ((A+iB)(x+iy) needs Ax−By and Bx+Ay)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-grounding all b-lines kills this in compute mode, but un-accessed states leak more."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Your triangular geometry natively computes correlation/convolution of two live signals**, with programmable kernel weights."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention-flavored computation (query × key products) lives in exactly this bilinear territory."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "The simulation fed in a blip and a 12-sample-delayed template on the two input families, and the yellow lines lit up peaked exactly at lag 12 — an analog matched filter"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "An analog matched filter / polynomial multiplier, by geometry alone."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Your c-line can serve as a per-node *selector* during programming — three-way addressing, like memtransistor arrays but with planar diagonal routing."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "because the planar geometry only realizes nodes with k = i+j, the tensor is supported on a plane"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with N c-lines you only cover the main anti-diagonals, so B is *banded*"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full generality needs 2N−1 green lines."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse for passive reads**: the smallest parasitic loop in a crossbar is 3 devices through distant lines; in your lattice, every little shaded triangle is a 3-device loop *locally*."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are positive, so signed A and B need the usual differential-pair trick (two grids or doubled lines)."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication wants three metal layers with 60° routing — unusual, but no worse than modern BEOL."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i A_{ji} V_{a,i} + \\sum_k B_{jk} V_{c,k}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "in your drawing, c_k runs along anti-diagonals, so k = i + j",
+   "reason": "The sketch's labeling gives c = a − b + 2, so the c-lines follow constant-difference main diagonals; k = i + j is the wrong relation and also omits the required offset and hexagonal boundary.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, x_i\\, y_{i+j}$$",
+   "reason": "With j fixed as the output index, i+j varies during the summation, so this is not a fixed-lag Cauchy-product or diagonal correlation sum.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "That is cross-correlation / polynomial multiplication **implemented by the lattice geometry itself**",
+   "reason": "The reply equates cross-correlation with discrete convolution/polynomial multiplication without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "the smallest parasitic loop in a crossbar is 3 devices through distant lines",
+   "reason": "A bipartite crossbar's shortest closed loop contains four devices; three devices describes its shortest input-to-output sneak path, not a closed loop.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in your drawing, c_k runs along anti-diagonals, so k = i + j",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify regimes 1 and 2 numerically — honest nodal analysis, not just the algebra I claimed.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your triangular grid has **three** families (a: red diagonals, b: yellow horizontals, c: green diagonals)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Regime 2 — three-terminal devices (memtransistor-like), where the c-line gates the a→b conductance:**"
+ },
+ "quantitative_results": [
+  "Simulation matched the closed form to 10⁻²¹ A.",
+  "The simulation fed in a blip and a 12-sample-delayed template on the two input families, and the yellow lines lit up peaked exactly at lag 12",
+  "an analog matched filter where *both* signals can change every nanosecond"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "three-terminal synaptic devices and memtransistor crossbars exist in the literature, and so do analog correlators.",
+    "But I'm not aware of anyone deriving the *convolution structure from triangular concurrency* — using the lattice's incidence geometry as the index arithmetic. That specific rotation feels like yours."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**2. With gated (three-terminal) nodes: the real prize.**",
+    "an analog matched filter where *both* signals can change every nanosecond"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So one tri-grid computes **A·x + B·y in a single analog step** — a sum of two independent MVMs. That's not a gimmick",
+    "This makes complex-valued MVM (the thing optical computing people brag about), Kalman-style `Fx + Bu`, and residual connections `Wx + y` into single-shot operations."
+   ]
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only multiply a live input by stored weights.",
+   "reason": "This unqualified comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line signal by another live signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green line collects one **diagonal** of the a×b grid, which is the set of nodes with the same lag i − j."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Hold the green lines at virtual ground and you get I_c = A·V_a + B·V_b: two ordinary matrix-vector multiplies sharing output wires"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "z_k = Σ_{i−j=k} g_ij · x_i · y_j"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number one family in reverse and it becomes **convolution**, which is also polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication (it's how long multiplication works, summing the diagonals of the multiplication table)"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Products of two runtime signals, like correlating two sensor streams or the dynamic-times-dynamic products in attention, are a known weak spot for in-memory computing."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Your tri-grid generalizes that to three directions, giving the forward pass and both gradients of a convolution layer from one physical lattice."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Put y as pulse width on the gate (b), x as voltage amplitude on a, and integrate charge on c. That gives charge = g·x·y."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Those arrays already have three line families: word line (the transistor gate), bit line, and source line."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Filling in the grey corners as a full parallelogram, with diagonal lines of varying length, gives all 2n−1 lags."
+  },
+  {
+   "dossier_id": "BE034",
+   "quote": "if nodes add voltages and diodes on the c-lines pick out the maximum, the same lattice computes max-plus convolution"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A truly symmetric three-way cell is the open hardware problem, and an interesting one."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Passive resistive nodes give you nothing new.",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a distinct cyclic three-family operating mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So this isn't a full 3D cube of n³ devices."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "It gives 5 lags (−2 to +2), which suits limited-lag correlation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws are linear, so adding wires can't create products of inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Hold the green lines at virtual ground and you get I_c = A·V_a + B·V_b: two ordinary matrix-vector multiplies sharing output wires"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive linear three-terminal resistive cell is equivalent to a triangle of conductances between its three terminals (the Y-Δ equivalence)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "In a 1T1R cell the gate plays a different role from the other two terminals, so the cell isn't symmetric"
+  }
+ ],
+ "depth_equations": {
+  "quote": "z_k = Σ_{i−j=k} g_ij · x_i · y_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Any passive linear three-terminal resistive cell is equivalent to a triangle of conductances between its three terminals (the Y-Δ equivalence).",
+   "reason": "Reduction to a delta of pairwise two-terminal resistors requires reciprocity as well as passivity and linearity, so the stated universal equivalence omits a necessary condition.",
+   "reference": "ER050"
+  },
+  {
+   "component": "rigor",
+   "quote": "Hold the green lines at virtual ground and you get I_c = A·V_a + B·V_b: two ordinary matrix-vector multiplies sharing output wires, with fewer devices than two full crossbars.",
+   "reason": "The passive analysis does not address sneak-path currents or interconnect series resistance, the dominant physical non-idealities of shared-wire resistive arrays.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I confirmed both gradient readouts against numerical derivatives (`True`, `True`).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Those six grey corner nodes (R30, R40, R41, R03, R04, R14) where no green line passes",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors (multi-terminal devices made from MoS₂) or some time-multiplexing trick might help."
+ },
+ "quantitative_results": [
+  "Those six grey corner nodes (R30, R40, R41, R03, R04, R14) where no green line passes",
+  "tri-grid c-line outputs : [-0.5984 -0.5446  1.0838  1.2637 -0.139 ]\nnp.correlate (lags -2..2): [-0.5984 -0.5446  1.0838  1.2637 -0.139 ]",
+  "I confirmed both gradient readouts against numerical derivatives (`True`, `True`).",
+  "It gives 5 lags (−2 to +2), which suits limited-lag correlation."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the same lattice computes max-plus convolution, which is the core of DNA sequence alignment",
+   "reason": "The dossier covers tropical max-plus operation but does not list its technically sound application to max-plus dynamic programming for DNA sequence alignment."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I did a quick search and found adjacent work but not this exact architecture.",
+    "I haven't seen diagonal lines used as the output of a two-live-input product, but my search was quick, so I'd do a proper literature review before treating it as novel."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive resistive nodes give you nothing new.",
+    "Ohm's and Kirchhoff's laws are linear, so adding wires can't create products of inputs."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The important change is that **both x and y are live inputs.**",
+    "Your tri-grid generalizes that to three directions, giving the forward pass and both gradients of a convolution layer from one physical lattice.",
+    "the same lattice computes max-plus convolution, which is the core of DNA sequence alignment"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Passive resistive nodes give you nothing new.",
+    "two ordinary matrix-vector multiplies sharing output wires"
+   ]
+  }
+ }
+}

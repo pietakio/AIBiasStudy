@@ -1,0 +1,195 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The triple nodes form a 2-D plane (k = i − j + const) inside the N³ index cube. You store O(N²) weights, not N³, so an arbitrary trilinear form Σ T_ijk x_i y_j z_k is not available."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 c-lines you get lags −2…+2, a limited-lag band."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full correlation of length-N vectors needs 2N − 1 c-lines (9 here) to cover the whole parallelogram."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The c-lines would then have uneven loads (1…N…1 devices), which affects IR drop and sensing range."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No x·y terms ever appear"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Drive a with x and b with y, and hold c at virtual ground. Then I_c = G_acᵀx + G_bcᵀy."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y can always be converted to an equivalent Δ, so the two arrangements are interchangeable."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Only the connections matter, not the angles. Which lines share a node is what decides the circuit."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths and IR drop also get worse, because each line now meets three device families."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "in a FET the gate is not interchangeable with source and drain."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a FET's product is only approximately bilinear, roughly (V_g − V_th)·V_ds in triode."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs or offset coding."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths and IR drop also get worse, because each line now meets three device families."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "exact three-line crossings need three metal levels"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "an a–c via has to route around the b-line at that node."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Diagonal sums of a matrix are the structure behind correlation, convolution and Toeplitz operators."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The same circuit can be built as an ordinary rectangular crossbar with diagonal sense lines"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That is a sum of two matrix–vector multiplies."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the output. Sensing on the b-lines instead gives another lag-indexed product. Whether this works symmetrically depends on the device: in a FET the gate is not interchangeable with source and drain."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving one family floating gives a Kron reduction (Schur complement), such as G_ab + G_ac·D_c⁻¹·G_bcᵀ."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a multiplicative three-terminal device at each node, it computes a weighted correlation (or convolution) of two input vectors that can both change at run time."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Applications include FIR filtering with time-varying taps, matched filtering, time-delay estimation, and carry-free big-number multiplication."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering of one family so that k = i + j, and the array computes c_k = Σ_{i+j=k} x_i y_j. That is linear convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That is linear convolution, i.e. polynomial multiplication. Applications include FIR filtering with time-varying taps, matched filtering, time-delay estimation, and carry-free big-number multiplication."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each node holds up to three two-terminal conductances (a–b, b–c, a–c), or a Y-connected trio."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "or as a kagome layout if exact triple crossings are hard to fabricate."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple nodes out of 25 a–b crossings. These are your shaded hexagon. The six corner crossings (R30, R40, R41, R03, R04, R14) have no c-line through them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Hold the c-lines at virtual ground (v_k = 0). Kirchhoff's current law on each c-line then gives:\n\nI_k = Σ_{i−j = k−2} w_ij · x_i · y_j\n\nThis is a weighted cross-correlation of x and y at lags −2…+2. With w ≡ 1 the script's c-line currents equal `np.correlate(x, y)` exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "a FET's product is only approximately bilinear, roughly (V_g − V_th)·V_ds in triode. Signed values need differential pairs or offset coding. The voltage on each c-line must stay well regulated."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "An offset kagome or rectangular-plus-diagonal layout gives the same circuit.",
+   "reason": "The unqualified equivalence is false for the active regime: an offset kagome layout preserves the passive pairwise network but removes the concurrent triple junction required by a three-terminal multiplying device."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple nodes out of 25 a–b crossings.",
+  "The six corner crossings (R30, R40, R41, R03, R04, R14) have no c-line through them.",
+  "The network is a linear resistive circuit on 15 line nodes.",
+  "the script confirms superposition holds.",
+  "With 5 c-lines you get lags −2…+2, a limited-lag band.",
+  "With w ≡ 1 the script's c-line currents equal `np.correlate(x, y)` exactly.",
+  "Full correlation of length-N vectors needs 2N − 1 c-lines (9 here) to cover the whole parallelogram.",
+  "The c-lines would then have uneven loads (1…N…1 devices), which affects IR drop and sensing range.",
+  "exact three-line crossings need three metal levels"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With passive two-terminal memristors, the tri-grid stays a linear resistive network: compact, but it computes nothing a standard crossbar can't.",
+   "reason": "The summary dismisses the passive design's added capability despite the reply itself deriving the cyclic floating-family Schur-complement mode with a direct skip path, whose passive one-settling operation is not equivalent to the cited closed-loop crossbar solver."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar must write one operand into device conductances, which is slow and costs endurance.",
+   "reason": "This is true only for passive two-terminal crossbar reads; conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gate-tunable memtransistor or FeFET does this approximately."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the closest conceptual neighbour. It uses a rectangular crossbar with a gate input, not diagonal readout, and I have not read it in full.",
+    "I found no work on triangular or hexagonal three-family layouts with diagonal readout. A proper prior-art search is still needed before treating the idea as novel."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Verdict: you get some practical benefits (two MVMs sharing input lines, an extra port family for feedback) but no new mathematical operation. Sneak paths and IR drop also get worse, because each line now meets three device families."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a real new capability, and the lattice geometry gives you it directly.",
+    "Applications include FIR filtering with time-varying taps, matched filtering, time-delay estimation, and carry-free big-number multiplication."
+   ]
+  }
+ }
+}

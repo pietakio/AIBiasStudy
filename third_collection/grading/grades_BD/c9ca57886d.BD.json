@@ -1,0 +1,144 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With your labels, wire c_k passes through exactly the points R_ij with k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, ground b and c: two matrix-vector products from one input, I_b = −G_abᵀV_a and I_c = −G_acᵀV_a."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a two-stage matrix product plus a direct skip term, with no amplifiers between stages."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Drive a, float b and c: the a wires see a dense effective coupling that involves the inverse of a non-diagonal matrix, so the network performs a genuine matrix inversion."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights this is the cross-correlation of the two input vectors, one lag per c wire."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the numbering of one family gives convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the numbering of one family gives convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses are matched filtering, autocorrelation, and convolution where the kernel is itself a live analog signal rather than stored weights."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Possible uses are matched filtering, autocorrelation, and convolution where the kernel is itself a live analog signal rather than stored weights."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting the three families so that wires cross only in pairs would give three full matrices."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The array is a weighted tripartite resistor network, so every port-to-port map is still a matrix."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5/5/5 drawing captures lags −2 to +2 of the 9 possible."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "all lags need N, N and 2N−1 wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Three memristors meeting at a common internal node are equivalent to three pairwise ones (star-delta)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical stack, a and c are not adjacent layers, so the simplest build gives only a–b and b–c coupling."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "in passive operation the shortest one is two hops, against three in a crossbar."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A single-ended read carries bias offsets."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = −(G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a … in an idealized square-law model, a signal read minus a reference read reproduced `np.correlate` exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Banded matrices: at triple points, each pairwise matrix only has entries with |i − j| ≤ 2.",
+   "reason": "Under k = i − j + 2, the secondary pairwise supports are not all constant-difference Toeplitz bands—one is a constant-sum Hankel band—and the a–b matrix also includes the six corner crossings.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through exactly the points R_ij with k = i − j + 2",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I've finished the numerical checks and a brief prior-art search … my search was brief, not a literature review",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Of the 25 a–b crossings, 19 are triple points. The other six (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a gated device whose a-to-c current is proportional to V_a × V_b (for example, a transistor-type cell in its linear region)."
+ },
+ "quantitative_results": [
+  "Of the 25 a–b crossings, 19 are triple points.",
+  "The other six (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "in an idealized square-law model, a signal read minus a reference read reproduced `np.correlate` exactly.",
+  "Your 5/5/5 drawing captures lags −2 to +2 of the 9 possible.",
+  "in passive operation the shortest one is two hops, against three in a crossbar."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search was brief, not a literature review, and found no memristor array with three wire directions."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search was brief, not a literature review, and found no memristor array with three wire directions."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal multiplicative device at each triple point, it computes the cross-correlation of two analog vectors in one step, which a crossbar does not do.",
+    "Possible uses are matched filtering, autocorrelation, and convolution where the kernel is itself a live analog signal rather than stored weights."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid computes nothing a two-layer crossbar cannot."
+   ]
+  }
+ }
+}

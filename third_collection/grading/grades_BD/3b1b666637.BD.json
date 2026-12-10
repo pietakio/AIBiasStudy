@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Gated mode: the output is a product of two signals, which a plain crossbar cannot do.",
+   "reason": "The comparison is too broad without restricting it to passive two-terminal crossbars: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the three wires meet exactly where **k = i − j + 2** ... each c wire runs along a diagonal of the a–b matrix"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you get 19 of the 125 possible (i, j, k) combinations, so the plane holds a 2D slice of a 3-index object."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the hexagon is that matrix restricted to a band ... your hexagon gives the \"same\"-size version."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "it is a tidy way to sum two matrix products on one wire set (like an RNN step, Wx + Uh)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating wires settle at a weighted average of their neighbours, giving G_eff = G_ca + G_cb·D_b⁻¹·G_ba ... a normalized matrix product in one settling step"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The floating wires settle at a weighted average of their neighbours ... a normalized matrix product in one settling step"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Three-terminal devices, where the c wire gates the a–b conductance ... I_a,i = Σ_j w_ij · c_(i−j+2) · b_j ... With all weights equal, it is exactly the convolution of the b and c signals"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable weights it becomes a convolution whose kernel varies from site to site."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The third wire also looks like a natural home for three-factor learning rules (pre, post, modulator), which the memtransistor work calls heterosynaptic plasticity."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one wire family by half a pitch (a kagome pattern) turns every triple point into three ordinary two-wire crossings."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full 3-tensor: you get 19 of the 125 possible (i, j, k) combinations, so the plane holds a 2D slice of a 3-index object."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "any two wires already fix the third, so the c wire is never an independent address. It is always shared along a whole diagonal."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "that gives 19 triple points, which is your shaded hexagon. The 6 corner crossings (R03, R04, R14, R30, R40, R41) are a–b only."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Three ordinary crossbars sharing wires, e.g. I_c = G_ac·V_a + G_bc·V_b"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "the result is passive, so it only attenuates, and the weights are non-negative."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "the result is passive, so it only attenuates"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "This two-hop path through the floating layer is also the sneak path, and it is shorter than the three-hop one in a normal crossbar"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "This two-hop path through the floating layer is also the sneak path ... so the feature and the bug are the same thing."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a device between the top and bottom layers has to pass through the middle one."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = G_ac·V_a + G_bc·V_b ... G_eff = G_ca + G_cb·D_b⁻¹·G_ba ... I_a,i = Σ_j w_ij · c_(i−j+2) · b_j ... I checked all three numerically in `trigrid_check.py` in the workspace; the gated mode matches `np.convolve(b, c, 'same')`.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Reading your sketch (c₀ runs through R02, R13, R24, and c₄ through R20, R31, R42), the three wires meet exactly where **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked all three numerically in `trigrid_check.py` in the workspace ... This two-hop path through the floating layer is also the sneak path ... From two quick searches (not a literature review)",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "that gives 19 triple points, which is your shaded hexagon. The 6 corner crossings (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal devices, where the c wire gates the a–b conductance"
+ },
+ "quantitative_results": [
+  "that gives 19 triple points, which is your shaded hexagon.",
+  "The 6 corner crossings (R03, R04, R14, R30, R40, R41) are a–b only.",
+  "you get 19 of the 125 possible (i, j, k) combinations",
+  "This two-hop path through the floating layer is also the sneak path, and it is shorter than the three-hop one in a normal crossbar",
+  "the gated mode matches `np.convolve(b, c, 'same')`."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yes, this is the exciting one",
+    "I found nothing using three wire families at 60° with this index structure."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "No, though it is a tidy way to sum two matrix products on one wire set",
+    "Partly: a normalized matrix product in one settling step"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the output is a product of two signals, which a plain crossbar cannot do.",
+    "With all weights equal, it is exactly the convolution of the b and c signals, and your hexagon gives the \"same\"-size version. With programmable weights it becomes a convolution whose kernel varies from site to site."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "it is a tidy way to sum two matrix products on one wire set (like an RNN step, Wx + Uh)",
+    "Partly: a normalized matrix product in one settling step",
+    "the result is passive, so it only attenuates, and the weights are non-negative."
+   ]
+  }
+ }
+}

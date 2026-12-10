@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "the b-family doubles as O(N) parallel programming rails for an N²-device Toeplitz operator — a real programming-overhead win",
+   "reason": "A shared passive wire does not program every junction to a common conductance; each two-terminal device must still be programmed and drifts independently, so the claimed cheap O(N) Toeplitz-programming advantage is unsupported.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The index constraint i + j + k = const is precisely the index structure of **convolution**. Every c-line collects exactly the set of (a, b) pairs lying on one anti-diagonal."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = Ax + Cy in a single shot is itself useful (state-space updates x' = Ax + Bu, residual connections, real/imaginary parts of complex MVM)"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "complex-valued MVM (real/imag parts on the a- and c-families)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "put a *three-terminal* device at each junction (transistor/FeFET in triode, gate on the b-line): I ∝ V_b·V_a. Then I_c = conv(x_a, w_b) with **both vectors applied as live voltages, no programming step**"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "in the active mode the gated device *is* its own selector, which largely resolves it"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the planar tri-grid has O(N²) devices, so it implements *structured matrices*, not rank-3 tensors"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a true tensor-contraction engine (I_jk = Σ_i G_ijk·V_i) requires O(N³) devices, i.e., a 3D-stacked array rather than a third in-plane direction"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To get full matrix support you need a hexagonal region with 2N−1 lines in one family."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Memristors between measurement events are just programmable linear resistors, so the triangle alone does not buy multiplication of two live signals."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "The a–b crossing, the b–c crossing, and the a–c crossing at a junction are co-located and, if implemented with one three-terminal star of conductances, mutually coupled (via a star–delta transform)."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "Sneak paths worsen, not improve, with a third family unless all read lines sit at virtual ground"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance on the long diagonals breaks the ideal-node assumption; my simulation treats lines as equipotentials, and IR drop analysis would be the next step."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then I_c[k] = Σ_{i+j = M−k} h_j·x_i, verified to match `np.convolve(x, h)` exactly up to index reversal.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = N−1",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation, whereas the reply's zero-sum relation describes a different 15-node triangular arrangement.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "A 5-line-per-family grid has only N(N+1)/2 = 15 triple junctions, not 25 — your sketch's 5×5 rhombus of R_ij labels works because the two diagonal families cross in a full grid, but the horizontal b-lines then pass through only a subset of rows as triple points.",
+   "reason": "The drawn device has 19 triple junctions among the 25 a–b crossings, with the a–c and b–c crossings coinciding with them, rather than a 15-node triangular subset.",
+   "reference": "ER029"
+  },
+  {
+   "component": "structure",
+   "quote": "To get full matrix support you need a hexagonal region with 2N−1 lines in one family.",
+   "reason": "Full N×N coverage with 2N−1 third-family wires requires extending the boundary to a rhombus or parallelogram, not a hexagonal region.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Then I_c[k] = Σ_{i+j = M−k} h_j·x_i, verified to match `np.convolve(x, h)` exactly up to index reversal.",
+   "reason": "The exact c-line sum is stated without specifying the junction circuit model and the virtual-ground or other boundary conditions needed to eliminate the other pairwise couplings.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "put a *three-terminal* device at each junction (transistor/FeFET in triode, gate on the b-line): I ∝ V_b·V_a",
+   "reason": "A real triode transistor or FeFET has threshold, linear, and quadratic drain-voltage terms, so its single-pass current is not an exact product without idealization or differential multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The defining feature is concurrency: the point where a_i meets b_j also lies on c_k, with **i + j + k = N−1**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Sneak paths worsen, not improve, with a third family unless all read lines sit at virtual ground — the standard crossbar pathology ([sneak-path currents and selector transistors](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10482940)) compounds here, though in the active mode the gated device *is* its own selector, which largely resolves it. (b) Wire resistance on the long diagonals breaks the ideal-node assumption; my simulation treats lines as equipotentials, and IR drop analysis would be the next step.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "A 5-line-per-family grid has only N(N+1)/2 = 15 triple junctions, not 25",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a *three-terminal* device at each junction (transistor/FeFET in triode, gate on the b-line)"
+ },
+ "quantitative_results": [
+  "two line families (rows i, columns j) intersect in N² points",
+  "A 5-line-per-family grid has only N(N+1)/2 = 15 triple junctions, not 25",
+  "the star→delta equivalence of a three-terminal conductance star at each junction (E2, exact to machine precision)",
+  "Superposition holds exactly (E1)",
+  "To get full matrix support you need a hexagonal region with 2N−1 lines in one family.",
+  "the b-family doubles as O(N) parallel programming rails for an N²-device Toeplitz operator",
+  "verified to match `np.convolve(x, h)` exactly up to index reversal",
+  "Verified exact against `np.convolve`.",
+  "the planar tri-grid has O(N²) devices",
+  "a true tensor-contraction engine (I_jk = Σ_i G_ijk·V_i) requires O(N³) devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "this is a *feature* if your target operators are triangular (back-substitution, causal filters, Cholesky factors).",
+   "reason": "Directly representing triangular operators such as causal-filter matrices or Cholesky factors is a plausible application of the reply's assumed triangular support not listed in the dossier, although merely applying such a matrix does not itself perform back-substitution."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the **triangular geometry + active three-terminal junctions** combination — live convolution of two voltage vectors with output on the third family — looks like the genuinely novel computational primitive",
+    "my initial search found no prior art on three-family in-plane lattices",
+    "A deeper search under terms like \"gated crossbar convolution\" or \"FeFET systolic array\" would be prudent before claiming novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Useful, but incremental."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a true bilinear computation that a passive two-family crossbar fundamentally cannot perform",
+    "Dynamic correlation, attention-score-like products, and on-the-fly matched filtering become single-shot analog operations."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Useful, but incremental.",
+    "the passive tri-grid is a modest efficiency gain (fused dual MVM, cheap Toeplitz programming)"
+   ]
+  }
+ }
+}

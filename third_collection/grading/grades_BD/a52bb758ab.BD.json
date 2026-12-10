@@ -1,0 +1,114 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "it multiplies two live input vectors, which a two-layer crossbar cannot do.",
+   "reason": "The blanket comparison is false: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, node R_ij sits on wire c_k with **k = i − j + 2**. So each c wire runs along one diagonal of the a–b matrix"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Shear the picture and it becomes an ordinary square crossbar with a third layer running diagonally"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-stage matrix product plus a direct skip path, computed in one shot."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with equal weights, the c currents are the cross-correlation of a and b. Reverse b's numbering and you get convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "put a kernel on c as voltages, a signal on a, and b reads out the convolved signal. A normal crossbar must store that kernel N times over; here the weight sharing is a physical wire."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "**Not a full 3-index tensor.** Five wires per family give 19 triple points, not 125."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The six a–b crossings with no c wire are your R03, R04, R14, R30, R40, R41."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output stays linear in the applied voltages, however you wire it; I confirmed superposition holds in a nodal solve."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "with a plain transistor as the node, the raw output is swamped by a term linear in a (about 4× the signal in my test). Driving b differentially cancels it exactly in the ideal model; real devices will leave some residue."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a`",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "node R_ij sits on wire c_k with **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "One caveat from the simulation: with a plain transistor as the node, the raw output is swamped by a term linear in a (about 4× the signal in my test). Driving b differentially cancels it exactly in the ideal model; real devices will leave some residue.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Five wires per family give 19 triple points, not 125. The six a–b crossings with no c wire are your R03, R04, R14, R30, R40, R41.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**A three-terminal multiplying device at each node** (b gates a channel between a and c)."
+ },
+ "quantitative_results": [
+  "Five wires per family give 19 triple points, not 125.",
+  "The six a–b crossings with no c wire are your R03, R04, R14, R30, R40, R41.",
+  "On your 5-wire grid that gives lags −2 to +2.",
+  "about 4× the signal in my test",
+  "the Hersam group reported arrays of up to 2048 devices in 2025."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "three-terminal memtransistor crossbars exist",
+    "The combination: I found nothing that uses the diagonal third family to compute correlation or convolution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is new is the floating middle layer"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where it becomes different:",
+    "with equal weights, the c currents are the cross-correlation of a and b. Reverse b's numbering and you get convolution, which is polynomial multiplication.",
+    "put a kernel on c as voltages, a signal on a, and b reads out the convolved signal.",
+    "Driving b differentially cancels it exactly in the ideal model; real devices will leave some residue."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a two-stage matrix product plus a direct skip path, computed in one shot. It is useful, but it is not a new class of function."
+   ]
+  }
+ }
+}

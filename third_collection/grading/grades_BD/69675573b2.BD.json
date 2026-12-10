@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your sketch is lovely",
+   "reason": "This is general aesthetic praise rather than a merit claim tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green line picks out one **diagonal** of the a–b grid, and a diagonal is a fixed shift between i and j."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **sliding-window correlation**, i.e. a 1-D convolution layer. The simulation matches `np.correlate` exactly."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**The kernel is a live voltage, not a stored value.** You can change filters in a nanosecond with no reprogramming and no wear on the memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "You get Σ_i G_ij · x_i · z_{i−j}, a three-way product restricted to one plane, which is a sort of learnable, position-dependent gated convolution."
+  },
+  {
+   "dossier_id": "EX031",
+   "quote": "**Translinear tricks:** using exponential device behavior to multiply in the log domain, with no gate terminal needed."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, the third layer doesn't let you compute anything new.",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode and other termination-dependent operating modes.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "That means you don't get a full 5×5×5 cube of 125 three-way junctions. You get **19**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "You get **19**, and those 19 make exactly the hexagon you shaded (the 5×5 points with |i−j| ≤ 2)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "You can't multiply two inputs together with passive linear parts"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "That's the Y–Δ transform from circuit theory: a Y of three conductances behaves exactly like three direct pairwise conductances, e.g. G_ab = g_a·g_b / (g_a+g_b+g_c). So a passive tri-grid is just three ordinary crossbars (a–b, b–c, a–c) with linked weights."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In the small-signal regime (small voltages, roughly linear device behavior), each junction then gives"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Realistic physics:** add wire resistance and nonlinear transistor curves to see how much of the clean result survives."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "**2-D convolution:** could a hexagonal layout with more line families, or stacked tri-grids, handle image kernels?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I ∝ G_ij · V_c[k] · V_a[i]",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That's a **sliding-window correlation**, i.e. a 1-D convolution layer.",
+   "reason": "The reply equates correlation and convolution without noting that discrete convolution requires reversing one sequence's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Penn State / Nature Communications 2025",
+   "reason": "The ledger flags the unqualified attribution of large-scale MoS₂ memtransistor crossbars solely to Penn State as a questionable factual attribution.",
+   "reference": "ER112"
+  },
+  {
+   "component": "rigor",
+   "quote": "though those map kernels onto the devices rather than routing them along gate diagonals",
+   "reason": "This mischaracterizes the cited prior-art landscape because US 12,040,016 is identified in the dossier as prior art involving diagonal gate lines.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, R_ij sits on **c-line k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The simulation matches `np.correlate` exactly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You get **19**, and those 19 make exactly the hexagon you shaded (the 5×5 points with |i−j| ≤ 2).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor** at each junction: the a→b channel is the memristor, and the c-line acts as a gate that adjusts its conductance."
+ },
+ "quantitative_results": [
+  "That means you don't get a full 5×5×5 cube of 125 three-way junctions.",
+  "You get **19**, and those 19 make exactly the hexagon you shaded (the 5×5 points with |i−j| ≤ 2).",
+  "doubling both inputs quadruples the output, confirmed",
+  "The simulation matches `np.correlate` exactly.",
+  "You can change filters in a nanosecond with no reprogramming and no wear on the memristors."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "That same memtransistor patent also warns that gate control alone may not stop crosstalk between neighbouring cells, which is a real engineering hurdle.",
+   "reason": "Residual inter-cell crosstalk despite gate control is a plausible active-device limitation that does not directly match an enumerated CR item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The building blocks are known.",
+    "My quick search **didn't turn up any triangular-lattice version** where the third line family follows the diagonals.",
+    "That was a single search, though, so treat it as \"not obviously done\" rather than \"definitely new.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, it's three crossbars in disguise",
+    "That's the Y–Δ transform from circuit theory"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, your triangular layout naturally does convolution.",
+    "You can change filters in a nanosecond with no reprogramming and no wear on the memristors.",
+    "You get Σ_i G_ij · x_i · z_{i−j}, a three-way product restricted to one plane, which is a sort of learnable, position-dependent gated convolution."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the third layer doesn't let you compute anything new.",
+    "You can't multiply two inputs together with passive linear parts, so there's no new kind of computation here."
+   ]
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar stores one operand as conductances. Writing those is slow and wears the devices out, so it can't multiply two changing signals together.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "If the cells are also memristive (programmable β or V_T), each crossing becomes **w·x·y**, a three-way product with a stored weight.",
+   "reason": "A programmable threshold produces a current proportional to (x − θ)y, including an unwanted stored matrix-vector term, rather than an independent triple product wxy; only programmable gain supports the claimed weighting directly.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This is a lovely idea.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "When I read which green line passes through each of your R_ij labels, I got a simple rule: **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "But the N² you get is exactly the structure convolution needs, and convolution is a huge workload (CNNs, signal processing, polynomial multiplication)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon's corners cut off precisely the edge terms of the full convolution."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a rhombus-shaped region gives the full-length convolution, and the hexagon gives the \"same\" version."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your tri-grid multiplies two live signals in one analog step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with programmable cells you get c_k = Σ w_ij·x_i·y_j, a convolution whose weights vary with position."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is a known weak spot, for example attention in transformers, where both factors are activations."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "Their arrays are digital and spread the work over time. Yours is analog and computes it all at once."
+  },
+  {
+   "dossier_id": "EX040",
+   "quote": "feed one output family back into an input family. A tri-grid in a loop might do iterated convolution, which looks like a wave or diffusion equation running in analog."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Training a convolution layer needs three passes: the forward pass, the gradient for the input, and the gradient for the kernel. Each is one \"leg\" of that same sum."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Getting all three readouts would need cells whose terminal roles can be switched, which is a real design problem."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "It's denser, but it can't compute anything a normal crossbar can't.",
+   "reason": "The blanket passive-regime dismissal ignores the cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized map with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two straight lines cross at most once, so N lines per family give at most N² triple points, never N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general three-index tensor (N³ entries) would need wires that cross several times, or time-multiplexing."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The six crossings with no green line are (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the cells are ordinary memristors** (two-terminal: a-b, b-c, c-a), Kirchhoff's laws keep everything linear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Clamp all 15 lines and you get I = L·V, where L is a fixed 15×15 matrix set by the conductances. That's three banded crossbars sharing the same chip area."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Even a single shared junction where all three lines meet (a \"star\") reduces to this."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A transistor gate draws almost no current, so you can't \"read\" a product off the gate line."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A triode cell has a V_drain²/2 error term, but driving ±x and subtracting cancels it exactly"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "It's denser",
+   "reason": "The density claim has no stated pitch, area, or devices-per-pin metric; the dossier supports near-equal device counts per wire and fewer lattice sites per unit area, so this unqualified assertion cannot be verified."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real candidates are FeFETs and MoS₂ memtransistors."
+ },
+ "depth_structure": {
+  "quote": "You have 15 lines and **19 points where all three lines cross**, inside the hexagon.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "When I read which green line passes through each of your R_ij labels, I got a simple rule: **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "All three readouts come from one sum, T = Σ x_i·y_j·z_k over the 19 nodes (I checked that x·(red), y·(yellow) and z·(green) all equal T).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A triode cell has a V_drain²/2 error term, but driving ±x and subtracting cancels it exactly (in the simulation the error was ~1e-18).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "That's three banded crossbars sharing the same chip area.",
+   "reason": "The drawn a-b bank has devices at all 25 crossings rather than banded support, and the secondary pairwise banks are not all constant-difference Toeplitz bands.",
+   "reference": "ER001"
+  },
+  {
+   "component": "equations",
+   "quote": "the red output is exactly `np.convolve(y, z, 'same')`, the \"same-size\" convolution of the two inputs.",
+   "reason": "The stated constant-difference relation k = i − j + 2 natively produces cross-correlation; discrete convolution requires reversing one sequence or using constant-sum indexing.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "If the cells are ordinary memristors** (two-terminal: a-b, b-c, c-a), Kirchhoff's laws keep everything linear.",
+   "reason": "The passive analysis omits both sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of the shared-wire resistive array.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "You have 15 lines",
+  "19 points where all three lines cross",
+  "The six crossings with no green line are (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1).",
+  "in the simulation the error was ~1e-18",
+  "64×32 memtransistor crossbars with gate-tuned weights have recently been demonstrated"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the cells are three-terminal and multiply** (one line gates the current between the other two), it gets new.",
+    "My quick search found nothing using your exact geometry with memristive or memtransistor cells. A quick search can't prove novelty, but it's a good sign."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's three banded crossbars sharing the same chip area.",
+    "Even a single shared junction where all three lines meet (a \"star\") reduces to this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid multiplies two live signals in one analog step.",
+    "Real devices break the symmetry.** A transistor gate draws almost no current, so you can't \"read\" a product off the gate line."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It's denser, but it can't compute anything a normal crossbar can't."
+   ]
+  }
+ }
+}

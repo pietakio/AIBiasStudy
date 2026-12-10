@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your geometry enforces the Toeplitz structure *for free* — the weight-sharing is literal wire-sharing.",
+   "reason": "A shared passive wire applies a common voltage but does not force equal conductances; each two-terminal junction must still be programmed independently and drifts independently.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry hard-wires a constraint $i + j = k$ among the indices.** This is exactly the index structure of a *convolution*."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "convolution = polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlation/matched filtering"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "flip the orientation and $i+j=k$ becomes $i-j=k$, Hankel vs. Toeplitz"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "the *same* input $x$ can simultaneously produce an ordinary dense product $A x$ on port $b$ while port $c$ emits $h * x$."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "or fused ops like $Ax + Bz$ summed directly in current on shared rails."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "tying diagonals together ($k \\bmod 5$) gives you *circular* convolution"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the junction device is **three-terminal** (a memtransistor or gated memristor: $a$–$c$ conductance *modulated* by the $b$-line voltage), then the array really does compute products $G(V_b)\\cdot V_a$ at every node"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-like $x^\\top W y$ ops"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you can program the $a$–$b$ device while using the $c$-line through that same node as the select/inhibit line — the geometry gives every junction a private third handle without adding a transistor."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The three ports are interchangeable, so one physical array supports three \"rotations\" of the same computation (which family is input, output, or selector)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "even a crude SPICE-ish nonlinear sim of a 3×3 patch would tell us if the bilinear contraction survives realistic device curves."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive resistor network is **linear**. Kirchhoff + Ohm means every output current is a linear function of the applied voltages, no matter how clever the geometry."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a full 5×5 patch actually has **nine** c-rails (diagonals $k = 0\\ldots8$), while your sketch labels five"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Three-terminal memristive devices are an active research area"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "with devices on all three pair-types ($ab$, $bc$, $ca$) simultaneously, the leakage structure is richer"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "worth a quick Laplacian solve with finite wire resistance to see how it degrades."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = \\sum_{i+j=k} G_{ij}\\, x_i = \\sum_i h_{k-i}\\, x_i = (h * x)[k]",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$k = i + j \\quad (\\text{or } i - j, \\text{ depending on orientation}).$",
+   "reason": "The sketch's labelled relation is c = a - b + 2; asserting k = i + j without the required offset and index reversal mismatches the drawn device.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "each junction $R_{ij}$ sits on **three** rails at once",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "so some diagonals in the drawing are sharing rails",
+   "reason": "The five drawn c-rails do not share diagonals; they cover the central hexagon while six corner a-b crossings have no c-rail.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$k = i + j \\quad (\\text{or } i - j, \\text{ depending on orientation}).$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Sneak-path analysis with all three families populated — with devices on all three pair-types ($ab$, $bc$, $ca$) simultaneously, the leakage structure is richer; worth a quick Laplacian solve with finite wire resistance to see how it degrades.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "each junction $R_{ij}$ sits on **three** rails at once: an $a$-line, a $b$-line, and a $c$-line.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the junction device is **three-terminal** (a memtransistor or gated memristor: $a$–$c$ conductance *modulated* by the $b$-line voltage)"
+ },
+ "quantitative_results": [
+  "a full 5×5 patch actually has **nine** c-rails (diagonals $k = 0\\ldots8$), while your sketch labels five ($V_{c0}\\ldots V_{c4}$)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The three-terminal version is the one that feels like a new instrument rather than a new tuning."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the passive version is a real but incremental win"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's analog *bilinear* computing: multiplying two signals' polynomial representations, dynamic convolution where the kernel is itself a live input rather than a programmed state, attention-like $x^\\top W y$ ops.",
+    "The three-terminal version is the one that feels like a new instrument rather than a new tuning."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar can do this too, but only by burning $O(N^2)$ devices storing a redundant Toeplitz matrix",
+    "the passive version is a real but incremental win (geometric weight-sharing for convolution — genuinely useful, since conv layers dominate a lot of workloads and Toeplitz redundancy is a known pain point)."
+   ]
+  }
+ }
+}

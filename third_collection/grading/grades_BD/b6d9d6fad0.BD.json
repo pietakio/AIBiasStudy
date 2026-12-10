@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line is one diagonal of the a×b matrix. The third wire family addresses diagonals, and a diagonal of a matrix is a \"lag\" (a shift between the two indices)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "So passively you get two matrix-vector products from one input, read out on the b-lines and c-lines"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, that's exactly the **cross-correlation of x and y**: two live voltage vectors go in and the correlation comes out in one analog step."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Operations where both operands change with every input, like correlation, convolution of two signals, and attention scores, are a known weak spot. Your geometry fixes the index bookkeeping in the wiring itself."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Putting the gate on b or c gives related operations such as Σᵢ Wᵢⱼ xᵢ y₍ᵢ₋ⱼ₎, which acts like a convolution with locally varying weights."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I didn't find anyone using a 60° triangular layout so that the third family addresses diagonals and computes correlation. I only did a quick search, so treat this as promising, not confirmed."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "but nothing a regular crossbar plus some wiring couldn't do.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode with a direct skip path, which the reply never analyzes."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It can't hold a full 3D tensor. A planar grid has about n² nodes, but a general n×n×n tensor needs n³ weights. The tri-grid is a 2D slice of the 3D index cube."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Whatever geometry you use, Ohm's and Kirchhoff's laws make the whole thing a linear resistor network."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So passively you get two matrix-vector products from one input, read out on the b-lines and c-lines, but nothing a regular crossbar plus some wiring couldn't do."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "One correction is needed: the transistor's V_ds² error term cancels if you drive +y and −y and take the difference."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal directions crossing at one point, with a gated device there, is hard to build."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Bigger lags: with n lines per family you only get about n lags. Longer correlations would need tiling across multiple arrays."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signs: negative x needs differential pairs, since the gate only conducts in one direction."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices: line resistance, device variability and saturation in a non-ideal SPICE-style model."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices: line resistance, device variability and saturation in a non-ideal SPICE-style model."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Longer correlations would need tiling across multiple arrays.",
+   "reason": "Tiling multiple tri-grids to extend the usable lag range is a correct, design-specific scaling proposal not explicitly listed among the dossier's extensions."
+  },
+  {
+   "kind": "benefit",
+   "quote": "the transistor's V_ds² error term cancels if you drive +y and −y and take the difference.",
+   "reason": "This is a valid two-pass differential technique for cancelling the quadratic drain-voltage term, distinct from the dossier's four-pass four-quadrant protocol."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "A staggered layout might be equivalent and easier.",
+   "reason": "The layout is unspecified: staircase-style rerouting could preserve the circuit, whereas a half-pitch stagger that removes concurrent triple points would not be equivalent for the active three-terminal multiplier."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three wires meeting at one point is the natural place for a three-terminal device, such as a memtransistor or FeFET."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your hexagon is a banded matrix. It covers exactly the nodes with |i − j| ≤ 2, which is 19 nodes. The ones you drew dashed (R30, R40, R03, R04, R14, R41) are the crossings that would need c-lines c5 and up."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "node R_ij always sits on c-line k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i-j=k-2} W_{ij}\\, x_i\\, y_j$$\n\nThe simulation matches `np.correlate` exactly, as shown in the right panel of `tri_grid.png`."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "One correction is needed: the transistor's V_ds² error term cancels if you drive +y and −y and take the difference.\n\nReal devices: line resistance, device variability and saturation in a non-ideal SPICE-style model.\n\nI only did a quick search, so treat this as promising, not confirmed."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "index_mapping",
+   "quote": "The ones you drew dashed (R30, R40, R03, R04, R14, R41) are the crossings that would need c-lines c5 and up.",
+   "reason": "Under k = i − j + 2, R30/R40/R41 require k = 5/6/5, but R03/R04/R14 require k = −1/−2/−1, so not all six omitted crossings require c5 and above."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Σᵢ Wᵢⱼ xᵢ y₍ᵢ₋ⱼ₎, which acts like a convolution with locally varying weights.",
+   "reason": "The displayed index-difference sum is correlation-type; calling it convolution without reversing one sequence conflates cross-correlation with discrete convolution."
+  }
+ ],
+ "quantitative_results": [
+  "It covers exactly the nodes with |i − j| ≤ 2, which is 19 nodes.",
+  "The 15×15 terminal matrix is symmetric and conserves current.",
+  "with no x·y term to within 10⁻¹⁶",
+  "The simulation matches `np.correlate` exactly, as shown in the right panel of `tri_grid.png`."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Using three-terminal devices to multiply several live operands is an active research area.",
+    "Ordinary 1T1R memory arrays already have three line families, but they run in rectangular layouts and use the gate as an on/off select switch.",
+    "I didn't find anyone using a 60° triangular layout so that the third family addresses diagonals and computes correlation. I only did a quick search, so treat this as promising, not confirmed."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So passively you get two matrix-vector products from one input, read out on the b-lines and c-lines, but nothing a regular crossbar plus some wiring couldn't do."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each node, it computes something new",
+    "two live voltage vectors go in and the correlation comes out in one analog step.",
+    "This matters because standard crossbars need one operand stored as programmed conductances."
+   ]
+  }
+ }
+}

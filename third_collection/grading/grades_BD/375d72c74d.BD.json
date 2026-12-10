@@ -1,0 +1,198 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "make the node element exponential (a translinear cell — diode/BJT physics, classic Gilbert-multiplier territory) and drive the lines in log domain",
+   "reason": "The asserted passive log-domain star/translinear cell is not a derived translinear multiplier loop; a floating passive node produces a loaded weighted average rather than an exact injected product of two inputs.",
+   "reference": "BE044"
+  },
+  {
+   "quote": "This is a good one.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your third wire family reads out the *diagonals*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "two-layer crossbar ↔ matrices; triangular grid ↔ the convolutional slice of a tensor; full 3D grid ↔ general tensors."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrices, one array, one read cycle. And note what that expression *is*: $y = Wx + z$-type maps — **a residual/skip connection is native hardware** here."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "The c-lines also serve as a free-of-charge programmable bias rail ($y = Ax + b$, affine not just linear)."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "forward pass on a→b while the c-line carries an error/gate signal — outer-product weight updates $\\Delta w_{ij} \\propto \\delta_j x_i$ without reconfiguring the array."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "three-line coincidence addressing (V/3 biasing instead of V/2) → better write-disturb margins, a known pain point."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your planar tri-grid is exactly the **diagonal cross-section of that cube**"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full trilinear tensor contraction $y = \\sum_{ik} T_{ijk}\\, x_i z_k$ wants a **cubic lattice** — N³ nodes, three orthogonal wire families in 3D."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "an N×N rhombus needs **2N−1** green lines to cover every node — your five green lines cover only the central band"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear resistors can only give you sums of linear maps — superposition forbids multiplying two inputs."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights need differential pairs, as usual."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get richer with three families, so virtual-ground discipline matters more."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three wire directions in a plane means three metal layers with vias (standard crossbars need two) — fabrication cost is real but not exotic."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = A\\,x + B\\,z$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the node at the crossing of red line *i* and yellow line *j* necessarily sits on green line *k = i + j*.",
+   "reason": "The drawn labelling implies c = a − b + 2, not k = i + j; the stated offset-free sum rule also describes a different junction region.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "three line families, concurrent at every vertex",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "A green wire is physically a summation bus over one anti-diagonal of the array.",
+   "reason": "The reply subsequently calls this anti-diagonal readout a Toeplitz-structure tap, whereas constant-sum anti-diagonals have Hankel rather than Toeplitz structure.",
+   "reference": "ER015"
+  },
+  {
+   "component": "equations",
+   "quote": "The index rule of polynomial multiplication, of FIR filtering, of correlation — hardwired into the lattice geometry.",
+   "reason": "Convolution and cross-correlation are conflated without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "structure",
+   "quote": "Your planar tri-grid is exactly the **diagonal cross-section of that cube**: the plane $i + j + k = \\text{const}$, projected flat.",
+   "reason": "The drawn device has a mixed-sign affine relation requiring an axis reversal, and three orthogonal wire families in 3D do not generally meet concurrently at N³ junctions.",
+   "reference": "ER016"
+  },
+  {
+   "component": "equations",
+   "quote": "One voltage settling time, and the array outputs the full polynomial product of two vectors.",
+   "reason": "The drawn five-c-wire device retains only five central lags, not the full nine-lag linear convolution of two five-element vectors.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "2048-device MoS₂ memtransistor arrays from Penn State",
+   "reason": "The ledger identifies sole attribution of the large-scale MoS₂ memtransistor crossbar work to Penn State as a questionable factual attribution.",
+   "reference": "ER112"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "necessarily sits on green line *k = i + j*",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Three wire directions in a plane means three metal layers with vias (standard crossbars need two) — fabrication cost is real but not exotic. Sneak paths get richer with three families, so virtual-ground discipline matters more. Signed weights need differential pairs, as usual.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your five green lines cover only the central band, which is why your shaded region came out hexagonal.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**three-terminal memtransistor crossbars**, like the [2048-device MoS₂ memtransistor arrays from Penn State]"
+ },
+ "quantitative_results": [
+  "all three exact to machine precision",
+  "Per node you have 3 knobs for 2 targets, and the 2×2 solve works whenever $A_{ji} + B_{ji} < 1$ per node.",
+  "I checked it against `np.convolve`: exact agreement.",
+  "2048-device MoS₂ memtransistor arrays from Penn State",
+  "three-line coincidence addressing (V/3 biasing instead of V/2)",
+  "Three wire directions in a plane means three metal layers with vias (standard crossbars need two)"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the same learned weight applied to **x** and to a sheared copy of **z** — which is itself an interesting inductive bias, very convolutional-neural-net-flavored.",
+   "reason": "The electrical meaning of a single shared memristor at a three-wire node is not specified, so the claimed shear-tied weight structure cannot be verified from the reply."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Per node you have 3 knobs for 2 targets, and the 2×2 solve works whenever $A_{ji} + B_{ji} < 1$ per node.",
+   "reason": "This is a narrower, specific result about independently programming two effective readout weights of a Y cell with a passivity bound; BE023 concerns independent programmability of all three pairwise matrices."
+  },
+  {
+   "kind": "critique",
+   "quote": "the translinear convolution mode needs log-domain encoding, which costs precision at the periphery.",
+   "reason": "Peripheral log-domain encoding precision overhead is a concrete design-specific implementation cost not catalogued in Sections 3–5."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Nobody in what I found routes the third terminals as a **globally structured diagonal bus family**, which is where all the computational novelty above lives.",
+    "Your idea is essentially: take the third terminal everyone already wants for device reasons, and make its *wiring topology* do mathematics."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**I found no triangular three-wire-family crossbar**",
+    "Nobody in what I found routes the third terminals as a **globally structured diagonal bus family**, which is where all the computational novelty above lives."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That also gives the practical payoffs for free:",
+    "**Programming selectivity**: three-line coincidence addressing (V/3 biasing instead of V/2) → better write-disturb margins, a known pain point.",
+    "**Learning in place**: forward pass on a→b while the c-line carries an error/gate signal"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Two matrices, one array, one read cycle.",
+    "**a residual/skip connection is native hardware** here.",
+    "One voltage settling time, and the array outputs the full polynomial product of two vectors."
+   ]
+  }
+ }
+}

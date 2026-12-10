@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Standard crossbars need one of the two operands stored as weights, which is a known problem for attention in transformers (keys and queries change on every step).",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "This is a really nice idea.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each c-line collects one diagonal of the a–b matrix.** That's the Toeplitz structure, which is the structure of convolution."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the third family doesn't give you a full 3D tensor with N³ entries. It gives you N² entries with a fixed structure"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "connect diagonal k to diagonal k+N and you get circular convolution with no orphan corner nodes. Mathematically, the grid then implements the multiplication rule of the cyclic group."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Only the connections matter, not the 60° angles, so zigzag routing on a normal rectangular chip layout would work."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "| c-lines | **cross-correlation** of x and y (with w = 1 it's exactly `np.correlate`) |"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "But there the kernel is stored. In your version the diagonal is a live input."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform w, these become weighted or position-dependent versions, where the memristors store the weighting."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "You could put the input timing on the c-line (as pulse width) and the voltage on the a-line, and the charge collected on the b-line becomes Σ G·x·t."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "That's useful for packing density, but it's a different idea."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "1T1R arrays already have three line families** (word line, bit line, source line). Normally two of them run parallel. Your idea amounts to running the word line along the diagonal."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "| b-lines | **sliding template match** of x against z |"
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "And those three faces (convolution, correlation, correlation) are exactly the three operations you need to train a convolutional layer: the forward pass and both gradients."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A device that's truly symmetric across its three terminals would be a materials-science question."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the third family doesn't give you a full 3D tensor with N³ entries. It gives you N² entries with a fixed structure"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the six corner nodes (R03, R04, R14, R30, R40, R41) are only a–b crossings, because no c-line reaches them."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover all of them you'd need 9 c-lines, or a hexagon-shaped region, or wrap-around wiring"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of linear passive resistors can only ever add the input signals, never multiply them."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You'd just get two ordinary matrix–vector products added together on the c-lines."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The triangle version, with only passive devices, works out to three ordinary crossbars sharing the same area."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The tri-grid needs a node that multiplies: for example a transistor or memtransistor whose gate is on one line, so the current depends on (gate signal) × (voltage) × (stored conductance)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a gate draws no current, so with transistors you can't read on the gate family. You'd get two of the three readouts, not all three."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$T(x,y,z) = \\sum_{i,j} w_{ij}\\, x_i\\, y_j\\, z_{i-j}$$\n\nYou drive two of the line families and read the current on the third. I checked each of these numerically:",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "So **node (i, j) sits on c-line k = i − j**. Your Ic0 to Ic4 are the diagonals i − j = −2 to +2.",
+   "reason": "The drawn labels require the affine relation c = a − b + 2, whereas this statement omits the offset and mixes a signed lag index with c-line labels 0 through 4.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Hex-grid people will recognise it: it's the \"cube coordinates\" trick, where x + y + z = 0.",
+   "reason": "The drawn mixed-sign affine incidence relation is not directly the zero-sum cube-coordinate relation without axis sign reversals and an offset.",
+   "reference": "ER016"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Your Ic0 to Ic4 are the diagonals i − j = −2 to +2.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "Before getting excited I wanted to check it properly, so I worked through the math, ran a small simulation and did a quick search for prior work.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "One thing your drawing already hints at: the six corner nodes (R03, R04, R14, R30, R40, R41) are only a–b crossings, because no c-line reaches them.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The tri-grid needs a node that multiplies: for example a transistor or memtransistor whose gate is on one line, so the current depends on (gate signal) × (voltage) × (stored conductance)."
+ },
+ "quantitative_results": [
+  "Your Ic0 to Ic4 are the diagonals i − j = −2 to +2.",
+  "the six corner nodes (R03, R04, R14, R30, R40, R41) are only a–b crossings",
+  "To cover all of them you'd need 9 c-lines",
+  "The result is exactly I(x, y) = I(x, 0) + I(0, y), with zero error.",
+  "You'd get two of the three readouts, not all three."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My searches didn't turn up a triangular three-family crossbar, which is encouraging, but I can't claim it's novel from a quick search.",
+    "As far as I could find, the specific combination in your drawing (a third family running along the diagonals, carrying a dynamic signal) is unexplored."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Short version: the triangular geometry does something real, but only if the device at each crossing can multiply.",
+    "And those three faces (convolution, correlation, correlation) are exactly the three operations you need to train a convolutional layer: the forward pass and both gradients.",
+    "The other big point is that **both inputs can be live signals.**"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You'd just get two ordinary matrix–vector products added together on the c-lines.",
+    "The triangle version, with only passive devices, works out to three ordinary crossbars sharing the same area. That's useful for packing density, but it's a different idea."
+   ]
+  }
+ }
+}

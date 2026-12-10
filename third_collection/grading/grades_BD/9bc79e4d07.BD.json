@@ -1,0 +1,190 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Because the geometry is symmetric, there are three ways to read it out",
+   "reason": "The reply assigns the c-lines a transistor-gate role while also claiming current readout on c and three interchangeable readout directions; an insulated gate carries no channel current, so a standard FET/memtransistor implementation does not permit all three rotations.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "Suppose a junction's current is roughly w_ij · x_i · y_j · z_k, with the c-line acting as a gate.",
+   "reason": "A conventional transistor-gated memristor does not supply an independent product of all three wire-family voltages in addition to its stored weight; this trilinear three-live-signal behavior is attributed to the gated device without a supporting junction mechanism.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third family of lines gives you electrical access to the matrix diagonals, and the diagonals are where convolution lives."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, the tri-grid is an ordinary crossbar with a third set of lines added along the matrix diagonals. The 60° angles look good on paper but don't matter electrically. A rectangular layout could route the diagonals instead."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you hold the a-lines at virtual ground, the output is **I_a = G_ab·V_b + G_ac·V_c**."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The real gain is flexibility: any of the three families can serve as input or output."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are three reasonable ways to connect three lines at a point."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a, b | c | cross-correlation of x and y at lags −2…+2"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In the tri-grid, **the kernel is a live voltage input on the c-lines**, so it never has to be stored, and you can change it at signal speed."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If the weights w_ij are not uniform, you get a filter whose kernel changes with position."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "This gives Q_a,i = Σ_j G_ij · V_b,j · T_c,(i−j+2), which is multiplicative by construction."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "A standard 1T1R array (one transistor plus one memristor per cell) already has three lines per cell: word line, bit line and source line."
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "In version (a), the c-lines have to be actively held at fixed voltages. If they float, they couple the a- and b-lines and corrupt the result."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "the next step I'd suggest is a SPICE-level model of the diagonal-word-line 1T1R version with realistic device nonlinearity"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The real gain is flexibility: any of the three families can serve as input or output. It does not compute a new kind of function.",
+   "reason": "This blanket dismissal of passive operating-mode novelty overlooks the cyclic three-family floating-wire Schur-complement mode, which provides a two-layer linear map with a direct skip path rather than merely an ordinary clamped MVM.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "There is no independent third index, so this is not a 5×5×5 array."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon only covers the central lags. The kernel length is 2n − 1, so kernel size is tied to array size."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "15 lines give 57 possible pairwise connections. An ordinary 7×8 crossbar with the same number of lines gives 56."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is a normal matrix-vector multiply with a stacked input vector."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Your sketch shows one R per junction, but a memristor has two terminals."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "The effective conductances combine in a nonlinear way (e.g. g_a·g_b / (g_a + g_b + g_c)), so programming weights becomes harder"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angles look good on paper but don't matter electrically. A rectangular layout could route the diagonals instead."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "It will also have worse sneak-path problems than an ordinary crossbar, because the three families form loops through every junction."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If they float, they couple the a- and b-lines and corrupt the result."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It avoids relying on the transistor behaving linearly, which would be the main accuracy problem if the gate voltage were used as an analog multiplier."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: a junction with three terminals needs either three metal layers with vias or a vertical device."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "A three-way product needs more dynamic range and accumulates more noise than a normal two-input multiply.",
+   "reason": "This is a design-relevant dynamic-range and noise-sensitivity limitation of the proposed higher-order multiplying junction, but it does not directly match a specific CR item in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Multi-terminal \"memtransistor\" devices (e.g. Sangwan et al., *Nature* 2018) are relevant to version (c)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon is a 5×5 matrix with the far corners removed. It keeps only the entries where |i − j| ≤ 2, which is 25 − 6 = 19 entries (3n² − 3n + 1 with n = 3)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "At every point where all three lines meet, the c-index is fixed by the other two: **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The simulation matched all of these exactly, including against `np.convolve`."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I ran one quick search and found no three-family triangular-lattice crossbar. That is not a proper novelty search."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "There are three line families: **a** (red, slanting down-right), **b** (yellow, horizontal) and **c** (green, slanting up-right), with 5 lines each.",
+  "It keeps only the entries where |i − j| ≤ 2, which is 25 − 6 = 19 entries (3n² − 3n + 1 with n = 3).",
+  "The simulation confirms that its conductance matrix is symmetric.",
+  "15 lines give 57 possible pairwise connections. An ordinary 7×8 crossbar with the same number of lines gives 56.",
+  "cross-correlation of x and y at lags −2…+2",
+  "convolution y ∗ z (the central 5 values)",
+  "The simulation matched all of these exactly, including against `np.convolve`."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the case where something new appears.",
+    "I ran one quick search and found no three-family triangular-lattice crossbar. That is not a proper novelty search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Topologically, the tri-grid is an ordinary crossbar with a third set of lines added along the matrix diagonals.",
+    "That is a normal matrix-vector multiply with a stacked input vector.",
+    "It does not compute a new kind of function."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In the tri-grid, **the kernel is a live voltage input on the c-lines**, so it never has to be stored, and you can change it at signal speed.",
+    "If the weights w_ij are not uniform, you get a filter whose kernel changes with position. That is hard to do on an ordinary crossbar."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The real gain is flexibility: any of the three families can serve as input or output. It does not compute a new kind of function.",
+    "15 lines give 57 possible pairwise connections. An ordinary 7×8 crossbar with the same number of lines gives 56."
+   ]
+  }
+ }
+}

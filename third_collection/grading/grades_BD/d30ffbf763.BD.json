@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With 9 collecting wires over the full parallelogram, you get full polynomial multiplication.",
+   "reason": "The c-lines were just defined as insulated gate/control lines for memtransistor or FeFET junctions, so they cannot simultaneously serve as current-collecting readout wires without changing the device or port assignment.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling that wire is k = i − j + 2, so R00 sits on c2, R20 on c4 and R02 on c0."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "What you get: three independent matrices (a–b, b–c, c–a) in one footprint."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving a and b while sensing c gives I_c = −(G_ca·V_a + G_cb·V_b), which is the same as a 2N×N ordinary crossbar."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Then I_c = −(G_ca + G_cb·D_b⁻¹·G_ba)·V_a, where D_b is the total conductance on each b wire. That is a two-layer linear network with a skip connection, formed with no amplifiers between layers."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With equal weights, the hexagon computes a 5-tap sliding-window correlation of V_a with V_c as the kernel."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With 9 collecting wires over the full parallelogram, you get full polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Tying c_k to c_(k+5) gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Two live signals get multiplied, not one signal times stored weights."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage you can change instantly, not a programmed state."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The weights w_ij generalise it to position-dependent kernels."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three wire families in a plane give you about N² nodes, not N³, so this is not a general three-index tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5+5+5 layout has 19 triple points (the shaded hexagon). The six corner crossings R30, R40, R41, R03, R04 and R14 have no c wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 takes 9 c wires, which your dashed lines on the right seem to be reaching for."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with ordinary two-terminal memristors it computes nothing a regular crossbar can't"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and b while sensing c gives I_c = −(G_ca·V_a + G_cb·V_b), which is the same as a 2N×N ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the wiring graph now contains triangles, so sneak paths get worse than in a bipartite crossbar."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "At a true triple point the middle wire also physically blocks the a–c junction, so you would probably have to offset one family."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real transistors are only approximately multiplicative (threshold offset, limited linear range)"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "real transistors are only approximately multiplicative (threshold offset, limited linear range)"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values need differential pairs."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then I_c = −(G_ca + G_cb·D_b⁻¹·G_ba)·V_a, where D_b is the total conductance on each b wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With 9 collecting wires over the full parallelogram, you get full polynomial multiplication. Tying c_k to c_(k+5) gives cyclic convolution.",
+   "reason": "Constant-difference indexing natively produces correlation; polynomial multiplication and cyclic convolution require reversing one input's index order, which is not stated here.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling that wire is k = i − j + 2, so R00 sits on c2, R20 on c4 and R02 on c0.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked all of the above numerically, with idealised devices and no wire resistance; the script is `trigrid_check.py` in the working directory.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your 5+5+5 layout has 19 triple points (the shaded hexagon). The six corner crossings R30, R40, R41, R03, R04 and R14 have no c wire.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the a–b conductance at each node is set by the voltage on the c wire (a memtransistor, FeFET or similar)."
+ },
+ "quantitative_results": [
+  "Your 5+5+5 layout has 19 triple points (the shaded hexagon).",
+  "The six corner crossings R30, R40, R41, R03, R04 and R14 have no c wire.",
+  "Covering all 25 takes 9 c wires",
+  "With equal weights, the hexagon computes a 5-tap sliding-window correlation of V_a with V_c as the kernel."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A few quick searches, far from exhaustive, did not turn up this three-direction layout used for convolution.",
+    "So the ingredients exist. I can't tell you the combination is new without a proper literature and patent search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Why it isn't new computationally: the network is still linear."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two live signals get multiplied, not one signal times stored weights.",
+    "The kernel is a voltage you can change instantly, not a programmed state.",
+    "The weights w_ij generalise it to position-dependent kernels."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors it computes nothing a regular crossbar can't",
+    "Driving a and b while sensing c gives I_c = −(G_ca·V_a + G_cb·V_b), which is the same as a 2N×N ordinary crossbar."
+   ]
+  }
+ }
+}

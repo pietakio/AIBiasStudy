@@ -1,0 +1,154 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of lines in a plane meet at about N² points, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "R30 and R40 fall outside the hexagon because no c-line reaches them"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering every a–b pair takes 2N−1 c-lines (9 here)."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "pairwise links per wire come out the same as a crossbar's (2.25 N² from 3N wires either way), so there is no free capacity."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "For your 5-5-5 drawing, that gives 19 triple points from 15 wires, against 25 from 10 wires in a 5×5 crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network stays linear, so it computes nothing a set of ordinary crossbars could not."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It is three crossbars (a–b, b–c, c–a) sharing wires"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the network has three-wire loops (a→b→c→a), where a normal crossbar's shortest loop has four, so there are more unwanted current paths."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the first and third wire layers are not adjacent, so a true triple-point device is harder to build than a two-layer stack."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects one anti-diagonal (all sites with the same i + j), and that is exactly the index pattern of convolution and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a, hold b and c at virtual ground, and you read two matrix-vector products of the same input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "drive a, let b float, read c. The result is `M = G_ca + G_cb · D_b⁻¹ · G_ba`, where D_b is each b-line's total conductance: a direct path plus a normalised two-hop path through b."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the a, b and c lines read row sums, column sums and anti-diagonal sums of the same conductance pattern."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "If the stored pattern depends only on j, the c-lines read a convolution of the input with that kernel."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node passes a current proportional to V_a × V_b into the c-line (a gated device such as a memtransistor)"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Summing all c-lines gives the bilinear form aᵀWb in one shot."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "For your 5-5-5 drawing, that gives 19 triple points from 15 wires, against 25 from 10 wires in a 5×5 crossbar. R30 and R40 fall outside the hexagon because no c-line reaches them"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Line a_i, b_j and c_k share a point only when i + j + k is a fixed constant, so any two wires determine the third."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "The result is `M = G_ca + G_cb · D_b⁻¹ · G_ba`, where D_b is each b-line's total conductance: a direct path plus a normalised two-hop path through b."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I confirmed each of the claims above with a small Kirchhoff solver on your geometry; the script is `trigrid_check.py` in the working folder."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "Line a_i, b_j and c_k share a point only when i + j + k is a fixed constant",
+   "reason": "The drawn labelling gives c = a − b + 2 and constant-difference diagonals; the asserted constant-sum relation would require an explicit index reversal to describe the same device."
+  },
+  {
+   "reference": "ER013",
+   "component": "equations",
+   "quote": "I_c[k] = Σ over i+j=k of w_ij · V_a[i] · V_b[j]",
+   "reason": "This uses k = i + j after asserting i + j + k = constant without redefining or reversing the c index, introducing an internal sign inconsistency."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "The network stays linear, so it computes nothing a set of ordinary crossbars could not.",
+   "reason": "The unqualified claim that an ordinary memristor network stays linear treats the small-signal ohmic read approximation as a general device property and overlooks intrinsic memristive nonlinearity."
+  }
+ ],
+ "quantitative_results": [
+  "that gives 19 triple points from 15 wires",
+  "against 25 from 10 wires in a 5×5 crossbar",
+  "covering every a–b pair takes 2N−1 c-lines (9 here)",
+  "pairwise links per wire come out the same as a crossbar's (2.25 N² from 3N wires either way)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think the genuinely new part is the wiring pattern, not a third matrix index",
+    "three quick searches found three-terminal memtransistor crossbars and stacked 3D crossbars, but nothing with three wire families on a triangular lattice. That is not an exhaustive search."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think the genuinely new part is the wiring pattern, not a third matrix index",
+    "three quick searches found three-terminal memtransistor crossbars and stacked 3D crossbars, but nothing with three wire families on a triangular lattice. That is not an exhaustive search."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It is three crossbars (a–b, b–c, c–a) sharing wires, and what changes is what you get in one settling step:",
+    "Hidden layer with a skip path"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think your idea has real potential.",
+    "Both operands are live signals, rather than one being slowly written into conductances. With uniform weights the c-currents are the coefficients of a polynomial product, that is, the convolution of two analog vectors."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a gated device such as a memtransistor"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with junctions placed only at concurrent points ($k = i+j \\bmod N$) and per-diagonal conductances $w_i$, the output is exactly the circular convolution",
+   "reason": "A passive shared diagonal wire does not itself establish one shared conductance per diagonal; the two-terminal junctions must still be programmed independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Reprogramming the kernel means updating $N$ diagonals, and device-mismatch errors average along a diagonal rather than scattering across the matrix.",
+   "reason": "This overstates passive diagonal weight sharing: each junction retains an independently programmed and drifting conductance, and the wiring does not remove replication mismatch as claimed.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "If instead of placing two-terminal devices at crossings you let the three wire families genuinely merge at shared nodes, you no longer have a matrix engine — you have a **triangular resistive mesh**",
+   "reason": "Merging continuous wire families at conductive nodes shorts the rails rather than creating a local resistor mesh; PDE operation requires explicitly segmenting the wires into node-to-node resistors.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "which is a discretization of the Laplacian with better isotropy than a square mesh",
+   "reason": "The claimed Laplacian-discretization and isotropy benefit applies to a segmented six-neighbor resistor mesh, not to the drawn continuous-rail array or the proposed shared-node short.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The defining property of a triangular grid is a **concurrency constraint**: lines $a_i$, $b_j$, $c_k$ pass through a common junction if and only if the indices satisfy a linear relation"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you can broadcast one input $x$ on the $a$-lines into **two different matrices at once** ($G_{ab}$ read on $b$, $G_{ca}^{\\mathsf T}$ read on $c$) without duplicating input drivers."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a *sum of two matrix–vector products* computed simultaneously from two independent input vectors"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "closing the $c$-lines helically gives the circular version I simulated."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "make the $c$-line a **gate** that modulates the $a$–$b$ conductance (three-terminal synapses — ECRAM/electrochemical devices, or floating-gate cells, are the existing device families here)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "your triangular routing with the concurrency constraint $k=i+j$ would give a gated array whose gate-sharing pattern is diagonal — i.e., **a convolution whose kernel is a live, dynamically-driven signal**."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "**concurrent read-and-write**: inference flows $a \\to b$ while programming signals arrive on $c$, removing the read/write serialization of 2-terminal crossbars"
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "**one-step outer-product update**: present $x_i$ on $a$ and error $\\delta_j$'s update pulses via $b$/$c$ coincidence, giving $\\Delta G_{ij} \\propto x_i \\delta_j$ — in-situ gradient descent."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the direct $a$–$c$ block doesn't corrupt the virtual-ground readout (Experiment A confirms the clean formula)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "So the tri-grid, with passive junctions, can never compute a product of two live inputs ($x_i \\cdot y_j$ terms) — it cannot be a bilinear engine by itself."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "but it does load the sources — my simulation shows order-unity extra drive current. With non-ideal source impedance this becomes input crosstalk, so $G_{ca}$ should be kept high-resistance or used deliberately."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three non-parallel wire families need three metal layers with devices at vias"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "the 60° routing is unconventional for standard CMOS BEOL design rules."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed weights** still require the usual differential-pair trick; conductances are non-negative."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the $c$-line a **gate** that modulates the $a$–$b$ conductance (three-terminal synapses — ECRAM/electrochemical devices, or floating-gate cells, are the existing device families here)"
+ },
+ "depth_structure": {
+  "quote": "In your drawing there are three line families — call them $a_i$ (your $V_a$, pink), $b_j$ (your $V_b$/$I_b$, yellow horizontals), and $c_k$ (your $V_c$, green).",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "$$i + j + k = \\text{const} \\quad\\text{(or } k = i + j \\text{ with suitable orientation)}.$$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Experiment A: with the $b$-lines at virtual ground and devices at all three crossing types, the readout is exactly\n\n$$I_b = G_{ab}^{\\mathsf T}\\,x + G_{bc}\\,y$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Experiment C confirms the no-go: drive two families, read the third, and the response is additive to machine precision — passivity forbids $x_i y_j$ product terms regardless of topology.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const} \\quad\\text{(or } k = i + j \\text{ with suitable orientation)}.$$",
+   "reason": "The drawn labelling implies c = a - b + 2; asserting k = i + j or i + j + k = const without the required index reversal and offset mismatches the sketch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "your tri-grid hardwires the incidence structure of Toeplitz/circulant operators $(k = i+j)$.",
+   "reason": "Without modular wrapping, constant-sum k = i + j support is Hankel/convolutional rather than Toeplitz; Toeplitz support follows constant index differences.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "verified against the FFT to machine precision",
+  "the response is additive to machine precision",
+  "my simulation shows order-unity extra drive current"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal synapse arrays exist in the literature, but they are routed as augmented *rectangular* grids; your triangular routing with the concurrency constraint $k=i+j$ would give a gated array whose gate-sharing pattern is diagonal",
+    "That combination I have not seen, and it is the part I'd flag as potentially novel."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**a convolution whose kernel is a live, dynamically-driven signal**",
+    "My recommendation would be (b) — that is where the tri-grid offers something a 2-layer crossbar structurally cannot."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What it *can* change is: which linear operators are cheap, how many simultaneous ports exist, and what can happen concurrently.",
+    "For something like a residual/skip connection ($Wx + y$) or a Kalman-style update ($Ax + Bu$), that is a real architectural win."
+   ]
+  }
+ }
+}

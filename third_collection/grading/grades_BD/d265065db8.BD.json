@@ -1,0 +1,190 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is something a standard crossbar fundamentally cannot do: a crossbar multiplies a runtime vector by *stored* weights",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "roughly 3× weight density per unit area",
+   "reason": "Three devices per triple point do not by themselves establish a threefold density gain per unit area; at equal pitch the triangular lattice has fewer sites and triple-junction cells require larger footprints.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "the triangular lattice has nicer current-spreading isotropy than a square grid (it's the best 2D lattice for that), which may actually help IR-drop",
+   "reason": "This imports an isotropy argument for segmented triangular resistor meshes into the drawn continuous-rail crossbar without establishing that it improves wire IR drop.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint $i+j=k$ is exactly the index structure of a **convolution**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a **two-input matrix engine in the area of one**"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "**Complex-valued MVM**: real and imaginary parts of the input go on $a$ and $c$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Role cycling**: drive $a$, read $b$; then drive $b$, read $c$ — chained MVMs through different stored matrices without rerouting data off-array."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the array computes a two-layer linear network — a base matrix plus a matrix *product* — in a single analog settling step."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "the floating layer is a **low-rank adapter in hardware**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The $D^{-1}$ is a built-in normalization (each hidden line divides by its total conductance)"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "you can tame it by adding a dummy shunt per $c$-line so $d_k$ is approximately constant."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With $w\\equiv 1$ that is **exactly the convolution** $(V_a * V_b)_k$ — of two *live signals*, in one shot."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**circular convolution**, the Fourier-friendly kind"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you only get the *diagonal slice* of the cube: $N^2$ weights, bilinear maps of convolution type."
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "an outer-product (Hebbian) update applied in parallel"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate with **finite wire resistance and device nonlinearity**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR009",
+   "quote": "there are actually $2N-1 = 9$ diagonals, not 5"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A general bilinear engine would need $a_i$ to meet every pair $(j,k)$, which no flat layout can do."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "devices burn static power between the two driven layers"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "any line left floating *unintentionally* mixes in a Mode-2 term"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "couples the hidden layer's weights to its row sums — you don't get an arbitrary product $BC$"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions at 60° and triple-junction devices are harder than two-layer crossbars"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "three metal directions at 60° and triple-junction devices are harder than two-layer crossbars"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Let me verify Modes 2 and 3 numerically with a full nodal analysis, no formula assumed",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "k = i + j",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, a constant-difference relation; k = i + j requires a reversed indexing or different wire orientation that the reply does not identify.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "**three lines pass through each node**, and they can't be independent.",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "with a programmable window $w_{ij}$ on top (weighted correlation, matched filtering, polynomial multiplication)",
+   "reason": "The reply moves from its constant-sum convolution expression to correlation without noting the index reversal required to relate convolution and cross-correlation.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "if the number of green lines $M$ is *smaller* than $N$ (as in your drawing: 5 lines where 9 would fit!), then $BD^{-1}C$ has rank at most $M$: the floating layer is a **low-rank adapter in hardware**",
+   "reason": "For the drawn five-input/five-output array, M = N = 5, so the rank-five bound imposes no low-rank bottleneck; nine is the number of diagonal lines needed for full convolution coverage, not the relevant output dimension.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i + j",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Both claims check out to machine precision",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**three lines pass through each node**, and they can't be independent.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a **three-terminal device** at each node — e.g. an ECRAM cell or memtransistor, where the $a$-line gates a programmable channel between $b$ and $c$"
+ },
+ "quantitative_results": [
+  "there are actually $2N-1 = 9$ diagonals, not 5",
+  "roughly 3× weight density per unit area",
+  "Both claims check out to machine precision"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Mode 2 (this is the one I think is genuinely new): float the third layer",
+    "I genuinely think the Mode 2 observation — that the tri-grid's sneak path *is* a hidden layer — is the kind of thing that could anchor a paper."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "of two *live signals*, in one shot",
+    "weighted correlation, matched filtering, polynomial multiplication",
+    "**circular convolution**, the Fourier-friendly kind"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a **two-input matrix engine in the area of one**",
+    "the array computes a two-layer linear network — a base matrix plus a matrix *product* — in a single analog settling step",
+    "the floating layer is a **low-rank adapter in hardware**"
+   ]
+  }
+ }
+}

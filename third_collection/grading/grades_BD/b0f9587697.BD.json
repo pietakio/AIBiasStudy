@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The third layer does not give you a third free index, so this is not a 3-index tensor machine."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "What it gives you is a matrix whose diagonals are summed by the third set of wires"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "there are 19 triple crossings, not 5³ = 125. The six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) have no c wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "extending to 9 c wires would cover all 25 crossings."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network stays linear, so it computes nothing a two-layer crossbar can't."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angle is also electrically irrelevant here, since only the connection graph matters."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a vertical stack you get a–b and b–c devices, which is two crossbars sharing a middle electrode."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a real transistor is only approximately a multiplier (small drain voltage, one sign)"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed inputs would need differential pairs."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c wire through it is always k = i − j + 2. For example, c0 passes through R02, R13, R24."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c, read b: you get the sum of two matrix-vector products in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a two-layer linear network with a hidden layer and no amplifiers."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "Add nonlinear devices (selectors, diodes) and it becomes a nonlinear resistive network of the kind used in equilibrium-propagation proposals."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "this is exactly the cross-correlation of the two input vectors at lags −2 to +2"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the simulation matches `np.correlate(..., 'same')`"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Relabel one wire family in reverse and it is convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I did not find anyone using the diagonal-summing geometry for correlation, but two queries cannot rule it out."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "there are 19 triple crossings, not 5³ = 125. The six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) have no c wire."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "the c wire through it is always k = i − j + 2. For example, c0 passes through R02, R13, R24."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_c[k] = Σ_j  R[j+k−2, j] · V_a[j+k−2] · V_b[j]"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the claims below with a small simulation (`trigrid_check.py` in the working folder)."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "there are 19 triple crossings, not 5³ = 125",
+  "The six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) have no c wire.",
+  "extending to 9 c wires would cover all 25 crossings.",
+  "this is exactly the cross-correlation of the two input vectors at lags −2 to +2 (the simulation matches `np.correlate(..., 'same')`)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Stored R, with V_b held fixed: it is a matrix-vector product where each b voltage rescales one diagonal of the matrix in real time.",
+   "reason": "With the stated gate-on-a and channel-between-b-and-c assignment, V_b[j] scales column j of R, not a constant-(i−j) diagonal; a live diagonal kernel would require diagonal-family gating."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a memtransistor with gate on a, drain on b, and source on c"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "From a shallow search (two queries), the pieces exist but I did not find this combination"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "From a shallow search (two queries), the pieces exist but I did not find this combination",
+    "I did not find anyone using the diagonal-summing geometry for correlation, but two queries cannot rule it out."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The network stays linear, so it computes nothing a two-layer crossbar can't.",
+    "Two modes are still useful:"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where the triangle matters.",
+    "this is exactly the cross-correlation of the two input vectors at lags −2 to +2",
+    "The main catch is that a real transistor is only approximately a multiplier (small drain voltage, one sign), so signed inputs would need differential pairs."
+   ]
+  }
+ }
+}

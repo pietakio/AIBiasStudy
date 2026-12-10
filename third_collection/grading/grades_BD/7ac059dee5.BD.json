@@ -1,0 +1,208 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a standard crossbar, one operand has to be written into conductances, which is slow, costs energy and wears out the devices.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal, a possibility the reply itself later acknowledges in its prior-art discussion.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Everything below follows from that one rule: a lattice with three line directions fixes a **linear relation between the three indices at each node**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "With a driven and both b and c held at virtual ground, one input gives two matrix–vector products in one step: G_ab·x and G_ac·x."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Applying a uniform voltage and reading each line family gives sums along 0°, 60° and 120°. That is a three-angle discrete Radon transform, the kind of line-sum measurement used in tomography."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the c-lines are left floating, the effective a→b coupling becomes G_ab − G_ac·G_cc⁻¹·G_cb."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In the simulation this fills in the missing corners, so the effective matrix is fully dense."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node holds a three-terminal multiplying device, it computes a one-step weighted convolution of two input vectors that can both change at run time"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The new property is that **both operands are voltages applied at run time**. In a standard crossbar, one operand has to be written into conductances, which is slow, costs energy and wears out the devices."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights, it is a **weighted convolution**: any bilinear map whose structure follows the convolution pattern."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "The third line also gives an extra handle when selecting one node to program."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Pick a target workload where both operands change, such as signal cross-correlation, matched filtering, or attention-style products between two vectors."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-style products between two vectors"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "So a three-way node has to be either a delta (one device per pair of wires) or a star (three devices meeting at a central point)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "If gated: simulate with realistic triode non-linearity, V_T spread and wire resistance to estimate effective bit precision"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws give I = G·V, so adding a third layer of wires can't produce a product of two input signals."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal device can only join two wires. So a three-way node has to be either a delta (one device per pair of wires) or a star (three devices meeting at a central point)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star–delta (Y–Δ) transformation makes these equivalent. A star with arm conductances g_a, g_b, g_c behaves exactly like pairwise conductances G_ab = g_a·g_b/Σg, and likewise for the other pairs."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Edge effects: a hexagon of side m only computes the central ~m lags. Your 5-line sketch gives 5 of the 9 full convolution outputs."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "topologically, the tri-grid is the same as a square crossbar with a third set of diagonal wires. The triangular layout is the symmetric way to draw it."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the device is only bilinear for small drain voltages and above threshold."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "V_T varies from device to device"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Standard crossbar problems still apply: stray (sneak-path) currents, IR drop along the lines, ADC cost, and disturbing neighbouring cells during programming."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal levels."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Stacking a/b/c gives a–b and b–c devices naturally, but an a–c device has to pass through the b level."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The computation is still linear in V but non-linear in the stored weights. That might be useful, but it is hard to program to a target.",
+   "reason": "The rational dependence of the floating-family effective weights on the device conductances does complicate target programming, but the reply does not identify the specific normalization, noise-propagation, or floating-potential mechanisms described by CR026, CR031, or CR032."
+  },
+  {
+   "kind": "critique",
+   "quote": "In a star, changing one arm changes all three pairwise conductances through g_a·g_b/Σg.",
+   "reason": "This correctly identifies Y-star parameter coupling without asserting the refuted rank-one degree-of-freedom deficit; it also does not describe the floating-center write-disturb mechanism of CR044."
+  },
+  {
+   "kind": "critique",
+   "quote": "the stored weight and V_T may not be independent.",
+   "reason": "This is a plausible and specific device-programming limitation, but the reply does not develop the full series-transistor or threshold-encoded-weight analysis required for CR047."
+  },
+  {
+   "kind": "benefit",
+   "quote": "The gated design avoids that, since c only gates.",
+   "reason": "Using the third family solely as a gate avoids the direct a–c device obstruction described in CR057; this particular fabrication advantage is not separately stated in Sections 3 or 5."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gate-tunable device at each node, such as a memtransistor run in its linear (triode) region"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Triple crossings exist only where 0 ≤ k ≤ 4, which means |i − j| ≤ 2. That gives the **19-node hexagon**. The six corners of the 5×5 a–b rhombus (R30, R40, R41, R03, R04, R14) have no c-line through them."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "As far as I can read the drawing, it also sits on line **c_k with k = i − j + 2** (R00→c2, R10→c3, R01→c1, R02→c0)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**y_i = Σ_j w_ij · x_j · u_(i−j+2)**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "If gated: simulate with realistic triode non-linearity, V_T spread and wire resistance to estimate effective bit precision, then compare energy per multiply against a digital correlator and against a crossbar with the kernel written into it."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "index_mapping",
+   "quote": "Each pairwise matrix has nonzero entries only within |i − j| ≤ 2 (19 of 25 entries here, about ¾ in a large array).",
+   "reason": "The a–b matrix has devices at all 25 crossings, and under k = i − j + 2 at least one secondary family pair has constant-sum anti-diagonal support rather than constant-difference Toeplitz support."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "If the c-lines are left floating, the effective a→b coupling becomes G_ab − G_ac·G_cc⁻¹·G_cb.",
+   "reason": "For the positive pairwise conductance convention used elsewhere in the reply, the floating-family output transfer contains an additive two-hop term G_bc D_c⁻¹ G_acᵀ; the written minus sign is the Laplacian Schur-complement convention and is inconsistent with the preceding G_ab·x readout convention."
+  }
+ ],
+ "quantitative_results": [
+  "That gives the **19-node hexagon**.",
+  "The six corners of the 5×5 a–b rhombus (R30, R40, R41, R03, R04, R14) have no c-line through them.",
+  "Each pairwise matrix has nonzero entries only within |i − j| ≤ 2 (19 of 25 entries here, about ¾ in a large array).",
+  "My simulation matches the full circuit solution to about 1e-20.",
+  "my check matched `np.convolve` to about 1e-18",
+  "Your 5-line sketch gives 5 of the 9 full convolution outputs."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the novelty comes from **multiplying devices combined with a third way of summing currents**, not from the triangle shape itself.",
+    "**Triangular or hexagonal layouts:** I found nothing that uses a three-direction lattice to hard-wire convolution between two run-time inputs. A two-query search isn't a real novelty check, though."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "topologically, the tri-grid is the same as a square crossbar with a third set of diagonal wires.",
+    "So the novelty comes from **multiplying devices combined with a third way of summing currents**, not from the triangle shape itself.",
+    "**Stacked crossbars with a shared middle electrode:** these exist"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each node holds a three-terminal multiplying device, it computes a one-step weighted convolution of two input vectors that can both change at run time",
+    "The new property is that **both operands are voltages applied at run time**.",
+    "Pick a target workload where both operands change, such as signal cross-correlation, matched filtering, or attention-style products between two vectors."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid can't compute anything a crossbar can't.",
+    "Within that limit, it does have some properties a standard crossbar lacks",
+    "That might be useful, but it is hard to program to a target."
+   ]
+  }
+ }
+}

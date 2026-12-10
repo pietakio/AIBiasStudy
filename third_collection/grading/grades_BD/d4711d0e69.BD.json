@@ -1,0 +1,141 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Functionally equivalent to a wider 2-layer crossbar"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The D_b⁻¹ normalization couples the two factors"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of two-terminal resistors is linear no matter its topology. The tri-grid therefore cannot compute anything outside y = Mx"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are nonnegative, so signed matrices need differential pairs (doubling devices, as usual)."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "In floating-b mode, finite wire resistance and device variability enter through D_b⁻¹, so errors in the b-layer propagate multiplicatively"
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "In floating-b mode, finite wire resistance and device variability enter through D_b⁻¹, so errors in the b-layer propagate multiplicatively"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "a **concatenated MVM** [G_abᵀ | G_bc]·[V_a; V_c]"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "*any* of the three line families can serve as input, output, or ground, so three different matrices share one physical array and one set of wires."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So the passive array computes, in a single relaxation with no buffers, no ADC round-trip:\n- a **product of two programmed matrices** applied to the input (the two-hop term), summed with\n- a **direct matrix** term (G_acᵀ)."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "it makes the two-hop term Markov-like — a column-normalized two-step diffusion on the tripartite graph, which is itself suggestive for analog graph/random-walk computation"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "add **one ballast c-line** whose conductances pad every b-line to a common total g_tot. Then D_b = g_tot·I"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "The two-hop term has rank ≤ N_b. If you make the b-family *narrower* than a and c, the tri-grid natively realizes **M = C + UVᵀ**: a dense base matrix plus a programmable low-rank update, in hardware."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "Your sketch correctly avoids this: the b-lines pass through rows of a–c crossings but connect via devices."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Topologically this is a **tripartite resistive network**: three coupling blocks G_ab, G_bc, and G_ac"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c = ( G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, D_b = diag(total conductance on each b-line)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three closed forms check out to machine precision (script saved at `trigrid/trigrid_verify.py`)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Also, at points where all three lines would concur, they must *not* share a node — a true three-way junction would short the wire families together. Your sketch correctly avoids this: the b-lines pass through rows of a–c crossings but connect via devices.",
+   "reason": "This misreads the sketch's 19 device-connected triple junctions and omits its bounded hexagonal active region and six c-less corner crossings."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "the triangular lattice is the unique planar arrangement where **three wires pass through one locus**",
+   "reason": "Sixty-degree routing is not unique in permitting concurrent wires; suitably aligned orthogonal and diagonal families can also concur, making this an unsupported geometric uniqueness claim."
+  }
+ ],
+ "quantitative_results": [
+  "All three closed forms check out to machine precision (script saved at `trigrid/trigrid_verify.py`).",
+  "Density per planar footprint: 3N² devices vs. N² for the classical crossbar."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Density per planar footprint: 3N² devices vs. N² for the classical crossbar.",
+   "reason": "The drawn concurrent 5×5×5 device has 57 triple-point Delta devices, or 63 including corner a–b devices, rather than 3N² = 75; the full 3N² layout requires an offset modification and does not follow from the claimed planar-footprint comparison."
+  },
+  {
+   "reference": "ER071-overstatement",
+   "quote": "and the array *does* compute the rank-3 contraction above in one step: true analog tensor hardware, beyond matrix algebra.",
+   "reason": "A planar tri-grid has only O(N²) junctions on an affine diagonal tensor slice and produces contracted diagonal sums, not an arbitrary full N×N×N rank-3 contraction."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Even with ordinary two-terminal memristors, the triple-point geometry gives a second payoff: **three-way pulse-coincidence programming**, where the third line acts as a per-device write-enable",
+   "reason": "An ordinary two-terminal a–b memristor has no electrical terminal on the third wire, so the claimed per-device third-line write-enable requires a suitable three-terminal coincidence-selected cell rather than following from passive two-terminal geometry."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "my quick search found nothing on the *planar triangular three-family* layout itself, but a deeper literature pass (e.g., \"tripartite resistive network,\" \"3D VRRAM cascaded MVM,\" \"three-terminal synaptic crossbar\") is warranted before claiming novelty."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar needs two cascaded arrays plus intermediate readout/buffering to compute B·A·x.",
+    "That is precisely the LoRA-style adaptation structure used in neural-network fine-tuning — you could retrain an analog accelerator by reprogramming only the small side matrices while G_ac holds frozen base weights. I'd consider this the most practically compelling consequence of your geometry."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "and the array *does* compute the rank-3 contraction above in one step: true analog tensor hardware, beyond matrix algebra."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **three-terminal device** at each triple point (gated memristor, ferroelectric/floating-gate FET, ionic synaptic transistor) — conductance between b and c modulated by the a-line"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

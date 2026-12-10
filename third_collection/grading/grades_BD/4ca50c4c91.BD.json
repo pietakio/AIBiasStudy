@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Rectangular crossbars can't do signal×signal at all; your triangle does it *because* of the `i+j+k = const` structure.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "So the Mode-3 Schur trick and the triangular convolution structure both look open, as far as I can tell from a quick pass",
+   "reason": "The claimed openness of triangular diagonal-gated convolution is inflated because diagonal gate lines for convolution are disclosed in the prior art identified by the dossier.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the index constraint of a triangular lattice *is* the index constraint of convolution"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "A **fused dual matrix-vector product**, `y = Ax + Bu`, in a single passive step. That is exactly the state-space update of an LTI system — your grid is natively a continuous-time state-space machine (Kalman filters, linear control, linear RNN layers)."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "And if you hold one c-line at a fixed reference voltage, its column of `G_bc` becomes a **programmable bias vector** — biases in hardware for free."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "You get three interleaved programmable matrices sharing one array."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "A plain crossbar MVM; grounding c kills all sneak paths through it."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The array passively computes a **product of two programmable matrices** added to a third — a two-layer linear network with *no buffers, no ADCs, no second array*."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "So a sparse third family is a **passive low-rank adapter** on the main matrix — structurally, that's LoRA implemented in Kirchhoff's laws, switchable on/off by grounding vs. floating the lines."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "it's a single reconfigurable array where *boundary conditions are the instruction set* — ground/drive/float the third family to select MVM, fused state-space update, or passive matrix-product/low-rank-adapted maps."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you replace the delta-of-memristors with a **three-terminal device** at each triple point (memtransistor/gated memristor: c-line gates the a→b conductance), the array computes *bilinear* forms"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawing has 5 c-lines for a 5×5 rhombus, so only some junctions are triple — worth noting if you refine the sketch."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To make *every* junction of an N×N rhombus (like your shaded region) a triple point, the third family needs `2N−1` lines (it runs along the anti-diagonals)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of resistive elements obeys superposition, so no matter how clever the wiring, a passive tri-grid still computes **linear maps only**."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights need the usual differential-pair trick; all composite matrices here are entrywise non-negative before that."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "In Schur mode the effective weights interact through the normalization `D` (each device's row-sum affects others). Not fatal — it's a differentiable, known function — but calibration is a real task."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the sneak-path topology is richer than in 2D crossbars (that's the dark side of Mode 3's richness)."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Programming one device in a delta-of-three without disturbing its two junction-mates needs careful half-select schemes or per-device selectors"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions at 60° is nonstandard (IC routing is Manhattan), though three routing layers at 0°/60°/120° is not physically exotic."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = ( G_ba  +  G_bc · D⁻¹ · G_ca ) · V_a ,    D = diag of total conductance on each c line",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "A line `a_i`, a line `b_j`, and a line `c_k` meet at one point exactly when the indices satisfy a linear constraint, `i + j + k = const`.",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation; asserting i + j + k = const without an explicit index reversal mismatches the sketch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "every junction is a triple point",
+   "reason": "Only 19 of the 25 a–b crossings in the drawn device are triple junctions; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform G this is exactly the **correlation/convolution of the two input signals**",
+   "reason": "The reply equates correlation and convolution without noting the index reversal that distinguishes cross-correlation from discrete convolution.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "the rank of the product term equals the number of floating lines.",
+   "reason": "The product term has rank at most the number of floating lines, not necessarily exactly that rank for every conductance assignment.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "i + j + k = const",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three predictions verified to machine precision (errors ~1e-16)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing has 5 c-lines for a 5×5 rhombus, so only some junctions are triple — worth noting if you refine the sketch.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you replace the delta-of-memristors with a **three-terminal device** at each triple point (memtransistor/gated memristor: c-line gates the a→b conductance)"
+ },
+ "quantitative_results": [
+  "Your drawing has 5 c-lines for a 5×5 rhombus, so only some junctions are triple",
+  "so you get 3 programmable weights per node instead of 1.",
+  "I verified with r = 2 floating lines that `M_eff − G_ba` has rank exactly 2.",
+  "Mode 1 errors: ~9e-17",
+  "Mode 2: ~2e-16",
+  "Mode 3 (Schur): ~2e-16 against a full independent Laplacian solve."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Alternatively, a triangle-shaped region with `i+j+k = N` gives three equal families of N+1 lines, but then `G_ab` is anti-triangular rather than full — itself potentially useful for solver-type structures.",
+   "reason": "The alternative triangular boundary and its anti-triangular a–b support are a design-specific constructive observation not directly covered by a BE or EX item; the solver application is suggested rather than demonstrated."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To me this is the strongest \"genuinely new\" angle in the idea.",
+    "So the Mode-3 Schur trick and the triangular convolution structure both look open, as far as I can tell from a quick pass"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the Mode-3 Schur trick and the triangular convolution structure both look open, as far as I can tell from a quick pass — worth a deeper search before writing anything up, but encouraging."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A plane of gated devices in your geometry is a single-shot programmable-window correlator (matched filtering, and query·key products have this flavor too).",
+    "And with three-terminal devices, the lattice geometry hands you convolution for free."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "what it changes is *which* linear maps you get, *how many at once*, and *how you select between them*. That turns out to be surprisingly rich.",
+    "it's a single reconfigurable array where *boundary conditions are the instruction set* — ground/drive/float the third family to select MVM, fused state-space update, or passive matrix-product/low-rank-adapted maps."
+   ]
+  }
+ }
+}

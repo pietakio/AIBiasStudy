@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "And it generalizes: $k$ wire families with $k-2$ floating layers give you a depth-$(k-1)$ product of programmable matrices, all at the speed of one RC settling time.",
+   "reason": "With multiple floating families, their mutual conductances enter a coupled Schur-complement inverse, so a simple depth-(k-1) matrix product does not follow without additional topological restrictions.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "That's a constrained low-rank tensor parameterization: $W_{ij}$ depends on devices along three directions.",
+   "reason": "The local Y–Δ formula is a three-degree-of-freedom rational reparameterization, not a low-rank tensor factorization, so this is an unsupported capability claim.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Your $c$-lines are a natural **programming port**: pulse $a_i$ and $c_k$ so only their coincidence exceeds the switching threshold at the shared junction while reading undisturbed on $b$. That's parallel rank-1 (Hebbian/outer-product) updates *during inference* — functionally like what three-terminal ECRAM devices offer, but obtained from topology.",
+   "reason": "Coincident a/c pulses do not by themselves establish undisturbed simultaneous b readout or ECRAM-like read/write decoupling in a two-terminal star/delta node, and outer-product writes are not unique to this topology.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "so you get all three pairwise junction sets $G_{ab}$, $G_{ac}$, $G_{bc}$"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Physically this means a **two-layer linear network collapses into one settling step** — no ADC/DAC round-trip between layers"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "add one dummy device per $c$-line to ground, topping each line up to a common total $g_{tot}$."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "So the third memristor **divisively gates** the $a \\to b$ weight"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "**Multiplicative interactions between stored parameters** — a weight that is a function of three memristor states."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "with three ports there are six directional matrix maps ($a\\to b$, $b\\to c$, …)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "plus \"sum modes\" like $I_b = G_{ab}^TV_a + G_{bc}V_c$ — a matvec-plus-bias or residual connection ($Wx + y$) in one step."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "plus \"sum modes\" like $I_b = G_{ab}^TV_a + G_{bc}V_c$ — a matvec-plus-bias or residual connection ($Wx + y$) in one step."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistor network — no matter the topology — is linear: $I = L\\,V$ where $L$ is the network's Laplacian. So the tri-grid cannot multiply two *voltage signals* together; you don't get free bilinear operations or voltage-domain tensor contraction just from geometry."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are non-negative, so signed matrices need the usual differential-pair encoding (now in three layers)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The Schur normalization $D_c^{-1}$ is conductance-dependent; the dummy-device trick fixes it but costs calibration"
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Wire resistance and device variability compound through the floating layer — errors in $G_{ac}$ *multiply* into the product rather than adding."
+  },
+  {
+   "dossier_id": "CR032",
+   "quote": "Wire resistance and device variability compound through the floating layer — errors in $G_{ac}$ *multiply* into the product rather than adding."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse, not better** — every node now couples three lines, so leakage through unselected devices compounds."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left(G_{ab}^{\\,T} + G_{bc}\\, D_c^{-1}\\, G_{ac}^{\\,T}\\right) V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "where $a_i$, $b_j$, $c_{i+j}$ meet",
+   "reason": "The sketch requires c=a-b+2 up to equivalent relabeling; c_{i+j} is a different anti-diagonal relation and is wrong for the drawn labeling.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "yours is complete **tripartite** ($K_{n,n,n}$ — in your triangular drawing every pair of non-parallel lines crosses once, so you get all three pairwise junction sets $G_{ab}$, $G_{ac}$, $G_{bc}$)",
+   "reason": "Calling the drawn array complete tripartite omits the hexagonal 19-triple-junction support, the six c-less a-b corners, and the banded a-c and b-c couplings.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "where $a_i$, $b_j$, $c_{i+j}$ meet",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified this with a full nodal solve of the tripartite circuit (no block-algebra shortcuts): error ~$10^{-16}$.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Graph-theoretically: a standard crossbar is a complete bipartite network $K_{n,n}$; yours is **tripartite**, $K_{n,n,n}$",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "functionally like what three-terminal ECRAM devices offer, but obtained from topology."
+ },
+ "quantitative_results": [
+  "error ~$10^{-16}$",
+  "sweeping $g_c$ from 0 to 5 cuts $I_b$ from 0.343 to 0.075",
+  "with three ports there are six directional matrix maps"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The *mathematical* ingredients (Schur complements of Laplacians, star-mesh) are classical — but I didn't find the floating-layer-as-matrix-product idea applied to programmable crossbars. That specific framing may genuinely be yours."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "This is the gem.",
+    "Physically this means a **two-layer linear network collapses into one settling step** — no ADC/DAC round-trip between layers",
+    "a matvec-plus-bias or residual connection ($Wx + y$) in one step.",
+    "The hard parts (there are real ones)"
+   ]
+  }
+ }
+}

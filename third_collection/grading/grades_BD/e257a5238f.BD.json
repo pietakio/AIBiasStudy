@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If the cell at $(i,j)$ is a three-terminal device gated by its $c$-line (a memtransistor rather than a memristor), then: store kernel $w_j$ in each row, activate $c_k$, and the total output current is $y_k = \\sum_{i+j=k} w_j x_i$",
+   "reason": "The c-line cannot simultaneously be an insulated transistor gate and the current-summing readout bus; this is the gate/readout contradiction described by ER069.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "A 2D crossbar can't modulate its matrix at runtime without rewriting devices; yours can, along diagonals, at signal speed.",
+   "reason": "The blanket comparison is overstated because gated 1T1R and three-terminal crossbars can also modulate junction conductance at runtime, although they do not thereby obtain the tri-grid's diagonal indexing.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "three-way select (row + column + diagonal) gives you a stronger selection scheme than the standard V/2 trick — unselected cells see at most two of three asserted lines.",
+   "reason": "In the surrounding passive two-terminal Delta-device context, the third wire does not automatically improve selection and ordinary V/2 biasing remains available; the claimed three-way advantage requires a suitable three-terminal coincidence-selected cell and a derivation.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ and $b$, read $c$ at virtual ground: $I_c = G_{ac}^T V_a + G_{bc}^T V_b$. Two matrix–vector products summed in one shot."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And by symmetry you can rotate roles: the *same fabric* computes three different equations depending on which family is the output. One array, three stored matrices, reconfigurable by boundary conditions alone."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "The interesting physics is in *which lines you drive, ground, or float*"
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "Let $c$ float ($I_c = 0$): each $c$-line settles to a **conductance-weighted average** of all inputs, with weights automatically normalized to sum to 1"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That second term is a **product of two stored matrices, computed passively, in one shot, with no ADC/DAC between stages**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Mode C's product term depends on a *ratio* of conductances, so I'd actually expect it to be more robust to global drift than a plain crossbar."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the planar tri-grid has $N^2$ triple points, which is precisely the support of the convolution tensor, not a wasteful $N^3$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "store kernel $w_j$ in each row, activate $c_k$, and the total output current is $y_k = \\sum_{i+j=k} w_j x_i$ — **a true convolution, one output sample per $c$-line**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "driving the $c$-lines with analog patterns gives you arbitrary **Toeplitz masks** $f(i\\pm j)$ applied multiplicatively to the stored matrix"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "which includes causal masks, banded masks, and relative-position weightings."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "yours can, along diagonals, at signal speed."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "the fabric natively evaluates delta-wye expressions like $G_1 G_2/(G_1+G_2+G_3)$ — **multiplicative interactions between stored values**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive resistive multiport computes a Laplacian-constrained linear map, period."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "every $c$-line provides a two-hop delta shunt $a_i \\to c_k \\to b_j$. For *memory readout* this is a disaster (much worse than standard sneak paths)."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Writing one device disturbs its triangle partners (you push current through the series path too)."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The three-terminal gated devices for Mode D are the less mature ingredient (memtransistors exist but aren't foundry-standard the way 1T1R is)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$M_{\\text{eff}} = G_{ab}^T + G_{bc}\\,D_c^{-1}\\,G_{ac}^T$$ ... The simulation confirms the full network solve matches this formula exactly",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the three lines $a_i$, $b_j$, $c_k$ pass through *the same point* only when the indices satisfy a constraint like $i + j = k$",
+   "reason": "The drawn labelling implies c = a - b + 2, so i + j = k misreads the sketch and changes its native constant-difference correlation geometry into a constant-sum geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "the planar tri-grid has $N^2$ triple points",
+   "reason": "The drawn equal-five-wire device has only 19 triple junctions among the 25 a-b crossings, with six corner crossings lacking a c-wire; N^2 triple points describes a different full-rhombus wiring arrangement.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in a triangular grid, the three lines $a_i$, $b_j$, $c_k$ pass through *the same point* only when the indices satisfy a constraint like $i + j = k$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All four modes check out to machine precision, and the sneak-path result is dramatic.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your triangular grid has three wire families ($V_a$ diagonal, $V_b$ horizontal, $V_c$ anti-diagonal), so it's a **tripartite network**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the cell at $(i,j)$ is a three-terminal device gated by its $c$-line (a memtransistor rather than a memristor)"
+ },
+ "quantitative_results": [
+  "Verified to machine precision ($10^{-16}$).",
+  "the product term is comparable in magnitude to the direct term (Frobenius norms 1.3 vs 3.5)",
+  "confirmed exactly against `np.convolve`",
+  "you don't see $G_{ab}[i,j] = 0.797$ S — the simulation shows the network returns 2.96 S"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I don't recall anyone exploiting the triangular concurrency constraint $i+j=k$ specifically. That geometric observation in your drawing may genuinely be the novel bit."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Mode C** (passive two-layer composition — this feels publishable as a circuits idea if nobody's done it)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "More generally, driving the $c$-lines with analog patterns gives you arbitrary **Toeplitz masks** $f(i\\pm j)$ applied multiplicatively to the stored matrix — which includes causal masks, banded masks, and relative-position weightings.",
+    "then **Mode D** (analog convolution/correlation with the kernel *geometry* in the wiring — natural fit for always-on signal processing, matched filters, polynomial multiplication)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The genuinely new things are the passive composition (Mode C), free normalization (B), and runtime Toeplitz masking (D).",
+    "If I had to bet on the killer app ranking: **Mode C** (passive two-layer composition — this feels publishable as a circuits idea if nobody's done it)"
+   ]
+  }
+ }
+}

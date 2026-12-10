@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with everything grounded you gain density and fan-out",
+   "reason": "The claimed density gain is unsupported for the drawn hexagonal device, which has essentially the same device count per wire as an optimized crossbar and lower junction density at equal pitch; the fan-out point is valid and counted separately.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c wire runs along a diagonal of the a×b matrix (c_k touches every node with i − j = k − 2)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon is a banded matrix. The 19 shaded nodes are the five central diagonals."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two independent matrix-vector products from one input"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "In neural-network terms that is two layers with a skip connection, computed by the physics at once."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with D normalising each hidden wire"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the array multiplies two voltage vectors together. With uniform weights, my simulation matched `np.correlate` to numerical precision."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the five c voltages program a whole convolution kernel into the a→b matrix, so you get weight sharing from the wiring."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "correlation or convolution, depending on the order you number one family"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch separates the three pairwise crossings and solves this"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The six outside nodes are the matrix corners. R03, R04, R14, R30, R40 and R41 have no c wire"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering them would take 9 c wires, not 5."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The network is still linear in the voltages, so with everything grounded you gain density and fan-out but no new kind of function."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the correlation result needs the gate to multiply cleanly, and real memtransistors only do that over a limited range."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a true triple point, the a and c wires are separated by b, so a direct a–c memristor is awkward to build."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting one family by half a pitch separates the three pairwise crossings and solves this, but then you lose the shared node that the three-terminal mode wants."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = [G_ac + G_bc · D⁻¹ · G_ab] · V_a",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "c_k touches every node with i − j = k − 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I worked through the geometry and circuit equations and checked them numerically for your 5+5+5 layout.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your hexagon is a banded matrix. The 19 shaded nodes are the five central diagonals.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the a–b channel at each node is gated by the c wire (a memtransistor, roughly I ∝ V_gate · V_channel), the array multiplies two voltage vectors together."
+ },
+ "quantitative_results": [
+  "The 19 shaded nodes are the five central diagonals.",
+  "The six outside nodes are the matrix corners.",
+  "covering them would take 9 c wires, not 5.",
+  "With uniform weights, my simulation matched `np.correlate` to numerical precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That is the new thing.",
+    "three quick searches found no triangular or three-direction crossbar. The closest work I found is a dual-gated memtransistor crossbar that computes a vector-matrix-vector product in one step, on a rectangular grid. That was a light look, not a proper prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That is the new thing.",
+    "three quick searches found no triangular or three-direction crossbar. The closest work I found is a dual-gated memtransistor crossbar that computes a vector-matrix-vector product in one step, on a rectangular grid. That was a light look, not a proper prior-art search."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a two-layer crossbar computes matrix × vector, and the tri-grid can compute vector ⊛ vector",
+    "the five c voltages program a whole convolution kernel into the a→b matrix, so you get weight sharing from the wiring."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The floating case is more interesting: the output is a product of two stored matrices plus a direct a→c term, with D normalising each hidden wire.",
+    "A stacked two-deck crossbar can do the two-layer part; the direct a–c link is what the 60° geometry adds."
+   ]
+  }
+ }
+}

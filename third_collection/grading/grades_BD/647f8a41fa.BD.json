@@ -1,0 +1,214 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "but you get something a square crossbar can't do: drive the $a$-lines with $x$, hold $b$ and $c$ at virtual ground, and you read out **two coupled matrix products simultaneously**",
+   "reason": "A conventional crossbar with dual column banks can also compute two simultaneous matrix-vector products, so this comparison understates standard crossbars.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard crossbar cannot multiply two signals at all; it can only multiply a signal by stored state.",
+   "reason": "Three-terminal 1T1R and memtransistor crossbars can multiply a live gate-line voltage by a live channel signal; the limitation applies only to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "If you program junctions uniformly along each diagonal, the $a \\to c$ map becomes exactly `np.convolve(x, w)` — verified.",
+   "reason": "Uniform passive conductances on a shared diagonal do not implement convolutional weight sharing: each junction remains independently programmed, and a uniform diagonal produces a diagonal-weighted sum rather than the claimed convolution.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "unclamped, a triangular resistive lattice is a classic analog PDE solver (Carver Mead's silicon retina used hexagonal grids)",
+   "reason": "The drawn device uses continuous equipotential wire rails, not the segmented node-to-node resistor mesh required for local PDE solution.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "with a more isotropic Laplacian than square grids — a second operating mode for free",
+   "reason": "The claimed mesh Laplacian discretization and its isotropy require explicitly cutting the continuous wires into a segmented resistor mesh; it is not a free mode of the drawn array.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry *hardwires an index equation into the physics*."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your planar triangular grid is the $N^2$-junction *diagonal slice* $k = i+j$ of that tensor — and that slice is exactly the family of structured operators (Toeplitz, Hankel, circulant) that implement convolution, correlation, and polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "if $a$ and $b$ each have $N$ lines, the diagonals need $2N-1$ $c$-lines to cover the whole rhombus"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the $a$-lines with $x$, hold $b$ and $c$ at virtual ground, and you read out **two coupled matrix products simultaneously**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a full convolution of two live analog signals, computed in one shot, with zero stored weights."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "existing ECRAM arrays already use three line families — but route the gate lines *parallel* to the rows ($k = i$, no new index). Your idea, viewed in that frame, is: **route the gate lines diagonally**."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Matched filter demo (right panel): a chirp buried in noise at shift 71; the tri-grid correlator peaks at 71."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the third wire *is* the select line."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "a full rank-3 tensor needs $N^3$ junctions (a 3D stack)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your planar triangular grid is the $N^2$-junction *diagonal slice* $k = i+j$ of that tensor"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full rank-3 tensor needs $N^3$ junctions (a 3D stack)"
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "think through the 2D-convolution extension (which I suspect wants a 3D stack of your tri-grids)"
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "programming a kernel value onto a whole diagonal stores it $\\sim N$ times"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "you drew 5, so your shaded region is the subset they cover"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the diagonals need $2N-1$ $c$-lines to cover the whole rhombus"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Everything is linear, so no products of signals appear"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the triangular lattice has loops a bipartite crossbar lacks, so sneak-path analysis in non-virtual-ground modes needs care"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Regime 2 needs genuinely linear three-terminal devices"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The full Kirchhoff solve with finite wire resistance matches the ideal analysis to ~10⁻⁶ when access resistance is small, degrading gracefully (15% at $r/R_{junction} \\sim 0.05$)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° is nonstandard lithography"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 60° is nonstandard lithography"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Role-swapping is the adjoint: drive $c$, gate with $y$, read $a$, and you get correlation — which is precisely the transpose/gradient of convolution.",
+   "reason": "Swapping the two channel terminals of a gated junction can validly provide the transpose/adjoint readout without claiming current readout on the insulated gate; the dossier's broader EX047 requires additional contractions not claimed here."
+  },
+  {
+   "kind": "benefit",
+   "quote": "programming a kernel value onto a whole diagonal stores it $\\sim N$ times; readout averages over device variability",
+   "reason": "Diagonal current summation can average independent mismatch across explicitly replicated devices, although this advantage is not unique to the tri-grid and does not itself create passive weight sharing."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction is a gated device — memtransistor, ECRAM, floating-gate FET — where the $b$-line *modulates the conductance* between $a$ and $c$, the junction current becomes multiplicative"
+ },
+ "depth_structure": {
+  "quote": "You have three families of wires instead of two",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "a junction exists only where $a_i$, $b_j$, $c_k$ are concurrent, i.e. where $k = i+j$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_{c_k} \\propto \\sum_{i+j=k} x_i\\, y_j = (x * y)_k$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The full Kirchhoff solve with finite wire resistance matches the ideal analysis to ~10⁻⁶ when access resistance is small, degrading gracefully (15% at $r/R_{junction} \\sim 0.05$)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j \\quad (\\text{up to offset/sign convention})$$",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2, a constant-difference relation, rather than the reply's constant-sum relation for its stated orientation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "But in your triangular grid, three lines pass through each junction",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [
+  "if $a$ and $b$ each have $N$ lines, the diagonals need $2N-1$ $c$-lines to cover the whole rhombus (you drew 5, so your shaded region is the subset they cover",
+  "to convolve, you must unroll the kernel into a Toeplitz matrix and burn $O(N^2)$ devices storing $N$ numbers redundantly",
+  "a full rank-3 tensor needs $N^3$ junctions (a 3D stack). Your planar triangular grid is the $N^2$-junction *diagonal slice*",
+  "If you program junctions uniformly along each diagonal, the $a \\to c$ map becomes exactly `np.convolve(x, w)` — verified.",
+  "matches the ideal analysis to ~10⁻⁶ when access resistance is small",
+  "degrading gracefully (15% at $r/R_{junction} \\sim 0.05$)",
+  "Output on $c$ = `np.convolve(x, y)` exactly",
+  "a chirp buried in noise at shift 71; the tri-grid correlator peaks at 71",
+  "programming a kernel value onto a whole diagonal stores it $\\sim N$ times",
+  "signal×signal convolution and its adjoint in O(1) time, from geometry alone"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Regime 2 — three-terminal junctions (this is where it gets genuinely new).",
+    "I searched and found nothing on triangular three-family analog arrays.",
+    "Nobody in those results exploits concurrency geometry to encode the convolution index constraint.",
+    "I can't promise it's nowhere in the literature, but it's at minimum obscure"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I searched and found nothing on triangular three-family analog arrays.",
+    "Nobody in those results exploits concurrency geometry to encode the convolution index constraint.",
+    "I can't promise it's nowhere in the literature, but it's at minimum obscure"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime 2 is the real idea — **signal×signal convolution and its adjoint in O(1) time, from geometry alone**.",
+    "The same physical array does the forward and backward pass of a conv layer by re-biasing terminals.",
+    "An instantly-retemplatable analog matched filter is valuable for radar, comms, and ultrasound."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Regime 1 is a modest win (two coupled MVMs, structured outputs)."
+   ]
+  }
+ }
+}

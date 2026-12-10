@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Lovely practical bonus: each filter tap lives on **one wire**. Updating tap $w_j$ = pulsing one b-line.",
+   "reason": "A shared passive wire applies a common pulse but does not program every two-terminal junction to the same conductance; the devices remain independently programmed and independently drifting, so this passive weight-sharing and one-wire tap-update claim is refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A two-layer crossbar fundamentally cannot do this; it can only multiply a signal by *stored* weights.",
+   "reason": "This overstatement holds only for passive two-terminal reads: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry literally hardwires index arithmetic into the copper."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In your grid, a junction is a *triple* (i, j, k) — but a constrained triple, living on the plane i+j+k = const of a rank-3 tensor."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your 5 green lines capture the central band — which is exactly `np.convolve(..., mode='same')`."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "with N=5 inputs you'd need 2N−1 = 9 c-lines to catch all 25 junctions (the length of a full convolution output!)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get *two* matrix operations from one array in one shot: the b-lines give the ordinary MVM $I_b = G_{ab}^T x$, while the c-lines give the anti-diagonal fold."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Mode 2 — drive a and b, read c:** fused multiply-accumulate, $I_c = Ax + By$ in a single analog step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then the junction current is ∝ $g_{ij}\\, V_{a_i} V_{b_j}$, and the c-lines deliver:"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-style query×key products — the thing transformers spend all their FLOPs on."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "a full 3D volumetric grid would be the unrestricted rank-3 tensor (N³ junctions)."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "**Sneak paths:** fine during compute if all non-driven lines sit at virtual ground"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the third wire is actually a *gift* for programming: it works as a built-in select line (1/3-bias schemes)"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "hexagonal grids give you the *dual* arrangement (three lines never concurrent, junctions stay pairwise)"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "with passive junctions only, nothing nonlinear in the signals — the win is *structure* (free Toeplitz, fused ops, parallel tap updates), not new math.",
+   "reason": "The summary dismisses passive operation as offering no new mathematics while overlooking the cyclic three-family floating-wire Schur-complement mode with its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "your planar tri-grid = rank-3 contraction restricted to the i+j+k plane"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full 3D volumetric grid would be the unrestricted rank-3 tensor (N³ junctions)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5 green lines capture the central band — which is exactly `np.convolve(..., mode='same')`."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "with N=5 inputs you'd need 2N−1 = 9 c-lines to catch all 25 junctions"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With passive two-terminal memristors everything above is still *linear*"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The bilinear magic needs three-terminal devices."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "c-lines thread through many junctions, so wire resistance bites harder than in a square crossbar; the long central diagonals suffer most."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**IR drop:** c-lines thread through many junctions, so wire resistance bites harder than in a square crossbar"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "e.g., a memtransistor or gated memristor where the b-line voltage gates the a→c conductance."
+ },
+ "depth_structure": {
+  "quote": "In a triangular grid with three wire families — your pink `a`-lines, yellow `b`-lines, green `c`-lines — three lines pass through a **common point** if and only if their indices satisfy:",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "$$i + j + k = \\text{const}$$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i+j=k} g_{ij}\\, x_i\\, y_j$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "- **Linearity ceiling:** with passive junctions only, nothing nonlinear in the signals — the win is *structure* (free Toeplitz, fused ops, parallel tap updates), not new math. The bilinear magic needs three-terminal devices.\n- **IR drop:** c-lines thread through many junctions, so wire resistance bites harder than in a square crossbar; the long central diagonals suffer most.\n- **Sneak paths:** fine during compute if all non-driven lines sit at virtual ground",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}$$",
+   "reason": "The sketch's labels give c = a − b + 2, a constant-difference relation; the reply instead asserts a constant-sum relation without reversing a wire family's indexing, thereby also turning the native cross-correlation into convolution incorrectly.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your 5 green lines capture the central band — which is exactly `np.convolve(..., mode='same')`.",
+   "reason": "The reply recognizes truncation but never identifies the drawn active region as a hexagon of 19 triple junctions with six a–b corner crossings lacking c-wires.",
+   "reference": "ER022"
+  },
+  {
+   "component": "equations",
+   "quote": "And if you program the a–c conductances to be constant along each b-line ($g_{ac}(i,j) = w_j$), then — confirmed to machine precision —",
+   "reason": "Under the reply's own i+j=k incidence, fixing the b index j does not hold the c index fixed, so constancy along b-lines is not the diagonal kernel-tap sharing needed to derive the claimed FIR convolution.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "With passive two-terminal memristors everything above is still *linear* (that's physics: resistor networks are linear, full stop).",
+   "reason": "This treats memristive junctions as strictly linear without stating a small-signal read idealization, whereas intrinsic nonlinear memristor I–V behavior can produce signal mixing.",
+   "reference": "ER009"
+  }
+ ],
+ "quantitative_results": [
+  "with N=5 inputs you'd need 2N−1 = 9 c-lines to catch all 25 junctions",
+  "then — confirmed to machine precision —",
+  "(verified: output == `np.convolve(x, y)` exactly)",
+  "it works as a built-in select line (1/3-bias schemes)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I searched, and I did *not* find your planar triangular three-wire-family geometry as an established thing — the neighborhood is occupied but this corner looks open.",
+    "with memtransistor junctions it's an **analog bilinear processor**, and that's the genuinely new capability."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I searched, and I did *not* find your planar triangular three-wire-family geometry as an established thing — the neighborhood is occupied but this corner looks open.",
+    "Nobody in that pile uses the *lattice itself* to encode the index constraint."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with memtransistor junctions it's an **analog bilinear processor**, and that's the genuinely new capability.",
+    "polynomial multiplication / convolution of **two streaming inputs**",
+    "correlation / matched filtering where the template is *also* a live signal",
+    "attention-style query×key products"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "as a passive array it's a clever structured-matrix engine",
+    "the win is *structure* (free Toeplitz, fused ops, parallel tap updates), not new math."
+   ]
+  }
+ }
+}

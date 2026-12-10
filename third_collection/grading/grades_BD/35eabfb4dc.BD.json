@@ -1,0 +1,186 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This works, but it's still a passive resistive network, which means the output is always just a matrix times a vector."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "You'd get three crossbars (a–b, b–c, c–a) packed into the same footprint."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only n² nodes, not n³, because the planar geometry restricts the weights to the plane i+j+k=N."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full tensor would need stacked 3D layers."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Which wire is the gate is baked into the device."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication needs three metal layers"
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "Each c-line only modulates one diagonal band of nodes, not the whole array."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagonal cut keeps the middle five coefficients, i.e. \"same\"-mode convolution."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you kept the full rhombus with 9 c-lines, you'd get full convolution."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "**Three memristors in a triangle (Δ), one between each pair of wires.** … **Three memristors in a star (Y) meeting at a floating center point.** … **A three-terminal device, where one wire acts as a gate.**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each c-line collects every product xᵢ·yⱼ where i + j is fixed."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "In a triangular grid, three lines meet at a point only when their indices satisfy\n\n**i + j + k = constant**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagonal cut keeps the middle five coefficients, i.e. \"same\"-mode convolution."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you kept the full rhombus with 9 c-lines, you'd get full convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That's **convolution**, which is the same thing as multiplying two polynomials."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In the tri-grid, **both operands are voltages**, so the kernel can change every clock cycle."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two live signals together is the operation that transformer attention needs (Q·Kᵀ) and that ordinary crossbars handle badly."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "**Read the c-lines:** the forward pass (convolution). … **Read the a-lines** (with the error signal δ on c): the gradient with respect to x. … **Read the b-lines:** the gradient with respect to y."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "To actually rotate, you'd need a node that treats all three terminals symmetrically while still multiplying. That's an open device-design question."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**At each node:** the weight update is just **xᵢ · yⱼ · δₖ**, a purely local three-factor rule."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "And if you wrapped the lines around into a torus, the grid would compute *cyclic* convolution, which opens the door to Fourier-type tricks."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR020",
+   "quote": "Still linear in the input voltages, and it can actually do *less* than the triangle, because a star can always be converted into an equivalent triangle.",
+   "reason": "For three terminals, the positive star and delta conductance representations are related by an exact bijection with three degrees of freedom, so star-to-delta equivalence does not imply that the star can do less."
+  },
+  {
+   "reference": "ER055-contradiction",
+   "quote": "That's useful for density, but it doesn't compute anything new.",
+   "reason": "This blanket dismissal overlooks distinct passive operating modes such as floating-family Schur-complement composition with a direct skip path, even though every passive mode remains a static linear map."
+  },
+  {
+   "reference": "CR035/CR036/CR037-misapplied",
+   "quote": "Fabrication needs three metal layers, and sneak-path currents get worse.",
+   "reason": "Applied without qualification to the proposed gated multiplying junctions, this misapplies passive triangle sneak-path behavior: an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors are real devices of this kind (Sangwan et al., Nature 2018, MoS₂)."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "The points where all three meet are the solutions of i + j + k = 6, and there are exactly **19** of them, arranged as a hexagon. Your rows have 3, 4, 5, 4, 3 nodes."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "**i + j + k = constant**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "T(x, y, z) = Σ over i+j+k=N of wᵢⱼₖ · xᵢ · yⱼ · zₖ"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Which wire is the gate is baked into the device. To actually rotate, you'd need a node that treats all three terminals symmetrically while still multiplying. That's an open device-design question."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The points where all three meet are the solutions of i + j + k = 6",
+   "reason": "The drawn labelling gives c = a − b + 2; the reply neither derives that relation nor states an index reversal, so its subsequent assignment of native convolution does not match the sketch."
+  },
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "You dashed out R30 and R40 because they fall outside the hexagon, and they're precisely the points that would need a c-line that doesn't exist.",
+   "reason": "There are six c-less corner crossings—R03, R04, R14, R30, R40, and R41—so identifying only R30 and R40 is an incomplete enumeration."
+  }
+ ],
+ "quantitative_results": [
+  "there are exactly **19** of them, arranged as a hexagon",
+  "Your rows have 3, 4, 5, 4, 3 nodes.",
+  "with all weights set to 1, the five c-line outputs match `np.convolve(x, y, 'same')` exactly",
+  "If you kept the full rhombus with 9 c-lines, you'd get full convolution.",
+  "I verified this against numerical differentiation and it matches."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-terminal memtransistors and analog attention hardware do exist.",
+    "Your specific combination (triangular lattice + multiplying nodes = native convolution with three-way gradient symmetry) looks fresh to me, though one search isn't a full literature review."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You'd get three crossbars (a–b, b–c, c–a) packed into the same footprint. That's useful for density, but it doesn't compute anything new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In the tri-grid, **both operands are voltages**, so the kernel can change every clock cycle.",
+    "Multiplying two live signals together is the operation that transformer attention needs (Q·Kᵀ) and that ordinary crossbars handle badly.",
+    "Read out on a different family of lines and you get a different computation from the same physical weights:"
+   ]
+  }
+ }
+}

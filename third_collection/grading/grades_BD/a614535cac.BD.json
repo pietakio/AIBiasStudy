@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In effect this is a one-transistor-one-memristor array with the gate lines run diagonally, and the diagonal routing is what produces the index arithmetic."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The one structural gain is that three line directions at 60° let all three layer pairs cross, whereas a stacked orthogonal crossbar only couples adjacent layers."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "closing the lattice on itself gives cyclic convolution, which is the operation the discrete Fourier transform diagonalizes."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and hold b and c at virtual ground, and you read two matrix-vector products at once: `I_b = -G_ab^T V_a` and `I_c = -G_ac^T V_a`."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b and read c, and you get the sum of two products."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a two-stage product with a direct \"skip\" path, settled in one step without intermediate amplifiers."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a multiplicative three-terminal element at each junction, the triangular geometry natively computes the convolution of two live input vectors, which a standard crossbar does not do."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The difference from existing in-memory convolution is that the kernel is an applied signal, not a stored conductance pattern."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "this gives a position-dependent kernel, or a matrix that a second vector reconfigures at run time."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Same signal on both inputs (a = c):** this gives autocorrelation, or second-order polynomial terms."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "any two line indices determine the third, so the array holds O(n²) sites, not n³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "On that reading, the six sites R30, R40, R41, R03, R04, R14 are a–b crossings with no c line through them."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary linear two-terminal memristors, the tri-grid computes nothing a two-layer crossbar cannot."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Functionally it is three crossbars sharing electrodes."
+  }
+ ],
+ "depth_equations": {
+  "quote": "drive a, ground c and float b, and you get `I_c = -(G_ac^T + G_bc^T D_b^-1 G_ab^T) V_a`.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "In a triangular lattice, lines a_i, b_j, c_k meet at a common point only when i + j + k is a fixed constant s.",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation; the stated constant-sum relation is not equivalent under the reply's stated reading of the R_ij labels and is inconsistent with its corner list.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Each G block is restricted to the band i + j + k = s (19 of 25 entries), giving 57 programmable conductances.",
+   "reason": "The drawn device has all 25 a-b devices plus 19 a-c and 19 b-c devices, totaling 63 including the corners; 57 counts only the triple-point delta devices and G_ab is not restricted to 19 entries.",
+   "reference": "ER027"
+  },
+  {
+   "component": "equations",
+   "quote": "Uniform weights:** this is the discrete convolution of a and c, equivalently polynomial multiplication, in one settling step.",
+   "reason": "For the sketch's constant-difference incidence, the native diagonal sum is cross-correlation; discrete convolution and polynomial multiplication require reversing one input's index order, which is not stated.",
+   "reference": "ER010"
+  },
+  {
+   "component": "equations",
+   "quote": "Same signal on both inputs (a = c):** this gives autocorrelation, or second-order polynomial terms.",
+   "reason": "Under the reply's own constant-sum equation, tying the inputs produces a self-convolution of the form sum_i x_i x_(s-i-j), not generally an autocorrelation.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "The limits are firm. The map stays linear, reciprocal and non-negative, so it collapses to a single effective matrix.",
+   "reason": "The passive analysis presents its limits as comprehensive but omits both sneak-path currents and interconnect series resistance, the dominant physical non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines a_i, b_j, c_k meet at a common point only when i + j + k is a fixed constant s.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I checked the Case A formulas and the Case B convolution identities numerically for your 5+5+5 geometry; the script is `trigrid_check.py` in the working directory.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your 5+5+5 sketch has 19 triple points (s = 6 with indices 0–4), not 25.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c line modulates the a–b conductance, for example a gated cell in the triode regime, where channel conductance is roughly proportional to gate overdrive."
+ },
+ "quantitative_results": [
+  "your 5+5+5 sketch has 19 triple points (s = 6 with indices 0–4), not 25.",
+  "the six sites R30, R40, R41, R03, R04, R14 are a–b crossings with no c line through them.",
+  "Each G block is restricted to the band i + j + k = s (19 of 25 entries), giving 57 programmable conductances."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "The prior-art search was four queries, so it is not a novelty determination:"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "The prior-art search was four queries, so it is not a novelty determination:"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a multiplicative three-terminal element at each junction, the triangular geometry natively computes the convolution of two live input vectors, which a standard crossbar does not do.",
+    "The difference from existing in-memory convolution is that the kernel is an applied signal, not a stored conductance pattern."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary linear two-terminal memristors, the tri-grid computes nothing a two-layer crossbar cannot."
+   ]
+  }
+ }
+}

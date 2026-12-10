@@ -1,0 +1,130 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar multiplies a stored matrix by a live vector; this multiplies two live vectors together.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals, even though passive two-terminal reads require a stored operand.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire c_k passes through the crossing of a_i and b_j exactly when k = i − j + 2. So the c wires are the diagonals of the a-b matrix:"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "you get a-b, b-c and a-c weight matrices, each 19 of 25 entries, sharing the same 15 wires."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if you float one family, each floating wire sits at a conductance-weighted average of its neighbours, so a→c becomes a direct term plus a product through a normalising hidden layer."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "if you float one family, each floating wire sits at a conductance-weighted average of its neighbours, so a→c becomes a direct term plus a product through a normalising hidden layer."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "a two-layer crossbar is a bipartite graph with no odd loops; yours has them, which matters if the wires ever act as coupled spins or oscillators (frustration becomes possible)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the cross-correlation of two live input vectors, weighted by the stored matrix, with Kirchhoff doing the diagonal sums."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering on one family and it becomes convolution, which is polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So it is not an N×N×N tensor; it is a matrix with a third readout along its diagonals."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then it is still linear: Ohm's law gives I = YV whatever the topology, and I confirmed superposition holds in a small simulation."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In the simulation, uniform weights reproduce `np.correlate` exactly, but only for lags −2 to +2. The hexagon cuts off the rest;"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "all lags would need 9 c wires covering all 25 crossings."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ over i − j = k − 2 of w_ij · x_i · y_j",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "you get a-b, b-c and a-c weight matrices, each 19 of 25 entries, sharing the same 15 wires.",
+   "reason": "The drawn a-b matrix has devices at all 25 crossings; only the a-c and b-c coupling matrices are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through the crossing of a_i and b_j exactly when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In the simulation, uniform weights reproduce `np.correlate` exactly, but only for lags −2 to +2. The hexagon cuts off the rest; all lags would need 9 c wires covering all 25 crossings.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points out of 25 crossings, which is your shaded hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose family a gates a channel between b and c, so the node current is roughly w·V_a·V_b (an idealisation of a transistor in its linear region)."
+ },
+ "quantitative_results": [
+  "That gives 19 triple points out of 25 crossings, which is your shaded hexagon.",
+  "you get a-b, b-c and a-c weight matrices, each 19 of 25 entries, sharing the same 15 wires.",
+  "I confirmed superposition holds in a small simulation.",
+  "In the simulation, uniform weights reproduce `np.correlate` exactly, but only for lags −2 to +2.",
+  "all lags would need 9 c wires covering all 25 crossings."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it comes from what sits at each node, not from the third layer by itself.",
+    "I found nothing using three wire directions at 60°.",
+    "The multiplicative ingredient does exist:"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it comes from what sits at each node, not from the third layer by itself.",
+    "Then it is still linear: Ohm's law gives I = YV whatever the topology"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is the cross-correlation of two live input vectors, weighted by the stored matrix, with Kirchhoff doing the diagonal sums.",
+    "A normal crossbar multiplies a stored matrix by a live vector; this multiplies two live vectors together."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "if you float one family, each floating wire sits at a conductance-weighted average of its neighbours, so a→c becomes a direct term plus a product through a normalising hidden layer.",
+    "Three matrices in one footprint:"
+   ]
+  }
+ }
+}

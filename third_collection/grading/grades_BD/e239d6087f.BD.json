@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Programmable edge memristors = programmable diffusion coefficient = a reconfigurable analog solver for inhomogeneous Laplace/Poisson problems.",
+   "reason": "The drawn continuous-wire array does not become a local finite-element Poisson mesh merely by floating lines; that capability requires explicitly cutting the rails into segmented node-to-node resistors.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a resistor network on a triangular mesh is *exactly* the finite-element discretization of Poisson's equation on triangles — with better isotropy than a square grid.",
+   "reason": "This mesh-discretization and isotropy benefit applies to a segmented local resistor mesh, not to the drawn continuous equipotential wire families.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "you get $3N^2$ programmable couplings in roughly the same footprint",
+   "reason": "The drawn 5×5×5 device has 57 triple-point delta devices, or 63 including corner a-b devices, rather than 3N^2 = 75, and the equal-footprint density claim is unsupported.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE023",
+   "quote": "since star↔delta is invertible for positive values, three devices per junction let you program all three couplings independently."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's exactly the shape of a state-space/RNN update $x_{t+1} = Ax_t + Bu_t$, or a Kalman predict step — normally two crossbars plus an adder, here it's one array with zero extra latency."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input broadcast, two different projections — e.g. a forward pass and an auxiliary head sharing the input for free."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "**The triangular geometry performs the index gymnastics of convolution in hardware.**"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "odd loops are precisely what create frustration, which is the raw material for Ising machines and oscillator-based optimization on triangular lattices."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the third wire at every junction is a free **extra degree of freedom for write selectivity**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "During reads with virtual-ground sensing it's fine (my sim proves it)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed weights work the usual way: differential pairs of junctions ($G^+ - G^-$), nothing new needed."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triangles are odd cycles, so unselected-path leakage is structurally worse than in a bipartite crossbar — *during writes*."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "That residual ~0.1% is the honest IR-drop from the wire resistance"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_{c,k} = \\sum_{i+j=k} g_{ac}(i,j)\\, x_i$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a linear constraint like $i + j = k$ (up to orientation/offset)",
+   "reason": "The sketch's labelled relation is c = a - b + 2, so i + j = k requires an explicit index reversal and otherwise misstates the drawn device's native diagonal mapping.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your junction at $(i,j)$ isn't a two-wire crossing — it's a **triple point** threading one wire of each family",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "the current on $c_k$ is $I_{c,k} = \\sum_{i+j=k} g_{ac}(i,j)\\, x_i$",
+   "reason": "This exact single-bank current sum requires virtual-ground readout and appropriate clamping of the other family, which Mode 3 does not specify for its Y-junction network.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the three lines $a_i$, $b_j$, $c_k$ **meet at a single point** precisely when the indices satisfy a linear constraint like $i + j = k$ (up to orientation/offset)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I built your full circuit — 5×5 junctions, star-of-three memristors at each triple point, and deliberately *non-ideal* 1 Ω wire segments — and solved the raw Kirchhoff equations with no shortcuts.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing has three wire families — the $a$ lines (pink), $b$ lines (yellow), $c$ lines (green) — and here's the structural gem: in a triangular lattice, the three lines $a_i$, $b_j$, $c_k$ **meet at a single point**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [
+  "5×5 junctions",
+  "~0.1%",
+  "~0.15%",
+  "~0.04%"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the shared-element version gives fewer knobs but a cute \"correlated readout\" property where $b$-lines read row-sums and $c$-lines read anti-diagonal sums of the *same* stored matrix.",
+   "reason": "The reply does not specify the shared element's circuit topology or readout boundary conditions, so the claimed pair of independent projections cannot be verified."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That one sentence is the whole novelty, and it buys you several genuinely different operating modes",
+    "That's a genuinely different design axis from just making crossbars bigger."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "it buys you several genuinely different operating modes",
+    "Structured linear algebra — convolutions, Toeplitz actions, multi-operand sums — stops being something you encode in the weights and becomes something the lattice *is*."
+   ]
+  }
+ }
+}

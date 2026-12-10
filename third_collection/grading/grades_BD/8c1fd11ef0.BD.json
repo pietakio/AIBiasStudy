@@ -1,0 +1,155 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear. For fixed conductances the array is a passive, reciprocal 3N-port, I = Y·V. No number of layers yields a product of two voltage vectors."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three memristors and a delta of three pairwise memristors are equivalent at the terminals (three parameters either way)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points out of 25 a–b crossings. The six without a c-wire are R03, R04, R14, R30, R40 and R41, which matches your labels outside the hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With 2N−1 c-wires (a parallelogram instead of a hexagon) this is the full polynomial product."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In an ideal square-law triode model the V_DS² error term cancels exactly under differential (+a/−a) drive; real devices will be worse."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In matrix terms, a-wires index rows, b-wires index columns, and **c-wires index diagonals**. The hexagon is a pentadiagonal band of the 5×5 matrix."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Offsetting the third family so crossings are generic would give all 75 pairwise junctions."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a and ground b and c: two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b and read c: a fused sum of two products."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Float b: I_c = (G_ac + G_ab·D_b⁻¹·G_bc)ᵀ·V_a, a normalized two-matrix cascade in one settling step. Without a nonlinearity on the b layer this is still one linear map."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal (gated) element it becomes a bilinear machine whose native operation is convolution/correlation"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "With uniform β this is the cross-correlation of a with c, with the kernel supplied as a live voltage vector and no write cycles."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The effective matrix is β ∘ Toeplitz(c), so the c-voltages set the matrix diagonal by diagonal in real time."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With 2N−1 c-wires (a parallelogram instead of a hexagon) this is the full polynomial product."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "a standard 1T1R array already has three lines per cell, but the gate line runs parallel to one of the other two and carries no independent index. Rotating it onto the diagonal is what produces the convolution structure."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "adaptive FIR and matched filtering"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "1D convolution layers with weight sharing enforced by wiring"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplicative (sigma-pi or hypernetwork-style) interactions"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points out of 25 a–b crossings. The six without a c-wire are R03, R04, R14, R30, R40 and R41, which matches your labels outside the hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "A c-wire passes through the crossing of a_i and b_j only when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Float b: I_c = (G_ac + G_ab·D_b⁻¹·G_bc)ᵀ·V_a, a normalized two-matrix cascade in one settling step."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked these relations numerically in `trigrid_check.py` in the working directory. In an ideal square-law triode model the V_DS² error term cancels exactly under differential (+a/−a) drive; real devices will be worse."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "With 2N−1 c-wires (a parallelogram instead of a hexagon) this is the full polynomial product.",
+   "reason": "The stated constant-difference sums compute cross-correlation; polynomial multiplication requires reversing one sequence or equivalently summing over constant index sums."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "Still linear. For fixed conductances the array is a passive, reciprocal 3N-port, I = Y·V.",
+   "reason": "The passive analysis and reported checks omit sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of the shared-wire resistive array."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points out of 25 a–b crossings. The six without a c-wire are R03, R04, R14, R30, R40 and R41",
+  "Offsetting the third family so crossings are generic would give all 75 pairwise junctions.",
+  "In an ideal square-law triode model the V_DS² error term cancels exactly under differential (+a/−a) drive"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Assume a channel between two families whose conductance is set by the third (memtransistor, FeFET, ECRAM, or a transistor in triode)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This was a three-query pass, not a proper search, so treat it as weak evidence. I found no description of a diagonal third line used for Toeplitz or convolution computing.",
+    "a three-layer nanowire crossbar with layers rotated about 60°, aimed at memory, with junctions between adjacent layers.",
+    "the gate is used to tune weights dynamically during inference."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With two-terminal memristors it stays a linear matrix machine with a band restriction.",
+    "What is gained is three coupled crossbars on shared wires",
+    "Without a nonlinearity on the b layer this is still one linear map."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal (gated) element it becomes a bilinear machine whose native operation is convolution/correlation, and that is the part I think is worth pursuing.",
+    "Candidate uses: adaptive FIR and matched filtering, 1D convolution layers with weight sharing enforced by wiring, and multiplicative (sigma-pi or hypernetwork-style) interactions.",
+    "real devices will be worse."
+   ]
+  }
+ }
+}

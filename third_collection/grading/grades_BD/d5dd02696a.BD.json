@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "which on a normal crossbar takes two arrays plus an analog adder",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can perform the fused two-input current sum in one step, so the claimed need for two arrays plus an adder is an overstatement.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "the same physical object is a better analog Poisson/diffusion-equation solver than a square resistor mesh. Different use, same hardware.",
+   "reason": "The drawn continuous-wire array does not form a local PDE resistor mesh; this capability requires explicitly cutting the wires into node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "your triangular lattice is also the *isotropic* discrete Laplacian (hexagonal symmetry averages out directional error better than a square grid)",
+   "reason": "The claimed isotropic discrete-Laplacian advantage applies to a segmented local resistor mesh, not to the drawn continuous equipotential wire buses.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your tri-grid's geometry *hardwires the convolution tensor into the wiring*."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Superposition gives `I_c = A·x + B·y` — *two* matrix-vector products and their sum, in a single analog step, on shared wires."
+  },
+  {
+   "dossier_id": "EX041",
+   "quote": "The same array simultaneously offers `I_a =...` and `I_b =...` on the other ports, so one tri-grid holds three coupled matrices of a block system."
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "the conductance update is `ΔG ∝ f(x_i, y_j)`, an **outer product**."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "you can *train through one pair of layers while inferring through another* — concurrent read/write"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a true circular convolution of two run-time vectors, computed in one analog step by *wiring alone*, with no Toeplitz unrolling."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If you wrap the third family cyclically you get circulant structure — the stuff the DFT diagonalizes."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Circular convolution also means polynomial multiplication, correlation/matched filtering"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Circular convolution also means polynomial multiplication, correlation/matched filtering"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "since attention scores `QKᵀ` are bilinear — a step toward analog attention."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "programming selectivity (the \"half-select\" problem) now has *three* families to disturb. You'd want selectors or careful V/3 biasing schemes.",
+   "reason": "For pairwise two-terminal delta devices, holding all unselected wires at V_write/2 preserves the standard exact V/2 half-select scheme; V/3 is not generally required.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of **passive linear** elements (including memristors at fixed conductance) produces currents that are strictly *linear* in all applied voltages. So no matter how clever the wiring, a passive tri-grid cannot output products of two live inputs (`x_i · y_j`)."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "not a single-cycle `x·y` multiplier unless you use true memtransistors."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse, not better** — connectivity is richer, and the g_ab devices (a↔b) inject current you didn't ask for."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° with pairwise devices at each triple point is harder than two at 90°, but it's not exotic — it's vias plus one extra routing layer."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "in your drawing the c-lines thread different-length diagonals, so output lines have unequal fan-in."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Superposition gives `I_c = A·x + B·y` ... Both modes check out on a full circuit solve of your 5×5×5 grid — not idealized algebra, but nodal analysis with 2 Ω wire segments and all sneak paths present",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = const        (or (i + j) mod N = k, if you wrap the third family cyclically)",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2, a constant-difference relation; asserting i + j + k = const without reversing an index family mismatches the device and changes native correlation into convolution.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "with straight (non-wrapped) c-lines the array support is *triangular* — you natively get lower-triangular matrices, i.e. causal filters.",
+   "reason": "The drawn 5×5×5 array has a 19-junction hexagonal active region with six c-less a-b corners, not a triangular or lower-triangular support.",
+   "reference": "ER022"
+  },
+  {
+   "component": "rigor",
+   "quote": "**Mode 3** (convolution by wiring): matches `numpy`'s circular convolution to **0.8% error**",
+   "reason": "The reported verification is attributed to the drawn 5×5×5 grid even though mod-N circular convolution requires the separately proposed cyclic-wrap modification and an appropriate linear gated junction model.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "i + j + k = const        (or (i + j) mod N = k, if you wrap the third family cyclically)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "If you program `g(y)` memristively, the y-vector loads at write speed (µs–ms), not read speed (ns). ... Virtual-ground sensing killed it in my sim ... You'd want selectors or careful V/3 biasing schemes.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of 5 lines each (a-lines from the top, horizontal b-lines to the right, c-lines from the lower left), with a device R_ij at each point where lines meet.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each junction is a three-terminal device (memtransistor / FeFET-like), the b-line gates the a–c conductance."
+ },
+ "quantitative_results": [
+  "**Mode 1** (`z = Ax + By`, three delta-connected memristors per node): matches ideal to **0.6% error**",
+  "**Mode 3** (convolution by wiring): matches `numpy`'s circular convolution to **0.8% error**",
+  "If you program `g(y)` memristively, the y-vector loads at write speed (µs–ms), not read speed (ns)."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Cyclic wrapping or dummy cells fix the imbalance.",
+   "reason": "Dummy cells could equalize electrical loading, but the reply does not establish that they also correct the unequal computational fan-in of the diagonal outputs."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "If you program `g(y)` memristively, the y-vector loads at write speed (µs–ms), not read speed (ns).",
+   "reason": "This correctly distinguishes slow memristive kernel reprogramming from fast electronic gate control, a design-specific runtime limitation not explicitly stated in a CR item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Genuinely new (as far as I know):",
+    "memtransistor arrays (3-terminal memristive devices, e.g. the MoS₂ work from Northwestern ~2018) give you the gated junction device you'd need for modes 2–3, but they're laid out as ordinary crossbars with gate-select lines — nobody to my knowledge uses the gate grid as a third *data* port with a triangular sum rule."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Genuinely new (as far as I know):",
+    "A third family that is a *peer compute port* rather than a dumb select line. The `z = Ax + By` single-step update, and compute-while-train operation, both fall out of that.",
+    "The sharpest claim to develop is mode 1, because it needs no new device physics — just today's memristors, placed on your geometry"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a true circular convolution of two run-time vectors, computed in one analog step by *wiring alone*, with no Toeplitz unrolling.",
+    "you can *train through one pair of layers while inferring through another* — concurrent read/write",
+    "not a single-cycle `x·y` multiplier unless you use true memtransistors."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "one tri-grid array = one full LTI state update `h ← Ah + Bu` per analog step.",
+    "That's a concrete, benchmarkable win over two crossbars + adder."
+   ]
+  }
+ }
+}

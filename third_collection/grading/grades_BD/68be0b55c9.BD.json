@@ -1,0 +1,136 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a flat crossbar, a convolution requires programming a Toeplitz matrix: $N^2$ devices redundantly storing $N$ values, and changing one kernel tap means rewriting a whole diagonal. Here the sliding window *is the wiring*.",
+   "reason": "This inflates hard-wired Hankel support into passive weight sharing: each two-terminal junction still stores and drifts as an independent weight, so the wiring does not eliminate Toeplitz weight replication.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The geometry *physically enforces* the masking structure used in causal sequence models. No coupling can exist outside the triangle, by construction, not by programming.",
+   "reason": "The drawn device has devices at all 25 a-b crossings, not triangular a-b support; only the a-c and b-c couplings are banded, and a causal mask would require an appropriate modification or active gate control.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry hard-wires convolution."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your tri-grid stores a geometric slice of a 3-tensor"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Hold any one family at virtual ground (say $c$), drive the other two, and you get, exactly:"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any family can serve as input, output, or gate — one physical array embodies six different operators depending on which ports you drive."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "So the third device **gates** the coupling between the other two, with no transistor."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "The effective coupling between the $a$ and $b$ lines depends on the *product* of two stored values, and is *gated* by the third."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "program the junctions with cyclic ($\\mathbb{Z}_3$) symmetry and the array does *complex-valued* multiply-accumulate natively."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Put it in feedback with op-amps and you might solve *equality-constrained* least-squares in one shot, constraints living in their own line family."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "this particular operation is emulatable by an ordinary crossbar with concatenated inputs"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A resistor has two terminals, so a triple point forces a decision: **delta** (three devices pairwise — gives you three overlaid ordinary crossbars, linear, unexciting) or **star** (three devices to a floating center — gives you the multiplicative/gating behavior)."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "the floating center means you can't fully steer the write current with the classic V/2 scheme."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Positive conductances only** — same as flat crossbars, solved the same way (differential pairs)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With a star junction at each triple point, star→delta gives effective coupling $g_ag_b/(g_a+g_b+g_c)$ — the right panel shows the circuit matching this exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Lines $a_i, b_j, c_k$ are concurrent only when $i+j+k = N-1$",
+   "reason": "The sketch's labelled relation is c = a - b + 2, a constant-difference relation; the stated constant-sum relation describes a different triangular array rather than the drawn 19-junction hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "All four tests pass at machine precision now.",
+   "reason": "The idealized verification and subsequent passive-device analysis do not address sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Lines $a_i, b_j, c_k$ are concurrent only when $i+j+k = N-1$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "writing one device in a star is harder than in a crossbar — the floating center means you can't fully steer the write current with the classic V/2 scheme. You'd likely need a selector per device (as real arrays already do), or clever three-line write protocols.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "in a true triangular arrangement, lines $a_i$, $b_j$, $c_k$ pass through a **common point only when $i+j+k = \\text{const}$**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "So the third device **gates** the coupling between the other two, with no transistor."
+ },
+ "quantitative_results": [
+  "the Hankel structure itself came out exact at 1e-17",
+  "All four tests pass at machine precision now.",
+  "one physical array embodies six different operators depending on which ports you drive"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I'd argue star is where the new physics lives.",
+    "your instinct was right that the third layer opens something new"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Three things fall out of the triple-point geometry that a flat crossbar genuinely cannot do",
+    "buys you convolution, gating, and masking as laws of physics rather than programming."
+   ]
+  }
+ }
+}

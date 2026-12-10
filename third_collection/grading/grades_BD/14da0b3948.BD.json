@@ -1,0 +1,192 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "one live, one **frozen in device state**",
+   "reason": "The unqualified comparison to a 2D crossbar ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "routing the third family **diagonally, so that the concurrency constraint $i+j=k$ turns the array into a convolution engine in the wiring itself**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "And the geometric fact that the third family needs $2N-1$ rails is exactly the statement that the full convolution of two length-$N$ vectors has $2N-1$ entries."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**a single-shot full linear convolution of two live analog vectors.**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "just change $V_b$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "You can additionally keep a programmed memristive state $G_{ij}$ at each node, giving the general primitive $I_{c_k} = \\sum_{i+j=k} G_{ij}\\, x_i\\, w_j$ — a wiring-constrained trilinear form."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlators, matched filters"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "bilinear forms (attention-like $QK^\\top$-style products)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A natural next step would be a SPICE-level model with realistic memtransistor I–V curves to quantify the linearity bottleneck."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "The specific move in your sketch — routing the third family **diagonally, so that the concurrency constraint $i+j=k$ turns the array into a convolution engine in the wiring itself** — is not something I found in the literature."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the third line family doesn't buy you more devices",
+   "reason": "Although triple-junction count remains O(N^2), the passive Y or Delta model places three two-terminal devices at a triple junction, so the third family can add devices.",
+   "reference": "ER056-dismissal"
+  },
+  {
+   "quote": "the passive version is a constrained crossbar and not worth pursuing",
+   "reason": "This summary dismisses the passive design while treating the floating family only as sneak-path loading and ignoring its valid Schur-complement two-layer linear-network mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Device count stays at $O(N^2)$, not $N^3$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your drawing with 5 lines per family, some green/red diagonals necessarily exit the shaded region without covering all nodes"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The third family needs $2N-1$ rails to cover an $N\\times N$ grid"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive resistive network is a linear system, so the map from applied voltages to measured currents is always just a matrix multiply"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "the $a \\to c$ transfer matrix is *exactly* the Y–Δ transform, $G_{ac} = g_a g_c / (g_a+g_b+g_c)$ per node"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "three interleaved pairwise crossbars whose weights are **coupled through shared nodes** — you get three correlated MVMs, not one trilinear operation"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With $b$-lines floating, the transfer matrix shifts by **~41%** in my random instance — the tri-grid's version of sneak-path loading."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "you'd need virtual-ground sensing on *two* of the three families to keep things well-defined"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The win requires genuinely multiplicative three-terminal devices"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "FET-like gating gives $I \\approx g_m(V_b)\\,V_a$ with limited linear range, so dynamic range and distortion will be the first experimental fight."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "that's $3N-1$ rails of peripheral circuitry for $N^2$ devices, a worse periphery-to-array ratio than a 2D crossbar."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions in one plane is unconventional for CMOS BEOL"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = g_m \\sum_{i+j=k} x_i\\, w_j = g_m\\,(x * w)[k]$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ all pass through one point **iff $i + j = k$** (up to offset and sign convention)",
+   "reason": "The sketch's labels imply c = a - b + 2 and native constant-difference cross-correlation; asserting k = i + j without explicitly reversing and offsetting the drawn indices mismatches that geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "that's $3N-1$ rails of peripheral circuitry for $N^2$ devices",
+   "reason": "For the full N-by-N array described by the reply, N a-lines, N b-lines, and 2N-1 c-lines total 4N-1 rails, making the 3N-1 peripheral count arithmetically inconsistent.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ all pass through one point **iff $i + j = k$** (up to offset and sign convention)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified this with a full nodal-analysis simulation (`tri_grid_sim.py`)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your drawing with 5 lines per family, some green/red diagonals necessarily exit the shaded region without covering all nodes",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The escape from linearity is a **three-terminal device at each node** — memtransistor, gated memristor, or floating-gate FET — where the $b$-line acts as a gate modulating the $a \\to c$ conductance."
+ },
+ "quantitative_results": [
+  "All four claims verified to machine precision.",
+  "Device count stays at $O(N^2)$, not $N^3$.",
+  "The third family needs $2N-1$ rails to cover an $N\\times N$ grid",
+  "Superposition holds to $10^{-16}$",
+  "the transfer matrix shifts by **~41%** in my random instance",
+  "$O(N \\cdot (2N-1))$ devices",
+  "$N^2$ *non-redundant* devices",
+  "$3N-1$ rails of peripheral circuitry for $N^2$ devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The specific move in your sketch — routing the third family **diagonally, so that the concurrency constraint $i+j=k$ turns the array into a convolution engine in the wiring itself** — is not something I found in the literature.",
+    "I'd suggest a deeper search pass before claiming novelty formally, but the preliminary indication is favorable."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is a real capability difference from the 2D crossbar",
+    "The tri-grid earns its keep only when you actually need the bilinear/convolutional primitive.",
+    "the three-terminal version is a legitimately interesting architectural idea"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "the same computational class as the standard 2D crossbar",
+    "Arguably a *constrained* crossbar, i.e., slightly worse.",
+    "the passive version is a constrained crossbar and not worth pursuing"
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ordinary crossbars can't do this, because one of the two operands is always the stored, slowly reprogrammed weights.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "c = a − b + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's more like a tilted plane cut through the cube (19 of 125 entries in your 5‑line hexagon)."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "So each junction is an a–b crossing, a b–c crossing and a c–a crossing at the same time."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon shape gives banded matrices."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a rhombus gives full correlations"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a‑lines and hold the b and c lines at virtual ground. Then you read I_b = G_abᵀx and I_c = G_ac·x simultaneously from the same input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a matrix plus a \"two‑hop\" matrix product through the c layer, computed in one shot."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a multiplication of two live input signals (x on the a‑lines, z on the c‑lines), weighted by stored values W."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_b = Σₐ W_ab · x_a · z₍ₐ₋b₊₂₎"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplying two live quantities is a known weak spot for in‑memory computing (attention in transformers is the usual example), though your grid gives a structured version of that operation, not a general matrix product."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Luckily, gate lines draw almost no current, which helps."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you tilted the third family the other way, so c = a + b, you'd get convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a more realistic memtransistor model with thresholds and noise to see how clean the correlation output stays"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A 3D‑stacked conventional crossbar could do the same thing, so it's neat but not yet a new kind of computation.",
+   "reason": "This broad equivalence dismisses the cyclic three-family floating-wire Schur-complement mode with a direct skip path that the reply itself just described.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You have about N² junctions, not N³. The third family doesn't give you a full cube of weights."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "your grid gives a structured version of that operation, not a general matrix product"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Pairs like (3,0) and (4,0) would need c = 5 or 6, which don't exist, so they fall outside the patch."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "there's less room per junction"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law and Kirchhoff's laws are linear, so the network can only ever compute linear maps. A third layer by itself can't multiply two signals together."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The catch is the normalisation D_c, which is the total conductance on each c‑line. That's useful but not a clean matrix product."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gates have thresholds and curved responses, so g(V_c) won't be a perfect multiplier"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drops along the wires get trickier with three coupled families"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wiring layers meeting at one point is harder than two"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_abᵀ + G_bc · D_c⁻¹ · G_ca) x",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "wherever an a‑line crosses a b‑line, exactly one c‑line passes through the same point",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions; six corner crossings lack a c-line, although the reply later acknowledges some of these exceptions.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "I_b = G_abᵀx and I_c = G_ac·x",
+   "reason": "Using the same G_ab/G_ac index convention, the second product requires G_acᵀx; the inconsistent transpose convention is a minor equation error that caps the equations component.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "c = a − b + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I worked through it and ran a small simulation to check my reasoning",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "It's more like a tilted plane cut through the cube (19 of 125 entries in your 5‑line hexagon).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "These exist: MoS₂ memtransistors, recently built into large crossbar arrays."
+ },
+ "quantitative_results": [
+  "R00 sits on c‑line 2",
+  "(19 of 125 entries in your 5‑line hexagon)",
+  "Pairs like (3,0) and (4,0) would need c = 5 or 6, which don't exist",
+  "the simulation confirmed both",
+  "I_c = correlate(x, y), which the simulation matched exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three‑terminal devices, it becomes genuinely different",
+    "These exist: MoS₂ memtransistors, recently built into large crossbar arrays."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A 3D‑stacked conventional crossbar could do the same thing, so it's neat but not yet a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So your triangle naturally makes a convolution engine for two live signals.",
+    "though your grid gives a structured version of that operation, not a general matrix product",
+    "real gates have thresholds and curved responses, so g(V_c) won't be a perfect multiplier"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Within that, you do get a couple of new things",
+    "That's useful but not a clean matrix product.",
+    "so it's neat but not yet a new kind of computation"
+   ]
+  }
+ }
+}

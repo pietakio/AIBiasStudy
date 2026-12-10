@@ -1,0 +1,137 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 junctions, which is the 5-wide diagonal band of a 5×5 matrix."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The dashed lines you drew toward R30/R40 are heading to the full version: 2n−1 = 9 c-wires cover the whole matrix."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**Still linear:** any network of resistors gives a linear voltage-to-current map, so this is not a new kind of function."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Downside:** sneak paths get shorter. Every device has a two-device detour around it, versus three in a normal crossbar."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "junction R_ij sits on c-wire **k = i − j + 2**. So each green wire is a *diagonal* of the a–b matrix"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon has 19 junctions, which is the 5-wide diagonal band of a 5×5 matrix."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three matrices in one footprint:** you get G_ab, G_bc and G_ac, which is 57 devices at 19 sites."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the output is **I_c = (G_ca + G_cb · D⁻¹ · G_ba) · V_a**. That is a matrix product with a built-in normalization plus a skip path, in one physical shot."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating wire settles to a weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a cross-correlation of the two input vectors, with every lag appearing at once on its own wire. Flip one family's numbering and it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "One way to get the multiplication is voltage amplitude on a, gate pulse-width on b, and charge collected on c."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "A 24-wire parallelogram version found a pattern's shift in noise as a toy matched filter."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your hexagon has 19 junctions, which is the 5-wide diagonal band of a 5×5 matrix."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "junction R_ij sits on c-wire **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The floating-layer formula matches a full Kirchhoff solve to machine precision."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "No wire resistance, device variation or real transistor curves are in there, so this confirms the math, not the hardware."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "every a-wire and b-wire meet at exactly one point, and exactly one c-wire passes through it",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner a–b crossings have no c-wire."
+  },
+  {
+   "reference": "ER027",
+   "component": "structure",
+   "quote": "you get G_ab, G_bc and G_ac, which is 57 devices at 19 sites",
+   "reason": "57 counts only the three devices at each of the 19 triple points and omits the six corner a–b devices, giving 63 pairwise devices in the drawn grid."
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon has 19 junctions, which is the 5-wide diagonal band of a 5×5 matrix.",
+  "2n−1 = 9 c-wires cover the whole matrix.",
+  "which is 57 devices at 19 sites.",
+  "Every device has a two-device detour around it, versus three in a normal crossbar.",
+  "The floating-layer formula matches a full Kirchhoff solve to machine precision.",
+  "The bilinear model reproduces `np.correlate` exactly.",
+  "A 24-wire parallelogram version found a pattern's shift in noise as a toy matched filter."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Another is a gate-tunable device such as a memtransistor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search (not a proper literature review) found no three-family triangular layout.",
+    "Your version would get the convolution structure from planar geometry alone, which I didn't see anywhere."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick search (not a proper literature review) found no three-family triangular layout.",
+    "Your version would get the convolution structure from planar geometry alone, which I didn't see anywhere."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With plain two-terminal memristors it stays linear, though with a nice twist.",
+    "That is a matrix product with a built-in normalization plus a skip path, in one physical shot.",
+    "**Downside:** sneak paths get shorter."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your third layer turns the crossbar from a matrix machine into a **convolution/correlation machine**, but only if the junctions can multiply.",
+    "That is a cross-correlation of the two input vectors, with every lag appearing at once on its own wire.",
+    "The kernel arrives as a live signal instead of stored weights"
+   ]
+  }
+ }
+}

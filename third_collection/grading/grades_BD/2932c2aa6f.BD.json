@@ -1,0 +1,196 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "3 line families support $3N^2$ pairwise-crossing devices over roughly the footprint of $N^2$",
+   "reason": "The drawn 5×5×5 device has 57 delta devices at triple points, or 63 including corner a–b devices; 3N² independent pairwise devices require a half-pitch kagome modification, and the area claim is unsupported.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "you get a **triangular resistive mesh** — a discrete Laplacian with 6-neighbor stencil, which is more isotropic than the square-grid 5-point stencil. That is a different machine: an analog Poisson/diffusion solver and graph-resistance engine",
+   "reason": "This mesh mode is not produced by the drawn continuous equipotential wire rails, and the reply does not specify cutting them into local node-to-node resistor segments.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused multiply–add of two operands** ($A\\mathbf{x} + C\\mathbf{z}$) in one read: residual/skip connections"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "residual/skip connections, bias injection"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "notably **complex-valued MVM**, since $\\mathrm{Re}[(A_r + iA_i)(\\mathbf{x}_r + i\\mathbf{x}_i)] = A_r\\mathbf{x}_r - A_i\\mathbf{x}_i$ is exactly a two-operand sum"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "**The triangular geometry hard-wires the Cauchy-product index constraint.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a general trilinear tensor $T_{ijk}$ has $N^3$ parameters, but the grid realizes only the slice $i+j+k=M$ ($N^2$ parameters). The geometry is a *hardware prior* for convolution-structured tensors"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**One-shot analog convolution/correlation** of two *runtime* signals — not weight-stationary convolution via im2col unrolling as in standard crossbar CNN mappings, but $x * z$ where both operands arrive as voltages."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable windowed kernels**: non-uniform $g_{ij}$ gives $y_j = \\sum_i g_{ij}\\, x_i\\, z_{M-i-j}$ — a weighted bilinear form"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Applications: polynomial multiplication, matched filtering, cross-correlation for synchronization/ranging, and attention-like multiplicative interactions."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Applications: polynomial multiplication, matched filtering, cross-correlation for synchronization/ranging, and attention-like multiplicative interactions."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "with pre-synaptic activity on $a$, error on $b$, and a modulatory signal on $c$, each junction locally sees the triple product needed for modulated-Hebbian / three-factor plasticity"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "linear devices give nothing new",
+   "reason": "This overbroad summary dismissal ignores the passive floating-family Schur-complement mode, which gives a two-layer linear map with a direct skip connection and termination-reconfigurable operation even though it remains linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "passive linear network — regardless of topology — can only compute a linear map from port voltages to port currents"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The script also confirms this is functionally identical to an ordinary $2N \\times N$ two-layer crossbar with concatenated inputs."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a general trilinear tensor $T_{ijk}$ has $N^3$ parameters, but the grid realizes only the slice $i+j+k=M$ ($N^2$ parameters)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "each line now faces $2N$ devices, so IR drop and sneak-path management get harder, not easier"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths worsen: the third family adds loop closures"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "any finite $b$-line impedance couples all three families"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "the $a$–$c$ devices only load the drivers if $b$ is held at virtual ground"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a triple junction needs three metal layers plus vias — feasible in BEOL"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "the triple-point alignment tolerance is a real fabrication question"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the $1+\\alpha V_c$ linearization will be the dominant distortion source"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a differential read (drive $\\pm\\mathbf{z}$ on the $c$-lines, subtract) isolates the bilinear term"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Place a **three-terminal device** (ECRAM/redox-transistor or floating-gate style, where the $c$-line gates the $a\\to b$ conductance) at each triple junction"
+ },
+ "depth_structure": {
+  "quote": "With three wire families at 60° and equal pitch, a line from each family passes through a **common point if and only if $i + j + k = M$** (constant). Your shaded rhombus is precisely this set of triple junctions.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "a line from each family passes through a **common point if and only if $i + j + k = M$** (constant)",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Then a differential read (drive $\\pm\\mathbf{z}$ on the $c$-lines, subtract) isolates the bilinear term, and the output on line $b_j$ is $$y_j \\;=\\; \\sum_{i+k \\,=\\, M-j} g\\, x_i\\, z_k \\;=\\; (x * z)[M-j].$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I verified by full nodal analysis (Part 1 of the script, including parasitic $a$–$c$ devices and finite TIA input resistance)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "a line from each family passes through a **common point if and only if $i + j + k = M$** (constant)",
+   "reason": "The sketch's labels imply c = a − b + 2; a constant-sum relation requires an explicit index reversal, which the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your shaded rhombus is precisely this set of triple junctions.",
+   "reason": "The 19 triple junctions form a hexagonal active region, while six corner a–b crossings of the rhombus lack a c-wire.",
+   "reference": "ER022"
+  },
+  {
+   "component": "equations",
+   "quote": "the differential read cancels only odd-order terms about the bias point",
+   "reason": "Subtracting reads at +z and −z cancels the even-order terms in z and retains the odd-order terms, including the desired linear-in-z bilinear term.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "I find no prior art on this specific triangular three-family geometry.",
+   "reason": "The prior-art assessment overlooks established three-plane 60-degree wire grids, three-wire memory layouts, and orthogonal crossbars with diagonal select or gate lines.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "relative error 0 at ideal virtual ground",
+  "rising to ~5% only at an unrealistically poor 100 Ω TIA input",
+  "Part 2 of the script confirms this to machine precision against `np.convolve`",
+  "a [10×10 WOx ECRAM array in Nature Communications 2023]"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the defensible novelty is the combination *(triple-concurrent line geometry) + (three-terminal junction) → geometry-enforced bilinear convolution of two live operands*"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "as a linear array, the tri-grid is a layout variant of a known machine"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**One-shot analog convolution/correlation** of two *runtime* signals",
+    "**Programmable windowed kernels**",
+    "**Three-factor learning rules**"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So **no new computational class in the linear regime** — though there are real engineering wins even here",
+    "**Fused multiply–add of two operands** ($A\\mathbf{x} + C\\mathbf{z}$) in one read"
+   ]
+  }
+ }
+}

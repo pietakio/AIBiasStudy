@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That unlocks things the 2-layer grid fundamentally can't do",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads freeze one operand in conductance, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "The three-fold symmetry of your grid is a three-fold symmetry of the computation. (, rotated: convolution / correlation / the transpose map, all in one lattice.)",
+   "reason": "The reply's FET implementation has a fixed, insulated gate and is not three-fold symmetric, so it cannot provide all three interchangeable current-readout directions without a specially symmetric junction device.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "a FET whose gate is the a-line, channel between b and c; or a gated/third-terminal memristive device): junction current ∝ `V_a,i · V_b,j`, and then the output currents are *exactly* `np.convolve(V_a, V_b)`. One shot.",
+   "reason": "A real FET or triode-region memtransistor does not generally produce an exact single-pass product: threshold, bias, and quadratic drain-voltage terms require idealization, calibration, or differential multi-pass readout.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In a triangular grid, three lines only meet at a point if their indices satisfy a constraint — essentially `i + j = k`."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the hardware doesn't embody a matrix anymore — it embodies a **3-tensor** `T_ijk = δ(i+j−k)`."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So the passive tri-grid computes *two structured linear transforms simultaneously, summed on shared output lines*."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "junction current ∝ `V_a,i · V_b,j`, and then the output currents are *exactly* `np.convolve(V_a, V_b)`. One shot. Settling-time latency. **The tri-grid is a single-step analog convolver of two live signals.**"
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "drive a and c, read b → you get **correlation** instead of convolution."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Your tri-grid flips that: **both operands arrive as voltages, at signal speed.** Kernels can change every microsecond."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Matched filtering with a live template** (radar/sonar/comms where the reference changes per pulse)"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "**Autocorrelation** — feed the *same* signal into a and b"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "**Polynomial & big-integer multiplication** in analog (digits as voltages, carries handled after)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Adaptive/attention-like bilinear ops**, where data multiplies data rather than data multiplying frozen weights"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "memristors at the gated junctions give `I_ck = Σ_{i+j=k} w_ij·V_ai·V_bj` — a *position-dependent* kernel, i.e. locally-varying convolution"
+  },
+  {
+   "dossier_id": "EX070",
+   "quote": "**four families with `i+j+l=k` give trilinear maps** — three vectors multiplied in one shot."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**linear resistors can add, they cannot multiply two live voltages.** No passive arrangement escapes this."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed values need differential pairs (standard trick)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "And wire resistance along those long diagonal c-lines will be the main precision limit."
+  }
+ ],
+ "depth_equations": {
+  "quote": "`I_ck = Σ_{i+j=k} w_ij·V_ai·V_bj`",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "line `a_i`, line `b_j`, and line `c_k` are concurrent only when `k = i + j`",
+   "reason": "The sketch's labeling gives the affine constant-difference relation c = a − b + 2, not k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "a 5×5 grid of junctions has 9 diagonals (2N−1 = 9)",
+   "reason": "The drawn device has five c-lines and 19 triple junctions, not nine c-lines covering a full 5-by-5 rhombus.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "the output currents are *exactly* `np.convolve(V_a, V_b)`",
+   "reason": "Equating the drawn array's readout with a full length-nine convolution ignores its five c-lines and restriction to the five central lags.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "everything verified to ~1e-16 in `trigrid/trigrid_sim.py`",
+   "reason": "Machine-precision agreement verifies only the implemented model, which uses the incorrect nine-diagonal geometry and therefore does not validate the claimed behavior of the drawn device.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "line `a_i`, line `b_j`, and line `c_k` are concurrent only when `k = i + j`",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Signed values need differential pairs (standard trick). Three-terminal junctions mean it's no longer a pure passive memristor array — you'd want FETs, floating-gate devices, or gated memristors. And wire resistance along those long diagonal c-lines will be the main precision limit.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing even confirms it: a 5×5 grid of junctions has 9 diagonals (2N−1 = 9)",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Case 2 — three-terminal junctions** (e.g., a FET whose gate is the a-line, channel between b and c; or a gated/third-terminal memristive device)"
+ },
+ "quantitative_results": [
+  "a 5×5 grid of junctions has 9 diagonals (2N−1 = 9)",
+  "everything verified to ~1e-16 in `trigrid/trigrid_sim.py`",
+  "Kernels can change every microsecond."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid is real, and it's not just \"a crossbar with more wires\" — it's a *different class of machine*.",
+    "## Why this is genuinely different from existing analog convolution"
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid is real, and it's not just \"a crossbar with more wires\" — it's a *different class of machine*."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That unlocks things the 2-layer grid fundamentally can't do:",
+    "**Matched filtering with a live template** (radar/sonar/comms where the reference changes per pulse)",
+    "**Autocorrelation** — feed the *same* signal into a and b",
+    "None of these are fatal; all are real."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

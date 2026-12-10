@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Hard-wired diagonal weight sharing**: the matrices $M_a, M_b$ are forced to have support only where $k = i+j$ — i.e., the grid natively implements **Toeplitz / convolution-structured** operators, by wiring rather than by redundant programming of a square crossbar.",
+   "reason": "A shared passive wire does not enforce equal conductances or eliminate per-device programming and drift; only the active gated mode provides live diagonal weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A 2-layer crossbar can only ever do (stored matrix) × (live vector); your tri-grid does (live vector) × (live vector).",
+   "reason": "This overstates conventional crossbar limitations because 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**PDE solving**: as a current-in/voltage-out mesh, the triangular lattice is a better-conditioned, more isotropic discretization of the Laplacian than a square grid — relevant to the whole analog-PDE-solver line of work.",
+   "reason": "The drawn continuous-wire array is not a segmented two-dimensional resistor mesh, so the Laplacian-discretization and isotropy claims require an unstated wire-segmentation modification.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the triangular lattice is the physical embodiment of the index constraint $k = i + j$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you get the $N^2$-sized *convolution slice* of a 3-tensor"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "full coverage actually wants 9 $c$-lines, not 5"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Ground $b$ and $c$ simultaneously, drive $a$: you read out *two different* matrix-vector products of the same input at once."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Two-input fused operation**: $I_c = M_a x + M_b y$ in one shot — a hardware \"sum of two matmuls.\""
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three-port symmetry**: any family can be the output."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the **convolution of two live analog signals** — equivalently, polynomial multiplication — in a single parallel step"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The gated-junction version largely fixes this (the gate *is* the selector)."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "driving it with three-phase/balanced-ternary encodings"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Your third wire gives each device a dedicated select/program terminal — simultaneous pulses on $a_i$ and $b_j$ update exactly $G_{ij}$."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate the gated version with realistic device nonlinearity + wire resistance to see how clean the convolution stays"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "work out the 3D-stacked generalization for full bilinear forms"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "you get the $N^2$-sized *convolution slice* of a 3-tensor, not an arbitrary $N^3$ tensor contraction"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Arbitrary bilinear forms would need 3D stacking"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full coverage actually wants 9 $c$-lines, not 5"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the whole thing is still a linear resistive network — resistors can never multiply two signals."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "in the passive star junction, inputs load each other (note the $g_a+g_b+g_c$ denominator), so dynamic range management matters."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse**, not better, in the passive version — more loops per unit cell."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} \\;=\\; \\sum_{i+j=k} g\\, x_i\\, y_j \\;=\\; (x * y)_k$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "every junction is where **3** lines meet — one from each family.",
+   "reason": "Only 19 of the 25 drawn a-b crossings are triple junctions; six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The $c$-line through junction $(i,j)$ is determined: $k = i+j$.",
+   "reason": "The drawn labelling gives the constant-difference relation c = a - b + 2, whereas k = i + j without an offset describes a different 15-node triangular arrangement.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "this is exactly the \"cube coordinate\" structure of a triangular/hex lattice, where the three line indices at any junction obey a constraint",
+   "reason": "Equating the drawn mixed-sign affine incidence directly with zero-sum cube coordinates omits the required axis sign reversal.",
+   "reference": "ER016"
+  },
+  {
+   "component": "equations",
+   "quote": "The simulation above confirms it matches `np.convolve` exactly.",
+   "reason": "An unqualified full np.convolve match implies all nine output lags, while the drawn five-c-line device supplies only five central lags unless explicitly modified to use nine c-lines.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The $c$-line through junction $(i,j)$ is determined: $k = i+j$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Sneak paths get worse**, not better, in the passive version — more loops per unit cell. The gated-junction version largely fixes this (the gate *is* the selector).\n- **Signal attenuation**: in the passive star junction, inputs load each other (note the $g_a+g_b+g_c$ denominator), so dynamic range management matters.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your triangular grid has three families of parallel lines ($a$, $b$, $c$), and every junction is where **3** lines meet — one from each family.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "gated memristive devices (memtransistors, ECRAM-style ionic transistors, 1T1R cells)"
+ },
+ "quantitative_results": [
+  "Fun corollary: your 5×5 junction grid has **9** anti-diagonals, so full coverage actually wants 9 $c$-lines, not 5",
+  "All three checks pass",
+  "The simulation above confirms it matches `np.convolve` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's the **convolution of two live analog signals** — equivalently, polynomial multiplication — in a single parallel step",
+    "The tri-grid is arguably a more natural substrate for *training* in analog, not just inference."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "So what *is* new, even in the passive case?",
+    "**Two-input fused operation**: $I_c = M_a x + M_b y$ in one shot — a hardware \"sum of two matmuls.\"",
+    "Ground $b$ and $c$ simultaneously, drive $a$: you read out *two different* matrix-vector products of the same input at once."
+   ]
+  }
+ }
+}

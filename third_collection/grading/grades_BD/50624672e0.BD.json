@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with a different device at each junction it could compute something a normal crossbar can't",
+   "reason": "The unqualified comparison overstates the advantage: conventional 1T1R and three-terminal memtransistor crossbars can also multiply two live signals, even though a passive two-terminal crossbar cannot.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular geometry gives you convolution indexing for free"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's a 3-tensor that only has entries on the plane i+j+k = n."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To use the full convolution rather than the hexagon-truncated one, lay the active devices out as a parallelogram in (i, k), and give the output family N+M−1 lines."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "With b and c both held at virtual ground, the b–c memristors have 0 V across them and carry no current. You get I_b = G_abᵀ V_a and I_c = G_ac V_a"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, ground b, and leave c unconnected. Each c-line then settles at a conductance-weighted average of the lines it touches."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That's a direct path plus a two-step path through c, with a normalization (a division) built in."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, that's exactly the convolution of a and c: output line j collects (a∗c) at index n−j."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Correlation, polynomial products and some kinds of attention are all candidates."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That has real uses: correlating two live sensor streams, polynomial multiplication, or a sparse bilinear layer."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "A memristor has two terminals, so a three-way junction holds three of them in a triangle (a–b, b–c, c–a). A star with a floating centre node is equivalent, by the Y–Δ transform."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "If you like, I can build a proper SPICE-style model with realistic triode behaviour to see how clean the convolution really is."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "if the junctions are ordinary memristors, the tri-grid computes nothing new",
+   "reason": "This summary over-dismisses the passive design and, together with the later claim that two stacked crossbars do the same thing, overlooks the cyclic tri-grid's floating-family Schur-complement mode with its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So whatever this grid computes, it isn't a full 3D tensor with N³ entries. It's a 3-tensor that only has entries on the plane i+j+k = n."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "To use the full convolution rather than the hexagon-truncated one"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Wiring geometry can't make a passive network multiply two signals together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Your drawn setup (drive V_a, read I_b and I_c) is just two crossbars sharing an input."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-way junction holds three of them in a triangle (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star with a floating centre node is equivalent, by the Y–Δ transform."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Passive versions would also have more sneak paths than a normal crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the triode equation also has a V_ds²/2 term"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold-voltage variation"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wire families can't cross in one plane. You'd need three stacked metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "with the a–c device going through the b layer"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Your gated grid takes both operands as live inputs, but it still uses N·M devices. The gain is flexibility, not fewer devices.",
+   "reason": "This correctly identifies that live-operand operation does not itself provide an asymptotic junction-count advantage; the dossier's passive weight-replication critique and junctions-per-wire critique do not directly cover this active-mode observation."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction is a gated device: a memtransistor, FeFET or floating-gate transistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 lines per family there are only 19 triple points (your gray hexagon), not 5³ = 125."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a-line i, b-line j and c-line k only meet at the same point when i + j + k = constant"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "That's a direct path plus a two-step path through c, with a normalization (a division) built in. My numerical solve matched this formula exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "One caveat on the simulation: it confirms the floating-layer formula and the index structure, but the gated-device part is an idealized model, not a circuit simulation."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Each coupling matrix is also only partly filled, in an anti-diagonal band",
+   "reason": "The displayed 19-entry pattern is the triple-junction support, but the drawn a–b conductance bank has devices at all 25 a–b crossings; only the secondary a–c and b–c banks are banded."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "the triode equation also has a V_ds²/2 term and threshold-voltage variation. You'd want differential encoding to cancel them.",
+   "reason": "Differential encoding can cancel the quadratic triode term and common offsets, but it does not remove random device-to-device threshold-voltage mismatch, which remains static kernel noise."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 lines per family there are only 19 triple points (your gray hexagon), not 5³ = 125.",
+  "My numerical solve matched this formula exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "1T1R arrays already have three line families (word, bit and source lines).",
+    "Your geometry makes k = n − i − j, which is the new part."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That has real uses: correlating two live sensor streams, polynomial multiplication, or a sparse bilinear layer.",
+    "The gain is flexibility, not fewer devices."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "if the junctions are ordinary memristors, the tri-grid computes nothing new",
+    "two stacked crossbars with a floating middle layer do the same thing"
+   ]
+  }
+ }
+}

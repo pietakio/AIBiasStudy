@@ -1,0 +1,158 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar cannot do this, because it multiplies a signal by a stored weight, never one signal by another.",
+   "reason": "This blanket comparison is false for active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal; only passive two-terminal reads necessarily freeze one operand into the conductances.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "In the mode you drew (drive `a`, read currents on `b` and `c` at virtual ground), it is exactly two ordinary crossbars sharing an input: $I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Two straight lines meet only once, so choosing an `a` wire and a `b` wire fixes which `c` wire passes through that point."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is a slice of a tensor, not a full one. A planar tri-grid has about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "This is a normalized matrix product in one shot, with no amplifier between the stages."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each `b` wire settles to a conductance-weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a weighted cross-correlation of two live signals, computed in one step."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the index on `b` and it is convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip the index on `b` and it is convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Feed the same signal to `a` and `b` and you get its autocorrelation."
+  },
+  {
+   "dossier_id": "BE034",
+   "quote": "A floating wire fed through diodes settles near the maximum of its inputs, which suggests max-plus style products."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If every junction holds ordinary two-terminal ohmic memristors, three layers still give you a linear resistor network. The map from wire voltages to wire currents is still a single symmetric matrix, so no new class of function appears."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is a folded N×2N crossbar."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It is a slice of a tensor, not a full one. A planar tri-grid has about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 of the 25 a-b crossings."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering them needs 9 `c` wires (k = −2 to 6)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the fact that $D$ couples the two matrices, so they cannot be programmed independently."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The costs are signal attenuation"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "If it is the three-terminal one, the next thing I would simulate is how a real device's imperfect multiplication (threshold offset, nonlinearity in the drain voltage) degrades the correlation."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "If it is the three-terminal one, the next thing I would simulate is how a real device's imperfect multiplication (threshold offset, nonlinearity in the drain voltage) degrades the correlation."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I ran a nodal-analysis simulation using the indexing from your sketch. The floating-`b` formula matches to machine precision, and the multiplicative case with all weights set to 1 reproduces `numpy.correlate` at lags −2 to +2 exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Reading the indices off your sketch, wire `c_k` passes through `R_ij` exactly when\n\n$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I ran a nodal-analysis simulation using the indexing from your sketch. The floating-`b` formula matches to machine precision, and the multiplicative case with all weights set to 1 reproduces `numpy.correlate` at lags −2 to +2 exactly.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has 19 of the 25 a-b crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the `b` wire gates the a-to-c conductance, as in a memtransistor in its linear regime."
+ },
+ "quantitative_results": [
+  "Your hexagon has 19 of the 25 a-b crossings.",
+  "The six corner points have no `c` wire.",
+  "Covering them needs 9 `c` wires (k = −2 to 6).",
+  "The floating-`b` formula matches to machine precision",
+  "the multiplicative case with all weights set to 1 reproduces `numpy.correlate` at lags −2 to +2 exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "On novelty, the ingredients exist: stacked crossbars, and [three-terminal MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/), though those are on a square grid.",
+    "My two quick searches did not turn up a 60° three-family layout used as a correlator.",
+    "That was a shallow look, not a proper prior-art search, so treat \"new\" as unconfirmed."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the novelty lives in the geometry and the type of device at each junction, not in the third layer by itself.",
+    "If every junction holds ordinary two-terminal ohmic memristors, three layers still give you a linear resistor network.",
+    "That is a folded N×2N crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think it becomes genuinely different.",
+    "That is a weighted cross-correlation of two live signals, computed in one step.",
+    "Feed the same signal to `a` and `b` and you get its autocorrelation."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The map from wire voltages to wire currents is still a single symmetric matrix, so no new class of function appears.",
+    "This is a normalized matrix product in one shot, with no amplifier between the stages.",
+    "The costs are signal attenuation and the fact that $D$ couples the two matrices, so they cannot be programmed independently."
+   ]
+  }
+ }
+}

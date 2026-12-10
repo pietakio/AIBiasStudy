@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "triangles are what let you natively embed **frustrated** interactions, which bipartite crossbars fundamentally cannot without embedding overhead.",
+   "reason": "Odd cycles alone do not create frustration in a passive network with non-negative conductances; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "because there's real substance here",
+   "reason": "This opening asserts the general merit of the idea without yet tying that assessment to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your geometry hardwires \"sum over an anti-diagonal.\""
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "they're bipartite layers for density — your tripartite *incidence structure* is the new part, not the layer count"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two matrix-vector products from one input, simultaneously"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices stored in one fabric, selectable by biasing."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Kirchhoff's laws force the whole network to settle to the solution of a genuinely coupled system"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "needs the third wire to **gate** rather than conduct: a memtransistor or 1T1R cell at the triple points"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "bilinear ops in-fabric → analog attention"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The standard V/2 half-select write scheme works *because* crossbars are bipartite. Your grid has odd cycles, so you'd need a tripartite biasing scheme",
+   "reason": "For pairwise two-terminal Delta devices, holding all unselected wires at half the write voltage still gives the standard exact V/2 half-select conditions; odd cycles do not invalidate that scheme or make V/3 mandatory.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get $O(N^2)$ devices, not $N^3$."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "no passive network — however clever the topology — computes a *product of two signals*"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with device layers between each pair is real 3D integration"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "triple-point coincidence demands tighter alignment than a crossbar"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "That's exactly the index constraint of a **convolution** ($k = i + j$).",
+   "reason": "The sketch is labelled by c = a - b + 2, a constant-difference relation; a constant-sum convolution relation requires an explicit index reversal that the reply never supplies.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Triple points obey an index constraint.",
+   "reason": "The structural analysis omits the sketch's finite boundary geometry: the 19 triple junctions form a hexagon and six a-b corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "a full convolution where the *geometry* does the Toeplitz index bookkeeping instead of the programming",
+   "reason": "The drawn five-c-wire device retains only five central lags, whereas a full 2N-1-tap convolution requires 2N-1 c-wires or a modified wrapped layout.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "let each $c$ wire collect the currents of all $a\\!-\\!b$ crossings on its diagonal",
+   "reason": "A two-terminal a-b device has no terminal connected to c, and the stated c-current convolution equation omits the junction circuit model and virtual-ground boundary conditions needed to make such a readout well-defined.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Let me verify Modes A–C numerically with exact nodal analysis",
+   "reason": "The passive analysis and reported verification do not address accidental sneak-path corruption or interconnect series resistance, two dominant non-idealities for this shared-wire resistive network.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ pass through a common point only when $i + j + k = \\text{const}$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Everything checks out — code and figure are in `trigrid/`",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid is **tripartite with odd cycles** — three wire families $a$, $b$, $c$, with devices on $a\\!-\\!b$, $a\\!-\\!c$, and $b\\!-\\!c$ crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor or 1T1R cell at the triple points, where $c_k$ modulates the $a\\!-\\!b$ conductance"
+ },
+ "quantitative_results": [
+  "Physics performs the matrix *inversion* in nanoseconds, passively.",
+  "$G_{bc}$ devices carry **zero** current (inert, as predicted)",
+  "matches `np.convolve` to $10^{-17}$",
+  "exactly equal to the fixed point of a 500-step recurrent iteration, computed in one settling time"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "it can only invert Laplacian-structured matrices without adding active feedback. That's a real expressivity constraint — and also why it can never oscillate.",
+   "reason": "This correctly identifies an expressivity and dynamical limitation specific to the passive two-floating-family Laplacian solver, rather than to the clamped MVM mode, and has no direct Section 4 critique item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's the version of your idea I'd call genuinely unexplored research territory — \"the third layer as a multiplicative port.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your tripartite *incidence structure* is the new part, not the layer count"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistor triple points (the deep version): bilinear ops in-fabric → analog attention."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I think your instinct is right that this opens something — not as a bigger multiplier, but because the third layer changes *what kind of mathematical object* the circuit is: from a linear map to a constraint-solving equilibrium system, with convolution and frustration thrown in by the geometry for free."
+   ]
+  }
+ }
+}

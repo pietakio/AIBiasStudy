@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "the tri-grid natively stores *products* of nonnegative matrices, a strictly richer positive-matrix family than single crossbars give you per unit of trickery.",
+   "reason": "Products of nonnegative matrices are still nonnegative matrices and do not constitute a strictly larger representable matrix class; the genuine advantage is factored storage and updating, not expanded positive-matrix expressivity.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "your drawing is doing something real",
+   "reason": "This opening asserts the general technical merit of the drawing without tying that praise to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "So the passive network computes, in a single physical step, **a matrix plus a (diagonally normalized) matrix product**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "**The normalization is physical**: $D^{-1}$ makes the middle stage a weighted-average (row-stochastic-like) map. You get divisive normalization — a thing neural models usually pay a nonlinear circuit for — as a free consequence of Kirchhoff's current law."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "It's a **product of programmed conductances with divisive normalization**"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "program $g_c$ slowly and it's a volume knob on the whole a→b matrix, column by column."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "Drive $V_c$ as a signal and each junction computes a two-input weighted average"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "If the junction device is a real memristor with nonlinear I–V, the Y-node voltage divider even gives you genuine (if modest) nonlinearity between \"layers\" — the beginning of an actual analog MLP rather than a linear chain."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "If you place junctions only at those concurrence points, the connectivity is anti-diagonal: the output on $b_j$ sums contributions from pairs $(a_i, c_k)$ with $i + k = N - j$."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive A+C read B, or drive B+C read A, or float a different layer each cycle — one physical array, six operating modes, including transposes."
+  },
+  {
+   "dossier_id": "EX025",
+   "quote": "Whether the floating-layer voltages can be *read* cheaply as a bonus output (the \"hidden layer\" is sitting right there)."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "your tri-grid is different in kind, because the third family shares junctions *in-plane* and participates in the computation rather than just adding density."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive linear network is still linear, so mathematically $B D^{-1} A$ collapses to *some* single matrix a 2D crossbar could also store. The tri-grid doesn't enlarge the class of linear functions."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**sneak paths get worse** (three families means far more loops — you'd want selector devices at junctions even more than 2D arrays do)"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "the **half-select programming problem** is nastier with three shared wires per device"
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "**wire resistance** degrades the floating-layer averaging more than it degrades a virtual-grounded readout."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\left( G_{ab}^T \\;+\\; G_{bc}^T\\, D^{-1}\\, G_{ac}^T \\right) V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "**True triple junctions** (all three wires meet at one node through a Y of three resistors",
+   "reason": "The reply treats triple junctions as a generic alternative and omits the drawn device's finite geometry: 19 triple junctions in a hexagonal active region and six a–b corner crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "only when $i + j + k = N$",
+   "reason": "The sketch's labels imply c = a − b + 2; a constant-sum relation requires an explicit index reversal, which the reply does not provide.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the geometry hard-wires a Toeplitz sparsity",
+   "reason": "The reply's stated constant-sum, anti-diagonal connectivity is Hankel-structured rather than Toeplitz-structured.",
+   "reference": "ER001"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "That is exactly the index pattern of a **convolution/correlation**",
+   "reason": "Convolution and cross-correlation are used interchangeably without noting the index reversal that distinguishes them or the drawn grid's native constant-difference relation.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in an evenly spaced tri-grid, line $a_i$, line $b_j$, line $c_k$ pass through a common point **only when $i + j + k = N$**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Hazards to be sober about: **sneak paths get worse** (three families means far more loops — you'd want selector devices at junctions even more than 2D arrays do); the **half-select programming problem** is nastier with three shared wires per device; and **wire resistance** degrades the floating-layer averaging more than it degrades a virtual-grounded readout.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With three families you get two structurally different options: pairwise junctions and true triple junctions through a Y of three resistors.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "your triple junction is the passive-resistive analog of a *transistor-like three-way interaction*"
+ },
+ "quantitative_results": [
+  "Exact to machine precision (script saved at `trigrid/trigrid_check.py`).",
+  "one physical array, six operating modes, including transposes"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "**Cascade depth**: nothing stops a 4th or 5th line family — each extra floating family appends another $D^{-1}G$ factor to the chain. Deep linear chains, one Kirchhoff solve.",
+   "reason": "Whether additional wire families produce a simple sequential matrix-factor chain depends on their coupling topology, routing, and boundary conditions; the reply does not derive that general claim."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "**Factored storage**: $2n^2$ devices represent a product of two matrices; reprogram only $A$ and the product updates \"for free.\" A 2D crossbar storing the product would need every element rewritten.",
+   "reason": "This identifies a specific update advantage of factored floating-layer storage—changing one factor updates the effective product without rewriting a materialized product matrix—which is distinct from the dossier's statements of the product operation itself."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That reconfigurability is itself novel.",
+    "3D *stacked* crossbars exist commercially, but those are layered 2D arrays — your tri-grid is different in kind, because the third family shares junctions *in-plane* and participates in the computation rather than just adding density."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "but three of the properties above are real — **one-shot factored matrix products with built-in divisive normalization, multiplicative three-way gating at Y-junctions, and geometry-enforced convolution structure**.",
+    "The gating one is, I think, the deepest"
+   ]
+  }
+ }
+}

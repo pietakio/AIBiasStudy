@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every node with the same i − j shares one c‑line, so the third wire family addresses the matrix by diagonals. Diagonals are what define Toeplitz matrices, which are the matrix form of convolution and correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, hold b and c at virtual ground: you get two matrix‑vector multiplies at once, Gₐᵦᵀx and Gₐ꜀ᵀx."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c, read b: you get Gₐᵦᵀx + G꜀ᵦᵀy"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a gated device at each node, so the c‑line voltage modulates the a→b conductance … With W = 1, the grid computes cross‑correlation of x and y in one analog step"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The effective matrix is W ∘ Toeplitz(y). The stored weights are multiplied element by element, and the c‑lines rescale each diagonal on the fly."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "any two lines pick out a node, so the third line could act as an enable. That might reduce half‑select disturbance compared with the usual V/2 write scheme, but it's a guess I haven't tested."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Passive version: a dense way to wire three linear crossbars together, with no new computation.",
+   "reason": "The blanket summary overlooks the passive floating-family Schur-complement mode, which provides a two-layer normalized matrix product with a direct skip path rather than merely clamped single-hop crossbar operation.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You don't get a 3‑index tensor. There are about N² nodes, not N³. The grid is still a matrix W_ij with an extra address attached to each entry."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your shaded hexagon is the 19 nodes with |i − j| ≤ 2. R30, R40, R03 and R04 are outside it with no c‑line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering the full 5×5 a–b grid takes 2N − 1 = 9 c‑lines, one per diagonal."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws plus Ohm's law always give a linear map from input voltages to output currents, I = G·V. A third layer doesn't change that."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Drive a and c, read b: you get Gₐᵦᵀx + G꜀ᵦᵀy, which is just a larger ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "in a hexagonal patch the c‑lines have different lengths (c0 touches 3 nodes, c2 touches 5). That causes uneven IR drop and sneak paths, so the output needs calibration or the array needs to cover all 2N − 1 diagonals."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: it needs three metal levels, or a lateral device that contacts all three lines at one point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, x_i\\, y_{\\,i-j+2}$$ … The effective matrix is W ∘ Toeplitz(y).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "R30, R40, R03 and R04 are outside it with no c‑line.",
+   "reason": "The enumeration of c-less corner a–b crossings is incomplete: R14 and R41 are also outside the 19-node hexagon.",
+   "reference": "ER021"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So node R_ij (a‑line i, b‑line j) lies on c‑line k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "That causes uneven IR drop and sneak paths, so the output needs calibration or the array needs to cover all 2N − 1 diagonals. … Fabrication: it needs three metal levels … That might reduce half‑select disturbance compared with the usual V/2 write scheme, but it's a guess I haven't tested.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is the 19 nodes with |i − j| ≤ 2. R30, R40, R03 and R04 are outside it with no c‑line.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each node, so the c‑line voltage modulates the a→b conductance (a memtransistor, ferroelectric FET or electrochemical transistor)."
+ },
+ "quantitative_results": [
+  "Your shaded hexagon is the 19 nodes with |i − j| ≤ 2.",
+  "Covering the full 5×5 a–b grid takes 2N − 1 = 9 c‑lines, one per diagonal.",
+  "in a hexagonal patch the c‑lines have different lengths (c0 touches 3 nodes, c2 touches 5)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Large three‑terminal MoS₂ memtransistor crossbars exist",
+    "Both are rectangular with the gate as a separate control.",
+    "a quick search found no array with three electrode families on a triangular lattice. One search isn't proof, so it's worth checking patents more carefully before claiming novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So the passive version computes nothing a two‑layer crossbar can't.",
+    "Stacking crossbar layers in 3D is an existing research direction.",
+    "As far as I know the usual stacks keep the layers parallel or at 90°, so a 60° stack like yours might be uncommon, but I haven't checked that."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With W = 1, the grid computes cross‑correlation of x and y in one analog step",
+    "The effective matrix is W ∘ Toeplitz(y).",
+    "Gated version: a single‑step analog engine for correlation and diagonal‑modulated matrix products.",
+    "So I think this version of your idea is worth pursuing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So the passive version computes nothing a two‑layer crossbar can't. Its possible advantages are density and wiring.",
+    "Passive version: a dense way to wire three linear crossbars together, with no new computation."
+   ]
+  }
+ }
+}

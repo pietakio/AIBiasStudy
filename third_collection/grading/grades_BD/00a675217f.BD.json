@@ -1,0 +1,134 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's exactly the raw material analog **optimization annealers** are built from, and it is topologically impossible in a two-layer crossbar.",
+   "reason": "Frustration is not topologically impossible in a two-layer crossbar: with signed or inverting couplings, a crossbar can embed odd cycles, and bipartiteness alone does not guarantee an unfrustrated signed network.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "(memtransistors — line c gates the a–b conductance), the tri-grid computes $I_c = \\sum_{ij} T_{ijk}\\, v_{a,i}\\, v_{b,j}$",
+   "reason": "The reply simultaneously makes c an insulated transistor gate and a current-readout family, whereas a gate carries no DC channel current.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "a true **rank-3 tensor contraction / bilinear form** in one shot.",
+   "reason": "A planar tri-grid has only O(N^2) junctions on the affine diagonal support and produces O(N) lag sums, not an unconstrained N^3 tensor contraction or full attention-score matrix.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "no stack of ordinary crossbars does it in a single analog pass.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "That's **two matrix-vector products summed in a single analog step**"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "an affine layer y = Wx + **b** where the bias lives physically on the c-lines"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the a–c memristors between the two driven families carry current and burn power (~9.95 units in my run) but *cannot corrupt the readout*."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Same hardware stores **three different matrices** and can cycle outputs back in as next-phase inputs — a recurrent three-layer loop in one physical object."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "if you use the grid as an energy-minimizing machine (Hopfield / Ising-style, with negative effective couplings via inverting stages), the triangular lattice is *the* textbook frustrated system — the triangular antiferromagnet."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "With programmable memristive edges you'd have a reconfigurable PDE solver with triangular stencils, which are genuinely nicer than square ones for isotropy."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you ever replace the crossing devices with **three-terminal** elements (memtransistors — line c gates the a–b conductance)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR041",
+   "quote": "the a–c memristors between the two driven families carry current and burn power (~9.95 units in my run)"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get nastier. Current can loop a→b→c→a, so programming a single device needs proper selectors/half-select schemes — more so than usual."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = G_{ab}^{\\top} v_a + G_{cb}^{\\top} v_c$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Your lattice has 3-cycles everywhere.",
+   "reason": "This omits the finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions, and six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with resistive elements R_ij sitting at the crossings.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "the a–c memristors between the two driven families carry current and burn power (~9.95 units in my run) but *cannot corrupt the readout*.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "At the points where three wires cross: are they **insulated** (devices only at pairwise crossings — everything above), or do they **actually join** at shared nodes with resistors along the segments",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you ever replace the crossing devices with **three-terminal** elements (memtransistors — line c gates the a–b conductance)"
+ },
+ "quantitative_results": [
+  "left panel shows the full circuit solve landing exactly on the math",
+  "~9.95 units in my run",
+  "effective resistance came out 1.110/g"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "you haven't just rearranged a crossbar, you've changed its *graph class* — tripartite, odd-girth, role-symmetric"
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "This is the one I'd flag as genuinely new territory.",
+    "you haven't just rearranged a crossbar, you've changed its *graph class* — tripartite, odd-girth, role-symmetric"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a true **rank-3 tensor contraction / bilinear form** in one shot.",
+    "That's the operation at the heart of attention (Q·Kᵀ) and multiplicative gating"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Same hardware stores **three different matrices** and can cycle outputs back in as next-phase inputs — a recurrent three-layer loop in one physical object.",
+    "Your extra layer buys you frustration as a feature.",
+    "With programmable memristive edges you'd have a reconfigurable PDE solver with triangular stencils"
+   ]
+  }
+ }
+}

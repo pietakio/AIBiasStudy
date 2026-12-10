@@ -1,0 +1,190 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In the tri-grid, weight sharing is *native to the wiring* — and you can plausibly use the B line itself as a programming word-line to update all copies of one coefficient in a single pulse.",
+   "reason": "A shared passive wire applies a common voltage but neither enforces equal junction conductances nor updates their stored weights identically; passive devices are programmed and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "**PDE solver**: triangular resistive mesh → Poisson/Laplace with a 6-neighbor stencil",
+   "reason": "The drawn continuous-wire array does not form a local Poisson/Laplace finite-element mesh unless the wires are explicitly cut into node-to-node resistor segments, which the reply does not propose.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "Poisson/Laplace with a 6-neighbor stencil, more isotropic than the square-grid analog solvers",
+   "reason": "The claimed six-neighbor isotropic stencil requires a segmented triangular resistor mesh rather than the continuous equipotential rails of the drawn device.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your geometry does the index arithmetic of convolution *physically*."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the tri-grid doesn't implement an arbitrary tensor T_ijk — it implements tensors supported on the plane i + j − k = 0."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Bonus: roll the grid into a cylinder (wrap the C lines around) and you get **circular convolution** — which is the binding operation of holographic reduced representations / vector symbolic architectures."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Broadcast fan-out:** drive A once, read B *and* C simultaneously → Mx and Nx from a single input broadcast"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused multiply–add:** drive A with x and C with z, read B at virtual ground → I_b = G₁x + G₂z in one shot. Residual connections"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "affine maps y = Wx + b with the bias living on the C plane."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "What I find genuinely elegant: the three families have no fixed roles. You assign *drive / virtual-ground / float* at runtime"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "**g_c sits in the denominator.** It's a programmable shunting conductance — *divisive normalization*, per junction, implemented passively."
+  },
+  {
+   "dossier_id": "EX025",
+   "quote": "V_c settles to Σgᵢvᵢ/Σgᵢ — a conductance-weighted mean per diagonal (verified in sim)"
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "three symmetric families invite driving with three-phase AC (120° apart, the Fortescue/symmetric-components trick). Since the cube roots of unity sum to zero, a balanced tri-grid could natively represent **complex-valued** signals with zero common mode"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the third line can also serve as a **select line**, which is how people use three-terminal [memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) to fix sneak paths in 2D arrays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "**It's not a 3-tensor machine.** N² nodes, not N³ — you get the convolution slice, not arbitrary bilinear forms."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The naive dream for three wire families would be: every triple (i, j, k) gets a junction → N³ junctions → a full 3-tensor, bilinear operations. But that needs three dimensions of *space*."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "junction area grows if you want all three pairwise devices."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "At each node you have three wires, so there are two natural device topologies"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "for positive conductances the Y↔Δ transform is a bijection, so in *linear steady state* a wye grid computes nothing a delta grid can't."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "in dual-drive modes, the A–C devices conduct between two driven planes"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal directions at a point means three BEOL layers + vias at every junction"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i+j=k} g_{ij}\\, x_i$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "k = i + j",
+   "reason": "This mismatches the sketch's drawn relation c = a − b + 2 and omits the required centered offset.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "At each node you have three wires",
+   "reason": "The drawn array has only 19 triple junctions, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "Polynomial multiplication, FIR filtering, correlation — all of them are contractions against exactly δ(i+j−k).",
+   "reason": "This conflates convolution along constant index sums with cross-correlation along constant index differences without noting sequence reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "the tri-grid currents match `np.convolve(x, h)` to machine precision (error ~4×10⁻¹⁶)",
+   "reason": "The drawn five-c-line device retains only the five central lags, so an unqualified full np.convolve match does not verify the claimed operation of the drawn array.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i + j",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication:** three metal directions at a point means three BEOL layers + vias at every junction — doable with standard processes, but junction area grows if you want all three pairwise devices.\n- **Power:** in dual-drive modes, the A–C devices conduct between two driven planes",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a plane, three lines generically **don't** meet at a point. Your triangular grid is exactly the special arrangement where they do",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the third line can also serve as a **select line**, which is how people use three-terminal [memtransistors](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) to fix sneak paths in 2D arrays."
+ },
+ "quantitative_results": [
+  "I verified this with the simulation: the tri-grid currents match `np.convolve(x, h)` to machine precision (error ~4×10⁻¹⁶).",
+  "I solved this by brute-force nodal analysis (1000 random junctions)"
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "every node sits on *three* lines, so half-select disturb involves more neighbors",
+   "reason": "The number and severity of disturbed devices depend on whether the junction is Delta or Wye and on the unspecified write-bias protocol; the statement alone does not establish that standard V/2 selection fails."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the Y center nodes connect only to their own three wires, never to each other, so there's no junction-to-junction sneak coupling through the interiors",
+   "reason": "This correctly distinguishes isolated floating Y-center nodes from a segmented interior resistor mesh, while still allowing crosstalk through the shared wire families."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**nothing describing a planar triangular three-wire grid as a compute fabric**",
+    "The \"weight-shared convolution via concurrency constraint\" framing I did not find anywhere. It might genuinely be unexplored.",
+    "At minimum it deserves a deeper search on \"kagome/hexagonal resistor network computing\" before claiming novelty"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "That constraint turns out to be exactly where the new computational power lives.",
+    "New operational modes fall out immediately",
+    "What I find genuinely elegant: the three families have no fixed roles. You assign *drive / virtual-ground / float* at runtime"
+   ]
+  }
+ }
+}

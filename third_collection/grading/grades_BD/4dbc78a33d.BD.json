@@ -1,0 +1,158 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar needs one operand stored as conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the lattice geometry itself supplies the convolution structure"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀ V_a + G_bcᵀ V_b (two matrix-vector products summed on one set of lines)"
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "I_c = (G_ac − G_bc)ᵀ x, giving signed weights from one array"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the a→c transfer becomes G_ac + G_ab D_b⁻¹ G_bc, a normalised matrix product in one settling step"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a normalised matrix product in one settling step"
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "V_b is a row-normalised weighted average of V_a and V_c"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Op-amps nulling I_c by driving b | V_b = −(G_bcᵀ)⁻¹ G_acᵀ V_a, a one-step B⁻¹A x"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the current into c_k is proportional to w_ij · x_i · y_j, for example from a gated memtransistor or from second-order mixing in a nonlinear device."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the b index order gives the middle coefficients of a polynomial product, i.e. a convolution."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the b index order gives the middle coefficients of a polynomial product, i.e. a convolution."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the array cannot hold a general N×N×N tensor. It holds roughly 3N²/4 triple points"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each is banded within the hexagon, and full if the lines are extended into the six tips."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "None of this leaves the class of linear maps."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "it depends entirely on a well-behaved bilinear device, which is the hard part."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the network has 3-cycles at every node, so each device is shunted by a two-device path through the third line. A bipartite crossbar's shortest loop is four devices."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "the three device voltages at a node sum to zero, so they cannot be set independently. The best selective write is V on one device and V/2 on the other two."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a and c are separated by b in a stack, so a direct a–c device needs a via or lateral offset at every node."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = G_acᵀ V_a + G_bcᵀ V_b; the a→c transfer becomes G_ac + G_ab D_b⁻¹ G_bc; I_k = Σ_i w_ij x_i y_j with j = i − k + 2.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "the a→c transfer becomes G_ac + G_ab D_b⁻¹ G_bc",
+   "reason": "Using the reply's own convention I_c = G_acᵀV_a + G_bcᵀV_b, the floating-b transfer should be written G_acᵀ + G_bcᵀD_b⁻¹G_abᵀ; the stated expression inconsistently drops the transposes.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in your labelling, node R_ij (a_i crossing b_j) lies on c_k with k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically for your N = 5 layout. ... For the last row I verified only the algebraic solution, not loop stability, which will place conditions on G_bc.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "the hexagon has 19 triple points. The six a–b crossings with no c line are exactly the ones you drew outside it (R30, R40, R41, R03, R04, R14).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example from a gated memtransistor"
+ },
+ "quantitative_results": [
+  "the hexagon has 19 triple points.",
+  "The six a–b crossings with no c line are exactly the ones you drew outside it (R30, R40, R41, R03, R04, R14).",
+  "each device is shunted by a two-device path through the third line. A bipartite crossbar's shortest loop is four devices.",
+  "The best selective write is V on one device and V/2 on the other two."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The gain is density",
+   "reason": "It is unclear whether this means functional density or raw device density; the drawn hexagonal layout has no asymptotic raw devices-per-pin advantage over an optimal crossbar on the same wire count, so the unqualified claim is not verifiable as stated."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the direction I would call new in kind, but it depends entirely on a well-behaved bilinear device, which is the hard part.",
+    "I found nothing describing the correlation use, but a proper literature search is needed."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is still a linear network, with some useful new operating modes",
+    "None of this leaves the class of linear maps."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the lattice geometry itself supplies the convolution structure, with both operands as live signals.",
+    "This is the direction I would call new in kind, but it depends entirely on a well-behaved bilinear device, which is the hard part."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is still a linear network, with some useful new operating modes",
+    "The gain is density, built-in signed weights, and composing or inverting two matrices in one array."
+   ]
+  }
+ }
+}

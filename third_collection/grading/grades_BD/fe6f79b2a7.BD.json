@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Filters cost O(N) devices instead of O(N²), and updating a filter touches one line, not a whole matrix.",
+   "reason": "In a passive two-terminal array, convolution still requires independently programmed junction devices; a shared wire neither reduces the cell count to O(N) nor broadcasts a conductance update along a diagonal.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That sum over i+j = k is precisely the **Cauchy product** — convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the tensor your grid natively embodies, T_ijk = δ_{i+j,k}, is literally the polynomial-multiplication tensor"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "I built your grid as an actual resistor network (5 a-lines, 5 b-lines, 9 c-diagonals, finite wire resistance between taps, parasitic a↔b devices at every node)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "by superposition the c-output is a *sum of two structured products*: I_c = (x ∗ h) + (y ∗ w) in one shot, no adder stage."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That's hardware-native **three-factor plasticity** — pre-synaptic, post-synaptic, *and* a modulatory/reward signal"
+  },
+  {
+   "dossier_id": "EX041",
+   "quote": "With elements bridging each pair at a node (a delta of resistors, or one memristor per chosen pair), you get three coupled linear maps at once — a↔b, b↔c, c↔a"
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "My simulation used the delta and virtual grounds tamed it"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "Segment the lines (switches at nodes) and the same hardware becomes an analog PDE solver for ∇·(σ∇φ) = 0"
+  },
+  {
+   "dossier_id": "EX061",
+   "quote": "so your grid can impersonate *any* 2D anisotropic medium. A square grid fundamentally can't do this (it's missing the shear component)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a resistive network is **linear in voltages**, so it cannot form the trilinear product x_i·y_j·z_k instantaneously"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "at each node, does *one* memristor bridge a chosen pair (with the third wire as gate/select — the clean, 1T1R-like option), or do you put a full **delta of three** memristors at every node"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "your grid's shortest resistive loop is a **3-cycle** (a→b→c→a). That makes sneak paths nastier"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "virtual-ground discipline on the non-active family becomes mandatory, not optional."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "With lossy wires (segment conductance only ~100× device conductance) the raw error grows to ~18%"
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_k = Σ_{i+j=k} G_ij · x_i**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The crossing of a-line *i* and b-line *j* lies on c-line *k = i + j* (a fixed diagonal).",
+   "reason": "The sketch's labeling gives c = a - b + 2; k = i + j without the required index reversal and offset describes a different incidence pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "I built your grid as an actual resistor network (5 a-lines, 5 b-lines, 9 c-diagonals",
+   "reason": "The drawn device has five c-lines and 19 triple junctions, whereas nine c-diagonals define a modified full-convolution array.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "Your drawing's 5 c-lines spanning a 5×5 grid even give you the \"valid\" region of the convolution",
+   "reason": "Five c-lines in the drawn centered device retain the five central lags of a same-mode truncation, not the valid convolution region.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "**I_c = (x ∗ h) + (w ∗ y)** — *two* full convolutions, summed, in a single analog step",
+   "reason": "The reported full-convolution equations and simulation concern the nine-c-line modified array rather than the drawn five-c-line device.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The crossing of a-line *i* and b-line *j* lies on c-line *k = i + j*",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "With lossy wires (segment conductance only ~100× device conductance) the raw error grows to ~18% — but it's almost pure systematic attenuation: a *single* calibration scalar knocks it to 4.4%",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You've got three families of wires: the **a-lines** (V_a0…V_a4, coming down from the top), the **b-lines** (horizontal, yellow), and the **c-lines** (V_c0…V_c4, green, running up the diagonals), with a resistive element R_ij at the crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "with the third wire as gate/select — the clean, 1T1R-like option"
+ },
+ "quantitative_results": [
+  "matching `np.convolve` to 2×10⁻⁵ with good wires",
+  "the raw error grows to ~18%",
+  "a *single* calibration scalar knocks it to 4.4%",
+  "0.73% raw at 3000×",
+  "σ-eigenvalues 1.5/1.5",
+  "eigenvalues 5.25/0.75"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "program the grid with **z**, then drive **x** and read against **y**, and you compute the bilinear form y^T G(z) x — a true 3-tensor contraction split across write/compute phases",
+   "reason": "Programming one operand into the conductances and contracting the other two is a valid write/compute-split operating mode, but it is not explicitly catalogued as a BE or EX item."
+  },
+  {
+   "kind": "benefit",
+   "quote": "a *single* calibration scalar knocks it to 4.4%",
+   "reason": "One-parameter calibration of predominantly systematic wire-loss attenuation is a design-specific mitigation not explicitly listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your instinct that this \"opens something new\" is right",
+    "That's a genuinely-different capability, not just \"more of the same.\""
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "1. **Geometry-as-algorithm**: the i+j=k constraint makes convolution/Toeplitz structure a property of the *wiring*, not the programming.",
+    "2. **Full anisotropic-PDE solving** — square crossbars can't represent shear; yours can represent any 2D σ.",
+    "3. **Three-terminal plasticity** — a physical port for a third (modulatory) factor in learning rules."
+   ]
+  }
+ }
+}

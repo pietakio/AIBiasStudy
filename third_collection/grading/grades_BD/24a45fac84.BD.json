@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies a voltage by a stored conductance, so one operand must be written into the devices, which is slow and wears them out.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Now suppose each three-line point holds a gated device, such as a memtransistor, a FeFET, or a transistor in series with a memristor (1T1R):",
+   "reason": "The reply subsequently treats all of these as approximate w·x·y multipliers, but an ordinary series-transistor 1T1R cell does not multiply a stored memristor weight by an analog gate voltage; a clean product requires suitable programmable transconductance and offset handling.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The useful property is that the c lines run along **diagonals** of the (a, b) index grid."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "With voltages **x** on the a lines, **y** on the b lines, and the c lines held at virtual ground, the c-line currents are **I_c = G_acᵀx + G_bcᵀy** (checked numerically)."
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "It packs more devices into the same area"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the five c-line currents are exactly the central five lags of the cross-correlation of x and y (matched against `numpy.correlate`)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Examples are transformer attention scores, matched filtering, polynomial multiplication and 1-D convolution on streaming data."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With N lines per family you get only the central N lags, not the full 2N − 1."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A square 1T1R array whose source lines are routed diagonally has the same connections and the same correlation behaviour, and it is much easier to fabricate."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "The middle line c₂ gives the ordinary dot product x·y."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "I modelled each three-line point as a triangle of three memristors (one each between a–b, b–c and c–a), and separately as a star of three memristors joined at a floating centre node."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With two-terminal memristors, nothing new is computed",
+   "reason": "This blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path rather than merely the clamped modes analyzed here.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The output is still a linear map of the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "In this form the tri-grid is three ordinary crossbars (a–b, b–c, c–a) sharing their wires."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star version can always be converted into an equivalent triangle, so it adds no new functions."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "It only makes programming harder, because changing one memristor changes all three effective conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more sneak paths"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wiring layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "lines at 60°, which standard layout rules don't support well."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With N lines per family you get only the central N lags, not the full 2N − 1."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "c₀ and c₄ each reach 3 devices and c₂ reaches 5, so the outer lags are sums of fewer terms."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A square 1T1R array whose source lines are routed diagonally has the same connections and the same correlation behaviour"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The device current also contains a −x²/2 term."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The threshold-voltage offset can be removed with a reference column or by subtracting Σx."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Taking half the difference between a run with +x and a run with −x removes it exactly (checked numerically).",
+   "reason": "This is a concrete two-pass differential technique for cancelling the ideal triode junction's quadratic drain-voltage term; it is narrower than the four-pass protocol in EX033."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose each three-line point holds a gated device, such as a memtransistor, a FeFET, or a transistor in series with a memristor (1T1R):"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are **19** such three-line points, and they form your shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a line a_i, a line b_j and a line c_k all meet at one point only when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_c[k] = Σᵢ w_{i,k} · xᵢ · y_{i+2−k}**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "It packs more devices into the same area, but at a cost: more sneak paths, three wiring layers, and lines at 60°, which standard layout rules don't support well."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "Examples are transformer attention scores, matched filtering, polynomial multiplication and 1-D convolution on streaming data.",
+   "reason": "The stated constant-difference geometry natively produces cross-correlation; discrete convolution and polynomial multiplication require reversing one input's index order, which the reply does not mention."
+  },
+  {
+   "reference": "ER049",
+   "component": "rigor",
+   "quote": "The star version can always be converted into an equivalent triangle, so it adds no new functions.",
+   "reason": "The unqualified word 'always' overextends Y–Δ equivalence, which holds for static linear reciprocal resistors but not generally for nonlinear or state-dependent memristive junctions."
+  }
+ ],
+ "quantitative_results": [
+  "There are **19** such three-line points, and they form your shaded hexagon.",
+  "Lines a and b actually cross 25 times.",
+  "The other 6 crossings (03, 04, 14, 30, 40, 41) have no c line through them.",
+  "the five c-line currents are exactly the central five lags of the cross-correlation of x and y (matched against `numpy.correlate`).",
+  "Taking half the difference between a run with +x and a run with −x removes it exactly (checked numerically).",
+  "c₀ and c₄ each reach 3 devices and c₂ reaches 5"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With two-terminal memristors, nothing new is computed",
+    "That is close to existing stacked 3D crossbars."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device whose output current is the product of two line voltages, it does, and the triangular layout gives that product a useful structure",
+    "In two quick searches I found no paper on **diagonal (or triangular) output lines that make three-terminal arrays compute correlations directly.**",
+    "That is not a full prior-art search"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With two-terminal memristors, nothing new is computed",
+    "It packs more devices into the same area, but at a cost: more sneak paths, three wiring layers, and lines at 60°, which standard layout rules don't support well."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The new part is that **both operands are voltages that can change every cycle.**",
+    "Examples are transformer attention scores, matched filtering, polynomial multiplication and 1-D convolution on streaming data.",
+    "The analog error terms are manageable on paper:"
+   ]
+  }
+ }
+}

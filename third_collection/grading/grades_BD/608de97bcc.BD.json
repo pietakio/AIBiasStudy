@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "as long as the junctions are ordinary 2-terminal resistors/memristors, the whole network obeys superposition — the map from all applied voltages to all currents is *linear*, period."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector gets multiplied by **two different matrices simultaneously**, sharing the same input wires: $I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$ in the same shot."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_b = G_{ab}^T V_a + G_{bc} V_c$ — a sum of two MVMs fused in the wires, no adder needed."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "Set $V_c$ to constants and you get **true affine maps $y = Ax + b$ in hardware**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix–matrix product (with a built-in row normalization $D^{-1}$) plus a skip connection — a two-layer linear network with a residual path, evaluated in one physical relaxation**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each floating c-line settles to a conductance-weighted average of its neighbors"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And by the rotation, *any* of the three families can be the hidden one — same hardware, three different factorizations."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "\"floating a layer\" reconfigures it from MVM to MVM-product on the fly"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the device at those points were **3-terminal** (a memtransistor / gated memristor, where line c modulates the conductance between a and b)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "gating/attention-like multiplicative interactions"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "it's exactly the hardware you'd want for higher-order Hopfield networks and three-body Ising machines (which have provably higher storage capacity than pairwise ones)"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "**If instead the drawn segments themselves are the resistors** (lines not equipotential — a true triangular mesh with ports on the boundary, which is the other reading of your sketch), you get a one-shot **analog Poisson/Laplace solver** on a triangular lattice"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "your drawing has triple points where all three lines meet"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$I_b = \\sum_{ik} G_{ijk}(V_{c_k})\\, V_{a_i}$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The simulation confirms it to machine precision, including the \"pure product\" version when the direct a–b junctions are turned off."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three modes verified exactly against the full circuit solve"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "your drawing has triple points where all three lines meet",
+   "reason": "The reply omits the sketch's finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions in a hexagonal active region, while six corners lack a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "a single planar tripartite tile where the three families are role-symmetric",
+   "reason": "The drawn device is not fully role-symmetric electrically because its a–b bank is full while the a–c and b–c banks have banded support."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "All three modes verified exactly against the full circuit solve",
+   "reason": "The passive analysis reports ideal exact solves without addressing unintended sneak-path corruption or interconnect series resistance, the two dominant shared-wire non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "All three modes verified exactly against the full circuit solve",
+  "The simulation confirms it to machine precision, including the \"pure product\" version when the direct a–b junctions are turned off."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A 2-layer crossbar needs two tiles and duplicated drivers for this.",
+   "reason": "A conventional crossbar with two column banks can compute two simultaneous matrix-vector projections from one shared input broadcast, so two tiles and duplicated drivers are not fundamentally required."
+  },
+  {
+   "reference": "ER071-overstatement",
+   "quote": "you get genuine **bilinear forms → 3-tensor contraction in one shot**",
+   "reason": "The generic three-index formula and subsequent claim of tensor algebra generally overstate the planar device, which stores only an O(N^2) diagonal tensor slice and produces contracted sums rather than an unconstrained N^3 rank-3 contraction."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What I haven't seen is your specific move — a single planar tripartite tile where the three families are role-symmetric and \"floating a layer\" reconfigures it from MVM to MVM-product on the fly.",
+    "The reconfigurability-by-boundary-condition is the fresh tile here"
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "nonlinear triple-point tri-grid = new *math*",
+    "the 3-terminal-junction tensor version is genuinely open research territory"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One input vector gets multiplied by **two different matrices simultaneously**",
+    "a sum of two MVMs fused in the wires, no adder needed",
+    "a two-layer linear network with a residual path, evaluated in one physical relaxation"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "you get genuine **bilinear forms → 3-tensor contraction in one shot**",
+    "it's exactly the hardware you'd want for higher-order Hopfield networks and three-body Ising machines",
+    "gating/attention-like multiplicative interactions"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor / gated memristor, where line c modulates the conductance between a and b"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

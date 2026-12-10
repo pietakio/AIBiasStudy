@@ -1,0 +1,170 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**Superposition.** A linear network computes only linear maps. No grid geometry — triangular, hexagonal, or otherwise — escapes this; nonlinearity must come from devices or periphery."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Mode A is equivalent to a wider crossbar"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "signed weights still require differential pairs or subtraction at the periphery, exactly as in the bipartite case."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "In Mode B, the D⁻¹ normalization is set by physics (row sums of the stored conductances), so the two factor matrices aren't fully independent — it's a constrained product, calibratable but worth characterizing."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "*programming* a device between aᵢ and bⱼ with a V/2 scheme now has disturb paths through the entire c-layer; c must be actively clamped at mid-rail during writes."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "extend the simulation to include finite wire resistance and device variation to see how the Schur-complement mode degrades"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "In-plane triangular routing needs at least two metal layers plus vias regardless, so the \"planar\" advantage over a stacked 3D crossbar should be quantified, not assumed."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "You get *two simultaneous MVMs of the same input through two different stored matrices*: I_b = G_ba·x and I_c = G_ca·x in one read."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get I_b = G_ba·x + G_bc·z: a fused sum of two MVMs with distinct inputs"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "natural for affine operations (bias on the c-lines)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "During Mode A reads this is handled by clamping all three families"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a **Schur complement / Kron reduction** computed passively, in one shot, with no intermediate ADC/DAC."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "where the D⁻¹ acts as a built-in conductance normalization"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "one step of a random-walk/diffusion operator through the c-layer"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the triple crossings host a *gated* device — a memtransistor, with the c-line as gate — then the b-current becomes a bilinear form"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "gate terminals in memtransistor arrays reportedly suppress it"
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "the tri-grid natively supports algorithms that require exact weight symmetry — equilibrium propagation, Hopfield/Ising-type energy descent — now with three-way partite structure."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "the tri-grid natively supports algorithms that require exact weight symmetry — equilibrium propagation, Hopfield/Ising-type energy descent — now with three-way partite structure."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER071-overstatement",
+   "quote": "I_b,j = Σᵢₖ T_ijk · x_i · (gate function of z_k).",
+   "reason": "The planar tri-grid contains only O(N²) junctions on its affine diagonal slice, so it cannot store or contract an unrestricted three-index T_ijk with the claimed full combinatorial fan-out."
+  },
+  {
+   "reference": "BE061",
+   "quote": "If the triple points *are* common nodes, the array stops being a crossbar and becomes a triangular resistive mesh",
+   "reason": "Joining the continuous rails at common nodes shorts them together; a local Poisson/Laplace mesh requires explicitly cutting the wires into node-to-node resistor segments, not merely changing via placement."
+  },
+  {
+   "reference": "BE062",
+   "quote": "the triangular-lattice Laplacian stencil is notably more isotropic than the square-grid stencil",
+   "reason": "The triangular-stencil isotropy argument applies to a segmented local resistor mesh, not to the drawn continuous-wire array or the proposed shared-node variant without segmentation."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Each b-line now sums 2N device currents → roughly one extra bit of ADC dynamic range.",
+   "reason": "In the fused two-input mode, doubling the maximum number of contributing device currents increases the required readout full-scale range by approximately one bit; this specific converter consequence is not a dossier item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the triple crossings host a *gated* device — a memtransistor, with the c-line as gate"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your tri-grid is a **tripartite resistive network**: three families of N parallel lines, every pair of families crossing, with a device at each crossing."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": ""
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I verified all three against a full Kirchhoff (graph-Laplacian) solve; all agree to ~1e-16."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "In Mode B, the D⁻¹ normalization is set by physics (row sums of the stored conductances), so the two factor matrices aren't fully independent — it's a constrained product, calibratable but worth characterizing."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Device count is 3N² versus N² for a standard crossbar, and each line now touches 2N devices instead of N.",
+   "reason": "This omits the sketch's finite hexagonal boundary: the drawn 5×5×5 device has 19 triple junctions, six c-less a–b corners, and 63 pairwise devices rather than a full 3N² = 75-device arrangement."
+  }
+ ],
+ "quantitative_results": [
+  "I verified all three against a full Kirchhoff (graph-Laplacian) solve; all agree to ~1e-16.",
+  "Each b-line now sums 2N device currents → roughly one extra bit of ADC dynamic range.",
+  "In-plane triangular routing needs at least two metal layers plus vias regardless"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a genuine structural difference, and it's the mode I'd focus on.",
+    "Mode A/C are useful but incremental."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think your geometry opens real territory.",
+    "Your triangular layout makes the gate lines a *first-class third input family with full combinatorial fan-out*, which I did not find published."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes a *product of two programmable matrices plus a skip term* per pass.",
+    "What the tri-grid buys is **folding that two-layer cascade, with a skip connection, into a single planar array with shared geometry** — a density/latency/wiring argument, not an expressivity argument."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar is order-2 tensor hardware; this is **order-3 tensor contraction hardware**: Hadamard products, gated linear layers, trilinear forms, and attention-type x·W·z scores in a single step."
+   ]
+  }
+ }
+}

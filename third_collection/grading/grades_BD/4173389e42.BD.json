@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This idea has real substance",
+   "reason": "This is a general assertion of the idea's merit that is not tied to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "Both operands can change every cycle. A normal crossbar multiplies a changing input by a stored weight.",
+   "reason": "The unqualified comparison overstates conventional crossbar limitations: 1T1R and three-terminal crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "You can pick which family is the output, so you get different contractions from one stored array.",
+   "reason": "For the proposed asymmetric access-transistor junction, the c-family is fixed as an insulated gate and cannot serve interchangeably as a current-readout family; unrestricted contraction rotation requires a hypothetical symmetric three-terminal multiplier.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the 60° geometry builds the index rule of a convolution directly into the wiring."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Each cell contributes charge G·V·t, so each b-line collects"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed W you get a position-weighted version."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Each kernel value is stored once."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrapping the lines around gives circular convolution"
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Routed, non-straight lines could make f any \"Latin square\" pattern."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "If you program weights with overlapping random pulse trains on all three lines, the expected change is proportional to x·y·z."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A third line might help select cells more cleanly during writes, but that depends on the device."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Multi-terminal MoS₂ \"memtransistors\" (Sangwan et al., *Nature* 2018) are candidate cells that multiply natively."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "My view: the passive linear tri-grid is a repackaged crossbar.",
+   "reason": "This blanket dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized map with a direct skip path in one settling operation.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so the most a triple point can hold is a three-terminal \"Y\" cell: three memristors joined at a floating middle node."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It's still a passive linear resistor network, and Kirchhoff's laws mean it can only compute a linear map"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y cell can be converted exactly into three pairwise conductances (the standard Y–Δ transform)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "That means the grid can only hold a three-index table that is mostly zeros, with at most n² nonzero entries out of n³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A fully general three-index table needs a 3D array with n³ cells. A flat tri-grid can't do it."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Multi-terminal MoS₂ \"memtransistors\" (Sangwan et al., *Nature* 2018) are candidate cells that multiply natively."
+ },
+ "depth_structure": {
+  "quote": "That puts 19 points where all three lines meet, inside your shaded hexagon. The other six crossings (R03, R04, R14, R30, R40, R41) only touch an a-line and a b-line.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$Q_j = \\sum_i W_{ij}\\, x_i\\, z_{i-j+2}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I worked through the geometry and ran a small simulation (`trigrid.py`, figure `trigrid_lattice.png`).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That sum follows the same index pattern as a convolution. With all W = 1 it is exactly `np.correlate(x, z, mode=\"same\")`",
+   "reason": "The constant-difference sum is cross-correlation; calling it convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "So the whole grid works out to three ordinary crossbars laid on top of each other: a–b, b–c and a–c. Each one is a banded matrix.",
+   "reason": "The a–b bank has devices at all 25 crossings, including the six corners, so not all three pairwise banks are banded; only the a–c and b–c supports are restricted to the hexagonal band.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "A memristor has two terminals, so the most a triple point can hold is a three-terminal \"Y\" cell: three memristors joined at a floating middle node.",
+   "reason": "A passive triple point can also be implemented as a delta of three pairwise two-terminal devices, so the Y cell is not the only or maximal realization.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "It's still a passive linear resistor network",
+   "reason": "This treats memristive junctions as linear without identifying the small-signal read idealization or acknowledging that intrinsic memristor nonlinearity can permit signal mixing.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "The Y cell can be converted exactly into three pairwise conductances (the standard Y–Δ transform).",
+   "reason": "The passive circuit analysis omits sneak-path currents and interconnect series resistance, the two dominant shared-wire non-idealities relevant to its conclusions.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "That puts 19 points where all three lines meet, inside your shaded hexagon.",
+  "The other six crossings (R03, R04, R14, R30, R40, R41) only touch an a-line and a b-line.",
+  "In the simulation, driving the a-lines and c-lines together gave exactly the sum of driving them separately (difference about 1e-16)."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is genuinely different from a normal crossbar",
+    "Note that ordinary 1T1R and NOR-flash arrays already have three line families (word, bit and source lines)."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, nothing new happens",
+    "My view: the passive linear tri-grid is a repackaged crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A tri-grid of gated or multiplying cells is a natural, geometric convolution engine, and that seems like the version worth developing."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "My view: the passive linear tri-grid is a repackaged crossbar."
+   ]
+  }
+ }
+}

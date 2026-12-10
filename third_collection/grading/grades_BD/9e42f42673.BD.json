@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar can only multiply a *stored* matrix by a live vector.",
+   "reason": "This overgeneralizes the limitation of passive two-terminal reads: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "vertex R_ij sits on green wire c_k with **k = i − j + 2**. So the c wires run along the *diagonals* of your R matrix"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and hold b and c at virtual ground, and you read Aᵀx and Cᵀx simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let the b layer float instead, and the c wires read (Cᵀ + Bᵀ D⁻¹ Aᵀ) x, where D is the total conductance on each b wire. That is a normalized two-stage product with a skip connection, in one settling step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the b wires output the cross-correlation of two live analog signals (x on a, kernel on c)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Then the effective matrix is W_ij = G_ij · m(i − j), where m is the live signal on the c wires. The triangular lattice makes that mask constant along diagonals, which is exactly the weight-sharing of a convolution."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "you get a stored matrix whose diagonals are reweighted at signal speed by five voltages, with no reprogramming."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Selecting one vertex by all three of its wires gives it 3 units of select signal, while every other vertex sees at most 1. A two-layer crossbar gives 2 versus 1, so the tri-grid has a better margin against disturbing neighbours."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors it is still a linear machine"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "five wires only give you lags −2 to +2"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gates are nonlinear"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical stack the middle wire sits between the other two, so a–b and b–c devices are natural but a direct a–c device is not."
+  }
+ ],
+ "depth_equations": {
+  "quote": "the c wires read (Cᵀ + Bᵀ D⁻¹ Aᵀ) x, where D is the total conductance on each b wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each pair of families forms an ordinary (sheared, banded) crossbar, so you have three crossbars sharing wires.",
+   "reason": "The a–b coupling is not banded: it has devices at all 25 crossings, including the six corners without a c-wire; only the a–c and b–c supports are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "With ordinary two-terminal memristors it is still a linear machine",
+   "reason": "The passive analysis treats memristive junctions as strictly linear without identifying this as a small-signal read idealization or discussing intrinsic memristor I–V nonlinearity.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "I confirmed all of the above numerically in `trigrid.py`, but with ideal wires and an ideal multiplying device.",
+   "reason": "The passive analysis and numerical verification do not address sneak-path corruption or the consequences of interconnect series resistance, two dominant non-idealities of the shared-wire resistive array.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "vertex R_ij sits on green wire c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I confirmed all of the above numerically in `trigrid.py`, but with ideal wires and an ideal multiplying device. Real gates are nonlinear, and five wires only give you lags −2 to +2.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "only 19 of the 25 a–b crossings are triple points (the ones with |i − j| ≤ 2)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire *modulates* the a–b conductance, like a gate."
+ },
+ "quantitative_results": [
+  "only 19 of the 25 a–b crossings are triple points (the ones with |i − j| ≤ 2)",
+  "five wires only give you lags −2 to +2",
+  "Selecting one vertex by all three of its wires gives it 3 units of select signal, while every other vertex sees at most 1. A two-layer crossbar gives 2 versus 1"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Fork 2: a three-terminal device (this is the new part)",
+    "in a brief search I found no triangular-lattice version, which is weak evidence of novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It is a new packaging, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal device it can do something a two-layer crossbar can't.",
+    "the b wires output the cross-correlation of two live analog signals (x on a, kernel on c).",
+    "you get a stored matrix whose diagonals are reweighted at signal speed by five voltages, with no reprogramming."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is neat, but it is still linear algebra you could build from two ordinary crossbars.",
+    "It is a new packaging, not a new kind of computation."
+   ]
+  }
+ }
+}

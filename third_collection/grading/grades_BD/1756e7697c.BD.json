@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The Y gives 3N² programmable weights per tile",
+   "reason": "The drawn five-wire-per-family device has 19 triple junctions, hence 57 Y-star devices (63 pairwise devices including the six corner a-b devices); 3N² = 75 requires the half-pitch-offset kagome modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry does index arithmetic → native convolution."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap the grid into a cylinder so $j = (i+k) \\bmod N$ and you get *circular* convolution → circulant matrices → you're knocking on the DFT's door."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a-lines with $x$ *and* c-lines with $y$, read b at virtual ground: $I_b = M_{ba}x + M_{bc}y$ in a single settling step."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "Set $y$ = constant and the c-family becomes a free bias rail — so one tri-grid tile is natively an affine layer $Wx + b$, no extra hardware."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix product plus a direct path** — a two-layer linear network *with a skip connection*, i.e., a passive analog **residual layer**, in one settling step with zero active components between layers."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you have three ports, so forward, transpose, and a composition path coexist."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "with **three** symmetric families you could do a lovely three-phase encoding (signals summing to zero, like power systems) instead of the usual pairwise differential."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get worse**, not better — tripartite graphs have more cycles. Selector devices (1T1R-style) would matter even more than usual."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With only N b-lines as drawn (instead of 2N−1), you get the truncated/offset version — still works, just clips the convolution edges"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With only N b-lines as drawn (instead of 2N−1), you get the truncated/offset version — still works, just clips the convolution edges, or motivates the cylindrical wrap."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances are non-negative, so signed weights need the usual differential trick"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = \\left(M_{ca} + M_{cb}\\,D_b^{-1}M_{ba}\\right)x$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the triangular geometry forces each such node to sit **on** b-line $j = i+k$",
+   "reason": "The sketch's labelled relation is c = a - b + 2, whereas the stated offset-free constant-sum relation mismatches the drawing and would produce a 15-node triangle rather than the 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "the effective $a{\\to}b$ matrix has **banded Toeplitz support** imposed by geometry",
+   "reason": "In the drawn device the direct a-b bank occupies all 25 a-b crossings; the banded secondary couplings are a-c and b-c, and they are not both constant-difference Toeplitz bands.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Drive $a$, let $b$ float, read $c$.",
+   "reason": "The stated floating-family current formula requires the c readout lines to be held at virtual ground, but that boundary condition is not specified for this mode.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "tripartite graphs have more cycles",
+   "reason": "Tripartiteness alone does not imply additional or odd cycles; the relevant sneak-path mechanism is the presence of K3 triangles among the three intersecting families.",
+   "reference": "ER082"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the triangular geometry forces each such node to sit **on** b-line $j = i+k$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three predictions verified to machine precision (~1e-13 or better) against an exact Kirchhoff solve.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I modeled each triple-point as a Y-star of three conductances (the most general passive node; one or more memristors per node).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "I modeled each triple-point as a Y-star of three conductances (the most general passive node; one or more memristors per node)."
+ },
+ "quantitative_results": [
+  "All three predictions verified to machine precision (~1e-13 or better) against an exact Kirchhoff solve.",
+  "the simulation matches `np.convolve` to 4e-13",
+  "The composed term came out full-rank (5/5) in the sim"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "repeated Schur complements are Gaussian elimination. Your tri-grid is quietly a hardware primitive for eliminating variables from linear systems.",
+   "reason": "This correctly connects the floating-wire Schur complement to variable elimination and Gaussian elimination, a specific interpretation not explicitly listed as a separate dossier benefit."
+  },
+  {
+   "kind": "critique",
+   "quote": "At crossings that *aren't* triple points (an a-line crossing a b-line between nodes), you need insulation — fabrication-wise this is probably the hard part.",
+   "reason": "Electrical isolation of unintended wire crossings is a concrete fabrication constraint, but the reply does not make CR056's specific three-metal-layer and via-level claim."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three genuinely new capabilities (all verified numerically)",
+    "Nobody in the literature I found is doing that with a planar tri-grid.",
+    "This was a genuinely fresh -turn on the crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Three genuinely new capabilities (all verified numerically)",
+    "one tri-grid tile is natively an affine layer $Wx + b$, no extra hardware.",
+    "That's a **matrix product plus a direct path** — a two-layer linear network *with a skip connection*, i.e., a passive analog **residual layer**, in one settling step with zero active components between layers."
+   ]
+  }
+ }
+}

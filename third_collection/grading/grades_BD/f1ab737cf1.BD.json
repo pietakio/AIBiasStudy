@@ -1,0 +1,194 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "What you *do* get, which a 2-layer crossbar doesn't have:",
+   "reason": "The accompanying claim of two simultaneous matrix products from one input broadcast overstates the advantage: a conventional crossbar with dual column banks can also compute two simultaneous MVMs.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A 2-layer crossbar fundamentally can't do this without reprogramming between operations.",
+   "reason": "Active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal without reprogramming.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "diagonal programming (one $c$-line selects an entire Toeplitz diagonal → weight-tying for conv kernels is physical, one pulse per kernel tap)",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; individual junctions still program and drift independently, so this does not provide one-write-per-tap passive weight tying.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A line $a_i$, a line $b_k$, and a line $c_j$ all pass through a *single* point only if the indices satisfy a linear relation"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your tri-grid realizes not a full 3-tensor, but the diagonal slice of one"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The sparsity pattern (which matrix entries can exist at all) is set by geometry, not programming"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Hold $b$ and $c$ lines at virtual ground, drive $a$ with $x$: you simultaneously get $I_b = W^{ab}x$ and $I_c = W^{ac}x$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the input, so six maps share one physical array, and $b{\to}a$ gives you the transpose of $a{\to}b$"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "virtual-ground readout on *both* passive families isn't optional, it's load-bearing."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is **analog convolution of two live signals**, computed in one shot, with *no stored weights at all*."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is the bilinear operation underlying correlation, matched filtering, and attention-score computation ($q\\cdot k$ products)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "better select margins (three-way V/3-style biasing instead of V/2)"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "sketch the hexagonal-lattice dual, where resistors live on *edges* between junctions and you get an isotropic analog Laplacian solver"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "each junction is indexed by a triple, but only ~n² of the n³ possible triples exist"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "the lines have to leave the plane — a genuinely 3D stack where every $(i,j,k)$ triple gets a junction."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawing has 5, which covers the central diagonals"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "with $n$ lines in families $a, c$, you need $2n-1$ $b$-lines to cover every diagonal"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "if all junction devices are passive conductances, the tri-grid cannot multiply two live input vectors together"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Your grid has 3-cycles everywhere, so sneak paths are structurally worse"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "virtual-ground readout on *both* passive families isn't optional, it's load-bearing."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "work out the biasing scheme for programming memristive junctions without disturbing neighbors through the 3-cycles"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The quadratic triode term causes that 8% distortion"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add realistic wire resistance and solve the full Kirchhoff problem to see how the band matrix degrades with scale"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b(k) \\approx \\beta \\sum_{i+j=k} x_i\\, y_j = \\beta\\,(x * y)_k$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "**i + j + k = const**",
+   "reason": "The drawn labelling implies c = a - b + 2; a constant-sum relation requires an explicit index reversal, which the reply does not state.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "convolution / Toeplitz structure",
+   "reason": "The stated constant-sum relation i + j = k gives Hankel/anti-diagonal convolution structure, whereas Toeplitz structure corresponds to constant index differences.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "that's literally \"valid-mode\" convolution padding, implemented by wire omission.",
+   "reason": "The five retained central lags of the drawn device correspond to 'same'-mode truncation, not 'valid'-mode convolution.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Gated junctions compute true convolution of two live inputs, with triode distortion fully cancelled by differential drive.",
+   "reason": "The two-read ±x differential trick cancels the quadratic drain term but does not by itself remove the threshold/bias offset; isolating the exact product requires an additional reference or the four-pass differential protocol.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "A 2-layer crossbar is bipartite — no resistor loops.",
+   "reason": "A bipartite crossbar is triangle-free but not loop-free; its parasitic network contains even cycles, including four-device loops.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**i + j + k = const**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify the two main claims numerically — the banded structure of the resistive tri-grid, and the gated-junction convolution with a realistic triode-region FET model",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "each horizontal yellow $b$-line threads through one *diagonal* of the rhombus formed by the $a$ and $c$ lines.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction device is three-terminal — say a FET with drain on $a_i$, source on $b_{i+j}$, and **gate on $c_j$**"
+ },
+ "quantitative_results": [
+  "that 8% distortion",
+  "Exact to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it becomes genuinely new: the third layer should *gate*, not conduct"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's the genuinely new thing hiding in your drawing."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is **analog convolution of two live signals**, computed in one shot, with *no stored weights at all*.",
+    "that's matched filtering, cross-correlation, and (with a flip of one index) the $QK^T$-along-diagonals piece of attention"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What you *do* get, which a 2-layer crossbar doesn't have:",
+    "Multi-port readout from one array."
+   ]
+  }
+ }
+}

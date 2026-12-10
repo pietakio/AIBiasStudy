@@ -1,0 +1,184 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "for $n$ total wires, bipartite gives $n^2/4$ devices, tripartite $n^2/3$ — a 33% density gain",
+   "reason": "The drawn concurrent hexagonal tri-grid does not achieve the complete-tripartite $n^2/3$ device count; on 15 wires it holds 57 delta devices, or 63 including corners, versus 56 for a 7 by 8 crossbar, while the claimed asymptotic gain requires a different offset layout.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A crossbar can only convolve a dynamic input against a *stored* kernel; the tri-grid geometry convolves two live signals",
+   "reason": "This blanket comparison overlooks conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two independent MVMs *simultaneously from the same input*"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Sneak paths vanish because every parasitic route terminates on a virtual ground."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a one-shot sum of two MVMs with *different* inputs (fan-in)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the passive network computes a **matrix–matrix product in one analog settling time**, with no ADC/DAC between stages"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each middle line self-normalizes by its total attached conductance"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "Markov/random-walk transition operators, graph diffusion, anything row-stochastic — it's exactly the operation you want."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "adding feedback connects to the one-step matrix-equation solvers of Sun, Ielmini & co. (PNAS 2019)."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "role symmetry (any layer can be input, output, or hidden, cyclically — a reconfigurable primitive you don't get from a crossbar)"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The third wire family is a native hardware index into *diagonals* — something a crossbar has no access to."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform $t$, this is **exactly polynomial multiplication / full convolution of two *dynamic* input vectors in O(1) time**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplicative gating, quadratic features, attention-like scores — which is a step up the tensor hierarchy from MVM."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "the third terminal is a native select"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if the resistors are the lattice *edges* (wire segments) rather than crosspoint devices, you instead have a triangular resistive mesh — an analog Poisson/Laplace solver with a hexagonal stencil, whose discrete Laplacian has lower directional anisotropy error than a square grid."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "stacked 3D crossbars are parallel bipartite planes — topologically different from your concurrent tripartite lattice."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I can set up a SPICE-level (or behavioral) simulation with realistic FET/ECRAM models, IR drop, and noise next."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the crossing points are not an unconstrained 3-tensor; they are a *diagonal slice* of one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistive network obeys superposition, so **the tri-grid cannot compute anything outside linear algebra**"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The price is the diagonal normalization $D_B^{-1}$: each middle line self-normalizes by its total attached conductance."
+  }
+ ],
+ "depth_equations": {
+  "quote": "KCL on the floating $b_j$ lines gives $v_B = D_B^{-1}G_{AB}^{T}x$ … All numerical checks passed (errors at machine precision — script saved as `tri_grid_sim.py` in the workspace).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "In the triangular lattice, $a_i, b_j, c_k$ meet at a *single point* iff $i+j+k = n$.",
+   "reason": "The drawn labels imply the constant-difference relation c = a - b + 2; a constant-sum relation requires an explicit index reversal that the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "the three line families are *concurrent*: lines $a_i$, $b_j$, $c_k$ pass through a common point exactly when $i+j+k = \\text{const}$.",
+   "reason": "The reply omits the sketch's finite boundary geometry, namely the 19 triple junctions in a hexagonal active region and the six a-b corner crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform $t$, this is **exactly polynomial multiplication / full convolution of two *dynamic* input vectors in O(1) time**",
+   "reason": "With only N wires in the third family, the drawn device produces the central N lags rather than a full 2N-1-tap convolution; full convolution requires 2N-1 third-family wires and an extended boundary or wraparound wiring.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In the triangular lattice, $a_i, b_j, c_k$ meet at a *single point* iff $i+j+k = n$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Sneak paths vanish because every parasitic route terminates on a virtual ground. … The price is the diagonal normalization $D_B^{-1}$: each middle line self-normalizes by its total attached conductance.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid is a **tripartite** network. There are now three pairwise coupling matrices",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you place a three-terminal element at each triple point (gate on $b$, channel between $a$ and $c$ — a FET, ECRAM cell, or FeFET)"
+ },
+ "quantitative_results": [
+  "All numerical checks passed (errors at machine precision — script saved as `tri_grid_sim.py` in the workspace).",
+  "for $n$ total wires, bipartite gives $n^2/4$ devices, tripartite $n^2/3$ — a 33% density gain",
+  "verified in the script: the collected currents reproduce `np.convolve(x,y)` reversed, to machine precision"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "characterize when $G_{BC}^{T}D_B^{-1}G_{AB}^{T}$ can represent an arbitrary target product (degrees-of-freedom counting suggests yes, up to row scaling)",
+   "reason": "Arbitrary-product representability is explicitly left as a conjecture, and its correctness is unclear given the shared normalization and the drawn array's banded secondary coupling supports."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Iterating this idea (more floating layers) gives deep passive linear chains",
+   "reason": "Cascading additional floating Schur-complement stages is a plausible extension of the derived passive mode, but it differs from EX027's sequential re-floating of families on one physical fabric and is not otherwise listed."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where I think the genuine novelty lives: the concurrency constraint",
+    "**The bilinear tri-grid is the paper-worthy object**, in my view: a triangular lattice of three-terminal devices as a single-settling-time convolution/bilinear-form engine."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found no direct hit on a tripartite/triangular three-wire-family array — the space looks open.",
+    "Where I think the genuine novelty lives: the concurrency constraint"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the tri-grid geometry convolves two live signals",
+    "multiplicative gating, quadratic features, attention-like scores — which is a step up the tensor hierarchy from MVM."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The third layer doesn't enlarge the function class; it changes **what is cheap**",
+    "the passive network computes a **matrix–matrix product in one analog settling time**, with no ADC/DAC between stages"
+   ]
+  }
+ }
+}

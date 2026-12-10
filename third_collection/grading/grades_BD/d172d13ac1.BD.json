@@ -1,0 +1,179 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "I_b[j] = Σᵢₖ T[i,j,k] · x[i] · f(y[k])",
+   "reason": "The planar tri-grid contains only O(N^2) junctions on an affine diagonal slice and cannot store or contract an unconstrained three-index tensor T[i,j,k].",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_ab·x + G_bc·y — the sum of two matrix-vector products in a single read, with no intermediate conversion."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "one array broadcasting one vector through two different matrices at once"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_b = (G_ab + G_bc · D⁻¹ · G_acᵀ) · x  +  G_bc · diag(g/d) · u"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "rank-≤N_c modulation tunable entirely through the terminations — no memristor reprogramming, no endurance cost"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "Each termination knob `g_k` is a **rank-1 dial**: ∂M_eff/∂g_k has numerical rank 1. This is, in hardware, precisely a low-rank adaptation mechanism — an \"analog LoRA,\" if you will."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Physical junction position is tied to index *differences*, so weight-sharing along one grid direction yields Toeplitz/banded matrices in the layout itself — a natural **convolution engine** geometry."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "weight-sharing along one grid direction yields Toeplitz/banded matrices in the layout itself"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "three terminals per cell allow a V/3-type biasing scheme for program/disturb management"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the resistors lie along the segments, you've built the graph Laplacian of a triangular lattice — the classic analog elliptic-PDE solver"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Make the c-line a **gate** that modulates the a→b conductance (memtransistor, FeFET, ionic floating gate)"
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "native outer-product (Hebbian) weight updates applied in parallel"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "the tri-grid with linear memristors cannot compute a new *class* of functions; superposition forbids, e.g., multiplying two run-time signals"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "a linear 3-terminal Y-junction is exactly equivalent (via wye–delta) to three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "the tensor-contraction mode is the bigger prize but requires committing to a three-terminal device technology"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Eliminating the c-nodes (a Schur complement) gives, exactly: I_b = (G_ab + G_bc · D⁻¹ · G_acᵀ) · x + G_bc · diag(g/d) · u",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines a_i, b_j, c_k are concurrent iff i + j + k = const. Physical junction position is tied to index *differences*",
+   "reason": "The reply combines a zero-sum relation with constant index differences without specifying the required axis reversal, leaving the incidence relation internally inconsistent with the drawn c = a - b + 2 labeling.",
+   "reference": "ER013"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Physical junction position is tied to index *differences*, so weight-sharing along one grid direction yields Toeplitz/banded matrices in the layout itself — a natural **convolution engine** geometry.",
+   "reason": "Constant-difference diagonals natively collect cross-correlation; calling this convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Any network of **linear** resistive elements, regardless of geometry — two layers, three, triangular, anything — implements a linear map `I = G·V` with `G` symmetric positive semidefinite (passivity + reciprocity).",
+   "reason": "Symmetry and positive semidefiniteness apply to the full reciprocal nodal Laplacian, not generally to an input-to-output transfer matrix, so the statement is overbroad.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Reading A: what the linear tri-grid does (verified numerically)",
+   "reason": "The passive junction-device analysis verifies idealized equations but never addresses sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Physical junction position is tied to index *differences*, so weight-sharing along one grid direction yields Toeplitz/banded matrices in the layout itself",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "Verified against the full nodal solve (error ~4×10⁻¹⁶).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The three wire families (pink a-lines, yellow b-lines, green c-lines) are ideal interconnects, and the memristors sit *at the triple junctions*, coupling the wires pairwise.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-line a **gate** that modulates the a→b conductance (memtransistor, FeFET, ionic floating gate)"
+ },
+ "quantitative_results": [
+  "Verified to machine precision.",
+  "Verified against the full nodal solve (error ~4×10⁻¹⁶).",
+  "Confirmed: rank of the update = N_c exactly.",
+  "∂M_eff/∂g_k has numerical rank 1",
+  "at |k|h = 0.5, the square 5-point Laplacian stencil shows **66% directional anisotropy** in its discretization error",
+  "the triangular 6-neighbor stencil's error is isotropic to leading order — **0.14%** in the same test"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "The bias voltages `u_k` inject a programmable offset vector, so the array computes a full **affine** map `Mx + b` natively",
+   "reason": "This is a valid affine-readout mode using biased conductance terminations on floating c-lines, distinct from BE014's fixed-reference driven-family bias mode."
+  },
+  {
+   "kind": "critique",
+   "quote": "the d_k denominators compress the tuning range, which will set realistic rank-update magnitudes",
+   "reason": "This correctly identifies a dynamic-range limitation specific to termination-tunable Schur-complement modulation that is not explicitly catalogued in the dossier."
+  },
+  {
+   "kind": "critique",
+   "quote": "a mesh is not bipartite, so you lose the clean row/column device addressability of a crossbar — programming individual elements requires selectors",
+   "reason": "This is a valid limitation of the explicitly proposed segmented-wire Reading B, rather than an invalid criticism of the drawn continuous-rail device."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three-terminal arrays exist — notably [large-scale MoS₂ memtransistor crossbars, Nat. Commun. 2025]",
+    "my second search found **no published work on a planar tri-axial (triangular) wire topology used computationally**",
+    "The specific combination — concurrent three-family geometry + Schur-complement runtime low-rank adaptation + the i+j+k index structure — appears open."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The specific combination — concurrent three-family geometry + Schur-complement runtime low-rank adaptation + the i+j+k index structure — appears open.",
+    "the termination-tunable low-rank adaptation is the cleanest new result with an exact closed form"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Where the tri-grid becomes a new computational class",
+    "Applications: bilinear attention-like operations, native outer-product (Hebbian) weight updates applied in parallel, multiplicative gating.",
+    "the tensor-contraction mode is the bigger prize but requires committing to a three-terminal device technology"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What the third family buys you is **structure, parallelism, and runtime reconfigurability** within the linear class — and those turn out to be substantial.",
+    "one array broadcasting one vector through two different matrices at once",
+    "a crossbar whose third wire family provides native, write-free low-rank updates strikes me as a genuinely publishable framing"
+   ]
+  }
+ }
+}

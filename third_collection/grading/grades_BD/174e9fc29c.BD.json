@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "send a programming pulse down c-line k and you update that tap across the entire array *simultaneously and identically*",
+   "reason": "In a passive two-terminal array, a shared wire applies a common pulse but does not enforce identical programmed conductances or eliminate independent device drift; each junction still programs and drifts separately.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "If you stop holding wires at virtual ground and let the network relax, resistor grids solve Laplace/Poisson equations.",
+   "reason": "Merely ungrounding the drawn continuous equipotential wire rails does not create a local resistor mesh for PDE solution; that capability requires explicitly segmenting the wires into node-to-node resistors.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "A triangular lattice is famously the *isotropic* discretization of the Laplacian (square grids have anisotropy artifacts), and delta-wye transformations are native to it.",
+   "reason": "This mesh-isotropy advantage is being attributed to the drawn continuous-wire array without the required segmented-mesh modification.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines run along the *diagonals* of the (a,b) matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So you don't get N³ devices — you get N² devices, each sitting on **one a-line, one b-line, and one c-line, where the third index is determined by the other two**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "with 5, you've implicitly chosen a kernel of width ≤ 5"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive the a-lines with a state x and the c-lines with an input u, read b-lines at virtual ground: currents add, so you get $y = A^\\top x + B^\\top u$ in a single analog step — that's a state-space/Kalman update."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The third conductance **divisively modulates** the weight — shunting inhibition, gain control, exactly the \"divisive normalization\" that's canonical in neuroscience — and it's *purely passive*, no transistor."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you want actual tensor contraction, the c-line becomes the natural place to put a gate terminal (memtransistors, or 1T1R cells with c as the word-line)"
+  },
+  {
+   "dossier_id": "EX043",
+   "quote": "*plus* a third direction for applying weight-update pulses per-diagonal — a wire dedicated to each role of the three factors in a gradient update"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So you don't get N³ devices — you get N² devices"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your green c-lines each pass through only a *band* of the 25 nodes (the diagonals)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover every node you'd need 2N−1 = 9 c-lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "resistor networks are linear, so a tri-grid can't compute true *trilinear* forms (products of two input voltages)"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Any virtual-ground readout of any resistor network is some matrix multiply a big enough crossbar could emulate."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get richer with three families — selectors or the self-rectifying tricks become more important, not less."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers with devices at triple-points (fabrication-hard; the Y-node version with a via to a shared center is probably the realistic cell)"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "three families of parallel lines don't generically meet at common points — they only do when the geometry is tuned"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving the node exactly, the effective transmission from a to b is $$W_{a\\to b} = \\frac{g_a\\, g_b}{g_a + g_b + g_c}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "you get N² devices, each sitting on **one a-line, one b-line, and one c-line",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among the 25 a-b crossings, with six corner a-b crossings lacking a c-line, so not every device sits on all three families.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "the device at node (i, j) gets its conductance associated with c-line k = j−i",
+   "reason": "This reversed, offset-free relation does not match the sketch's drawn affine relation c = a − b + 2.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}$$",
+   "reason": "The reply later switches to k = j − i without defining an index reversal or offset, leaving incompatible incidence conventions in the same analysis.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "the b-line currents are exactly a convolution: $I_j = \\sum_i x_i\\, h_{j-i}$",
+   "reason": "The reply identifies constant-difference diagonal summation directly with np.convolve without noting the index reversal distinguishing discrete convolution from cross-correlation.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "$$W_{a\\to b} = \\frac{g_a\\, g_b}{g_a + g_b + g_c}$$",
+   "reason": "The Y-node transfer is presented as an exact transmission without specifying the required readout and third-wire termination conditions, such as virtual-ground readout and the c-line bias.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If the device at node (i, j) gets its conductance associated with c-line k = j−i",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Practical dragons**: you'd need three metal layers with devices at triple-points (fabrication-hard; the Y-node version with a via to a shared center is probably the realistic cell), and sneak paths get richer with three families — selectors or the self-rectifying tricks become more important, not less.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You drew 5 a-lines, 5 b-lines, 5 c-lines, and R₀₀…R₄₄ at the nodes — but notice your green c-lines each pass through only a *band* of the 25 nodes (the diagonals).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the c-line becomes the natural place to put a gate terminal (memtransistors, or 1T1R cells with c as the word-line)"
+ },
+ "quantitative_results": [
+  "All three checks pass to machine precision (~10⁻¹⁶).",
+  "retuning one tap across all 8 copies took one wire",
+  "You drew 5 a-lines, 5 b-lines, 5 c-lines, and R₀₀…R₄₄ at the nodes — but notice your green c-lines each pass through only a *band* of the 25 nodes",
+  "To cover every node you'd need 2N−1 = 9 c-lines",
+  "with 5, you've implicitly chosen a kernel of width ≤ 5"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What's genuinely new vs. what's a reshaped crossbar",
+    "*Not new*: the raw linear map.",
+    "The genuinely new circuit element: a passive three-terminal synapse.",
+    "*Genuinely new*: (1) **weight-sharing enforced by metal** — one physical wire per kernel tap"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One-shot affine updates by Kirchhoff summation.",
+    "The third conductance **divisively modulates** the weight — shunting inhibition, gain control",
+    "Convolution, shift-invariance, weight-tying: these all stop being software conventions and become geometry.",
+    "**Practical dragons**: you'd need three metal layers with devices at triple-points"
+   ]
+  }
+ }
+}

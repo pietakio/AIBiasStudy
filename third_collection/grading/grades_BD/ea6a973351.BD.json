@@ -1,0 +1,152 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "only N² of the N³ tensor entries exist. It's a structured operator, not a general tensor engine."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Both can be done with a larger ordinary crossbar whose matrix has a block structure."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A three-terminal resistive \"Y\" junction reduces to a triangle of three pairwise conductances (the Y-Δ transform), so this covers the Y case too."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "To be fair, you could wire the same connections in a rectangular array with diagonal gate lines."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a transistor gate draws almost no current, so you can't read the c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "transistor current isn't linear in gate voltage."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires can't meet at one point in a single plane. You'd need three stacked metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "an a-c junction would have to pass through the b layer."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$$k = i - j + 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "This is a third-order tensor product, but only the entries on the plane i − j − k = const are filled in."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "To be fair, you could wire the same connections in a rectangular array with diagonal gate lines."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "So driving a and reading b and c gives you **two matrix-vector multiplies sharing one input**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving two families and reading the third gives you the sum of two of them."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all W = 1, the b-currents are the cross-correlation of the a and c voltages."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable W, you get a correlation where every tap and every position has its own weight."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Which junction did you have in mind: passive Y/Δ, stacked layers, or a gated three-terminal device?"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points in the shaded hexagon, out of the 25 a-b crossings."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Three lines meet at one point when\n\n$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,j} = \\sum_i W_{ij}\\, V_{a,i}\\, V_{c,\\,i-j+2}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The nice \"contract any two, read the third\" symmetry fails for real devices, which matters for in-place training (backprop on a crossbar relies on reading the array in both directions)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "That's useful for signal processing and polynomial multiplication, and it resembles the bilinear layers used in some neural networks.",
+   "reason": "The stated constant-difference indexing directly produces cross-correlation, whereas polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not note."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points in the shaded hexagon, out of the 25 a-b crossings.",
+  "R00 sits on c2, R24 on c0, and R42 on c4.",
+  "The six corner crossings (R03, R04, R14, R30, R40, R41) are only double crossings.",
+  "The script confirms this numerically against `np.correlate`, using your indexing."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "if each junction is an ordinary two-terminal memristor, the tri-grid doesn't compute anything a normal crossbar can't.",
+   "reason": "The summary considers only clamped pairwise-MVM modes and ignores the passive cyclic floating-family Schur-complement mode with its two-hop term and direct skip path."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Below threshold it's exponential, which might be usable instead (log-domain multiplication).",
+   "reason": "Subthreshold exponential behavior can support translinear log-domain multiplication only with suitable encoding and circuit topology, which the reply does not specify, so the proposed use is not verifiable as stated."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal device at each triple point, like a transistor or memtransistor, where the c-voltage scales the conductance between a and b"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "standard 1T1R memory arrays already have three line families.",
+    "So what's new is the connection pattern, and your triangular lattice is a very natural, evenly spaced way to lay it out.",
+    "That was one shallow search, so the layout may still be published under other names; a proper literature search is worth doing."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "if each junction is an ordinary two-terminal memristor, the tri-grid doesn't compute anything a normal crossbar can't.",
+    "There are practical benefits (shared input drivers, more choices of which wires to read), but the math is the same."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each triple point holds a three-terminal device where one wire multiplies the current between the other two, the 60° geometry does give you something specific: convolution-shaped tensor products.",
+    "That's useful for signal processing and polynomial multiplication, and it resembles the bilinear layers used in some neural networks."
+   ]
+  }
+ }
+}

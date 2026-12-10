@@ -1,0 +1,172 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Each matrix is banded, with 19 weights rather than 25."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram layout (all 25 nodes, 9 c-wires) gives every lag."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors the tri-grid is still doing linear algebra: richer than a crossbar in some ways, but not a new kind of computation."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "A conventional orthogonal stack with a shared middle layer does this with full matrices, so this mode alone is not the gain."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "it only fully shows up if the thing at each crossing is a three-terminal device."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor in its triode region only approximates `V_a × V_b`, and the accuracy of that product would decide whether this works."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the c-wires are the diagonals of the a×b matrix, made physical. Each one collects every (a, b) pair with the same index difference."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get two matrix-vector products of the same input at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a two-hop path through a normalising layer"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the b-wires each settle to the weighted average of their neighbours"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "and it fills in all 25 entries."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Rotating which family is driven, floating or read gives three different effective matrices from the same programmed devices."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "this only becomes more than a matrix if the floating wires get a nonlinearity (a diode clamp, say). Then it is a two-layer network with a skip connection that evaluates by settling."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose each node passes a current into c proportional to `V_a × V_b`, for example a gated memristor with b as the gate."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "c₂ is the plain dot product a·b."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number the b-wires in the opposite order and it becomes convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Number the b-wires in the opposite order and it becomes convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram layout (all 25 nodes, 9 c-wires) gives every lag."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That suits matched filtering"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your hexagon has 19 triple points. The six you pencilled outside (R03, R04, R14, R30, R40, R41) are the a-b pairs that have no c-wire to meet."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, node `R_ij` (a_i crossing b_j) always sits on the c-wire with `k = i − j + 2`."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "`I_c[k] = Σ w_ij · a_i · b_j` over all pairs with `i − j = k − 2`"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked all of the above numerically on your exact geometry. The script is ideal-device only: no wire resistance and a perfect multiplier."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each matrix is banded, with 19 weights rather than 25.",
+   "reason": "In the drive-a/read-b-and-c mode, G_ab has devices at all 25 a-b crossings; only the a-c output matrix is restricted to the 19 triple-junction entries."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "The script is ideal-device only: no wire resistance and a perfect multiplier.",
+   "reason": "The passive analysis does not address sneak-path corruption or the consequences of interconnect resistance, acknowledging only the latter as an idealization."
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon has 19 triple points.",
+  "The six you pencilled outside (R03, R04, R14, R30, R40, R41) are the a-b pairs that have no c-wire to meet.",
+  "Each matrix is banded, with 19 weights rather than 25.",
+  "and it fills in all 25 entries.",
+  "A parallelogram layout (all 25 nodes, 9 c-wires) gives every lag."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "This is the part a crossbar cannot do. A crossbar multiplies a stored matrix by a live signal; this multiplies two live signals",
+   "reason": "The blanket crossbar comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate signal by a live channel signal; the limitation applies to passive two-terminal reads."
+  },
+  {
+   "reference": "BE054",
+   "quote": "Any two families can be inputs with the third as output.",
+   "reason": "The reply's gated-memristor example is terminal-asymmetric: an insulated gate cannot generally serve as a current-summing readout family, so arbitrary rotation of input and output roles is not available without a specially symmetric junction."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a gated memristor with b as the gate"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is still doing linear algebra: richer than a crossbar in some ways, but not a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "three searches turned up no 60° three-family array, but that was not an exhaustive search.",
+    "whose gate tunes conductance during inference, so the device ingredient exists."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "richer than a crossbar in some ways, but not a new kind of computation.",
+    "A conventional orthogonal stack with a shared middle layer does this with full matrices, so this mode alone is not the gain."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A crossbar multiplies a stored matrix by a live signal; this multiplies two live signals, so the kernel arrives as voltages rather than programmed weights.",
+    "That suits matched filtering, a filter whose kernel changes on the fly, or the distribution of a sum of two random variables.",
+    "the accuracy of that product would decide whether this works."
+   ]
+  }
+ }
+}

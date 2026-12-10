@@ -1,0 +1,147 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general 3-way tensor needs N³ junctions. A flat sheet can only hold N² of them, so a planar tri-grid **can't** store an arbitrary 3D tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points, all inside your shaded hexagon. The six corner crossings you labeled outside it (R30, R40, R41, R03, R04, R14) have no c-line passing through them."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "By Ohm's and Kirchhoff's laws, every line current is still a linear function of the voltages."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Memristors have two terminals, so three lines meeting at a point raises a real design question."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "One catch is that the third row needs the c-lines to *carry* current, while in the gated design they're gates that carry none."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the transistor current also has a V_ds² term, so the product is only clean when the channel voltage is small. Differential pairs could cancel the error."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Sneak paths and wire resistance** are still there, as in any crossbar."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading the indices off your drawing, every junction where all three lines meet satisfies **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your 19 points are exactly the **middle slice of that cube, cut at right angles to its long diagonal**, and that slice of a cube is always a hexagon."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With w = 1, that's a **5-tap sliding convolution of x with z, done in one analog step**. The difference from a normal crossbar is that both operands are live voltages."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is an input you can change on the fly, which is what \"dynamic filter\" or attention-style networks need."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored conductances w_ij add a learnable per-position weighting on top."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "| a (x), c (z) | b-line currents | forward pass: x ⋆ z |\n| b (δ), c (z) | a-line currents | transposed conv (gradient w.r.t. input) |\n| a (x), b (δ) | sum along c-lines | gradient w.r.t. the kernel |"
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "A cute bonus is that the a-, b- and c-line currents give you the sums of the conductance map along three directions 60° apart, like a three-angle CT scan."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "In effect, it's a standard 1-transistor-1-memristor array with the gate lines rotated 60°, so the diagonal routing is the main change."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points, all inside your shaded hexagon. The six corner crossings you labeled outside it (R30, R40, R41, R03, R04, R14) have no c-line passing through them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading the indices off your drawing, every junction where all three lines meet satisfies **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,j} = \\sum_i w_{ij}\\, x_i\\, z_{\\,i-j+2}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The script checks all three against reference sliding-window sums, and they match exactly. One catch is that the third row needs the c-lines to *carry* current, while in the gated design they're gates that carry none."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "With w = 1, that's a **5-tap sliding convolution of x with z, done in one analog step**.",
+   "reason": "The stated index-difference accumulation is cross-correlation unless one input sequence is reversed, so calling it convolution without noting that reversal conflates the two operations."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Make the c-line the *gate* of a three-terminal device, such as a memtransistor (Hersam's group has demonstrated multi-terminal MoS₂ ones) or a transistor in series with a memristor.",
+   "reason": "A conventional series transistor-memristor cell does not generally provide an independent stored-weight times gate-voltage times channel-voltage product; a triode transistor also contributes threshold-offset and quadratic terms, so clean multiplication requires a suitable programmable-gain device and offset cancellation."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points, all inside your shaded hexagon.",
+  "The six corner crossings you labeled outside it (R30, R40, R41, R03, R04, R14) have no c-line passing through them.",
+  "Mathematically it's an ordinary weighted network on the 15 lines.",
+  "With w = 1, that's a **5-tap sliding convolution of x with z, done in one analog step**.",
+  "The script checks all three against reference sliding-window sums, and they match exactly."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "That's useful, but it isn't a new kind of computation. It still does matrix-vector multiplication, just with a structured matrix.",
+   "reason": "The blanket no-new-computation framing overlooks the passive floating-family Schur-complement mode, which composes a two-layer normalized matrix product with a direct skip path in one settling step, although the separate claim that the passive network remains linear is valid."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-line the *gate* of a three-terminal device, such as a memtransistor (Hersam's group has demonstrated multi-terminal MoS₂ ones) or a transistor in series with a memristor."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't seen this exact triangular layout, but dynamic-kernel analog convolution is an active field. A literature search would be needed before calling it new."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful, but it isn't a new kind of computation. It still does matrix-vector multiplication, just with a structured matrix.",
+    "A cute bonus is that the a-, b- and c-line currents give you the sums of the conductance map along three directions 60° apart, like a three-angle CT scan."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The difference from a normal crossbar is that both operands are live voltages. A standard crossbar has to store the convolution kernel as fixed conductances. Here the kernel is an input you can change on the fly, which is what \"dynamic filter\" or attention-style networks need.",
+    "a gated tri-grid is the natural hardware shape for convolution with a live, changeable kernel"
+   ]
+  }
+ }
+}

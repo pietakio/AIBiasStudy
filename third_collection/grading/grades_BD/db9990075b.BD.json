@@ -1,0 +1,218 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You do **not** get $n^3$ devices addressing a full third-order tensor $T_{ijk}$. You get the $n^2$ triples lying on the plane $i+j+k = \\text{const}$ — a *Hankel slice* of a tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "(A full tensor would require a 3D-stacked array.)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawing has 5 of each, so the green family covers only a central band — worth noting, because it means the $c$-coupling as drawn implements a *banded* diagonal structure."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover an $n \\times n$ rhombus completely, you need $2n-1$ $c$-lines, not $n$."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With two-terminal resistive devices, any network — triangular or not — is strictly linear: $I = YV$. No wiring geometry extracts products of two input voltages from fixed conductances."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "a richer structure than the bipartite crossbar, but one a larger rectangular crossbar could emulate."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The tripartite graph contains 3-cycles (each small triangle in your shaded region is a loop through three devices). A bipartite crossbar's shortest sneak loop has length 4"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Line resistance / IR drop.** My solve treats each line as equipotential"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "at scale, 60° routing across three metal layers is fabricable but the via/terminal congestion at triple points is worse than for crossbars."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint is the signature of **convolution/correlation**, and it's where I think the genuine novelty lives."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "You get the $n^2$ triples lying on the plane $i+j+k = \\text{const}$ — a *Hankel slice* of a tensor."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "One array, one shot, computes $Ax + Cz$"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "useful for bias terms"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "or packing real/imaginary parts of a complex MVM."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three conductance matrices stored in one array, three cyclable compute modes. That maps nicely onto tripartite factor graphs and three-layer recurrent loops."
+  },
+  {
+   "dossier_id": "EX065",
+   "quote": "That maps nicely onto tripartite factor graphs"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**The tri-grid computes a one-shot sliding-window correlation of two live analog vectors.**"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse one operand's line order and the same hardware yields convolution"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In your tri-grid, **both operands are electrical and can change every cycle**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The memristive state then becomes a *third*, slowly-adapting factor — a programmable window/apodization $w_{ij}$ over the correlation"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Natural applications: matched filtering with adaptive templates, real-time cross-correlation for radar/lidar/synchronization"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-like score computation ($q$ against sliding windows of $k$)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication $[16,24,37,49,33,24,12]$ reproduced exactly"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "three-way pulse coincidence lets you do constrained outer-product updates $\\Delta G \\propto x_i y_j$ gated by a third signal on the diagonal lines — a hardware-native three-factor learning rule"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of nominally parallel lines ... at 60° to each other, with devices $R_{00}$–$R_{44}$ at the crossings in the shaded rhombus."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "with natural indexing, $k = i + j$ (a constant-sum constraint — visible in your sketch as the $R$ subscripts stepping along the diagonals)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "With the $b$-lines at virtual ground and both other families driven: $I_b = G_{ab}^{\\top}V_a + G_{bc}V_c$."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I verified by full nodal analysis (script and output in `trigrid_analysis.py` in the workspace)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "with natural indexing, $k = i + j$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, a constant-difference relation, rather than k = i + j."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "You get the $n^2$ triples lying on the plane $i+j+k = \\text{const}$",
+   "reason": "This constraint is internally inconsistent with the simultaneously asserted k = i + j and does not match the sketch's mixed-sign affine relation."
+  },
+  {
+   "reference": "ER026",
+   "component": "structure",
+   "quote": "You get the $n^2$ triples",
+   "reason": "The drawn five-wire-per-family device has 19 triple junctions, not N^2 = 25, because six corner a-b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER054",
+   "component": "equations",
+   "quote": "The overall admittance has the hollow block-tripartite form",
+   "reason": "The displayed admittance matrix has zero diagonal blocks, omitting the self-admittance sums D_a, D_b, and D_c required in a nodal Laplacian."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Summing on grounded $b_j$",
+   "reason": "On the drawn device, fixed-lag correlation sums are collected along c_k; summing over i on a fixed b_j combines different c indices and therefore does not produce one correlation lag."
+  }
+ ],
+ "quantitative_results": [
+  "The $a$–$c$ devices provably do not disturb that read (confirmed: $I_b$ invariant under arbitrary changes of $G_{ac}$)",
+  "correlation exact",
+  "polynomial multiplication $[16,24,37,49,33,24,12]$ reproduced exactly"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "The tri-grid is non-bipartite, so write-disturb management needs a $V/3$-style three-phase scheme and will be strictly harder in a passive array.",
+   "reason": "Standard V/2 half-select biasing remains valid for pairwise two-terminal delta devices; V/3 triple-coincidence selection can improve margins but is not necessitated by non-bipartite geometry."
+  },
+  {
+   "reference": "ER055-contradiction",
+   "quote": "So I'd frame the passive version as a *density/reuse* win, not a new capability.",
+   "reason": "This blanket summary overlooks the passive floating-family Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path in one settling operation."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "in a standard crossbar, convolution requires *programming one operand into the conductances* — slow, endurance-limited writes, so one operand is necessarily quasi-static",
+   "reason": "This applies to passive two-terminal reads, not generally to two-layer crossbars: 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "If the crosspoint is a **three-terminal device** (gated memristor, ECRAM, FeFET, or just a triode-region FET) ... then the cell current is bilinear",
+   "reason": "A real triode-region FET or memtransistor also produces threshold-offset and quadratic drain-voltage terms, so an exact clean product generally requires reference subtraction or a multi-pass differential read rather than the claimed single-pass exactness."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the crosspoint is a **three-terminal device** (gated memristor, ECRAM, FeFET, or just a triode-region FET) — $a$ as source line, $b$ as sense line, $c$ as gate"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "functionally, the gated tri-grid is an analog correlator array (ancestors include CCD and acousto-optic convolvers, which also took two live signals).",
+    "The claim I'd stake is the specific combination: *in-memory, nonvolatile-weighted, two-live-operand correlation in a passive-density planar lattice*.",
+    "My searches found no triangular/three-direction memristor array in the literature"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary memristors, the tri-grid's gains are *architectural*, not a new mathematical primitive. They are still real, though.",
+    "So I'd frame the passive version as a *density/reuse* win, not a new capability."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**The tri-grid computes a one-shot sliding-window correlation of two live analog vectors.**",
+    "Natural applications: matched filtering with adaptive templates, real-time cross-correlation for radar/lidar/synchronization, attention-like score computation ($q$ against sliding windows of $k$), and polynomial multiplication.",
+    "That three-timescale factorization (fast operand, fast operand, slow weight) is not something a two-layer crossbar offers."
+   ]
+  }
+ }
+}

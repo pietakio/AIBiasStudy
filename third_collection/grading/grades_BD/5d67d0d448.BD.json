@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a three-terminal multiplying device at each vertex, the geometry computes cross-correlation (or convolution) of two live signals in one shot, which a two-layer crossbar can't do.",
+   "reason": "The claim that a two-layer crossbar cannot multiply two live signals is overbroad: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices, one array: G_ab, G_bc and G_ac are independent, and any layer can be input, output or hidden."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "drive a, read c at virtual ground, leave b floating, and you get I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire. That is a two-layer linear network with a skip connection."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "Triangles: the wiring graph has odd cycles, which a bipartite crossbar never has. That matters if the wires are spins or oscillators, since it allows frustration."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal multiplying device at each vertex, the geometry computes cross-correlation (or convolution) of two live signals in one shot"
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Feed the same signal to a and b and you get autocorrelation."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrap the grid on a torus and you get the cyclic group, so cyclic convolution, the operation the Fourier transform diagonalises."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch turns the lattice into a kagome pattern, where the three crossings separate into a small triangle."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon: it holds 19 of the 25 a–b crossings, exactly those with |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full coverage: catching all 25 needs 9 c wires, which is 2N − 1, the length of a full correlation of two length-5 vectors."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "With ordinary two-terminal memristors, the tri-grid is three crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is the same computational class as stacked crossbars, though."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The limit: it stores N² weights, a single slice of the N³ entries a general three-index tensor would need. It is a structured bilinear map, not an arbitrary one."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "in my toy model (square-law FET with mobility degradation, 1 V overdrive), the raw c current is useless because bias offset swamps it. Subtracting a reference run leaves 14–19% error, and fully differential drive on both inputs brings it to 0.5%."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Subtracting a reference run leaves 14–19% error, and fully differential drive on both inputs brings it to 0.5%. A real device will differ, but differential encoding looks necessary."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Fabrication (two-terminal case): at a true triple point the middle wire blocks an a–c device."
+  }
+ ],
+ "depth_equations": {
+  "quote": "drive a, read c at virtual ground, leave b floating, and you get I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire. That is a two-layer linear network with a skip connection. The nodal solve and this formula agree to 2×10⁻¹⁶ on your hexagon.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With a three-terminal multiplying device at each vertex, the geometry computes cross-correlation (or convolution) of two live signals in one shot",
+   "reason": "The stated constant-difference indexing computes cross-correlation; calling it convolution without noting reversal of one input's index order conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling, vertex R_ij lies on c_k with k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "in my toy model (square-law FET with mobility degradation, 1 V overdrive), the raw c current is useless because bias offset swamps it. Subtracting a reference run leaves 14–19% error, and fully differential drive on both inputs brings it to 0.5%. A real device will differ, but differential encoding looks necessary.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your hexagon: it holds 19 of the 25 a–b crossings, exactly those with |i − j| ≤ 2.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each vertex holds something transistor-like with a stored weight W_ij (memtransistor, FeFET, floating gate): gate on a, drain on b, source on c."
+ },
+ "quantitative_results": [
+  "it holds 19 of the 25 a–b crossings, exactly those with |i − j| ≤ 2",
+  "catching all 25 needs 9 c wires, which is 2N − 1, the length of a full correlation of two length-5 vectors",
+  "The nodal solve and this formula agree to 2×10⁻¹⁶ on your hexagon.",
+  "this is exactly the cross-correlation of a and b at lags −2…+2. I checked it against `np.correlate` and it matches.",
+  "Subtracting a reference run leaves 14–19% error",
+  "fully differential drive on both inputs brings it to 0.5%"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it depends entirely on what sits at each vertex.",
+    "Prior art: multiplicative three-terminal crossbars exist.",
+    "A few searches found no three-direction, 60° layout, but that was not an exhaustive search, especially of patents."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is three crossbars sharing wires.",
+    "It is the same computational class as stacked crossbars, though."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the geometry computes cross-correlation (or convolution) of two live signals in one shot",
+    "Feed the same signal to a and b and you get autocorrelation.",
+    "A real device will differ, but differential encoding looks necessary."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is linear, so it stays matrix–vector multiplication, but with some nice properties",
+    "That is a two-layer linear network with a skip connection.",
+    "It is the same computational class as stacked crossbars, though."
+   ]
+  }
+ }
+}

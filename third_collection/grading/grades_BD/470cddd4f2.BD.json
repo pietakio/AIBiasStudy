@@ -1,0 +1,198 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar has one output side; yours has a choice of 6 input/output role assignments over the same stored weights.",
+   "reason": "The suggestion that simultaneous dual projection is a new capability over a standard crossbar overstates the comparison: a conventional crossbar with dual column banks can compute two simultaneous MVMs.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Crossbars have to bolt this on digitally; your grid gets it from Kirchhoff for free.",
+   "reason": "This blanket comparison is false because a standard two-layer crossbar with floating columns can produce an analog conductance-weighted average without digital normalization.",
+   "reference": "ER059-overstatement"
+  },
+  {
+   "quote": "I masked the array down to rows {1,3} purely via the third family — an **analog attention mask** applied between read cycles, no write operations.",
+   "reason": "In a passive Y junction, changing the shunting conductance g_c is a memristor write, while merely changing the C-rail voltage does not change the effective A-to-B conductance, so the claimed write-free masking mechanism is unsupported.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint `i + k = j` is exactly the index structure of **convolution**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "give it 2N−1 = 9 lines and *every* A–C crossing becomes a true triple point"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**One-shot two-operand MVM**: drive A with x, drive C with u, read B → $y = Mx + Ku$ in a single step"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive A alone, virtually ground both B *and* C, and you get **two different matrix products of the same input simultaneously on two separate ports**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "yours has a choice of 6 input/output role assignments over the same stored weights."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "Products and *division* appear from pure geometry."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "every junction is a tiny normalized weighted-average unit."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with a multiplicative junction the B port computes $I_j = \\sum_{i+k=j} T_{ik}\\, V_{a,i} V_{c,k}$ — **bilinear forms, live correlation of two signals**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "one planar tri-grid is exactly a *Hankel slice* of a rank-3 tensor"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "a stack of them is a full tensor contraction engine."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "three-way select means fewer half-disturbed neighbors than row/column half-select."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "three symmetric rails invite **zero-sum three-phase encoding** — a balanced triple of signals has two degrees of freedom, i.e., a point in the plane, i.e., a complex number."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "a crossbar with 2N inputs can do this as a block matrix, so pure linear algebra power isn't new."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A linear network can never multiply two live signals"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° is nonstandard fab (foundries love Manhattan routing)"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 60° is nonstandard fab (foundries love Manhattan routing)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop and parasitics in the denser mesh need study"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$W_{\\text{eff}} = \\frac{g_a g_b}{g_a + g_b + g_c}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "they can only all meet at one point if the indices satisfy a constraint: **i + k = j** (up to an offset).",
+   "reason": "The drawn labelling implies c = a − b + 2, a constant-difference relation, rather than the reply's constant-sum assignment.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "in your tri-grid, three lines pass through each junction",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner crossings lack a c-wire and form the boundary of a hexagonal active region.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "give it 2N−1 = 9 lines and *every* A–C crossing becomes a true triple point, which is the version I simulated",
+   "reason": "The simulation uses a modified nine-line full-coverage array rather than the drawn five-line, 19-triple-junction device, so its full-convolution results do not directly verify the sketch.",
+   "reference": "ER018"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "And because of i+j+k = const, one planar tri-grid is exactly a *Hankel slice* of a rank-3 tensor",
+   "reason": "This is sign-inconsistent with the earlier i + k = j relation, which rearranges to i + k − j = 0, and no index reversal is stated.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "$I_j = \\sum_{i+k=j} T_{ik}\\, V_{a,i} V_{c,k}$ — **bilinear forms, live correlation of two signals**",
+   "reason": "Summation over constant index sums gives discrete convolution; cross-correlation uses constant index differences or requires an explicit sequence reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "The Y→Δ transform makes the effective A→B weight\n$$W_{\\text{eff}} = \\frac{g_a g_b}{g_a + g_b + g_c}$$",
+   "reason": "The effective pairwise-weight formula is stated without the required boundary conditions, such as holding the non-driven terminals at ground or virtual ground.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**i + k = j** (up to an offset)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All four experiments verified to ~10⁻⁵ relative error (just the source-resistance artifact).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "in your drawing B has 5 lines so it taps every other anti-diagonal; give it 2N−1 = 9 lines and *every* A–C crossing becomes a true triple point, which is the version I simulated",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "large-scale crossbars of three-terminal MoS₂ memtransistors"
+ },
+ "quantitative_results": [
+  "All four experiments verified to ~10⁻⁵ relative error (just the source-resistance artifact).",
+  "in your drawing B has 5 lines so it taps every other anti-diagonal",
+  "give it 2N−1 = 9 lines and *every* A–C crossing becomes a true triple point",
+  "a choice of 6 input/output role assignments over the same stored weights",
+  "(E3 — the stem plot matches `np.convolve` exactly)",
+  "Verified against the full circuit solve (bottom-left panel).",
+  "a balanced triple of signals has two degrees of freedom"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I searched, and I did not find your architecture.",
+    "they have the three-terminal *device* but route gates awkwardly over a rectangular grid.",
+    "the star-junction normalization/gating and the tensor direction are where I'd stake the \"genuinely new\" claim."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I searched, and I did not find your architecture.",
+    "the star-junction normalization/gating and the tensor direction are where I'd stake the \"genuinely new\" claim."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**bilinear forms, live correlation of two signals**",
+    "a stack of them is a full tensor contraction engine.",
+    "Crossbars do matrices; tri-grids are the natural planar projection of **tensor** hardware."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Honesty note: a crossbar with 2N inputs can do this as a block matrix, so pure linear algebra power isn't new.",
+    "**Divisive normalization in hardware**",
+    "the linear-regime wins are modest — the star-junction normalization/gating and the tensor direction are where I'd stake the \"genuinely new\" claim."
+   ]
+  }
+ }
+}

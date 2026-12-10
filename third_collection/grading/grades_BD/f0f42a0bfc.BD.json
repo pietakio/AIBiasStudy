@@ -1,0 +1,151 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea",
+   "reason": "General praise of the idea is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**k = a − b + 2**, which means the a-line index is fixed by the other two: **a = b + k − 2**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your tri-grid is a diagonal slice through a 3D crossbar"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**circular convolution** (all 25 sites become triple junctions)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You can sum two matrix-vector products in one step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family floating, you get compositions like G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ, a matrix product formed physically through a hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That current goes as roughly W · V_b · V_c, a product of two input voltages."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Reprogramming that matrix is slow and wears the devices out. In your tri-grid with gated devices, both operands of the product can be live voltages."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "(W ∘ Toeplitz(z))·x, a learned, position-dependent convolution"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So any two lines pick out the third."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**linear convolution** (the middle 5 outputs)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still, everything stays linear in the voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "give you three crossbars (a×b, b×c, a×c) sharing 3N wires"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor's gate response is only roughly linear, so it needs biasing."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values need differential pairs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "You'd also get sneak paths and IR drop, like any crossbar."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal layers and lines at 60°."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "That's doable but not standard Manhattan layout."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_a[i] = Σ_{j+k = i+2} V_b[j] · V_c[k]**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "If you leave one family floating, you get compositions like G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ, a matrix product formed physically through a hidden layer.",
+   "reason": "The Schur-complement formula is stated without specifying the driven family and virtual-ground readout boundary conditions required for that transfer operator.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**k = a − b + 2**, which means the a-line index is fixed by the other two: **a = b + k − 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A transistor's gate response is only roughly linear, so it needs biasing. Negative values need differential pairs. You'd also get sneak paths and IR drop, like any crossbar.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "**19 triple junctions** in the shaded hexagon (rows of 3, 4, 5, 4, 3)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Picture a memtransistor or a FET-plus-memristor, where the c-line acts as a gate and current flows between the a and b lines."
+ },
+ "quantitative_results": [
+  "**19 triple junctions** in the shaded hexagon (rows of 3, 4, 5, 4, 3)",
+  "**6 corners where only a and b cross**: R03, R04, R14, R30, R40, R41.",
+  "My simulation matches `np.convolve` exactly (`trigrid.py`)",
+  "**linear convolution** (the middle 5 outputs)",
+  "**circular convolution** (all 25 sites become triple junctions)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature on triangular arrays yet, so I can't claim it's new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's useful but not radically new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In your tri-grid with gated devices, both operands of the product can be live voltages.",
+    "That's what you need for matching a signal against a template that keeps changing, multiplying polynomials, and some attention-like operations."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's useful but not radically new. You can sum two matrix-vector products in one step.",
+    "If you leave one family floating, you get compositions like G_acᵀ + G_bcᵀ·D_b⁻¹·G_abᵀ, a matrix product formed physically through a hidden layer."
+   ]
+  }
+ }
+}

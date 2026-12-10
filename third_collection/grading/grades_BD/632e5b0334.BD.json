@@ -1,0 +1,160 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, the honest answer is that it's still linear. Ohm's law plus Kirchhoff's current law always gives *I = G·V*."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "You'd have a sparse, banded, three-sided crossbar"
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "you'd lose density compared with a full grid."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Lines in a plane cross O(N²) times, so you get a sparse slice of the N×N×N tensor, not all of it."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "For the full tensor you'd want three families of *planes* meeting in 3D. That's a fun idea, though very hard to build."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices only multiply approximately. It holds in a limited operating range"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "negative values need differential pairs of cells."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "An a–c device would have to pass through the b layer, though, so stacked a–b and b–c devices sharing the middle wire is the natural layout."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each c-line runs along one diagonal of the a×b matrix."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "The cell could be a triangle of devices (a–b, b–c, a–c) or a Y-shape meeting at a small floating node."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the c-lines floating, they act as a \"hidden layer.\" The network settles into a composed linear map (a Schur complement) in one step."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "if the three lines don't quite meet at one point, each triple point splits into three pairwise crossings. That pattern is a kagome lattice"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a product of two live input voltages, times a stored weight."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Your tri-grid lets you **write the matrix's diagonals live through the c-line voltages.** The input y builds a Toeplitz (constant-diagonal) matrix on the fly"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored weights W act as a per-tap mask on top."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two runtime signals (correlation, template matching, the query·key products in attention) is a real pain point for in-memory computing, and this geometry targets exactly that."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "For the full tensor you'd want three families of *planes* meeting in 3D."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate realistic memtransistor curves to see how good the multiplication really is"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points, a centered hexagon, which matches your shading."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Summed on the b-lines:\n\n **I_j = Σᵢ W_ij · x_i · y_(i−j+2)**\n\nWith all weights W = 1, that's exactly the **cross-correlation of x and y**. The simulation reproduces it to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "- **Real devices only multiply approximately.** It holds in a limited operating range, and negative values need differential pairs of cells.\n- **Fabrication.** Three layers stacked at the same point is plausible, since 3D stacked crossbars exist. An a–c device would have to pass through the b layer, though, so stacked a–b and b–c devices sharing the middle wire is the natural layout."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "That gives 19 triple points, a centered hexagon, which matches your shading.",
+  "The simulation reproduces it to machine precision."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "One version adds nothing.",
+   "reason": "The blanket dismissal of the passive version is contradicted by the reply's own floating-c Schur-complement mode, a distinct passive operating capability."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE054",
+   "quote": "Whichever line family you read as output, you get one of three related bilinear maps. A regular crossbar gives you the matrix and its transpose for free. Yours gives three rotations of the same operation.",
+   "reason": "With the c-line assigned as an insulated transistor gate, it cannot also serve as a current-summing readout bus; only two of the three readout rotations are available without a hypothetical symmetric three-terminal device."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Normal crossbars can only multiply an input by a stored weight.",
+   "reason": "This blanket comparison is false for conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Convolution on crossbars (by unrolling it into a Toeplitz matrix) and memtransistor arrays both exist.",
+    "The specific idea that \"the third line family indexes the diagonals\" might still be a fresh angle"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Convolution on crossbars (by unrolling it into a Toeplitz matrix) and memtransistor arrays both exist.",
+    "The specific idea that \"the third line family indexes the diagonals\" might still be a fresh angle"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "There are two small bonuses:",
+    "If you leave the c-lines floating, they act as a \"hidden layer.\" The network settles into a composed linear map (a Schur complement) in one step.",
+    "no new kind of computation, and you'd lose density compared with a full grid."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The other does something a normal crossbar can't.",
+    "Your tri-grid lets you **write the matrix's diagonals live through the c-line voltages.**",
+    "Multiplying two runtime signals (correlation, template matching, the query·key products in attention) is a real pain point for in-memory computing, and this geometry targets exactly that."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors, which are gate-tunable memristors, already exist."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

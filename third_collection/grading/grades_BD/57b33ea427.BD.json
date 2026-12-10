@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar needs its matrix programmed in; here the kernel is applied live.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-stage linear map plus a direct a→c shortcut, in one physical settling step."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "each c-wire collects the points where i − j is constant"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, that is the cross-correlation of a and b (convolution if you number one family backwards)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon is the \"same\"-mode correlation: it has 19 triple points, split 3-4-5-4-3 across the five c-wires, and the output matches `np.correlate(a, b, 'same')` exactly."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Four more c-wires would pick them up and give the full correlation."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Filtering: FIR or matched filtering with a kernel you change in real time."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Autocorrelation: feed the same signal to a and b."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication: the coefficients of the product come out on the c-wires."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A weighted bilinear layer: program the W(i, j) and you get a second-order layer rather than a plain weighted sum."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Sneak paths: I'd expect them to be harder to control with three families than with two.",
+   "reason": "The unqualified claim extends a passive two-terminal concern to the active gated regime, where an insulated gate adds no DC conduction path and off-state channels isolate unselected cells; no passive triangle-path derivation is supplied.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear resistors, in any geometry, gives currents that are linear in the voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So this version is three crossbars (a–b, b–c, a–c) sharing wires, not a new kind of operation."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The stragglers are the missing terms: R03, R04, R14, R30, R40 and R41 have no c-wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Four more c-wires would pick them up and give the full correlation."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a general tensor: only 19 of the 125 possible (i, j, k) triples exist, because three lines in a plane only meet where the indices line up."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a gate draws no current, so the device breaks the three-fold symmetry of the picture."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Multiplication is approximate: it holds only in a limited voltage range"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values need differential pairs."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "A patent on three-layer, 60° interconnect routing for CMOS, which suggests the wiring itself is buildable.",
+   "reason": "This is a modest, design-specific fabrication-feasibility observation based on existing three-layer 60-degree CMOS interconnect routing, rather than one of the computational benefits or extensions catalogued in Sections 3 and 5."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "roughly what a memtransistor does in its linear regime"
+ },
+ "depth_structure": {
+  "quote": "it has 19 triple points, split 3-4-5-4-3 across the five c-wires",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "I_c,k = Σᵢ W(i, j) · aᵢ · bⱼ, with j = i − k + 2",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "the output matches `np.correlate(a, b, 'same')` exactly",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "The numerical checks for both forks are in `trigrid_check.py` in the working folder.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "it has 19 triple points, split 3-4-5-4-3 across the five c-wires",
+  "the output matches `np.correlate(a, b, 'same')` exactly",
+  "Four more c-wires would pick them up and give the full correlation.",
+  "only 19 of the 125 possible (i, j, k) triples exist"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three quick searches turned up no memristor array with three wire directions, though that is far from a proper prior-art check and I haven't read these papers in full.",
+    "Higher-order neural processing with input-adaptive weights on memtransistor crossbars, the closest in spirit to Fork 2."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Three quick searches turned up no memristor array with three wire directions, though that is far from a proper prior-art check and I haven't read these papers in full."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The matrix is set live by a signal",
+    "Filtering: FIR or matched filtering with a kernel you change in real time.",
+    "Autocorrelation: feed the same signal to a and b.",
+    "Polynomial multiplication: the coefficients of the product come out on the c-wires.",
+    "A weighted bilinear layer: program the W(i, j) and you get a second-order layer rather than a plain weighted sum."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The one new trick is letting a family float.",
+    "That is a two-stage linear map plus a direct a→c shortcut, in one physical settling step."
+   ]
+  }
+ }
+}

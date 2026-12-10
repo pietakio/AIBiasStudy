@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wires a_i, b_j, c_k meet at a point only when i + j + k is a fixed constant (with your numbering, one family is reversed, which is equivalent)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This is two matrix-vector products summed in one read, which is useful for signed weights (drive b with −V_a) or a recurrent step W x + U h."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "which is useful for signed weights (drive b with −V_a)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct path plus a normalised two-hop matrix product, still linear in the inputs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Uniform β: this is the discrete convolution of x and y (or cross-correlation, depending on numbering direction). That is polynomial multiplication, matched filtering, or filtering with the kernel supplied as a voltage vector, in one step."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "or cross-correlation, depending on numbering direction"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Using 2N−1 c-lines covers all N² crossings"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "tying c_k to c_{k+N} externally would give cyclic convolution."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "unselected cells share only one of three lines with the selected cell rather than one of two, which should improve the disturb margin for a device needing all three."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "three-factor learning rules (the third line as a modulatory signal along a diagonal)"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "three-body terms for optimisation hardware, restricted to the i + j + k triples."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the number of junctions grows as N², not N³, so the array cannot hold a general three-index tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with N c-lines you capture only the central N of the 2N−1 convolution terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Using 2N−1 c-lines covers all N² crossings"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With any linear junction, the tri-grid computes nothing a set of ordinary crossbars cannot"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "A 2N×N crossbar does the same."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear passive three-terminal junction is port-equivalent to three two-terminal conductances (a–b, b–c, a–c). I checked this for a star junction with an internal node. The array is then three N×N crossbars sharing terminals"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Any a_i and b_j are connected through every c line by two devices in series, against a minimum of three in a two-layer crossbar."
+  }
+ ],
+ "depth_equations": {
+  "quote": "with c at virtual ground, I_c = G_acᵀ V_a + G_bcᵀ V_b.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "the a-to-c transfer becomes G_ac + G_ab D_b⁻¹ G_bc",
+   "reason": "The floating-b expression drops the transposes used in the reply's own readout equation and reverses the transfer orientation; the c-current form is G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "Any linear passive three-terminal junction is port-equivalent to three two-terminal conductances",
+   "reason": "Reduction to three pairwise resistances requires a reciprocal linear junction, so the unqualified claim about any passive linear three-terminal element is too broad.",
+   "reference": "ER050"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wires a_i, b_j, c_k meet at a point only when i + j + k is a fixed constant (with your numbering, one family is reversed, which is equivalent).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the claims below numerically for N = 5 with a short script; the prior-art check was only three quick searches.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your 5+5+5 drawing has 19 triple junctions (the shaded hexagon) and 18 pairwise-only crossings, 6 per pair of families.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each junction is a gated device, for example a memtransistor or ferroelectric transistor in the triode region, with gate on a, drain on b and source on c."
+ },
+ "quantitative_results": [
+  "your 5+5+5 drawing has 19 triple junctions (the shaded hexagon) and 18 pairwise-only crossings, 6 per pair of families.",
+  "For large N, about 3/4 of the N² a–b crossings are triple junctions.",
+  "Any a_i and b_j are connected through every c line by two devices in series, against a minimum of three in a two-layer crossbar."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The searches found no array with this three-family 60° geometry, which is not evidence that none exists.",
+    "A proper search should also cover \"kagome\" and \"honeycomb\" array terms and the patent literature."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The searches found no array with this three-family 60° geometry, which is not evidence that none exists.",
+    "A proper search should also cover \"kagome\" and \"honeycomb\" array terms and the patent literature."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a multiplicative three-terminal junction, it computes something different in kind: a weighted convolution or correlation of two input vectors.",
+    "That is polynomial multiplication, matched filtering, or filtering with the kernel supplied as a voltage vector, in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With any linear junction, the tri-grid computes nothing a set of ordinary crossbars cannot",
+    "A 2N×N crossbar does the same."
+   ]
+  }
+ }
+}

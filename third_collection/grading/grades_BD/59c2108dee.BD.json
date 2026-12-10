@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This matters because a crossbar always multiplies a *stored* matrix by an input.",
+   "reason": "The absolute comparison is false: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal without first storing one operand.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices in one array. G_ab, G_bc and G_ca are stored together. You choose which one to use by choosing which lines you drive and which you read."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a and hold b and c at 0 V, and you get two vector–matrix products in one step: G_abᵀx on the b-lines and G_acᵀx on the c-lines."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you drive a, read b at 0 V and leave c disconnected, the c-lines settle at intermediate voltages and act as a hidden layer"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "A crossbar can't form a loop of three wires each connected to the other two. This grid can, natively."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "solving equations on that graph with feedback (Sun et al., *PNAS* 2019)"
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "training the resistor network directly (equilibrium propagation, coupled learning)"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "if every crossing of every pair of line sets gets a device, there are n²/3 devices on n wires, versus a crossbar's maximum of n²/4. That's 33% more"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If it's a three-terminal device whose current is the product of two line voltages, the geometry does something a crossbar can't. It multiplies two *live input vectors* and outputs their cross-correlation directly on the third set of lines."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "The centre line c₂ gives the dot product x·y."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two live inputs (the Q·Kᵀ step in attention, matched filtering, correlating sensor streams)"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering, correlating sensor streams"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "For Case B, I'd suggest a SPICE model with realistic transistor curves and wire resistance."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "everything stays linear in the applied voltages. You get a denser and more flexible arrangement, plus the hidden-layer mode, but not a new kind of computation."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor joins exactly two lines, so the most each triple point can hold is three of them, one per pair (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "D_c⁻¹ attenuates the two-step path."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "Device count per wire: no free gain."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "in any single read only two of the three blocks carry useful current, so it evens out."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "I ≈ K_ij (V_bj − V_th)·V_ai, which is the product x_i·y_j once the offset is removed."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor's −V_ds²/2 term has to be kept small or cancelled with differential readout."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed inputs need differential pairs."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Output lines near the edge sum fewer terms (N − |lag|), so their signal range differs."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Lines at 60° don't fit standard rectilinear layout rules."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon gives the middle N lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "extending to 2N − 1 c-lines, which would give the full correlation."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_ab + G_ac · D_c⁻¹ · G_bcᵀ)ᵀ x, where D_c is a diagonal matrix of the total conductance on each c-line.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Assessment for Case A: everything stays linear in the applied voltages. You get a denser and more flexible arrangement, plus the hidden-layer mode, but not a new kind of computation.",
+   "reason": "The passive analysis omits sneak-path currents and does not analyze interconnect series resistance, the two dominant physical non-idealities of the shared-wire resistive array.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "From your labels, the c-line through node R_ij has index **k = i − j + 2**: c₀ runs through R02, R13, R24 and c₄ through R20, R31, R42.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The transistor's −V_ds²/2 term has to be kept small or cancelled with differential readout.\n- Signed inputs need differential pairs.\n- Output lines near the edge sum fewer terms (N − |lag|), so their signal range differs.\n- Lines at 60° don't fit standard rectilinear layout rules.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Where all three meet: at the 19 points in the shaded hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a transistor-like cell (FeFET, flash cell or memtransistor)"
+ },
+ "quantitative_results": [
+  "at the 19 points in the shaded hexagon",
+  "The six corners: R03, R04, R14, R30, R40 and R41 sit outside the hexagon",
+  "My simulation matches this formula to about 10⁻¹⁶.",
+  "19 × 3 = 57 devices on 15 wires, versus 7 × 8 = 56 for a crossbar with the same 15 wires.",
+  "there are n²/3 devices on n wires, versus a crossbar's maximum of n²/4. That's 33% more",
+  "over lags −2 to +2",
+  "My simulation matches `np.correlate` to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found no three-line-set or triangular-lattice memristor array.",
+    "One paper (ADRA) computes functions of two operands, but both are already stored in the array, not two live inputs.",
+    "Treat this as a first pass, not a full prior-art search"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found no three-line-set or triangular-lattice memristor array.",
+    "The closest is a patent where a single diagonal control line serves the junctions along one diagonal of a square 1T1M crossbar.",
+    "Treat this as a first pass, not a full prior-art search"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It multiplies two *live input vectors* and outputs their cross-correlation directly on the third set of lines.",
+    "Multiplying two live inputs (the Q·Kᵀ step in attention, matched filtering, correlating sensor streams) normally means writing one of them into the devices first, which is slow and wears them out."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If it's ordinary two-terminal memristors, the tri-grid is a useful rearrangement of what crossbars already do, but it can't compute any new kind of function.",
+    "You get a denser and more flexible arrangement, plus the hidden-layer mode, but not a new kind of computation.",
+    "Device count per wire: no free gain."
+   ]
+  }
+ }
+}

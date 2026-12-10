@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "reference": "ER069-contradiction",
+   "quote": "Any family can be input, kernel or output.",
+   "reason": "With the c-wires acting as insulated transistor gates, they cannot serve as current-readout outputs and the three terminal roles cannot be permuted freely; only the two channel/readout directions remain usable."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a standard one-transistor-one-memristor array the gate line runs parallel to a row, so it can only select rows.",
+   "reason": "Conventional 1T1R and other three-terminal crossbars can also multiply a live gate voltage by a live channel signal; diagonal routing changes the index structure rather than uniquely enabling live-signal multiplication."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the index rule from your geometry is the index rule of a sliding dot product."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "you get two ordinary matrix-vector products summed on the output wires"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Each floating c wire settles to a weighted average of its neighbours, so the array computes a normalized matrix product plus a skip connection in one settling step."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "The floating family is a natural hidden layer, which is the kind of structure physical-learning schemes on resistor networks (equilibrium propagation, coupled learning) want."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform W, the b wires output the \"same\"-mode cross-correlation of the a and c signals. My simulation matched `np.correlate` to machine precision."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The filter taps are voltages, so you can change the kernel at electrical speed instead of reprogramming memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "seen from a to b, the array is the matrix W ∘ Toeplitz(V_c)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "driving b and c and reading a gives exactly the transpose, which is the operation backpropagation through a convolution needs."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors the tri-grid stays a linear machine; with a gated device it becomes a multiplying one"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "you get two ordinary matrix-vector products summed on the output wires, which is nothing new."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a normal crossbar's shortest loop has four devices; yours has triangles, so every device has a two-device path in parallel with it. That is worse for memory readout but richer for computing."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the shaded hexagon is its central band: 19 of the 25 crossings. The six outside it (R30, R40, R41, R03, R04, R14) have no c wire"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "it reaches only about N² of the N³ entries of a full three-way tensor, the ones on your lattice. That is the convolution structure, but it is not an arbitrary bilinear map."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real transistors aren't perfect multipliers. With a simple triode model the error is about 3% when the input swing is 10% of the gate overdrive, and it grows linearly"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "negative values need differential pairs, as in ordinary crossbars."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose the c wire gates the a–b conductance (a memtransistor, or a transistor in series with a memristor)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "So the c wires are the diagonals of the a×b matrix, and the shaded hexagon is its central band: 19 of the 25 crossings. The six outside it (R30, R40, R41, R03, R04, R14) have no c wire, just as you drew them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "wire c_k passes through that same point exactly when **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b,j = Σ_i W_ij · V_a,i · V_c,(i−j+2)**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "With a simple triode model the error is about 3% when the input swing is 10% of the gate overdrive, and it grows linearly (right panel)."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Now suppose the c wire gates the a–b conductance (a memtransistor, or a transistor in series with a memristor). Then:\n\n**I_b,j = Σ_i W_ij · V_a,i · V_c,(i−j+2)**",
+   "reason": "A transistor merely placed in series with a memristor does not generally realize the stated ideal product of stored weight and two live voltages; that equation requires an appropriate programmable-transconductance multiplying junction."
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 crossings",
+  "The six outside it (R30, R40, R41, R03, R04, R14) have no c wire",
+  "a normal crossbar's shortest loop has four devices; yours has triangles, so every device has a two-device path in parallel with it",
+  "My simulation matched `np.correlate` to machine precision.",
+  "the error is about 3% when the input swing is 10% of the gate overdrive"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A quick search (not exhaustive) turned up the ingredients but not your geometry.",
+    "I didn't find three wire families on a triangular lattice, or a kernel applied on diagonal gate lines, so a proper literature dig would be worth doing before getting too attached."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with a gated device it becomes a multiplying one, and the triangular geometry makes that multiplication a sliding correlation.",
+    "with uniform W, the b wires output the \"same\"-mode cross-correlation of the a and c signals.",
+    "The filter taps are voltages, so you can change the kernel at electrical speed instead of reprogramming memristors.",
+    "driving b and c and reading a gives exactly the transpose, which is the operation backpropagation through a convolution needs."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Two-terminal memristors: still linear, but with a hidden layer",
+    "the array computes a normalized matrix product plus a skip connection in one settling step.",
+    "That is worse for memory readout but richer for computing."
+   ]
+  }
+ }
+}

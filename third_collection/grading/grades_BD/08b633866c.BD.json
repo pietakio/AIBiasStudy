@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can only multiply a live input by a stored weight.",
+   "reason": "This blanket comparison is false for conventional active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate signal by a live channel signal; it applies only to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Swapping which family plays which role (3 choices of gate × 2 directions = 6) is a turn: the same glass gives a different pattern.",
+   "reason": "For the proposed FET/memtransistor or 1T1R junctions, the gate terminal and gate wire family are fixed by the physical device, so boundary role swapping cannot provide three gate choices and six modes on the same array.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That rule makes the **c-lines the diagonals of the a×b matrix.**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "cutting off the corners gives exactly \"same-mode\" convolution with zero padding at the ends."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Cross-correlation of two live signals**, with each c-line output giving one lag. matches exactly"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The 5 c-line voltages *are* the kernel, so you can change it instantly without rewriting any memristors."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That's a physical version of **three-factor learning**, which neuroscience uses to describe dopamine-style signals that gate whether a synapse changes."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you could design devices that only switch when **all three** lines pulse together (each line gives about ⅓ of the switching threshold)."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A passive tri-grid is a rearranged crossbar, not a new kind of computer.",
+   "reason": "This summary overlooks the passive floating-family Schur-complement mode with its two-hop term and direct skip path, so passive operation is not exhausted by the clamped stacked-crossbar mode.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR006",
+   "quote": "Image kernels would need more line families or a stacked design"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's exactly a **banded matrix** with bandwidth 2. The six corners you left as plain two-line crossings (R30, R40, R41, R03, R04, R14) are the entries outside the band."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I checked this numerically: superposition holds exactly, so no input×input products appear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "which is just a sparse crossbar with the a and c inputs stacked together."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Not for the math. What matters is the connections (a square crossbar plus diagonal wires does the same job)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the transistor current has a V_ds²/2 error term. In the simulation, subtracting a reference cell (or using a differential pair) cancels it exactly"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you need three metal layers that meet at each cell."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With b-lines as outputs, you get I_b = G_ab·V_a + G_cb·V_c, which is just a sparse crossbar with the a and c inputs stacked together. I checked this numerically: superposition holds exactly",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "**Convolution where the kernel is set by voltages:** y_j = Σ_d z_d·x_{j+d}. The 5 c-line voltages *are* the kernel, so you can change it instantly without rewriting any memristors. matches `np.correlate(x, z, 'same')`",
+   "reason": "The sum over index differences is cross-correlation, as the reported np.correlate check confirms; calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels (c₀ passes through R02, R13, R24), the rule is:\n\n**k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "- **The triode squared term:** the transistor current has a V_ds²/2 error term. In the simulation, subtracting a reference cell (or using a differential pair) cancels it exactly, which is a standard analog trick.\n- **Fabrication:** you need three metal layers that meet at each cell. In a real layout each vertex is a small cell with slightly offset contacts, not a perfect point.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The full 5×5 a–b parallelogram has 25 crossings. You kept the 19 with |i − j| ≤ 2 (the formula is (3L²+1)/4 for L lines per family). That's exactly a **banded matrix** with bandwidth 2. The six corners you left as plain two-line crossings (R30, R40, R41, R03, R04, R14) are the entries outside the band.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor (Hersam group, MoS₂, *Nature* 2018) or a 1T1R cell used in analog mode would work."
+ },
+ "quantitative_results": [
+  "The full 5×5 a–b parallelogram has 25 crossings.",
+  "You kept the 19 with |i − j| ≤ 2",
+  "That's exactly a **banded matrix** with bandwidth 2.",
+  "The six corners you left as plain two-line crossings (R30, R40, R41, R03, R04, R14)",
+  "I checked this numerically: superposition holds exactly, so no input×input products appear.",
+  "matches `np.correlate(x, z, 'same')`",
+  "with each c-line output giving one lag. matches exactly",
+  "3 choices of gate × 2 directions = 6",
+  "each line gives about ⅓ of the switching threshold"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets new: a device that one line can control",
+    "I haven't searched the literature yet. Diagonal word lines in 1T1R arrays may have been tried"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Plain memristors alone don't add anything new",
+    "A passive tri-grid is a rearranged crossbar, not a new kind of computer."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The 5 c-line voltages *are* the kernel, so you can change it instantly without rewriting any memristors.",
+    "The second configuration multiplies **two live inputs** together",
+    "That's a physical version of **three-factor learning**"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Plain memristors alone don't add anything new",
+    "which is just a sparse crossbar with the a and c inputs stacked together.",
+    "A passive tri-grid is a rearranged crossbar, not a new kind of computer."
+   ]
+  }
+ }
+}

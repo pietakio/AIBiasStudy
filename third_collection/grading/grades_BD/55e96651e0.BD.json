@@ -1,0 +1,177 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "$y = Ax_1 + Bx_2$ (residual connections, two-stream fusion) in one shot instead of two passes plus digital add.",
+   "reason": "This implicitly understates a conventional crossbar: stacked row banks sharing output lines can also fuse two matrix-vector products in one analog step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A resistive **triangular mesh is the canonical finite-element discretization of the Laplacian** — with boundary terminals on three sides, your device computes a Dirichlet-to-Neumann map, i.e. it's a one-shot Poisson/Laplace solver.",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so this Poisson/Laplace-solver claim does not apply without explicitly cutting the wires into segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "Contract that with two input vectors and read the third family:",
+   "reason": "The reply previously assigned c_k to the insulated gate of the three-terminal device, then treats that same family as the z_k readout; an insulated gate cannot serve as the channel-current summing output bus.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "This one is categorically beyond a two-layer crossbar — no fixed matrix can multiply two live inputs.",
+   "reason": "The fixed-matrix argument applies to passive linear reads, but the unqualified claim about every two-layer crossbar is false for 1T1R and three-terminal memtransistor crossbars with live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "The triangular geometry is the *only* planar way to get three wires meeting at one point in a structured pattern",
+   "reason": "This uniqueness claim is false: an orthogonal crossbar augmented with diagonal or staircase-routed lines can realize the same triple-junction incidence graph.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE014",
+   "quote": "hold the $c$ wires at fixed voltages and you get $I_b = G_{ab}^T x + \\text{bias}$ — the bias vector of a neural layer, physically baked in, no extra DAC pass."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Accumulation in the wires:** $y = Ax_1 + Bx_2$ (residual connections, two-stream fusion) in one shot"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **product of two programmed matrices, in one passive settle time, with zero op-amps between stages**. Normally cascading two crossbars needs ADC/buffer/DAC in the middle; here the floating wires *are* the hidden layer. It's a one-shot two-layer linear network."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "since $D$ contains row sums, $D^{-1}A$ is naturally stochastic-matrix-flavored — Markov/random-walk propagation and normalization come out almost for free."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "since $D$ contains row sums, $D^{-1}A$ is naturally stochastic-matrix-flavored — Markov/random-walk propagation and normalization come out almost for free."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The Hankel/anti-diagonal structure isn't programmed, it's *where the wires physically meet*."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "your tri-grid with triple-point devices computes a **bilinear product of two live inputs** — correlation, matched filtering, $x * y$ — in one shot."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "coincidence of pulses on three lines gives you **three-factor learning rules** in-memory — $\\Delta G_{ij} \\propto x_i\\, \\delta_j \\cdot m$, with a neuromodulator-like gating signal $m$ broadcast on the green wires."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "it maps onto existing 1T1R / ECRAM arrays where the \"third family\" already exists as gate lines, just usually wasted on addressing instead of computing."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "**The convolution engine** fleshed out with realistic gated-device models (ECRAM-ish transconductance curves) instead of ideal multipliers."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "it's still **linear**. Resistors obey superposition, so no amount of clever two-terminal wiring gives you products of *inputs*."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "sign constraints get lifted the usual way, with differential pairs ($G^+ - G^-$)."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "fabrication needs three metal layers"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\big(G_{ab}^T + G_{bc}\\, D_c^{-1}\\, G_{ac}^T\\big)\\, x$$ … \"All three modes check out to machine precision\"",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ are **concurrent — all three pass through a single point — exactly when $i + j + k = N$**",
+   "reason": "The drawn labelling gives c = a - b + 2; the reply asserts a constant-sum relation without specifying the index reversal that would make it equivalent.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "concurrent — all three pass through a single point — exactly when $i + j + k = N$",
+   "reason": "The structural analysis omits the finite boundary geometry: the drawn 5×5×5 device has 19 triple junctions in a hexagonal active region and six a-b corner crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "That is **convolution / polynomial multiplication, hardwired by the geometry**. A bipartite crossbar computes a *fixed-matrix* linear map; your tri-grid with triple-point devices computes a **bilinear product of two live inputs** — correlation, matched filtering, $x * y$ — in one shot.",
+   "reason": "It moves between index-sum convolution and correlation without noting that converting between them requires reversing one input's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "a full Kirchhoff solve of your exact 5×5×5 geometry, no shortcuts",
+   "reason": "The passive analysis and reported verification do not address interconnect series resistance or the severe accidental floating-family sneak-path corruption, both dominant non-idealities for this device.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ are **concurrent — all three pass through a single point — exactly when $i + j + k = N$**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "with only two-terminal memristors everything stays linear (superposition is merciless); fabrication needs three metal layers … \"All three modes check out to machine precision\"",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your triangular grid is the **tripartite** generalization: three wire families $a$, $b$, $c$ (your pink / yellow / green highlighting is literally a 3-coloring!), and every pair of families crosses.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a device at a triple point can be **three-terminal** (think ECRAM or a gated memristor: channel between $a_i$ and $b_j$, gate on $c_k$)."
+ },
+ "quantitative_results": [
+  "All three modes check out to machine precision",
+  "the floating green wires really do make the physics compute $B D^{-1} A\\, x$ in a single settle, agreeing with the closed-form Schur complement to $10^{-17}$."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "I suspect the tri-grid wins on noise since there's no intermediate ADC quantization",
+   "reason": "Avoiding intermediate ADC quantization is plausible, but overall noise superiority is unverified and could be offset by floating-mode attenuation, device variation, and other analog noise sources."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Mode 3 — the triple points: this is the genuinely new thing"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "resistor-network PDE \"network analyzers\" were serious analog computing in the 1940s–50s, and you've just given them programmable weights."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "your tri-grid with triple-point devices computes a **bilinear product of two live inputs** — correlation, matched filtering, $x * y$ — in one shot.",
+    "coincidence of pulses on three lines gives you **three-factor learning rules** in-memory"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Driven everywhere** → three superposed MVMs at once, with free bias terms (affine layers in hardware).",
+    "**One family floating** → one-shot *matrix products* $BD^{-1}A$ — a two-layer network with no electronics between layers",
+    "Markov/random-walk propagation and normalization come out almost for free."
+   ]
+  }
+ }
+}

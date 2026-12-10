@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green line through that point is always c_k with **k = i − j + 2**. In a triangular lattice every crossing point is tied to all three indices by one linear rule."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Two inputs, one output, in one step.** That covers polynomial multiplication, cross-correlation (template matching, radar and sonar signal matching)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is just voltages on the c-lines, so you can change it every cycle without touching the memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with programmed G, weighted bilinear maps where one input reshapes the weights applied to the other. That last one is close to how attention works in transformers."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A symmetric tri-node could, in principle, read the same stored tensor along any of its three directions, which would give all the gradients of a bilinear layer from one physical array."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "They were digital and stepped in time, but the geometric idea is the same as yours. Yours would be a static, analog version of it."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a good next step would be to simulate it with a realistic memtransistor model and see how accurate the convolution stays with noise and nonlinearity."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the grid can't compute anything new.",
+   "reason": "This blanket dismissal of the passive linear regime ignores the floating-family Schur-complement mode, which provides a distinct two-layer linear map with a direct skip connection despite remaining linear.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The network stays linear, so superposition holds. The output for inputs (x, y) is just the output for x plus the output for y"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y of three resistors is also equivalent to a triangle of pairwise ones. So electrically it's three sparse crossbars that share nodes."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It doesn't store a general N×N×N tensor. Any two lines cross at most once, so you get about N² weights, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Edges also matter: in your 5-line grid the outputs sum over 3, 4, 5, 4, 3 terms, so you get a truncated convolution window."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The catch is that real memtransistors aren't symmetric, since gate and channel do different jobs."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three wire layers plus a vertical pillar at each triple point."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed inputs need differential or four-quadrant tricks."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak currents and wire-resistance voltage drops get harder to manage."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "And device nonlinearity sets how accurate the multiplication can be."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**z_j = Σ_i G_ij · x_i · y_(i−j+2)**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With all G equal, that is the **convolution of x and y**. I checked it against `np.convolve` and the two match exactly.",
+   "reason": "Under k = i − j + 2, the stated sum is a constant-difference cross-correlation; discrete convolution and polynomial multiplication require constant index sums or an explicitly stated reversal of one sequence, so exact agreement with np.convolve is not justified as written.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through that point is always c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "You'd need three wire layers plus a vertical pillar at each triple point. Signed inputs need differential or four-quadrant tricks. Sneak currents and wire-resistance voltage drops get harder to manage. And device nonlinearity sets how accurate the multiplication can be.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "So 19 of your 25 a–b crossings are true triple points. The other six are only two-way crossings: R03, R04, R14 at the top left and R30, R40, R41 at the bottom right. That's why your shaded region is a hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One example is a memtransistor: the current flows along one line, the third line acts as a gate, and current ≈ G · V_a · V_c."
+ },
+ "quantitative_results": [
+  "So 19 of your 25 a–b crossings are true triple points.",
+  "The other six are only two-way crossings: R03, R04, R14 at the top left and R30, R40, R41 at the bottom right.",
+  "my simulation confirms that to machine precision (~10⁻¹⁶)",
+  "I checked it against `np.convolve` and the two match exactly.",
+  "in your 5-line grid the outputs sum over 3, 4, 5, 4, 3 terms, so you get a truncated convolution window."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "They were digital and stepped in time, but the geometric idea is the same as yours. Yours would be a static, analog version of it.",
+    "Memtransistors (Hersam's group, *Nature* around 2018) are the most natural candidate for the triple-point device."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here the kernel is just voltages on the c-lines, so you can change it every cycle without touching the memristors.",
+    "**Two inputs, one output, in one step.** That covers polynomial multiplication, cross-correlation (template matching, radar and sonar signal matching) and, with programmed G, weighted bilinear maps where one input reshapes the weights applied to the other.",
+    "A symmetric tri-node could, in principle, read the same stored tensor along any of its three directions, which would give all the gradients of a bilinear layer from one physical array."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "the grid can't compute anything new.",
+    "So electrically it's three sparse crossbars that share nodes."
+   ]
+  }
+ }
+}

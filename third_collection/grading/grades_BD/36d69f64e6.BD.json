@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The roles rotate. Any two families can be inputs and the third the output.",
+   "reason": "For the FET-like gated junctions proposed, the insulated gate cannot serve as a current-summing readout, so the three readout roles cannot all be rotated as claimed.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Vertex R_ij sits on a-line *i* and b-line *j*, and the c-line through it is always **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "I checked it numerically: the hexagon gives exactly the 5 central lags of `np.correlate`, with no truncation error."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Extending the lines into a rhombus instead of a hexagon would give all 9 lags instead of the central 5."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the freedom to choose which line family is the output"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, that is the **cross-correlation of x and z**."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Summing stored conductances along each family gives three views at 60° to each other, like a small tomography scanner."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "If each of the three lines carries a third of the write voltage, a device on just one active line sees V/3 instead of V/2."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "To be honest, this version doesn't compute anything new in kind.",
+   "reason": "This blanket dismissal overlooks the passive cyclic floating-family Schur-complement mode with a direct skip path, which is a distinct operating mode rather than merely an ordinary stacked-crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear two-terminal resistors still computes a linear map."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star and triangle layouts are equivalent by the Y-Δ transform."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "It computes correlations, not arbitrary outer products, because the lattice rule restricts which input pairs can meet."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon gives exactly the 5 central lags of `np.correlate`"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Negative values need differential pairs, as in normal crossbars."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The gate has to respond linearly"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "line resistance will distort larger arrays"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "The hard part is a vertex that touches all three layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**y_j = Σᵢ w_ij · x_i · z_(i−j+2)**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The triangular lattice is the shape of convolution. **You've drawn a convolution engine.**",
+   "reason": "The stated constant-difference indexing computes cross-correlation, and calling it convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-line through it is always **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Negative values need differential pairs, as in normal crossbars.\n- The gate has to respond linearly, and line resistance will distort larger arrays.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That rule is why your shaded region is a hexagon with exactly 19 vertices: it's every (i, j, k) where all three indices fall in 0–4.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are gate-tunable memristors (memtransistors), electrochemical RAM (ECRAM), and ferroelectric FETs (FeFETs)."
+ },
+ "quantitative_results": [
+  "That rule is why your shaded region is a hexagon with exactly 19 vertices",
+  "I checked it numerically: the hexagon gives exactly the 5 central lags of `np.correlate`, with no truncation error.",
+  "Extending the lines into a rhombus instead of a hexagon would give all 9 lags instead of the central 5.",
+  "a device on just one active line sees V/3 instead of V/2"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "three multiplies running in parallel from shared inputs",
+   "reason": "No drive/read boundary conditions are given for this claim; the verified single-broadcast clamped mode produces two simultaneous matrix-vector products, so the claimed three-way parallelism cannot be validated as written."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with three-terminal devices it computes something genuinely different, a correlation between two live signals done in one analog step"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "To be honest, this version doesn't compute anything new in kind.",
+    "But it's an engineering improvement, not new computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your grid multiplies two live inputs in one analog step.",
+    "with three-terminal devices it computes something genuinely different, a correlation between two live signals done in one analog step"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It does give you some nice practical things: three multiplies running in parallel from shared inputs, and the freedom to choose which line family is the output.",
+    "with two-terminal devices it's a clever layout"
+   ]
+  }
+ }
+}

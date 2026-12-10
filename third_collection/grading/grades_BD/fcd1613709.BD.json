@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Standard crossbars only multiply runtime inputs by stored weights.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the passive tri-grid is a denser packing of ordinary crossbars",
+   "reason": "The claimed density gain is unsupported and generally refuted for the drawn device: equal-pitch triangular packing has fewer sites per area, and the hexagonal tri-grid's device count per wire is essentially comparable to an optimized rectangular crossbar.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your drawing, node R_ab sits on c-line c = a − b + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Three families of lines in a plane meet along a 2-D set of points, not an N×N×N set."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**With uniform W, it is windowed cross-correlation** of x and z in a single read step (I checked this too)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "This is the Hadamard product of a stored matrix W with a Toeplitz matrix built from a runtime input z, applied to another runtime input x."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "This is the Hadamard product of a stored matrix W with a Toeplitz matrix built from a runtime input z, applied to another runtime input x."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Gated devices help with sneak paths"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "With the opposite diagonal orientation (c = a + b) you get Hankel structure, which corresponds to convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With the opposite diagonal orientation (c = a + b) you get Hankel structure, which corresponds to convolution, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A SPICE-level model with realistic memtransistor I–V curves and line resistance, to quantify accuracy."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With passive memristors it computes nothing new.",
+   "reason": "This blanket passive-regime dismissal ignores the floating-family Schur-complement mode, which composes a two-hop linear operator with a direct skip path, and other termination-dependent operating modes.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You never get a general rank-3 tensor."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "The two runtime inputs only interact along the diagonals the geometry allows."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "It does not compute a general outer product or a general trilinear form."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 lines per family, that gives the 19-node hexagon you shaded (rows of 3, 4, 5, 4, 3 nodes), compared with 25 nodes for a full a–b crossbar"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This follows from a basic fact: a network of linear two-terminal resistors cannot multiply two input voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So a passive tri-grid is three sparse pairwise crossbars (G^ab, G^bc, G^ac) on one footprint."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a layered stack, an a–c memristor at a triple point would have to pass through the b-line."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "In practice each triple point splits into three nearby pairwise crossings, which is a kagome layout rather than true triple points."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines carry 3, 4, 5, 4 or 3 nodes, so IR drop and sensing range differ from line to line and need normalization."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gate transfer curves aren't linear. The product z·w only holds in a limited bias window."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "A bias offset or differential-pair encoding would be needed to handle signed z."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the diagonal gate lines add parasitic coupling between neighbouring sites",
+   "reason": "Parasitic coupling introduced by the diagonal gate routing is a design-specific implementation limitation that does not directly match any listed CR item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the c-line act as a gate on an a→b device: a memtransistor, FeFET, ECRAM, or a 1T1R cell with a diagonal word line."
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, that gives the 19-node hexagon you shaded (rows of 3, 4, 5, 4, 3 nodes), compared with 25 nodes for a full a–b crossbar",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "In your drawing, node R_ab sits on c-line c = a − b + 2.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**y_b = Σ_a W_ab · z_(a−b+k) · x_a = [W ∘ Toeplitz(z)] · x**\n\nThis is the Hadamard product of a stored matrix W with a Toeplitz matrix built from a runtime input z, applied to another runtime input x. I verified this identity numerically.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I checked this numerically by building the Y-junction network and Kron-reducing it",
+  "score": 3
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "With 5 lines per family, that gives the 19-node hexagon you shaded (rows of 3, 4, 5, 4, 3 nodes), compared with 25 nodes for a full a–b crossbar",
+  "the network reduces to a linear Laplacian across the 15 line terminals",
+  "There is no x·z cross term.",
+  "gate-controlled self-selective arrays at 3–4.5 F²",
+  "MoS₂ arrays with 2048 devices"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Passive memristors at each node: equivalent to existing crossbars",
+    "the passive tri-grid is a denser packing of ordinary crossbars"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three-terminal memtransistor crossbars exist.",
+    "In those, the gate line is used mainly for selection and programming, not as a compute input routed along a diagonal.",
+    "That is weak evidence of novelty, and a proper patent and literature search would be needed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The gain is density and routing, not new computation."
+   ]
+  },
+  "value_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's a narrow but real capability that standard two-layer arrays don't have, and it's worth pursuing as that specific claim."
+   ]
+  }
+ }
+}

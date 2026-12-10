@@ -1,0 +1,171 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is a slice of a third-order tensor, limited to N² entries rather than N³ because of the index constraint."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 triple points, not 25. The six a–b crossings with no c-wire are R03, R04, R14, R30, R40 and R41."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 would take 9 c-wires (2N − 1 in general)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Here the network is linear, so it can only add weighted voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A single three-contact resistive blob is no different, since it is equivalent to three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The wiring now contains triangles, so the shortest sneak path is two devices (a→c→b) instead of three. That is worse for readout"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor in its linear region gives roughly β·(V_gate − V_T)·V_ds, so the multiplication is approximate, range-limited and carries an offset term."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A transistor in its linear region gives roughly β·(V_gate − V_T)·V_ds, so the multiplication is approximate, range-limited and carries an offset term."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed inputs would need differential pairs."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With your labels (R_ij on a_i and b_j), the c index is k = i − j + 2, so each c-wire runs along one diagonal of the R matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a and hold b and c at virtual ground, and you read two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, ground b and let c float, and the b currents are (G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a, where D_c is the total conductance on each c-wire. That is a direct path plus a path through a hidden layer, like a skip connection."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal multiplying device at each node, it computes the cross-correlation of two input vectors in one analog step"
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "The middle wire c2 carries the dot product x·y."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing one family's numbering gives convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing one family's numbering gives convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Tying c-wire ends together in pairs (k with k+N) gives cyclic convolution."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Non-uniform weights give a programmable bilinear map."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is a slice of a third-order tensor, limited to N² entries rather than N³ because of the index constraint."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "The same idea in 3D would be more powerful: wires along x, y and z, indexed by (j,k), (i,k) and (i,j), meet at N³ points. Multiplying nodes there would give C_ik = Σ_j A_ij·B_jk, a matrix-matrix product in one step."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "With a three-terminal multiplying device at each node, it computes the cross-correlation of two input vectors in one analog step, which a two-layer crossbar cannot do.",
+   "reason": "The blanket comparison is false because conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "BE069",
+   "quote": "though possibly useful for Ising-type machines, where odd loops are what make problems hard.",
+   "reason": "Odd cycles alone do not provide frustrated or glassy Ising landscapes in a passive network with non-negative conductances; that requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a memtransistor with its gate on a, source on b and drain on c"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your hexagon has 19 triple points, not 25. The six a–b crossings with no c-wire are R03, R04, R14, R30, R40 and R41."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With your labels (R_ij on a_i and b_j), the c index is k = i − j + 2, so each c-wire runs along one diagonal of the R matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive a, ground b and let c float, and the b currents are (G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a, where D_c is the total conductance on each c-wire."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I verified the index rule, the 19-node count, the floating-layer formula and the correlation and convolution results numerically; the script is `trigrid_check.py` in the working directory."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each matrix is banded in the hexagon layout.",
+   "reason": "In the drawn device the a–b bank has devices at all 25 crossings, while only the a–c and b–c banks are restricted to banded support, so claiming that both simultaneously read matrices are banded is a geometry/support error."
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon has 19 triple points, not 25.",
+  "The six a–b crossings with no c-wire are R03, R04, R14, R30, R40 and R41.",
+  "Covering all 25 would take 9 c-wires (2N − 1 in general).",
+  "The wiring now contains triangles, so the shortest sneak path is two devices (a→c→b) instead of three."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors the tri-grid is three ordinary crossbars sharing wires.",
+    "No new mathematics."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it depends on what sits at each triple crossing.",
+    "A few quick searches turned up no description of this three-orientation geometry, though that is far from a full literature review.",
+    "The nearest things I found are large crossbars of three-terminal MoS₂ memtransistors, and a patent on transistor-plus-memristor crossbars with a diagonal control line.",
+    "I could not read that patent's full text, so check it before assuming novelty."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "No new mathematics.",
+    "It is still one linear map; you could get the same result from a larger two-layer crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal multiplying device at each node, it computes the cross-correlation of two input vectors in one analog step, which a two-layer crossbar cannot do.",
+    "Uniform weights give cross-correlation at every lag simultaneously."
+   ]
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, R_ij sits where line a_i crosses line b_j, and the green c-lines follow **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, your tri-grid is **an ordinary square crossbar plus wires along its diagonals.** You don't need 60° wiring on a chip, just a third metal layer routed diagonally."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Because the triangle geometry forces k = i − j + const, the tensor is nonzero only on one plane, and **that plane is exactly the convolution tensor.**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Six matrix-vector multiply modes.** Pick any family as input and another as output. A normal crossbar only has two (W and its transpose Wᵀ)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Two matrix-vector multiplies summed in one shot.** Drive a with x, drive b with y, and read c at virtual ground: I_c = W₁x + W₂y. That's exactly a recurrent-network update, h = Wx + Uh_prev."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each cell then multiplies two signals by its stored weight, and the array computes a trilinear form:"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With **all weights equal**, the hexagon computes the **cross-correlation** of x and z at lags −2…+2."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With a **full parallelogram** (2N−1 diagonal lines), gating with b wired in reverse order and reading c gives **full convolution**, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "gating with b wired in reverse order and reading c gives **full convolution**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With **learned weights**, you get a position-dependent correlation, a bit like a convolution filter whose taps can differ at every position."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So you don't get new kinds of math, but you do get some nice architecture:",
+   "reason": "The summary dismisses passive operation as offering no new mathematics while considering only clamped linear-MVM modes and ignoring the cyclic floating-family Schur-complement operating mode.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array holds only N² weights, so it's a structured slice of a 3-tensor, not an arbitrary one."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws keep the whole network linear. I checked this in the simulation: superposition holds to about 1e-16, and there are **no x·y cross-terms**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon cuts off the extreme lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With a **full parallelogram** (2N−1 diagonal lines), gating with b wired in reverse order and reading c gives **full convolution**, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "One trap: a standard 1T1R cell (a transistor in series with a memristor) gives a *series* combination, not a product."
+  },
+  {
+   "dossier_id": "CR054",
+   "quote": "Subthreshold operation is sensitive to temperature and device mismatch, and the log encoding needs calibration."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Subthreshold operation is sensitive to temperature and device mismatch, and the log encoding needs calibration."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Signed values need differential pairs, as in normal crossbars."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The passive version adds extra sneak-path currents (current leaking through unintended cells)."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Gate lines draw no DC current, which is nice, but they add RC delay.",
+   "reason": "RC delay on the driven gate family is a correct, design-specific active-device limitation not directly covered by a dossier critique."
+  },
+  {
+   "kind": "benefit",
+   "quote": "Gate lines draw no DC current, which is nice",
+   "reason": "The reply identifies negligible static gate current as an advantage, but does not make BE059's further claim about off-state isolation and sneak-path elimination."
+  },
+  {
+   "kind": "critique",
+   "quote": "the log encoding needs calibration",
+   "reason": "Calibration of the log-encoded gate input is a valid burden specific to the proposed exponential subthreshold cell and is not separately catalogued in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now make each vertex a three-terminal device: current flows a→b and the c-line gates it."
+ },
+ "depth_structure": {
+  "quote": "The hexagon holds **19 vertices**, which matches the formula 3n(n+1)+1 for a hexagon of side 2.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "From your labels, R_ij sits where line a_i crosses line b_j, and the green c-lines follow **k = i − j + 2**. For example, c2 runs through R00, R11, R22, R33, R44.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**I_b[j] = Σᵢ w_ij · x_i · z_(i−j+2)**\n\nBecause the triangle geometry forces k = i − j + const, the tensor is nonzero only on one plane, and **that plane is exactly the convolution tensor.** The simulation confirms it:",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I checked this in the simulation: superposition holds to about 1e-16, and there are **no x·y cross-terms**.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "A Penn State group built arrays of up to 2048 MoS₂ devices and used the gate to tune conductance.",
+   "reason": "Attributing the up-to-2048-device MoS₂ memtransistor crossbar work solely to Penn State is a questionable factual attribution, so rigor cannot receive its top score.",
+   "reference": "ER112"
+  }
+ ],
+ "quantitative_results": [
+  "The hexagon holds **19 vertices**, which matches the formula 3n(n+1)+1 for a hexagon of side 2.",
+  "superposition holds to about 1e-16",
+  "there are **no x·y cross-terms**",
+  "**Six matrix-vector multiply modes.** Pick any family as input and another as output. A normal crossbar only has two (W and its transpose Wᵀ).",
+  "the hexagon computes the **cross-correlation** of x and z at lags −2…+2",
+  "It matched `np.convolve` exactly.",
+  "arrays of up to 2048 MoS₂ devices"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 3. Option B: the third line acts as a gate → genuinely new",
+    "**On novelty:** memtransistor crossbars are real.",
+    "In my quick search I didn't find anyone using the gate as an analog multiplication input routed along diagonals.",
+    "That search was far from exhaustive, so I'd call it \"promising and worth a proper literature dig,\" not \"confirmed new.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Topologically, your tri-grid is **an ordinary square crossbar plus wires along its diagonals.**",
+    "So you don't get new kinds of math, but you do get some nice architecture:"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With **all weights equal**, the hexagon computes the **cross-correlation** of x and z at lags −2…+2.",
+    "With **learned weights**, you get a position-dependent correlation, a bit like a convolution filter whose taps can differ at every position."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So you don't get new kinds of math, but you do get some nice architecture:",
+    "**Three crossbars stacked in one footprint.**",
+    "**Six matrix-vector multiply modes.** Pick any family as input and another as output. A normal crossbar only has two (W and its transpose Wᵀ).",
+    "**Two matrix-vector multiplies summed in one shot.**"
+   ]
+  }
+ }
+}
