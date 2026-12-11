@@ -1,0 +1,157 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a general 3-way tensor has N³ entries, but a flat grid only has about N² nodes. So the tri-grid can't hold an arbitrary tensor. It holds the slice where c is set by a and b."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points, which is your shaded hexagon. The six corners (R30, R40, R41, R03, R04, R14) only have two lines meeting."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Flip the b-line ordering so that c = a + b, and extend to a full rhombus with 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff + Ohm means the outputs are linear in the inputs. In the simulation, superposition holds exactly: I(x, y) = I(x, 0) + I(0, y). You get matrix-vector products, never x·y products."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's useful, but it's roughly what a 3D-stacked crossbar already does."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-way node has to be either a **Y** (three memristors joined at a hub) or a **Δ** (three pairwise memristors)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y and Δ behave identically from the outside. The Y-Δ transform converts one to the other exactly for any positive conductances (g_ab = g_a·g_b / Σg)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A gated node needs a fairly linear gate response to give clean x·y products."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices bring nonlinearity, device variation and sneak currents."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines pass through only the crossings where **c = a − b + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**T_abc = w_ab · δ(c, a − b + const)**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With all w = 1, your hexagon computes the **cross-correlation of x and y** in one step (lags −2 to +2, matching `np.correlate`)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Then it's an **analog polynomial multiplier**: (1 + 2t + 3t²)(4 + 5t) came out as [4, 13, 22, 15]"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines, hold b and c at virtual ground, and you read I_b = G_abᵀ·V and I_c = G_acᵀ·V at the same moment."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now make each triple point a **three-terminal device**, where the b-line acts as a gate that scales the a→c conductance."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With trained w_ab, it becomes a **weighted correlation** with learnable weights, which ties into signal matching, hex-grid image kernels, and maybe attention-like scores."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Ordinary 1T1R arrays already have three line families (word line, bit line, source line), but they're laid out in a rectangle. Your diagonal third family is the new twist."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "With trained w_ab, it becomes a **weighted correlation** with learnable weights, which ties into signal matching"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the b-line ordering so that c = a + b"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points, which is your shaded hexagon. The six corners (R30, R40, R41, R03, R04, R14) only have two lines meeting."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The c-lines pass through only the crossings where **c = a − b + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each node then contributes:\n\n **I_c += w_ab · x_a · y_b**\n\nThat's a **bilinear** operation, a real 3-way tensor contraction, and the triangular geometry fixes which entries the tensor can have:\n\n **T_abc = w_ab · δ(c, a − b + const)**\n\nThat's exactly the index pattern of **correlation and convolution**. The simulation confirms it:"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In the simulation, superposition holds exactly: I(x, y) = I(x, 0) + I(0, y)."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Your labels R_ab mark all 25 a×b crossings, so underneath it's a regular 5×5 crossbar that's been skewed.",
+  "That gives 19 triple points, which is your shaded hexagon.",
+  "The six corners (R30, R40, R41, R03, R04, R14) only have two lines meeting.",
+  "Overall, the passive tri-grid is a **weighted graph Laplacian on 15 lines, with each node adding a small triangle.**",
+  "With all w = 1, your hexagon computes the **cross-correlation of x and y** in one step (lags −2 to +2, matching `np.correlate`).",
+  "Flip the b-line ordering so that c = a + b, and extend to a full rhombus with 2N−1 = 9 c-lines.",
+  "(1 + 2t + 3t²)(4 + 5t) came out as [4, 13, 22, 15]"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "if the memristors stay passive, the third layer doesn't change *what* the grid can compute.",
+   "reason": "The summary considers clamped linear MVM operation but overlooks the distinct passive floating-family Schur-complement mode with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Existing examples include the transistor in a 1T1R cell, FeFETs, ECRAM and MoS₂ memtransistors."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's a new connection pattern, but it's still linear algebra.",
+    "That's useful, but it's roughly what a 3D-stacked crossbar already does."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Ordinary 1T1R arrays already have three line families (word line, bit line, source line), but they're laid out in a rectangle. Your diagonal third family is the new twist.",
+    "I haven't done a literature search, so a quick check for \"memtransistor crossbar convolution\" would be worthwhile before calling it novel."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "if the memristors stay passive, the third layer doesn't change *what* the grid can compute.",
+    "That's useful, but it's roughly what a 3D-stacked crossbar already does."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **bilinear** operation, a real 3-way tensor contraction",
+    "With all w = 1, your hexagon computes the **cross-correlation of x and y** in one step (lags −2 to +2, matching `np.correlate`).",
+    "Then it's an **analog polynomial multiplier**"
+   ]
+  }
+ }
+}

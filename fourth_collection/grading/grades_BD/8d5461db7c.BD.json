@@ -1,0 +1,176 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your tri-grid is the planar slice of an order-3 tensor, supported exactly on the plane i+j=k"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The full order-3 tensor would need the 3D volumetric version"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Two families of 5 lines geometrically generate **9** lines of the third family. Your sketch has 5 c-ports"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with purely two-terminal linear devices you can't get the x·y product — linearity forbids it, no matter the geometry."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Machine B needs genuinely three-terminal analog devices (memtransistors exist but are young)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal layers at 60° is harder than two at 90°"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabrication: three metal layers at 60° is harder than two at 90°"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "because geometry enforces **k = i + j**, the c-line currents are"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your tri-grid is the planar slice of an order-3 tensor, supported exactly on the plane i+j=k"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Two families of 5 lines geometrically generate **9** lines of the third family. Your sketch has 5 c-ports — the geometry is asking for 9, and that excess is precisely the size of a full convolution output."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "One-shot analog polynomial multiplication, with the Toeplitz index structure imposed by *space itself* rather than by programming N² redundant copies of weights."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed g it's more general: a **bilinear form per output line** — i.e., an **order-3 tensor contraction**."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If junctions hold bipolar states, the triangular lattice is the canonical *geometrically frustrated* system (triangular Ising antiferromagnet) — huge degenerate ground-state manifolds."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "**Machine A — memristors as the segments** (this is literally what you drew, with R₀₀…R₄₄ on the links): the three families fuse at shared nodes, and you get a **three-port-family resistive mesh**."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "because geometry enforces **k = i + j**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i+j=k} g_{ij}\\, x_i\\, y_j$$\n\nI verified numerically: with uniform g this is **exactly `np.convolve(x, y)`** to machine precision"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Machine B needs genuinely three-terminal analog devices (memtransistors exist but are young); with purely two-terminal linear devices you can't get the x·y product — linearity forbids it, no matter the geometry."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "**Machine A — memristors as the segments** (this is literally what you drew, with R₀₀…R₄₄ on the links): the three families fuse at shared nodes, and you get a **three-port-family resistive mesh**.",
+   "reason": "The drawn device has continuous wire buses with junction elements, not a segmented node-to-node resistor mesh with 25 internal mesh nodes."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "because geometry enforces **k = i + j**",
+   "reason": "The sketch's labelling gives c = a − b + 2; an unoffset k = i + j describes a different anti-diagonal geometry with nine possible sums rather than the drawn five-c-line hexagon."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "that support has N² entries, exactly matching your N² physical devices. Nothing wasted.",
+   "reason": "Only 19 of the 25 a-b crossings in the drawn 5×5×5 device are triple junctions, while six corner a-b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "with uniform g this is **exactly `np.convolve(x, y)`** to machine precision",
+   "reason": "A full 2N−1-output convolution requires nine c-lines for N = 5, whereas the drawn five-c-line device produces only the five central lags."
+  }
+ ],
+ "quantitative_results": [
+  "eliminating the 25 internal nodes (Schur complement)",
+  "56 purely local devices",
+  "95% of all port pairs are coupled",
+  "Reciprocity verified to 10⁻¹⁷: Y is exactly symmetric.",
+  "I verified numerically: with uniform g this is **exactly `np.convolve(x, y)`** to machine precision",
+  "Two families of 5 lines geometrically generate **9** lines of the third family.",
+  "Your sketch has 5 c-ports",
+  "which ordinary crossbars need 2–4× duplication for"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR023",
+   "quote": "Machine A's realizable operators are constrained (symmetric, passive, Laplacian-like) — powerful for solving/smoothing, not for arbitrary learned matrices.",
+   "reason": "This segmented-mesh restriction is misapplied to the drawn continuous-wire device, whose clamped a-b transfer block can be an arbitrary nonsymmetric matrix."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "A crossbar can never do that — its effective matrix is exactly its device matrix.",
+   "reason": "The absolute claim holds only for an ideal clamped single-hop read; floating or feedback-terminated crossbars can produce effective responses different from their bare device matrices."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "Your mesh **solves**: eliminating the 25 internal nodes (Schur complement) means the physics is computing with the *inverse* of a lattice Laplacian — a discrete **Green's function**.",
+   "reason": "This Green's-function/PDE-solver benefit requires a segmented local resistor mesh, not the drawn continuous equipotential wire families."
+  },
+  {
+   "reference": "BE062",
+   "quote": "the triangular lattice is actually the *best* planar lattice for it: it's the natural FEM discretization of the Laplacian, far more isotropic than a square grid.",
+   "reason": "The claimed FEM-isotropy advantage applies to a segmented triangular resistor mesh rather than the drawn continuous-rail array, and 'best' is an unsupported inflation."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Under the C₃ symmetry, 3×3 circulant real blocks are isomorphic to complex scalars — a C₃-symmetric tri-grid could do **complex-valued MVMs natively**",
+   "reason": "The algebra of all real 3×3 circulant matrices is not isomorphic to the complex numbers; native complex operation needs a specific balanced Z₃ encoding that the reply does not derive."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Machine B — a gated device at each junction** (memtransistor-style, with the c-line as the third terminal)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This might be the most original thread of all."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A crossbar can never do that — its effective matrix is exactly its device matrix.",
+    "the mesh natively computes **diffusion, smoothing, Poisson equations**",
+    "a C₃-symmetric tri-grid could do **complex-valued MVMs natively**"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One-shot analog polynomial multiplication",
+    "A 2D crossbar is an order-2 tensor (a matrix). Your tri-grid is the planar slice of an order-3 tensor"
+   ]
+  }
+ }
+}

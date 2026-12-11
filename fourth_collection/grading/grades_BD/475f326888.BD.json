@@ -1,0 +1,184 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-lines pass through the junctions where\n\n **c = a − b + 2**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "| Extend to 2N−1 c-lines (rhombus instead of hexagon) | Full linear convolution / polynomial product (verified) |"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "| W = all ones | Windowed cross-correlation of x and z in one analog step |"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Input-dependent (\"dynamic\") weights normally mean rewriting the memristors, which is slow and wears them out, or doing the multiplication digitally. Here the third line family supplies them electrically."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**y_b = Σ_a W_ab · x_a · z_(a−b+2)**, which is **y = (W ∘ T(z))ᵀ x**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Possible uses include matched filtering and time-delay estimation, dynamic/conditioned convolution layers, and second-order (Volterra-type) filter terms."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Have you considered closed-loop operation (op-amp feedback, as in one-step crossbar matrix inversion)? With multiplicative junctions that could solve systems whose matrix is set by the input, (W ∘ T(z))x = b."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "If the junctions are passive two-terminal memristors, the tri-grid computes nothing a standard crossbar can't.",
+   "reason": "This blanket dismissal shortchanges the passive cyclic floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip path rather than merely an ordinary crossbar operation."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In this plane, the tri-grid can only hold a sparse, diagonally indexed slice of such a tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general three-index weight tensor T_abc has N³ entries and would need a true 3D volume of devices."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "only **19 of the 25** a–b crossings are true triple junctions: the shaded hexagon. R03, R04, R14, R30, R40 and R41 have no c-line"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Extend to 2N−1 c-lines (rhombus instead of hexagon)"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In the hexagon, central lines carry 5 junctions and edge lines carry 3. That gives uneven IR drop and per-line gain, which would need calibration."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**It cannot multiply one input by another.** In this regime the triangular geometry is a layout choice, not a new kind of computation."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't connect three lines. The options are three memristors in a delta (Δ) or a star (Y) around a floating node, or a stacked layer a–M–b–M–c."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Star-delta equivalence means Y gives nothing beyond Δ."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "A shear transformation maps the triangular lattice onto a square crossbar plus one set of diagonal lines (see `trigrid_topology.png`). The circuit behaviour depends only on the topology."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "There the stored weight enters *additively*: you get an unweighted correlation plus a weighted matrix multiply, not W·x·z."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "With a gated device the three families no longer play equivalent roles (gate vs. source/drain), so the threefold symmetry of the drawing is lost electrically."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "A clean weighted three-way product points to subthreshold operation, with the usual costs in speed, temperature sensitivity and device mismatch."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR054",
+   "quote": "A clean weighted three-way product points to subthreshold operation, with the usual costs in speed, temperature sensitivity and device mismatch."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**y_b = Σ_a W_ab · x_a · z_(a−b+2)**, which is **y = (W ∘ T(z))ᵀ x**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "In effect you get three banded crossbars (a–b, b–c, c–a) laid on top of each other.",
+   "reason": "The a–b coupling is not banded in the drawn device: it has devices at all 25 a–b crossings, including the six corners without c-lines; only the a–c and b–c banks are banded."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "| Extend to 2N−1 c-lines (rhombus instead of hexagon) | Full linear convolution / polynomial product (verified) |",
+   "reason": "Constant-difference indexing natively produces cross-correlation; full linear convolution or polynomial multiplication additionally requires reversing one input sequence, which the reply does not note."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Any of these is a linear resistive multiport.",
+   "reason": "The reply treats memristive junctions as unconditionally linear without identifying this as a small-signal read idealization or addressing intrinsic memristor nonlinearity."
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**c = a − b + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A clean weighted three-way product points to subthreshold operation, with the usual costs in speed, temperature sensitivity and device mismatch. Signed values need differential pairs.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "only **19 of the 25** a–b crossings are true triple junctions: the shaded hexagon. R03, R04, R14, R30, R40 and R41 have no c-line",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidate devices are memtransistors, floating-gate transistors, FeFETs or ECRAM."
+ },
+ "quantitative_results": [
+  "only **19 of the 25** a–b crossings are true triple junctions",
+  "In the hexagon, central lines carry 5 junctions and edge lines carry 3."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "A clean weighted three-way product points to subthreshold operation, with the usual costs in speed, temperature sensitivity and device mismatch.",
+   "reason": "The speed or bandwidth penalty of low-current subthreshold translinear operation is a correct limitation of this proposed implementation; the dossier separately covers temperature sensitivity and mismatch but not this speed cost."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Separately, three-terminal MoS₂ memtransistor crossbars have been demonstrated. In a quick search I found nothing that combines the two to compute correlation or convolution, but a proper patent and literature search should come before relying on that.",
+    "If each junction is a three-terminal multiplicative device, it becomes a strict generalization of a crossbar, with a useful structure that comes directly from the triangular geometry."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## 2. Passive junctions (Δ, Y or stacked memristors): nothing new computationally",
+    "One patent already describes memristor crossbars with diagonal interconnect lines, used for programming/training with two-terminal cells."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If each junction is a three-terminal multiplicative device, it becomes a strict generalization of a crossbar, with a useful structure that comes directly from the triangular geometry.",
+    "Possible uses include matched filtering and time-delay estimation, dynamic/conditioned convolution layers, and second-order (Volterra-type) filter terms."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the junctions are passive two-terminal memristors, the tri-grid computes nothing a standard crossbar can't.",
+    "In this regime the triangular geometry is a layout choice, not a new kind of computation."
+   ]
+  }
+ }
+}

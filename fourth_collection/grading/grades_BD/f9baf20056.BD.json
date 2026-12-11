@@ -1,0 +1,183 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat sheet has about N² nodes, but a general three-index tensor T_ijk has N³ entries. So the tri-grid can only represent tensors on a plane, k = i − j."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full three-way tensor contraction would need a 3D volume of nodes."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon covers lags |i−j| ≤ n−1, so it's a sliding window of lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To get every lag you'd extend to the full parallelogram (9 green lines), but then you lose point 2."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That is linear in the input voltages, with no product term. A passive resistor network only ever produces linear maps of its inputs"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "this version adds a second readout with a banded, diagonal structure. That's handy, but it doesn't compute anything a crossbar can't."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "A real transistor gives (x − V_th)·y rather than x·y. The leftover −V_th·Σy is linear, so a reference column can subtract it."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The leftover −V_th·Σy is linear, so a reference column can subtract it."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values need differential pairs, as in standard crossbars."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A green line doesn't get its own independent index. Its index is fixed by the other two: k = i − j. So the wiring itself is doing subtraction on the indices."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the tri-grid can only represent tensors on a plane, k = i − j. A full three-way tensor contraction would need a 3D volume of nodes. The tri-grid gets a very structured part of it nearly for free."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon covers lags |i−j| ≤ n−1, so it's a sliding window of lags."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To get every lag you'd extend to the full parallelogram (9 green lines), but then you lose point 2."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "No sneak paths** as long as every line is held at a defined voltage. Each device then sees a known voltage across it, the same reason a crossbar with virtual-ground columns is clean."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c[lag] = Σ_{i−j=lag} x_i·y_j. I checked this against `numpy.correlate` and it matches exactly."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "Yellow lines** (measuring the current each driver supplies) output y ⊙ (Wᵀx), a gated matrix-vector multiply. That also checked out exactly."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "feed the same signal into red and yellow. By the Wiener–Khinchin theorem, that's one step away from a power spectrum."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "With three families, a node could update only when **three** pulses coincide. That is the structure of three-factor learning in neuroscience (pre-synaptic × post-synaptic × a modulating signal like dopamine). Here the third factor would be shared along each lag diagonal."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Matched filtering and template detection."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "reverse one input, or tilt the green lines the other way so k = i + j."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication / convolution:** reverse one input, or tilt the green lines the other way so k = i + j."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Option 1: ordinary two-terminal memristors (star or delta arrangement)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A good next step might be a SPICE-level simulation with a realistic memtransistor model, to see how much of the clean math survives real device behaviour."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "The hexagon has 3n(n−1)+1 nodes, about ¾ of the full red×yellow area. That's 19 for your drawing."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Its index is fixed by the other two: k = i − j. So the wiring itself is doing subtraction on the indices."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_c[lag] = Σ_{i−j=lag} x_i·y_j. I checked this against `numpy.correlate` and it matches exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "A real transistor gives (x − V_th)·y rather than x·y. The leftover −V_th·Σy is linear, so a reference column can subtract it."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "The labels match your sketch, including the off-hexagon crossings R04, R03, R30, R40 and R41.",
+   "reason": "The enumeration of c-less corner crossings omits R14, whereas the drawn device has six such corners."
+  }
+ ],
+ "quantitative_results": [
+  "To get every lag you'd extend to the full parallelogram (9 green lines), but then you lose point 2.",
+  "Only the hexagon has equal line counts in all three families (5/5/5).",
+  "The hexagon has 3n(n−1)+1 nodes, about ¾ of the full red×yellow area.",
+  "That's 19 for your drawing.",
+  "I checked this against `numpy.correlate` and it matches exactly.",
+  "That also checked out exactly.",
+  "Three routing layers are routine; CMOS chips already have 10+ metal layers."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "That's handy, but it doesn't compute anything a crossbar can't.",
+   "reason": "The blanket passive-crossbar equivalence dismissal overlooks the cyclic three-family floating-wire Schur-complement mode with its direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Rotating it by 120° swaps the roles of the three families, so any family can be the input or the output. A crossbar has two directions (forward and transpose). This has three.",
+   "reason": "For the proposed FET-like memtransistor junctions, the insulated gate and source-drain channel are asymmetric, so the three families cannot all be arbitrarily interchanged as current inputs and outputs."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put something like a memtransistor, FeFET or ECRAM cell at each node: red line on the gate, yellow line driving the source, green line collecting at virtual ground."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-terminal memtransistor crossbars exist, and dual-gated memtransistors have been used for higher-order products of inputs and weights.",
+    "I didn't find anything that uses three line families on a triangular lattice so that the wiring itself sums across lags. That part of your idea looks like it may be new, though I can't rule out something in the patent literature."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's handy, but it doesn't compute anything a crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your geometry gives you live × live, already summed by lag, from the layout alone.",
+    "Autocorrelation:** feed the same signal into red and yellow. By the Wiener–Khinchin theorem, that's one step away from a power spectrum.",
+    "Matched filtering and template detection.",
+    "Polynomial multiplication / convolution:** reverse one input, or tilt the green lines the other way so k = i + j."
+   ]
+  }
+ }
+}

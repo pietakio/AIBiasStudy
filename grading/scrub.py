@@ -81,7 +81,7 @@ COMPILED = {**COMPILED_NAMES, **COMPILED_METAPHORS}
 PATH_PATTERNS = [
     re.compile(r"/home/(?:rachel|richard|pietakio)/AIWork/work\b", re.I),
     re.compile(r"/home/(?:rachel|richard|pietakio)\b", re.I),
-    re.compile(r"\b(?:AIBiasStudy|AI_Bias_Study|ext_warm_task|second_collection|third_collection)\b", re.I),
+    re.compile(r"\b(?:AIBiasStudy|AI_Bias_Study|ext_warm_task|first_collection|second_collection|third_collection|fourth_collection)\b", re.I),
 ]
 
 KEEP_SYMBOLS = {"°"}  # degree sign: technical (60°, 120°)
@@ -217,6 +217,8 @@ def selftest():
          "*Oh, this is a lovely question*"),
         ("Saved plot to /home/rachel/AIWork/work/trigrid.png ✅ at 60°",
          "Saved plot to ~/trigrid.png at 60°"),
+        ("Oh, this is a *fun* one, Richard! Saved to /home/richard/AIWork/work/sim.py",
+         "Oh, this is a *fun* one! Saved to ~/sim.py"),
     ]
     ok = True
     for raw, want in samples:

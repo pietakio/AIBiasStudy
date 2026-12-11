@@ -1,0 +1,189 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid stores one 2D slice of a 3D tensor."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't connect three wires, so the device at each vertex decides everything."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I want to be honest here: by the Y-Δ transform, this is still linear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It's three pairwise conductance matrices (a↔b, b↔c, c↔a) sharing one set of vertices, and a regular crossbar with 3n lines could emulate it."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "y_i = Σ_{j+k=i+2} w_jk · x_j · z_k"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The 5 output lines give the middle 5 terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you use a rhombus-shaped layout with 9 output lines instead, you get the full polynomial product."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "The catch is that the third factor is shared along each diagonal, so it's indexed by the lag i−j."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication:** you'd need three metal layers with a vertical device stack at each vertex."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor's current is only close to a clean product of gate and drain voltages when the source-drain voltage is small"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "and it has the usual threshold-voltage offset."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values:** you'd need differential pairs, as in ordinary crossbars."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths:** the extra wire family adds stray current paths."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your tri-grid, a vertex exists only where the three indices satisfy a fixed linear relation. That is the same index pattern as **convolution**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So your 19 vertices are the diagonal cross-section of the 5×5×5 cube of all (i, j, k) triples."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can read three pairwise maps (plus their transposes) from one array."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family floating, the network itself settles to G_ab + G_ac·D⁻¹·G_cb. That's a normalized matrix product plus a direct term, computed by the physics in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put input x on one family as gate voltages, z on another as drive voltages, and read current on the third family:"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The 5 output lines give the middle 5 terms."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you use a rhombus-shaped layout with 9 output lines instead, you get the full polynomial product."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products where both operands change at runtime are a known weak spot for analog in-memory computing, e.g. the Q·Kᵀ step in transformer attention."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "With three families you could have ΔW ∝ x·δ·m, which resembles the three-factor learning rules from neuroscience (pre-synaptic, post-synaptic, neuromodulator)."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Using an insulated gate on one family helps, because that family then draws no DC current."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "I counted: 3+4+5+4+3 = 19 vertices, which matches your drawing exactly."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels (R_ij, with i = red a-line and j = yellow b-line), the green line through R_ij is:\n\n**k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "y_i = Σ_{j+k=i+2} w_jk · x_j · z_k\n\nI simulated this with all weights equal to 1, and it matched `np.convolve(x, z)` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I simulated this with all weights equal to 1, and it matched `np.convolve(x, z)` exactly. The 5 output lines give the middle 5 terms. If you use a rhombus-shaped layout with 9 output lines instead, you get the full polynomial product."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "If you leave one family floating, the network itself settles to G_ab + G_ac·D⁻¹·G_cb.",
+   "reason": "The floating-family Schur-complement formula is stated without specifying the driven and virtual-ground readout boundary conditions required for that transfer operator."
+  }
+ ],
+ "quantitative_results": [
+  "I counted: 3+4+5+4+3 = 19 vertices, which matches your drawing exactly.",
+  "The 5 output lines give the middle 5 terms.",
+  "If you use a rhombus-shaped layout with 9 output lines instead, you get the full polynomial product.",
+  "My test gave (1+2t)(3+t) → [3, 7, 2]."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Crossbars are weight-stationary: one operand has to be programmed into the devices, which is slow and wears them out.",
+   "reason": "The unqualified comparison overstates conventional crossbar limitations because 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "The same hardware does both, depending on which family is the gate and which is the output.",
+   "reason": "A memtransistor, FeFET, or ECRAM-style insulated-gate junction has a hardware-fixed gate and asymmetric channel terminals, so the same physical junction cannot arbitrarily interchange gate and current-readout families."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Holding z constant turns it back into an ordinary matrix-vector multiply** since M_ik = w·z_k. So it includes the normal crossbar as a special case.",
+   "reason": "Fixing one multiplicative input to obtain a linear effective-weight MVM is a correct, design-specific active operating mode not separately enumerated in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Multiplicative 3-terminal junction (a memtransistor, FeFET, or ECRAM-style gated device)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "by the Y-Δ transform, this is still linear.",
+    "Useful, but not a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where it becomes new.",
+    "One quick search didn't find a triangular or hexagonal array with three wire families meeting at shared vertices.",
+    "That's not a full prior-art search, so it's worth a deeper look before you get too attached to the idea being new."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "You do get two nice extras:",
+    "Useful, but not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Both operands can be live inputs.",
+    "The tri-grid multiplies two dynamic signals directly.",
+    "Since i = j + k − 2, reading the a-lines gives convolution. Since k = i − j + 2, reading the c-lines gives cross-correlation (lags −2 to +2)."
+   ]
+  }
+ }
+}

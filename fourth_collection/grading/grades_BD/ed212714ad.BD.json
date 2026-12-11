@@ -1,0 +1,200 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can only do a linear map with fixed weights.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads are linear, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From the labels in your sketch, the c-line passing through node R_ij is k = i − j + 2 (R00→c2, R01→c1, R10→c3, R02→c0)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Any three-way interaction is therefore confined to a single plane of the N×N×N index cube (19 of 125 entries here). You can't get a general three-way tensor this way. You get one structured slice of it."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With uniform weights it is exactly a 5-tap correlation: y_j = Σ_m z_m x_(j+m−2), which matches `np.correlate(x, z, 'same')` in the simulation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "I_b = G_abᵀx and I_c = G_acᵀx. That is two ordinary banded matrix–vector multiplies sharing one input."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Source and drain are symmetric, so driving b and reading a gives the transposed convolution with the same kernel, which is what backpropagation needs."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "solving the circuit gives I_b = (G_abᵀ + G_bc D_c⁻¹ G_acᵀ)x."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Paths through the c-lines fill in the band, and the simulation confirms the effective matrix becomes fully dense."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The convolution kernel comes from the c-line voltages, so you can change it at run time without reprogramming any device."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform weights you get a weighted, position-dependent convolution."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Sneak paths: gated devices help, since off-gates isolate nodes, but the floating-line modes above would bring the problem back."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Now put a gated device at each node: the channel runs between a_i and b_j, and the gate is c_k. Examples are memtransistors and other gate-tunable non-volatile devices."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Full three-way symmetry would need three devices per node, each gated by the third line."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Choose a device model, e.g. a MoS₂ memtransistor or a ferroelectric FET (FeFET), and simulate the multiply error including the V_DS² term."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So with passive devices, the third layer gives density and routing options, but no new operation.",
+   "reason": "This blanket summary dismisses the passive floating-family Schur-complement mode that the reply itself derives, which provides a two-layer linear map with a skip path in one settling operation rather than merely density and routing options.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two non-parallel lines meet at most once, so (i, j) always fixes k. Any three-way interaction is therefore confined to a single plane of the N×N×N index cube (19 of 125 entries here). You can't get a general three-way tensor this way."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 triple nodes, not 25. The six a–b crossings with no c-line, R03, R04, R14, R30, R40 and R41, are exactly the ones you drew dashed. So your hexagon is the set |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines carry different loads. The a-lines have 3, 4, 5, 4 and 3 nodes. That affects normalisation and IR drop."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It's still linear in voltage, just with coupled weights."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is two ordinary banded matrix–vector multiplies sharing one input. It's denser, but it isn't a new kind of computation."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a \"triple node\" is really three pairwise devices (a–b, b–c, c–a) placed at the same spot, a Δ (delta) arrangement."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "One floating centre node per site with three memristors (Y arrangement): this converts to an equivalent Δ with g_ab = g_a·g_b/Σg."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "This is still linear, and the effective weights depend on each other in a complicated way, so they are harder to program."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: gated devices help, since off-gates isolate nodes, but the floating-line modes above would bring the problem back."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gate draws almost no current, though, so c can only serve as an input."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the triode current I ≈ k[(V_G − V_T)V_DS − V_DS²/2] has a quadratic term. You'd need a small V_DS, differential pairs, or a calibrated nonlinearity."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you need at least three metal layers plus the device layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "lines at 60° break the Manhattan (right-angle) routing most design rules assume."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are memtransistors and other gate-tunable non-volatile devices."
+ },
+ "depth_structure": {
+  "quote": "19 triple nodes, not 25. The six a–b crossings with no c-line, R03, R04, R14, R30, R40 and R41, are exactly the ones you drew dashed. So your hexagon is the set |i − j| ≤ 2.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "From the labels in your sketch, the c-line passing through node R_ij is k = i − j + 2 (R00→c2, R01→c1, R10→c3, R02→c0).",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "solving the circuit gives I_b = (G_abᵀ + G_bc D_c⁻¹ G_acᵀ)x. Paths through the c-lines fill in the band, and the simulation confirms the effective matrix becomes fully dense.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "the triode current I ≈ k[(V_G − V_T)V_DS − V_DS²/2] has a quadratic term. You'd need a small V_DS, differential pairs, or a calibrated nonlinearity.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The a–b matrix is banded with five diagonals",
+   "reason": "In the drawn device the a–b bank has devices at all 25 crossings, including the six c-less corners; only the a–c and b–c incidence maps are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "With non-uniform weights you get a weighted, position-dependent convolution. Uses include adaptive filtering, attention-like products of two signals, and polynomial multiplication.",
+   "reason": "The native constant-difference summation is cross-correlation, and discrete convolution or polynomial multiplication requires reversing one input's index order, which the reply does not state.",
+   "reference": "ER010"
+  }
+ ],
+ "quantitative_results": [
+  "19 triple nodes, not 25.",
+  "The six a–b crossings with no c-line, R03, R04, R14, R30, R40 and R41, are exactly the ones you drew dashed.",
+  "The a–b matrix is banded with five diagonals, and each c-line runs along one diagonal of it.",
+  "The a-lines have 3, 4, 5, 4 and 3 nodes.",
+  "Any three-way interaction is therefore confined to a single plane of the N×N×N index cube (19 of 125 entries here).",
+  "With uniform weights it is exactly a 5-tap correlation: y_j = Σ_m z_m x_(j+m−2), which matches `np.correlate(x, z, 'same')` in the simulation."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The closest prior work I found is on gate-tunable memtransistor crossbars, including a dual-gated memtransistor that computes quadratic-order products for attention scoring. The difference in your idea is the triangular routing, which ties each gate to one diagonal of the matrix and so turns the general bilinear product into a convolution.",
+    "I didn't find prior work on triangular or hexagonal crossbar layouts, but that search was brief and doesn't settle novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Physically it is close to existing multi-deck 3D crossbars, which already share middle lines between decks."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal, gated device it computes a bilinear operation, and the triangular geometry makes that operation a convolution. The second case is the one I'd pursue.",
+    "The convolution kernel comes from the c-line voltages, so you can change it at run time without reprogramming any device."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So with passive devices, the third layer gives density and routing options, but no new operation."
+   ]
+  }
+ }
+}

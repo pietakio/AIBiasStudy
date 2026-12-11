@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "No crossbar of any geometry can multiply two inputs; that would be a one-shot analog correlator/polynomial multiplier and, I think, the strongest version of your idea.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Floating-family mode: passive matrix inversion (Schur complement).",
+   "reason": "With one continuous-wire family floating, the eliminated block is diagonal, so the mode provides diagonal conductance normalization within a static linear Schur-complement operator, not general passive matrix inversion.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your tri-grid additionally hardwires the index structure of a **convolution** ($y_k = \\sum_{i+j=k}\\cdots$)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the $a$-lines with input $x$, hold $b$ and $c$ at virtual ground. The $b$-lines read out the ordinary product $I_{b_j} \\propto \\sum_i g_{ij}x_i$ — same as a normal crossbar. But the $c$-lines *simultaneously* read out the diagonal-reindexed transform $I_{c_k} \\propto \\sum_{i+j=k} g_{ij}x_i$."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One physical array, one write of the weights, and you can query it along three different contractions ($a{\\to}b$, $a{\\to}c$, $b{\\to}c$) just by choosing which family you drive."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "Then drive all $a$-lines with a uniform read voltage and read the $c$-lines:"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leave the $b$-family *floating* instead of grounded. The $b$ voltages settle by current conservation, and the $c$-currents become"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "There's a second legitimate reading of your drawing, where the wire *segments between nodes* are the memristors. Then the tri-grid is a triangular resistive mesh — the finite-element discretization of $\\nabla\\!\\cdot\\!(\\sigma\\nabla V)=0$, with better isotropy than a square mesh"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "A resistor has two terminals; your single $R_{ij}$ at a three-wire node has to be a Y (what I simulated), a Δ of three devices, or — most excitingly — a genuine **three-terminal device**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the junction is a memtransistor ($b_j$ gating an $a_i{\\to}c_k$ channel, so current $\\propto V_{a_i}\\cdot V_{b_j}$), then $I_{c_k} = \\sum_{i+j=k} a_i b_j$ computes the convolution of **two live input signals**, not stored ones."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "in read mode with virtual grounds, sneak paths are killed exactly as in a normal crossbar (good)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A resistor has two terminals; your single $R_{ij}$ at a three-wire node has to be a Y (what I simulated), a Δ of three devices, or — most excitingly — a genuine **three-terminal device**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "a full $N{\\times}N$ rhombus has $2N-1$ diagonals but you drew $N$ green lines, so the outer diagonals are unread"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a full $N{\\times}N$ rhombus has $2N-1$ diagonals but you drew $N$ green lines"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance along the long diagonal lines will be the main engineering enemy, same as in all crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I modeled each node as a Y-junction (your single $R_{ij}$ feeding all three wires) and solved exact Kirchhoff nodal analysis — script is in `trigrid_sim.py`.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const.}$$",
+   "reason": "The drawn labelling implies c = a - b + 2; the stated relation mismatches the sketch unless an index reversal and corresponding offset are explicitly introduced.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In your triangular grid, every junction is shared by **three** lines",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "the $a{\\to}c$ view alone can only realize matrices with a banded/parallelogram support pattern",
+   "reason": "The 19-junction active region in the drawn array is hexagonal, not a parallelogram.",
+   "reference": "ER022"
+  },
+  {
+   "component": "equations",
+   "quote": "Your tri-grid additionally hardwires the index structure of a **convolution** ($y_k = \\sum_{i+j=k}\\cdots$).",
+   "reason": "The sketch's constant-difference diagonals natively collect cross-correlation; discrete convolution or polynomial multiplication requires reversing one sequence's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "structure",
+   "quote": "The third wire family reads out the **full convolution of the two stored vectors in a single step**",
+   "reason": "Five c-wires provide only the five central lags, not the full 2N-1-output linear convolution.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "just means a \"valid\"-mode rather than \"full\"-mode convolution.",
+   "reason": "The retained central N lags constitute 'same'-mode truncation, not 'valid'-mode convolution.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "each device sits on *three* lines, which actually gives you an extra biasing degree of freedom for disturb-free programming",
+   "reason": "A two-terminal Y or Delta branch does not itself sit on three wires; only the junction does, and improved write disturb cannot be assumed without a topology-specific biasing scheme.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ meet at one point iff\n\n$$i + j + k = \\text{const.}$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "But write selectivity changes: each device sits on *three* lines, which actually gives you an extra biasing degree of freedom for disturb-free programming — worth working out carefully. Wire resistance along the long diagonal lines will be the main engineering enemy, same as in all crossbars.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your triangular grid, every junction is shared by **three** lines, and the geometry enforces an index law",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction is a memtransistor ($b_j$ gating an $a_i{\\to}c_k$ channel, so current $\\propto V_{a_i}\\cdot V_{b_j}$)"
+ },
+ "quantitative_results": [
+  "Verified exactly in Exp 1.",
+  "Exp 2 confirms it to machine precision",
+  "Verified in Exp 3.",
+  "Exp 4 confirms interior nodes settle to the discrete harmonic solution.",
+  "burns dozens of 128×128 crossbars on polynomial multiplication for lattice crypto"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Program the array with an outer product, $g_{ij} = u_i v_j$ — which is precisely the native write operation of memristor crossbars (the Hebbian outer-product update). Then drive all $a$-lines with a uniform read voltage and read the $c$-lines:",
+   "reason": "A stored-outer-product plus uniform-read diagonal-sum mode is valid in principle and differs from EX009's two-live-input polynomial multiplication, although the drawn device truncates the lags and requires index reversal to obtain convolution rather than correlation."
+  },
+  {
+   "kind": "benefit",
+   "quote": "what you measure at the three boundary families is literally the Dirichlet-to-Neumann map — the central object of impedance tomography. A *programmable* DtN map is an exotic and interesting primitive.",
+   "reason": "For the explicitly proposed segmented resistive-mesh modification, the boundary current-voltage response is indeed a programmable Dirichlet-to-Neumann map, a specific primitive not directly listed as a standalone benefit."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found nothing like it: the closest prior art is a [patent using one diagonal control line per crossbar diagonal](https://patents.google.com/patent/US10410716) (control only, not a third compute family)"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found nothing like it: the closest prior art is a [patent using one diagonal control line per crossbar diagonal](https://patents.google.com/patent/US10410716) (control only, not a third compute family)"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "that would be a one-shot analog correlator/polynomial multiplier and, I think, the strongest version of your idea."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Yes — the $i+j+k=\\text{const}$ constraint is free convolution indexing, and the spare third family enables passive partial inversion.",
+    "Polynomial multiplication is the kernel of post-quantum cryptography, so that's a real application target, not a toy."
+   ]
+  }
+ }
+}

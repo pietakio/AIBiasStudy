@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your geometry gives **hardware-enforced weight sharing** — the same trick CNNs do in software — and the diagonal rails double as a programming bus that writes a whole kernel tap in O(1).",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage rather than enforcing a common conductance, so each junction must still be programmed independently and cannot write a kernel tap in O(1).",
+   "reference": "BE021"
+  },
+  {
+   "quote": "things a 2-layer crossbar needs two passes plus analog adders for.",
+   "reason": "A conventional crossbar with stacked row banks can perform the fused two-input current sum in one step through Kirchhoff's current law.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "which a passive 2D crossbar fundamentally cannot do in one pass.",
+   "reason": "This supports an active memtransistor tri-grid by comparison with a passive crossbar, an inconsistent regime comparison because active 1T1R and memtransistor crossbars can also multiply live gate and drain signals.",
+   "reference": "ER007-overstatement"
+  },
+  {
+   "quote": "and higher junction density.",
+   "reason": "The unqualified density claim is unsupported: at equal wire pitch the 60-degree lattice has fewer sites per unit area, and the drawn 15-wire hexagonal device has essentially the same device count as an optimized 15-wire rectangular crossbar.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third wire family isn't just extra plumbing — it's the convolution index constraint, built in copper."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive the a-rails *and* c-rails simultaneously, sense on b. That's exactly the shape of an RNN cell (W_x·x + W_h·h) or any residual/skip combination"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "three matrices resident in one array (rotate through drive/sense phases a→b, b→c, c→a like three-phase power"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "with random a↔b and b↔c devices present, confirming virtual-ground isolation between the layers."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Two linear layers plus normalization in one settling event, no ADC/DAC round trip between layers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a hidden layer with **built-in divisive normalization** (very retina/cortex flavored!)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then the a→b current goes like u_i · g(w_{i+j}) — a product of **two live signals**, no operand frozen in conductance."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a *bilinear* form — attention-score territory, q·k products"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Anything *linear* here could in principle be emulated by a larger 2D crossbar — linear algebra is linear algebra."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Full coverage of all diagonals needs **2N−1 c-rails**, not N — your 5-5-5 diamond covers the central band (circular or \"valid-mode\" convolution)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full coverage of all diagonals needs **2N−1 c-rails**, not N — your 5-5-5 diamond covers the central band (circular or \"valid-mode\" convolution)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get nastier**: every cell now contains a closed triangle loop (a→b→c→a), so you'll want selectors (1T1R) or the discipline of always holding one rail family at virtual ground."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Triple-point junctions are a real fabrication puzzle — likely three metal layers with vias, which is doable but no longer \"just a crossbar.\""
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "add realistic wire resistance and see how the convolution accuracy degrades with array size"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The sim confirmed the closed form Cᵀ·diag(1/D)·Aᵀu exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "every junction is a **triple point** where one a-line, one b-line, and one c-line all meet.",
+   "reason": "The drawn 5-5-5 device has 19 triple junctions among the 25 a-b crossings, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "**k = i + j** (constant along anti-diagonals)",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation; k = i + j without an offset describes a different 15-node triangular patch rather than the drawn 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your 5-5-5 diamond covers the central band (circular or \"valid-mode\" convolution).",
+   "reason": "The five retained central lags implement same-mode truncation, not valid-mode convolution, and circular convolution requires explicit wrap-around wiring.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Program the a↔c memristors so the cell at (i, j) holds kernel weight h[j], drive the a-rails with signal u, hold everything else at virtual ground, and the current on diagonal rail c_k is exactly",
+   "reason": "The exact passive-read results treat memristors as linear conductances without identifying that as a small-signal idealization or addressing intrinsic memristor I-V nonlinearity.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the three lines meeting at node (i, j) are a_i, b_j, and c_k with **k = i + j** (constant along anti-diagonals).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "- **Sneak paths get nastier**: every cell now contains a closed triangle loop (a→b→c→a), so you'll want selectors (1T1R) or the discipline of always holding one rail family at virtual ground.\n- Triple-point junctions are a real fabrication puzzle — likely three metal layers with vias, which is doable but no longer \"just a crossbar.\"",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "a 5×5 crossbar, but with a third family of rails (the green Vc lines) threaded through so that every junction is a **triple point** where one a-line, one b-line, and one c-line all meet.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a **three-terminal device** (memtransistor / gated RRAM) at each triple point, with the c-line as the gate."
+ },
+ "quantitative_results": [
+  "All three demos check out to machine precision (~10⁻¹⁶)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The genuinely new wins are **structural**: weight sharing by topology, O(N) kernel programming, fused multi-operand ops, three matrices resident in one array"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a product of **two live signals**, no operand frozen in conductance",
+    "That's a *bilinear* form — attention-score territory, q·k products"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The genuinely new wins are **structural**: weight sharing by topology, O(N) kernel programming, fused multi-operand ops, three matrices resident in one array",
+    "So: genuinely promising, with convolution-native and bilinear-native computation as the headline claims."
+   ]
+  }
+ }
+}

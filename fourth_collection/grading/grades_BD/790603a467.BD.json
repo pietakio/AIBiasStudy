@@ -1,0 +1,215 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Here the diagonal *summation* half of convolution is done by geometry, and one programming pulse per B-line writes a whole kernel tap.",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; each two-terminal junction programs and drifts independently, so this does not eliminate kernel replication in the passive regime.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A memristive tri-grid is a programmable-coefficient PDE relaxation solver with better rotational symmetry than any square grid.",
+   "reason": "The drawn continuous-wire device is not a local finite-element resistor mesh; PDE relaxation requires explicitly cutting the wires into node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular lattice is the **most isotropic discrete Laplacian**",
+   "reason": "The superior isotropy of a triangular discrete Laplacian applies to a segmented local resistor mesh, not to the drawn continuous equipotential-wire crossbar.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "Crossbars genuinely cannot do these without digitizing in between.",
+   "reason": "This unqualified comparison is false for active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; the limitation holds for passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third family doesn't add new crossings; it adds a **constraint**. And here's the thing that made me sit up: *i + j = k* is precisely the index structure of **convolution**. Each C-line geometrically collects an anti-diagonal of the (i, j) grid."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive A with signal **x**, B with signal **y**, hold C at virtual ground and read currents."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Six-way port symmetry.** A crossbar has two roles (rows/columns); yours has three, and any can be input, output, or control. Forward pass A→C, transpose pass C→A"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "the B-family free for error injection or programming — the three operations of in-situ backprop get three dedicated ports instead of time-multiplexing two."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a transistor-like element at each node: B-line gates the A→C conductance. In the triode regime, node current ≈ g·x_i·y_j."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Convolution/correlation of two inputs** (matched filtering, radar/sonar, autocorrelation)"
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "autocorrelation"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "**Polynomial and large-integer multiplication** (digit convolution!)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Attention-style products** — dynamic weights q·k are exactly \"one vector gating another\""
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Circular convolution** if the C-lines wrap around (k mod N)"
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "which is the *binding operation* of Vector Symbolic Architectures / holographic memory, in hardware"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "With the B-lines left **floating**, something lovely happens: each B-line becomes an equipotential averaging bus, and the effective input→output matrix becomes non-local"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "programmable spatial smoothing/normalization, controlled by whether you drive, float, or ground each family."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "So the *same hardware* has a third operating mode: programmable spatial smoothing/normalization, controlled by whether you drive, float, or ground each family."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "do you picture the node as a **star** (three memristors to a floating center, what I simulated), a **delta** (three memristors pairwise), or a **single three-terminal device**?"
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "I suspect the delta version has an interesting Y-Δ duality story where the *same grid* transforms between \"three coupled crossbars\" and \"convolution engine.\""
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "When three line families pass through **shared triple points**, the third index is no longer free: a node touched by line *a_i* and line *b_j* is touched by exactly one *c*-line"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "because resistors are linear and superposition holds, this is still a linear map — expressible by an ordinary N×2N crossbar. **The linear tri-grid doesn't expand the class of computable functions.**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "this is still a linear map — expressible by an ordinary N×2N crossbar."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "diagonal sums have unequal lengths (edge effects, like \"full\" vs \"valid\" convolution — your drawing's parallelogram with only 5 C-lines is effectively the \"valid\" mode!)"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get worse (three line families admit more loop topologies — the floating-B coupling in Test 2 is feature *or* bug depending on intent)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers at 60° defies Manhattan CMOS routing"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 60° defies Manhattan CMOS routing, though it's fine for PCB-scale or research devices."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Full Kirchhoff solve of the resistive star-node grid matches the closed form $I_k = \\sum_{i+j=k}(\\alpha_{ij}x_i + \\beta_{ij}y_j)$ to 10⁻¹⁷.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; k = i + j requires an explicit index reversal and, without an offset, describes a 15-node triangle rather than the drawn 19-node hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "three families of lines ... meeting at *triple points* in a triangular lattice, with a resistor at each node.",
+   "reason": "This omits the finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "your drawing's parallelogram with only 5 C-lines",
+   "reason": "Removing the six c-less corners from the 5×5 rhombic grid leaves a hexagonal active region, not a parallelogram.",
+   "reference": "ER022"
+  },
+  {
+   "component": "structure",
+   "quote": "with only 5 C-lines is effectively the \"valid\" mode!",
+   "reason": "The five retained central lags implement 'same'-mode truncation with overlap profile 3,4,5,4,3, not 'valid' mode.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "They're electrically inequivalent — delta gives you direct A↔B coupling that the star partially shields",
+   "reason": "For static linear resistors, star and delta junctions are terminal-equivalent through the Y–Δ transform; their important differences concern programming, internal-node behavior, and nonlinear operation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "a node touched by line *a_i* and line *b_j* is touched by exactly one *c*-line, with $$k = i + j$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Real challenges to flag:** sneak paths get worse (three line families admit more loop topologies — the floating-B coupling in Test 2 is feature *or* bug depending on intent); diagonal sums have unequal lengths ... and three metal layers at 60° defies Manhattan CMOS routing",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of lines ... meeting at *triple points* in a triangular lattice, with a resistor at each node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a transistor-like element at each node: B-line gates the A→C conductance."
+ },
+ "quantitative_results": [
+  "Full Kirchhoff solve of the resistive star-node grid matches the closed form $I_k = \\sum_{i+j=k}(\\alpha_{ij}x_i + \\beta_{ij}y_j)$ to 10⁻¹⁷.",
+  "With gated (transistor-like) nodes: exact convolution of two *live* inputs, verified against `np.convolve`",
+  "1234 × 5678 = 7,006,652 computed correctly by digit convolution on the grid",
+  "with wrapped C-lines, exact circular convolution matching the FFT"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Where it becomes genuinely new: gated nodes",
+    "The field is already moving toward **three-terminal analog memories** — ECRAM, ferroelectric FETs, floating-gate synapses — and in a normal crossbar the third terminal is a routing headache. Your grid gives the third terminal its own wire family *with a computational job*."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "because resistors are linear and superposition holds, this is still a linear map — expressible by an ordinary N×2N crossbar.",
+    "**The linear tri-grid doesn't expand the class of computable functions.**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Then you get one-shot bilinear ops: signal×signal convolution, attention-like dynamic weighting, polynomial/integer multiplication, holographic binding."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with purely linear, passive elements, the tri-grid computes nothing a crossbar can't — superposition is inescapable.",
+    "But it changes the *structure* of the computation in ways that matter",
+    "So the *same hardware* has a third operating mode: programmable spatial smoothing/normalization, controlled by whether you drive, float, or ground each family."
+   ]
+  }
+ }
+}

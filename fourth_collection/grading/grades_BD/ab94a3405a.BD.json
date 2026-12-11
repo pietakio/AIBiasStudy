@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies a live signal by a stored weight. Here two live vectors are multiplied, with a stored weight on each term.",
+   "reason": "The unqualified contrast overlooks 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals; the tri-grid's particular distinction is its diagonal lag summation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, device R_ij sits on a_i and b_j, and the c-line through that point is fixed: k = i − j + 2. The structure is therefore not a general rank-3 tensor T_ijk; it is a matrix whose diagonals are wired together by the third family."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A general bilinear map needs N³ weights; this provides N² on one diagonal slice."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a direct path plus a normalized two-matrix product in one settling. It is nonlinear in the stored weights but linear in the inputs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a gated three-terminal device at each triple point, it computes a weighted cross-correlation of two live input vectors in one step"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "FIR filtering with the kernel applied as voltages"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "A non-uniform W gives a position-dependent weighted correlation."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplicative (sigma-pi or attention-like) interactions"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Each family sums along a different direction, so the line currents give three projections of the node array instead of two. This is the same reason u-v-w wire chambers use 60° planes: the third axis resolves ghost coincidences."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "At a coincident triple point the middle wire also blocks a direct a–c device, so pairwise devices would favour an offset (kagome) layout."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two free indices, not three. In your labelling, device R_ij sits on a_i and b_j, and the c-line through that point is fixed: k = i − j + 2. The structure is therefore not a general rank-3 tensor T_ijk"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only crossings with |i − j| ≤ 2 carry all three wires: 19 of 25 for N = 5, about ¾N² in general. The six missing ones match your sketch (R30, R40, R41 and R03, R04, R14 fall outside the hexagon)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, the tri-grid is still a linear network and does nothing a set of ordinary crossbars cannot."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With all wires driven or virtually grounded, each block acts as an independent crossbar; the gain is only in density."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By delta–wye equivalence, it reduces to three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths shorten from three hops to two (a→c→b)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "At a coincident triple point the middle wire also blocks a direct a–c device"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The network is a tripartite conductance graph with three banded matrices G_ab, G_bc, G_ac.",
+   "reason": "G_ab is full because devices exist at all 25 a–b crossings; only the a–c and b–c coupling matrices are restricted to the central band.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "with N² analog products in parallel",
+   "reason": "The drawn five-wire-per-family array has 19 active triple junctions, not N² = 25, and only about ¾N² asymptotically.",
+   "reference": "ER026"
+  },
+  {
+   "component": "equations",
+   "quote": "polynomial multiplication",
+   "reason": "Constant-difference diagonals natively produce cross-correlation; polynomial multiplication requires discrete convolution with one input index reversed, which the reply does not state.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-line through that point is fixed: k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the node count, the floating-layer formula and the correlation identity numerically for N = 5 against a nodal solve; the script is `~/trigrid_check.py`.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Only crossings with |i − j| ≤ 2 carry all three wires: 19 of 25 for N = 5, about ¾N² in general. The six missing ones match your sketch (R30, R40, R41 and R03, R04, R14 fall outside the hexagon).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Assume a memtransistor-like device with its channel between a_i and b_j and its gate on c_k, with channel conductance roughly W_ij · V_c,k."
+ },
+ "quantitative_results": [
+  "Only crossings with |i − j| ≤ 2 carry all three wires: 19 of 25 for N = 5, about ¾N² in general. The six missing ones match your sketch (R30, R40, R41 and R03, R04, R14 fall outside the hexagon).",
+  "Sneak paths shorten from three hops to two (a→c→b).",
+  "with N² analog products in parallel",
+  "A general bilinear map needs N³ weights; this provides N² on one diagonal slice.",
+  "I checked the node count, the floating-layer formula and the correlation identity numerically for N = 5 against a nodal solve; the script is `~/trigrid_check.py`."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the gain is only in density",
+   "reason": "The density metric is unspecified: the drawn device has essentially the same device count per wire as an optimized rectangular crossbar, while equal-pitch site density is lower, so the claim cannot be assessed as stated."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Four searches, which is not an exhaustive survey, found no three-family 60° crossbar and nothing combining diagonal gate lines with correlation or bilinear computation.",
+    "A proper literature and patent search would be needed before any novelty claim."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "A proper literature and patent search would be needed before any novelty claim."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a gated three-terminal device at each triple point, it computes a weighted cross-correlation of two live input vectors in one step, which a standard crossbar does not do.",
+    "Possible uses. Matched filtering, FIR filtering with the kernel applied as voltages, polynomial multiplication, and multiplicative (sigma-pi or attention-like) interactions."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is still a linear network and does nothing a set of ordinary crossbars cannot.",
+    "With all wires driven or virtually grounded, each block acts as an independent crossbar; the gain is only in density.",
+    "This is a direct path plus a normalized two-matrix product in one settling."
+   ]
+  }
+ }
+}

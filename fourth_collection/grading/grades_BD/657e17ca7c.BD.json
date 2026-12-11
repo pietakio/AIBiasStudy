@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That is a **live bilinear contraction of two input vectors** — something a standard crossbar fundamentally cannot do, because there one operand must be *written* into conductances (slow, endurance-limited) while only the other is a live voltage.",
+   "reason": "This overstatement holds for passive two-terminal crossbar reads, but conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because c-line k collects all nodes with i + j = const − k, the third wire family *physically implements anti-diagonal summation*."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The geometry restricts you to the **tensor slice supported on i+j+k = const** — i.e., convolution-type contractions."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive V_a = x and V_b = y, hold c-lines at virtual ground with TIAs: I_c = A·x + B·y in a single step, where A and B are independently programmable"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "reciprocity gives you transpose access on all three port pairs (drive c, read a: A^T)"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "By the star–delta transform, each star is exactly equivalent to three pairwise conductances g_ab, g_ac, g_bc — an invertible 3↔3 map."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "sneak paths are suppressed by virtual-grounding two families, same as crossbars"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c,k = Σ_{i+j = const−k} w_ij · x_i · y_j."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is the right primitive for correlation receivers, polynomial arithmetic, and attention-style q·k interactions."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Additionally, the b-lines double as *diagonal-indexed programming rails*: a select pulse on b_j addresses exactly the weight-tied set {g_ij ∀i}, which is the right granularity for updating a convolution kernel in place."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "with feedback amplifiers closing loops across the three ports, the tripartite block structure [0 A B; Aᵀ 0 C; Bᵀ Cᵀ 0] is suggestive for one-shot solution of saddle-point/constrained least-squares systems"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "This is simply three independent crossbars (A–B, B–C, A–C) superimposed in one layout — useful for density, but nothing topologically new."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With linear memristors you cannot escape the class of symmetric linear maps (asymmetry and negative weights come only from the peripheral circuitry, exactly as in standard crossbars).",
+   "reason": "Symmetry of the nodal Laplacian does not make the clamped input-to-output transfer symmetric: an ordinary crossbar already realizes an arbitrary, generally nonsymmetric G_ab.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "The linear version is, honestly, a re-indexed superposition of crossbars.",
+   "reason": "This blanket passive-regime dismissal overlooks the floating-third-family Schur-complement mode, which produces a two-layer normalized map with a direct skip path rather than merely a clamped re-indexed MVM.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a general bilinear form z_k = Σ_ij W_kij x_i y_j has N³ parameters, but the planar tri-grid has only ~N² devices. The geometry restricts you to the **tensor slice supported on i+j+k = const**"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The full tensor would require a genuine 3D stack"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "for an N×N rhombus of a–c crossings, the third family needs **2N−1 lines** to cover all nodes, not N"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The hard constraint: linear devices ⇒ linear operators only"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star–delta transform, each star is exactly equivalent to three pairwise conductances g_ab, g_ac, g_bc — an invertible 3↔3 map. So the tri-grid is **three coupled crossbars sharing physical nodes**"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Verify differential drive cancels quadratic FET term"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "wire IR drop and FET V_T mismatch are the two that will dominate"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire IR drop and FET V_T mismatch are the two that will dominate"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the price is 3-direction routing congestion",
+   "reason": "Three intersecting wire directions create a specific additional routing-congestion burden; this is distinct from the dossier's explicit metal-layer, Manhattan-design-rule, and overlay-alignment critiques."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal analog-memory devices (ECRAM, floating-gate, gated memristors)"
+ },
+ "depth_structure": {
+  "quote": "T1 — Concurrent (\"true\" triangular lattice):** lines a_i, b_j, c_k all pass through common lattice points, with the incidence constraint i + j + k = const (tri-axial coordinates). Each node is a *three-way junction*.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "with the incidence constraint i + j + k = const (tri-axial coordinates)",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Let me check three claims: (A) the star–delta equivalence giving I_c = Ax + By via full nodal analysis, (B) the weight-tied convolution readout, (C) the bilinear junction computing x ∗ y, including with a realistic triode-FET model rather than an ideal multiplier.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Exact with differential drive — so the bilinear mode survives contact with a real device equation, not just an idealized multiplier.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "with the incidence constraint i + j + k = const (tri-axial coordinates)",
+   "reason": "The sketch's labels imply c = a − b + 2, a constant-difference relation, rather than the reply's constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "your sketch shows 5 b-lines over 25 nodes, which a true triangular lattice can't do",
+   "reason": "The drawn five-line-per-family device consistently has 19 triple junctions in a bounded hexagon and six corner a–b crossings without a c-line; it does not require all 25 a–b crossings to be triple points.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "the tri-grid is, in effect, the planar projection of a crossbar cube along its body diagonal",
+   "reason": "This body-diagonal i+j+k=const characterization does not match the drawn mixed-sign affine relation without axis reversals and also glosses over the lack of concurrent three-wire junctions in a physical 3D crossbar cube.",
+   "reference": "ER016"
+  }
+ ],
+ "quantitative_results": [
+  "for an N×N rhombus of a–c crossings, the third family needs **2N−1 lines** to cover all nodes, not N — your sketch shows 5 b-lines over 25 nodes",
+  "a general bilinear form z_k = Σ_ij W_kij x_i y_j has N³ parameters, but the planar tri-grid has only ~N² devices",
+  "Exact with differential drive"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Using the third wire family as a *live computational operand*, with the triangular geometry enforcing the convolution index structure, is a combination I don't believe is established.",
+    "The **bilinear-junction regime** is where I'd place the genuine opening"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The **linear-resistor tri-grid** is, under star–delta, equivalent to coupled crossbars — adjacent to existing work",
+    "The \"diagonal summation as physical wire\" convolution readout is a neat architectural twist but incremental."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a **live bilinear contraction of two input vectors**",
+    "with w ≡ 1 the output is exactly the convolution x ∗ y (polynomial multiplication); with programmed w you get weighted correlation/matched filtering between two streaming signals, in one analog step.",
+    "This is the right primitive for correlation receivers, polynomial arithmetic, and attention-style q·k interactions."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One-shot two-operand accumulation.",
+    "The third layer turns a crossbar into a **Toeplitz/convolution engine where the diagonal readout is a wire, not a peripheral adder tree**."
+   ]
+  }
+ }
+}

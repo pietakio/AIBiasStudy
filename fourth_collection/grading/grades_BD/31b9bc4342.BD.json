@@ -1,0 +1,177 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The planar grid gives you the tensor slice $i+j+k=s$; the full dense $N^3$ tensor would need 3D stacking"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "the full dense $N^3$ tensor would need 3D stacking"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistors are linear devices; superposition guarantees any resistive net computes a linear map."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "a plain crossbar can emulate $Ax + Cy$ by stacking $[A; C]$ and concatenating $[x; y]$ — so *that alone* isn't a new computational class."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Were you picturing one device per triple point (and if so, between which pair?), or the full delta of three?"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "with b-lines at virtual ground, the a–c crossbar mostly just loads the drivers — errors are driver-resistance-dominated either way."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triple-point constraint $i+j+k = s$ is convolution's index algebra made physical."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The planar grid gives you the tensor slice $i+j+k=s$; the full dense $N^3$ tensor would need 3D stacking"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "same input broadcast through two different stored matrices simultaneously."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "A **fused multiply-accumulate of two matrices with shared outputs, in one physical step** — Kirchhoff does the addition for free."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "shared fabric, six read/write modes, free transposes (nice for doing backprop on the same array)."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "the center voltage becomes $\\frac{g_a V_a + g_b V_b + g_c V_c}{g_a+g_b+g_c}$ — *divisive normalization* appears in the physics."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Gated nodes ⇒ signal×signal bilinear** (both operands live voltages)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "dynamic convolution where the kernel $h$ is *delivered on the c-lines as a live signal* rather than programmed."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's exactly the shape of attention scores ($q^T W k$), multiplicative gating"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a device at a triple point can be addressed with three-way voltage coincidence, which eases the classic half-select problem"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "**The star-node variant**: if each triple point is a Y (three resistors to a floating center node) instead of a delta"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "in a triangular grid, **three lines meet at each node** — one from each family"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "with the constraint $i + j + k = \\text{const}$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} = \\sum_i G^{AB}_{ij} V_{a_i} + \\sum_k G^{CB}_{kj} V_{c_k}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Here's what the full circuit-level simulation (nodal analysis, realistic 10–100 µS memristor conductances, non-ideal drivers) confirmed"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "in a triangular grid, **three lines meet at each node** — one from each family",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagon and six a–b corner crossings without a c-wire, so not every node is a triple point."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "with the constraint $i + j + k = \\text{const}$",
+   "reason": "The sketch's labels imply c = a − b + 2; a constant-sum relation requires an explicit index reversal, which the reply never supplies."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "The Toeplitz index structure $i+j+k=\\text{const}$ — the defining algebra of convolution — is literally the incidence geometry of a triangular grid.",
+   "reason": "For the drawn constant-difference geometry, diagonal accumulation natively gives cross-correlation, not convolution without reversing one input; constant-sum structure is also Hankel rather than Toeplitz."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "If the node is a three-terminal element — the c-line gating the a→b conductance, $G = g_0 + \\beta V_c$ — then:",
+   "reason": "The subsequent pure bilinear equation omits the direct linear term produced by g0, namely the ordinary matrix-vector contribution ∑i g0,ij xi."
+  }
+ ],
+ "quantitative_results": [
+  "a single fabric gives you **six operating modes**",
+  "rel. error 8.5×10⁻⁶ with 10 mΩ drivers",
+  "4×10⁻⁵ error with decent drivers",
+  "visibly drifts (7%) with 200 Ω drivers",
+  "matches `np.convolve` to 2×10⁻⁶",
+  "exact — the tensor-contraction mode works"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "Square crossbars can hold Toeplitz matrices; triangular grids can't hold anything else at their triple points.",
+   "reason": "The wiring constrains junction incidence and support, but independently programmable passive conductances can hold arbitrary values on that support; it does not enforce Toeplitz weight tying."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "in a normal crossbar, one operand must be *written into the memristors* (slow, endurance-limited).",
+   "reason": "This overgeneralizes conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal without writing one operand into memory."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node is a three-terminal element — the c-line gating the a→b conductance, $G = g_0 + \\beta V_c$"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "there are two places where something **genuinely new** falls out — one from the geometry, one from the node physics.",
+    "A square crossbar can store a Toeplitz matrix, but nothing enforces it; here the *physics of which wires touch* enforces it."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Gem #2: the real phase transition — three-terminal nodes",
+    "The third terminal at each node is the door out of linear-land."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid is naturally a *system* — $x' = Ax + Bu$ with shared fabric, six read/write modes, free transposes",
+    "The triple-point constraint $i+j+k = s$ is convolution's index algebra made physical."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "both operands arrive as voltages** — signal × signal × stored-tensor. That's exactly the shape of attention scores ($q^T W k$), multiplicative gating, dynamic convolution",
+    "That's the operation crossbars are worst at (attention, gating, dynamic kernels)"
+   ]
+  }
+ }
+}

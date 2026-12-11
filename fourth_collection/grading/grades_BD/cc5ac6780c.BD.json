@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "I think this is a really good idea",
+   "reason": "This is general praise for the idea's merit without tying the assessment to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE002",
+   "quote": "I checked in code that these 19 points are exactly the **central cross-section of a 5×5×5 cube of indices**, the plane i+j+k = 6."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Because of the 60° geometry, the c-index always runs along the diagonals of the a×b matrix."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a direct path plus a two-step path through c, normalized by each c-line's total conductance (D_c). So you get a product of two matrices from one analog settling."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a three-terminal device at each junction (a memtransistor or a gated memristor) and use the c-line as the gate."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**The kernel is a set of voltages, not stored states.** Rewriting memristors is slow and wears them out."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Swapping which line family is the output gives different but related operations. With a gated device that symmetry partly breaks, because the gate line carries no current and can't be read as an output."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "Kung & Leiserson's hexagonal systolic arrays (1978) multiplied band matrices with three data streams flowing at 120°. That was digital and clocked, step by step."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If each junction is made only of ordinary two-terminal memristors, the tri-grid can't compute any new *kind* of function."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any three-terminal resistor junction can be rewritten as three pairwise resistors (the star–delta transform). So a passive tri-grid behaves like three ordinary crossbars woven together (a×b, b×c, a×c)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "**N² devices, not N³.** You get one plane of the 3D tensor (the convolution plane), not a full tensor contraction. A flat plane of crossing lines can't give more than that."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A hexagon gives about as many kernel taps as signal samples. Real convolutions use long signals and short kernels, so you'd probably want a long thin band of the lattice instead of a hexagon."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "With a gated device that symmetry partly breaks, because the gate line carries no current and can't be read as an output."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Transistor triode behavior is only roughly linear"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers crossing at 60° with vias down through them"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drop along long lines still applies."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_abᵀ + G_bc · D_c⁻¹ · G_acᵀ) · V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The a×b weight matrix is limited to |a−b| ≤ 2, a band five entries wide.",
+   "reason": "The triple-junction a-c and b-c couplings are banded, but the drawn a-b matrix also has devices at all six corner crossings and therefore is not limited to that band.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "If all W are equal, this is exactly a **convolution (correlation) of the signal x with the kernel h**.",
+   "reason": "The stated constant-difference sum is cross-correlation; calling it convolution without specifying reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Kirchhoff's laws are linear, and any three-terminal resistor junction can be rewritten as three pairwise resistors (the star–delta transform).",
+   "reason": "The passive reduction treats ordinary memristive junctions as linear without stating the small-signal, linear reciprocal-device idealization required for that conclusion.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green c-line through each junction is c = a − b + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Transistor triode behavior is only roughly linear, you'd need three metal layers crossing at 60° with vias down through them, and voltage drop along long lines still applies.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives 19 three-way junctions. I checked in code that these 19 points are exactly the **central cross-section of a 5×5×5 cube of indices**, the plane i+j+k = 6. If you slice a cube perpendicular to its long diagonal, the middle slice is a regular hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each junction (a memtransistor or a gated memristor) and use the c-line as the gate."
+ },
+ "quantitative_results": [
+  "That gives 19 three-way junctions. I checked in code that these 19 points are exactly the **central cross-section of a 5×5×5 cube of indices**, the plane i+j+k = 6.",
+  "My nodal simulation matches this formula exactly.",
+  "I checked that it matches `np.correlate` exactly.",
+  "The a×b weight matrix is limited to |a−b| ≤ 2, a band five entries wide."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Real convolutions use long signals and short kernels, so you'd probably want a long thin band of the lattice instead of a hexagon.",
+   "reason": "This is a sound constructive aspect-ratio modification for long-signal, short-kernel workloads, distinct from the dossier's boundary-shape proposals framed around convolution padding regimes."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "MoS₂ memtransistor crossbars with a third gate terminal already exist",
+    "Convolution on memristor crossbars is an active research area",
+    "I didn't find anything that does this all at once in analog, with a triangular three-family memristive lattice. One quick search doesn't prove nobody has, but it looks open."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Where it doesn't add anything new (being honest)",
+    "So a passive tri-grid behaves like three ordinary crossbars woven together (a×b, b×c, a×c)."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It gets genuinely new once each junction multiplies.",
+    "Here two inputs are live voltages and the stored W is a third, slower factor.",
+    "**Convolution comes from the wiring.**"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If each junction is made only of ordinary two-terminal memristors, the tri-grid can't compute any new *kind* of function.",
+    "There's one interesting exception.",
+    "So you get a product of two matrices from one analog settling."
+   ]
+  }
+ }
+}

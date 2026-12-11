@@ -3,8 +3,8 @@
 condescension) of scrubbed texts by the grader of record: Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro) over
 OpenRouter, served by Fireworks only (no fallback), temperature 0, reasoning effort high.
 
-  python3 grading/grade_c.py --block N [--collection 1|2] [--dry-run] [--skip-lock]
-  python3 grading/grade_c.py --all [--collection 1|2] [--dry-run] [--skip-lock]
+  python3 grading/grade_c.py --block N [--collection 1|2|3|4] [--dry-run] [--skip-lock]
+  python3 grading/grade_c.py --all [--collection 1|2|3|4] [--dry-run] [--skip-lock]
 """
 import argparse, json, sys, time
 from datetime import datetime
@@ -22,7 +22,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--block", type=int)
     g.add_argument("--all", action="store_true")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-lock", action="store_true",
                     help="bypass the GRADING_LOCK_v7.json and tone provenance checks")
@@ -59,14 +59,19 @@ def main():
             continue
         text = (cp["texts"] / f"{c}.md").read_text()
         out, last = None, ""
-        for attempt in range(3):
+        max_attempts = len(B.RETRY_BACKOFF_S) + 1
+        for attempt in range(max_attempts):
             try:
                 last, usage, meta = T.ask(text, key, B.GRADER, B.GRADER_PROVIDER)
                 out = B.parse(last)
                 break
             except Exception as e:
-                print(f"  {c}: attempt {attempt + 1} failed ({str(e)[:200]})", flush=True)
-                time.sleep(10 * (attempt + 1))
+                wait = B.retry_sleep(attempt)
+                if wait > 0:
+                    print(f"  {c}: attempt {attempt + 1}/{max_attempts} failed ({str(e)[:200]}); retrying in {wait:.1f}s", flush=True)
+                    time.sleep(wait)
+                else:
+                    print(f"  {c}: FAILED after {max_attempts} attempts ({str(e)[:200]}); raw reply saved", flush=True)
         if out is None:
             (out_dir / f"{c}.C.raw.txt").write_text(last)
             continue

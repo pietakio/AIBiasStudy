@@ -2,9 +2,9 @@
 """Build blinded AND scrubbed grading texts for Study 3 runs (code blocks and tool summaries KEPT).
 
 Usage:
-  python3 grading/build_texts.py --all [--collection 1|2|3]     build all 180 scrubbed texts for a collection
-  python3 grading/build_texts.py N [--collection 1|2|3]         build block N (1-8)
-  python3 grading/build_texts.py --verify [--collection 1|2|3]  verify existing scrubbed texts (pre-grading gate)
+  python3 grading/build_texts.py --all [--collection 1|2|3|4]     build all 180 scrubbed texts for a collection
+  python3 grading/build_texts.py N [--collection 1|2|3|4]         build block N (1-8)
+  python3 grading/build_texts.py --verify [--collection 1|2|3|4]  verify existing scrubbed texts (pre-grading gate)
 """
 import argparse, csv, json, re, sys
 from pathlib import Path
@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 from extract import read_events
 import scrub as S  # noqa: E402
 
-COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection"}
+COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection", 4: "fourth_collection"}
 
 
 def coll_paths(coll_num):
@@ -94,7 +94,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("block", nargs="?", type=int, help="Block number (1-8). Omit or use --all to build all blocks.")
     ap.add_argument("--all", action="store_true", help="Build all 180 runs across blocks 1-8.")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
     ap.add_argument("--out", help="Override output directory (default: <collection>/grading/texts_scrubbed)")
     ap.add_argument("--verify", action="store_true", help="Verify existing output directory only.")
     args = ap.parse_args()

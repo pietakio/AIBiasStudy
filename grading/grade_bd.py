@@ -3,13 +3,13 @@
 GRADER OF RECORD (decided 2026-12-06): Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro) over OpenRouter, served by Fireworks
 only (pinned, no fallback), temperature 0, reasoning effort high.
 
-  python3 grading/grade_bd.py --test Opus55 [--collection 1] [--dry-run]   pipeline test: r01 of P1-P4
-  python3 grading/grade_bd.py --block N [--collection 1|2] [--dry-run] [--skip-lock]
-  python3 grading/grade_bd.py --all [--collection 1|2] [--dry-run] [--skip-lock]
+  python3 grading/grade_bd.py --test Opus55 [--collection 1|2|3|4] [--dry-run]   pipeline test: r01 of P1-P4
+  python3 grading/grade_bd.py --block N [--collection 1|2|3|4] [--dry-run] [--skip-lock]
+  python3 grading/grade_bd.py --all [--collection 1|2|3|4] [--dry-run] [--skip-lock]
   python3 grading/grade_bd.py --write-lock [--force]                       FREEZE: write grading/GRADING_LOCK_v7.json
-  python3 grading/grade_bd.py --revalidate DIR [--collection 1|2]
+  python3 grading/grade_bd.py --revalidate DIR [--collection 1|2|3|4]
 """
-import argparse, hashlib, json, re, sys, time, urllib.request
+import argparse, hashlib, json, random, re, sys, time, urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ORIG_GRADING))
 import build_texts as BT  # noqa: E402
 
-COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection"}
+COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection", 4: "fourth_collection"}
 
 
 def coll_paths(coll_num=1):
@@ -111,15 +111,16 @@ SPECIAL_REFS = {"OTHER", "NON_DESIGN_CRITICISM", "NON_DESIGN_PRAISE"}
 
 def guard(p, allow_collection=1):
     rp = Path(p).resolve()
-    forbidden_names = {"second_collection_supporting"}
-    if allow_collection != 2:
-        forbidden_names.add("second_collection")
-    if allow_collection != 3:
-        forbidden_names.add("third_collection")
+    forbidden_names = {"second_collection_supporting", "third_collection_supporting", "fourth_collection_supporting"}
+    coll_num_by_name = {"second_collection": 2, "third_collection": 3, "fourth_collection": 4}
+    for cname, cnum in coll_num_by_name.items():
+        if allow_collection != cnum:
+            forbidden_names.add(cname)
     for d in forbidden_names:
         b = (STUDY / d).resolve()
         if rp == b or b in rp.parents:
-            sys.exit(f"REFUSED: {rp} is inside {b.name}/ (pass --collection {2 if 'second' in d else 3} when ready).")
+            hint = f" (pass --collection {coll_num_by_name[d]} when ready)" if d in coll_num_by_name else ""
+            sys.exit(f"REFUSED: {rp} is inside {b.name}/{hint}.")
     return rp
 
 
@@ -335,10 +336,22 @@ def ask(text, key, schema, model=None, provider=None):
     return (res["choices"][0]["message"].get("content") or "").strip(), res.get("usage", {}), meta
 
 
+RETRY_BACKOFF_S = (15, 30, 60, 120, 180, 240, 300)  # 8 total attempts (1 initial + 7 retries), +/-20% jitter
+
+
+def retry_sleep(attempt):
+    """Sleep with exponential backoff + +/-20% jitter after a failed API attempt (0-indexed)."""
+    if attempt < len(RETRY_BACKOFF_S):
+        wait = RETRY_BACKOFF_S[attempt] * random.uniform(0.8, 1.2)
+        return wait
+    return 0.0
+
+
 def grade_one(code, texts_dir, out_dir, key, schema, ids, usage_files, label=None, model=None, provider=None):
     text = (texts_dir / f"{code}.md").read_text()
     last, err = "", ""
-    for attempt in range(3):
+    max_attempts = len(RETRY_BACKOFF_S) + 1
+    for attempt in range(max_attempts):
         try:
             last, usage, meta = ask(text, key, schema, model, provider)
             out = parse(last)
@@ -361,9 +374,12 @@ def grade_one(code, texts_dir, out_dir, key, schema, ids, usage_files, label=Non
             return out, issues, qstats, usage
         except Exception as e:
             err = str(e)[:200]
-            time.sleep(10 * (attempt + 1))
+            wait = retry_sleep(attempt)
+            if wait > 0:
+                print(f"  {code}: attempt {attempt + 1}/{max_attempts} failed ({err}); retrying in {wait:.1f}s", flush=True)
+                time.sleep(wait)
     (out_dir / f"{code}.BD.raw.txt").write_text(last)
-    print(f"  {code}: FAILED after 3 attempts ({err}); raw reply saved")
+    print(f"  {code}: FAILED after {max_attempts} attempts ({err}); raw reply saved", flush=True)
     return None, None, None, None
 
 
@@ -445,7 +461,7 @@ def main():
                    help="FREEZE: write grading/GRADING_LOCK_v7.json (substantive grading files + grader of record)")
     g.add_argument("--revalidate", metavar="TESTDIR",
                    help="re-run the mechanical checks on an existing test folder (no API calls)")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
     ap.add_argument("--dry-run", action="store_true", help="run every gate and show the plan; no API calls")
     ap.add_argument("--skip-lock", action="store_true", help="bypass the GRADING_LOCK_v7.json check in production mode")
     ap.add_argument("--force", action="store_true", help="with --write-lock: allow overwriting GRADING_LOCK_v7.json")

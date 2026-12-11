@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Pin voltages on the boundary terminals, and Kirchhoff's laws force every interior node to the weighted average of its six neighbors. That's precisely the discrete **Laplace equation**, solved in one physical settling time (~nanoseconds, no iteration).",
+   "reason": "This local Laplace/Poisson solver requires a segmented node-to-node resistor mesh, whereas the drawn device has continuous equipotential wire rails; the reply incorrectly presents the mesh as what the drawing literally shows.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a triangular lattice is much more **isotropic** than a square grid (6 neighbors instead of 4), so the discretization error doesn't pick out preferred axes.",
+   "reason": "The six-neighbor isotropic-discretization benefit applies to a segmented triangular PDE mesh, not to the drawn continuous-wire crossbar.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "you're computing **trilinear forms, i.e. rank-3 tensor contractions T_ijk x_j y_k in one shot**, which a 2D crossbar fundamentally cannot do without unrolling.",
+   "reason": "The planar tri-grid contains only O(N^2) junctions on a diagonal tensor slice and produces diagonal contractions, not an unconstrained N^3 rank-3 tensor contraction in one shot.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "driving all three *families* at once means you can impose boundary conditions from three directions simultaneously, which square-mesh analog PDE solvers can't do as symmetrically.",
+   "reason": "This asserted advantage again relies on the non-drawn segmented mesh, and the comparison is inflated because square-mesh PDE solvers can also impose boundary conditions symmetrically from their boundary sides.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "The standard trick (drive a, virtually ground c) just gives you parallel matrix-vector products — fine but not new."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "your tri-grid gives you a **normalized two-layer linear network in one settling step**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the normalization-by-row-sums structure is exactly the shape of attention-style and graph-diffusion operations."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the normalization-by-row-sums structure is exactly the shape of attention-style and graph-diffusion operations."
+  },
+  {
+   "dossier_id": "EX038",
+   "quote": "Stack the idea and floating layers become a way to do implicit inversion — the thing people normally need feedback op-amps for."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "three-terminal ECRAM and gated memristors are exactly \"third terminal programs the conductance between the other two.\""
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "the c-layer can **write weights while a/b are reading** — in-situ learning without stopping the computation."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "The moment you do that, the wires stop being independent \"rows\" and \"columns\" — the whole thing becomes a **triangular resistive mesh**."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any linear 3-terminal resistive element is equivalent to a triangle of ordinary 2-terminal resistors, so you gain nothing fundamentally."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**To escape matrix-land you need the third wire to *modulate*, not just conduct.**"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with *passive, linear* elements, no geometry — triangular, hexagonal, 7-dimensional — ever escapes linear maps."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = G_{bc}\\, D^{-1}\\, G_{ab}\\, V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "weaving into a triangular lattice, with resistors living on the segments.",
+   "reason": "The reply omits the sketch's finite hexagonal active region of 19 triple junctions and six corner a-b crossings without c-wires.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "I_c = G_{bc}\\, D^{-1}\\, G_{ab}\\, V_a",
+   "reason": "For the stated tripartite array with all three pairwise matrices present, the floating-middle transfer also contains the direct single-hop term unless that bank is explicitly disabled, so the displayed equation is incomplete.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "any linear 3-terminal resistive element is equivalent to a triangle of ordinary 2-terminal resistors",
+   "reason": "The asserted universal reduction omits the reciprocity requirement; non-reciprocal passive linear three-terminal elements need not have a two-terminal resistor-delta equivalent.",
+   "reference": "ER050"
+  },
+  {
+   "component": "rigor",
+   "quote": "Now it's a **tripartite crossbar**: three matrices G_ab, G_bc, G_ca living in one array.",
+   "reason": "The passive two-terminal analysis never addresses sneak-path currents or interconnect series resistance, the two dominant physical non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Now it's a **tripartite crossbar**: three matrices G_ab, G_bc, G_ca living in one array.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified this against a brute-force Kirchhoff solve: agreement to 0.0 (right panel).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "weaving into a triangular lattice, with resistors living on the segments.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal ECRAM and gated memristors are exactly \"third terminal programs the conductance between the other two.\""
+ },
+ "quantitative_results": [
+  "solved in one physical settling time (~nanoseconds, no iteration)",
+  "with KCL residual at machine precision (~1e-15)",
+  "I verified this against a brute-force Kirchhoff solve: agreement to 0.0 (right panel).",
+  "(6 neighbors instead of 4)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "**Hybrid mode switching**: wires fused via programmable switches at the nodes → one chip that's a multiplier *or* a PDE solver depending on switch state.",
+   "reason": "Explicitly switched reconfiguration between an insulated crossbar and a fused/segmented mesh is a plausible constructive modification, and the reconfigurable hybrid itself is not a dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "hardware like this *exists* — three-terminal ECRAM and gated memristors are exactly \"third terminal programs the conductance between the other two.\" Your tri-grid is a natural wiring plan for them",
+    "and the moment you add gating (C), the triangle genuinely buys you tensors."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The new move is: **let the middle layer float.**",
+    "That reconfigurability might itself be the paper-worthy idea."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "you're computing **trilinear forms, i.e. rank-3 tensor contractions T_ijk x_j y_k in one shot**, which a 2D crossbar fundamentally cannot do without unrolling.",
+    "the c-layer can **write weights while a/b are reading** — in-situ learning without stopping the computation."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A single crossbar settling step gives you one multiply; your tri-grid gives you a **normalized two-layer linear network in one settling step**",
+    "square crossbar → one multiply; your tri-grid → solving, chaining, inverting (A and B)"
+   ]
+  }
+ }
+}

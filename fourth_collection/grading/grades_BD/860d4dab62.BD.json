@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third family addresses the diagonals of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "This is a trilinear form restricted to a plane in index space, with about N² parameters rather than N³."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_abᵀV_a + G_cbᵀV_c."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It is a product of two stored matrices computed in one read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "y is the cross-correlation (a convolution) of two runtime vectors, x and z, in a single read step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is simply an input on the c-lines, so changing it requires no write cycle."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the array contracts a sparse third-order tensor T_ijk = W_ij·δ(k, i−j+2) against x and z."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The latter is what attention (QKᵀ), correlation and gating layers need."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "The cleanest implementation is probably to encode z as a **gate pulse width** and integrate charge on the b-lines: Q_j = Σ G_ij x_i t_k is exactly trilinear."
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "With every line held at virtual ground this is manageable"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Run a SPICE-level simulation of a 19-cell gated hexagon with realistic triode nonlinearity, and compare amplitude encoding with pulse-width encoding for z."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With passive two-terminal memristors it can't.",
+   "reason": "The summary denies new passive computation even though the reply itself describes the cyclic floating-c Schur-complement mode, which computes a two-matrix product with a direct path in one read.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a triangular lattice, any two lines from different families meet at most once, and the third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple vertices in the shaded hexagon, plus 6 a–b crossings at the corners (R30, R40, R41, R03, R04, R14) that no c-line reaches."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "The six corner cells can be left out or used as ordinary two-terminal cells."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "3N lines serve about 0.75N² cells, versus 2N lines for N² cells in a crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No passive linear network can multiply two applied inputs together, so the passive tri-grid cannot evaluate a genuine third-order (trilinear) form."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is a concatenated matrix–vector multiply, which an ordinary sparse crossbar can already do."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so connecting three lines takes either a Δ (three devices: a–b, b–c, a–c) or a Y (three devices to a floating internal node)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "These two are interchangeable by the Y–Δ transform. Either way, the whole array is a linear resistive network, and every line current is a linear function of all the line voltages. In practice it behaves like three partial crossbars laid on top of each other"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "But it is normalized by D_c, so it is lossy, and it is still linear in the inputs."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "But it is normalized by D_c, so it is lossy, and it is still linear in the inputs."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a passive Δ array has more conduction paths per node than a standard crossbar."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With every line held at virtual ground this is manageable, but leaving lines floating makes it much worse."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "in the triode region, I_D ∝ (V_GS − V_T)V_DS − V_DS²/2. The quadratic term and the source-referenced gate voltage spoil an exact product."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "conductances and pulse widths are non-negative, so you need differential pairs for signed W and signed z."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "each vertex needs three layers stacked at the same point."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "lines at 60° are non-Manhattan routing"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let the c-line act as a gate on each a–b device: a memtransistor, a 1T1R cell with its gate on the c-line, or pulse-width gating."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple vertices in the shaded hexagon, plus 6 a–b crossings at the corners (R30, R40, R41, R03, R04, R14) that no c-line reaches."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "c-line *k* passes through vertex (i, j) only when **k = i − j + 2**. So c0 passes through R02, R13, R24; c2 through R00, R11, …, R44"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "y_j = Σ_i W_ij · x_i · z_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Run a SPICE-level simulation of a 19-cell gated hexagon with realistic triode nonlinearity, and compare amplitude encoding with pulse-width encoding for z."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "y is the cross-correlation (a convolution) of two runtime vectors, x and z, in a single read step.",
+   "reason": "The constant-difference index sum is cross-correlation; calling it convolution without reversing one sequence conflates the two operations."
+  },
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "G_ab + G_ac D_c⁻¹ G_cb",
+   "reason": "This transposes the floating-family map relative to the reply's preceding convention; under that convention the a-to-b map is G_abᵀ + G_cbᵀD_c⁻¹G_acᵀ."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple vertices in the shaded hexagon, plus 6 a–b crossings at the corners (R30, R40, R41, R03, R04, R14) that no c-line reaches.",
+  "The script confirms this.",
+  "I checked this against `np.correlate` and it matches exactly, with the expected truncation at the edges.",
+  "3N lines serve about 0.75N² cells, versus 2N lines for N² cells in a crossbar."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I have not done a literature search, so I can't say whether this specific geometry has been published."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With passive two-terminal memristors it can't.",
+    "Passive two-terminal memristors: still a linear crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal gated cell, your geometry gives you something a standard crossbar doesn't have.",
+    "Here the kernel is simply an input on the c-lines, so changing it requires no write cycle.",
+    "The latter is what attention (QKᵀ), correlation and gating layers need."
+   ]
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This gives four things a two-layer crossbar lacks:",
+   "reason": "The blanket comparison overstates the limitation of conventional two-layer arrays: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Any one family can serve as the output.",
+   "reason": "For the stated FET-like gated devices, the insulated gate draws negligible DC current and cannot serve interchangeably as a current-readout family; only two of the three readout directions are generally usable.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "line c_k passes through exactly the nodes R_ij with k = i − j + 2. The third wire family indexes the diagonals of the a–b grid"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Only this diagonal slice of a general third-order tensor is realizable"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating the middle layer gives a normalized matrix product, I_c = G_bcᵀ D⁻¹ G_abᵀ V_a"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with unit weights, the c-line currents are the cross-correlation of x and y, with the lag given by the line index. Reversing one index order gives convolution, that is, polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "a kernel applied as N gate voltages on one family modulates whole diagonals, giving an effective matrix W_ij · y_(i−j+2). Changing the kernel needs N voltages rather than N² programming operations."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrapping the c lines periodically makes every crossing a triple point and gives exact circular correlation."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "activating a single c line leaves a conducting a–b graph with at most one device per wire, so no sneak paths exist."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Unselected nodes see at most one of three select signals."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors it computes nothing a standard crossbar stack cannot.",
+   "reason": "The summary dismissal overlooks the cyclic three-family floating-wire mode with a direct skip path; the reply's subsequent floating-layer formula includes only the two-hop product and does not acknowledge that distinction.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR013",
+   "quote": "In general this is (3N² + 1)/4 for odd N, from 3N wires, against N² from 2N wires in a standard crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With driven lines, the currents are I = L(G)·V, where L is the Laplacian of the tripartite graph. That is linear in V and equivalent to three matrix–vector products sharing electrodes."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is linear in V and equivalent to three matrix–vector products sharing electrodes."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The wire angle does not enter the circuit equations, only the graph does."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a planar layout gives about N² triple points, not N³. Only this diagonal slice of a general third-order tensor is realizable, not arbitrary bilinear maps."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "a two-layer crossbar tolerates misalignment, but here a shift of the third layer destroys every triple point"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "signed, linear products need differential or four-quadrant devices; a triode-region FET gives only one quadrant with a threshold offset."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed, linear products need differential or four-quadrant devices; a triode-region FET gives only one quadrant with a threshold offset."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "node density is about 0.87/p² at line pitch p, against 1/p² for a square crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a linear three-terminal element has four free parameters, one of them non-reciprocal (Hall-like)",
+   "reason": "The reply raises a speculative non-reciprocal three-terminal junction extension; a general linear three-terminal port admittance does have four parameters, including an antisymmetric non-reciprocal component, and this possibility is not covered by a specific BE or EX item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a gated element (memtransistor, FeFET or ECRAM, with current between two lines scaled by the third)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "19 of the 25 a–b crossings are triple points (the shaded hexagon)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "line c_k passes through exactly the nodes R_ij with k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Floating the middle layer gives a normalized matrix product, I_c = G_bcᵀ D⁻¹ G_abᵀ V_a"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I checked the structural claims numerically for N = 5 with an idealized model (ideal wires, perfect multipliers); the script is `trigrid_check.py` in the working directory. It does not model wire resistance or real device characteristics."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER082",
+   "component": "rigor",
+   "quote": "it is tripartite rather than bipartite, so the shortest loop has three devices instead of four.",
+   "reason": "Tripartiteness alone does not imply odd cycles; the three-device loops follow specifically from K₃ triangles at concurrent triple junctions."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Floating the middle layer gives a normalized matrix product, I_c = G_bcᵀ D⁻¹ G_abᵀ V_a",
+   "reason": "For the drawn tri-grid, the direct a–c skip bank remains in parallel with this two-hop term unless explicitly disabled, so the displayed floating-family transfer is incomplete."
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are triple points",
+  "the shortest loop has three devices instead of four",
+  "node density is about 0.87/p² at line pitch p, against 1/p² for a square crossbar",
+  "a linear three-terminal element has four free parameters, one of them non-reciprocal (Hall-like)"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "In this case the tri-grid is a sparser version of existing 3D crossbars."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A brief search found no description of a 60° triple-intersection array with diagonal read-out, but four queries cannot establish novelty."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it computes nothing a standard crossbar stack cannot.",
+    "an orthogonal three-layer stack does this too, with all N² crossings available."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices it gains a hardwired correlation/convolution structure.",
+    "This gives four things a two-layer crossbar lacks:"
+   ]
+  }
+ }
+}

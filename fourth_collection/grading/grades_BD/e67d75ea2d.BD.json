@@ -1,0 +1,148 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-wire junction needs either a triangle (Δ) or a star (Y) of memristors."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y–Δ transform says any passive linear three-terminal network behaves like three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "It also adds more sneak-current paths, so every line would need to be held at a fixed voltage."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The hard part is getting devices that multiply cleanly and linearly."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "One catch: real gated devices treat gate and channel differently, so the perfect three-way symmetry would break in hardware."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat sheet only has ~N² junctions, so you can't store an arbitrary three-way tensor, only one supported on the lag plane c = a − b + const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A 5×5 grid with lags limited to −2…+2 has exactly **19 triple junctions**, which is your shaded hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full correlation of length-N vectors needs 2N−1 c-lines. Your 5 lines give a band of lags, like a short kernel."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third wire family groups the junctions by **lag**, and lag is the index structure behind convolution and correlation."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all w = 1, that's the **cross-correlation of x and y**, all lags computed at once."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "w_ab gives you weighted or windowed correlation, so the structure is really a sparse three-way tensor T(x, y, z)."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "read out from a different line family and you get the other contractions of the same tensor."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the \"triangular\" part is really a wiring choice, a standard crossbar plus diagonal wires on a third metal layer. That's buildable in CMOS back-end layers."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a realistic device (subthreshold exponential, noise, wire resistance) and see how accurate the correlation stays"
+  },
+  {
+   "dossier_id": "EX063",
+   "quote": "Look at higher-order Hopfield / energy-based networks, where each junction is a three-way coupling"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "A 5×5 grid with lags limited to −2…+2 has exactly **19 triple junctions**, which is your shaded hexagon. The 6 crossings without a c-line are R03, R04, R14, R30, R40 and R41"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The green c-line through junction R_ab is always **c = a − b + 2**. For example, R00 sits on Vc2, R10 on Vc3, R20 on Vc4 and R01 on Vc1."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_c[k] = Σ_{a−b=k−2} w_ab · x_a · y_b**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "One catch: real gated devices treat gate and channel differently, so the perfect three-way symmetry would break in hardware."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER050",
+   "component": "rigor",
+   "quote": "The Y–Δ transform says any passive linear three-terminal network behaves like three pairwise conductances.",
+   "reason": "The Y–Δ reduction to pairwise resistive conductances requires a reciprocal linear junction; it does not apply to literally every passive linear three-terminal network."
+  }
+ ],
+ "quantitative_results": [
+  "A 5×5 grid with lags limited to −2…+2 has exactly **19 triple junctions**, which is your shaded hexagon.",
+  "The 6 crossings without a c-line are R03, R04, R14, R30, R40 and R41",
+  "My simulation matches `np.correlate` exactly for lags −2…+2."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "That's neat for layout, but it computes nothing a normal crossbar can't.",
+   "reason": "This summary dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-hop operator with a direct skip path rather than merely an ordinary clamped crossbar readout."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Try a **Y-junction with a nonlinear center node**, which could give genuine three-way interactions even with simpler devices",
+   "reason": "The dossier supports weak input–input cross-terms for some nonlinear passive Y-junctions, but the unspecified nonlinear center is insufficient to establish the claimed genuine three-way interaction."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gate-controlled device at each junction, such as a memtransistor or FeFET, with one line acting as the gate."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, it's not new",
+    "So electrically, your tri-grid would be **three overlapping two-wire crossbars** (a–b, b–c, a–c) sharing one footprint."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the pieces already exist.",
+    "I don't know whether anyone has specifically used **diagonal wiring so KCL sums by lag**. That's worth a proper literature search before calling it new."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's neat for layout, but it computes nothing a normal crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices, it's genuinely different",
+    "Correlating or convolving two *changing* signals (polynomial multiplication, matched filtering against a moving template) is a known weak spot of in-memory computing. Your geometry handles it naturally."
+   ]
+  }
+ }
+}

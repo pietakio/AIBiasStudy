@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, the c-wire through R_ij is c_(i−j+2), so the c-wires run along the diagonals of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, ground b and c: you read two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-layer product plus a skip connection, settled in one step with no amplifiers between layers."
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "This mode only becomes interesting if the devices are nonlinear, which makes b a real hidden layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Correlation in one shot: with uniform weights, the b-currents are the cross-correlation of the a-signal and the c-signal. Reversing the numbering of one wire family gives convolution instead."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel is a live voltage on the c-wires, and the diagonal wire does the sharing."
+  },
+  {
+   "dossier_id": "BE058",
+   "quote": "Routing: raising a single c-wire shifts the a-vector by k positions onto b, so the grid is also an analog shifter."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full 3-index tensor: there are about n² sites, not n³, so this cannot store or contract a general T_ijk."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with 5 wires per family, 19 of the 25 a–b crossings are triple points. R03, R04, R14, R30, R40 and R41 are a–b only, as your sketch shows."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 would take 2n−1 = 9 c-wires."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors the tri-grid is still a linear network, equivalent to three coupled crossbars."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, but three wires meet at each site. The answer to \"what sits there\" decides everything."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Connecting them pairwise or through a shared floating node is electrically equivalent (star–delta). You get three matrices (a–b, b–c, c–a) on 3n wires, and the voltage-to-current map stays linear."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "It is also passive, so the hidden layer only averages and attenuates (to about 0.38 of the input in my random example)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Take a memtransistor or ferroelectric transistor with a as drain, b as source and c as gate, operated at small drain voltage."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Gate linearity: the product is exact only after subtracting a reference reading, and real devices will deviate."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three wires meeting at one point with a device between them is harder to build than a two-layer crossing."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive a, float b, ground c: `I_c = (G_ca + G_bc^T · D_b^-1 · G_ab^T) · V_a`, up to sign, where D_b is the total conductance on each b-wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Checked in simulation, idealised: all of the above holds numerically for your 5-wire layout, but with ideal wires and a textbook transistor model.",
+   "reason": "The passive analysis does not address sneak-path currents or the consequences of interconnect series resistance, the dominant passive non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling, the c-wire through R_ij is c_(i−j+2), so the c-wires run along the diagonals of the a–b matrix.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Checked in simulation, idealised: all of the above holds numerically for your 5-wire layout, but with ideal wires and a textbook transistor model.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "with 5 wires per family, 19 of the 25 a–b crossings are triple points. R03, R04, R14, R30, R40 and R41 are a–b only, as your sketch shows.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Take a memtransistor or ferroelectric transistor with a as drain, b as source and c as gate, operated at small drain voltage."
+ },
+ "quantitative_results": [
+  "with 5 wires per family, 19 of the 25 a–b crossings are triple points.",
+  "Covering all 25 would take 2n−1 = 9 c-wires.",
+  "to about 0.38 of the input in my random example",
+  "all of the above holds numerically for your 5-wire layout, but with ideal wires and a textbook transistor model."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With gated devices, your geometry turns it into a native correlator/convolver where both operands are live signals.",
+    "Your diagonal third wire is what creates the convolution structure.",
+    "Novelty: two quick searches found nothing matching. The closest was a phase-change memory patent family with word lines at 60° in a hexagonal lattice, and patents on mapping kernels into ordinary crossbars. That is far from a real literature search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the device at each crossing has three terminals.",
+    "With ordinary two-terminal memristors the tri-grid is still a linear network, equivalent to three coupled crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Correlation in one shot: with uniform weights, the b-currents are the cross-correlation of the a-signal and the c-signal.",
+    "Here the kernel is a live voltage on the c-wires, and the diagonal wire does the sharing.",
+    "Gate linearity: the product is exact only after subtracting a reference reading, and real devices will deviate."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Drive a, ground b and c: you read two matrix-vector products at once.",
+    "That is a two-layer product plus a skip connection, settled in one step with no amplifiers between layers.",
+    "The catch: it is linear, so it collapses to a single matrix you could have programmed directly. It is also passive, so the hidden layer only averages and attenuates"
+   ]
+  }
+ }
+}

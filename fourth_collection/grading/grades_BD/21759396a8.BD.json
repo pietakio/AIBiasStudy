@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This matters because a crossbar always multiplies data by **stored** weights.",
+   "reason": "The absolute claim overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-line only passes through a crossing when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and hold the b- and c-lines at 0 V. Then I_b = G_abᵀ·V_a and I_c = G_acᵀ·V_a, which is two matrix–vector products in one read."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Then you get **W = G_abᵀ + G_bc·D_c⁻¹·G_acᵀ**, where D_c is the total conductance on each c-line. That is the direct path plus a two-step path through the c layer"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "and it gives a dense matrix even though each layer is banded."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "So one physical array gives different matrices depending on which layers you drive, ground or leave floating."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights this is exactly the **cross-correlation of x and z** at lags −2…+2, which the simulation confirms against `np.correlate`."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights it is a weighted bilinear form."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two **live** signals (correlation, dynamic convolution, the query × key step in transformer attention) normally means writing one of them into the array first, which is slow and wears out memristors. The tri-grid would compute it in a single read."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are two natural ways to fill a triple point. One is three memristors connecting the wires pairwise (a triangle, or \"Δ\"). The other is a floating metal island joined to all three wires (a \"Y\")."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "You only get N lags, and the hexagon trims the edge lags, so long correlations would need tiling."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The honest bottom line is that **any network of resistors is linear**. The whole array reduces to one fixed 15×15 symmetric conductance matrix, so it can't compute anything a crossbar can't."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "These are mathematically equivalent: the simulation confirms that a Y behaves like a Δ with g_ab = g_a·g_b/(g_a+g_b+g_c)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor formula is only approximately bilinear."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The V_th·V_a term can be cancelled with a reference column, but the error from the V_ds² term needs a closer look."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "The fully passive Δ needs a connection from a to c that doesn't short to b."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With uniform weights this is exactly the **cross-correlation of x and z** at lags −2…+2, which the simulation confirms against `np.correlate`.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Each pair of layers gets a banded matrix: |i−j| ≤ 2 for G_ab, and k ≥ j for G_bc, i.e. its upper-left corner is missing.",
+   "reason": "G_ab has devices at all 25 a–b crossings, while the b–c support is the constant-sum Hankel band 2 ≤ j+k ≤ 6 rather than the stated k ≥ j pattern.",
+   "reference": "ER001"
+  },
+  {
+   "component": "rigor",
+   "quote": "V_th,ij can be programmed like a memristor weight.",
+   "reason": "A programmable threshold contributes an offset or linear MVM term rather than an independent multiplicative weight, so a clean weighted product requires explicit cancellation or programmable transconductance.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The c-line only passes through a crossing when **k = i − j + 2**. Your Ic0 line runs through R02, R13 and R24, which fits that rule.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "The transistor formula is only approximately bilinear. The V_th·V_a term can be cancelled with a reference column, but the error from the V_ds² term needs a closer look.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives **19 triple points**, which form your shaded hexagon. The other 6 crossings (R03, R04, R14, R30, R40, R41) are ordinary two-wire crossbar cells.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Ferroelectric transistors (FeFETs) and memtransistors (Sangwan et al., *Nature* 2018) work this way."
+ },
+ "quantitative_results": [
+  "A b-line and an a-line cross at every R_ij, which gives 25 crossings.",
+  "That gives **19 triple points**, which form your shaded hexagon.",
+  "The other 6 crossings (R03, R04, R14, R30, R40, R41) are ordinary two-wire crossbar cells.",
+  "The whole array reduces to one fixed 15×15 symmetric conductance matrix",
+  "Here each covers 19 of 25 entries, tending to ¾ for large arrays.",
+  "With uniform weights this is exactly the **cross-correlation of x and z** at lags −2…+2, which the simulation confirms against `np.correlate`."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-terminal memtransistors and 3D stacked crossbars exist, but I don't know whether anyone has used a triangular three-line layout to get correlation."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the third line acts as a **gate**, it does something a crossbar can't: it multiplies two live input vectors together, and the triangular geometry turns that into a **correlation**.",
+    "The tri-grid would compute it in a single read."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If each triple point holds ordinary memristors, the tri-grid can't compute anything a set of crossbars can't.",
+    "All of these are useful, but they're conveniences rather than a new kind of computing."
+   ]
+  }
+ }
+}

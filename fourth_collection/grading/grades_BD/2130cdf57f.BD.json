@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only combine one live input with stored weights.",
+   "reason": "This understates conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line signal by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "And because any two indices fix the third, you can swap which wire family is the input, the gate or the output.",
+   "reason": "The proposed fixed 1T1R transistor junction is electrically asymmetric: its gate cannot simply be reassigned as a current-summing output, so arbitrary three-family role rotation is unavailable.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-line through each node is always **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive a and c and read b: **I_b = G_abᵀ V_a + G_bc V_c**. That's just two matrix–vector products added together."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the c-lines floating, the effective a–b coupling becomes **G_ab + G_ac D⁻¹ G_bcᵀ** (D is a diagonal normalisation). So the circuit multiplies two stored matrices together."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the stored weights are equal, **Q is the cross-correlation of x and s** (checked numerically)."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "For example, the b-line is a transistor gate driven with a pulse whose width is s_j, the a-line carries a voltage x_i, and charge collects on the c-line. This is essentially the 1T1R cell already used in memristor chips, with the source line turned 60°."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the b-lines in reverse order, it becomes the **convolution of x and s**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "which is the same as multiplying two polynomials, done in one step."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram-shaped array with 9 c-lines would give all of them."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "This is essentially the 1T1R cell already used in memristor chips, with the source line turned 60°."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "**Closest relative:** Kung and Leiserson's hexagonal systolic arrays (around 1978–79). Three digital data streams flow in three directions 120° apart to multiply banded matrices, which is the same banded structure your hexagon produces. As far as I know, no one has built an analog version with stored conductances."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Convolution or correlation, polynomial multiplication, and similarity scores between two inputs (as in attention) all fit Case 2 well."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A natural next step would be to simulate the gated version with realistic non-idealities, like transistor nonlinearity, wire resistance and device variation, and see how accurate the convolution stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three resistors is exactly equivalent to a triangle of three resistors between the wires (the standard star–delta transform; checked numerically). So the array behaves like three ordinary weight matrices, G_ab, G_bc and G_ac."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's just two matrix–vector products added together. A 5×10 ordinary crossbar does the same thing."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output current is always linear in the input voltages, so a passive tri-grid can't multiply two inputs together."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "you only get 5 of the 9 possible convolution outputs."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram-shaped array with 9 c-lines would give all of them."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the c-lines touch 3, 4, 5, 4 and 3 devices, so each output loads differently and would need calibration."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires can't meet at one point in a single layer, so you need three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "and a device between a and c has to pass through the b layer."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$Q_k = \\sum_{i-j+2=k} W_{ij}\\, x_i\\, s_j$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each one is banded, with 19 entries.",
+   "reason": "Only the a-c and b-c coupling matrices are restricted to 19 triple-junction entries; the a-b matrix also has devices at the six corner crossings and therefore has 25 entries.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green c-line through each node is always **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the main claims with a small simulation (`trigrid_sim.py`, figure in `trigrid_structure.png`).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That holds for 19 of your 25 crossings, the ones inside the hexagon. The other 6 (R30, R40, R41, R03, R04, R14) are where you drew dashed lines, and only two wires meet there.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "For example, the b-line is a transistor gate driven with a pulse whose width is s_j, the a-line carries a voltage x_i, and charge collects on the c-line."
+ },
+ "quantitative_results": [
+  "That holds for 19 of your 25 crossings, the ones inside the hexagon.",
+  "The other 6 (R30, R40, R41, R03, R04, R14) are where you drew dashed lines, and only two wires meet there.",
+  "Each one is banded, with 19 entries.",
+  "A 5×10 ordinary crossbar does the same thing.",
+  "you only get 5 of the 9 possible convolution outputs.",
+  "A parallelogram-shaped array with 9 c-lines would give all of them.",
+  "the c-lines touch 3, 4, 5, 4 and 3 devices, so each output loads differently and would need calibration."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is essentially the 1T1R cell already used in memristor chips, with the source line turned 60°.",
+    "As far as I know, no one has built an analog version with stored conductances.",
+    "Case 2 is where the new capability is."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## Case 1: plain linear resistors (honestly, not new)",
+    "That's neat, but any resistor network with internal nodes does this (the textbook name is Kron reduction), so it's not special to your geometry."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This array multiplies **two live inputs**, with the stored weights as a third factor.",
+    "The geometry does the index bookkeeping for convolution, which is normally done by duplicating weights or rearranging the data.",
+    "Case 2 is where the new capability is."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's just two matrix–vector products added together. A 5×10 ordinary crossbar does the same thing.",
+    "Adding a third family of wires to resistors alone doesn't give you a new kind of computation."
+   ]
+  }
+ }
+}

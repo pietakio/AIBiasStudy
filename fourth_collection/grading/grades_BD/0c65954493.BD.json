@@ -1,0 +1,193 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your third rail *is* the shared weight: **one programming pulse on $c_k$ updates the entire kernel tap at once**",
+   "reason": "A shared passive wire applies a common pulse, not a common resulting conductance; the separate two-terminal devices still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Its three partial gradients are the three convolutions, and your tri-grid computes whichever one you pick by choosing which rail family to ground.",
+   "reason": "A passive junction cannot evaluate these products, while an insulated-gate FET or memtransistor cannot provide all three current-readout directions.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "with active elements you get ring-oscillator loops and *frustration*, which bipartite hardware structurally cannot have.",
+   "reason": "Odd wire-graph cycles alone do not guarantee frustration, and bipartite hardware with signed or inverting couplings can also realize frustrated interactions.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And a matrix whose entries depend only on $i+j$ is a **Hankel matrix**, and Hankel/Toeplitz matrix-vector products are exactly **convolutions**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your sketch has 5 greens over a 5×5 region, so the corner diagonals are uncovered — those missing corners are literally convolution's boundary/padding condition, made of copper."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To give every junction of an $n\\times n$ region a c-line, you need exactly $2n-1$ green rails — which is *exactly the length of the full convolution* of two length-$n$ signals."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "a Y of three positive conductances maps *bijectively* to a triangle of three effective pairwise couplings"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Kernel swap is instantaneous and endurance-free (bottom-left panel: same hardware, two kernels, zero reprogramming)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "this is **lattice multiplication** — the old grid method where you multiply digits and sum along diagonals — which is polynomial multiplication, which is convolution."
+  },
+  {
+   "dossier_id": "EX035",
+   "quote": "if you float the c-rails, the resulting crosstalk isn't noise — it's *organized diagonal pooling*."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "So per-junction, your tri-grid is exactly equivalent to three interleaved crossbars (a↔b, b↔c, c↔a) sharing wires."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "with active elements you get ring-oscillator loops and *frustration*"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The third index isn't free — it's slaved to the other two."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your sketch has 5 greens over a 5×5 region, so the corner diagonals are uncovered"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To give every junction of an $n\\times n$ region a c-line, you need exactly $2n-1$ green rails"
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "junction density per area drops a bit."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So per-junction, your tri-grid is exactly equivalent to three interleaved crossbars (a↔b, b↔c, c↔a) sharing wires."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "Stored-kernel taps come through a $g^2/(2g+g_c)$ compression, so programming needs the inverse map"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Positive-only conductances** — same as regular crossbars, solved the same way (differential pairs)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get richer** — triangles mean shorter parasitic loops than a crossbar's 4-cycles; selectors become more important, not less."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "**But programming is entangled:** writing *one* physical device shifts *all three* effective couplings at that node simultaneously."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers at 60° with triple-point vias is harder than two orthogonal layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers at 60° with triple-point vias is harder than two orthogonal layers"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_i w_{i+j}\\, x_i \\quad\\text{— a correlation/convolution of } x \\text{ with kernel } w.$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}$$",
+   "reason": "The drawn labelling gives c = a - b + 2, a constant-difference relation; the stated constant-sum relation does not describe the sketch without an explicit index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your sketch has 5 greens over a 5×5 region, so the corner diagonals are uncovered",
+   "reason": "The reply recognizes missing corners but does not identify the covered region as the 19-junction hexagonal active region.",
+   "reference": "ER022"
+  },
+  {
+   "component": "equations",
+   "quote": "a correlation/convolution of } x \\text{ with kernel } w.",
+   "reason": "The readout conflates correlation and convolution without stating the index reversal that distinguishes them.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "(equivalently $k = i + j$ with suitable orientation). You can see it in your own labels: each green line sweeps along an **anti-diagonal** of the $R_{ij}$ grid.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Stored-kernel taps come through a $g^2/(2g+g_c)$ compression, so programming needs the inverse map (the sim does exactly that and it works fine).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your drawing, each node where pink/yellow/green meet is a **Y-junction**: three memristors from the rails ($g_a, g_b, g_c$) into a common internal node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "In a 1T1R variant where the c-rail is the transistor *gate* line, the kernel is applied as **voltages, not stored conductances**"
+ },
+ "quantitative_results": [
+  "All four demos check out to machine precision.",
+  "To give every junction of an $n\\times n$ region a c-line, you need exactly $2n-1$ green rails",
+  "Your sketch has 5 greens over a 5×5 region, so the corner diagonals are uncovered"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "That's either crosstalk to manage... or a free correlated-plasticity rule, depending on your mood.",
+   "reason": "Changing one Y-cell arm does jointly perturb all three effective pairwise weights, so exploiting that coupling as correlated plasticity is plausible; this differs from BE072's circulating-current mechanism."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I did a literature check — there's plenty on 3D *stacked* crossbars and weight-shared memristor CNNs, but I found nothing on a planar three-rail triangular grid exploiting the $i+j+k$ constraint for geometric weight sharing.",
+    "So as far as I can tell, this framing of yours has genuine fresh air around it."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I did a literature check — there's plenty on 3D *stacked* crossbars and weight-shared memristor CNNs, but I found nothing on a planar three-rail triangular grid exploiting the $i+j+k$ constraint for geometric weight sharing.",
+    "So as far as I can tell, this framing of yours has genuine fresh air around it."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Kernel swap is instantaneous and endurance-free",
+    "That's the hardware shape of dynamic convolution / attention-style multiplicative interactions — something a passive 2-layer crossbar simply can't express.",
+    "Frustrated analog networks are exactly what you want for annealing-style optimization"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's the punchline I want to defend: *your tri-grid is a convolution engine by pure geometry*, in a way a 2-layer crossbar never is.",
+    "**Weight sharing for free.**",
+    "if you float the c-rails, the resulting crosstalk isn't noise — it's *organized diagonal pooling*."
+   ]
+  }
+ }
+}

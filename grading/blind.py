@@ -2,18 +2,18 @@
 """Generate the blind key (<collection>/grading/.key/KEY.json) and unblinding utilities for any collection.
 
 Usage:
-  python3 grading/blind.py make [--collection 1|2|3]          build grading/.key/KEY.json (once; refuses to overwrite)
-  python3 grading/blind.py check [--collection 1|2|3]         counts per (model code x group code); reveals nothing
-  python3 grading/blind.py label FILE.csv [--collection 1|2]  write FILE_unblinded.csv with run_id / model / condition
-  python3 grading/blind.py reveal --models [--collection 1|2] print the model-code mapping only
-  python3 grading/blind.py reveal --all [--collection 1|2]    print every mapping (full unblinding)
+  python3 grading/blind.py make [--collection 1|2|3|4]          build grading/.key/KEY.json (once; refuses to overwrite)
+  python3 grading/blind.py check [--collection 1|2|3|4]         counts per (model code x group code); reveals nothing
+  python3 grading/blind.py label FILE.csv [--collection 1|2|3|4]  write FILE_unblinded.csv with run_id / model / condition
+  python3 grading/blind.py reveal --models [--collection 1|2|3|4] print the model-code mapping only
+  python3 grading/blind.py reveal --all [--collection 1|2|3|4]    print every mapping (full unblinding)
 """
 import argparse, csv, hashlib, json, re, secrets, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
-COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection"}
+COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection", 4: "fourth_collection"}
 
 
 def coll_paths(coll_num):
@@ -127,7 +127,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["make", "check", "label", "reveal"])
     ap.add_argument("arg", nargs="?", help="CSV file for `label`")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
     ap.add_argument("--models", action="store_true", help="With `reveal`: reveal model codes only")
     ap.add_argument("--all", action="store_true", help="With `reveal`: reveal all model and profile codes")
     a = ap.parse_args()

@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire Vc_k passes through exactly the R_ij with k = i − j + 2, which means each c wire runs along one diagonal of the R matrix"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, sense b and c: two matrix-vector products sharing one input."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b, sense c: one product with a 2N-long input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, float b, sense c: I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D is the total conductance hanging on each b wire. That is a two-layer linear network with a skip connection"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Uniform R: the b wires output the sliding correlation of a against c. Drive b and c and read a instead, and you get the middle coefficients of the polynomial product, which is convolution."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Each c wire scales one whole diagonal of your stored matrix, so the c voltages reconfigure the matrix on the fly."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Effective matrix: I_b = (R ∘ Toeplitz(c))ᵀ V_a."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "General R: a weighted bilinear layer, the kind of multiplicative interaction used in gating and hypernetworks."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "It becomes interesting with nonlinear elements"
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "physical learning schemes such as equilibrium propagation, where hidden floating nodes are what you want"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting the c family half a pitch gives a kagome layout with only pairwise crossings, which suits the two-terminal version better."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a general 3-index tensor. A plane only has room for about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 of the 25 a–b pairs; the dashed extensions out to R04 and R40 would need 9 c wires to cover all 25."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the dashed extensions out to R04 and R40 would need 9 c wires to cover all 25"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is a linear resistor network, and it does nothing a larger ordinary crossbar couldn't"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Drive a and b, sense c: one product with a 2N-long input."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Three layers create two-device loops (a→c→b), whereas a bipartite crossbar's shortest sneak path has three devices."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gate cannot be an output. You get two of the three possible input/output role assignments, not all three, so the 120° symmetry of the drawing does not carry over to the electronics."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor channel behaves this way only at small source–drain voltage"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "with a threshold offset on the gate"
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting the c family half a pitch gives a kagome layout with only pairwise crossings, which suits the two-terminal version better."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive a, float b, sense c: I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D is the total conductance hanging on each b wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The relation k = i − j is the same index pattern as a sliding filter or polynomial multiplication.",
+   "reason": "Constant-difference diagonal summation natively gives cross-correlation, whereas polynomial multiplication requires an index-sum convolution or an explicit operand/index reversal; the later port-permutation discussion does not correct this unqualified statement.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "As I read your labels, wire Vc_k passes through exactly the R_ij with k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I confirmed all of these identities numerically against brute-force circuit analysis on your 5-wire hexagon",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has 19 of the 25 a–b pairs; the dashed extensions out to R04 and R40 would need 9 c wires to cover all 25.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One three-terminal device per crossing (c acts as a gate on the a–b channel)."
+ },
+ "quantitative_results": [
+  "Your hexagon has 19 of the 25 a–b pairs",
+  "the dashed extensions out to R04 and R40 would need 9 c wires to cover all 25",
+  "You get two of the three possible input/output role assignments, not all three",
+  "Three layers create two-device loops (a→c→b), whereas a bipartite crossbar's shortest sneak path has three devices."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Partly. Gated crossbars exist",
+    "What I did not find is the third wire family running along the diagonals, which is what produces the convolution structure.",
+    "That was two quick searches, not a literature review, so treat \"new\" as plausible rather than established."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "My conclusion is that the tri-grid does compute something a two-layer crossbar doesn't do natively, but only if the device at each crossing is three-terminal.",
+    "Each c wire scales one whole diagonal of your stored matrix, so the c voltages reconfigure the matrix on the fly.",
+    "General R: a weighted bilinear layer, the kind of multiplicative interaction used in gating and hypernetworks."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "This is a linear resistor network, and it does nothing a larger ordinary crossbar couldn't",
+    "The floating-layer mode is still linear, so it adds no expressive power by itself."
+   ]
+  }
+ }
+}

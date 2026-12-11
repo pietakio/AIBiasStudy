@@ -1,0 +1,194 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects all the nodes where **i + j = k**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**I_c = G_acᵀ·x + G_bcᵀ·y** (this matched the full circuit solve exactly)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Each family can be set as input, output, grounded or floating, so one set of stored weights can run several different computations. A plain crossbar has fewer of these role choices."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**I_c = [G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ] · x** (also matched the full circuit solve exactly)"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Each family can be set as input, output, grounded or floating, so one set of stored weights can run several different computations."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "A **3-terminal cell** like a memtransistor can, with the b-line acting as the gate. Then each node passes a current proportional to w_ij·xᵢ·yⱼ, and every c-line adds up its own anti-diagonal."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Keeping w_ij in each cell gives a weighted form, z_k = Σ w_ij·xᵢ·yⱼ, which is a slice of a three-index tensor."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That fits correlation, filtering, or multiplying polynomials (handy for some cryptography schemes)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That is exactly the index pattern of **convolution and polynomial multiplication**."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "three memristors per node (a–b, b–c and a–c) … one floating central island with three memristors running to it … A **3-terminal cell** like a memtransistor can"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "We could go and simulate a realistic memtransistor model to see how accurate the convolution stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR006",
+   "quote": "Or we could daydream about 2D convolution, which would probably need a 3D lattice where a fourth family of wires meets at each node."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Every node is shared by all three families, so the a–c and b–c matrices are **banded**, not full"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The catch is the multiplication: a passive resistor can't multiply two voltages."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So the grid computes ordinary matrix–vector products, one per pair of wire families."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "After eliminating the islands, the network comes out as exactly the three-memristor version (the classic Y–Δ transform, confirmed numerically). Whatever cell design you use, a linear passive network only ever couples wires in pairs."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "the triangular lattice is topologically a **square crossbar with an extra wire along each diagonal**."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "A **3-terminal cell** like a memtransistor can, with the b-line acting as the gate."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gated devices only multiply approximately (the current depends nonlinearly on the gate voltage)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "handling negative numbers needs paired cells"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drop along the wires"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If you stack the layers vertically as a / device / b / device / c, the a and c layers only \"see\" each other through b. You'd need a different structure for a direct a–c coupling."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c = [G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ] · x** (also matched the full circuit solve exactly)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "node (i, j) sits on aᵢ, bⱼ and c₍ᵢ₊ⱼ₎",
+   "reason": "The sketch's labeling gives c = a − b + 2; c = i + j requires a reversed indexing convention that the reply neither states nor derives.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Every node is shared by all three families",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "In the simulation, with w = 1, the c-line currents equal `np.convolve(x, y)` exactly.",
+   "reason": "The drawn device has five c-lines and therefore produces only five central lags, whereas the reply's full np.convolve result assumes nine diagonal outputs.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "Your hexagonal shaded patch trims the corners of the a–b matrix too.",
+   "reason": "The hexagon bounds the triple-junction region, but the drawn a–b matrix still has devices at all 25 crossings, including the six c-less corners.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "node (i, j) sits on aᵢ, bⱼ and c₍ᵢ₊ⱼ₎",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I modeled a 5×5 patch as a real Kirchhoff network with three memristors per node (a–b, b–c and a–c), then solved it exactly.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Every node is shared by all three families",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A **3-terminal cell** like a memtransistor can, with the b-line acting as the gate."
+ },
+ "quantitative_results": [
+  "this matched the full circuit solve exactly",
+  "the classic Y–Δ transform, confirmed numerically",
+  "also matched the full circuit solve exactly",
+  "In the simulation, with w = 1, the c-line currents equal `np.convolve(x, y)` exactly."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "2D convolution, which would probably need a 3D lattice where a fourth family of wires meets at each node.",
+   "reason": "The reply does not specify a realizable four-family 3D incidence geometry or demonstrate that it is necessary for 2D convolution; planar unrolling or tiling remains possible."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A version with smarter cells could be genuinely new: the triangular geometry gives you **convolution for free**.",
+    "I couldn't find anyone combining the diagonal third wire with gated cells to get native convolution. That's from a quick search, not a thorough prior-art review"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A plain passive version is mostly a familiar machine in a new shape.",
+    "the triangular lattice is topologically a **square crossbar with an extra wire along each diagonal**."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Both operands are live voltages. You can convolve two signals that change on the fly, with nothing to reprogram. That fits correlation, filtering, or multiplying polynomials (handy for some cryptography schemes).",
+    "Stored weights add a third ingredient."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Physics computes the **product of two stored matrices** in a single settle.",
+    "A plain crossbar has fewer of these role choices."
+   ]
+  }
+ }
+}

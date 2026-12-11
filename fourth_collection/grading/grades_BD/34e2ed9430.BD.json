@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Wires a_i, b_j, c_k meet at a common point only when i + j + k = 6 (for your drawing). Each c-wire therefore runs along one anti-diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "I_b = G_abᵀV_a, I_c = G_acᵀV_a"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀV_a + G_bcᵀV_b"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating layer settles to a conductance-weighted average, giving a normalized matrix product plus a direct (skip) term in one settling time."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the device at each triple point is multiplicative, for example an a–c channel whose conductance is modulated by the b-wire as a gate. The current into c is then w_ij·a_i·b_j, and each c-wire sums one anti-diagonal:"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Driving all wires removes this."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The system is described by a symmetric 15×15 Laplacian, so every operation is a linear map. No genuine three-index (tensor) operation is possible with passive linear elements."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "| Drive A and B; read C | I_c = G_acᵀV_a + G_bcᵀV_b | One 10×5 crossbar |"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "A tripartite graph contains triangles, so every a–b device is shunted by a two-device path through c at the same site."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With uniform conductance G and other wires floating, a 1 G device reads as 5.36 G, against 2.78 G in a 5×5 crossbar. Driving all wires removes this."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "The a–c device must pass the b-wire at the same point. A–B and B–C stacking is standard; A–C is not."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ_{i+j=6−k} w_ij a_i b_j\n\nWith uniform weights this is the discrete convolution of the two input vectors. The five c-currents matched `np.convolve(a, b, 'same')` in the check.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Wires a_i, b_j, c_k meet at a common point only when i + j + k = 6 (for your drawing). Each c-wire therefore runs along one anti-diagonal of the a–b matrix.",
+   "reason": "The drawn labelling gives c = a − b + 2 and constant-difference main diagonals; the stated constant-sum anti-diagonal relation requires unstated index reversals and changes the sketch's native operation from cross-correlation to convolution.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "The hexagon has 19 triple points, so each pair of families gets a banded 5×5 matrix with 19 entries (57 devices). Extending the wires as you drew them (R30, R40) adds 6 two-wire crossings per pair, for 75.",
+   "reason": "The drawn device has 57 triple-junction Delta devices plus six corner a–b devices, for 63 total; the a–b matrix is not restricted to 19 entries and 75 is not its device count.",
+   "reference": "ER027"
+  },
+  {
+   "component": "rigor",
+   "quote": "A tripartite graph contains triangles, so every a–b device is shunted by a two-device path through c at the same site.",
+   "reason": "Tripartiteness alone does not imply triangles or odd cycles; the actual basis is the K3 triangles formed at concurrent three-family junctions.",
+   "reference": "ER082"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Wires a_i, b_j, c_k meet at a common point only when i + j + k = 6 (for your drawing).",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "With uniform conductance G and other wires floating, a 1 G device reads as 5.36 G, against 2.78 G in a 5×5 crossbar. Driving all wires removes this.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The hexagon has 19 triple points, so each pair of families gets a banded 5×5 matrix with 19 entries (57 devices).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the device at each triple point is multiplicative, for example an a–c channel whose conductance is modulated by the b-wire as a gate."
+ },
+ "quantitative_results": [
+  "The network is a tripartite graph on 15 nodes",
+  "The hexagon has 19 triple points",
+  "each pair of families gets a banded 5×5 matrix with 19 entries (57 devices)",
+  "adds 6 two-wire crossings per pair",
+  "for 75",
+  "One 10×5 crossbar",
+  "The five c-currents matched `np.convolve(a, b, 'same')` in the check.",
+  "a 1 G device reads as 5.36 G",
+  "against 2.78 G in a 5×5 crossbar"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the second one, which requires a three-terminal device at each crossing, is where I think the new idea lies.",
+    "Three brief searches found stacked 3D crossbars and gate-controlled memtransistor crossbars, but no three-family triangular layout and no anti-diagonal convolution scheme. That is not enough to establish novelty; a proper arXiv/IEEE search is needed."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform weights this is the discrete convolution of the two input vectors.",
+    "Possible uses are polynomial multiplication, correlators, and FIR filtering in which the kernel is applied as voltages and can change without reprogramming conductances."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid does not compute anything a set of standard crossbars cannot.",
+    "The third row is the first distinctive property. The floating layer settles to a conductance-weighted average, giving a normalized matrix product plus a direct (skip) term in one settling time.",
+    "Sneak paths are worse."
+   ]
+  }
+ }
+}

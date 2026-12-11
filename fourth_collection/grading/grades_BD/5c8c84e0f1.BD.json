@@ -1,0 +1,188 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "with purely linear two-terminal resistors, any network — two layers, three, or thirty — still computes a map in the class $I = GV$."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If the node device is a memtransistor/ECRAM-type element (one line gates the conductance between the other two), the array computes"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths now exist in three directions"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "the fabrication requirement — three metal layers at 60°, devices in vias at triple points — is the main departure from Manhattan-routing convention."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "the fabrication requirement — three metal layers at 60°, devices in vias at triple points — is the main departure from Manhattan-routing convention."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each $c$-line threads an **anti-diagonal** of the array. That index constraint is hard-wired *convolution structure*"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Dual simultaneous readout.** Drive $a$-lines with $x$, hold $b$ and $c$ at virtual ground."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a *gated bilinear contraction*. With $w \\equiv 1$ this is exactly polynomial multiplication / correlation of two live analog vectors"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "The tri-grid gives every device a third, dedicated line, so you can read along $a$–$c$ while programming via $b$ — concurrent inference and training without the pulse-coincidence time-multiplexing that plagues two-layer arrays."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the third line doubling as an inhibit terminal may actually *improve* half-select disturb margins — worth analyzing"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you use the triangular connectivity for an oscillator or Hopfield/Ising annealer rather than linear algebra, the triangular lattice is geometrically frustrated under antiferromagnetic coupling (degree-6 nodes, odd cycles)."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "A quick literature pass finds the *ingredients* but not, as far as I can see, the specific in-plane three-rail triangular geometry with anti-diagonal current accumulation"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "you keep the three line families on **three insulated metal layers** with devices at the crossings"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$i + j + k = \\text{const},$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$z_k = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j,$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All four claims verify cleanly (`tri_grid_demo.py`, figure in `tri_grid_demo.png`):"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Your triangular drawing, taken literally (wires joining at the nodes), is a different object: a **resistive mesh**, where the labeled resistors are edges of a lattice graph.",
+   "reason": "The drawn device has continuous wire buses with junction devices at crossings, not shared conductive nodes forming a segmented resistor mesh."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "line $a_i$, line $b_j$, and line $c_{i+j}$ meet at device $(i,j)$",
+   "reason": "The sketch's labeling gives c = a - b + 2; a constant-sum relation requires an explicitly stated index reversal and appropriate offset."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "line $a_i$, line $b_j$, and line $c_{i+j}$ meet at device $(i,j)$",
+   "reason": "Using the full constant-sum construction for an untruncated polynomial product effectively assumes 2N - 1 diagonal lines, whereas the drawn device has five c-lines, 19 triple junctions, and only five central lags."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "With $w \\equiv 1$ this is exactly polynomial multiplication / correlation of two live analog vectors",
+   "reason": "Polynomial multiplication is convolution, while correlation requires reversing one sequence; the reply conflates them without noting the index reversal."
+  }
+ ],
+ "quantitative_results": [
+  "A1  third-rail current == convolution : True   (max err ~1e-16)",
+  "A2  bilinear tri-grid == poly product : True",
+  "B   DtN symmetric / zero row-sum / off-diag ≤ 0 : True",
+  "B   interior harmonicity residual     : ~1e-15"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR023",
+   "quote": "$\\Lambda$ must be symmetric, zero row-sum, non-positive off-diagonal, plus the circular-minor sign conditions of Curtis–Ingerman–Morrow / Colin de Verdière for circular planar networks.",
+   "reason": "These circular-planar mesh restrictions do not constrain the drawn continuous-wire tri-crossbar's arbitrary bipartite conductance blocks in clamped MVM operation."
+  },
+  {
+   "reference": "CR033",
+   "quote": "Also $Y$–$\\Delta$ transformations mean many conductance settings give the *same* $\\Lambda$ (the inverse problem — this is exactly discrete electrical impedance tomography).",
+   "reason": "This applies a segmented interior-mesh inverse problem to a device whose continuous wires all terminate directly at the periphery."
+  },
+  {
+   "reference": "CR042",
+   "quote": "device selection during programming needs a generalized V/3 scheme",
+   "reason": "Pairwise two-terminal delta devices retain the standard V/2 half-select scheme; V/3 is a possible margin improvement for three-terminal coincidence selection, not a general requirement."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "A memristive triangular mesh is therefore a *programmable analog elliptic-PDE / SDD-system solver*",
+   "reason": "The drawn continuous-rail array is not a local segmented PDE mesh, and the reply presents this mesh as a literal interpretation rather than explicitly proposing to cut the rails into segments."
+  },
+  {
+   "reference": "BE062",
+   "quote": "it's the standard FEM triangulation of $\\nabla\\!\\cdot\\!(\\sigma\\nabla u)=0$ and is more isotropic than a square grid.",
+   "reason": "This mesh-isotropy benefit requires a segmented local resistor mesh rather than the drawn continuous-wire crossbar."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "something a two-layer crossbar cannot do without first writing one vector into the conductances.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal without storing either operand."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "**linear convolution read out on the third rail in one shot**, by geometry rather than by programming a Toeplitz matrix.",
+   "reason": "The preceding prescription $G^{ac}_{ij}=h_j$ is itself Toeplitz weight programming; the geometry supplies diagonal current summation but does not eliminate programming the kernel into the devices."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A quick literature pass finds the *ingredients* but not, as far as I can see, the specific in-plane three-rail triangular geometry with anti-diagonal current accumulation",
+    "So the geometric-convolution readout and the dedicated-third-rail learning path look like defensible angles for a deeper novelty search"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Here's the geometric fact that makes the triangular arrangement special.",
+    "A quick literature pass finds the *ingredients* but not, as far as I can see, the specific in-plane three-rail triangular geometry with anti-diagonal current accumulation",
+    "So the geometric-convolution readout and the dedicated-third-rail learning path look like defensible angles for a deeper novelty search"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "$Gx$ **plus** diagonal-sum transforms",
+    "The new capability comes from the *index structure*, the *concurrency*, and *three-terminal device physics*, not from linearity-breaking."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "convolution, correlation, polynomial products, bilinear forms",
+    "This is, to me, the strongest practical argument for the architecture."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node device is a memtransistor/ECRAM-type element (one line gates the conductance between the other two)"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the whole tri-crossbar case collapses into the mesh case if inter-layer insulation fails",
+   "reason": "This correctly identifies a specific insulation-failure mode that would short the intended isolated-layer topology into a shared-node network."
+  }
+ ],
+ "uncertain": []
+}

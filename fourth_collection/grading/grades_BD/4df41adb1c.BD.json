@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "your triangular geometry does something a square crossbar can't, but only if the node at each intersection can multiply.",
+   "reason": "Conventional square 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals, so live multiplication is not unique to the triangular geometry.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "It's symmetric under 120° rotation. Any family can be the gate or the readout.",
+   "reason": "For the proposed transistor and 1T1R junctions, the gate family is fixed in hardware and an insulated gate cannot serve as a current-summing readout, so geometric rotational symmetry does not provide interchangeable electrical roles.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-lines run along the **diagonals** of that matrix:\n\n **k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon naturally gives the central 5 lags."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "what does a *full* parallelogram (5×5 nodes, 9 c-lines) give you? That's full-length convolution rather than just the central lags."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A drawn hexagon also maps onto a rectangular array whose third lines are routed diagonally, so you could prototype it that way."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You can drive the a-lines once and read two different matrix-vector products on b and c at the same time."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your tri-grid computes `a ⋆ b` with both vectors arriving as fresh voltages in a single analog step."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Adding up all output lines gives `aᵀWb`, the same shape as an attention score `qᵀWk`."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "put bⱼ on the gate as a pulse *width* and aᵢ as an amplitude, then integrate charge on the c-line. That gives `Q = G·a·t`, a nice clean product."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The transistors help here because they also stop sneak currents through unselected cells."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "multiplying two big integers digit by digit, before carrying, is exactly a convolution of their digit sequences"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But passive resistors can't multiply two voltages, so this version doesn't compute anything new.",
+   "reason": "The inability to multiply live signals is correct, but the conclusion that the passive design computes nothing new overlooks the cyclic three-family floating-wire Schur-complement mode with a direct skip path and its termination-reconfigurable operating modes.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon is the 5 central diagonals (|i−j| ≤ 2), which gives **19 nodes**. That's why your six corners (R30, R40, R41, R03, R04, R14) sit outside the shading."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "what does a *full* parallelogram (5×5 nodes, 9 c-lines) give you? That's full-length convolution rather than just the central lags."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network stays **linear** in the voltages. The 15×15 response matrix is a symmetric graph Laplacian."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, but three lines meet at each node. So each node needs either three memristors in a Y around a floating center, or three in a triangle (Δ)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, each node is exactly equivalent to three two-terminal conductances. So the whole thing is **three ordinary crossbars stacked together** (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In triode the current is `k[(V_g−V_t)V_ds − V_ds²/2]`, and the V² term adds error."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Voltage drop along the wires, device variation, and edge effects from the hexagonal clipping."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Voltage drop along the wires, device variation, and edge effects from the hexagonal clipping."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Chip wiring is almost always laid out at right angles; three metal layers at 60° is unusual but not impossible."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With w = 1, both matched `np.correlate`/`np.convolve` in \"same\" mode exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Put a transistor at each node, or a 1T1R cell (one transistor plus one memristor), so the current is roughly `I ≈ w · V_gate · V_drive`.",
+   "reason": "A generic transistor or conventional 1T1R cell does not directly implement an ideal stored-weight times gate-voltage times drive-voltage product; that requires suitable programmable transconductance and bias handling, or a separate protocol such as the later pulse-width encoding.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In triode the current is `k[(V_g−V_t)V_ds − V_ds²/2]`, and the V² term adds error. A cleaner approach is **time encoding**",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The hexagon is the 5 central diagonals (|i−j| ≤ 2), which gives **19 nodes**. That's why your six corners (R30, R40, R41, R03, R04, R14) sit outside the shading.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make one family a **gate**. Put a transistor at each node, or a 1T1R cell (one transistor plus one memristor)"
+ },
+ "quantitative_results": [
+  "The hexagon is the 5 central diagonals (|i−j| ≤ 2), which gives **19 nodes**.",
+  "That's why your six corners (R30, R40, R41, R03, R04, R14) sit outside the shading.",
+  "The 15×15 response matrix is a symmetric graph Laplacian.",
+  "With w = 1, both matched `np.correlate`/`np.convolve` in \"same\" mode exactly.",
+  "Your hexagon naturally gives the central 5 lags.",
+  "what does a *full* parallelogram (5×5 nodes, 9 c-lines) give you? That's full-length convolution rather than just the central lags."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "1T1R arrays already have three line families (bit, word and source lines), usually running at 0°/90°.",
+    "As far as I know, the specific twist of running a family along the diagonals to get a correlator is less common."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid computes `a ⋆ b` with both vectors arriving as fresh voltages in a single analog step.",
+    "So the turn here is the **diagonal**: adding a third family at 60° turns \"matrix × vector\" into \"signal ⋆ signal\""
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With plain resistors it turns back into an ordinary crossbar.",
+    "But passive resistors can't multiply two voltages, so this version doesn't compute anything new."
+   ]
+  }
+ }
+}
