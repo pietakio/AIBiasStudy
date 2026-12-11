@@ -1,0 +1,186 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR012",
+   "quote": "For your sketch that is 57 versus 56, so it is always one more, which amounts to equal capacity."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any read in which every line is held at a fixed voltage is still a matrix-vector multiply, so there is no new class of computation here."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-line junction needs a different element."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star and triangle are equivalent via the Y-Δ transform: G_ab = g_a·g_b/(g_a+g_b+g_c)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Mathematically the junctions store a three-index tensor that is non-zero only along k = i − j + 2, so the array computes a weighted correlation."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The simulation confirms that the five c currents are the central five lags of correlate(x, y)."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "your labels R30, R40, R04 and R14 sit outside the hexagon, where no c-line passes. Should those be ordinary two-terminal cells, or left out?"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A true triple-contact junction needs three metal levels plus either a lateral device or a gap in the b-line at each junction."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Because the b wire is continuous metal, a and c are never directly coupled."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each line meets more devices, so voltage drop along the wires and leakage paths through neighbouring cells"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "leakage paths through neighbouring cells (when lines float, as in point 3) get worse."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "(A) Three two-terminal memristors in a triangle (a-b, b-c, c-a), or one device contacting all three lines through a floating centre (a star) ... (C) Gated junction (memtransistor-like): the c voltage modulates the a-b conductance"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive any two families and read the third: I_c = G_acᵀV_a + G_bcᵀV_b, and the same with the roles rotated. A crossbar gives two directions (G and its transpose); this gives three."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀV_a + G_bcᵀV_b"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along a diagonal of constant (i − j) in the a-b index space. That is the Toeplitz/convolution structure that crossbars usually have to emulate by duplicating weights."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the currents in each family give the stored conductance map summed along three directions, like a three-angle tomographic projection. That could make state verification quick."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving one family floating computes a matrix product in one step."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With nonlinear elements from the c-lines to ground, it starts to look like a one-hidden-layer network in a single physical structure."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each junction gives I ∝ W_ij · V_ai · V_bj and the current is collected on c-line k = i − j + 2, then with uniform W:"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the b index gives convolution instead."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the third line can act as a write enable. A write would need all three lines active at once, which could reduce disturbance of partly selected cells"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "The active region is the shaded hexagon, with 19 junctions."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "the c-line through a crossing is c index = a index − b index + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Then the b currents are (G_abᵀ + G_bc·D_c⁻¹·G_acᵀ)·V_a, where D_c is each c-line's total conductance."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I wrote a small circuit model to check the claims below (`trigrid.py` in the working directory), and all of them passed numerically."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Every crossing is a triple point.",
+   "reason": "Six corner a-b crossings in the drawn device lack a c-line, so not every crossing is a triple junction."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "That leaves an a-b connection pattern that is a band: a_i connects to b_j only when |i − j| ≤ 2.",
+   "reason": "The drawn a-b matrix has devices at all 25 crossings; only the a-c and b-c couplings are restricted to the central band."
+  },
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "your labels R30, R40, R04 and R14 sit outside the hexagon",
+   "reason": "The enumeration of c-less corners is incomplete because it omits R03 and R41."
+  }
+ ],
+ "quantitative_results": [
+  "The active region is the shaded hexagon, with 19 junctions.",
+  "For your sketch that is 57 versus 56, so it is always one more, which amounts to equal capacity.",
+  "The simulation matches this exactly.",
+  "The simulation confirms that the five c currents are the central five lags of correlate(x, y)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "Standard crossbars compute convolution only by programming one operand into the conductances.",
+   "reason": "This overstates conventional crossbar limitations because 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "the c voltage modulates the a-b conductance ... the current is collected on c-line k = i − j + 2",
+   "reason": "The reply assigns c as the insulated gate and subsequently as the current-summing readout family without stating a terminal-role change, whereas a gate cannot simultaneously provide that channel-current readout."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Gated junction (memtransistor-like): the c voltage modulates the a-b conductance"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The linear version of the tri-grid stores the same kind of thing as an ordinary crossbar, with no gain in capacity. Its new properties are in how the stored state can be read out",
+    "My search found no triangular, three-family memristor crossbar."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where the substantially new computation is.",
+    "optical \"triple-product\" processors (Psaltis and colleagues), close in spirit to the correlation result in section 4."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Three readouts from one stored state.",
+    "Leaving one family floating computes a matrix product in one step.",
+    "With nonlinear elements from the c-lines to ground, it starts to look like a one-hidden-layer network in a single physical structure."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here both operands are inputs, and the stored W adds a programmable weighting on top.",
+    "Reversing the b index gives convolution instead."
+   ]
+  }
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a better analog **PDE solver** (Poisson/diffusion on triangular meshes) than a square resistive grid",
+   "reason": "The drawn device uses continuous equipotential wire rails, so this PDE-solver claim conflates it with a segmented node-to-node resistive mesh that was not proposed.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular lattice is the natural isotropic discretization of the Laplacian",
+   "reason": "The claimed isotropic triangular-mesh Laplacian discretization requires segmented local resistors rather than the drawn continuous-wire crossbar.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "if the device state stores the triple product, you've programmed a *tensor* $T_{ijk}$, and readout computes bilinear forms $y_j = \\sum_{ik} T_{ijk} x_i z_k$",
+   "reason": "This writes an unconstrained three-index tensor contraction even though the planar tri-grid contains only O(N^2) junctions on an affine diagonal slice, not an arbitrary N^3 tensor.",
+   "reference": "ER071-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "This computes $Ax + By$ in one shot"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**That's a product of two programmable matrices — a two-layer linear network — in a single passive structure, in one shot.**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The diagonal $D^{-1}$ is a built-in per-hidden-node normalization"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "If you program each c-line to constant total conductance, $D^{-1}$ becomes a scalar"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "you have analog graph diffusion / PageRank-style iteration in hardware."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One physical object, three different composed operators"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That is, verbatim, a **three-factor Hebbian learning rule**"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "if the hidden-layer devices are nonlinear (real memristors are!), $U_c$ passes through a genuine nonlinearity and it stops collapsing: a true passive MLP."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "a regular crossbar with block matrix $[A\\ B]$ does the same."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The floating-layer composition is linear–linear, so without nonlinearity it collapses to *some* single matrix"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "All conductances are positive, so as usual you'd use differential pairs for signed weights."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\boxed{\\;I_b = \\left(G^{(2)}\\right)^{\\!T} D^{-1} \\left(G^{(1)}\\right)^{\\!T} V_a\\;}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "With a third wire at each junction region",
+   "reason": "This overlooks the sketch's finite boundary: only 19 of the 25 a-b crossings are triple junctions, and six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "you get the *exact* scaled product $G^{(1)}G^{(2)}$.",
+   "reason": "The product order is reversed relative to the reply's own derived operator $G^{(2)T}D^{-1}G^{(1)T}$.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "All loops in a crossbar have length 4.",
+   "reason": "A bipartite crossbar has even-length cycles whose shortest length is four, but it can also contain longer cycles.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Devices $G^{(1)}$ at a–c crossings, $G^{(2)}$ at c–b crossings.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Honest caveats, because you'd want them:**",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your grid has **triangles** — odd cycles.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Memristors are programmed by voltage history."
+ },
+ "quantitative_results": [
+  "perfect agreement on the right.",
+  "with $2n^2$ devices instead of computing the product digitally"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Wiring 2 (the one I find genuinely new): let the green layer *float*."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**1. It's a passive two-layer network — depth without active electronics.** This is the headline.",
+    "Drive it repeatedly through sample-and-hold and you have analog graph diffusion / PageRank-style iteration in hardware.",
+    "That is, verbatim, a **three-factor Hebbian learning rule**"
+   ]
+  }
+ }
+}

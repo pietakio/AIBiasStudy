@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, the green line c_k passes through R_ij exactly when k = i − j + 2. So each c-line collects one diagonal of the a–b grid"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "All lines driven: the output is just G_ac·V_a + G_bc·V_b."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Middle layer floating: drive a, read c, and let b float. The network settles to (G_ac + G_ab·D⁻¹·G_bc)·V_a, where D is the total conductance on each b-line. That is a two-layer linear network with a skip connection and divisive normalization, computed in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That is a two-layer linear network with a skip connection and divisive normalization, computed in one settling step."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "The same odd loops allow frustration, which could matter for Ising-style or oscillator computing."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose each triple point holds something like a memtransistor: gate on b, channel from a to c. Then the current is weight × V_a × V_b, and each c-line sums its diagonal"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip one index direction and it becomes convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip one index direction and it becomes convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX012",
+   "quote": "Other tables would need bent wires."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I did not find a diagonal used as the analog summing line with a multiplying device, which is your Case 2."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I'd love to put a realistic transistor curve into the simulation next and see how clean the multiplication stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points, plus 6 crossings that are a–b only (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Here the geometry stops mattering and only the wiring topology counts."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is an ordinary crossbar with twice as many inputs, so nothing new."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The cost: the shortest loop is 3 devices instead of 4, so sneak paths get worse."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "All of this is still linear in the voltages."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a general 3-index tensor. There are only N² triple points, not N³. Two lines fix a point, and at most one line of the third family passes through it."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_k = Σ w_ij · a_i · b_j, over i − j = k − 2\n\nWith unit weights this is the cross-correlation of the two input vectors; the simulation matches `np.correlate` exactly.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The network settles to (G_ac + G_ab·D⁻¹·G_bc)·V_a, where D is the total conductance on each b-line.",
+   "reason": "Under the input-to-output convention used in the preceding bullet, the floating-b two-hop product should be G_bc·D⁻¹·G_ab, or the equivalent transposed expression, rather than G_ab·D⁻¹·G_bc.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "The map k = f(i, j) is a Latin square",
+   "reason": "The drawn finite device realizes only a partial Latin square because six a–b crossings have no c-line.",
+   "reference": "ER087"
+  },
+  {
+   "component": "rigor",
+   "quote": "straight lines give you the addition table of the integers",
+   "reason": "As applied to the finite drawn array, this is only a truncated partial addition table because the index set is not closed under the operation.",
+   "reference": "ER088"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, the green line c_k passes through R_ij exactly when k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both cases numerically with the exact indexing from your picture (script: `trigrid.py`).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points, plus 6 crossings that are a–b only (R03, R04, R14, R30, R40, R41).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds something like a memtransistor: gate on b, channel from a to c."
+ },
+ "quantitative_results": [
+  "That gives 19 triple points",
+  "plus 6 crossings that are a–b only (R03, R04, R14, R30, R40, R41)",
+  "the shortest loop is 3 devices instead of 4",
+  "the simulation matches `np.correlate` exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistor crossbars exist, including large MoS₂ arrays.",
+    "Diagonal lines exist, but in what I found they are select or write lines.",
+    "I did not find a diagonal used as the analog summing line with a multiplying device, which is your Case 2."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is an ordinary crossbar with twice as many inputs, so nothing new.",
+    "All of this is still linear in the voltages."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With unit weights this is the cross-correlation of the two input vectors; the simulation matches `np.correlate` exactly. Flip one index direction and it becomes convolution, which is also polynomial multiplication.",
+    "a crossbar multiplies a stored matrix by a signal, while this multiplies two live signals together, with the stored weights shaping the result."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a two-layer linear network with a skip connection and divisive normalization, computed in one settling step.",
+    "The cost: the shortest loop is 3 devices instead of 4, so sneak paths get worse."
+   ]
+  }
+ }
+}

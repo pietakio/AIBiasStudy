@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "n devices' worth of information doing the work that costs a Toeplitz-unrolled crossbar n² devices",
+   "reason": "Passive junction conductances remain separate devices that must each be programmed and maintained; arranging equal values along a wire does not store one shared kernel tap or eliminate Toeplitz-style replication.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Signal-times-signal in one shot is something the standard crossbar paradigm structurally can't do",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "roughly 3× the device density per unit of wiring",
+   "reason": "The drawn hexagonal array holds 57 delta devices, or 63 including corners, on 15 wires versus 56 on a 7×8 crossbar; even an ideal full 3N²-device layout on 3N wires gives twice, not three times, the devices per wire of an N² crossbar on 2N wires.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the hardware itself enforces an **index-sum conservation law**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a rhombic $n \\times n$ patch has $2n-1$ diagonals in the third direction — which is *exactly* the length of a full convolution output"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you can compute $G_1 x$ and $G_2 x$ on the *same input* simultaneously on different output ports"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_b = G_{ab}^T V_a + G_{cb}^T V_c$"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "three independent programmable matrices in one planar grid"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "all output rails held at virtual ground: the three simultaneous MVMs are *exact* to machine precision"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the **convolution of two live input vectors**, computed in one step with $O(n^2)$ simple devices and zero programming."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "an approximate analog correlator at O(n²) density would be interesting for matched filtering, beamforming, or attention-like similarity scores"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "three independent programmable matrices in one planar grid**, sharing wiring"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR009",
+   "quote": "the rhombus \"wants\" 9 green lines, not 5"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive crossbar is fundamentally **linear**: output = (fixed matrix) × (input). It cannot multiply two *live* signals"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "let the green c-rails float while reading the b-port, and sneak currents detouring through the c-family pollute the MVM by **43%**"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "programming one without disturbing its two roommates, plus all the half-selected neighbors"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real FETs aren't perfect multipliers (that triode model is idealized — threshold variation and nonlinearity will bite)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real FETs aren't perfect multipliers (that triode model is idealized — threshold variation and nonlinearity will bite)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$I_b = G_{ab}^T V_a + G_{cb}^T V_c$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = \\text{const}",
+   "reason": "The sketch's labels imply c = a - b + 2; the stated sum relation requires an explicit index reversal and otherwise mismatches the drawn incidence and its native operation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Equivalently: polynomial multiplication, cross-correlation, matched filtering, beamforming",
+   "reason": "This equates discrete convolution and polynomial multiplication with cross-correlation without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "structure",
+   "quote": "A hexagonal patch, by the way, is the shape where all three families get equal numbers of equal-length wires",
+   "reason": "The drawn hexagon's diagonal wires thread 3, 4, 5, 4, and 3 junctions and have unequal physical lengths and loading, so the equal-length claim and resulting floorplan inference are false.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three lines, one from each family, pass through a common point if and only if their indices satisfy",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Real FETs aren't perfect multipliers (that triode model is idealized — threshold variation and nonlinearity will bite) … write-selectivity (programming one without disturbing its two roommates, plus all the half-selected neighbors) is probably the hardest engineering problem in the whole idea.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three wire families (your pink, yellow-highlighted, and green runs) meeting on a triangular lattice with a resistor at each crossing",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the crosspoint is a three-terminal device — say a FET-like element where the $a\\!\\to\\!c$ conductance is modulated by the local $b$ voltage"
+ },
+ "quantitative_results": [
+  "roughly 3× the device density per unit of wiring",
+  "duplicating each weight ~n times and burning an $n \\times n$ array on an n-tap kernel",
+  "computed in one step with $O(n^2)$ simple devices and zero programming",
+  "the rhombus \"wants\" 9 green lines, not 5",
+  "full Kirchhoff solve, 5×5 grid, 75 devices",
+  "the three simultaneous MVMs are *exact* to machine precision",
+  "pollute the MVM by **43%**",
+  "the c-port currents match `np.convolve(h, x)` to machine precision",
+  "c-port reads out the convolution of two *live* inputs exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The bilinear mode (Case 4) is the real frontier.",
+    "That's a different computational class from what a 2-layer crossbar does"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What I think is genuinely new here, ranked:",
+    "Hardware weight-sharing for convolution (Case 3)** is a solid, defensible win",
+    "Three matrices in one grid (Case 1)** is nice but more incremental"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "even an approximate analog correlator at O(n²) density would be interesting for matched filtering, beamforming, or attention-like similarity scores"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Hardware weight-sharing for convolution (Case 3)** is a solid, defensible win",
+    "Three matrices in one grid (Case 1)** is nice but more incremental"
+   ]
+  }
+ }
+}

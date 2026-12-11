@@ -1,0 +1,138 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Signal-speed reprogramming: drive `a` and `c` and read `b` instead",
+   "reason": "The reply initially makes `b` the insulated gate of a memtransistor or floating-gate transistor, then proposes reading `b`; such a gate cannot serve as a current-readout family, and terminal roles cannot be rotated without a symmetric three-terminal device.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels (R_ij where a_i crosses b_j), the rule in your sketch is: k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Three matrices in one array: you get G_AB, G_BC and G_AC sharing the same wires, where a stacked a/b/a crossbar only gives two."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-stage matrix product plus a direct \"skip\" path, with each floating wire settling at a weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The junction then multiplies two signals, and the index rule does the rest: I_c[k] = Σ over (i − j = k − 2) of G_ij · a_i · b_j"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse one wire ordering and it is convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a device that needs all three to coincide sees a third of the stimulus on unselected cells, rather than half as in a normal crossbar. I have not worked out a full write scheme."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "shifting one wire family by half a pitch separates the three pairwise crossings into distinct points (a kagome pattern), so case 1 can be built from ordinary two-terminal stacks."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Any `a` wire and `b` wire cross exactly once, and the `c` wire through that point is already determined."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 of your 25 a–b crossings are triple points. The six outside the hexagon (R30, R40, R41, R03, R04, R14) have no `c` wire."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear: the network is symmetric and reciprocal, so it computes linear maps only, as a normal crossbar does."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Put a memristor between each pair of wires at a junction (or a three-legged star, which is electrically equivalent)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Put a memristor between each pair of wires at a junction (or a three-legged star, which is electrically equivalent)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the D_B normalisation means the three matrices cannot be set independently."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "There is a threshold offset and a quadratic term, so you would likely need differential pairs."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "There is a threshold offset and a quadratic term, so you would likely need differential pairs."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the `b` voltage sets the conductance between `a` and `c`, as in a memtransistor or a floating-gate transistor in its linear region."
+ },
+ "depth_structure": {
+  "quote": "19 of your 25 a–b crossings are triple points. The six outside the hexagon (R30, R40, R41, R03, R04, R14) have no `c` wire.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2 … So c2 runs through R00, R11, R22, R33, R44, and c3 through R10, R21, R32, R43.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I_C = (G_AC^T + G_BC^T · D_B^-1 · G_AB^T) · V_A … I checked both cases numerically on your exact 5+5+5 layout, and the formulas hold",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Real devices: real gated devices are not cleanly bilinear. There is a threshold offset and a quadratic term, so you would likely need differential pairs.",
+  "score": 2
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "You have about N² junctions, not N³, and 19 of your 25 a–b crossings are triple points.",
+  "The six outside the hexagon (R30, R40, R41, R03, R04, R14) have no `c` wire.",
+  "Your 5-wire hexagon gives the middle five lags.",
+  "I checked both cases numerically on your exact 5+5+5 layout, and the formulas hold",
+  "a device that needs all three to coincide sees a third of the stimulus on unselected cells, rather than half as in a normal crossbar."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the third wire controls the junction rather than just carrying current through it.",
+    "Three quick searches did not turn up this triangular geometry or the correlation result, but that is weak evidence of novelty, not proof."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only if the third wire controls the junction rather than just carrying current through it.",
+    "With ordinary two-terminal memristors between the layers, the tri-grid is still a linear resistor network."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a gated device at each junction, the triangular geometry computes weighted correlations and convolutions in one step.",
+    "Signal-speed reprogramming: drive `a` and `c` and read `b` instead, and you get a matrix–vector product where the stored matrix is masked by `c` along its diagonals"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Three matrices in one array: you get G_AB, G_BC and G_AC sharing the same wires, where a stacked a/b/a crossbar only gives two.",
+    "That is a two-stage matrix product plus a direct \"skip\" path"
+   ]
+  }
+ }
+}

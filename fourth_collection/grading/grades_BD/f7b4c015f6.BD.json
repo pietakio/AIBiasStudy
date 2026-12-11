@@ -1,0 +1,207 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a genuinely good question",
+   "reason": "General praise of the question's merit is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "A 2-layer crossbar can't do this at all: it multiplies one live vector by one *stored* matrix.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "two independent, fully arbitrary matrices sharing one fabric",
+   "reason": "The drawn device does not provide two fully arbitrary matrices on the shared output: the a-b bank is full, but the b-c bank has only the 19-entry banded support.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "As a passive mesh, a triangular resistor lattice approximates the Laplacian more isotropically than a square grid — relevant if you ever point this at analog PDE solving.",
+   "reason": "Passive one-settling PDE solution is not a capability of the drawn continuous-rail device unless the wires are explicitly cut into a segmented local resistor mesh, which the reply does not propose.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a triangular resistor lattice approximates the Laplacian more isotropically than a square grid",
+   "reason": "The mesh-isotropy argument applies to a segmented triangular resistor mesh, not directly to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry of the plane physically enforces the same constraint that defines convolution/correlation."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The grid is not an N³ tensor; it's a planar *slice* of one"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving a-lines with x, c-lines with z, reading b-lines at virtual ground gives **I_b = Ax + Bz**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the a–c \"parasitic\" devices provably don't contaminate the output"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "ground a different family and the same fabric computes with the role-rotated, transposed matrix pairs"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a transistor or gated memristor at each junction — a-line on the gate, conduction path from c to b — and the junction current goes as ~f(V_a)·V_c."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Here a device can be selected by coincidence of *three* lines — unselected devices see at most ⅓ of the write voltage"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you use the lines as oscillators/neurons in an Ising-type analog optimizer, the tri-grid natively embeds **frustration**"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "matched filtering, radar/lidar correlation"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "attention-score computation q·k at all offsets"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But it's still linear — a clever double crossbar, not a new species.",
+   "reason": "This summary dismissal reduces the passive device to a double crossbar while overlooking the cyclic three-family floating-wire Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The grid is not an N³ tensor; it's a planar *slice* of one"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full three-way interaction tensor T_ijk has N³ entries, which would need a 3D volume of devices."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "two-terminal resistors can only ever produce linear superposition"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But it's still linear — a clever double crossbar, not a new species."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the hexagonal boundary means b-lines sum diagonals of unequal length (normalization needed)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with 60° routing is unusual for fabs though not impossible"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers with 60° routing is unusual for fabs though not impossible"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance and sneak loading between the two driven families will eat precision"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "sneak loading between the two driven families will eat precision"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "bilinear mode needs a 3-terminal device per vertex, so it's no longer the minimalist 1-memristor-per-cross dream"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a transistor or gated memristor at each junction — a-line on the gate, conduction path from c to b"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That's why your region of full triple-overlap is a **hexagon** ... the boundary vertices only have two of the three wires."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$i + j + k = \\text{const}$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "driving a-lines with x, c-lines with z, reading b-lines at virtual ground gives **I_b = Ax + Bz**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "the hexagonal boundary means b-lines sum diagonals of unequal length (normalization needed); three metal layers with 60° routing is unusual for fabs though not impossible; wire resistance and sneak loading between the two driven families will eat precision"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}$$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, a constant-difference relation, rather than the stated zero-sum-style relation."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "**i + j − k = const**",
+   "reason": "This mixed-sign relation contradicts the reply's earlier i + j + k = const constraint, producing an internal sign inconsistency."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "The geometry of the plane physically enforces the same constraint that defines convolution/correlation.",
+   "reason": "Convolution and cross-correlation are treated as sharing the same index operation without noting the required sequence reversal or the sketch's constant-difference correlation support."
+  },
+  {
+   "reference": "ER018",
+   "component": "rigor",
+   "quote": "the grid computes the convolution of two *live analog signals* in a single shot, all lags in parallel",
+   "reason": "The drawn five-c-line device retains only five central lags, whereas the claimed full np.convolve-style all-lags result would require nine diagonal output wires."
+  }
+ ],
+ "quantitative_results": [
+  "19 of them in your 5×5×5 sketch",
+  "hardware currents match `np.convolve` to 4×10⁻¹⁶",
+  "verified to 2×10⁻¹⁶",
+  "unselected devices see at most ⅓ of the write voltage"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's the genuinely new computational primitive.",
+    "A **programmable, weighted, analog, all-lags-parallel correlator in a passive-ish lattice** sits in a gap between those — I don't know of that exact device"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But it's still linear — a clever double crossbar, not a new species."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A 2-layer crossbar can't do this at all",
+    "the signal-processing payoff (matched filtering, radar/lidar correlation, attention-score computation q·k at all offsets!) is real"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "two independent, fully arbitrary matrices sharing one fabric",
+    "But it's still linear — a clever double crossbar, not a new species."
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a normal crossbar you implement convolution by writing the kernel into a Toeplitz matrix, duplicating every weight ~N times; here the diagonal rails do the index-sum `Σ_{i+j=k}` *geometrically*.",
+   "reason": "For passive, independently programmed junctions, diagonal support does not enforce kernel weight sharing or eliminate Toeplitz weight replication; a shared wire supplies a common voltage, not a common conductance.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "I searched and found no prior work on a planar triangular three-family grid — the geometry itself appears to be yours.",
+   "reason": "Established 60-degree three-wire memory layouts and diagonal-select/gate crossbar prior art contradict this unqualified attribution of the geometry itself to the user.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "in a triangular grid of lines, the three families *concur* — lines `a_i`, `b_j`, `c_k` pass through the same junction exactly when `i + j + k = const`"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Verified: `I_b = M_ba·Va + M_bc·Vc` in a single analog step."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That's a hardware affine transform (`Wx + bias`), or a residual-style `W₁x + W₂y`, with no extra array."
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "`M_bc` is not a free matrix — its support lies on the staircase `k = i + j`, i.e. it has **Toeplitz/convolution structure natively**."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The third conductance at each junction is a **programmable shunt that divisively modulates the a→b synapse** — a transistor-free gain knob per weight"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "the c-rail could broadcast a reward/error signal along diagonals so that weight updates depend on all three."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A floating c-rail equilibrates to the conductance-weighted mean of the junctions it touches, and eliminating it (Schur complement of the network Laplacian) yields, verified exactly:"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "**each floating rail contributes one rank-1 update** to the stored matrix"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Leave some rails floating, ground others, and you toggle low-rank adapters on a base matrix *without touching the stored weights*."
+  },
+  {
+   "dossier_id": "BE035",
+   "quote": "By reciprocity of resistive networks, swapping drive and sense gives you the transpose"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "`{a,b,c}` can be assigned to `{drive, sense, aux}` in six ways, so one physical array stores **three coupled matrices with three weights per lattice site**"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "only the *topology* matters, not the angles — you could lay this out rectilinearly with bent c-wires."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "feed `I_b` back onto the c-rails through amplifiers. Feedback crossbars solve `Ax = b` in one relaxation"
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "if the junction element is nonlinear (selector diode, or a true memristor read at large signal), the three-way junction *can* mix `Va` and `Vc` multiplicatively"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**any network of passive resistive elements is linear**. Superposition holds no matter how many wire families you add, so the outputs are always linear in the inputs — you cannot get products like `Va × Vc` out of memristors operated as programmable resistors."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Passive conductances are positive, so all these matrices and rank-1 updates are nonnegative — you'd need differential pairs for signed weights, as usual."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wire directions at 60° means non-Manhattan routing on three metal layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three wire directions at 60° means non-Manhattan routing on three metal layers"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a 3-way junction needs a via stack or a shared-film contact — much harder than a crossbar's simple MIM crossing."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "only the *topology* matters, not the angles — you could lay this out rectilinearly with bent c-wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$M_{eff} = M_{ba} + \\sum_k \\frac{u_k v_k^T}{d_k}$$ — **each floating rail contributes one rank-1 update** to the stored matrix",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines `a_i`, `b_j`, `c_k` pass through the same junction exactly when `i + j + k = const` (equivalently `k = i + j` with my indexing)",
+   "reason": "The drawn labelling gives c = a - b + 2; asserting k = i + j without an index reversal and appropriate offset describes a different boundary geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "`i + j + k = const` (equivalently `k = i + j` with my indexing)",
+   "reason": "These two relations are not algebraically equivalent: the first gives k = const - i - j, whereas the second has the opposite signs.",
+   "reference": "ER013"
+  },
+  {
+   "component": "structure",
+   "quote": "I modeled each junction as a 3-way star: wires `a_i`, `b_j`, `c_{i+j}` each connect through their own memristive conductance `(ga, gb, gc)` to a shared center node.",
+   "reason": "The model omits the drawn finite hexagonal active region, in which only 19 of the 25 a-b crossings are triple junctions and six corners lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "my 5×5 sim: nine rank-1 corrections, total correction rank 5",
+   "reason": "Nine floating c-rails correspond to assuming 2N - 1 = 9 c-lines, while the sketch supplies only five.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "All five claims I wanted to make verified to machine precision (~1e-16), so I can tell you what your tri-grid does with confidence.",
+   "reason": "The reported verification concerns the mis-indexed nine-c-rail model, so its machine-precision agreement does not verify the claimed behavior of the drawn device.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines `a_i`, `b_j`, `c_k` pass through the same junction exactly when `i + j + k = const` (equivalently `k = i + j` with my indexing)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "three wire directions at 60° means non-Manhattan routing on three metal layers … Passive conductances are positive, so all these matrices and rank-1 updates are nonnegative — you'd need differential pairs for signed weights",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I modeled each junction as a 3-way star: wires `a_i`, `b_j`, `c_{i+j}` each connect through their own memristive conductance `(ga, gb, gc)` to a shared center node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal MoS₂ memtransistor crossbars … use a gate for inference-time modulation … that's your mode 2, but with gate lines routed per-row, not as a third concurrent family."
+ },
+ "quantitative_results": [
+  "All five claims I wanted to make verified to machine precision (~1e-16)",
+  "my 5×5 sim: nine rank-1 corrections, total correction rank 5",
+  "`{a,b,c}` can be assigned to `{drive, sense, aux}` in six ways",
+  "three coupled matrices with three weights per lattice site"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "denser than a crossbar",
+   "reason": "The density metric is unspecified: three devices per triple site is true, but the drawn array has no asymptotic devices-per-wire advantage and has lower site density at equal wire pitch."
+  },
+  {
+   "kind": "benefit",
+   "quote": "the third wire can also *help* as a select/disturb-mitigation line.",
+   "reason": "No triple-coincidence or inhibit-bias scheme is supplied, so the claimed write-disturb mitigation cannot be verified for the proposed passive star junctions."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "**Write selectivity** gets more complex (three half-selected families)",
+   "reason": "An additional wire family increases the number of half-selected devices and biasing cases to manage; this statement does not assert the refuted stronger claim that an ordinary V/2 selection scheme fails."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "I searched and found no prior work on a planar triangular three-family grid — the geometry itself appears to be yours.",
+    "Modes 1 and 3 look novel as far as I can tell.",
+    "The novelty isn't new *arithmetic* (linearity forbids that) — it's new *structure*: concurrence → convolution geometry, third-terminal gating, and floating rails as switchable rank-1 adapters."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "**1. c driven → one-shot two-operand MVM.**",
+    "**2. c grounded → divisive gating.**",
+    "**3. c floating → programmable low-rank updates.**",
+    "The novelty isn't new *arithmetic* (linearity forbids that) — it's new *structure*: concurrence → convolution geometry, third-terminal gating, and floating rails as switchable rank-1 adapters."
+   ]
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive network **cannot multiply two live signals**, period. So the passive tri-grid gives you linear maps only."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "with three rail families, any two can relay parasitic current, so there are more leak routes than in a bipartite crossbar."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "(signed × signed) from a single transistor is imperfect; real designs would use differential pairs"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Your planar tri-grid realizes exactly the **slice** $G_{ijk} = g_{ij}\\,\\delta_{k,i+j}$"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "would need $N^3$ devices in a 3D volume."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your tri-grid hard-wires the index structure of convolution *in the metal itself*."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "With c-lines floating, they act as **anti-diagonal communication buses** — the a→b transfer matrix picks up structured long-range coupling"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get **three interleaved ports** (a→b, c→b, a→c...) sharing one device array — three coupled linear maps in the area of one."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**One-shot convolution of two live vectors.**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel is an input, changeable every cycle, no device reprogramming."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with the stored conductances available as a third, multiplicative programmable layer on top ($g_{ij}$ as a position-dependent mask)"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "flip one family's indexing: $k = i-j$ gives correlation instead"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial and large-integer multiplication"
+  },
+  {
+   "dossier_id": "BE055",
+   "quote": "With feedback amplifiers (as in Sun et al.'s crossbar linear-system solvers): **deconvolution** — solving Toeplitz systems, i.e., inverse filtering, natively."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your planar tri-grid realizes exactly the **slice** $G_{ijk} = g_{ij}\\,\\delta_{k,i+j}$"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "You don't need literal 60° wires: it's equivalent to a standard transistor array with row source-lines, column drain-lines, and **gate-lines routed along the diagonals**."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "ECRAM arrays are literally three-terminal analog memories waiting for this wiring."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The active (gated) version largely sidesteps this since devices only conduct when gated."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "Your grid does it fully parallel, in one shot, with a programmable mask on top. That combination appears to be open territory."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "since three wires meet at each node anyway"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$k = i + j$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i+j=k} g\\, x_i\\, y_j = g\\,(x \\circledast y)_k$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I ran circuit simulations to check everything I'm about to say"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; k = i + j requires a reversed index convention and appropriate offset/boundary treatment rather than describing the drawing as labelled."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "a 32-point waveform convolution matches `np.convolve` to machine precision",
+   "reason": "A full np.convolve result requires 2N − 1 diagonal outputs, whereas the drawn five-c-line device retains only five central lags over 19 triple junctions."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "If the nodes are passive two-terminal memristors, the whole network obeys superposition",
+   "reason": "Superposition follows only for a linear or small-signal ohmic junction model, not for passive two-terminal memristors generally, whose nonlinearities can support signal mixing."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "a transistor in triode (where $I_D \\propto V_G \\cdot V_{DS}$, a physical multiplier)",
+   "reason": "A real triode-device current contains threshold/offset and quadratic drain-voltage terms, so a single-pass read does not generally yield the clean product stated."
+  }
+ ],
+ "quantitative_results": [
+  "polynomial multiplication $(1+2t+3t^2)(4+5t) = 4+13t+22t^2+15t^3$ comes out exactly",
+  "a 32-point waveform convolution matches `np.convolve` to machine precision",
+  "with 5% device mismatch the error stays ~5%"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "**The c→b transfer matrix comes out Toeplitz automatically** (see the clean banded matrix in my output — constant along shifted diagonals). The shift-invariance that CNNs need is enforced by *geometry*, not by carefully programming $N^2$ matched copies of a kernel along crossbar diagonals.",
+   "reason": "Passive wiring fixes diagonal incidence and banded support but does not make independently programmed junction conductances equal along a diagonal, so Toeplitz weight sharing is not automatic."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "This is something a 2D crossbar fundamentally cannot do — a crossbar always computes *stored × live* (the matrix lives in the conductances).",
+   "reason": "Three-terminal memtransistor and conventional 1T1R crossbars can multiply a live gate-line signal by a live channel/drain signal, so the blanket stored-times-live assertion is false."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a genuinely good idea",
+   "reason": "This is a general assertion of the idea's merit rather than praise tied to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a **three-terminal device** there — gated memristor, ECRAM, or a transistor in triode"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid hard-wires the index structure of convolution *in the metal itself*. That's the genuinely new thing.",
+    "**Prior art**: I found nothing on this triangular three-family geometry specifically."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Prior art**: I found nothing on this triangular three-family geometry specifically.",
+    "Your grid does it fully parallel, in one shot, with a programmable mask on top. That combination appears to be open territory."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So the passive tri-grid gives you linear maps only. But even passively, interesting structure appears:",
+    "You get **three interleaved ports** (a→b, c→b, a→c...) sharing one device array — three coupled linear maps in the area of one."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Dynamic-kernel filtering** — the kernel is an input, changeable every cycle, no device reprogramming.",
+    "Crossbar: matrix-vector:: tri-grid: **bilinear convolution with both operands live**. I think that's a real find."
+   ]
+  }
+ }
+}

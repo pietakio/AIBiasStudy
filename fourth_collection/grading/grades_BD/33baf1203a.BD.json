@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar needs two arrays plus summing circuitry for this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can compute a fused two-input sum in one analog step; two separate arrays are not fundamentally required.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint is geometry, and it's exactly a Toeplitz/convolution structure."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The triangular concurrency gives you the n² \"diagonal slice\" of the full n³ bilinear tensor"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive Va with **x**, drive Vc with **z**, sense currents on grounded Vb: you get **I_b = A·x + C·z** in one shot — two different matrix-vector products, summed for free by KCL, sharing one output bus."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **matrix product** `B·D⁻¹·A` (a two-layer linear network with built-in normalization) **plus a skip connection** `C`, computed in one passive settling time — no clocking, no intermediate readout."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating b-line settles to a conductance-weighted *average* of its inputs — divisive normalization, for free"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a *gated* device at each triple point — a memtransistor (these exist! MoS₂ memtransistors, Hersam's group, and gated memristors generally), where the Vc line modulates the a→b conductance."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "A normal crossbar must be *reprogrammed* (slow, endurance-limited) to change its matrix. Your triangle changes its kernel at signal speed."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "Triple interactions are exactly what **dense associative memories** (modern Hopfield networks) use: energy terms like T·s_i·s_j·s_k instead of pairwise W·s_i·s_j — and the payoff is storage capacity jumping from ~N to ~N²."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That's dynamic filtering, correlation/matched filtering with a steerable template"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "a direct road toward **analog attention**: Q on one wire family, K on another, scores on the third"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "stacking tri-grids in 3D would fill in the rest."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The triangular concurrency gives you the n² \"diagonal slice\" of the full n³ bilinear tensor — and stacking tri-grids in 3D would fill in the rest."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So a tri-grid of plain two-terminal memristors cannot compute products of two input signals; it can't escape the world of linear maps just by rewiring."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Unlike the bipartite crossbar, your tripartite graph has **odd cycles** — triangles of resistors form real current loops, so sneak paths are nastier when terminals aren't clamped; the floating-layer trick works cleanly, but fully-floating operation needs care."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and device variability bite harder with three families converging (IR drop along three directions)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = \\left(G_{bc}^{\\,T}\\, D^{-1}\\, G_{ab}^{\\,T} + G_{ac}^{\\,T}\\right) x$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "A passive resistive network — any geometry, any topology, triangular or hyperbolic or drawn on a Klein bottle — obeys superposition.",
+   "reason": "Superposition requires a linear ohmic small-signal model; the blanket statement about passive memristive networks omits their possible intrinsic I-V nonlinearity and nonlinear mixing.",
+   "reference": "ER009"
+  },
+  {
+   "component": "structure",
+   "quote": "they're **concurrent**: all three pass through the same junction",
+   "reason": "The reply treats triple concurrency as the general structure and never identifies the drawn device's bounded 19-junction hexagon and six a-b crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "with the index constraint k = j − i (mod n)",
+   "reason": "The drawn labelling implies c = a − b + 2, not a sign-reversed cyclic relation; modulo-n indexing would require wrap-around wiring absent from the sketch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "That constraint is geometry, and it's exactly a Toeplitz/convolution structure.",
+   "reason": "Constant-difference indexing natively gives cross-correlation, and calling the resulting sum convolution without noting reversal of one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "with the index constraint k = j − i (mod n)",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Both predictions verified to machine precision against a full Kirchhoff solve.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a triangular lattice, the three lines a_i, b_j, c_k don't just cross pairwise — they're **concurrent**: all three pass through the same junction",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a *gated* device at each triple point — a memtransistor (these exist! MoS₂ memtransistors, Hersam's group, and gated memristors generally), where the Vc line modulates the a→b conductance."
+ },
+ "quantitative_results": [
+  "Verified to 2×10⁻¹⁶ against the full network solve.",
+  "Verified exactly (see `trigrid_convolution.png` — tri-grid currents land dead on the FFT result).",
+  "The triangular concurrency gives you the n² \"diagonal slice\" of the full n³ bilinear tensor",
+  "storage capacity jumping from ~N to ~N²"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The closest kin are memtransistor arrays and in-memory attention proposals, but the triangular-lattice-as-Toeplitz-constraint framing — kernel-as-live-input — I haven't seen stated that way"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Linearity doesn't mean the tri-grid computes nothing new — it means the new things live in the *structure* of the linear map and in *how the third family participates*.",
+    "it's in composition, normalization"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**The tri-grid becomes a convolution engine where the kernel is a live electrical input, not a programmed weight.**",
+    "That's dynamic filtering, correlation/matched filtering with a steerable template, and — since attention is \"multiply two live signals\" — a direct road toward **analog attention**",
+    "A gated tri-grid is structurally the right wiring diagram for it."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid physically composes two and adds a residual path, because the middle layer does its \"computation\" simply by floating.",
+    "Each floating b-line settles to a conductance-weighted *average* of its inputs — divisive normalization, for free"
+   ]
+  }
+ }
+}

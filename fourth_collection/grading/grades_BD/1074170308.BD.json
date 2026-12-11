@@ -1,0 +1,137 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5+5+5 drawing has 19 triple points, plus the six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) where no c wire passes."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays linear, so you get coupled matrices, not a tensor."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full tensor: you get about N² programmable weights, not N³. The tensor lives on the slice k = i − j + const."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A real FET gate is not interchangeable with source and drain, so the hardware would not rotate for free."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "in a FET's linear regime the current goes as (V_gate − V_threshold) · V_ds, so a threshold-stored weight enters as a shift, not a clean multiplier."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Three line families at 60° have normals that sum to zero, so the three wire indices at any triple point are not independent. In your labelling, k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive b and read a and c, and you get two matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A hidden layer for free: float the middle layer and each b wire settles to a weighted average of its neighbours. The a→c response becomes `G_cb · D⁻¹ · G_ba`, a normalized matrix-matrix product computed in one settling step."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Passive equation solving: float two layers and the network solves a real linear system (a Schur-complement inverse), which a two-layer crossbar needs op-amp feedback to do."
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Offsetting one family so the wires only cross in pairs (a kagome layout) would give you three full matrices instead of banded ones."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Convolution in one step: with all W = 1, the array outputs b convolved with c. The effective matrix is Toeplitz, and each c wire switches on one diagonal."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Polynomial multiplication: extend to 9 c wires so all 25 crossings become triple points, and you get the full product of two degree-4 polynomials."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Cyclic version: wrap it on a cylinder and the matrix becomes circulant, which is the Fourier-diagonal case."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "One form, three jobs: the same trilinear form gives a conv layer's forward pass, its backpropagated signal and its kernel gradient, depending on which two families you drive."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your 5+5+5 drawing has 19 triple points, plus the six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) where no c wire passes."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_a[i] = Σ_j W_ij · b_j · c_(i−j+2)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked these claims numerically with ideal nodes (no wire resistance, perfect multipliers), and they hold to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "The a→c response becomes `G_cb · D⁻¹ · G_ba`, a normalized matrix-matrix product computed in one settling step.",
+   "reason": "The floating-family response is stated without the necessary virtual-ground and junction-model boundary conditions and omits the direct a–c skip term present in the general tri-grid Schur-complement response."
+  }
+ ],
+ "quantitative_results": [
+  "Your 5+5+5 drawing has 19 triple points",
+  "plus the six a–b crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) where no c wire passes",
+  "extend to 9 c wires so all 25 crossings become triple points",
+  "you get the full product of two degree-4 polynomials",
+  "they hold to machine precision"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yours mixes them diagonally, and that is the new part.",
+    "The geometry itself has been patented.",
+    "As I read it, they use it for memory addressing, not analog computation.",
+    "Three quick searches turned up nothing on the tri-grid as a convolution engine, but that is far from a real literature search."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "It's still more than a crossbar:",
+    "Two products at once: drive b and read a and c, and you get two matrix-vector products from one input.",
+    "A hidden layer for free:",
+    "Passive equation solving: float two layers and the network solves a real linear system (a Schur-complement inverse), which a two-layer crossbar needs op-amp feedback to do."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Convolution in one step: with all W = 1, the array outputs b convolved with c.",
+    "Polynomial multiplication: extend to 9 c wires so all 25 crossings become triple points, and you get the full product of two degree-4 polynomials.",
+    "One form, three jobs: the same trilinear form gives a conv layer's forward pass, its backpropagated signal and its kernel gradient, depending on which two families you drive."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c wire gates the a–b conductance, as in a memtransistor or ferroelectric FET."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

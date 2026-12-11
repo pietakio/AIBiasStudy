@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ordinary crossbars can only compute W·x.",
+   "reason": "This absolute comparison is false: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So c-line *k* collects every site on one diagonal of the a-b grid."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Any planar layout with three line families can only store a \"slice\" of a full three-index tensor, because two lines from different families cross at most once. The triangular lattice makes that slice the flat plane i − j + k = const, which is exactly the structure of correlation and convolution."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "A regular crossbar's wiring graph has no triangles. Yours does (a→b→c→a)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Then all 25 crossings become triple junctions and you get every correlation lag (−4 to +4), not just −2 to +2. The hexagon becomes the full rhombus."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get several matrix-vector products from one array, and any line family can be the output, which is handy."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **programmable weighted cross-correlation of x and y, done in one analog step.**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention compares two live signals against each other (a bilinear form), which plain crossbars handle poorly."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A switching threshold between those values updates a weight only when pre, post, *and* a third \"modulator\" signal coincide."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Matched filtering and correlation:** radar, audio, sensor fusion."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the order of the b-lines turns it into a convolution."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each junction is ordinary two-terminal memristors, either three arms meeting at a small floating node (a \"Y\") or three pairwise devices (a \"Δ\")."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So the geometry only matters if the junction device couples all three lines at once, with a three-terminal device.",
+   "reason": "This summarily dismisses the passive design despite its distinct passive operating modes, including the cyclic floating-family Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Any planar layout with three line families can only store a \"slice\" of a full three-index tensor, because two lines from different families cross at most once."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The other 6 crossings (R30, R40, R41 and R04, R03, R14) are just a-b crossings with no c-line"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "**Add 4 more c-lines** (9 total, for 5 a-lines and 5 b-lines). Then all 25 crossings become triple junctions and you get every correlation lag (−4 to +4), not just −2 to +2."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Then the whole circuit is still a linear network, because Ohm's and Kirchhoff's laws are linear."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "A regular crossbar's wiring graph has no triangles. Yours does (a→b→c→a). That means new sneak-path issues"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "**Cancel the threshold-voltage offset.** It adds an unwanted term that's linear in y. Differential pairs (two devices per weight) would remove it."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If you build it as a vertical stack (a-layer / memristor film / b-layer / film / c-layer), the middle b-wire is a shared node. The stack then splits into two ordinary crossbars (a-b and b-c), and the triangular alignment stops mattering."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c[k] = Σᵢ W_ij · xᵢ · y_(i−k+2)**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "The triangular lattice makes that slice the flat plane i − j + k = const",
+   "reason": "This sign convention contradicts the reply's correct relation k = i − j + 2, which corresponds to i − j − k = const unless an axis is explicitly reversed.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "**I_c[k] = Σᵢ W_ij · xᵢ · y_(i−k+2)**",
+   "reason": "The sum leaves j free in W_ij; it should either constrain i and j by i − j = k − 2 or replace j consistently with i − k + 2.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "Then the whole circuit is still a linear network, because Ohm's and Kirchhoff's laws are linear.",
+   "reason": "Treating memristive junctions as strictly linear during readout is an unstated small-signal ohmic idealization and ignores intrinsic memristor I-V nonlinearity.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**k = i − j + 2**",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "My simulation confirms it: the outputs add up exactly (superposition holds to about 10⁻¹⁶).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The three line families meet at **19 triple junctions**, which form the shaded hexagon. The other 6 crossings (R30, R40, R41 and R04, R03, R14) are just a-b crossings with no c-line",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each junction a gated device, like a memtransistor or a ferroelectric transistor in its linear operating range"
+ },
+ "quantitative_results": [
+  "The three line families meet at **19 triple junctions**, which form the shaded hexagon.",
+  "The other 6 crossings (R30, R40, R41 and R04, R03, R14) are just a-b crossings with no c-line",
+  "My simulation confirms it: the outputs add up exactly (superposition holds to about 10⁻¹⁶).",
+  "With all weights equal, my simulation matches `np.correlate` to 6 decimal places.",
+  "Pulsing all three lines gives an arm about **4/3·v**, versus **1·v** when only two lines pulse.",
+  "**Add 4 more c-lines** (9 total, for 5 a-lines and 5 b-lines).",
+  "Then all 25 crossings become triple junctions and you get every correlation lag (−4 to +4), not just −2 to +2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both use grids with only two directions.",
+    "I found nothing on three line families at 60° in a triangular lattice, though my search wasn't exhaustive."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The catch: passive memristors give nothing new",
+    "Then the whole circuit is still a linear network, because Ohm's and Kirchhoff's laws are linear."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal junction, something new appears",
+    "That's a **programmable weighted cross-correlation of x and y, done in one analog step.**",
+    "**Matched filtering and correlation:** radar, audio, sensor fusion."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The catch: passive memristors give nothing new",
+    "So the geometry only matters if the junction device couples all three lines at once, with a three-terminal device."
+   ]
+  }
+ }
+}

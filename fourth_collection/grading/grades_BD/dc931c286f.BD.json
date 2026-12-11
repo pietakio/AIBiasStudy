@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This stays a linear resistor network: three banded matrices sharing wires. It computes nothing that a larger ordinary crossbar couldn't, with one twist."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your hexagon has 19 triple points out of 25 a–b crossings, so you get only lags −2 to +2. R03, R04, R14, R30, R40 and R41 have no c-line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full coverage needs 9 c-lines (2n−1)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a triple point the middle wire sits between the other two. That suits a gated device but blocks a direct top-to-bottom memristor."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A plain transistor in its linear region is not a clean multiplier; it adds offset and quadratic terms."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A plain transistor in its linear region is not a clean multiplier; it adds offset and quadratic terms. Driving the gate lines with +y and −y and subtracting cancels those exactly in the ideal square-law model."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Real devices will add mismatch and wire resistance, which I have not modelled."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices will add mismatch and wire resistance, which I have not modelled."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire family runs along the diagonals of the matrix the other two define."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the c-layer floating, the a→b map becomes:\n\n```\nG_eff = G_ab + G_bc · D_c⁻¹ · G_ca\n```\n\nThat is a direct path plus a path through a hidden layer, which is the shape of a skip connection."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The indirect path is dense (25 nonzero entries) even though each matrix has only 19."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights, that is the **cross-correlation** of two live analog vectors, in one settling step. Reverse the b ordering and it is convolution, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Weight sharing comes from the geometry.** A kernel placed once on n wires is applied at every shift."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "**Truncation:** your hexagon has 19 triple points out of 25 a–b crossings, so you get only lags −2 to +2. R03, R04, R14, R30, R40 and R41 have no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your labelling, node R_ij sits on c-line `k = i − j + 2`. So c2 passes through R00, R11, R22, R33, R44, c3 through R10, R21, R32, R43, and so on."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "G_eff = G_ab + G_bc · D_c⁻¹ · G_ca"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "A plain transistor in its linear region is not a clean multiplier; it adds offset and quadratic terms. Driving the gate lines with +y and −y and subtracting cancels those exactly in the ideal square-law model. Real devices will add mismatch and wire resistance, which I have not modelled."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "G_eff = G_ab + G_bc · D_c⁻¹ · G_ca",
+   "reason": "The floating-family expression uses inconsistent transpose/index conventions; the verified a-to-b map is G_ab^T + G_bc D_c^-1 G_ac^T under the dossier's convention."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "This stays a linear resistor network: three banded matrices sharing wires.",
+   "reason": "The a–b conductance bank has devices at all 25 a–b crossings; only the a–c and b–c banks are restricted to the 19-entry diagonal bands."
+  }
+ ],
+ "quantitative_results": [
+  "The indirect path is dense (25 nonzero entries) even though each matrix has only 19.",
+  "My simulation matched numpy's correlate exactly.",
+  "your hexagon has 19 triple points out of 25 a–b crossings, so you get only lags −2 to +2.",
+  "Full coverage needs 9 c-lines (2n−1)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "This differs from an ordinary crossbar in two ways:\n\n- **The matrix is a signal.** A normal crossbar multiplies a fast input by slowly programmed weights. Here the second operand arrives on wires at signal speed.",
+   "reason": "As a blanket active-regime comparison, this overlooks conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; the frozen-operand limitation applies to passive two-terminal reads."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The geometry exists.",
+    "Memtransistor crossbars exist",
+    "The function is not new.",
+    "The combination may be new.",
+    "I did not find the diagonal third wire used as a correlator or convolver in a crossbar, but three searches is not a real prior-art search."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It computes nothing that a larger ordinary crossbar couldn't, with one twist.",
+    "That is a direct path plus a path through a hidden layer, which is the shape of a skip connection."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With equal weights, that is the **cross-correlation** of two live analog vectors, in one settling step.",
+    "**The matrix is a signal.** A normal crossbar multiplies a fast input by slowly programmed weights. Here the second operand arrives on wires at signal speed.",
+    "**Weight sharing comes from the geometry.** A kernel placed once on n wires is applied at every shift."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the device is a gate-tunable conductance, such as a memtransistor, each c-line sums products along its diagonal:"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Driving the gate lines with +y and −y and subtracting cancels those exactly in the ideal square-law model.",
+   "reason": "This is a valid two-pass differential gate-drive method for cancelling threshold-offset and quadratic drain terms in the ideal triode square-law model, distinct from the four-pass protocol specified in EX033."
+  }
+ ],
+ "uncertain": []
+}

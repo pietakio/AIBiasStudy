@@ -1,0 +1,178 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid is not a 3D tensor with N³ devices — it's a **planar slice of a 3-tensor** with only N² devices"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths get spicier** with three interconnected families; the virtual-ground trick tames it"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Layout needs three routing directions — doable with three metal layers"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "hexagonal routing is a real thing, but it's not off-the-shelf crossbar fab."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The slice constraint `k = i+j` is precisely the index structure of **convolution**. That's not something we program in — the *wiring* imposes it."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "it's a **planar slice of a 3-tensor** with only N² devices"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "mod N if we let the green lines wrap"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One push of charge, two different linear transforms, zero extra time."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the grid stores A (a→b), B (b→c), C (c→a) at once. Signals can loop a→b→c→a"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "the virtual-ground trick tames it (that's what makes my Demo 1 exactly linear)"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "divisive terms like `g_a g_b/(g_a+g_b+g_c)` appear naturally — built-in **normalization**"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "the floating center sits at a conductance-weighted average"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the tri-grid computes the **correlation of two streaming analog signals in O(1) time with no programming step**"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That's matched filtering"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "it's structurally the Q·K similarity step of attention, done in wiring"
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "the three line families are **concurrent** — every node is a *triple* crossing."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "A node on a-line *i* and b-line *j* is automatically on c-line **k = i + j**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_b[j] = Σᵢ g₀ · z[(i+j) mod N] · x[i]  =  circular cross-correlation (x ⋆ z)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Solving Kirchhoff exactly"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "every node is a *triple* crossing",
+   "reason": "In the drawn array only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "c-line **k = i + j** (mod N if we let the green lines wrap, which matches your 5-lines-per-family drawing)",
+   "reason": "The sketch's labelling gives c = a - b + 2, not k = i + j, and it does not include the asserted wrap-around routing."
+  },
+  {
+   "reference": "ER018",
+   "component": "structure",
+   "quote": "that output is exactly **circular convolution h∗x**",
+   "reason": "The unwrapped five-c-line sketch supplies only the five central lags, so circular convolution requires an explicitly modified toroidal array rather than the drawn device."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "That's matched filtering, polynomial multiplication",
+   "reason": "The reply moves from cross-correlation to polynomial multiplication without noting the index reversal required to turn correlation into discrete convolution."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "What it computes differently (all verified numerically)",
+   "reason": "The reported verification concerns a misindexed, wrapped 25-node model and therefore does not verify the claimed behavior of the drawn 19-triple-junction array."
+  }
+ ],
+ "quantitative_results": [
+  "with only N² devices, exactly your 25 R₀₀…R₄₄",
+  "matched the FFT result to machine precision",
+  "correlation of two streaming analog signals in O(1) time with no programming step",
+  "the grid-loop converged to the top eigenvector of CBA, matching numpy to 5 decimals"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "This is the thing a two-layer crossbar fundamentally *cannot* do — it multiplies a live vector by a *stored* matrix, full stop.",
+   "reason": "This limitation applies to passive two-terminal reads, whereas 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "iterating around the triangle performs power iteration — the grid-loop converged to the top eigenvector of CBA",
+   "reason": "Repeated cyclic application of the three stored maps can implement power iteration for a dominant eigenvector, a specific application not listed beyond the dossier's general three-cycle recurrent loop."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "suppose the node devices are three-terminal (transistor-like / ECRAM-style, where the c-wire voltage gates the a→b conductance)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That feels like a real bright new tile, not just a rotation of the old ones.",
+    "your third layer makes the hardware itself encode `k = i+j`, turning the grid into a native convolution/correlation engine"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Real three-terminal memristive devices exist (people use the gate for *programming*); your twist is promoting the third terminal to a *compute* input, which the triangular concurrency makes meaningful."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One push of charge, two different linear transforms, zero extra time.",
+    "A recurrent analog machine with no external routing between \"layers.\"",
+    "built-in **normalization**, which flat crossbars have to bolt on externally."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the tri-grid computes the **correlation of two streaming analog signals in O(1) time with no programming step**",
+    "That's matched filtering, polynomial multiplication, and — fun thought — it's structurally the Q·K similarity step of attention, done in wiring."
+   ]
+  }
+ }
+}

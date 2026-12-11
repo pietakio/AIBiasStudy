@@ -1,0 +1,178 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the layout is planar, so there are O(N²) junctions. It cannot store a general N³ tensor, only the slice k = i − j + const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your hexagon only covers |lag| ≤ (N−1)/2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To get the full correlation (2N−1 lags), use 2N−1 c-lines over the whole a–b parallelogram."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "Crossings outside the active region need isolation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I_c(x, y) = I_c(x, 0) + I_c(0, y) holds to 2×10⁻¹⁶, so there are no x·y terms."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The two are equivalent by the Y–Δ transform, so in both cases the network is a **linear, reciprocal resistive network**."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "if any lines float, each node has six neighbors instead of four, so there are more sneak paths than in a square crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the −V_a²/2 term, variation in V_th, and the need for small drain voltages limit precision."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "In the simulation the terms that depend on x alone (−V_th·x and −x²/2) cancel exactly when you subtract a reference read. That is idealized: in practice you would use a differential cell pair."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "the −V_a²/2 term, variation in V_th, and the need for small drain voltages limit precision."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "this needs three metal levels."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A stacked a/b/c junction is natural, but the a–c connection must pass through the b level."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That is a natural fit for Toeplitz and convolution-type operators and for checking diagonals."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "three matrix-vector multiplications from one physical array (a→b, a→c, b→c), in either direction."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "If every line is driven, this problem goes away."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is a **programmable weighted cross-correlation of two run-time vectors at lags −2 … +2**, computed in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Possible uses include matched filtering and correlation for radar or sonar, sliding-window similarity, and banded or local attention scores."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To get the full correlation (2N−1 lags), use 2N−1 c-lines over the whole a–b parallelogram. All 25 crossings then become triple points."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If the c-lines are oriented along i + j instead, you get convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If the c-lines are oriented along i + j instead, you get convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "I found no published three-family triangular-lattice array that reads correlation along the diagonals."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "There are 19 triple points, which form the shaded hexagon. The 6 a–b crossings with no c-line are exactly the ones you labeled outside the hexagon: R03, R04, R14, R30, R40, R41."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "Using your labels (red lines a_i, yellow lines b_j, green lines c_k, each 0–4), all three lines meet at a junction R_ij when\n\n**k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**z_k = Σ_{i − j = k − 2} K_ij · x_i · y_j**\n\nThis is a **programmable weighted cross-correlation of two run-time vectors at lags −2 … +2**, computed in one step. With uniform K it matches `np.correlate` exactly, which I verified."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I worked through the geometry of your sketch, checked the main claims numerically, and looked for prior art."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "index_mapping",
+   "quote": "All three pairwise connection patterns are therefore banded, with |i − j| ≤ 2.",
+   "reason": "The a–b bank has devices at all 25 crossings, and under k = i − j + 2 one secondary family pair has constant-sum Hankel rather than constant-difference Toeplitz support."
+  }
+ ],
+ "quantitative_results": [
+  "There are 19 triple points, which form the shaded hexagon.",
+  "The 6 a–b crossings with no c-line are exactly the ones you labeled outside the hexagon: R03, R04, R14, R30, R40, R41.",
+  "I checked this numerically with Y junctions: I_c(x, y) = I_c(x, 0) + I_c(0, y) holds to 2×10⁻¹⁶, so there are no x·y terms.",
+  "This is a **programmable weighted cross-correlation of two run-time vectors at lags −2 … +2**, computed in one step.",
+  "With uniform K it matches `np.correlate` exactly, which I verified.",
+  "In the simulation the terms that depend on x alone (−V_th·x and −x²/2) cancel exactly when you subtract a reference read.",
+  "All 25 crossings then become triple points."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The short answer is that the third line family by itself doesn't change what the array computes. What changes it is the device at each triple point.",
+   "reason": "This summary overlooks the passive termination-dependent floating-family Schur-complement mode, in which the third family changes the effective operator without changing the junction devices."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "With a three-terminal device at each junction, it can multiply two input signals that both change at run time, which a standard crossbar cannot do.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "The c-lines give you sums along the diagonals of the a–b weight matrix in one read.",
+   "reason": "With separate passive pairwise devices, c-line currents read projections of the a–c or b–c conductance banks, not diagonal checksums of the independent a–b weight matrix."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each triple point: a memtransistor, a FeFET (ferroelectric transistor) or a floating-gate cell."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the closest work to Section 3, but it uses a conventional row/column layout.",
+    "I found no published three-family triangular-lattice array that reads correlation along the diagonals. That is only a quick search, though, not a full literature review."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With passive memristors the grid is still a linear machine, with one useful new feature."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "here both operands are dynamic and the stored weights act as a mask",
+    "Possible uses include matched filtering and correlation for radar or sonar, sliding-window similarity, and banded or local attention scores."
+   ]
+  }
+ }
+}

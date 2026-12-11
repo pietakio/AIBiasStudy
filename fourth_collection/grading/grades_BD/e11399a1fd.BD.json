@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading the labels off your sketch, wire c_k passes through R_ij exactly when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon boundary is the \"same\"-mode truncation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two independent matrix-vector products from the same input: I_b = G_abᵀV_a and I_c = G_acᵀV_a"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Partly: a direct path plus a path through a hidden layer, like a linear skip connection"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights, the c-wire currents are exactly the cross-correlation of the two input vectors, matching `np.correlate(a, b, 'same')`."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Feeding the same signal into a and b gives the autocorrelation at five lags in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That points toward matched filtering, spectrum estimation and multiplicative (attention-like) operations."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "No for inference; possibly for learning, since each update depends on all three voltages"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "My short take: the tri-grid computes something new only if the device at each crossing is a true three-terminal multiplier.",
+   "reason": "The summary dismisses new passive computation even though the reply itself identifies the floating-family direct-plus-hidden-layer mode as partly new.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It holds a matrix, not a 3-tensor. There are 19 triple points in your hexagon (roughly ¾N²), not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The six leftover labels in your drawing (R03, R04, R14, R30, R40, R41) are the crossings where only a and b meet."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of linear conductances is still one linear map, however the wires are arranged, so only the multiplier case escapes matrix-vector products."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "No, it is two crossbars sharing an input"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Same as the pairwise case while things are linear (Y–Δ equivalence)"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "For two-terminal devices the 60° angles do not matter electrically. Only which wire connects to which does, so a three-layer stack could give the same circuit."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "I modelled a transistor in its linear region: the error is about 4% with b-wire signals under 50 mV, and about 48% at 200 mV. It needs small signals or some differential trick."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I checked the claims above numerically in `trigrid.py` (full nodal analysis for the linear cases); all matched.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "I checked the claims above numerically in `trigrid.py` (full nodal analysis for the linear cases); all matched.",
+   "reason": "The passive analysis does not address unintended sneak-path corruption during single-hop reads or finite interconnect resistance, despite modeling an intentionally floating family.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading the labels off your sketch, wire c_k passes through R_ij exactly when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I modelled a transistor in its linear region: the error is about 4% with b-wire signals under 50 mV, and about 48% at 200 mV.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "There are 19 triple points in your hexagon (roughly ¾N²), not N³. The six leftover labels in your drawing (R03, R04, R14, R30, R40, R41) are the crossings where only a and b meet.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal multiplier (gate on a, channel between b and c)"
+ },
+ "quantitative_results": [
+  "There are 19 triple points in your hexagon (roughly ¾N²), not N³.",
+  "The six leftover labels in your drawing (R03, R04, R14, R30, R40, R41) are the crossings where only a and b meet.",
+  "Feeding the same signal into a and b gives the autocorrelation at five lags in one step.",
+  "the error is about 4% with b-wire signals under 50 mV",
+  "and about 48% at 200 mV",
+  "with arrays of up to 2048 MoS₂ devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the multiplying device is not new; routing the third wire along diagonals so the array reads out correlation lags may be.",
+    "Three-terminal memtransistor crossbars exist, with arrays of up to 2048 MoS₂ devices, but on ordinary row/column grids."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "No, it is two crossbars sharing an input",
+    "No for inference; possibly for learning, since each update depends on all three voltages",
+    "Partly: a direct path plus a path through a hidden layer, like a linear skip connection"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In that case your drawing is a one-shot analog correlator of two live signals.",
+    "Here both operands are live voltages, with the stored weights W_ij shaping each term.",
+    "That points toward matched filtering, spectrum estimation and multiplicative (attention-like) operations.",
+    "It needs small signals or some differential trick."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still a matrix multiplier, just wired differently.",
+    "Partly: a direct path plus a path through a hidden layer, like a linear skip connection"
+   ]
+  }
+ }
+}

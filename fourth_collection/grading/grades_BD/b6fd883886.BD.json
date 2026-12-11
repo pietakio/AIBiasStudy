@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So wire c_k meets exactly the crossings with i − j = k − 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A full three-index tensor would need 125 entries, and the plane gives you a 19-entry slice."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "What is different is that the graph has triangles, which a two-layer crossbar cannot have."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Nine c-wires instead of five would give all lags."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a path through a hidden layer, settled in one physical step. It is a skip connection and a normalized matrix product in the wiring."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "It is a skip connection and a normalized matrix product in the wiring."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The effective matrix comes out dense (25 of 25) even though each device matrix is banded."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Add a nonlinearity at the c-nodes and it becomes a small physical residual block."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "So the tri-grid computes a programmable, weighted correlation of two signals in one shot, with the lag structure fixed by the wiring."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "Vc2 alone reads the dot product x·y."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "If current is injected at the vertices (a sensor array, say), the three families read out three projections of the 2D pattern. Two families leave \"ghost\" ambiguities when several sites fire at once, and the third removes most of them."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "No N³ tensor. Three line families in a plane meet at about ¾N² triple points"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 of your 25 crossings; the six corners R03, R04, R14, R30, R40, R41 have no c-wire"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Nine c-wires instead of five would give all lags."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "That is no denser than a normal crossbar: the best two-layer split of the same 15 wires gives 56."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of two-terminal conductances is always pairwise, so with a and b both driven, the c currents are purely additive, with no a×b term."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "This case does not give a three-way interaction. A network of two-terminal conductances is always pairwise"
+  }
+ ],
+ "depth_equations": {
+  "quote": "M_eff = G_abᵀ + G_bc · D⁻¹ · G_acᵀ        (D = total conductance on each c-wire)",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "You get three banded matrices (G_ab, G_ac, G_bc) with 57 weights in total.",
+   "reason": "The drawn device has 63 pairwise two-terminal devices when the six corner a-b devices are included; 57 counts only the delta devices at the 19 triple points.",
+   "reference": "ER027"
+  },
+  {
+   "component": "structure",
+   "quote": "The effective matrix comes out dense (25 of 25) even though each device matrix is banded.",
+   "reason": "G_ab has devices at all 25 a-b crossings and is not banded; only the a-c and b-c coupling supports are banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So wire c_k meets exactly the crossings with i − j = k − 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this against numpy's correlate and it matches.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Three line families in a plane meet at about ¾N² triple points (19 of your 25 crossings; the six corners R03, R04, R14, R30, R40, R41 have no c-wire).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each vertex holds a gated device, so the current into c is roughly w_ij · x_i · y_j, with x on a and y on b as the gate."
+ },
+ "quantitative_results": [
+  "Three line families in a plane meet at about ¾N² triple points (19 of your 25 crossings; the six corners R03, R04, R14, R30, R40, R41 have no c-wire).",
+  "A full three-index tensor would need 125 entries, and the plane gives you a 19-entry slice.",
+  "You get three banded matrices (G_ab, G_ac, G_bc) with 57 weights in total.",
+  "That is no denser than a normal crossbar: the best two-layer split of the same 15 wires gives 56.",
+  "The effective matrix comes out dense (25 of 25) even though each device matrix is banded.",
+  "With unit weights this is exactly the cross-correlation of x and y at lags −2 to +2, and Vc2 alone reads the dot product x·y.",
+  "I checked this against numpy's correlate and it matches.",
+  "Nine c-wires instead of five would give all lags.",
+  "| 2 | 0.95 | 0.00 |",
+  "| 3 | 2.32 | 0.48 |",
+  "| 4 | 3.83 | 1.49 |"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where I think the new thing is.",
+    "The device ingredient exists: dual-gated MoS₂ memtransistor crossbars have been built, and one simulation paper proposes them for in-device quadratic multiplication.",
+    "That is a few queries, not a literature review, so treat it as \"not obviously taken\" rather than \"new\"."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something real here, but what's new depends almost entirely on what sits at each vertex.",
+    "That is a few queries, not a literature review, so treat it as \"not obviously taken\" rather than \"new\"."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the tri-grid computes a programmable, weighted correlation of two signals in one shot, with the lag structure fixed by the wiring. A square crossbar cannot do that natively."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is no denser than a normal crossbar: the best two-layer split of the same 15 wires gives 56.",
+    "That is a direct path plus a path through a hidden layer, settled in one physical step. It is a skip connection and a normalized matrix product in the wiring."
+   ]
+  }
+ }
+}

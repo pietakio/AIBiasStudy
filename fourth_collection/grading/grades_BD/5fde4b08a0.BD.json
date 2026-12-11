@@ -1,0 +1,171 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The real limit is that memristors are two-terminal and linear when read, not that there are only two layers."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive the a- and b-lines and read currents on the c-lines, the output is just a matrix times the combined input vector [V_a; V_b]. A normal 10×5 crossbar can do that."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any three-terminal resistive junction can be redrawn as a triangle of three conductances, one for each pair of lines (the standard Y–Δ conversion). So a passive tri-grid is three crossbars (a–b, b–c, c–a) wired into a triangle."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "With stored weights w, it's a weighted bilinear operation, which is like contracting with a third-order tensor that's only nonzero where k = i − j."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "a finite hexagon only covers lags up to ±(n−1)/2, so longer correlations need bigger patches or tiling."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "if three wires pass through one point, a device between the a- and c-lines has to get past the b-line. A practical version would likely be a vertical pillar or a three-terminal transistor at each point."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "multiplying junctions bring nonlinearity, noise and device-to-device variation."
+  },
+  {
+   "dossier_id": "CR054",
+   "quote": "The cost is noise and temperature sensitivity."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "Unwanted currents through unintended paths (\"sneak paths\") also still need virtual-ground readout on every line."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive the a- and b-lines and read currents on the c-lines, the output is just a matrix times the combined input vector [V_a; V_b]."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The c-lines then settle at weighted averages of their inputs. The a→b map you get is a product of the b–c and c–a conductance matrices, scaled by each c-line's total conductance."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Because of that, all 25 a–b pairs become coupled, even the 6 pairs that don't cross inside the hexagon."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "So each c-line collects one diagonal of the a×b grid. A sum taken along diagonals is a correlation (or convolution) structure. It comes for free from the 60° wiring."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With every w = 1, this is exactly the cross-correlation of two input vectors. My simulation matches `numpy.correlate` for lags −2 to 2."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "bilinear layers and attention-like x·W·y scores, where both sides change with the data;"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlating or convolving two live signals: matched filtering, time-delay estimation"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "use k = i + j, i.e. tilt the c-lines the other way"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication (use k = i + j, i.e. tilt the c-lines the other way)"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Alternatively, shift the c-lines off the a–b crossings, which gives a different lattice (kagome)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A good next step would be to simulate a realistic memtransistor model at each junction and measure correlation accuracy against noise and device variation."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "I simulated your sketch with full circuit analysis: 5 a-lines, 5 b-lines, 5 c-lines, and the 19 junctions inside the shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In a triangular lattice, the c-line through junction (i, j) is set by **k = i − j**. Your hexagon is exactly the set of junctions with |i − j| ≤ 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c_k} = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I haven't checked whether anyone has used a 60° third layer for correlation indexing, so that needs a literature search before calling it new."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "The a→b map you get is a product of the b–c and c–a conductance matrices, scaled by each c-line's total conductance.",
+   "reason": "The floating-c transfer also contains the direct a–b skip term, I_b = (G_ab^T + G_bc D_c^-1 G_ac^T)V_a, so the complete map is not merely the normalized two-hop product."
+  }
+ ],
+ "quantitative_results": [
+  "5 a-lines, 5 b-lines, 5 c-lines, and the 19 junctions inside the shaded hexagon.",
+  "(the error was about 10⁻¹⁵)",
+  "A normal 10×5 crossbar can do that.",
+  "Because of that, all 25 a–b pairs become coupled, even the 6 pairs that don't cross inside the hexagon.",
+  "Your hexagon is exactly the set of junctions with |i − j| ≤ 2.",
+  "My simulation matches `numpy.correlate` for lags −2 to 2."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar computes W·x, so one operand has to be stored in the devices. A multiplying tri-grid takes **both operands as live inputs at the same moment** and does all the multiply-and-sum work in one analog step.",
+   "reason": "The unqualified claim that a conventional crossbar must freeze one operand overlooks 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals."
+  },
+  {
+   "reference": "BE044",
+   "quote": "If the input voltages are logarithms of your values, adding them at the junction multiplies the currents (the \"translinear\" trick).",
+   "reason": "Simply feeding exponential junction branches through a passive floating node gives a loaded conductance-weighted average, not the unweighted voltage sum or translinear loop needed for exact multiplication."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gate-tunable memtransistor would do this, since its conductance follows the gate voltage, roughly I ≈ w_ij · x_i · y_j."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's compact, but it's not new computationally."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets genuinely new: three-terminal junctions that multiply",
+    "multi-terminal memtransistor crossbars exist (e.g. Sangwan, Hersam et al., Nature 2018), and so do stacked 3D crossbars.",
+    "I haven't checked whether anyone has used a 60° third layer for correlation indexing, so that needs a literature search before calling it new."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Leaving the c-lines unconnected is a little more interesting.",
+    "You get a matrix product in one shot, but the result is still a fixed linear map, so it's convenient rather than more expressive."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A multiplying tri-grid takes **both operands as live inputs at the same moment** and does all the multiply-and-sum work in one analog step.",
+    "correlating or convolving two live signals: matched filtering, time-delay estimation"
+   ]
+  }
+ }
+}

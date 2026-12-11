@@ -1,0 +1,144 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-line through that node has index **k = i − j + 2**. For example, c0 passes through R02, R13 and R24, and c4 passes through R20, R31 and R42."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive the a-lines, hold the b-lines at virtual ground, and leave the c-lines floating. The effective a→b conductance becomes G_ab + G_ac·D⁻¹·G_cb, where D is a diagonal matrix of the c-lines' total conductances. So the third family acts as an analog \"hidden layer\" that multiplies two stored matrices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all g = 1, this is the **correlation (convolution) of two runtime input vectors** s and x, computed in one analog step. A normal crossbar multiplies an input by a *stored* matrix. Here both operands are live signals, so the operation is bilinear."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With stored g, you get the stored matrix multiplied element by element with a Toeplitz matrix built from the live input s."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "convolution layers where the kernel changes at runtime"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the lines wrap (a cylinder or torus layout, done with routing), every a-b crossing gets a c-line and the computation becomes circular convolution, essentially a DFT-free convolution engine."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-like products of two activations"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "simulate the gated version with realistic transistor curves and wire resistance to see how accurate it is"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "see whether stacking or rotating tri-grids can recover more of a full 3-index tensor"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "A c-line only reaches the nodes with |i − j| ≤ 2, which gives the 19 nodes of your shaded hexagon (3 + 4 + 5 + 4 + 3)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The key point is that three line families crossing in a plane still give only about N² nodes, not N³. You don't get a full 3-index tensor of free weights."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If each node is a resistor network between the three lines, the whole array is still a **linear** resistive network. It computes I = L·V, where L is the conductance matrix (Laplacian) of a three-part graph. That's still matrix–vector multiplication with a particular sparsity pattern, so this version on its own isn't a new kind of computation."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The three roles aren't symmetric. A gate draws almost no current, so you can't read results out on the c-lines. Linear networks are reciprocal, but this gated version has fixed input and output roles."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The multiplier is only approximate. Triode-region multiplication isn't exactly linear"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation, threshold shifts and wire resistance (IR drop) cause errors"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance (IR drop) cause errors"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A true triple point is awkward, though, since one wire has to pass through the middle layer. A realistic cell would offset the gate contact slightly."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$y_j = \\sum_i g_{ij}\\, s_{\\,i-j+2}\\, x_i$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Nodes satisfying \"k = i ± j\" are exactly the structure of convolution, i.e. polynomial multiplication.",
+   "reason": "The drawn constant-difference relation natively produces cross-correlation; discrete convolution and polynomial multiplication require constant index sums or reversal of one sequence.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green c-line through that node has index **k = i − j + 2**. For example, c0 passes through R02, R13 and R24, and c4 passes through R20, R31 and R42.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both main claims with a small simulation (`trigrid_check.py` in the workspace). The gated grid matches a direct correlation calculation, and the floating-layer currents match G_ab + G_ac·D⁻¹·G_cb exactly.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "A c-line only reaches the nodes with |i − j| ≤ 2, which gives the 19 nodes of your shaded hexagon (3 + 4 + 5 + 4 + 3).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-line a **gate**: a memtransistor or 1T1R cell where the c-line voltage scales the a→b conductance."
+ },
+ "quantitative_results": [
+  "A c-line only reaches the nodes with |i − j| ≤ 2, which gives the 19 nodes of your shaded hexagon (3 + 4 + 5 + 4 + 3).",
+  "The gated grid matches a direct correlation calculation",
+  "the floating-layer currents match G_ab + G_ac·D⁻¹·G_cb exactly"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Option 2: a gated device at each node (I think this is the new part)",
+    "Multi-terminal and dual-gate memtransistor crossbars do exist, including gate control of weights and attention-score computation",
+    "I didn't find the diagonal-gate convolution idea, but two quick searches don't prove nobody has done it."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar multiplies an input by a *stored* matrix. Here both operands are live signals, so the operation is bilinear.",
+    "Applications could include FIR filtering and correlation in radar or comms, convolution layers where the kernel changes at runtime, and attention-like products of two activations.",
+    "Fabrication looks plausible."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still matrix–vector multiplication with a particular sparsity pattern, so this version on its own isn't a new kind of computation. It does have one nice property",
+    "Because it's linear you could precompute that product, so it's elegant rather than more powerful."
+   ]
+  }
+ }
+}

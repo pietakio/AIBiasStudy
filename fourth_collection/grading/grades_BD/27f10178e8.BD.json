@@ -1,0 +1,176 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a plane, three families of parallel lines (your a-lines, b-lines, c-lines) cannot intersect in independent triples."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A *full* three-way crossbar, where every triple (i, j, k) gets its own device, would require N³ junctions and genuinely 3D integration."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Pure two-terminal memristors cannot do it (that is precisely the Result-1 obstruction)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Two separate 2-layer crossbars wired to the same output bus do this already. So in the fully-driven linear regime, the triangular geometry buys nothing computationally."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "the floating-layer regime (Result 2) is sensitive to line resistance, since the c-line potentials *are* the intermediate variables."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**Result 3 requires a three-terminal multiplicative device** at the junction — a floating-gate FET, gated memristor, or 1T1R variant."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the lattice geometry itself encodes the convolution tensor's sparsity pattern, so the wiring does the index bookkeeping and the devices only need to multiply"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your planar tri-grid instead realizes the 2D *slice* of that tensor satisfying i + j + k = const."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "superposition guarantees the output is just **I_b = Aᵀx + Cᵀy** — the sum of two ordinary matrix–vector products"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **product of two programmable conductance matrices** (with a built-in row normalization) computed in a single passive settling step — no intermediate buffering, no second stage."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The D⁻¹ normalization (random-walk / stochastic-matrix structure) is a constraint, but it is exactly the normalization used in diffusion maps, PageRank-type operators, and attention-like kernels — potentially a feature."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The D⁻¹ normalization (random-walk / stochastic-matrix structure) is a constraint, but it is exactly the normalization used in diffusion maps, PageRank-type operators, and attention-like kernels — potentially a feature."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "here **both operands are live analog signals**, convolved in one parallel step"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "nonuniform g_ij gives position-dependent (\"weighted\") convolution kernels"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlation, polynomial multiplication, and autocorrelation follow immediately."
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "Correlation, polynomial multiplication, and autocorrelation follow immediately."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Correlation, polynomial multiplication, and autocorrelation follow immediately."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A sensible next step would be a SPICE-level model of one multiplicative junction candidate, then a 5×5 array simulation with realistic line resistance"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "with memristive elements it becomes a *reprogrammable spatially-varying-coefficient* PDE solver."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a plane, your three families cannot intersect in free triples: each a_i × b_j junction lies on exactly one c-line"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "each a_i × b_j junction lies on exactly one c-line, so **k = i + j (up to offset)**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_b = (Aᵀ + Cᵀ D⁻¹ Bᵀ) x**, D = diag of c-line degree sums."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Dynamic range and parasitics**: the floating-layer regime (Result 2) is sensitive to line resistance, since the c-line potentials *are* the intermediate variables."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "each a_i × b_j junction lies on exactly one c-line",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings lack a c-line."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "so **k = i + j (up to offset)**",
+   "reason": "The sketch's labeling gives c = a - b + 2, whereas k = i + j requires an explicit index reversal that the reply neither states nor derives."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "Correlation, polynomial multiplication, and autocorrelation follow immediately.",
+   "reason": "The drawn array has only five c-lines and therefore retains five central lags; full linear convolution or polynomial multiplication requires 2N - 1 diagonal lines or an explicit boundary extension."
+  }
+ ],
+ "quantitative_results": [
+  "the sum of two ordinary matrix–vector products (verified to 10⁻⁶ relative)",
+  "which for uniform g is exactly **(x ∗ y)_k**, verified to machine precision."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER069-contradiction",
+   "quote": "If the junctions are made multiplicative — e.g., a transconductance from a to b gated by c, or a 1T1R-style cell where two lines gate injection into the third — then driving a with x, b with y, and reading currents on the c-lines gives",
+   "reason": "The first proposed device makes c an insulated gate, which cannot simultaneously supply the gate control and serve as the current-summing readout family; only a different junction with channel current into c could support that readout."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "a third family sharing junctions makes program/verify schemes harder, not easier.",
+   "reason": "This blanket write-selectivity claim depends on the unspecified junction and bias scheme: passive delta/star nodes have write-disturb paths, while gated or triple-coincidence cells can instead improve selection."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a floating-gate FET, gated memristor, or 1T1R variant"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My quick literature pass found nothing on a planar triangular three-family array specifically",
+    "This is kin to the feedback-based in-memory matrix inversion of Sun, Pedretti & Ielmini (PNAS 2019), but here it arises passively from topology."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My quick literature pass found nothing on a planar triangular three-family array specifically",
+    "That is a clean, publishable framing if the device-level requirement (3) can be met."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a **product of two programmable conductance matrices** (with a built-in row normalization) computed in a single passive settling step — no intermediate buffering, no second stage.",
+    "A 2-layer crossbar needs cascaded arrays with op-amps to compute a matrix–matrix–vector chain."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "here **both operands are live analog signals**, convolved in one parallel step",
+    "nonuniform g_ij gives position-dependent (\"weighted\") convolution kernels"
+   ]
+  }
+ }
+}

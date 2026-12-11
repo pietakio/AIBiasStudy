@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the array cannot hold a general 3-tensor T_ijk. It holds one planar slice of it, the slice with the index structure of convolution (Toeplitz)."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Three matrices from three wire layers:** a 90° stack of three layers gives only two, because layers 1 and 3 are parallel."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The limits are that this is 1D only, and the hexagon truncates the lags."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full correlation needs 2N−1 gate lines over the full parallelogram."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and hold b and c at virtual ground, and you read I_b = G_abᵀ V_a and I_c = G_acᵀ V_a simultaneously. The b–c devices see zero bias and drop out."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "drive a, ground c and float b, and the array computes I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a. This is a Schur complement: a two-stage map with divisive normalization plus a direct \"skip\" path."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "This is a Schur complement: a two-stage map with divisive normalization plus a direct \"skip\" path."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "this is exactly the cross-correlation of vector a with vector c, computed in one step with both operands applied as voltages."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here one wire is one kernel tap shared across all positions, which is hardware weight sharing."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the effective matrix is the stored matrix multiplied element-wise by a Toeplitz matrix set by the c voltages."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting one family so the crossings are pairwise (a kagome layout) gives the same circuit."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "with ordinary two-terminal memristors the tri-grid computes nothing a conventional crossbar cannot",
+   "reason": "The blanket summary denies any passive capability beyond a conventional crossbar even though the reply itself identifies the cyclic floating-family Schur-complement mode with a direct skip path, which a standard crossbar does not perform directly.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "three families of N lines give on the order of N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "The limits are that this is 1D only, and the hexagon truncates the lags."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 of the 25 a–b crossings; the six corner sites (R04, R14, R03, R30, R40, R41) have no c line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full correlation needs 2N−1 gate lines over the full parallelogram."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It stays linear, so every configuration collapses to a single matrix."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Also, in this case the triple-point coincidence is electrically irrelevant."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The graph now contains triangles, so the shortest parasitic path is two devices rather than three."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "With all devices equal and unselected lines floating, the centre device reads as 5.3 times its true conductance, against 2.7 times for a two-family array on the same 19 sites."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The simulation matches `np.correlate(a, c, 'same')`.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the slice with the index structure of convolution (Toeplitz).",
+   "reason": "The constant-difference Toeplitz incidence natively gives cross-correlation; discrete convolution requires reversing one sequence or using constant-sum Hankel indexing, which the reply does not note here.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "With all devices equal and unselected lines floating, the centre device reads as 5.3 times its true conductance, against 2.7 times for a two-family array on the same 19 sites.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has 19 of the 25 a–b crossings; the six corner sites (R04, R14, R03, R30, R40, R41) have no c line.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a transistor in its triode region, or a memtransistor"
+ },
+ "quantitative_results": [
+  "Your hexagon has 19 of the 25 a–b crossings; the six corner sites (R04, R14, R03, R30, R40, R41) have no c line.",
+  "Three matrices from three wire layers:** a 90° stack of three layers gives only two, because layers 1 and 3 are parallel.",
+  "The graph now contains triangles, so the shortest parasitic path is two devices rather than three.",
+  "With all devices equal and unselected lines floating, the centre device reads as 5.3 times its true conductance, against 2.7 times for a two-family array on the same 19 sites.",
+  "The simulation matches `np.correlate(a, c, 'same')`."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Redundant addressing:** any two indices fix the third, so the third family acts as a built-in parity check on which vertex is active.",
+   "reason": "The redundant third coordinate can provide a consistency check for triple-coincidence addressing; this specific addressing check is not listed among the dossier's benefits or extensions."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "routes the gate lines diagonally, but apparently for device selection, not as an analog operand. This is the closest overlap with Case 2.",
+    "The analog-operand use of a diagonal gate family is the part I did not find demonstrated."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It stays linear, so every configuration collapses to a single matrix.",
+    "A few searches found no three-family 60° memristor crossbar. This is not a novelty clearance, and I read only search summaries, not the papers.",
+    "uses three metal layers at 60°, for wire-length reasons only."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal (gated) device at each vertex it does something a crossbar does not do natively",
+    "Here one wire is one kernel tap shared across all positions, which is hardware weight sharing.",
+    "The limits are that this is 1D only, and the hexagon truncates the lags."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors the tri-grid computes nothing a conventional crossbar cannot"
+   ]
+  }
+ }
+}

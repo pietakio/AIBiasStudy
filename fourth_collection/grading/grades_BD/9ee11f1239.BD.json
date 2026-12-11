@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a three-terminal device that multiplies, the wiring itself computes the correlation or convolution of two live input vectors, which a two-layer crossbar can't do.",
+   "reason": "The comparison is unqualified: active 1T1R and memtransistor-based two-layer crossbars can also multiply two live signals; the tri-grid's distinction is its diagonal i−j indexing and accumulation.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Using your labels, R_ij sits on c-line k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive one layer and read the other two, and you get two different matrix-vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A hidden layer for free: if you float the c-layer, each c-line settles at the conductance-weighted average of everything it touches. The a→b transfer becomes `G_ab + G_bc · D_c⁻¹ · G_ac`, a direct term plus a normalised matrix-matrix product"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the current a node delivers to its c-line is proportional to V_a · V_b, times a stored weight w_ij. A transistor-like device would do this, with a on the gate and b–c as the channel."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering of one family and it is convolution, which is polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "feeding the same vector to both layers gives an autocorrelation in one shot"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So there are about N² triple points, not N³"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 in your picture, with the six corner crossings (R03, R04, R14, R30, R40, R41) touching no c-line"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The array is then three matrices on 3N wires, and the whole thing is still `I = L·V`, a matrix-vector multiply."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear three-terminal node is equivalent to three pairwise conductances (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Worse sneak paths: every node has a two-device detour through the third layer, where a rectangular crossbar's shortest sneak path is three devices."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "The third layer must be actively biased during programming and reading."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The hard part is the device: a clean, signed analog multiply with a programmable weight at every node."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors add threshold offsets and nonlinearity, so you would likely need differential encoding."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Real transistors add threshold offsets and nonlinearity, so you would likely need differential encoding."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "The hard part is the device: a clean, signed analog multiply with a programmable weight at every node."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The a→b transfer becomes `G_ab + G_bc · D_c⁻¹ · G_ac`, a direct term plus a normalised matrix-matrix product",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "The a→b transfer becomes `G_ab + G_bc · D_c⁻¹ · G_ac`",
+   "reason": "The floating-family expression omits the transposes required by the stated a→b transfer convention; the verified form is G_ab^T + G_bc D_c⁻¹ G_ac^T acting on the input.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Using your labels, R_ij sits on c-line k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I verified the 19-point count, the k = i − j + 2 rule, the floating-layer formula and the correlation result numerically in `trigrid_check.py` in the working directory. Two quick web searches turned up no three-layer 60° memristor array and no gate-driven bilinear array, but that is far from a real prior-art check.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "So there are about N² triple points, not N³: 19 in your picture, with the six corner crossings (R03, R04, R14, R30, R40, R41) touching no c-line. Each c-line runs along one diagonal of the a–b matrix.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A transistor-like device would do this, with a on the gate and b–c as the channel."
+ },
+ "quantitative_results": [
+  "19 in your picture",
+  "the six corner crossings (R03, R04, R14, R30, R40, R41) touching no c-line",
+  "every node has a two-device detour through the third layer, where a rectangular crossbar's shortest sneak path is three devices"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Existing transistor-plus-memristor arrays already have three wires per cell, but as far as I recall the third runs parallel to one of the other two, so it carries no new index. Your 60° direction is what makes the third index i − j.",
+    "Two quick web searches turned up no three-layer 60° memristor array and no gate-driven bilinear array, but that is far from a real prior-art check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is three ordinary crossbars sharing wires and computes nothing a crossbar can't.",
+    "Two quick web searches turned up no three-layer 60° memristor array"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here both signal and kernel are voltages, and feeding the same vector to both layers gives an autocorrelation in one shot.",
+    "The hard part is the device: a clean, signed analog multiply with a programmable weight at every node."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get two modest bonuses and one cost:",
+    "Worse sneak paths: every node has a two-device detour through the third layer"
+   ]
+  }
+ }
+}

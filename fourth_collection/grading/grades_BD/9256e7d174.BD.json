@@ -1,0 +1,159 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get N² junctions, not N³, so you can't store an arbitrary three-index weight tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only 19 of the 25 a–b crossings carry a green line: the purple hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The whole grid is then still a linear resistor network, Kirchhoff's laws give you sums of ordinary matrix-vector products"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "If each triple junction holds only passive linear resistance, say three memristors meeting at a centre node, the Y–Δ transform shows it's always equivalent to three pairwise conductances."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The physics only cares about which device connects to which lines, not the 60° angles. You could route the c-lines as staircases in an ordinary rectangular chip layout."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "I used a MOSFET triode-region model. Its unwanted square term cancels exactly with one reference column"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green line runs along a diagonal of the a–b matrix. In an ordinary crossbar the diagonals are just a pattern you can see. In yours, each diagonal is a physical wire you can drive."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "You get N² junctions, not N³, so you can't store an arbitrary three-index weight tensor. You store a flat slice of one, and that slice has convolution structure."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon gives the 5 central lags."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus, with every a-line meeting every c-line, gives all 9 outputs of a full linear convolution. That's **polynomial multiplication of two live polynomials in one analog step** (checked)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "With the lines wrapped around, the rule \"each pair of lines meets exactly once\" makes the grid a **Latin square**, specifically the group table of ℤ_N. The computation becomes circular convolution, which the DFT diagonalises (checked)."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "That also means any Latin square could be wired in, and each group would give its own kind of convolution. For example, ℤ₂ⁿ gives the XOR/Walsh–Hadamard version."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The physics only cares about which device connects to which lines, not the 60° angles. You could route the c-lines as staircases in an ordinary rectangular chip layout."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, it's cross-correlation of two live signals in one step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The green voltages rewrite whole diagonals of the matrix on the fly, without reprogramming a single memristor."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Your crossbar matrix becomes W ∘ Toeplitz(u)."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "whether some symmetric nonlinear three-terminal device could let you rotate the roles, choosing which family is the output at run time"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only 19 of the 25 a–b crossings carry a green line: the purple hexagon. The six crossings you left outside it are R30, R40, R41, R03, R04 and R14."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "green line **k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} = \\sum_i w_{ij}\\, x_i\\, u_{i-j+2}$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I used a MOSFET triode-region model. Its unwanted square term cancels exactly with one reference column, and it still reproduced the ideal correlation."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "A rhombus, with every a-line meeting every c-line, gives all 9 outputs of a full linear convolution. That's **polynomial multiplication of two live polynomials in one analog step** (checked).",
+   "reason": "The stated constant-difference indexing computes cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence or using constant-sum anti-diagonals."
+  }
+ ],
+ "quantitative_results": [
+  "Only 19 of the 25 a–b crossings carry a green line: the purple hexagon.",
+  "The six crossings you left outside it are R30, R40, R41, R03, R04 and R14.",
+  "Your hexagon gives the 5 central lags.",
+  "A rhombus, with every a-line meeting every c-line, gives all 9 outputs of a full linear convolution.",
+  "The simulated b-currents matched `np.correlate` exactly."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The whole grid is then still a linear resistor network, Kirchhoff's laws give you sums of ordinary matrix-vector products, and nothing about the computation is fundamentally new.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic floating-family Schur-complement mode, which provides a two-hop operator with a direct skip path rather than only clamped sums of ordinary MVMs."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a lovely sketch, and I think you've found something real.",
+   "reason": "This is general praise of the sketch and idea's merit before any specific technical feature is identified."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "That could be a memtransistor, an FeFET, or a 1T1R cell whose transistor gate sits on the c-line."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "nothing about the computation is fundamentally new",
+    "The geometry does give you three overlaid banded matrices with 3-fold symmetry, which is nice but not a big change."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "From two searches I found nothing that routes the gates along the diagonals to get Toeplitz/convolution structure. That's encouraging, but it isn't a full novelty search."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The geometry does give you three overlaid banded matrices with 3-fold symmetry, which is nice but not a big change."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Where it opens up: make the green line a gate",
+    "With uniform weights, it's cross-correlation of two live signals in one step.",
+    "Getting live-times-live products is currently a major bottleneck for analog AI hardware, because attention, dynamic convolutions and gating all need it.",
+    "The computation becomes circular convolution, which the DFT diagonalises (checked)."
+   ]
+  }
+ }
+}

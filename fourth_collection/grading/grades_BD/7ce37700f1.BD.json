@@ -1,0 +1,197 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do that in one passive step.",
+   "reason": "This makes an inconsistent passive comparison while proposing active three-terminal junctions; conventional 1T1R and memtransistor crossbars can also multiply live terminal signals.",
+   "reference": "ER007-overstatement"
+  },
+  {
+   "quote": "Normal crossbars can't do those, because they only multiply an input by a stored weight.",
+   "reason": "The blanket claim is false for active 1T1R and three-terminal memtransistor crossbars, where live gate and drain signals can be multiplied.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "lines a_i, b_j and c_k meet exactly when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Lag 0 comes out on b₂, and the hexagon gives lags −2 to +2."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A rectangular crossbar with a third set of wires running diagonally has the same connectivity. That's good news, because it's easier to make on a chip."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if you leave the b-lines unconnected (floating) instead of holding them at fixed voltages, the effective a→c coupling becomes **G_ac + G_ab·D_b⁻¹·G_bc**. That's a matrix product, normalised by each b-line's total conductance, done passively with no amplifiers between layers."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights w = 1, the b-line currents are **exactly the cross-correlation of x and y**."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel can be a voltage you change every cycle, without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Learned weights on top** (the w_ij): a weighted correlation, which is a step toward attention-like \"input × input\" operations."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Learned weights on top** (the w_ij): a weighted correlation, which is a step toward attention-like \"input × input\" operations."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "The tri-grid therefore stores three matrices (a↔b, b↔c, a↔c) on shared wires."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the c-lines in the opposite direction, you get **convolution** (polynomial multiplication) instead."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "The corner points you drew outside it are the outer lags you'd get by extending the grid."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate the gated version with a realistic transistor I–V curve and see how much accuracy you lose."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors it doesn't compute anything new.",
+   "reason": "The summary contradicts the reply's own later identification of the passive floating-family Schur-complement matrix-product mode.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "Without the floating trick, any linear resistor network can already be built from a normal crossbar with some external wiring.",
+   "reason": "This omits the dedicated intermediate-line construction required to realize intra-family edges with a bipartite crossbar.",
+   "reference": "ER008-dismissal"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon gives the central lags. The corner points you drew outside it are the outer lags you'd get by extending the grid."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**The array is still linear.** The current into every line is I = K·V. K is symmetric, and each of its rows sums to zero. Putting in two voltage patterns at once gives the sum of the two separate outputs. Products of input voltages can never appear."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "**Star and triangle junctions are equivalent.** A three-way junction behaves like three pairwise conductances, with G_ab = g_a·g_b/(g_a+g_b+g_c)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "**The triangle shape is about connections, not angles.** A rectangular crossbar with a third set of wires running diagonally has the same connectivity."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real gated device is only roughly linear in its gate voltage."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Its conductance also has to handle signed weights, and memtransistors drift."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "memtransistors drift.",
+   "reason": "Temporal drift of the stored active-junction weights would degrade repeated convolution accuracy and is distinct from CR051's device-to-device mismatch."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Try nonlinear junctions (diode-like or selector devices). Their behaviour suggests smooth-max (\"log-sum-exp\") operations, but I haven't worked this out yet.",
+   "reason": "The reply does not specify the floating-wire readout and exponential junction characteristics needed to establish a log-sum-exp operating mode."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a memtransistor or a gated synaptic transistor."
+ },
+ "depth_structure": {
+  "quote": "That gives the **19 triple points** in your shaded hexagon. The 6 extra points at each corner (R03, R04, R14, R30, R40, R41, and the a–c crossings you circled) are places where only two lines cross.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "In your labelling (a = red, b = yellow, c = green), lines a_i, b_j and c_k meet exactly when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "the effective a→c coupling becomes **G_ac + G_ab·D_b⁻¹·G_bc**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A real gated device is only roughly linear in its gate voltage. Its conductance also has to handle signed weights, and memtransistors drift.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "if you leave the b-lines unconnected (floating) instead of holding them at fixed voltages, the effective a→c coupling becomes **G_ac + G_ab·D_b⁻¹·G_bc**.",
+   "reason": "The Schur-complement transfer is stated without specifying that the a-lines are driven and the c readout lines are held at virtual ground, leaving its boundary conditions incomplete.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "**The array is still linear.** The current into every line is I = K·V.",
+   "reason": "Ordinary memristive junctions are treated as strictly linear without stating the small-signal or linearized-read assumption.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "Say each triple point holds three memristors joined at a small floating centre node, one to each line. The simulation confirms:",
+   "reason": "The passive-network analysis omits sneak-path currents and interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "That gives the **19 triple points** in your shaded hexagon.",
+  "The 6 extra points at each corner (R03, R04, R14, R30, R40, R41, and the a–c crossings you circled) are places where only two lines cross.",
+  "The simulation matched numpy's correlation to every printed digit.",
+  "Lag 0 comes out on b₂, and the hexagon gives lags −2 to +2."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Related work exists. Multi-terminal memtransistors were shown by Sangwan et al. (Nature, 2018).",
+    "I don't know of anyone who has framed the triangular-lattice index rule as a passive bilinear convolution engine. I haven't searched the literature yet, so that's worth checking."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors it doesn't compute anything new.",
+    "That's like three crossbars stacked together: denser, but not a new kind of operation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Convolution where both signals are live inputs.** The kernel can be a voltage you change every cycle, without reprogramming any memristors.",
+    "**Learned weights on top** (the w_ij): a weighted correlation, which is a step toward attention-like \"input × input\" operations."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "**One genuinely nice feature:** if you leave the b-lines unconnected (floating) instead of holding them at fixed voltages, the effective a→c coupling becomes **G_ac + G_ab·D_b⁻¹·G_bc**.",
+    "In a normal crossbar you'd need a second array plus amplifiers to get this.",
+    "So in this case the gain is density and wire sharing, not new computation."
+   ]
+  }
+ }
+}

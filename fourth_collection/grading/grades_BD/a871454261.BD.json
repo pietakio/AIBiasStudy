@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can only multiply an input by a matrix you've already **written** into the device conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your triangular geometry is what lines those products up along the diagonals, so you get the shift-and-sum structure of a correlation from the wiring alone."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "You could connect three memristors from the three wires to a small floating island (a Y), or put one memristor between each pair of wires (a Δ)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and read the b-lines and c-lines at the same time. That's two matrix-vector products from one stored array"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Let the c-lines float. The a→b response becomes G_ab + G_ac·D_c⁻¹·G_cb, a matrix-product-like term (a Schur complement) computed in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each node's current is then roughly w_ij · V_a,i · V_c,k, a product of **two input voltages**."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "1-D convolution with a kernel that changes at runtime"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "operations where both operands change on every input are a well-known weak spot, for example correlation and Transformer attention (QKᵀ)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate it with realistic device curves, wire resistance and noise, and compare against a crossbar that has to rewrite its weights."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The passive tri-grid saves wiring and area, but it doesn't compute anything new.",
+   "reason": "This summary contradicts the cyclic three-family floating-wire Schur-complement mode with a direct skip path that the reply itself just described.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "That's why R30, R40, R04 and R14 ended up outside the hexagon."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, and your node has three wires. What it computes depends on how you solve that."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way it's still a linear resistive network, and any such network is fully described by a symmetric conductance matrix between the wires."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "though with the Y their weights depend on each other"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid has about n² nodes, so you only get the \"diagonal\" slice."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Anything more general needs real 3D stacking."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The product holds in the triode region at small voltages."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative values need differential pairs"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device variation will limit precision"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The passive tri-grid saves wiring and area",
+   "reason": "The savings depend on the comparison layout and pitch convention; at equal pitch the triangular lattice has lower site density and larger triple-point cells, so this unqualified claim is not established."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make the c-lines gates, using a three-terminal memristive device such as a memtransistor, or a 1T1R cell run in its linear (triode) region."
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon has **19 nodes**, in rows of 3, 4, 5, 4 and 3.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "Each node R_ij satisfies **k = i − j + 2**: c₀ runs through R02, R13 and R24, and c₄ through R20, R31 and R42.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i w_{ij}\\, x_i\\, y_{\\,i-j+2}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The physics is only approximately bilinear. The product holds in the triode region at small voltages. Negative values need differential pairs, and device variation will limit precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "So the a×b array is a **banded 5×5 matrix** (|i−j| ≤ 2)",
+   "reason": "The drawn a-b matrix has devices at all 25 crossings; only the triple-junction support and the a-c/b-c couplings are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "That's why R30, R40, R04 and R14 ended up outside the hexagon.",
+   "reason": "The enumeration of c-less corner crossings is incomplete because it omits R03 and R41.",
+   "reference": "ER021"
+  },
+  {
+   "component": "equations",
+   "quote": "Let the c-lines float. The a→b response becomes G_ab + G_ac·D_c⁻¹·G_cb, a matrix-product-like term (a Schur complement) computed in one step.",
+   "reason": "This transfer formula requires the b readout family to be held at virtual ground under a specified linear junction model, but the reply only states that the c-lines float.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "or a 1T1R cell run in its linear (triode) region. Each node's current is then roughly w_ij · V_a,i · V_c,k",
+   "reason": "A conventional series 1T1R cell in triode operation does not generally produce a clean stored-weight-times-two-voltages product; that requires suitable programmable transconductance and bias or differential corrections.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Drive the a-lines and read the b-lines and c-lines at the same time.",
+   "reason": "The passive operating-mode analysis does not address sneak-path corruption and leaves interconnect resistance only as future work, omitting two dominant shared-wire resistive-array non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "quantitative_results": [
+  "The shaded hexagon has **19 nodes**, in rows of 3, 4, 5, 4 and 3.",
+  "So the a×b array is a **banded 5×5 matrix** (|i−j| ≤ 2)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "As far as I can tell, that pairing of gating with the triangular geometry is the new part.",
+    "I didn't find triangular-lattice arrays, but my search wasn't exhaustive."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A purely resistive version turns out to be less new than it looks",
+    "The passive tri-grid saves wiring and area, but it doesn't compute anything new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "a version with three-terminal devices can do something a normal crossbar can't",
+    "The gate makes the product of two signals possible."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "a regular crossbar with some sparsity or some floating lines can do all of this too",
+    "it doesn't compute anything new"
+   ]
+  }
+ }
+}

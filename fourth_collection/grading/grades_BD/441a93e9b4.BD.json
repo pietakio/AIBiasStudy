@@ -1,0 +1,204 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get $\\sim N^2$ triple-junctions, not $N^3$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "if you stack planes so all $N^3$ triples exist, you get general tensor contraction $y_j = \\sum_{ik} T_{jik} x_i z_k$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If each triple-point is just resistors (say a delta or star of three memristors), superposition applies and no passive linear network can ever multiply two signals."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "$$I_b = A\\,x + C\\,z$$\n\n— a *fused sum of two MVMs* in one shot. Not a new computational class"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**The engineering dragons**: wire resistance, device variability"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The planar concurrency constraint $i+j+k = \\text{const}$ is *exactly* the index constraint of convolution/correlation — each output line sums the products $x_i z_k$ along one anti-diagonal of the outer product."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your planar grid is precisely the \"convolutional slice\" of that tensor core"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive the $a$ lines with a vector $x$, the $c$ lines with $z$, hold the $b$ lines at virtual ground and read their currents, and you get\n\n$$I_b = A\\,x + C\\,z$$\n\n— a *fused sum of two MVMs* in one shot."
+  },
+  {
+   "dossier_id": "BE015",
+   "quote": "**One-step residuals**: $r = Ax - b$ by feeding $b$ into the $c$-port — handy inside iterative solvers."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "**Signed weights without differential pairs**: put positive weights on the $a$-port, negative weights on the $c$-port, feed $z = -x$. One array, signed matrix."
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "if you let the $b$ lines *float* instead of grounding them, each settles to $V_{b_j} = \\frac{\\sum G V}{\\sum G}$ — a divisive normalization"
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "each triple point is a **star of three nonlinear resistors** ($I = G(v + \\beta v^2)$) meeting at an internal node. The internal node voltage mixes $x_i$ and $z_k$, the quadratic squares the mix, and the cross term contains $x_i z_k$. The unwanted linear and squared terms are removed by four-phase chopping"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "A triangular grid with multiplicative junctions computes $y = x \\star z$ — the full cross-correlation of two **live analog signals** — in a single parallel step, with the lag structure enforced by pure geometry."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the stored memristor states $w_{ij}$ acting as an optional window/weighting on top"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Modern plasticity rules are three-factor (pre-synaptic × post-synaptic × neuromodulator)."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "**Systolic convolution arrays** have the same $i+j+k$ dataflow — but clocked and digital. Yours is the continuous-time, passive-fabric version."
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "**Patch shape = lag window.** Your drawn rhombus vs. a triangle vs. a hexagon selects *which* lags $s-j$ have full summation support"
+  },
+  {
+   "dossier_id": "EX034",
+   "quote": "AC carriers on $a$ and $c$ at different frequencies, reading the difference frequency on $b$ — exactly how RF mixers work"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "If each triple-point is just resistors (say a delta or star of three memristors)"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "**The 3D lift**: if you stack planes so all $N^3$ triples exist, you get general tensor contraction $y_j = \\sum_{ik} T_{jik} x_i z_k$"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your tri-grid has three families $a_i, b_j, c_k$ at 60°."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "$$i + j + k = \\text{const}.$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b_j} = \\sum_{\\substack{i,k \\\\ i+j+k=s}} w_{ij}\\, x_i\\, z_k \\;=\\; \\sum_i w_{ij}\\, x_i\\, z_{s-j-i}.$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "It works, and cleanly: full nonlinear circuit solve (300 junctions, Newton at every node, no small-signal approximations), and the chopped $b$-line currents match the true convolution $x \\star z$ with **0.04% residual**, at exactly the predicted scale $4G\\beta/27$ (fit: 1.0003)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}.$$",
+   "reason": "The drawn labelling gives the constant-difference relation $c=a-b+2$, not an unreversed constant-sum relation."
+  },
+  {
+   "reference": "ER016",
+   "component": "index_mapping",
+   "quote": "(This is the \"cube coordinates\" identity familiar from hex boards.)",
+   "reason": "Equating the sketch directly with zero-sum cube coordinates omits the axis sign reversal needed to reconcile its mixed-sign affine relation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "the plane forces each node to couple exactly one line from each family",
+   "reason": "The analysis omits the sketch's finite boundary: only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "A triangular grid with multiplicative junctions computes $y = x \\star z$ — the full cross-correlation of two **live analog signals**",
+   "reason": "The reply conflates convolution and cross-correlation without specifying the index reversal that distinguishes them."
+  }
+ ],
+ "quantitative_results": [
+  "You get $\\sim N^2$ triple-junctions, not $N^3$.",
+  "a natural V/3 biasing scheme",
+  "full nonlinear circuit solve (300 junctions, Newton at every node, no small-signal approximations)",
+  "the chopped $b$-line currents match the true convolution $x \\star z$ with **0.04% residual**",
+  "at exactly the predicted scale $4G\\beta/27$ (fit: 1.0003)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "every device sits at the meeting of **three** address lines, so you get better write selectivity (a natural V/3 biasing scheme)",
+   "reason": "In the passive delta/star regime each two-terminal device connects only its own wire pair, so the c-line does not automatically supply a third address terminal or V/3 coincidence selection."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "you can *program* the $a$–$b$ weight using the $c$ line as a selector — read and write paths decoupled, which plain crossbars can't do",
+   "reason": "A passive two-terminal a-b memristor has no electrical connection to the c-line; selector-based read/write decoupling requires a three-terminal junction rather than the passive devices assumed in this section."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "something a crossbar fundamentally cannot do, since it only ever multiplies a signal by stored state",
+   "reason": "This holds for passive two-terminal crossbar reads, but conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "variability in $\\beta$ is survivable — it's variability that *restores* symmetry that hurts",
+   "reason": "For the proposed asymmetric quadratic junction, gain variation is a calibration/error issue whereas restoring odd symmetry suppresses the desired even-order product term; this specific passive-junction failure mode has no matching CR item."
+  },
+  {
+   "kind": "critique",
+   "quote": "dynamic range, since the useful signal is second-order in amplitude",
+   "reason": "A second-order product signal is weaker than a first-order readout and therefore imposes a genuine SNR/dynamic-range constraint not directly covered by a Section 4 item for this passive quadratic implementation."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a device where the current flowing from $a_i$ into $b_j$ depends multiplicatively on $V_{c_k}$ (a floating-gate FET, an ECRAM-style three-terminal synapse"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "So the idea sits in good company, but I'm not aware of anyone doing it as a *planar passive triangular memristor fabric* — the geometric convolution constraint seems to be the fresh part."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Nonlinear/gated regime**: genuinely new relative to a crossbar.",
+    "So the idea sits in good company, but I'm not aware of anyone doing it as a *planar passive triangular memristor fabric* — the geometric convolution constraint seems to be the fresh part."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Linear regime** (pure memristors): not a new computational class — it's a fused $Ax + Cz$ engine with nice side benefits",
+    "And the simulation shows you don't even need exotic three-terminal devices: ordinary quadratic nonlinearity plus junction *asymmetry* suffices"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is qualitatively different from what a crossbar does.",
+    "matched filtering, synchronization, similarity search, bilinear forms $x^\\top T_j z$, all with both operands changing at full speed",
+    "**Learning regime** (speculative but I think the deepest thread): each device physically witnesses three signals, so three-factor plasticity rules (pre × post × modulator) become *local* device physics."
+   ]
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea",
+   "reason": "General praise of the idea is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX053",
+   "quote": "Shift one family by half a pitch and the triple points vanish. You get a kagome lattice with three independent sets of pairwise crossings."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It is a passive two-layer network with a skip connection: the floating layer settles to conductance-weighted averages of the inputs, and the A–C devices are the skip path."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "With nonlinear devices the floating layer becomes a real hidden layer."
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "That connects to equilibrium-propagation-style learning in resistive networks, which I'm citing from memory rather than a fresh check."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the c-wire modulates the conductance between a and b (a memtransistor, say), then each b-wire current is\n\nI_j = Σ_i W_ij · a_i · c_k, with k locked to i and j"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "A normal crossbar has to store a convolution kernel as many shifted copies in the conductances. Here each c-wire carries one kernel value along a whole diagonal, so the wiring does the weight sharing."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With W programmed, you get a stored matrix whose diagonals are re-weighted in real time by c."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Covering all 25 a–b crossings takes 2N − 1 = 9 c-wires, which is the length of a full convolution of two length-N vectors."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If the devices are ohmic, the network is still linear, so it computes nothing a single crossbar with the right matrix couldn't."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 a–b crossings takes 2N − 1 = 9 c-wires, which is the length of a full convolution of two length-N vectors."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A triode-region transistor is only approximately a multiplier: about 0.5% off at 10 mV drain bias and 10% at 200 mV."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "At an aligned triple point the middle wire sits between the other two, so a direct a–c device is blocked."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "I assumed ideal wires; real ones will degrade all of this."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_C = (G_AC + G_BC · D⁻¹ · G_AB) V_A\n\n (transposes dropped; D is the total conductance on each B wire). A full nodal solve agrees with this to machine precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With uniform weights that is a **convolution of the signal on A with the signal on C**. I summed currents over the geometrically derived triple points and it matches `np.convolve` exactly. Number the c wires the other way and it is a cross-correlation.",
+   "reason": "For the stated relation k = i − j + 2, the native lag sums are cross-correlation; convolution requires reversing an input index, so the reply reverses the convolution/correlation labels and omits that reversal from its claimed `np.convolve` match.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your numbering, c-wire k passes through R_ij where **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A full nodal solve agrees with this to machine precision.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 wires per family, exactly 19 of the 25 a–b crossings are triple points, which is your shaded hexagon. The six leftover crossings per pair (your R04, R14, R03, R30, R40, R41 for a–b) are pairwise only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the c-wire modulates the conductance between a and b (a memtransistor, say)"
+ },
+ "quantitative_results": [
+  "With 5 wires per family, exactly 19 of the 25 a–b crossings are triple points, which is your shaded hexagon.",
+  "The six leftover crossings per pair (your R04, R14, R03, R30, R40, R41 for a–b) are pairwise only.",
+  "A full nodal solve agrees with this to machine precision.",
+  "I summed currents over the geometrically derived triple points and it matches `np.convolve` exactly.",
+  "Covering all 25 a–b crossings takes 2N − 1 = 9 c-wires, which is the length of a full convolution of two length-N vectors.",
+  "A triode-region transistor is only approximately a multiplier: about 0.5% off at 10 mV drain bias and 10% at 200 mV."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "A two-layer crossbar is bipartite and has no odd loops; yours has a–b–c triangles. That may matter for Ising-type machines, where frustration needs odd loops, but this is speculation on my part.",
+   "reason": "The triangular cycles are correctly identified, but the proposed Ising relevance is explicitly speculative and does not specify the signed or inverting couplings, or an oscillator model, needed to establish useful frustration."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, and your drawing already contains it.",
+    "The nearest neighbours are the Hersam group's dual-gated MoS₂ memtransistor crossbars, including gate-modulated dynamic weights. I haven't checked how their gate lines are routed, and the diagonal routing is what would be yours."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, and your drawing already contains it.",
+    "With nonlinear devices the floating layer becomes a real hidden layer."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar has to store a convolution kernel as many shifted copies in the conductances. Here each c-wire carries one kernel value along a whole diagonal, so the wiring does the weight sharing.",
+    "With W programmed, you get a stored matrix whose diagonals are re-weighted in real time by c."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the devices are ohmic, the network is still linear, so it computes nothing a single crossbar with the right matrix couldn't.",
+    "It is a passive two-layer network with a skip connection: the floating layer settles to conductance-weighted averages of the inputs, and the A–C devices are the skip path.",
+    "With nonlinear devices the floating layer becomes a real hidden layer."
+   ]
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c, sense b at virtual ground: `I_b = Gab^T·Va + Gcb^T·Vc`. A fused two-operand multiply-add."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a full matrix *plus a product of two programmable matrices*, computed in a single passive settling step, no ADCs, no buffers, no second stage."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "So the tri-grid is natively a *base matrix + low-rank adapter* in hardware"
+  },
+  {
+   "dossier_id": "BE035",
+   "quote": "Drive b, ground a, keep c floating — the normalization D doesn't change (the skip devices never touch the c-lines), so you get *exactly* `M^T`, including the low-rank term. Verified numerically."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The three families are symmetric, so the *same physical array* computes three different composed matrices depending on which family you drive / sense / float. Three computations, one device set, reconfigured purely by biasing — no reprogramming."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That `D^{-1}` isn't a nuisance — it's the same divisive normalization that shows up in cortical circuit models and attention-like operations: each hidden line computes a conductance-weighted *average* rather than a sum."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "you can tune each D_k independently with one dummy \"bias\" device per c-line to ground."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "if you ever put dynamics on the lines — oscillators, Hopfield-style feedback — odd cycles are what permit *frustration*, which is the raw material of Ising machines and hard-optimization annealers."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "you want the three families *offset* so lines cross strictly pairwise (a kagome-like pattern)"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "a triple point would merge three devices onto one node and collapse the structure. Your sketch looks close to the triple-point version; shifting one family by half a pitch fixes it.",
+   "reason": "A concurrent three-wire crossing does not inherently merge or short the devices: it can be implemented as a delta of three pairwise memristors or a star with a floating internal island, so claiming that it necessarily collapses the structure is false; the half-pitch offset is an optional variant, not a required fix."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "A fused two-operand multiply-add. Fine, but a bigger ordinary crossbar could do that."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It's a fixed function of the weights (so the system stays linear in the input — no free nonlinearity, to be honest about it)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "It's a fixed function of the weights (so the system stays linear in the input — no free nonlinearity, to be honest about it)"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed weights** need the standard differential-pair trick (conductances are positive-only). Same as regular crossbars."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Write schemes use half-select voltages, and a third family adds disturb paths during writes — you'd likely need selector devices (1S1R) or careful layer-by-layer write protocols."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance** (IR drop) will distort the floating-line potentials in large arrays, same disease as ordinary crossbars but now propagated through the composition."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "with resistive devices R_ij at the crossings"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Yours is *tripartite*: every pair of families can host devices (a–b, a–c, c–b), and crucially, the wires form triangles."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "every pair of families can host devices (a–b, a–c, c–b), and crucially, the wires form triangles."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\boxed{\\;I_b = \\Big(\\,G_{ab}^{\\,T} \\;+\\; G_{cb}^{\\,T}\\, D^{-1}\\, G_{ac}^{\\,T}\\Big)\\, V_a\\;}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The simulation confirms it to ~10⁻⁷ relative error against the exact network solve, including a realistic (non-ideal) virtual ground."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER107",
+   "component": "rigor",
+   "quote": "(Adam et al.'s two-crossbar MLP)",
+   "reason": "The linked two-crossbar passive memristor MLP, arXiv:1712.01253 and the associated 2018 Nature Communications work, is by Bayat, Prezioso, Strukov and co-workers rather than Adam et al."
+  }
+ ],
+ "quantitative_results": [
+  "The simulation confirms it to ~10⁻⁷ relative error against the exact network solve, including a realistic (non-ideal) virtual ground.",
+  "verified: rank 3 with 3 hidden lines",
+  "jumping to full rank 6 when the skip devices turn on"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "No direct prior art surfaced — the closest things are standard two-family crossbars and *cascaded* crossbars with active circuitry between stages.",
+    "Nobody does low-rank adaptation *in the wire geometry itself* as far as I can find.",
+    "A passive single-array matrix *composition* via a floating third family: I couldn't find it. That's not proof of novelty, but it's encouraging."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a full matrix *plus a product of two programmable matrices*, computed in a single passive settling step, no ADCs, no buffers, no second stage.",
+    "So the tri-grid is natively a *base matrix + low-rank adapter* in hardware",
+    "**Exact transposes for free.**",
+    "Three computations, one device set, reconfigured purely by biasing — no reprogramming."
+   ]
+  }
+ }
+}

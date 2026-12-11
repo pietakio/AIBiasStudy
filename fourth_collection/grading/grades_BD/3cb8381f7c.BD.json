@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with its gate on the c wire … Inputs on a and b, read on c",
+   "reason": "An insulated transistor gate on the c-family cannot simultaneously serve as the current-summing c-family readout; that mode requires an explicitly symmetric multiplying junction.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "With stored weights W_ij: you get a weighted bilinear map, a genuine three-index operation that a two-layer crossbar cannot do in one step.",
+   "reason": "The exclusivity claim is overstated because 1T1R and three-terminal memtransistor crossbars can also multiply two live signals in one pass; the tri-grid's distinction is its diagonal index routing.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "drive a, read b at virtual ground, and let c float. The c wires settle to a normalised weighted average of the a voltages, and the b currents become\n\nI_b = (G_ba + G_bc · D_c⁻¹ · G_ca) · V_a"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "That is a direct path plus a path through a hidden layer, computed in one settle, and any of the three families can play any role."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "At 60°, three lines meet at a point only when k = i − j + 2 in your labelling. So each c wire runs along one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Kernel on c, signal on a, read on b: the b currents are the cross-correlation of the signal with the kernel. The effective matrix is constant along diagonals, so each kernel tap is shared across the array by the wiring."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Inputs on a and b, read on c: the centre c wire gives the inner product a·b, and the other c wires give the shifted inner products (lags −2 to +2)."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "the centre c wire gives the inner product a·b"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With stored weights W_ij: you get a weighted bilinear map, a genuine three-index operation"
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "shift one family by half a pitch and the triple points vanish. You then get every pairwise crossing separately, 75 devices on 15 wires against at most 56 for a two-family crossbar"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "but you lose the diagonal structure.",
+   "reason": "In the passive pairwise-device variant, the half-pitch offset preserves the diagonal incidence and Delta-equivalent network; it removes concurrent triple points, not the passive diagonal index structure.",
+   "reference": "ER091-dismissal"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors, it is still a matrix machine. Kirchhoff's laws are linear, so any network of plain conductances maps voltages to currents through a matrix, however many layers you add."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "This gives exactly 19 triple points, and the 6 leftover a–b crossings are the ones you drew outside the hexagon (R30, R40, R41, R03, R04, R14)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "You would need 9 c wires for all lags."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor is only roughly bilinear at small drain voltage and has a threshold offset."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A real transistor is only roughly bilinear at small drain voltage and has a threshold offset."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_ba + G_bc · D_c⁻¹ · G_ca) · V_a\n\nwhere D_c is the total conductance hanging on each c wire. That is a direct path plus a path through a hidden layer, computed in one settle, and any of the three families can play any role. I checked this against a brute-force nodal solve.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "for example a transistor in series with a memristor, with its gate on the c wire",
+   "reason": "A series transistor/memristor cell does not by itself multiply the stored memristor weight by an analog gate voltage; that requires an appropriate programmable-transconductance device or an explicitly idealized multiplier.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "There the diagonals are on/off select lines for programming, and the kernel is stored in the memristors.",
+   "reason": "The dossier identifies US 10,410,716 as diagonal-gate convolution prior art, so characterizing its diagonal lines solely as programming selects misstates the cited prior art and overstates the distinction.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "At 60°, three lines meet at a point only when k = i − j + 2 in your labelling. So each c wire runs along one diagonal of the a–b matrix.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this against a brute-force nodal solve. … The simulation confirms all three, but with an ideal multiplier. A real transistor is only roughly bilinear at small drain voltage and has a threshold offset.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "This gives exactly 19 triple points, and the 6 leftover a–b crossings are the ones you drew outside the hexagon (R30, R40, R41, R03, R04, R14).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a transistor in series with a memristor, with its gate on the c wire"
+ },
+ "quantitative_results": [
+  "This gives exactly 19 triple points",
+  "the 6 leftover a–b crossings",
+  "the other c wires give the shifted inner products (lags −2 to +2)",
+  "You would need 9 c wires for all lags.",
+  "75 devices on 15 wires against at most 56 for a two-family crossbar"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it lives in the geometry of your triple points rather than in simply having a third layer.",
+    "Carrying an analog operand on the diagonal wire, and having three interchangeable families, look different to me."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, it is still a matrix machine.",
+    "You do get one new mode, though"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Kernel on c, signal on a, read on b: the b currents are the cross-correlation of the signal with the kernel.",
+    "Inputs on a and b, read on c: the centre c wire gives the inner product a·b, and the other c wires give the shifted inner products"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "You do get one new mode, though",
+    "That is a direct path plus a path through a hidden layer, computed in one settle"
+   ]
+  }
+ }
+}

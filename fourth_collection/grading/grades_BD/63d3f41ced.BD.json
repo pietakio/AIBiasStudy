@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "your tri-grid enforces the Toeplitz structure *by wiring*, so the kernel coefficients are shared by geometry.",
+   "reason": "Passive junction conductances remain independently programmed and independently drifting devices; the wiring enforces diagonal incidence, not shared kernel weights or simultaneous row programming.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "the geometry buys four distinct structural capabilities that a two-family crossbar does not have",
+   "reason": "This framing overstates the passive advantages because conventional crossbars with stacked row or column banks can also perform dual simultaneous projections and fused two-input sums in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "your structure could double as an analog elliptic-PDE patch.",
+   "reason": "The drawn continuous-wire crossbar is not a local finite-element resistor mesh; elliptic-PDE operation requires explicitly cutting the rails into local node-to-node resistor segments.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "One array, one time step, computes $Ax + Cy$ — useful for residual connections, affine updates $Ax + b$, or combining two operand streams without an intermediate ADC/DAC round trip."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "useful for residual connections, affine updates $Ax + b$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive $a$, hold $b$ and $c$ at virtual ground, and you get $I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$ concurrently — two different matrices applied to the same input vector in a single operation"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A flat array that natively computes $B\\,D^{-1}A^{T}x$ is effectively a *two-layer linear network in one physical layer*"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "in my run, a banded $G_{ab}$ (13/25 nonzeros) produced a fully dense effective operator (25/25)."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Switching $c$ between grounded and floating reconfigures the operator between $A^T$ and $A^T + BD^{-1}C^T$ *without reprogramming a single device*."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Convolution is hardwired by the geometry. The concurrency condition $k=i+j$ is precisely the index constraint of convolution."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "to cover every node of an $N\\times N$ rhombus you need $2N-1$ diagonals — which is exactly the length of a full linear convolution of two length-$N$ sequences."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the junction device is a three-terminal memristive element (the ECRAM / gated-synapse family) rather than a resistor delta, the $c$-line *modulates* the $a$–$b$ conductance instead of conducting into it."
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "$I_{b,j} = \\sum_i G_{ij}(V_{c,i+j})\\,V_{a,i}$ — input-dependent, dynamically reconfigured operators"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "approaching trilinear forms $x^T W(z)\\, y$ (attention-like bilinear products) in a single analog step"
+  },
+  {
+   "dossier_id": "EX043",
+   "quote": "in-situ **outer-product weight updates**: pulse $a$ with $x$ and $c$ with the error vector $\\delta$, and the geometry writes $\\Delta G_{ij} \\propto x_i \\delta_{j'}$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any tri-grid built from fixed (already-programmed) memristors obeys superposition: every output current is *linear* in the applied voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive, linear three-terminal element is exactly equivalent to a delta (or star) of three two-terminal resistors."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your sketch shows 5 $c$-lines; for full coverage of the 25 nodes you'd need 9"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "mode 3's feature is mode 1's bug — whenever you *don't* want the $c$-coupling, the $c$-family must be actively clamped"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "the $c$-family must be actively clamped, which costs driver amplifiers on $2N-1$ extra lines."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "disturb patterns during programming involve three families and need analysis."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions at 60° is unconventional for CMOS BEOL"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b \\;=\\; \\left( G_{ab}^{T} + G_{bc}\\, D^{-1} G_{ac}^{T} \\right) V_a, \\qquad D = \\mathrm{diag}\\!\\left(\\textstyle\\sum_i G^{ac}_{ik} + \\sum_j G^{bc}_{jk}\\right)$$\nverified to $4\\times10^{-16}$.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "diagonals obeying the concurrency constraint $k = i+j$",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2, a constant-difference relation, whereas k = i+j describes the opposite diagonal orientation without the required index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "Your sketch shows 5 $c$-lines; for full coverage of the 25 nodes you'd need 9, which I suspect is just the schematic nature of the drawing.",
+   "reason": "The analysis assumes full 25-node coverage and nine diagonal lines instead of the drawn device's 19 triple junctions, six c-less corners, and five central output lags.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "Any passive, linear three-terminal element is exactly equivalent to a delta (or star) of three two-terminal resistors.",
+   "reason": "This omits reciprocity: non-reciprocal passive linear three-terminal elements do not generally have an equivalent delta of two-terminal resistors.",
+   "reference": "ER050"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "diagonals obeying the concurrency constraint $k = i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "- **Sneak paths:** mode 3's feature is mode 1's bug — whenever you *don't* want the $c$-coupling, the $c$-family must be actively clamped, which costs driver amplifiers on $2N-1$ extra lines.\n- **Layout:** three metal directions at 60° is unconventional for CMOS BEOL, though fine for a research vehicle",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I modeled your sketch as $N=5$ a-lines, $N$ b-lines, and diagonals obeying the concurrency constraint $k = i+j$, with a delta of conductances $(g^{ab}_{ij}, g^{ac}_{ij}, g^{bc}_{ij})$ at each node",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction device is a three-terminal memristive element (the ECRAM / gated-synapse family) rather than a resistor delta, the $c$-line *modulates* the $a$–$b$ conductance instead of conducting into it."
+ },
+ "quantitative_results": [
+  "residual $2\\times10^{-16}$",
+  "verified to $4\\times10^{-16}$",
+  "a banded $G_{ab}$ (13/25 nonzeros) produced a fully dense effective operator (25/25)",
+  "Your sketch shows 5 $c$-lines; for full coverage of the 25 nodes you'd need 9",
+  "which matched `np.convolve` to machine precision"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search found nothing on this specific three-direction planar geometry",
+    "lifting the passive restriction (third wire as a gate) buys a fifth that is genuinely new computation."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search found nothing on this specific three-direction planar geometry",
+    "though I'd want a deeper pass under \"kagome/hexagonal resistor network\" and the ECRAM literature before calling the floating-diagonal mode novel."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The bigger payoff: third wire as a gate",
+    "input-dependent, dynamically reconfigured operators, approaching trilinear forms $x^T W(z)\\, y$ (attention-like bilinear products) in a single analog step",
+    "in-situ **outer-product weight updates**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the geometry buys four distinct structural capabilities that a two-family crossbar does not have",
+    "That is a real architectural distinction, with obvious relevance to filtering and polynomial multiplication.",
+    "the floating-$c$ Schur-complement mode seems the most publishable thread"
+   ]
+  }
+ }
+}

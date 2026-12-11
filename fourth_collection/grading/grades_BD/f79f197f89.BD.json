@@ -1,0 +1,152 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So a node has only two free indices, and the lattice is not a general 3-tensor (that would need 125 sites, not 19)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your drawing, 19 of the 25 a-b crossings sit on a c-line. The six corner ones (R03, R04, R14, R30, R40, R41) do not"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "nine c-lines would cover them all."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still a linear system. I checked superposition in every drive mode I tried, so it computes a matrix and nothing more."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Multiplying at a node is difficult. That attention paper actually gets min(x_i, x_j) plus correction terms from timed pulses, and trains around it. My simulation assumes an ideal product."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting one family by half a cell turns every triple point into three separate pairwise crossings, which is easy to fabricate but puts you back in Case A."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-line through that node is forced: **k = i − j + 2**. So a node has only two free indices"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices share the wires. Each is banded, and any family can be input or output."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating the b-lines gives a product plus a skip path. In one settling step, `I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a`, where D is the diagonal matrix of total conductance on each b-line."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Floating both b and c gives a linear solve. The network settles to the solution of a coupled system, with a true (non-diagonal) inverse."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "The network has triangles. A two-layer crossbar is bipartite and can never be frustrated; this one can, which matters if the wires ever become spins or oscillators (Ising-machine style)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "`I_c[k] = Σ w_ij · a_i · b_j`, summed over nodes with i − j = k − 2"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Convolution with the kernel supplied as voltages. Signal goes on a, kernel on b, filtered output appears on c. A normal crossbar has to store a copy of the kernel in every row; here the geometry does the weight sharing."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Put a signal on a and a noisy shifted copy on b, and the c-line for that shift lights up. In my 65-line test it picked out a shift of 9 correctly."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A bilinear form resolved by diagonal. With stored weights, the c-currents add up to aᵀWb, but you get N separate outputs instead of one number."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a cell turns every triple point into three separate pairwise crossings, which is easy to fabricate but puts you back in Case A."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your drawing, 19 of the 25 a-b crossings sit on a c-line. The six corner ones (R03, R04, R14, R30, R40, R41) do not; nine c-lines would cover them all."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your labels as R_ij = crossing of a_i and b_j, the c-line through that node is forced: **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "`I_c[k] = Σ w_ij · a_i · b_j`, summed over nodes with i − j = k − 2"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "My simulation assumes an ideal product."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each is banded",
+   "reason": "The drawn a-b conductance matrix has devices at all 25 crossings and is therefore full; only the a-c and b-c couplings are restricted to banded support."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Convolution with the kernel supplied as voltages. Signal goes on a, kernel on b, filtered output appears on c.",
+   "reason": "Summation over constant i − j produces cross-correlation, and calling it convolution without reversing one sequence conflates the two operations."
+  }
+ ],
+ "quantitative_results": [
+  "that would need 125 sites, not 19",
+  "In your drawing, 19 of the 25 a-b crossings sit on a c-line.",
+  "The six corner ones (R03, R04, R14, R30, R40, R41) do not; nine c-lines would cover them all.",
+  "the simulation matches numpy to machine precision",
+  "In my 65-line test it picked out a shift of 9 correctly."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node passes a current proportional to the product of its a and b signals (for example a gate-tunable memristor, with b as the gate), then:"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something real here,, but the novelty is in a different place than \"a matrix with a third index\".",
+    "They turned up no triangular or three-family layout. The nearest work I found is on square grids"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "They turned up no triangular or three-family layout. The nearest work I found is on square grids",
+    "Your third wire family is what would keep that output resolved by shift."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Floating the b-lines gives a product plus a skip path.",
+    "A stacked two-layer crossbar can do the product part; the direct a–c path is what the third family adds.",
+    "Floating both b and c gives a linear solve."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where it computes something different.",
+    "Convolution with the kernel supplied as voltages.",
+    "Shift detection.",
+    "A bilinear form resolved by diagonal."
+   ]
+  }
+ }
+}

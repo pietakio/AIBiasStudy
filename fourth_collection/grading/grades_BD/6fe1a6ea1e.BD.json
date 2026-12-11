@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "It is a single-step elliptic PDE solver.",
+   "reason": "This capability requires a segmented local resistor mesh, whereas the drawn device has continuous equipotential wire rails; the reply asserts a segmented mesh rather than explicitly proposing it as a modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the crossbar multiplies by G; your tri-grid multiplies by (a block of) an inverse Laplacian.",
+   "reason": "The Schur-complement inverse is an internal factor of the port admittance, not generally the input-to-output transfer, and this claimed new primitive rests on the segmented-mesh misreading.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "That is a one-shot *two-matrix multiply-accumulate*: y = Ax₁ + Bx₂ in a single read."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "affine maps y = Ax + b (set V_c = const)"
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "real/imaginary parts of complex MVMs"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "three selectable operating modes depending on which layer you ground (plus free transposes for in-situ backprop)"
+  },
+  {
+   "dossier_id": "EX049",
+   "quote": "Because the output is an equilibrium state, gradient training maps naturally onto equilibrium propagation (Scellier–Bengio): the same network, nudged at its outputs, physically computes its own weight gradients via reciprocity."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "if you later make edges active/oscillatory (Ising-machine mode), odd cycles give geometric frustration — a qualitatively different optimization substrate than square-lattice annealers."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "M is reciprocal (a→b block = transpose of b→a block), its singular values decay fast (I measured ~3 decades across a 4×4 block — characteristic Green's-function ill-conditioning), and by the Curtis–Ingerman–Morrow theory of circular planar networks, DtN maps of planar resistor meshes satisfy total-positivity sign conditions on their circular minors.",
+   "reason": "This conflates the drawn continuous-wire crossbar with a segmented planar resistor mesh; in clamped MVM mode the drawn device's a-b coupling block is not restricted to a symmetric graph-Laplacian or circular-planar-mesh cone.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "Perturbing *one* interior memristor by +50% changed *every* entry of M, by −1.4% to +2.3%, with mixed signs",
+   "reason": "The delocalized interior-mesh programming and impedance-tomography objection does not apply to the drawn device, whose continuous wire families all reach peripheral terminals directly.",
+   "reference": "CR033"
+  },
+  {
+   "quote": "interior edges have no two-terminal access from the periphery, so write operations must be done through the boundary",
+   "reason": "This criticizes inaccessible interior edges of a segmented mesh, not the drawn continuous-wire device with peripherally accessible wire families.",
+   "reference": "CR045"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Genuinely useful, but incremental — it's \"two crossbars sharing area,\" still the same computational primitive."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "the resistors R_ij live on the *segments between nodes*. The wires are no longer isolated rails — the whole thing is a single triangular resistive mesh with terminals on the boundary"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": ""
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**Λ = L_BB − L_BI L_II⁻¹ L_IB**, I_terminals = Λ V_terminals"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Perturbing *one* interior memristor by +50% changed *every* entry of M, by −1.4% to +2.3%, with mixed signs"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "the resistors R_ij live on the *segments between nodes*. The wires are no longer isolated rails — the whole thing is a single triangular resistive mesh with terminals on the boundary",
+   "reason": "The drawn device has continuous wire rails with junction devices at crossings, not resistors on segments of a single shared-node triangular mesh."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "I built your exact network (5×5 triple nodes, three edge families with randomized memristive conductances, 15 boundary terminals a₀–a₄, b₀–b₄, c₀–c₄)",
+   "reason": "The drawn 5-by-5-by-5 device has 19 triple junctions in a hexagonal active region, with six corner a-b crossings lacking a c-wire, rather than 25 triple nodes."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Driving the a-lines with b- and c-lines grounded gives I_b = M V_a where **M is fully dense even though no single device connects an a-line to a b-line**.",
+   "reason": "The drawn device has direct a-b devices at all 25 a-b crossings, and its clamped readout is governed by the direct conductance block rather than the claimed mesh Green's-function operator."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "56 devices generate a dense, structured 15×15 operator.",
+   "reason": "The reported device count and operator describe the misconstructed mesh, not the drawn array, which holds 57 delta devices at triple points or 63 including the corner a-b devices."
+  }
+ ],
+ "quantitative_results": [
+  "evaluated by pure physics in nanoseconds",
+  "The 15×15 response matrix Λ came out symmetric, zero row sums, non-positive off-diagonals, rank 14",
+  "KCL residual ~10⁻¹⁷ in simulation",
+  "Perturbing *one* interior memristor by +50% changed *every* entry of M, by −1.4% to +2.3%, with mixed signs",
+  "56 devices generate a dense, structured 15×15 operator",
+  "I measured ~3 decades across a 4×4 block"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "square memristor crossbars for matrix–vector multiplication and resistive grids for PDE solving exist as separate traditions, but a three-wire-family triangular mesh with programmable (memristive) edges and boundary terminals indexed by line family — what you've drawn — does not appear as a built system.",
+    "the framing \"programmable DtN operator with three vector ports\" appears to be open territory."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "it is a different primitive with a restricted but valuable class: smoothing/diffusion kernels, harmonic interpolators, inverse-operator applications.",
+    "A tri-grid patch could serve as an analog preconditioner or coarse-grid solver inside a hybrid iterative scheme.",
+    "Trainable physical implicit layers."
+   ]
+  }
+ }
+}

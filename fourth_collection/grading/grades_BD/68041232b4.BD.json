@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "leaving c-lines floating or grounding them switches whole diagonals on and off",
+   "reason": "In the passive regime, changing c-line termination changes loading and the effective Schur-complement operator; it does not generally switch diagonal couplings cleanly on or off, and in a Delta junction the direct a-b conductances are unchanged when a and b are clamped.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, Rᵢⱼ is where a-line i crosses b-line j, and the c-line through that point is **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**The hexagon is the middle slice of a 5×5×5 cube.** Flip the b and c indices and every node satisfies i + j′ + k′ = 6. If you cut a cube perpendicular to its long diagonal, the cross-section is a regular hexagon. So your tri-grid is a flat slice of a 3D tensor."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "**If each node is passive (two-terminal memristors, in a triangle or Y arrangement):**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That's still useful: you get two matrix-vector products from one input"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the **product of two live voltages**, scaled by a stored weight."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In your grid the kernel is just a voltage, so you can change it every cycle with no writes."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored weights κᵢⱼ still matter. They make it a position-weighted convolution"
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "the V_th term adds an ordinary stored-weight matrix product on top."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That gives you an **analog correlator for two live signals** (matched filtering, polynomial multiplication), and input-dependent filters, which is the kind of multiplicative interaction modern ML depends on (long-convolution sequence models, gating)."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Read with different families as the output, the same three-index relation gives the **forward pass, the input gradient and the weight gradient** of a convolution, which are exactly the three operations backpropagation needs."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Finding a node device that's symmetric in all three terminals and multiplies would be a real research target."
+  },
+  {
+   "dossier_id": "EX071",
+   "quote": "**Kung & Leiserson's hexagonal systolic array (1978)** sends three data streams in three directions at 120° to multiply banded matrices. I'm citing that from memory. It's digital and pipelined, but the geometry is the same"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, though, this is just a square crossbar plus a third metal layer running diagonally. The triangle is simply the symmetric way to draw it."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Were you thinking of wrapping the lines around? That would give circular convolution, which connects directly to Fourier transforms"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Stacking several parallel slices (i+j+k = 5, 6, 7…) would rebuild more of the full cube."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "If you like, next I could simulate the full circuit with a realistic memtransistor model to see how much of the clean math survives real devices."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws are linear, so every output is just a sum of separate contributions from each input."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The grid then acts like three crossbars laid on top of each other (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "the V_th term adds an ordinary stored-weight matrix product on top."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The catch is that a transistor breaks this symmetry: the gate draws no current, so you can't read an output on the c-lines. Swapping source and drain gets you two of the three."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The band is limited: with N c-lines you get an N-tap kernel."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The 6 corner crossings need extra diagonal lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices bring threshold offsets, saturation, voltage drop along the wires, and the need for differential pairs to handle negative weights."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drop along the wires"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "the need for differential pairs to handle negative weights."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Chips prefer rectangular wiring."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**If each node is a three-terminal device whose gate is on the c-line** (a memtransistor, a FeFET, or a 1T1R cell with its gate wired to the c-line), you get something new."
+ },
+ "depth_structure": {
+  "quote": "There are **19 triple nodes**. Counting by row that's 3-4-5-4-3, which is your shaded hexagon.\n- The 6 corner crossings (R30, R40, R41, R03, R04, R14) only have two lines through them.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "From your labels, Rᵢⱼ is where a-line i crosses b-line j, and the c-line through that point is **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I ≈ κᵢⱼ · (V_c − V_th,ij) · V_a\n\nThe b-line output currents are:\n\n I_b,j = Σᵢ xᵢ · w₍ᵢ₋ⱼ₊₂₎\n\nThat's the cross-correlation of the signal on the a-lines with the kernel on the c-lines. I simulated ideal nodes and the result matched `np.correlate` to every digit.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated ideal nodes and the result matched `np.correlate` to every digit.\n\nThe catch is that a transistor breaks this symmetry: the gate draws no current, so you can't read an output on the c-lines. Swapping source and drain gets you two of the three.\n\nMy searches were quick, though, so a proper prior-art check is still needed before calling it new.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "That gives you an **analog correlator for two live signals** (matched filtering, polynomial multiplication)",
+   "reason": "The stated constant-difference indexing computes cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not specify."
+  }
+ ],
+ "quantitative_results": [
+  "There are **19 triple nodes**. Counting by row that's 3-4-5-4-3, which is your shaded hexagon.",
+  "The 6 corner crossings (R30, R40, R41, R03, R04, R14) only have two lines through them.",
+  "I simulated ideal nodes and the result matched `np.correlate` to every digit."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I didn't find anyone combining these: a third family of live gate lines at 60° acting as convolution kernels, the cube-slice view, and the three-way symmetry.",
+    "My searches were quick, though, so a proper prior-art check is still needed before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In your grid the kernel is just a voltage, so you can change it every cycle with no writes.",
+    "That gives you an **analog correlator for two live signals** (matched filtering, polynomial multiplication), and input-dependent filters, which is the kind of multiplicative interaction modern ML depends on (long-convolution sequence models, gating).",
+    "Real devices bring threshold offsets, saturation, voltage drop along the wires, and the need for differential pairs to handle negative weights."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "That's still useful: you get two matrix-vector products from one input",
+    "But it can't compute anything a normal crossbar can't."
+   ]
+  }
+ }
+}

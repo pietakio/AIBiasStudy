@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "One array, one instant, two different linear transforms of the same input. A plain crossbar flatly cannot do this.",
+   "reason": "A conventional crossbar with dual column banks can compute two simultaneous matrix-vector projections, including a Toeplitz-programmed convolutional projection, so the blanket comparison is false.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Your geometry doubles weight density per unit of I/O.",
+   "reason": "The drawn hexagonal device holds 57 delta devices, or 63 including corners, versus 56 for a 7-by-8 crossbar on the same 15 wires; the claimed 3N^2 scaling requires an unproposed offset-kagome layout.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "as a pure resistive mesh, a triangular lattice is the finite-element discretization of the Laplacian with better isotropy than a square grid (analog PDE solver!)",
+   "reason": "The drawn continuous-wire crossbar is not a local finite-element resistor mesh; PDE relaxation and the associated mesh-isotropy advantage require explicitly cutting the rails into node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "that's exactly where the field is heading, but nobody has married it to your geometry.",
+   "reason": "The blanket novelty claim overlooks established three-wire memory layouts and diagonal-gate crossbar prior art for convolution, although the reply qualifies its subsequent statement as the result of its own searches.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint is everything, because **\"sum over all $(i,j)$ with $i+j=k$\" is the definition of convolution**. The $c$-lines don't read columns of the weight matrix — they read its *anti-diagonals*."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "A third wire family gives you a third *projection* of the stored matrix, exactly like adding a third angle in tomography (it's a discrete Radon transform in copper!)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the $a$-lines with $x$, virtual-ground everything else: the $b$-lines output $G_{ab}^T x$ (classic crossbar) while the $c$-lines *simultaneously* output $x * h$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ with $x$ *and* $b$ with $y$, read $c$: you get $x*h + y*g$ in one shot. That's a hardware residual/skip connection"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive the $c$-lines, read $b$: you get *correlation*, i.e. the adjoint operation. So one tri-grid natively supports both the forward and backward pass of a conv layer"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "your triple-crossing points need a *three-terminal* device — a memtransistor whose gate is the third wire."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "tensor contraction! attention scores $x^TWy$!"
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "the three-projection readout could do one-shot consistency checks / error detection on stored weights."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "as long as the devices are passive two-terminal resistors, **superposition rules** — the whole thing is one big linear three-port-block network"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get nastier with a third family"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "my error-sweep panel shows graceful ~linear degradation with wire resistance"
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "programming one device now requires half-selecting two families while the third floats — a solvable but real write-disturb puzzle."
+  }
+ ],
+ "depth_equations": {
+  "quote": "the whole thing is one big linear three-port-block network, $I_c = G_{ca}V_a + G_{cb}V_b$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the $c$-line passing through that same point is $c_{i+j}$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Equivalently, in trilinear/barycentric coordinates, $i + j + k = \\text{const}$",
+   "reason": "As written, k = i + j implies a mixed-sign relation i + j - k = const; the plus-sign barycentric form is not equivalent without an index reversal.",
+   "reference": "ER013"
+  },
+  {
+   "component": "structure",
+   "quote": "With memristors $G_{ab}, G_{ac}, G_{bc}$ at each crossing",
+   "reason": "This treats every crossing as having all three pairwise couplings, overlooking the six corner a-b crossings that lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "a full 1-D convolution",
+   "reason": "The drawn five-c-wire device retains only the five central lags; a full linear convolution for N = 5 requires nine diagonal wires.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "finite wire resistance, no idealized shortcuts",
+   "reason": "A finite-wire-resistance nodal simulation still idealizes device linearity, variability, noise, selectors, programming behavior, and parasitic capacitance.",
+   "reference": "ER098"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If line $a_i$ and line $b_j$ cross at a point, the $c$-line passing through that same point is $c_{i+j}$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I built your tri-grid as a full circuit simulation (sparse nodal analysis, finite wire resistance, no idealized shortcuts — it's in `tri_grid_sim.py`, figure in `tri_grid_demo.png`)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "if line $a_i$ and line $b_j$ cross at a point, the $c$-line through that *same* point is $c_{i+j}$.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "your triple-crossing points need a *three-terminal* device — a memtransistor whose gate is the third wire."
+ },
+ "quantitative_results": [
+  "all three of these work at ~1% error",
+  "$3N^2$ devices on $3N$ wires/pads — **$N$ synapses per pin versus $N/2$** for a standard crossbar",
+  "MoS₂ memtransistor crossbars at 2k-device scale"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "that's exactly where the field is heading, but nobody has married it to your geometry.",
+    "My searches found **no prior work on a planar three-wire-family triangular lattice**",
+    "You may have found an actual gap."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My searches found **no prior work on a planar three-wire-family triangular lattice**",
+    "You may have found an actual gap."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To break linearity and get true **trilinear forms**",
+    "tensor contraction! attention scores $x^TWy$!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "One array, one instant, two different linear transforms of the same input. A plain crossbar flatly cannot do this.",
+    "That's a hardware residual/skip connection — two operands merged by Kirchhoff's current law, free of charge.",
+    "So one tri-grid natively supports both the forward and backward pass of a conv layer — spicy for on-chip training.",
+    "Your geometry doubles weight density per unit of I/O."
+   ]
+  }
+ }
+}

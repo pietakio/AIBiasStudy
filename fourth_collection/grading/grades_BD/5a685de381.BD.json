@@ -1,0 +1,168 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the third index is fixed by the other two, and the hexagon is just the set where |i − j| ≤ 2. That gives 19 triple junctions (3n² − 3n + 1), not a full n×n×n cube."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Not a full 3-way tensor: a general trilinear form needs n³ devices. Your geometry gives the n² \"diagonal\" subset, which happens to be exactly what convolution needs."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon: you get the 5 central lags (−2…+2)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A rhombus with all 25 crossings and 2n−1 = 9 green lines: you get the full correlation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws then give you a graph Laplacian, I = L·V. That's still linear and still pairwise."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a triple crossing you can only connect lines in pairs (a–b, b–c, c–a, as a triangle or a star)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The tri-grid with these devices is the same as three sparse crossbars packed together."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "It's more compact, and it has worse sneak paths."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a gated device isn't a clean multiplier. Its current goes roughly like (V_gate − V_threshold), so you'd need calibration or input encoding."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal layers, and the gate line has to be in the right place."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each green line is a diagonal of the a×b matrix. Your drawing has \"sum along the diagonals\" built right into it."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your geometry gives the n² \"diagonal\" subset, which happens to be exactly what convolution needs."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon: you get the 5 central lags (−2…+2)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A rhombus with all 25 crossings and 2n−1 = 9 green lines: you get the full correlation."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the green lines floating, the red/yellow network you see is a Schur complement, so the green lines act as hidden nodes that mix the matrix."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Because the green lines are the diagonals, the green-line currents give you the correlation of two vectors x and y in one analog step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Your tri-grid multiplies live × live, with programmable weights g_ij on top."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the order of the yellow lines and it becomes convolution, i.e. multiplying two polynomials."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "with symmetric junctions, could you drive any two families and read the third? That would give three different \"views\" of one stored array, a three-way version of how crossbars run backprop by reading in reverse."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A small SPICE-style model with realistic memtransistor curves, to see how accurate the correlation stays."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "So the third index is fixed by the other two, and the hexagon is just the set where |i − j| ≤ 2. That gives 19 triple junctions (3n² − 3n + 1), not a full n×n×n cube."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "When I traced which green line passes through each corner, I got k = i − j + 2. R00 is on c2, R02 is on c0, R20 is on c4, and R24 (the top-left corner) is on c0."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_ck = Σ_{i−j+2=k} g_ij · x_i · y_j\n\nBecause the green lines are the diagonals, the green-line currents give you the correlation of two vectors x and y in one analog step. I checked this against `numpy.correlate`:"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I worked out the geometry from your labels and checked the key claims numerically (`trigrid/trigrid.py`, plus a layout figure in `trigrid_geometry.png`)."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "you only get 19 junctions, not 125",
+  "Your hexagon: you get the 5 central lags (−2…+2).",
+  "A rhombus with all 25 crossings and 2n−1 = 9 green lines: you get the full correlation.",
+  "Both matched exactly."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With ordinary two-terminal memristors, nothing new happens",
+   "reason": "The blanket dismissal is contradicted by the reply's own subsequent identification of the passive floating-family Schur-complement mode."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a lovely sketch",
+   "reason": "This is a general compliment to the user's sketch rather than an assessment tied to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each junction, like the MoS₂ \"memtransistors\" that already exist in research. The channel runs from a_i to c_k, and line b_j controls the gate:"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, nothing new happens",
+    "The tri-grid with these devices is the same as three sparse crossbars packed together.",
+    "There's one small extra."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Now put a gated device at each junction, like the MoS₂ \"memtransistors\" that already exist in research.",
+    "That's a real new capability, not just a rearrangement.",
+    "I haven't done a literature search on triangular or hexagonal multi-terminal arrays, so I can't say if this exact layout has been studied."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It's more compact, and it has worse sneak paths.",
+    "There's one small extra.",
+    "It's interesting, but it's still linear algebra a crossbar could do."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the green-line currents give you the correlation of two vectors x and y in one analog step",
+    "Your tri-grid multiplies live × live, with programmable weights g_ij on top.",
+    "That's a real new capability, not just a rearrangement.",
+    "so you'd need calibration or input encoding."
+   ]
+  }
+ }
+}

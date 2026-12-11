@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Three-terminal multiplying elements: the array computes weighted cross-correlations (or convolutions) of two input vectors, which a two-family crossbar cannot do.",
+   "reason": "The blanket comparison is false: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along a diagonal of the a–b matrix: c2 passes through R00…R44, c0 through R02, R13, R24, and c4 through R20, R31, R42."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "These are two simultaneous matrix-vector products of one input, equivalent to an N × 2N crossbar."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The a→c map becomes G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ, a Schur complement. This is a direct path plus a normalised two-layer path"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "it fills all 25 entries although each block has only 19."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Nonlinear devices with a floating family: this is where a real hidden layer would appear."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Uniform weights: the c-lines read the cross-correlation of the two input vectors at lags −2…+2"
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "c2 reads the inner product a·b."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Setting a = b gives quadratic forms and autocorrelation."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel can be applied as voltages on one family instead of being stored as conductances, so it is reconfigurable at signal speed."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array is therefore not a general rank-3 tensor T_ijk with N³ entries. It is a tensor supported on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "For N = 5 there are 25 a–b crossings but only 19 triple points, which is the shaded hexagon (3, 4, 5, 4, 3 per c-line)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all N² crossings needs 2N − 1 c-lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear two-terminal memristors: the array is still a linear network"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "These are two simultaneous matrix-vector products of one input, equivalent to an N × 2N crossbar. The b–c devices see zero bias and do nothing."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a vertical a/b/c stack gives a–b and b–c devices naturally, but a–c is blocked by the middle electrode."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "real gate-tunable devices multiply only approximately. Threshold offsets add a linear term"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed inputs need differential encoding."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "each node closes an a–b–c triangle, so any undriven family introduces two-device sneak paths, shorter than the three-device paths of a passive crossbar."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The a→c map becomes G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ, a Schur complement. ... I_c,k = Σ_{i−j = k−2} w_ij · V_a,i · V_b,j ... The script `~/trigrid_check.py` confirms the node count, the Laplacian structure, the floating-family formula, and the correlation and convolution identities against NumPy.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Each block G_ab, G_bc, G_ac has 19 entries and is banded with bandwidth 2.",
+   "reason": "G_ab has devices at all 25 a–b crossings, including the six c-less corners; only the two c-involving blocks have 19 entries, so this statement omits the corner a–b devices.",
+   "reference": "ER027"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "With your labelling (R_ij at the crossing of a_i and b_j), the c-line through R_ij is fixed: k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I reasoned this through but did not simulate it. ... It uses ideal wires and ideal multipliers. ... That is a shallow search, not evidence of novelty.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "For N = 5 there are 25 a–b crossings but only 19 triple points, which is the shaded hexagon (3, 4, 5, 4, 3 per c-line). ... R30, R40, R41, R03, R04 and R14 are a–b crossings with no c-line.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node passes a current into c proportional to w_ij · V_a,i · V_b,j, as in a gate-tunable memristor or a triode-region transistor."
+ },
+ "quantitative_results": [
+  "For N = 5 there are 25 a–b crossings but only 19 triple points, which is the shaded hexagon (3, 4, 5, 4, 3 per c-line).",
+  "Each block G_ab, G_bc, G_ac has 19 entries and is banded with bandwidth 2.",
+  "it fills all 25 entries although each block has only 19.",
+  "the c-lines read the cross-correlation of the two input vectors at lags −2…+2",
+  "any undriven family introduces two-device sneak paths, shorter than the three-device paths of a passive crossbar.",
+  "a V/2 half-select scheme should still isolate one pairwise device, with all unselected lines at V/2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a V/2 half-select scheme should still isolate one pairwise device, with all unselected lines at V/2.",
+   "reason": "This correctly observes that pairwise two-terminal devices can retain conventional V/2 half-select addressing, a specific write-addressing point not listed as a Section 3 or Section 5 benefit."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "That is a shallow search, not evidence of novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is the established stacked-crossbar topology, and it does not need the 60° geometry."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the array computes weighted cross-correlations (or convolutions) of two input vectors",
+    "the kernel can be applied as voltages on one family instead of being stored as conductances, so it is reconfigurable at signal speed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with all three wire families driven it is equivalent to a block-partitioned ordinary crossbar.",
+    "This is a direct path plus a normalised two-layer path, and it fills all 25 entries although each block has only 19."
+   ]
+  }
+ }
+}

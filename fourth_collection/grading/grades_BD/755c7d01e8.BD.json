@@ -1,0 +1,163 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's a **bilinear operation — a true tensor contraction — which no 2-layer crossbar can do in one shot.**",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "A 2-layer crossbar needs two arrays plus a digital adder for this.",
+   "reason": "A conventional crossbar with stacked row banks sharing output columns can compute a fused two-input current sum in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "If you instead solder all three wires at each node*, you get a triangular resistive mesh — the classic analog PDE solver",
+   "reason": "The drawn continuous-wire array does not become a local PDE solver merely by soldering crossings; that operation shorts rails together unless the wires are explicitly cut into local node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the triangular lattice gives a more isotropic discrete Laplacian than a square grid",
+   "reason": "The claimed triangular-mesh Laplacian requires a segmented local resistor mesh, not the drawn continuous equipotential wire families or the proposed soldering alone.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "three lines are only concurrent at a point when their indices satisfy a linear relation"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your tri-grid is naturally a **2D slice of a 3D tensor**: each node carries indices (i, j) with the third index *determined*"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two matrix-vector products summed *in one physical step, in one array*."
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "A passive resistor network just composed two layers of a linear map in a single settling transient"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "a *programmable multiplicative convolution* of two live input vectors"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention scores (Q·K products!) computed in the analog domain"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you can use the third as a select line — the half-select disturb problem that plagues 2-layer crossbars gets meaningfully better"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You can't have every (i, j, k) triple meet — that would need N³ meeting points, and a plane only gives you N²."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you draw it with ruler-straight lines, a 5×5 patch needs 9 green lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "as long as the devices are two-terminal resistors, superposition holds — the whole thing is still one big linear map"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The full Kirchhoff solve matched this formula to 5×10⁻¹⁷.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "each node carries indices (i, j) with the third index *determined*, e.g. k = i + j",
+   "reason": "The sketch's labelled relation is c = a − b + 2, whereas k = i + j without the required offset or index reversal describes a different incidence pattern.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "a 5×5 patch needs 9 green lines — your 5-green-line version is a \"routed\" variant",
+   "reason": "The drawn five-c-line device is a 19-triple-junction hexagon with six c-less a–b corners, not a routed variant of the fully covered 25-crossing layout.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "stress-test Mode 2 with realistic wire resistance and device noise to see if the matrix product survives contact with messy physics",
+   "reason": "The passive analysis reports ideal-machine-precision results while leaving read sneak paths and interconnect series resistance outside the tested model.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "three lines are only concurrent at a point when their indices satisfy a linear relation**, like i + j + k = const",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I built your tri-grid in Python, solved the full Kirchhoff equations",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your tri-grid is naturally a **2D slice of a 3D tensor**: each node carries indices (i, j) with the third index *determined*, e.g. k = i + j",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each node** (memtransistor / gated memristor — these exist in the lab), with the green line *gating* the pink→yellow conductance."
+ },
+ "quantitative_results": [
+  "a 5×5 patch needs 9 green lines",
+  "Verified to machine precision (error ~2×10⁻¹⁶).",
+  "The full Kirchhoff solve matched this formula to 5×10⁻¹⁷.",
+  "every column summing to exactly 1.0000000000",
+  "~6× density gain"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Drive a-lines with *currents* instead, and the a→c transfer matrix came out with all entries ≥ 0 and **every column summing to exactly 1.0000000000**.",
+   "reason": "For the stated current-driven, floating-b, grounded-c network, conservation and passivity do give a nonnegative column-stochastic current-transfer matrix; this is distinct from the dossier's absorbing voltage-mode Markov-step item BE028."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "nothing on a planar triangular tri-grid with the three-line concurrency constraint used computationally",
+    "The floating-line matrix product and the k = j−i convolution routing in particular feel like fresh territory."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "nothing on a planar triangular tri-grid with the three-line concurrency constraint used computationally",
+    "The floating-line matrix product and the k = j−i convolution routing in particular feel like fresh territory."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a **bilinear operation — a true tensor contraction",
+    "a *programmable multiplicative convolution* of two live input vectors. Polynomial multiplication. Correlation of two signals. Attention scores (Q·K products!)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two matrix-vector products summed *in one physical step, in one array*.",
+    "A passive resistor network just composed two layers of a linear map in a single settling transient",
+    "the tri-grid natively implements column-stochastic maps — Markov chains, diffusion steps, PageRank-style propagation"
+   ]
+  }
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A rectangular two-family crossbar has no third index and can't produce this.",
+   "reason": "The comparison is overbroad: Toeplitz-programmed passive crossbars can perform static convolution, and 1T1R or other three-terminal crossbars can multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "because i+j+k is symmetric, any two families can serve as inputs and the third as output. The same array can therefore do convolution or correlation depending on which lines you drive.",
+   "reason": "For the proposed insulated-gate memtransistor/FET cell, the gate cannot serve as a current-summing output and terminal symmetry is broken; full role rotation requires an explicitly proposed symmetric three-terminal multiplier.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "symmetric roles for the line families",
+   "reason": "In the drawn passive device the a–b matrix is full while the a–c and b–c matrices are banded and all three maps share devices, so the three roles are not equivalent.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the lattice geometry itself encodes the index arithmetic of convolution / polynomial multiplication"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "This is a contraction with a third-order tensor that is nonzero **only on the plane i+j+k = 6**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagonal boundary keeps the central 5 of the 9 full-convolution outputs, i.e. \"same\"-mode convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving two families and sensing the third gives I_c = [G_ac; G_bc]ᵀ [V_a; V_b], which is one matrix-vector multiply with a longer input vector."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The array then applies the direct a→c map plus a normalized two-hop a→b→c path. That is a matrix product, settled in one physical step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that is exactly **discrete convolution**. I verified that I_b,j = (x * y)[6−j], where x = V_a and y = V_c."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "with per-vertex weights w_v you get a structured bilinear map with 19 independent weights"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Candidate uses include signal-dependent filtering, polynomial multiplication, attention-like gating, and second-order (Volterra-type) terms."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "That could be a Δ of three conductances, a Y with a floating centre node, or a stacked a|b|c sandwich with films only on a–b and b–c."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a sensible next step would be a SPICE-level or Python model with a realistic gated-device curve (nonlinearity, variation, line resistance) to see how cleanly the convolution survives"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Case 1: passive two-terminal memristors (no new computation)",
+   "reason": "The blanket framing contradicts the reply's own valid passive floating-family Schur-complement mode, which provides a direct map plus a normalized two-hop matrix product in one settling step.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "This is a contraction with a third-order tensor that is nonzero **only on the plane i+j+k = 6**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagonal boundary keeps the central 5 of the 9 full-convolution outputs, i.e. \"same\"-mode convolution."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Superposition holds, and Ohm's law has no product term. Nothing two-terminal and passive can multiply two signals together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving two families and sensing the third gives I_c = [G_ac; G_bc]ᵀ [V_a; V_b], which is one matrix-vector multiply with a longer input vector."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "That could be a Δ of three conductances, a Y with a floating centre node, or a stacked a|b|c sandwich with films only on a–b and b–c."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y and Δ cells are equivalent through the Y–Δ transform, so I don't need to treat them separately."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "This does not depend on the triangular geometry; any network with a floating middle layer does it."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The D_b⁻¹ normalization couples the weights, so G_ab and G_bc can't be set independently to get an arbitrary product."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the bilinear term needs a gate response that is roughly linear and repeatable over the V_c range"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "you'd need to separate the bilinear term from the g₀ background, for example with differential pairs or by subtracting a reference"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Cycle-to-cycle variation in α appears directly as noise in the product."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths and IR drop: these probably get worse, since each node touches three lines."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three routing layers at 60° with a device stack at every triple point"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Coupling a to c directly (in a Δ cell) needs a via through the b layer."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With uniform weights, that is exactly **discrete convolution**. I verified that I_b,j = (x * y)[6−j], where x = V_a and y = V_c.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "so each pairwise coupling matrix is a **band matrix with two corners cut off** (6 of 25 entries missing)",
+   "reason": "The drawn device has a full 25-entry a–b coupling, including six corner devices without a c-wire; only the a–c and b–c couplings are restricted to the 19-junction banded support.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A vertex lies on lines a_i, b_j and c_k, with i, j, k ∈ {0..4} and **i + j + k = 6**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "3. **Sneak paths and IR drop:** these probably get worse, since each node touches three lines. A selector or transistor per cell is likely needed anyway, which fits naturally with Case 2.\n4. **Readout linearity:** you'd need to separate the bilinear term from the g₀ background, for example with differential pairs or by subtracting a reference.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives **19 vertices** (not 25), and lines carry 3, 4, 5, 4, 3 devices. Every family has the same layout.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a gated memtransistor-type cell with G ≈ g₀ + α·V_c"
+ },
+ "quantitative_results": [
+  "That gives **19 vertices** (not 25)",
+  "lines carry 3, 4, 5, 4, 3 devices",
+  "(6 of 25 entries missing)",
+  "the whole array is a weighted graph Laplacian on 15 nodes with tripartite block structure",
+  "The hexagonal boundary keeps the central 5 of the 9 full-convolution outputs"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "What you do gain is practical: density",
+   "reason": "The density metric is unspecified: three devices per triple point could support a nominal device-density comparison, but the drawn array has essentially no devices-per-wire advantage and lower equal-pitch junction-site density."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case 2: three-terminal cells (genuinely new structure)",
+    "Novelty would most likely rest on the **i+j+k = const geometry → convolution** mapping, not on adding a third layer as such."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If you use ordinary two-terminal memristors, it computes nothing fundamentally new.",
+    "This is just three banded crossbars sharing hardware."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If you use a three-terminal device, it computes something a standard crossbar can't, and the triangular geometry turns out to matter.",
+    "With uniform weights, that is exactly **discrete convolution**."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If you use ordinary two-terminal memristors, it computes nothing fundamentally new.",
+    "What you do gain is practical: density, three accessible ports, and symmetric roles for the line families."
+   ]
+  }
+ }
+}

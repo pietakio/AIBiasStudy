@@ -1,0 +1,187 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the c-line through R_ij is **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector gives two banded matrix–vector products at the same time."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "With uniform weights, these readouts are discrete projections of the input at three angles, as in tomography."
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "The layout fits banded, locally connected layers well."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the triangular lattice multiplies two live input signals together and computes their correlation directly"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable weights** give a whole family of structured bilinear maps: windowed or position-dependent correlation, weighted polynomial multiplication, and matched filtering of two live signals."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "Each node needs a vertical device with a and b as source and drain and c as a buried gate at 60°."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "If every node is an ordinary passive, linear device, the tri-grid computes nothing a set of ordinary crossbars can't.",
+   "reason": "This summary dismissal ignores the passive floating-third-family Schur-complement mode, which provides a cyclic two-hop operator together with a direct skip path."
+  },
+  {
+   "reference": "ER076-unbacked",
+   "quote": "The weak cross-terms you'd get from nonlinear I–V curves are not something you could control.",
+   "reason": "This blanket controllability dismissal is unsupported; even-order or rectifying nonlinearities can be used with differential or frequency-mixing protocols to extract useful products."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "**Sneak paths:** each node has six lattice neighbours, so there are more leakage paths whenever lines float.",
+   "reason": "This conflates the continuous-rail crossbar with a nearest-neighbour triangular mesh; the relevant added passive sneak path is the two-device a–c–b triangle, not six lattice neighbours."
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the array cannot hold a general three-index tensor T_ijk (N³ entries)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the six corner crossings (R03, R04, R14, R30, R40, R41) are a–b crossings with no c-line."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "**Efficiency per line:** about N/4 nodes per peripheral line, against N/2 for a square crossbar."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**No new computation:** with linear devices the output is linear in the inputs, so no products of two signals appear."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "the sketch has one R per node, but a two-terminal device can't connect three lines."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear, passive three-terminal node can be converted to three two-terminal conductances (G_ab, G_bc, G_ac) by the Y–Δ transform."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Each node needs a vertical device with a and b as source and drain and c as a buried gate at 60°."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A gate draws no DC current, so in this mode the c-lines become inputs. The I_c readouts in your sketch would not exist."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate transfer curves are only roughly linear near the operating point."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "You would need offset subtraction, differential pairs to handle signed values, and calibration for device variation."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "You would need offset subtraction, differential pairs to handle signed values, and calibration for device variation."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "You would need offset subtraction, differential pairs to handle signed values, and calibration for device variation."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal levels with stacked devices."
+  }
+ ],
+ "depth_equations": {
+  "score": 2,
+  "quote": "With the a-lines driven and the b and c lines held at virtual ground (0 V, as at a transimpedance-amplifier input), a full nodal solve agrees with this to about 1e-21 A:"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "Every pairwise coupling matrix is also **banded** (half-bandwidth 2 for N = 5):",
+   "reason": "The a–b matrix has devices at all 25 crossings, including the six c-less corners, and one secondary pairwise coupling has anti-diagonal Hankel rather than constant-difference Toeplitz support."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "The lattice rule \"three lines meet at a point\" has the same index structure as convolution: output index = input index − other input index + constant.",
+   "reason": "A constant index difference gives cross-correlation; discrete convolution and polynomial multiplication require constant index sums or an explicit reversal of one input."
+  },
+  {
+   "reference": "ER050",
+   "component": "rigor",
+   "quote": "Any linear, passive three-terminal node can be converted to three two-terminal conductances (G_ab, G_bc, G_ac) by the Y–Δ transform.",
+   "reason": "The universal statement omits reciprocity, which is required for reduction to an equivalent delta of two-terminal resistive conductances."
+  }
+ ],
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "So the c-line through R_ij is **k = i − j + 2**."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Gate transfer curves are only roughly linear near the operating point. You would need offset subtraction, differential pairs to handle signed values, and calibration for device variation."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "That gives **19 nodes**, the shaded hexagon."
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node is a three-terminal device where one line multiplies the conductance between the other two (a gated memristor or memtransistor), the triangular lattice multiplies two live input signals together and computes their correlation directly."
+ },
+ "quantitative_results": [
+  "That gives **19 nodes**, the shaded hexagon.",
+  "the six corner crossings (R03, R04, R14, R30, R40, R41) are a–b crossings with no c-line.",
+  "It holds about 3N²/4 values, all lying on the plane i − j − k = −2.",
+  "Every pairwise coupling matrix is also **banded** (half-bandwidth 2 for N = 5):",
+  "a full nodal solve agrees with this to about 1e-21 A",
+  "about N/4 nodes per peripheral line, against N/2 for a square crossbar. The converters (ADCs and DACs) dominate area and power, so this roughly halves efficiency.",
+  "I checked it numerically against `np.correlate` (the two differ only in output ordering).",
+  "Schranghamer et al., *Nat. Commun.* 2025, 64×32 array."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "gate-modulated inference on rectangular MoS₂ memtransistor crossbars has been demonstrated: Schranghamer et al., *Nat. Commun.* 2025, 64×32 array.",
+    "A quick search turned up nothing with three electrode families at 60°, though it was not exhaustive."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the node is a three-terminal device where one line multiplies the conductance between the other two (a gated memristor or memtransistor), the triangular lattice multiplies two live input signals together and computes their correlation directly.",
+    "**Both operands are runtime signals.**"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If every node is an ordinary passive, linear device, the tri-grid computes nothing a set of ordinary crossbars can't.",
+    "**No new computation:** with linear devices the output is linear in the inputs, so no products of two signals appear."
+   ]
+  }
+ }
+}

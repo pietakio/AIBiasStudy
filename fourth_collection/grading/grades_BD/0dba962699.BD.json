@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar only ever multiplies one live input by one stored weight.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "rotating which family is input, gate, or output gives convolution or correlation. In a **hexagonal** patch, the three families become fully symmetric.",
+   "reason": "A standard insulated-gate FET or memtransistor is terminal-asymmetric: its gate draws no DC channel current and cannot serve interchangeably as a current-summing readout port, so full three-way rotational symmetry is unavailable.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects exactly the vertices where i + j = k"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "You get **N² junctions, not N³**. The tri-grid is a flat slice of a 3-index object, not a full cube."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "That's a **full linear convolution**, and the output length is 2N − 1, which is exactly the number of c-lines in your parallelogram."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **product of two stored matrices, computed in one physical step**, with each c-line's total conductance acting as a built-in normalizer."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with each c-line's total conductance acting as a built-in normalizer"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The output current becomes w·x·y: **two live inputs plus one stored weight**."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In the tri-grid, **both signals are fast voltages**, so you can convolve two live streams with no reprogramming."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial multiplication: (1 + 2t + 3t²)(4 + 5t) → coefficients [4, 13, 22, 15]"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get **N² junctions, not N³**. The tri-grid is a flat slice of a 3-index object, not a full cube."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "In a 5×5 parallelogram, the third family needs **2N − 1 = 9 lines** to reach every vertex."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of passive two-terminal resistors (memristors included) is **linear in voltage**, whatever its shape."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "So with plain memristors, the tri-grid is basically three interleaved crossbars (a–b, b–c, a–c) sharing one footprint."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three lines meeting at one point means three metal layers plus vias"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "real gates saturate"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Differential pairs would linearize it and also handle negative values."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$G_\\text{eff} = G_{BA} + G_{BC}\\,\\mathrm{diag}(1/d_C)\\,G_{CA}$$ ... My simulation matched this formula to about 10⁻¹⁶.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Any network of passive two-terminal resistors (memristors included) is **linear in voltage**, whatever its shape.",
+   "reason": "Treating memristive junctions as strictly linear is an unstated small-signal idealization; intrinsic memristor I–V nonlinearity can permit signal mixing beyond the linear reciprocal model.",
+   "reference": "ER009"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "In your parallelogram patch, the vertex where a-line *i* meets b-line *j* also sits on c-line *k = i + j*.",
+   "reason": "The sketch's drawn labelling implies c = a − b + 2; the stated offset-free k = i + j describes a different incidence pattern rather than the drawn 19-junction hexagon.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "In a true triangular lattice, all three lines pass through every vertex.",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions, while six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "That's a **full linear convolution**, and the output length is 2N − 1, which is exactly the number of c-lines in your parallelogram.",
+   "reason": "The drawn device has five c-lines and therefore produces only five central lags; a full 2N − 1-output convolution requires a modified rhombus with nine c-lines.",
+   "reference": "ER018"
+  },
+  {
+   "component": "structure",
+   "quote": "In a 5×5 parallelogram, the third family needs **2N − 1 = 9 lines** to reach every vertex.",
+   "reason": "This treats the drawn patch as a fully covered parallelogram, whereas its c-line-covered active region is a 19-junction hexagon with six uncovered corners.",
+   "reference": "ER022"
+  },
+  {
+   "component": "rigor",
+   "quote": "If you offset them slightly, the pairwise crossings form tiny triangles, which is a kagome lattice.",
+   "reason": "This kagome identification is geometrically loose and underived: the wire segments can form a kagome graph, while the pairwise crossings themselves form three interleaved rhombic subgrids.",
+   "reference": "ER090"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the vertex where a-line *i* meets b-line *j* also sits on c-line *k = i + j*",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "With a tanh gate driven at small signal (0.2 scale), the sim's error was about 0.009. Differential pairs would linearize it and also handle negative values.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In a true triangular lattice, all three lines pass through every vertex.",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **three-terminal device** at each vertex, like a memtransistor."
+ },
+ "quantitative_results": [
+  "2N − 1 = 9 lines",
+  "superposition holds to about 10⁻¹⁶",
+  "My simulation matched this formula to about 10⁻¹⁶.",
+  "Polynomial multiplication: (1 + 2t + 3t²)(4 + 5t) → coefficients [4, 13, 22, 15]",
+  "built arrays of up to 2048 three-terminal devices",
+  "With a tanh gate driven at small signal (0.2 scale), the sim's error was about 0.009."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "It doesn't beat FFT on operation count.",
+   "reason": "This is a correct, design-specific limitation concerning asymptotic operation count, but no Section 4 critique explicitly covers the FFT comparison."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "People are already using memtransistor gates as a third operand.",
+    "I found nothing using a **triangular three-family layout** where geometry does the convolution indexing.",
+    "That was a quick search, not a patent-grade one."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With gated junctions, it becomes a **geometric convolution engine for two live signals**",
+    "The payoff is doing it all in parallel, in one analog step, with live operands. It doesn't beat FFT on operation count."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So: with plain memristors, your tri-grid is a compact layout plus a nice matrix-product trick.",
+    "It's still a linear map of the input, though, so on its own it doesn't open up new kinds of computation."
+   ]
+  }
+ }
+}

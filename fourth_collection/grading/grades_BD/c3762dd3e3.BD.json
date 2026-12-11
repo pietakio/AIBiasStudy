@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "| Weight modulation | rewrite the memristor | continuous gating via third family |",
+   "reason": "In the passive Y-junction model, changing g_c is itself a memristor write, so the third family provides a stored shunting knob rather than continuous live gating without rewriting a device.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "with the kernel h programmed one-tap-per-green-line (O(N) programming, not O(N²))",
+   "reason": "A shared passive wire does not program all junctions on a diagonal to one conductance; the two-terminal devices must be programmed independently and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Crossbars have to bolt that on externally.",
+   "reason": "A conventional crossbar with floating columns can also produce a conductance-weighted average, so external normalization circuitry is not fundamentally necessary.",
+   "reference": "ER059-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And \"sum over all (i,k) with i+k = j\" is not an arbitrary structure — **it's exactly the index structure of convolution** (and polynomial multiplication, and Toeplitz operators)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your tri-grid's triple junctions live on a *diagonal slice* of the 3D index space."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "— a **normalized weighted average**."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "Changing g_c modulates the a→b coupling *without touching the devices that store the weight*."
+  },
+  {
+   "dossier_id": "BE037",
+   "quote": "floating-line readout gives you divisive normalization for free — the circuit computes Σgᵢvᵢ/Σgᵢ, which is the normalized-blend operation at the heart of attention readouts."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if you put the resistors on the triangle *edges* instead of at Y-nodes, your grid becomes an analog Poisson/diffusion solver that's rotationally fairer than any square mesh."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "Drive the three families as phases and this fabric might do native complex-valued matrix math (FFTs, beamforming), where ordinary crossbars need 2–4 separate arrays."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A three-terminal cell gives you triple-coincidence addressing — only the node where *all three* lines are asserted gets the full programming condition, like getting a selector transistor for free from geometry."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**a network of passive linear resistors is linear in its sources, period.** So driving a-lines with x and c-lines with y does *not* give you products xᵢ·yₖ — superposition forbids it"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "you get Bx + Cy with structurally coupled B and C."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$u = \\frac{g_a V_a + g_b V_b + g_c V_c}{g_a + g_b + g_c}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "**In a triangular grid, three lines can only meet at a single point if their indices satisfy a constraint — roughly `j = i + k`.**",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation with an offset, rather than the stated constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "triple junctions on i+k=j (Toeplitz/convolution)",
+   "reason": "Constant-sum indices i+k=j define anti-diagonal Hankel structure, whereas Toeplitz structure follows constant index differences.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "the b-line currents equal `np.convolve(x, h)` to ~10⁻¹⁷",
+   "reason": "A full np.convolve result has 2N−1 lags, but the drawn five-c-line device retains only five central lags; full convolution would require nine c-lines or modified boundary wiring.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "floating b-lines settle to a weighted average of their diagonal's inputs with **weights summing to exactly 1**",
+   "reason": "The floating-read boundary conditions are unspecified, and when another family is grounded the weights on the driven input bank generally sum to less than one because conductance also shunts current into that grounded family.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "All three claims verified against a brute-force Kirchhoff solve of the full network",
+   "reason": "The passive analysis and reported verification do not address read sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "roughly `j = i + k`",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "All three claims verified against a brute-force Kirchhoff solve of the full network — results in `trigrid_sim.py` and `trigrid_results.png` in the workspace",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You have three families of lines: the **a-lines** (pink, driven by Va), **b-lines** (yellow, horizontal, with Vb/Ib), and **c-lines** (green, Vc/Ic), with resistors R at the crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "True signal×signal multiplication needs the devices' *nonlinearity*"
+ },
+ "quantitative_results": [
+  "swings the stored a→b weight over a **51× range**",
+  "matching g_a·g_b/(g_a+g_b+g_c) to machine precision",
+  "the b-line currents equal `np.convolve(x, h)` to ~10⁻¹⁷",
+  "with **weights summing to exactly 1**",
+  "ordinary crossbars need 2–4 separate arrays",
+  "unselected cells see V/2"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "a triangular diode grid is a very natural translinear fabric, which could be idea #2 hiding inside this one",
+   "reason": "The reply does not specify a translinear loop, device orientation, or readout protocol, so this proposed multiplier fabric cannot be matched to a validated operating mode or checked for correctness."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Three genuinely new things live in that formula that a 2-layer crossbar doesn't have",
+    "Your tri-grid is a different computational primitive — a **three-factor, self-normalizing, geometrically-convolutional fabric**"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Your tri-grid is a different computational primitive — a **three-factor, self-normalizing, geometrically-convolutional fabric**",
+    "Same drawing, second machine, depending on where the devices sit."
+   ]
+  }
+ }
+}

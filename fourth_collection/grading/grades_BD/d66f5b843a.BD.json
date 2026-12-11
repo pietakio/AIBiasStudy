@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "So programming a length-$L$ convolution kernel takes $L$ pulses *independent of array size*, and updating an adaptive filter's kernel is $O(L)$ rather than $O(nL)$.",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions still program and drift independently, so diagonal weight sharing requires an active gated implementation.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "**What is genuinely new here:** … 2. **Single-pass fused $Wx + Uh$** — directly useful for recurrent inference.",
+   "reason": "Presenting the fused two-input sum as genuinely new overstates the comparison, because a conventional crossbar with stacked row banks can perform the same single-step current summation.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the index $j$ of the $b$-line passing through node $(i,k)$ is determined: **the $b$-family indexes the anti-diagonals of the matrix.**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ and $b$, read $c$ at virtual ground: $I_c = G_{ac}^{\\mathsf T}x_a + G_{bc}^{\\mathsf T}x_b$ in a single pass. That is exactly the $Wx + Uh$ form of recurrent/gated networks"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "read via $a/c$, program only where the $b$-line enables it. This addresses half-select disturb, which is a real pain point in 2-layer arrays."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "encode a complex vector $u$ three-phase style across the three families, $v_p = \\mathrm{Re}(\\omega^p u)$ with $\\omega = e^{2\\pi i/3}$ — exactly like balanced three-phase power"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "gated outer-product updates $\\Delta G_{ik} \\propto f(x_i - z_k)\\cdot\\text{enable}(b_j)$ — three-way-conditioned Hebbian learning on the diagonal structure."
+  },
+  {
+   "dossier_id": "EX057",
+   "quote": "All three families must be clamped at defined potentials"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "that's $3n$ (really $n + (2n{-}1) + n$) drivers/TIAs, ~50% more periphery than a crossbar of the same device count.",
+   "reason": "The parenthetical gives $4n-1$, not $3n$, drivers and the approximately 50% same-device-count comparison is unsupported; the dossier's 15-wire tri-grid and 7-by-8 crossbar comparisons use the same number of wires.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR009",
+   "quote": "an $n\\times n$ array has $2n-1$ anti-diagonals, so full coverage needs $2n-1$ $b$-lines, not $n$"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a true 3-tensor contraction $\\sum_{jk} T_{ijk} x_j y_k$ — neither physically (you'd need $n^3$ junctions; a plane only gives $n^2$)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive resistive network is **linear**, regardless of topology. Superposition holds, so the tri-grid cannot compute signal×signal products"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "a Y of three memristors is exactly equivalent to a Δ by star–delta, so one device per pair is fully general"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if the third family floats during a read, two-hop paths ($a \\to b \\to c$) corrupt the result badly (58% error in my random instance)."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "All three families must be clamped at defined potentials — that's $3n$ (really $n + (2n{-}1) + n$) drivers/TIAs"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "Device count is still $n^2$ nodes but up to $3n^2$ devices (one per pair per node), with a denser, harder-to-route layout"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "nonnegativity of conductances still forces differential pairs for signed weights."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire-resistance and IR-drop modeling (the triangular layout changes current-crowding patterns relative to a square array — worth simulating with resistive wire segments rather than my ideal-wire model)"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "So a reciprocal tri-grid natively performs Hermitian complex MVMs — the operation class underlying eigensolvers, quantum Hamiltonian emulation, and beamforming with Hermitian covariance matrices.",
+   "reason": "The specific block-circulant, reciprocal three-phase construction of a Hermitian operator is mathematically consistent under its stated symmetry assumptions and is more specific than the dossier's generic three-phase complex-encoding item."
+  },
+  {
+   "kind": "critique",
+   "quote": "In the symmetric three-port mode, reciprocity constrains you to the Hermitian class — a feature for eigenproblems, a restriction for general complex MVM (which would take two passes or an active array).",
+   "reason": "This is a correct limitation of the reply's particular symmetric three-phase construction, not a claim that every clamped tri-grid transfer matrix must be Hermitian or Laplacian-constrained."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node device is three-terminal (ECRAM-style: $a$–$c$ is the read channel, $b$ is the programming gate)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "In your tri-grid, the defining geometric fact is **triple concurrency** … your 5 yellow lines hit the central diagonals of the 5×5 rhombus."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "lines $a_i$, $b_j$, $c_k$ pass through a common point if and only if $$i + j + k = \\text{const}$$ … **the $b$-family indexes the anti-diagonals of the matrix.**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive $a$ and $b$, read $c$ at virtual ground: $I_c = G_{ac}^{\\mathsf T}x_a + G_{bc}^{\\mathsf T}x_b$ … Let me verify (b), (e), and the sneak-path question numerically with full nodal analysis"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three claims check out … (sneak) b floating: relative error of a->c MVM = 58.1% … worth simulating with resistive wire segments rather than my ideal-wire model"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "index_mapping",
+   "quote": "Since each $b$-line touches every device on one anti-diagonal of $G_{ac}$ … A Toeplitz matrix — i.e., a convolution — is precisely a matrix constant along diagonals.",
+   "reason": "Constant-sum anti-diagonals produce Hankel rather than Toeplitz indexing, so identifying this addressing directly with a Toeplitz convolution operator requires an explicit index reversal that the reply does not supply."
+  }
+ ],
+ "quantitative_results": [
+  "(b) fused MAC  I_c = Gac^T xa + Gbc^T xb : True   (max err 2e-16)",
+  "(sneak) b floating: relative error of a->c MVM = 58.1%",
+  "(e) H is Hermitian: True ; decoded 3-phase output equals H·u : True  (2.5e-15)",
+  "~50% more periphery than a crossbar of the same device count"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The three-terminal/ECRAM gating interpretation connects your geometry to an active fabrication trend.",
+    "a survey pass over the ECRAM array-wiring literature to confirm novelty of the triangular gate-routing claim"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is genuinely new here:",
+    "For Toeplitz/convolution workloads and adaptive filtering, that is a real architectural advantage with no 2-layer equivalent.",
+    "I have not seen this specific construction in the memristor literature; it's the kind of symmetry-dictates-operator result that could anchor a paper."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "read via $a/c$, program only where the $b$-line enables it. This addresses half-select disturb, which is a real pain point in 2-layer arrays.",
+    "three-way-conditioned Hebbian learning on the diagonal structure"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "For Toeplitz/convolution workloads and adaptive filtering, that is a real architectural advantage with no 2-layer equivalent.",
+    "Single-pass fused $Wx + Uh$ — directly useful for recurrent inference.",
+    "Hardware-level Hermitian complex MVM from $C_3$ symmetry plus reciprocity.",
+    "Practical costs to keep in view:"
+   ]
+  }
+ }
+}

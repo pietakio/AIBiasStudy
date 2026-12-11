@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar multiplies a stored matrix by one input vector; this multiplies two live input vectors together.",
+   "reason": "This overgeneralizes standard crossbars: passive two-terminal reads store one operand, but 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, vertex R_ij sits on wires a_i and b_j, and the green wire through it is c_k with **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose each vertex is a three-terminal device where the b voltage modulates the a-to-c conductance, as in a memtransistor. Then wire c_k collects Σ x_i·y_j over i − j = k − 2, which is the cross-correlation of the two input vectors at five lags at once."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "The centre wire c2 reads out the dot product"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "feeding b in reverse order gives polynomial-product coefficients."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "With a driven, b at virtual ground and c left floating, the a-to-b map becomes G_ab + G_bc·D⁻¹·G_ca. That is a physically computed product of two programmable matrices"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "with rank set by how many c wires you let float."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A device that switches only when all three of its wires agree gives a natural \"three-factor\" learning rule, with the c diagonals acting as a modulatory signal."
+  },
+  {
+   "dossier_id": "BE091",
+   "quote": "Summing along the diagonal is the part of your idea that looks new to me."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors: nothing new",
+   "reason": "The blanket summary dismisses the passive design even though the reply later identifies the distinct floating-c Schur-complement matrix-product mode; only the clamped linear-map equivalence is valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon is the band |i − j| ≤ 2, which gives 19 triple points."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is denser packing, but it computes the same class of linear maps as a normal crossbar."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "If every wire is held at a set voltage and the devices are linear, the array is exactly three ordinary crossbars (a-b, b-c, c-a) superimposed, each masked to that band. This holds whether each vertex has three pairwise memristors or one star-shaped device."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors only approximate that multiplication."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With a driven, b at virtual ground and c left floating, the a-to-b map becomes G_ab + G_bc·D⁻¹·G_ca.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the array is exactly three ordinary crossbars (a-b, b-c, c-a) superimposed, each masked to that band.",
+   "reason": "The a-b bank is not masked to the hexagonal band: it has devices at all 25 a-b crossings, including the six c-less corners; only the a-c and b-c banks are band-restricted.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "the a-to-b map becomes G_ab + G_bc·D⁻¹·G_ca.",
+   "reason": "The expression uses inconsistent transpose/index conventions for the direct term and the a-c factor relative to the verified floating-family map, requiring G_ab^T + G_bc D_c^-1 G_ac^T or an explicitly defined equivalent convention.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "There the diagonals only switch cells on for programming; no currents are summed along them.",
+   "reason": "Characterizing US10410716's diagonal lines as programming-only understates the reference's diagonal gate-line matrix-compute/convolution disclosure, although the absence of diagonal output-current summing can still distinguish the proposed mode.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the green wire through it is c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked points 1 and 2 and the \"nothing new\" claim numerically in an idealised model: perfect wires, linear devices, perfectly multiplicative gating.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon is the band |i − j| ≤ 2, which gives 19 triple points.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each vertex is a three-terminal device where the b voltage modulates the a-to-c conductance, as in a memtransistor."
+ },
+ "quantitative_results": [
+  "The shaded hexagon is the band |i − j| ≤ 2, which gives 19 triple points.",
+  "The other 6 a-b crossings (R30, R40, R41, R03, R04, R14) have no c wire.",
+  "Then wire c_k collects Σ x_i·y_j over i − j = k − 2, which is the cross-correlation of the two input vectors at five lags at once."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "It is denser packing",
+   "reason": "The density metric and junction implementation are unspecified: the claim can hold for devices per pin or under particular three-device conventions, but not as an unqualified junctions-per-area claim at equal wire pitch."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The closest hit is a [2015 Hewlett Packard Enterprise patent](https://patents.google.com/patent/US10410716) with diagonal control lines in a one-transistor-one-memristor crossbar.",
+    "Summing along the diagonal is the part of your idea that looks new to me."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors: nothing new",
+    "it computes the same class of linear maps as a normal crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A standard crossbar multiplies a stored matrix by one input vector; this multiplies two live input vectors together."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors: nothing new",
+    "it computes the same class of linear maps as a normal crossbar."
+   ]
+  }
+ }
+}

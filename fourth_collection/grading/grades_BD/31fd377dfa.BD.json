@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "With c at virtual ground, `I_c = G_acᵀ·V_a + G_bcᵀ·V_b`, which a single 10×5 crossbar also does."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If b is left floating, then `I_c = (G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ) · V_a`, where `D_b` is the total conductance hanging on each b wire. That is a matrix product plus a direct \"skip\" path, with built-in normalization, all in one passive settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That is a matrix product plus a direct \"skip\" path, with built-in normalization, all in one passive settling step."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "It's a linear two-layer network with a residual connection, and a nonlinearity on the b wires would make it a real one."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "The speculative upside is frustration: if each wire were a spin or oscillator, this graph can pose hard optimization problems that a bipartite one cannot"
+  },
+  {
+   "dossier_id": "BE086",
+   "quote": "Shifting the c wires by half a pitch fixes that: every crossing becomes a plain two-wire junction (a kagome pattern) and you get all 75 devices."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Because c wires follow diagonals, the effective matrix is constant along diagonals (a Toeplitz matrix), and Toeplitz × vector is convolution."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Put a signal on the a wires and a kernel on the c wires, and the b currents are the signal correlated with the kernel. The kernel is live voltages, not stored weights, so you can change it instantly."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed `w_ij` as well, you get `I_b[j] = Σ_i w_ij · f(c[i−j+2]) · a_i`, a stored matrix masked by a live diagonal pattern."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each site instead pushes a current proportional to `a_i · b_j` onto its c wire, the c wires give the cross-correlation of the two input vectors, one lag per wire."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "Your `c_2` wire then outputs the dot product a·b."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of ohmic conductances gives currents = (a symmetric matrix) × voltages, so geometry alone can't escape that."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "All wires clamped: nothing new. With c at virtual ground, `I_c = G_acᵀ·V_a + G_bcᵀ·V_b`, which a single 10×5 crossbar also does."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The downside is that sneak paths now pass through two devices instead of three."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a three-layer stack, the middle wire sits between the top and bottom wires at every triple site, so there is no direct a–c device there."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon only covers lags −2 to +2, with fewer terms at the edge lags."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If b is left floating, then `I_c = (G_acᵀ + G_bcᵀ · D_b⁻¹ · G_abᵀ) · V_a` … It confirmed the site counts, both Fork A formulas (against a direct circuit solve), and the correlation results for an idealized multiplying device.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "15 wires give 75 pairwise conductances, against at most 56 for a two-layer crossbar with 15 wires (7×8).",
+   "reason": "The drawn concurrent tri-grid has 63 pairwise two-terminal devices including the six corner a–b devices, or 57 at triple junctions; 75 requires the later half-pitch kagome modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire `c_k` runs through exactly the sites with `i − j = k − 2`. So each c wire rides along one diagonal of your R matrix, and `c_2` is the main diagonal, R00 through R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I ran a small simulation with random conductances. It confirmed the site counts, both Fork A formulas (against a direct circuit solve), and the correlation results for an idealized multiplying device. … real devices aren't ideal multipliers … three searches is not a literature review.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 wires per family, the shaded hexagon holds 19 sites where all three wires meet. Another 18 sites outside it (like R30, R40, R41) have only two wires crossing.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the device behaves like a gated memristor, where the c wire scales the conductance between a and b."
+ },
+ "quantitative_results": [
+  "With 5 wires per family, the shaded hexagon holds 19 sites where all three wires meet.",
+  "Another 18 sites outside it (like R30, R40, R41) have only two wires crossing.",
+  "15 wires give 75 pairwise conductances",
+  "at most 56 for a two-layer crossbar with 15 wires (7×8)",
+  "sneak paths now pass through two devices instead of three",
+  "the hexagon only covers lags −2 to +2"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "An HP patent ([US 7763978](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7763978)) describes three nanowire layers at about 60° to each other, aimed at memory.",
+    "Three-terminal [MoS₂ memtransistor crossbars](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12569200/) exist, but with ordinary two-direction wiring.",
+    "I found nothing on what a triangular or kagome grid *computes*. That's encouraging, but three searches is not a literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "An HP patent ([US 7763978](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7763978)) describes three nanowire layers at about 60° to each other, aimed at memory.",
+    "I found nothing on what a triangular or kagome grid *computes*. That's encouraging, but three searches is not a literature review."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, your geometry hard-wires something a square crossbar doesn't have: correlation/convolution structure.",
+    "The kernel is live voltages, not stored weights, so you can change it instantly.",
+    "a stored matrix masked by a live diagonal pattern",
+    "the c wires give the cross-correlation of the two input vectors, one lag per wire"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "All wires clamped: nothing new.",
+    "Middle layer floating: more interesting.",
+    "That is a matrix product plus a direct \"skip\" path, with built-in normalization, all in one passive settling step."
+   ]
+  }
+ }
+}

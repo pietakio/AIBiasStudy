@@ -1,0 +1,140 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three wires meeting at a point can't have three independent indices."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still a linear resistor network, so it computes a linear map and nothing tensor-like."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A three-memristor \"star\" at each node is equivalent to three pairwise ones, so that doesn't change it."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "You get the central 5 of the 9 lags; the missing corners are the extreme ones."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a true triple point the middle wire sits between the other two, so a–c junctions are awkward."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "That suits the passive version; the multiplying version wants the true triple point."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your sketch, node R_ij always sits on c wire **k = i − j + 2**, so each c wire is a diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a direct path plus a two-matrix product with built-in normalisation; my circuit solve matched this formula to machine precision."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If the wires act as coupled variables (oscillator or Ising-style machines), triangles allow frustration, which bipartite grids can't represent."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "each node pushes `W_ij · a_i · b_j` onto its c wire, so `I(c_k) = Σ W_ij · a_i · b_j` over i − j = k − 2."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "put a kernel on the c wires as gate voltages and the a–b matrix becomes Toeplitz (constant along diagonals), which is an FIR filter."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch splits each triple point into three clean pairwise crossings, which is the kagome lattice That suits the passive version; the multiplying version wants the true triple point."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "your 5+5+5 wires give 19 of them (the hexagon), which is exactly the band |i − j| ≤ 2 of a 5×5 matrix."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your sketch, node R_ij always sits on c wire **k = i − j + 2**, so each c wire is a diagonal of the a–b matrix."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The network settles to `I_c = (G_ca + G_cb · D_b⁻¹ · G_ba) · V_a`, where D_b is the total conductance on each b wire. That is a direct path plus a two-matrix product with built-in normalisation; my circuit solve matched this formula to machine precision."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I modelled this as an ideal multiplier, not real device physics."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "Shifting one family by half a pitch splits each triple point into three clean pairwise crossings, which is the kagome lattice",
+   "reason": "The half-pitch offset's wire segments can form a kagome graph, but the pairwise crossing pattern itself is three interleaved rhombic subgrids, so this unqualified geometric identification is loose."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "Plain two-terminal memristors between each pair of layers. This is still a linear resistor network, so it computes a linear map and nothing tensor-like.",
+   "reason": "The passive analysis uses an ideal linear network and never addresses unintended sneak-path currents or interconnect series resistance, the two dominant passive non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "your 5+5+5 wires give 19 of them (the hexagon), which is exactly the band |i − j| ≤ 2 of a 5×5 matrix.",
+  "the 6 leftovers are the ones you drew outside the hexagon (R30, R40, R41, R03, R04, R14)",
+  "my circuit solve matched this formula to machine precision.",
+  "With unit weights this matched `np.correlate` exactly",
+  "You get the central 5 of the 9 lags; the missing corners are the extreme ones."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The short version: the third layer adds something new only if the node device multiplies, and in that case the geometry itself computes a convolution.",
+   "reason": "This blanket summary is contradicted by the reply's own passive floating-family mode, which provides a direct path plus a two-hop matrix product that a single ordinary two-layer grid lacks."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A node that multiplies** (a gate-tunable device such as a memtransistor, where one wire sets the conductance between the other two)."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The short version: the third layer adds something new only if the node device multiplies",
+    "This is still a linear resistor network, so it computes a linear map and nothing tensor-like. A three-memristor \"star\" at each node is equivalent to three pairwise ones, so that doesn't change it."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the part I'd call new: weight sharing done by wiring instead of by copying.",
+    "That's a shallow look, not a literature review."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "You do get two things a two-layer grid lacks:",
+    "That is a direct path plus a two-matrix product with built-in normalisation"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Two modes fall out:",
+    "Correlation/convolution:",
+    "Shared kernel:"
+   ]
+  }
+ }
+}

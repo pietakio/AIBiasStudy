@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Programming conductances uniformly along each a-line makes the c→b path a hardware convolution, with Toeplitz structure guaranteed by geometry rather than by programming fidelity.",
+   "reason": "Passive wiring does not enforce equal junction conductances or shared programming and drift; the Toeplitz weight equality still depends on programming fidelity, so geometry alone cannot guarantee it.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "One array computes M·x + N·y in a single shot."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "Also residual connections and affine maps."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "The natural payoff is complex-valued MVM — (A+iB)(x+iy) needs Re = Ax − By, Im = Bx + Ay, i.e., exactly sums of two MVMs, which the tri-grid produces natively."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "to hit targets (m, n) at a node, set **g_a = 2m, g_b = 2(m+n), g_c = 2n** (verified to 1e-9)."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the devices sit on lattice edges, the array is no longer an MVM engine — it's a different computational primitive entirely: injecting currents and reading node voltages applies the *inverse* of the mesh Laplacian"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "replace the star junction with a **three-terminal device** (memtransistor/gated memristor) — a-line as source, b-line as drain, c-line as *gate*."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "a true bilinear form — a slice of a tensor contraction, and structurally the right shape for attention-style weighted sums."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "three-terminal crosspoints also resolve the write-selectivity problem"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "At a point where three wires cross, a single two-terminal resistor R_ij is not well-defined — Kirchhoff's current law forces a choice of topology."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive tri-grid, in either reading, is still a **linear** network — it cannot contract a third-order tensor or multiply two input signals"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance hurts more than in a 2-layer crossbar (three IR-drop paths per node)."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "selecting one device at a triple junction requires coordinated bias on three lines"
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "a SPICE-level model with realistic driver impedance to quantify the a↔c sneak loading between the two driven ports."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Numerical checks (superposition error ~1e-16; analytic formula error ~1e-9)",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each lattice node carries three devices (g_a, g_b, g_c) connecting the a-line, b-line, and c-line to a common internal node.",
+   "reason": "This assumes triple junctions throughout and omits the drawn device's 19-junction hexagonal active region and six corner a-b crossings without a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Because the lattice enforces k = i + j",
+   "reason": "The sketch's labeling gives c = a − b + 2; k = i + j without an offset describes a different geometry and does not match the drawn incidence relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "A passive tri-grid, in either reading, is still a **linear** network",
+   "reason": "Passivity alone does not imply linearity: the reply's resistor model is linear, but it does not state the small-signal/ohmic idealization and overgeneralizes the conclusion to passive memristive junctions with nonlinear I-V behavior.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "Then I_b ≈ Σ f(V_c)·G·V_a, a true bilinear form",
+   "reason": "An arbitrary f(V_c) multiplied by V_a is not generally bilinear in the two live inputs; that claim requires a suitably linear gate-conductance operating regime, which is not specified.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "A direct search found no prior work on a non-orthogonal three-direction crossbar lattice",
+   "reason": "The broad prior-art framing overlooks known 60-degree three-wire memory layouts and diagonal-routed crossbar structures, although the reply appropriately cautions that a deeper search is needed.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Because the lattice enforces k = i + j",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I measured 5.1% matrix distortion at r_wire = 1% of minimum device resistance, 36% at 10%.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "each lattice node carries three devices (g_a, g_b, g_c) connecting the a-line, b-line, and c-line to a common internal node.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "replace the star junction with a **three-terminal device** (memtransistor/gated memristor) — a-line as source, b-line as drain, c-line as *gate*."
+ },
+ "quantitative_results": [
+  "superposition error ~1e-16",
+  "analytic formula error ~1e-9",
+  "verified to 1e-9",
+  "One spare degree of freedom per node remains",
+  "5.1% matrix distortion at r_wire = 1% of minimum device resistance",
+  "36% at 10%",
+  "equipotential anisotropy of 0.33% (triangular)",
+  "0.67% (square) at r = 10 lattice constants"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "One spare degree of freedom per node remains — usable for conductance-range centering.",
+   "reason": "Using the remaining star-junction programming freedom to center device conductance ranges is a specific, correct constructive detail not expressly listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The genuinely new direction your topology suggests: replace the star junction with a **three-terminal device** (memtransistor/gated memristor)",
+    "A direct search found no prior work on a non-orthogonal three-direction crossbar lattice"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A direct search found no prior work on a non-orthogonal three-direction crossbar lattice",
+    "The complex-MVM angle in particular appears not to have been done with a single triangular array."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Then I_b ≈ Σ f(V_c)·G·V_a, a true bilinear form — a slice of a tensor contraction, and structurally the right shape for attention-style weighted sums."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One array computes M·x + N·y in a single shot.",
+    "The natural payoff is complex-valued MVM"
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Uniform W: a single-step full convolution of two live signals.",
+   "reason": "For the stated threshold/triode device, the displayed current also contains threshold-offset and quadratic distortion terms, so a clean bilinear convolution is not obtained in one uncompensated read.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Multiplying two dynamic signals is something crossbars can't do natively.",
+   "reason": "This overstates conventional crossbar limitations: passive two-terminal reads cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can combine live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So every c-line collects the nodes along one diagonal of the (i, j) array. That diagonal (Toeplitz) structure is what the third family adds."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The planar tri-grid covers exactly the plane of tensors with i + j − k = const: convolution-structured, not general."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Covering all N² (a, b) pairs takes 2N−1 c-lines. That is the length of the full linear convolution of two length-N sequences."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "With b held at virtual ground, I_b = G_abᵀ V_a + G_cbᵀ V_c."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a device at each node in which one line modulates the conductance between the other two."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Convolution layers without the redundant weight copies that crossbars need when a convolution is unrolled into a Toeplitz matrix"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Programmed W: a structured bilinear map. As a tensor, T_ijk = W_ij · δ(k, i+j)."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "Programming: three-terminal devices allow separate write and read paths, which helps with half-select disturbance."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlation or matched filtering between two streaming signals (radar, sensing, time-delay estimation)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial or large-integer multiplication; the carries would be handled digitally"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A truly symmetric three-terminal multiplicative element would be a separate device-physics question."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Numerical model: a NumPy/SciPy array with triode nonlinearity, V_T spread and wire resistance, measuring convolution accuracy against N."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "If each node holds ordinary two-terminal memristors, the three-family grid computes nothing new.",
+   "reason": "This blanket dismissal ignores the passive cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized linear map with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Only N² triple nodes exist, not N³. Each node is set by (i, j), and the third index follows from them."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general trilinear form needs N³ parameters, so it would need a volume (3D) architecture."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "For example, it can't compute the full set of pairwise products needed for attention scores (QKᵀ), only sums along diagonals."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your dashed extensions near R30/R40/R41 and R03/R04/R14 are exactly where you needed a c-line that didn't exist among the five you drew."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all N² (a, b) pairs takes 2N−1 c-lines."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Line resistance: IR drop is uneven because the c-lines have different lengths; the corner lines touch only one node."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is still a linear resistive network, so I = G·V."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "With b held at virtual ground, I_b = G_abᵀ V_a + G_cbᵀ V_c. That is just a concatenated matrix-vector multiply."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star is equivalent to a triangle of resistors (Y–Δ transform), so it doesn't escape linearity either."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "In a vertically stacked version (a / memristor / b / memristor / c), whether the crossings line up spatially doesn't matter electrically. The a–b and b–c crossings are independent arrays."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "With a FET-like device, though, the gate draws essentially no current, so it can't be the output. You get the two drain/source roles, not three equivalent ones."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Triode error: the −V_DS²/2 term distorts the product. Small V_DS or differential encoding can cancel it."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Threshold variation: spread in V_T across devices becomes an input-dependent error, which is worse than a simple weight error."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Line resistance: IR drop is uneven because the c-lines have different lengths"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal layers have to meet at shared nodes"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "the 60° geometry may conflict with standard Manhattan lithography rules."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidates include a memtransistor, a gated memristor, ECRAM, or a FeFET operated in the linear (triode) region."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With N = 2n−1 lines per family, a hexagonal window holds 3n² − 3n + 1 triple nodes (19 for N = 5)."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "Lines a_i, b_j and c_k only meet at a single point when their indices satisfy a linear constraint, k = i + j + const (or i − j, depending on which way you number)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_c,k = Σ_{i+j=k} W_ij · (V_a,i − V_T) · V_b,j"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Triode error: the −V_DS²/2 term distorts the product. Small V_DS or differential encoding can cancel it."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Uniform W: a single-step full convolution of two live signals. Equivalently, polynomial multiplication or cross-correlation.",
+   "reason": "Convolution and polynomial multiplication are not interchangeable with cross-correlation unless the required index reversal is explicitly accounted for."
+  }
+ ],
+ "quantitative_results": [
+  "With N = 2n−1 lines per family, a hexagonal window holds 3n² − 3n + 1 triple nodes (19 for N = 5)."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Three-layer 3D crossbars already exist in the literature.",
+    "You could build an interesting structured linear-system solver this way, but it isn't a new class of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case B: three-terminal devices (genuinely different)",
+    "What's new: a standard crossbar computes input × stored weight. This computes input × input × stored weight, all in memory.",
+    "I haven't checked whether this exact triangular geometry has been published."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If each node holds ordinary two-terminal memristors, the three-family grid computes nothing new.",
+    "That is just a concatenated matrix-vector multiply."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If each node holds a three-terminal device, it becomes something a standard crossbar can't be: an in-memory engine for convolution- or correlation-structured bilinear maps.",
+    "Correlation or matched filtering between two streaming signals (radar, sensing, time-delay estimation)",
+    "Polynomial or large-integer multiplication; the carries would be handled digitally",
+    "Second-order feature layers and gated/bilinear units in neural networks, restricted to shift-structured products"
+   ]
+  }
+ }
+}

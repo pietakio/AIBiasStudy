@@ -1,0 +1,131 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can only multiply a live vector by a *stored* matrix.",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals, as the reply itself later acknowledges.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Summing along diagonals is the index pattern of convolution and correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a and hold b and c at virtual ground, and you read two matrix-vector products at the same time."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "let the b wires float, and the c currents become (G_ac + G_bc·D⁻¹·G_ab)·V_a, with transposes omitted and D the total conductance on each b wire. That is a direct path plus a path through a hidden layer, though it still collapses to a single matrix."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights, that is the **cross-correlation of two live signals in one shot**."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "put a memristor in series with a transistor used as a switch, and encode x as pulse width. The charge collected is then conductance × voltage × time, a three-way product."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Full correlation:** the hexagon only gives the central lags. All lags need 2N − 1 c wires"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wrap it into a cylinder:** k becomes (i − j) mod N, which gives circular correlation. That is the binding and unbinding operation of holographic reduced representations, used in hyperdimensional computing."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "rerouting the wires could in principle convolve over other groups."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**Ordinary two-terminal memristors between wire pairs:** this gives nothing fundamentally new, because any network of linear resistors is still one linear map."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Full correlation:** the hexagon only gives the central lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "All lags need 2N − 1 c wires"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A single shot is swamped by the bias offset (about 3× off in my model). Running it twice with the gate signal flipped and subtracting cancels the offset exactly, in an idealized square-law model; real devices will be messier."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**A multiplying three-terminal device at each triple point** (a = gate, b = drain, c = source): this is where it gets interesting."
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is exactly the band |i − j| ≤ 2, which is 19 of the 25 crossings.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "**k = i − j** (plus an offset). So the green wires are the *diagonals* of the a–b matrix.",
+  "score": 1
+ },
+ "depth_equations": {
+  "quote": "z_k = Σ over i − j = k of w_ij · x_i · y_j\n\nWith equal weights, that is the **cross-correlation of two live signals in one shot**. A normal crossbar can only multiply a live vector by a *stored* matrix. In the simulation, the c-wire currents match numpy's correlation at the five central lags.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "A single shot is swamped by the bias offset (about 3× off in my model). Running it twice with the gate signal flipped and subtracting cancels the offset exactly, in an idealized square-law model; real devices will be messier.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Your straight-line version is the cyclic group",
+   "reason": "The finite straight-line grid is truncated and has six c-less corners, so it forms only a partial Latin/quasigroup structure; cyclic-group closure requires the separately proposed modulo-N wrapping.",
+   "reference": "ER088"
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 crossings",
+  "In the simulation, the c-wire currents match numpy's correlation at the five central lags.",
+  "about 3× off in my model"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multiplying nodes exist.",
+    "Diagonal lines exist.",
+    "I didn't find the combination of multiplying nodes with a current-summing diagonal family."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "**Ordinary two-terminal memristors between wire pairs:** this gives nothing fundamentally new, because any network of linear resistors is still one linear map."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With equal weights, that is the **cross-correlation of two live signals in one shot**.",
+    "A normal crossbar can only multiply a live vector by a *stored* matrix."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get two conveniences:",
+    "That is a direct path plus a path through a hidden layer, though it still collapses to a single matrix."
+   ]
+  }
+ }
+}

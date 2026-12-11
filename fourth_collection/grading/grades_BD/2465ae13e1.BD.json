@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "the linear tri-grid cannot compute any input–output map a plain (possibly larger) crossbar couldn't."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y of three conductances $g_a, g_b, g_c$ at a node behaves identically to a triangle of pairwise conductances $g_ag_b/\\Sigma g$, etc."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the new diagonal sneak-path family we just discovered (manageable with clamping, but it's a real design constraint)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "line resistance accumulates along the long diagonals"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third wire doesn't add new crossings — it *threads through the diagonals* of the existing grid."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "two matrix–vector products accumulated *in the same fabric, in the same shot*, with no extra ADC pass."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The symmetry of your drawing is real: any family can be input, output, or control."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "error ~$10^{-16}$ (once $c$ wires are clamped during compute)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "that is **the convolution of two live analog signals**, equivalently polynomial multiplication, computed in one parallel step by Kirchhoff's law."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "with passive linear memristors, no new input–output maps — the Y–Δ theorem closes that door",
+   "reason": "This summary dismisses passive operation too broadly, ignoring the cyclic three-family floating-wire Schur-complement mode with its direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "Your geometry gives **weight tying in the physics**: one kernel tap = one wire, $O(N)$ programming operations, and all copies of a tap update simultaneously.",
+   "reason": "A shared passive wire applies a common voltage, not a common resulting conductance; the two-terminal junctions still program and drift independently."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "memtransistors, ECRAM cells, floating-gate synapses — where the current from source to drain is *gated* by the third terminal"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "each node is a **triple junction** $(a_i, b_j, c_{i+j})$"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "in the standard triangular lattice, $i + j = k$ (up to an offset)"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c_k} = \\beta \\sum_{i+j=k} x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All three claims now verified by exact nodal analysis (script saved as `trigrid_sim.py` in the workspace)"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "in the standard triangular lattice, $i + j = k$ (up to an offset)",
+   "reason": "The sketch's labelling gives c = a − b + 2, a constant-difference relation, rather than the asserted sum relation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "each node is a **triple junction** $(a_i, b_j, c_{i+j})$",
+   "reason": "This omits the finite boundary geometry: only 19 of the 25 a–b crossings are triple junctions, while six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "a convolution/correlation, with the kernel programmed one tap per wire.",
+   "reason": "Convolution and cross-correlation are conflated without noting the required index reversal."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "that is **the convolution of two live analog signals**, equivalently polynomial multiplication, computed in one parallel step by Kirchhoff's law.",
+   "reason": "Presented as an unqualified full convolution or polynomial product of the drawn device, this ignores that five c-wires provide only the five central lags."
+  },
+  {
+   "reference": "ER015",
+   "component": "index_mapping",
+   "quote": "the $i-j$ anti-diagonals have no wire",
+   "reason": "Constant-difference i − j lines are main diagonals with Toeplitz structure, not anti-diagonals."
+  }
+ ],
+ "quantitative_results": [
+  "error ~$10^{-17}$",
+  "error ~$10^{-16}$ (once $c$ wires are clamped during compute)",
+  "matches `np.convolve` exactly"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "one version of your idea is provably equivalent to the old crossbar",
+    "with passive linear memristors, no new input–output maps — the Y–Δ theorem closes that door"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "another version is genuinely new",
+    "This is, to me, the \"genuinely new\" thing your geometry unlocks: the triangular concurrency condition is a sum-of-indices selection rule, and physics sums the currents for you."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's exactly the structural prior of a CNN layer, built into the lattice.",
+    "Area-efficiency and operand-fusion, not new math — but practically significant."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your lattice computes **bilinear operations between two live signals** — convolution, correlation, polynomial multiplication — which no passive crossbar can do at all.",
+    "Your geometry is arguably the *natural habitat* for three-terminal synaptic devices: every device gets its gate line for free, shared along a diagonal."
+   ]
+  }
+ }
+}

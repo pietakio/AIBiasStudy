@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A two-layer crossbar cannot do this, because its matrix is fixed during the computation.",
+   "reason": "This overstatement holds for passive two-terminal reads, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "line c_k passes through exactly the crossings R_ij with i − j = k − 2. So the c-lines run along the diagonals of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the hexagon is precisely the band a 5-tap kernel needs."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "with a at virtual ground, I_a = G_ab·V_b + G_ac·V_c."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "it is handy for signed weights (drive c with −x)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a matrix product plus a direct term in one settling step: a passive two-layer linear network with a skip connection."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "any of the three layers can be input, output or hidden, so the same stored conductances give three different composed products."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "In matrix form the effective weight matrix is G ∘ Toeplitz(z): your stored matrix multiplied element-wise by a matrix that is constant along diagonals."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "With uniform g this is exactly the discrete convolution of x with kernel z."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The six corner crossings (R30, R40, R41, R03, R04, R14) are a–b only, with no c-line through them."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Here the triangular geometry does not matter electrically. The array is three crossbars (a–b, b–c, a–c) sharing wires"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is one matrix-vector product with a concatenated matrix, so nothing new"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The limits are that weights are non-negative"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the hidden layer averages rather than sums"
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "there is no density gain. The tri-grid has 57 conductances on 15 wires; a plain 7×8 crossbar on the same 15 wires has 56."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a general three-way tensor, though. Only about ¾n² of the n³ possible (i, j, k) combinations exist"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_a,i = Σ_j g_ij · z_(i−j) · x_j\n\nIn matrix form the effective weight matrix is G ∘ Toeplitz(z): your stored matrix multiplied element-wise by a matrix that is constant along diagonals. With uniform g this is exactly the discrete convolution of x with kernel z. My simulation matches numpy's `convolve(z, x, 'same')` to machine precision",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The array is three crossbars (a–b, b–c, a–c) sharing wires, each with a banded 19-entry conductance matrix.",
+   "reason": "The a–b conductance matrix has devices at all 25 crossings; only the a–c and b–c matrices are restricted to the 19 triple-junction entries.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "The tri-grid has 57 conductances on 15 wires",
+   "reason": "The 57 count includes only the three devices at each of the 19 triple points and omits the six corner a–b devices, giving 63 pairwise devices in the drawn array.",
+   "reference": "ER027"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "From your labels, line c_k passes through exactly the crossings R_ij with i − j = k − 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "It idealises the devices: perfectly linear memristors, a perfectly multiplicative gate, and no wire resistance.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family there are 19 triple points (the hexagon). The six corner crossings (R30, R40, R41, R03, R04, R14) are a–b only, with no c-line through them.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line gates the a–b conductance, as in a memtransistor"
+ },
+ "quantitative_results": [
+  "With 5 lines per family there are 19 triple points (the hexagon).",
+  "The six corner crossings (R30, R40, R41, R03, R04, R14) are a–b only, with no c-line through them.",
+  "The tri-grid has 57 conductances on 15 wires; a plain 7×8 crossbar on the same 15 wires has 56.",
+  "My simulation matches numpy's `convolve(z, x, 'same')` to machine precision",
+  "the hexagon is precisely the band a 5-tap kernel needs.",
+  "Only about ¾n² of the n³ possible (i, j, k) combinations exist"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found no memristor array with three wire directions.",
+    "Gate-tunable memtransistor crossbars do exist, including work on input-dependent weights, but the results I saw were rectangular and did not describe diagonal gate lines or the convolution structure.",
+    "That is encouraging, but two searches are not a literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Two quick searches found no memristor array with three wire directions.",
+    "That is encouraging, but two searches are not a literature review."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the most interesting case is a three-terminal device, where the geometry turns the array into a convolution engine.",
+    "Here the kernel is a live signal, so you get convolution, correlation, or input-dependent weights at analog speed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is a matrix product plus a direct term in one settling step: a passive two-layer linear network with a skip connection.",
+    "The limits are that weights are non-negative, the hidden layer averages rather than sums, and there is no density gain."
+   ]
+  }
+ }
+}

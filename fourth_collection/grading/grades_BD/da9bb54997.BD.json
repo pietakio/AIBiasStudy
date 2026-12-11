@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Choosing which line family is the output gives you **the three partial derivatives of the same three-way product**, and the simulation verifies all three.",
+   "reason": "A standard insulated-gate FET or memtransistor cannot provide all three current-readout rotations because its gate draws no DC channel current; this requires an explicitly hypothetical three-way symmetric multiplier.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "With uniform weights, **the C outputs are the full cross-correlation of the vectors on A and B, computed in one analog step.**",
+   "reason": "This contradicts the preceding assignment of the third line family as the transistor gate: an insulated C gate cannot simultaneously serve as the current-summing C readout bus.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, the c-line through junction R_ab is **c = a − b + 2**, which gives 19 triple junctions in a hexagon."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your hexagon is exactly **the middle slice of a 5×5×5 cube, cut across its long diagonal**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving A with x and B with y, the current on C is exactly C(x) + C(y), with no x·y term."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, **the C outputs are the full cross-correlation of the vectors on A and B, computed in one analog step.**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Flip one index and you get convolution, which is the same thing as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "the **gradient with respect to the kernel** (k)."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "standard 1T1R memory arrays (one transistor plus one memristor per cell) already have three line families. The transistor's gate line just runs parallel to one of the other two. Rotate the gate lines by 60° and you have your tri-grid."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That gives you some density and the ability to run several matrix-vector multiplications at once, but it doesn't compute anything new.",
+   "reason": "This blanket dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode and its termination-reconfigurable two-hop operator with a direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "unwanted leakage paths through the array get worse with three families.",
+   "reason": "Applied to the active gated junction under discussion, this is regime-misapplied: an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y-Δ transform (the standard rule that a star of three resistors behaves exactly like a triangle of three), that is the same as **three ordinary two-wire devices**: a–b, b–c and c–a."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Driving A with x and B with y, the current on C is exactly C(x) + C(y), with no x·y term."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So a linear tri-grid is three banded crossbars sharing one footprint."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "exact full correlation needs the whole n×n parallelogram, which takes 2n−1 C-lines."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon is the central, banded window of it."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If you stack the layers vertically, the middle wire ends up privileged."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor multiply is only approximately linear"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "C-lines have different lengths (3, 4, 5, 4, 3 junctions), so they load the circuit unequally."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar grid can only ever hold one slice of the full three-index object, roughly n² points out of n³."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Multi-terminal 2D memtransistors (Sangwan et al., Nature 2018) are another option."
+ },
+ "depth_structure": {
+  "quote": "c = a − b + 2, which gives 19 triple junctions in a hexagon.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "From your labels, the c-line through junction R_ab is **c = a − b + 2**",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Each junction then contributes w·x_a·y_b·z_c, and the whole array becomes a three-way weighted product, T(x,y,z) = Σ w·x_a·y_b·z_c, summed over the lattice points.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this with a full circuit simulation.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your drawing all three lines meet at each vertex.",
+   "reason": "The drawn device also has six corner a–b crossings without a c-wire, so not every a–b vertex is a triple junction and the a–b pairwise support is not restricted to |a−b| ≤ 2.",
+   "reference": "ER017"
+  },
+  {
+   "component": "equations",
+   "quote": "A transistor in its low-voltage linear (triode) region does roughly this: I ≈ k·V_gate·V_drain. Each junction then contributes w·x_a·y_b·z_c",
+   "reason": "The stated triode approximation does not derive a symmetric product of three independent terminal voltages; it describes a gated channel current whose terminal and gate roles must be specified.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "c = a − b + 2, which gives 19 triple junctions in a hexagon.",
+  "The 19 points are the cube points where (4−a) + b + c = 6, and the simulation confirms it.",
+  "I checked this with a full circuit simulation. Driving A with x and B with y, the current on C is exactly C(x) + C(y), with no x·y term.",
+  "The simulation matches `np.correlate(x, y, 'full')` exactly.",
+  "the simulation verifies all three.",
+  "C-lines have different lengths (3, 4, 5, 4, 3 junctions)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature yet, so I don't know whether someone has already built correlation-in-one-step on a 60° gated lattice."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The new thing: a junction that multiplies",
+    "With uniform weights, **the C outputs are the full cross-correlation of the vectors on A and B, computed in one analog step.**",
+    "Those are exactly the three operations backpropagation needs."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That gives you some density and the ability to run several matrix-vector multiplications at once, but it doesn't compute anything new."
+   ]
+  }
+ }
+}

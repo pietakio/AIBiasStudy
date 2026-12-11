@@ -1,0 +1,130 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire c_k passes through R_ij exactly when **k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "the output current is the sum of two matrix-vector products, I_c = G_acᵀ·V_a + G_bcᵀ·V_b."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_c = (G_acᵀ + G_bcᵀ·D⁻¹·G_abᵀ)·V_a, where D is the total conductance on each b wire. That is a matrix product with a skip connection and built-in normalisation, in one array."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That is a matrix product with a skip connection and built-in normalisation, in one array."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "c_k = Σ_j w · a_(j+k−2) · b_j, which is the **cross-correlation** of a and b."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Each b wire acts as a \"shift by j\" operator, so the kernel is a live signal on the wires and the weight-sharing is done by the geometry."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A full result needs 9 wires in the output family, which would also give your 6 lone crossings a partner."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "if the wires wrap around a cylinder, the rule becomes k = i − j mod N, which should give circular convolution."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid is not a full 5×5×5 tensor. Each (a, b) pair meets only once, so it gets exactly one c partner"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the output is still linear in the input voltages (superposition held in the simulation). So this case gives new ways to compose matrices, not a new class of function."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "It also has more sneak paths, because the network now contains triangles."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon only gives the middle 5 of the 9 output terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full result needs 9 wires in the output family, which would also give your 6 lone crossings a partner."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A real transistor is only approximately bilinear over a small signal range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "- **Read c:** c_k = Σ_j w · a_(j+k−2) · b_j, which is the **cross-correlation** of a and b.\n- **Read a instead:** you get the **convolution** of b and c.\n\nBoth matched numpy's `correlate` and `convolve` exactly in the simulation.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through R_ij exactly when **k = i − j + 2** (R00 on c2, R20 on c4, R01 on c1; shout if I misread your labels).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Both matched numpy's `correlate` and `convolve` exactly in the simulation.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points, plus the 6 a–b crossings outside the hexagon (R03, R04, R14, R30, R40, R41) that have no c wire.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is transistor-like: b is the gate, and the current from a to c is roughly w·V_a·V_b."
+ },
+ "quantitative_results": [
+  "That gives 19 triple points",
+  "the 6 a–b crossings outside the hexagon (R03, R04, R14, R30, R40, R41) that have no c wire",
+  "you get 57 conductances instead of 25",
+  "superposition held in the simulation",
+  "Both matched numpy's `correlate` and `convolve` exactly in the simulation.",
+  "the hexagon only gives the middle 5 of the 9 output terms.",
+  "A full result needs 9 wires in the output family"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "An [HP patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7763978) describes three nanowire layers stacked at 60°, but for memory storage.",
+    "[Systolic-RAM](https://sites.utexas.edu/CRL/files/2021/11/Systolic_RAM_ASSCC2021.pdf) broadcasts a convolution kernel as an analog voltage, but in a rectangular array.",
+    "I did not find the two combined, meaning a triangular grid used so the wiring itself does the convolution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here,, but it lives in the geometry plus a three-terminal device, not in the third layer of memristors by itself.",
+    "So this case gives new ways to compose matrices, not a new class of function."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Each b wire acts as a \"shift by j\" operator, so the kernel is a live signal on the wires and the weight-sharing is done by the geometry. A normal crossbar has to store a copy of the kernel in every row."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a matrix product with a skip connection and built-in normalisation, in one array.",
+    "So this case gives new ways to compose matrices, not a new class of function."
+   ]
+  }
+ }
+}

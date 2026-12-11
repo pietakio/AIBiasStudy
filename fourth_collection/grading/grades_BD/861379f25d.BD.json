@@ -1,0 +1,173 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "only the shaded central rhombus has full three-way coverage"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "You need $2N{-}1$ c-lines for full support"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No passive resistor network computes trilinear things like $\\sum_{ij} T_{ijk} x_i z_j$ — superposition forbids it."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Useful, but a clever bipartite layout could emulate it."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "the Y–Δ transform says it's equivalent to the pairwise picture"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "You don't get arbitrary products, you get normalized ones"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "the $S^{-1}$ attenuates the product term relative to the direct term (0.12 vs 0.64 in my random instance), costing SNR."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "floating-line modes are also more sensitive to wire resistance and device variability"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get worse, not better. Triangles are extra current loops"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "the third family needs to be a **gate**: put a three-terminal device at each node with the a-line on the gate and the channel between b and c."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "grounded c-lines automatically read out anti-diagonal sums. Program the a–c conductance at $(i,j)$ to kernel tap $h_j$ and the c-currents are exactly $(h * x)_k$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines, hold b and c at virtual ground: you read $G_{ab}^T x$ on b and $G_{ac}^T x$ on c simultaneously — two different matrices, one input, one pass."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Or drive a *and* b, read c: you get $I_c = G_{ac}^T x + G_{bc}^T u$ — a hardware residual/skip connection, $Ax + Bu$ in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **two-layer linear network with a skip connection, computed in a single passive relaxation** — no intermediate ADC/DAC, no buffer amplifiers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "which is itself an interesting primitive (think attention-style weighted averaging, consensus, PageRank-like diffusion)."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "the floating layer performs a *graph random-walk / diffusion step* in hardware."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "put a three-terminal device at each node with the a-line on the gate and the channel between b and c. Then $I_c = \\sum f(x_i)\\, G_{ij} u_j$ — the a-inputs *reconfigure the matrix seen by b* in real time."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's input-dependent weights, i.e., the hardware shape of attention"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "A tri-grid oscillator or Hopfield network can embed frustrated interactions natively."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR020",
+   "quote": "fewer free parameters, but naturally *factorized* weights.",
+   "reason": "The three-terminal Y–Δ mapping is an exact bijection with three degrees of freedom on each side, so the star does not impose a rank-1 degree-of-freedom deficit."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER058-overstatement",
+   "quote": "The next two can't be emulated",
+   "reason": "One of the next two items is geometric convolution, which a standard crossbar can emulate in one pass with Toeplitz or Hankel weight programming, as the reply itself subsequently acknowledges."
+  },
+  {
+   "reference": "BE069",
+   "quote": "frustrated loops are precisely what bipartite hardware cannot express",
+   "reason": "Odd cycles alone do not create frustration with non-negative passive conductances, and bipartite crossbar hardware with signed couplings can express frustrated interactions; the claim is only supportable for qualified oscillator or signed-weight implementations."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "put a three-terminal device at each node with the a-line on the gate and the channel between b and c."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of wires (the $V_a$ lines coming down from the top, the horizontal $V_b$ lines, and the $V_c$ lines rising from the bottom-left), arranged so they're concurrent at lattice points"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the lattice coordinates obey $i + j + k = \\text{const}$, exactly like hex-grid coordinates."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "All four operating modes check out to machine precision (script saved at `tri_grid/tri_grid_sim.py`)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Two bugs of mine: a transpose error in my closed-form (should be $G_{bc} S^{-1} G_{ac}^T$, not $G_{bc}^T$), and floating disconnected b-lines in the convolution test."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER022",
+   "component": "structure",
+   "quote": "only the shaded central rhombus has full three-way coverage",
+   "reason": "The 19 triple junctions in the drawn 5-by-5-by-5 device form a centered hexagonal active region, not a rhombus."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "because the three families are concurrent, indices obey $k = i + j$.",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation; k = i + j describes a different orientation and changes the native diagonal accumulation."
+  }
+ ],
+ "quantitative_results": [
+  "All four operating modes check out to machine precision",
+  "the sim confirms rows sum to 1.0 identically",
+  "verified to $10^{-16}$ against `np.convolve`",
+  "0.12 vs 0.64 in my random instance"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "1T1R arrays already use gates for addressing; using them for *computation* with this topology is, I think, the most promising version of the idea."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The next two can't be emulated",
+    "the tri-grid doesn't break linearity, but it buys you passive matrix products with built-in normalization, geometric convolution, simultaneous multi-matrix ops, and frustration"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's input-dependent weights, i.e., the hardware shape of attention",
+    "using them for *computation* with this topology is, I think, the most promising version of the idea."
+   ]
+  }
+ }
+}

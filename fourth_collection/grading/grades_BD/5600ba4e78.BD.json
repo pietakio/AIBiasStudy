@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar only does matrix × vector.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads are linear, but 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "What a lovely sketch",
+   "reason": "This is general praise of the sketch rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The big consequence is that **each c-line collects one diagonal of the a–b matrix.**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive the a-lines and hold b and c at virtual ground, you read out G_abᵀx and G_acᵀx at the same time."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "G_eff = G_ab + G_ac · D⁻¹ · G_bcᵀ"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "So the circuit physics does a normalized **matrix–matrix product** for free"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "and a banded matrix turns dense."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "a **quarter-square multiplier** made from square-law elements: ((x+y)² − (x−y)²)/4 = xy."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights W = 1, that is exactly the **cross-correlation of x and y** (lags −2 to +2 for your 5×5 sketch), computed in one analog step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That fits signal processing, attention-style dot products, or matched filtering really well."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "Whatever you put at a junction (say a star of three memristors joined at a center point), it reduces through the Y–Δ transform to three pairwise conductances: a–b, b–c and a–c. So the whole thing is equivalent to **three ordinary crossbars laid on top of each other**"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Should we try next: model a realistic memtransistor (subthreshold exponential or square-law), add noise and wire resistance, and see how clean the correlation output stays?"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat layout can never give a *full* N×N×N tensor. Three line families in a plane give at most about N² triple points."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full 3D cube of junctions needs lines indexed by pairs (N² lines per family)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's why the shaded region is a hexagon with 19 triple junctions. It's also why R30 and R40 sit outside it: no c-line passes through those crossings."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So in purely linear, fully clamped mode, there's no new function class."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive the a-lines and hold b and c at virtual ground, you read out G_abᵀx and G_acᵀx at the same time. That's handy, but it's the same as a wider crossbar."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Whatever you put at a junction (say a star of three memristors joined at a center point), it reduces through the Y–Δ transform to three pairwise conductances: a–b, b–c and a–c."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° rotation mainly changes which junctions exist."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "It's passive and lossy (no gain)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "The physics is the hard part: three metal layers with vias, good insulation where lines cross without a junction"
+  }
+ ],
+ "depth_equations": {
+  "quote": "z_k = Σ_{i−j = k−2} W_ij · xᵢ · yⱼ",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each with a banded sparsity pattern",
+   "reason": "The displayed banded G_ab mask omits the six corner a–b devices: G_ab has devices at all 25 a–b crossings, while only the a–c and b–c couplings are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "the readout lines line up with convolution/correlation for free.",
+   "reason": "Constant-difference diagonals natively accumulate cross-correlation; discrete convolution requires reversing one sequence or otherwise using constant-sum indexing, which the reply does not note.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The physics is the hard part: three metal layers with vias, good insulation where lines cross without a junction, and sneak-path currents when you program one device without disturbing its neighbors.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That's why the shaded region is a hexagon with 19 triple junctions. It's also why R30 and R40 sit outside it: no c-line passes through those crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **memtransistor** (Sangwan et al., *Nature* 2018), where one line gates the conductance between the other two"
+ },
+ "quantitative_results": [
+  "That's why the shaded region is a hexagon with 19 triple junctions.",
+  "The simulation matches this exactly.",
+  "With all weights W = 1, that is exactly the **cross-correlation of x and y** (lags −2 to +2 for your 5×5 sketch), computed in one analog step.",
+  "I checked it against `numpy.correlate` and it matches exactly, including the quarter-square version."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "With W = 1 the correlator doesn't need memristors at all. Programmable weights W_ij come in if you want *weighted* correlations, like learned filters.",
+   "reason": "This correctly observes that the unweighted correlator does not exploit memristive programmability and that stored junction weights add value for weighted or learned correlations; this specific caveat is not explicitly a dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The really new part: multiplying junctions → a built-in correlator",
+    "I'm not aware of prior work on exactly this triangular, three-family arrangement, but correlators and Toeplitz-unrolled crossbars exist"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with plain memristors the tri-grid mostly behaves like a familiar system in disguise",
+    "So the whole thing is equivalent to **three ordinary crossbars laid on top of each other**"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This geometry gives you two inputs multiplied together, and the readout lines line up with convolution/correlation for free.",
+    "That fits signal processing, attention-style dot products, or matched filtering really well."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's handy, but it's the same as a wider crossbar.",
+    "It's passive and lossy (no gain), but having \"a → hidden → b\" with no readout electronics in between is a nice trick.",
+    "an ordinary two-layer stacked 3D crossbar with a floating middle layer gets you something similar."
+   ]
+  }
+ }
+}

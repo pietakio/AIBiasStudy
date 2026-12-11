@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a normal crossbar needs two passes plus digital addition to do",
+   "reason": "A conventional crossbar with stacked row banks can sum two input-driven matrix-vector products in one analog step; the claimed need for two passes and digital addition is an overstatement.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A crossbar computes $Mx$ where $M$ is fixed and programmed. It can never multiply two *live* signals.",
+   "reason": "This holds for passive two-terminal reads, but conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Gate with the third line and half-select disturb vanishes by geometry",
+   "reason": "Triple-coincidence addressing can improve the selection margin, for example from V/2 toward V/3, but the dossier does not support the absolute claim that write disturb vanishes.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "That triple concurrency is the whole story, and it's what makes this different from just stacking crossbars."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The index conservation law $i+j=k$ in your wiring"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a **fused two-operand operation** (think residual connections, $Wx + Uh$ in an RNN cell, or predictor–corrector steps)"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If you wrapped the grid around a cylinder, the band would wrap into a **circulant** structure — which is exactly the matrix class of circular convolution."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights that is **exactly the convolution of two input vectors**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "the grid multiplies the polynomials $(3t^2+2t+1)(t^2-t+4)$ in a single shot"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "polynomial multiplication, cross-correlation, matched filtering, bilinear forms — all O(1)-time analog"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "device $(i,j)$ is the *only* device in the whole array that lies on $a_i$, $b_j$, *and* $c_{i+j}$ simultaneously. Any other device shares at most one of those three lines."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I'd suggest we next model realistic memtransistor I–V curves to see how clean the bilinear product can be made"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "electrically the tri-grid decomposes into three crossbars"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the $a{\\to}c$ and $b{\\to}c$ matrices are **banded** (that triangular staircase pattern) — the geometry only gives you $N$ of the $2N{-}1$ crossings per line."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance bites harder** than in a crossbar (Check 2: ~3% error at 1 Ω/segment, 13% at 5 Ω)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "with nonlinear $f$. You'd want differential pairs or log-domain (translinear) encoding to get a clean $x_i y_j$ product."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication**: three metal layers with 60° routing and devices connecting specific pairs at each triple point is harder than a 2-layer crossbar."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "**Fabrication**: three metal layers with 60° routing and devices connecting specific pairs at each triple point is harder than a 2-layer crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "your triple intersection is begging for a **three-terminal device** (memtransistor / gated memristor): a-line gates the channel between the b-line and c-line."
+ },
+ "depth_structure": {
+  "quote": "crossing at 60° so that **three wires meet at every node**",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "because the geometry enforces $k=i+j$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_c[k] = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Wire resistance bites harder** than in a crossbar (Check 2: ~3% error at 1 Ω/segment, 13% at 5 Ω) because current collected on a c-line has traveled through two other families' IR drops. Known problem, known mitigations (differential encoding, shorter lines, tiling), but it's a real engineering cost.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "three wires meet at every node",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions and six corner a–b crossings without a c-wire, so triple concurrency is not universal.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "because the geometry enforces $k=i+j$",
+   "reason": "The sketch's labeling gives c = a − b + 2, a constant-difference relation, rather than k = i + j.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_c[k] = \\sum_{i+j=k} w_{ij}\\, x_i\\, y_j$$",
+   "reason": "This anti-diagonal product sum is not the equation of the drawn device; its constant-difference diagonals natively collect a weighted cross-correlation unless an index order is reversed.",
+   "reference": "ER012"
+  }
+ ],
+ "quantitative_results": [
+  "the simulation confirms this to 0.003% with good wires",
+  "the grid multiplies the polynomials $(3t^2+2t+1)(t^2-t+4)$ in a single shot",
+  "~3% error at 1 Ω/segment",
+  "13% at 5 Ω"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is a genuinely different computational class",
+    "The three-terminal version is the exciting one",
+    "my search found nothing matching this topology in the literature"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The two-terminal version is \"only\" an efficiency/density/fusion win over existing crossbars — nice but incremental."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "polynomial multiplication, cross-correlation, matched filtering, bilinear forms — all O(1)-time analog",
+    "turning the array into a one-shot analog convolver of two live signals with programmable kernels"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you can drive **two** families and read the third, getting in one analog pass",
+    "The two-terminal version is \"only\" an efficiency/density/fusion win over existing crossbars — nice but incremental."
+   ]
+  }
+ }
+}

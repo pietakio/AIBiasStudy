@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A resistive network — no matter how clever the geometry — is **linear**: every output current is a linear function of the applied voltages. So the tempting dream (\"three wire families = a 3-tensor, so I can multiply two *input vectors* together, z = T(x,y)\") doesn't happen with passive memristors alone."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get richer (each node is now a Δ-loop, so a 1T1R-style selector question returns with a vengeance)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "finite wire resistance on the long diagonal b-lines"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE017",
+   "quote": "drive the c-lines with −x while a-lines carry +x: each node's two devices give you W = G⁺ − G⁻ *locally*. Verified: I_b = (A − C)x exactly."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a with x, c with u, read b: **I_b = Ax + Cu**. That's a linear state-space update (x' = Ax + Bu — Kalman filters, linear RNNs, SSM layers like Mamba's backbone) in a single analog step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "So you can cycle — drive a/read b, drive b/read c, drive c/read a — a **three-layer network folded into one array**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "virtual-ground readout makes them **orthogonal**: I scrambled all the a↔c devices and the b-readout changed by exactly 0.0."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "compute two projections of one input simultaneously (drive a, read b and c — hello, Q and K projections in attention)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "node (i,j) computes x_i·y_j-type products, and the incidence law i+j=m sums them along diagonals — giving you z_m = Σ x_i y_{m-i}, which is *polynomial multiplication / correlation of two live signals* in one analog step."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That's the planar slice of a true 3-tensor engine, and the slice the geometry selects is exactly the convolutional one."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of lines — the **a-lines** ... the **b-lines** ... and the **c-lines** ... — meeting in a triangular lattice with devices R_00–R_44 at the nodes, and the shaded rhombus is where all three families overlap."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three lines a_i, b_m, c_j pass through the *same point* only when **m = i + j**"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,m} = \\sum_i h_{m-i}\\,x_i = (h * x)_m$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Open problems worth chewing on: sneak paths get richer (each node is now a Δ-loop, so a 1T1R-style selector question returns with a vengeance), finite wire resistance on the long diagonal b-lines"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "three lines a_i, b_m, c_j pass through the *same point* only when **m = i + j**",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation with an offset, not m = i + j."
+  },
+  {
+   "reference": "ER022",
+   "component": "structure",
+   "quote": "the shaded rhombus is where all three families overlap",
+   "reason": "The 19 triple junctions form a hexagonal active region, while six corner a–b crossings lack a c-wire; the triple-covered region is not a rhombus."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "z_m = Σ x_i y_{m-i}, which is *polynomial multiplication / correlation of two live signals*",
+   "reason": "A constant-sum index expression is discrete convolution or polynomial multiplication, whereas cross-correlation requires an index reversal and is not interchangeable with it."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "A resistive network — no matter how clever the geometry — is **linear**",
+   "reason": "This presents an unstated small-signal linear-device idealization as a blanket property of passive memristors, overlooking possible mixing from intrinsic nonlinear I–V characteristics."
+  }
+ ],
+ "quantitative_results": [
+  "Consequences, all verified in simulation to ~1e-16",
+  "My sim output matched `np.convolve(h, x)` exactly.",
+  "I scrambled all the a↔c devices and the b-readout changed by exactly 0.0.",
+  "Standard crossbars pay 2× columns for negative weights (differential pairs)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "apply a programming pulse on c_k and you update the entire k-th diagonal (one shared filter tap) in parallel. Weight sharing enforced by geometry, not by software bookkeeping.",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program identical conductances or enforce common drift; each two-terminal junction remains independently programmed and variable."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "The specific move — *a third wire family whose incidence constraint hardwires Toeplitz structure* — appears to be yours.",
+   "reason": "This overstates novelty because diagonal third-family routing is known structural prior art, and the claimed passive hardwiring of shared Toeplitz weights is itself refuted."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "For the record, I searched and found nothing like this",
+    "The specific move — *a third wire family whose incidence constraint hardwires Toeplitz structure* — appears to be yours."
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "For the record, I searched and found nothing like this",
+    "I'd call that the \"phase 2\" version of your idea."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Native convolution — the headline result.",
+    "Signed weights inside a single node.",
+    "Fused multiply-add in one shot.",
+    "Three matrices, one array, crosstalk-free."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "then the triangle becomes genuinely bilinear",
+    "polynomial multiplication / correlation of two live signals* in one analog step"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you replace passive memristors with **gated three-terminal devices** (ECRAM-style, where the third wire modulates conductance rather than just carrying current)"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

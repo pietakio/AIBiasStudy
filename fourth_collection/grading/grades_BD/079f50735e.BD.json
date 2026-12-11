@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "the three ports are *role-symmetric*: any family can serve as input, output, or clamp, selected purely by the peripheral circuitry, per phase."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $x$ on port a, virtual-ground b and c: you read $I_b = A^{\\mathsf T}x$ *and* $I_c = C^{\\mathsf T}x$ simultaneously."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $x$ on a and $y$ on b, read c: $I_c = C^{\\mathsf T}x + B^{\\mathsf T}y$."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **product of two programmable matrices (with a conductance-sum normalization) computed in a single analog relaxation** — a two-layer linear network with no ADC/DAC at the hidden layer."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "or arguably a feature (it's a built-in normalization layer)."
+  },
+  {
+   "dossier_id": "EX042",
+   "quote": "three-phase/balanced ternary encodings on the three rails to get signed or complex weights from positive conductances"
+  },
+  {
+   "dossier_id": "EX046",
+   "quote": "whether iterating — ground a, drive c, float b — gives useful transpose-composition for in-memory gradient computation"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "No arrangement of linear conductances — triangular, hexagonal, or otherwise — can multiply two *signals* together, implement nonreciprocal maps, or produce nonlinearity."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Drawn in-plane, three wires at a point would short"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The normalization $D^{-1}$ is a constraint, but it's a known, programmable diagonal — absorbable into $B$, or arguably a feature (it's a built-in normalization layer)."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "the hidden-node voltage swing is attenuated by $D^{-1}$, so SNR at port c needs care"
+  },
+  {
+   "dossier_id": "CR030",
+   "quote": "Mode 3 is corrupted (deviation ~0.77 on an O(1) signal) if the direct a–c devices aren't depressed or absent."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get strictly worse. The three-way loops a→b→c→a"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "my simulation shows ~19% output error in Mode 1 if c merely floats"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "every mode *requires* active clamping of the non-participating port"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire-resistance scaling, since the shared-wire economy is exactly what degrades first in large arrays."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "physically this is three metal layers with three distinct device stacks (a–b, b–c, a–c vias)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = B^{\\mathsf T} D^{-1} A^{\\mathsf T} x, \\qquad D = \\mathrm{diag}(A^{\\mathsf T}\\mathbf 1 + B\\mathbf 1),$$ verified to ~1e-16.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "with $3N^2$ devices on $3N$ wires",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions and 57 delta devices, or 63 pairwise devices including the six corners, rather than the full 3N²=75 devices, which would require an offset-layout modification.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "structure",
+   "quote": "Your 5 c-lines across 25 nodes",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; the other six crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$k=(i+j)\\bmod N$",
+   "reason": "The sketch implies the affine difference relation c=a−b+2, not a cyclic constant-sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "translation-invariant programming ($C_{ik}=h_{k-i \\bmod N}$) yields cyclic convolution $I_c = h \\circledast x$ natively",
+   "reason": "The drawn straight-wire array has no toroidal wrap-around and therefore cannot natively produce the stated circular-convolution equation.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "The simulation confirms everything exactly (script saved as `trigrid.py`).",
+   "reason": "The claimed exact confirmation is overbroad because the simulated 25-node wraparound model does not match the drawn 19-triple-junction hexagonal device.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Your 5 c-lines across 25 nodes force the wrap-around $k=(i+j)\\bmod N$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "my simulation shows ~19% output error in Mode 1 if c merely floats, and Mode 3 is corrupted (deviation ~0.77 on an O(1) signal) if the direct a–c devices aren't depressed or absent.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With the junction convention above, your structure is a **passive 3N-terminal resistive multiport carrying three independent N×N conductance matrices** — $A$ (a–b), $B$ (b–c), $C$ (a–c) — with $3N^2$ devices on $3N$ wires.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "your structure is a **passive 3N-terminal resistive multiport carrying three independent N×N conductance matrices**"
+ },
+ "quantitative_results": [
+  "All the main modes verify to machine precision",
+  "verified to ~1e-16",
+  "Your 5 c-lines across 25 nodes",
+  "Also verified exactly.",
+  "reciprocity and passivity force the full $3N\\times3N$ admittance to be symmetric PSD (confirmed numerically)",
+  "~19% output error in Mode 1 if c merely floats",
+  "deviation ~0.77 on an O(1) signal"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Mode 3 — the one I find genuinely novel: single-pass two-layer composition.**",
+    "That's close to existing stacked technology",
+    "that symmetric three-matrix formulation and the floating-port composition mode appear to be the open space here."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A standard crossbar needs two passes with conversion in between; conversion is precisely where analog accelerators burn most of their energy.",
+    "The strongest claim to develop is **Mode 3**: single-relaxation computation of $B^{\\mathsf T}D^{-1}A^{\\mathsf T}x$ eliminates one full conversion stage per layer pair.",
+    "The elegance of the geometry is paid for in peripheral discipline."
+   ]
+  }
+ }
+}

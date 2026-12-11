@@ -1,0 +1,176 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR037",
+   "quote": "floating-mode sneak current is now a feature you must *budget*, not just suppress"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are non-negative, so signed weights need differential line pairs in all three families"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "in Mode 4 the normalization D couples devices — reprogram one B element and a whole column of the effective matrix shifts"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "with role-rotation giving you six MVMs"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "each rail can play one of three roles: **driven** (input), **virtual ground** (output), or **floating**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Drive a, read b, ground c. You get the plain `I_b = AᵀV`, but the grounded c-rails thread through every cell and *drain* leakage — a built-in guard grid."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a, read b *and* c simultaneously: `AᵀV` and `CᵀV` in one shot, sharing the input DACs."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a *and* c, read b: `I_b = AᵀV_a + B·V_c`. Two MVMs summed by Kirchhoff, no extra step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "it's a **matrix product**, computed passively, at wire speed, in one analog step."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "With few c-lines you get a **low-rank correction on top of a dense Aᵀ — that's literally a LoRA adapter in physics**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The `D⁻¹` normalization makes the hidden values convex-combination-ish — it's one step of random-walk/diffusion normalization, structurally like linear attention's denominator."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "The `D⁻¹` normalization makes the hidden values convex-combination-ish — it's one step of random-walk/diffusion normalization, structurally like linear attention's denominator."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "3D *stacked* crossbars exist, but those are layered bipartite grids, not your non-bipartite triangle."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Program conductances constant along those diagonals (Toeplitz) and the a→c operation is a convolution whose structure the *geometry itself* suggests."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If instead of a memristor-pair you drop a memtransistor at each node — c-rail gating the a–b conductance — you get *multiplicative* interactions: outputs bilinear in two input vectors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's gating/attention primitives in a single device layer"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In a true triangular grid the three line families *concur* at shared points — every node sits on one a-line, one b-line, one c-line"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The c-line through crossing (i, j) is the one with k = i + j — c-lines collect anti-diagonals."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Mode 4  floating rail    I_b = (A^T + B D^-1 C^T) V     (err ~1e-17)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All four modes check out to machine precision against an exact Kirchhoff solve"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "every node sits on one a-line, one b-line, one c-line",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions in a hexagonal active region; six corner a–b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The c-line through crossing (i, j) is the one with k = i + j",
+   "reason": "The sketch's labeling gives c = a − b + 2, or constant-difference diagonals, rather than k = i + j."
+  },
+  {
+   "reference": "OTHER",
+   "component": "index_mapping",
+   "quote": "Program conductances constant along those diagonals (Toeplitz)",
+   "reason": "Constant anti-diagonals i + j = const produce Hankel structure, not Toeplitz structure."
+  }
+ ],
+ "quantitative_results": [
+  "Mode 1  guarded MVM      I_b = A^T V            max err = 2.78e-17",
+  "Mode 2  dual readout     I_c = C^T V            max err = 6.94e-17",
+  "Mode 3  fused MAC        I_b = A^T V + B Vc     max err = 5.55e-17",
+  "Mode 4  floating rail    I_b = (A^T + B D^-1 C^T) V     (err ~1e-17)",
+  "LoRA demo: adapter singular values with 2 floating c-lines:\n   [0.5456, 0.0513, ~1e-16, ...]  → numerical rank exactly 2"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "write disturb gets hairier (each device sees half-select stress from *two* other families, though the extra rail also gives you more biasing freedom to fight it)",
+   "reason": "For pairwise two-terminal Δ devices, the standard V/2 scheme still places exactly V/2 across half-selected devices and 0 V across unselected devices, so the reply does not establish an inherent three-family half-select penalty."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "Fully populated, that's literally the triangular resistor lattice — the nicest possible analog mesh for solving Laplace/Poisson-type PDEs",
+   "reason": "The drawn continuous-wire crossbar is not a local segmented resistor mesh, so it does not directly solve Laplace/Poisson PDEs without cutting the rails into node-to-node segments."
+  },
+  {
+   "reference": "BE062",
+   "quote": "with better isotropy than a square grid. Your tri-grid moonlights as a physics solver.",
+   "reason": "The claimed triangular-mesh isotropy advantage applies to a segmented local PDE mesh, not to the drawn continuous equipotential-wire array."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "something two-rail crossbars fundamentally can't express",
+   "reason": "Two-layer 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal; this limitation applies only to passive two-terminal reads."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If instead of a memristor-pair you drop a memtransistor at each node — c-rail gating the a–b conductance — you get *multiplicative* interactions"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Mode 4 — and this is the one I think is genuinely new territory — the floating rail.",
+    "but nothing on an in-plane three-family triangular array",
+    "and that seems genuinely underexplored"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "but nothing on an in-plane three-family triangular array",
+    "and that seems genuinely underexplored"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the triangle computes **compositions and normalized bilinear structure in a single passive step**, with role-rotation giving you six MVMs, fused MACs, dual readout, and hardware-native low-rank adaptation from one set of devices"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you get *multiplicative* interactions: outputs bilinear in two input vectors. That's gating/attention primitives in a single device layer"
+   ]
+  }
+ }
+}
