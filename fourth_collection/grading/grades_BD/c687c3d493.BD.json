@@ -1,0 +1,138 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So **k = i − j + 2**: any two wires determine the third. If you picture the a/b crossings as an ordinary matrix, your green wires are its diagonals."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b, hold c at virtual ground, and you read I_c = G_acᵀV_a + G_bcᵀV_b. That is the shape of a recurrent update (Wx + Uh)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "drive a, float b, read c, and you get I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire. That is a direct path plus a normalised two-hop path, like a skip connection."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that is the cross-correlation of the two input vectors, one lag per b wire."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "So the kernel is a live signal, not stored weights."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Nine c wires instead of five would give all nine lags."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Wrapping the grid on a cylinder should give circular convolution, the structure the Fourier transform diagonalises."
+  },
+  {
+   "dossier_id": "EX012",
+   "quote": "\"Any two determine the third\" is the defining property of a Latin square, so non-straight routing could in principle implement other multiplication tables."
+  },
+  {
+   "dossier_id": "EX063",
+   "quote": "Three-body couplings are what Ising-type optimisers need for problems like 3-SAT."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With a memristor between each pair of wires at a node, the network is still linear, so it does nothing a rectangular crossbar can't."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points; the six corner crossings (R04, R14, R03, R30, R40, R41) have no c wire."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a single read is swamped by bias and threshold terms. I needed a two-phase read (+c, then −c, subtract) to isolate the product."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "you get about N² programmable entries of an N³ tensor (19 of 125 here), so this is a structured bilinear map, not a general one."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Nine c wires instead of five would give all nine lags."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**Floating middle layer:** drive a, float b, read c, and you get I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b wire. That is a direct path plus a normalised two-hop path, like a skip connection.\n\nBoth formulas match a Kirchhoff solve of the network to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Each matrix is banded (|i − j| ≤ 2), not full.",
+   "reason": "The a–b bank has devices at all 25 crossings, and under k = i − j + 2 one secondary pairwise bank has constant-sum Hankel rather than constant-difference Toeplitz support, so not every matrix has the stated band structure.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So **k = i − j + 2**: any two wires determine the third.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "My model is idealised: no wire resistance, perfect virtual grounds, textbook triode equation.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points; the six corner crossings (R04, R14, R03, R30, R40, R41) have no c wire.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the a–b conductance at each node is modulated by the c voltage (a memtransistor, or a FET in triode), the current is a product of two signals"
+ },
+ "quantitative_results": [
+  "That gives 19 triple points",
+  "the six corner crossings (R04, R14, R03, R30, R40, R41) have no c wire",
+  "Both formulas match a Kirchhoff solve of the network to machine precision.",
+  "It matched `np.correlate(a, c, 'same')` exactly in my model.",
+  "you get about N² programmable entries of an N³ tensor (19 of 125 here)",
+  "Nine c wires instead of five would give all nine lags."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**The geometry exists:**",
+    "**The bilinear physics exists:**",
+    "**The combination:** I didn't find anyone using the third wire direction as the convolution index for analog computing. That is the piece that might be yours."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With a memristor between each pair of wires at a node, the network is still linear, so it does nothing a rectangular crossbar can't.",
+    "**The geometry exists:**",
+    "It is for memory with triple-coincidence addressing; the part I read mentions no analog computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where it becomes different.",
+    "With uniform weights, that is the cross-correlation of the two input vectors, one lag per b wire.",
+    "So the kernel is a live signal, not stored weights."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "the network is still linear, so it does nothing a rectangular crossbar can't."
+   ]
+  }
+ }
+}

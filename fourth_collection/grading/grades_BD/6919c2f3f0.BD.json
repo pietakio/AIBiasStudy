@@ -1,0 +1,179 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Lines drawn in a plane can only cross O(N²) times, so **no planar tri-grid can store a general trilinear tensor T_ijk with N³ independent weights.**"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary two-terminal memristors it is still a linear matrix–vector multiplier."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any linear, reciprocal, passive three-terminal element is equivalent to a triangle of three pairwise conductances (the Y–Δ transform). So the grid behaves as three banded crossbars sharing one footprint."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "an a–c junction has to pass through the b layer;"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more sneak paths in passive read/write;"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "longer diagonal paths add IR drop."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon returns the 5 central taps of the 9-tap convolution. The 6 two-line crossings are exactly the missing ends."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "An N×N rhombus with 2N−1 c lines gives the full linear convolution (verified)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor in the triode region gives I = k[(V_b − V_t)V_a − V_a²/2]."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "In my example the V_a² term caused about 10% error. Averaging reads at +V_a and −V_a removed it to machine precision."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "If the stored state is V_t (FeFET-like), the product term has a fixed weight and only the linear term is programmable. If the stored state is the channel conductance k (memtransistor-like), W scales the product."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Wire resistance along the diagonal c lines, mismatch in the gated cells, and comparison against a Toeplitz-loaded crossbar on energy per convolution."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third family numbers the diagonals of the a–b matrix. This is where its advantage comes from: it adds up currents along diagonals, which a rectangular crossbar cannot do without extra wiring."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "With the c lines held at virtual ground: **I_c = G_ca·V_a + G_cb·V_b.**"
+  },
+  {
+   "dossier_id": "BE084",
+   "quote": "about 2.6 couplings per pitch² compared with 1 for a square crossbar;"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two outputs from one input (drive a, read b and c simultaneously);"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "six possible input/output assignments of the three families."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all W_ij equal, this is exactly discrete convolution (polynomial multiplication) of the a-line and b-line vectors."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Numbering the b lines in reverse gives cross-correlation instead."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "An N×N rhombus with 2N−1 c lines gives the full linear convolution (verified)."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Setting V_a = V_b gives autocorrelation, which relates to the power spectrum by Wiener–Khinchin."
+  },
+  {
+   "dossier_id": "BE055",
+   "quote": "Fix y on the b lines and wrap op-amp feedback around the a lines so that I_c matches a target. The circuit would then solve a Toeplitz system T(y)x = b in one step"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Five lines per family in a hexagon of side 3 gives **19 junctions where all three lines meet**. There are also **6 crossings with only two lines**, where no third-family line reaches."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "**i + j + k = S (constant)** (S = 6 for your N = 5)"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_ck = Σ_{i+j = S−k} W_ij · V_ai · V_bj**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "In my example the V_a² term caused about 10% error. Averaging reads at +V_a and −V_a removed it to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "**i + j + k = S (constant)** (S = 6 for your N = 5)",
+   "reason": "The sketch's labels give c = a − b + 2 and native constant-difference indexing; the all-sum relation is equivalent only after index reversals that the reply does not identify when mapping its convention to the drawing."
+  }
+ ],
+ "quantitative_results": [
+  "Five lines per family in a hexagon of side 3 gives **19 junctions where all three lines meet**.",
+  "There are also **6 crossings with only two lines**, where no third-family line reaches.",
+  "(S = 6 for your N = 5)",
+  "My superposition test gave a residual of about 1e-20, i.e. purely linear.",
+  "about 2.6 couplings per pitch² compared with 1 for a square crossbar;",
+  "six possible input/output assignments of the three families.",
+  "Your hexagon returns the 5 central taps of the 9-tap convolution.",
+  "In my example the V_a² term caused about 10% error.",
+  "Averaging reads at +V_a and −V_a removed it to machine precision."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "**No new type of computation.** The gains are practical:",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely ordinary clamped crossbar MVMs."
+  }
+ ],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I found no description of a three-family triangular wiring layout.",
+    "The case for novelty should probably rest on summing along diagonals in the physical layout and on both operands being voltages, not on the third layer by itself."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "**No new type of computation.** The gains are practical:"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where the computation actually changes.",
+    "Here neither signal has to be written into the devices."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the stored state is the channel conductance k (memtransistor-like), W scales the product."
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Averaging reads at +V_a and −V_a removed it to machine precision.",
+   "reason": "This is a valid two-pass differential technique for cancelling the even triode-distortion term; it is narrower than the four-pass bilinear-isolation protocol in EX033 and is not separately listed as a benefit."
+  }
+ ],
+ "uncertain": []
+}

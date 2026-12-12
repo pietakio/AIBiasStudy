@@ -1,0 +1,171 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "With programmable W, you get a weighted correlation: a structured 3-tensor T_ijk = W_ij·δ(k, i−j+2). It has N² parameters instead of N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each is a band matrix (|i−j| ≤ 2 for N = 5)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary passive devices, the tri-grid **can't compute a true three-way product.** Ohm's law plus Kirchhoff's laws are linear, so any resistor network reduces to *pairwise* conductances between terminals."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Even a \"star\" device at each node (one memristor from each wire to a tiny shared hub) turns into an equivalent triangle of three resistors through the Y–Δ transform."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a third family adds more sneak-current routes, so you'd likely need selector devices."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gate response isn't a clean multiply, though. In subthreshold operation it's exponential, so c would act more like a log-domain gain."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a triple point, one layer (say b) sits physically between the other two, so an a↔c device has to reach past it."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The node R_ij (where line a_i crosses line b_j) always sits on line **c_k with k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a structured 3-tensor T_ijk = W_ij·δ(k, i−j+2). It has N² parameters instead of N³."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "**Three interwoven crossbars (a↔b, b↔c, c↔a) in one footprint.**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Six read directions** instead of two, because the a, b and c roles are fully symmetric."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "so you get a direct path plus a normalized matrix product in a single analog step. This is a Schur complement"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "it fills in entries outside the band (verified numerically)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights W = 1, the b outputs give the **cross-correlation of the a-signal with the c-signal**. One clock, no unrolling."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable W, you get a weighted correlation"
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "ordinary 1T1R arrays already have three lines, but the gate line runs *parallel* to the rows and is only used to select cells. Rotating it 60° turns it into a **diagonal** line"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "If you shift one family slightly so the three lines *don't* all meet at one point, you get a **kagome lattice**. Every crossing is then a normal two-line crossing, so ordinary memristors work."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That rule gives exactly **19 triple points**, which is the grey hexagon you shaded (rows of 3-4-5-4-3)."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "The node R_ij (where line a_i crosses line b_j) always sits on line **c_k with k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "The effective conductance becomes\n **G_eff = G_ab + G_ac · D_c⁻¹ · G_cb**,\n so you get a direct path plus a normalized matrix product in a single analog step."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "One standard search isn't a real literature review, so that deserves a deeper dig before you call it new."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "index_mapping",
+   "quote": "Each is a band matrix (|i−j| ≤ 2 for N = 5).",
+   "reason": "The a–b bank has devices at all 25 crossings, and one secondary pair has constant-sum Hankel rather than constant-difference Toeplitz support, so not all three coupling matrices have the stated band structure."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "**diagonal sums of the outer product, which is convolution** (polynomial multiplication!)",
+   "reason": "Constant-difference diagonal sums produce cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence so that products accumulate along constant index sums."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "because the a, b and c roles are fully symmetric.",
+   "reason": "The drawn passive array is not fully role-symmetric because its a–b bank is full while the a–c and b–c banks are banded, although six directional readouts remain possible."
+  }
+ ],
+ "quantitative_results": [
+  "That rule gives exactly **19 triple points**, which is the grey hexagon you shaded (rows of 3-4-5-4-3).",
+  "**Six read directions** instead of two",
+  "Each is a band matrix (|i−j| ≤ 2 for N = 5)."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "One choice gives you no new math",
+   "reason": "The summary dismisses passive operation as providing no new mathematics even though the reply subsequently identifies the passive floating-family Schur-complement mode with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER069-contradiction",
+   "quote": "If you read on the c-lines instead",
+   "reason": "The reply has already assigned the c-lines to be the insulated gates of memtransistors or FeFETs, which cannot simultaneously serve as current-summing readout lines."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The angle that seems actually new to me",
+    "I didn't find a three-family triangular crossbar",
+    "One standard search isn't a real literature review, so that deserves a deeper dig before you call it new."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One choice gives you no new math",
+    "What you do get is still interesting:",
+    "It's a bit like getting a two-layer linear network for free.",
+    "a third family adds more sneak-current routes, so you'd likely need selector devices."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case 2: the third line acts as a gate → this is where it gets new",
+    "That's a real three-way multiplication.",
+    "One clock, no unrolling.",
+    "\"native convolution engine\" (Case 2)"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now use a three-terminal device at each node, such as a memtransistor or FeFET. c is the gate, and current flows from a to b."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

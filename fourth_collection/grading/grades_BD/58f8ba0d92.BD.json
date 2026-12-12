@@ -1,0 +1,187 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ordinary crossbars can't multiply two live signals.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your drawing, the green line through each node is set by the other two indices: **c = a − b + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar tri-grid can only hold N² of the N³ entries of a general 3-tensor, namely the convolution slice."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you made it a parallelogram, every a-b pair would become a triple point, but you'd need 2N−1 = 9 green lines. That's exactly the length of a full linear convolution."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "try a toroidal version where wraparound gives full circular convolution. Convolution there turns into Fourier-domain multiplication"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the red lines and read yellow and green together, which gives two matrix-vector products at once."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **weighted correlation of two live analog signals**, computed in a single step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is set by voltages, not by reprogramming memristors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's exactly what attention (Q·Kᵀ), matched filtering, radar time-delay estimation and polynomial multiplication need."
+  },
+  {
+   "dossier_id": "EX033",
+   "quote": "One idea: square-law devices plus the identity xy = ¼[(x+y)² − (x−y)²]."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Rotating the roles gives you the gradients. For z = x⋆y, the gradient for x comes from driving b and c and reading a. The gradient for y comes from driving a and c and reading b."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A symmetric three-terminal multiplying element is an open question."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Whether you wire them as a triangle (one between each pair of lines) or a star (each line to a shared center node)"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Getting all N³ would take three families of *planes*, which is a 3D fabrication nightmare."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But a standard crossbar could do the same, so this version isn't new in kind.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode with a direct skip path, which is not captured by considering only clamped dual readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid can only hold N² of the N³ entries of a general 3-tensor, namely the convolution slice."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Getting all N³ would take three families of *planes*, which is a 3D fabrication nightmare."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's why you get 19 triple points and not 25: the hexagon is the symmetric cut where every family has N lines."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you made it a parallelogram, every a-b pair would become a triple point, but you'd need 2N−1 = 9 green lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Two-terminal memristors (passive, linear). Whether you wire them as a triangle (one between each pair of lines) or a star (each line to a shared center node), Kirchhoff gives I = L·V"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You do get something useful: drive the red lines and read yellow and green together, which gives two matrix-vector products at once. But a standard crossbar could do the same"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of resistors is electrically identical to a triangle of resistors. The result is three ordinary crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths and IR drop get worse with more lines per node, so you'd probably need selectors."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A transistor treats its gate differently from its channel, so the three families can't really swap roles."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Sneak paths and IR drop get worse with more lines per node, so you'd probably need selectors."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three lines can't all touch at one point. A plausible build: red lines on the bottom layer, yellow in the middle, green on top, a device stacked vertically at each triple point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_c = \\sum_a w_{a,c}\\, x_a\\, y_{a-c+2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Your tri-grid has the convolution index structure built into it.",
+   "reason": "With c = a − b + 2, the native diagonal sums are cross-correlation; discrete convolution and polynomial multiplication require reversing one input's index order, which the reply does not note.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "c = a − b + 2. R00 is on c2, R01 on c1, R02 on c0",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A transistor treats its gate differently from its channel, so the three families can't really swap roles. A symmetric three-terminal multiplying element is an open question.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That's why you get 19 triple points and not 25: the hexagon is the symmetric cut where every family has N lines.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Three-terminal devices (memtransistor, FeFET, etc.)."
+ },
+ "quantitative_results": [
+  "That's why you get 19 triple points and not 25",
+  "you'd need 2N−1 = 9 green lines",
+  "My simulation matches `np.correlate` exactly.",
+  "I checked the x-gradient against finite differences and it matches."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-gate MoS₂ memtransistor crossbars already multiply two inputs for \"higher-order\" layers and attention",
+    "I found nothing using a **triangular arrangement of three line families** where the geometry itself supplies the convolution structure",
+    "One quick search isn't a real prior-art check, but it looks like open ground."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But a standard crossbar could do the same, so this version isn't new in kind."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a **weighted correlation of two live analog signals**, computed in a single step.",
+    "The kernel is set by voltages, not by reprogramming memristors.",
+    "Rotating the roles gives you the gradients."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You do get something useful: drive the red lines and read yellow and green together, which gives two matrix-vector products at once.",
+    "But a standard crossbar could do the same, so this version isn't new in kind."
+   ]
+  }
+ }
+}

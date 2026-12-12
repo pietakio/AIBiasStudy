@@ -1,0 +1,180 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The triality survives. By the symmetry of i + j + k, you can read out on a, b or c and get convolution/correlation variants from the same hardware.",
+   "reason": "The reply has already assigned c to the transistor gate; an insulated gate cannot also serve as a current-summing readout bus, so an asymmetric FET/memtransistor implementation does not preserve all three readout directions.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because the junctions exist only where i + j + k = constant, **the wiring itself is the support of the convolution tensor.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's a 19-parameter slice of a 125-entry trilinear tensor, and the geometry picks the slice."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With all weights equal to 1, the 5-line hexagon outputs exactly `np.convolve(x, z, 'same')`, the middle 5 of the 9 full convolution terms."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Reaching all 9 terms would need 9 b-lines, a triangular patch instead of a hexagon."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The output is just \"matrix × a-voltages + matrix × c-voltages\", which one ordinary 10×5 crossbar can do."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The modest gain is \"triality\": any family can be the input or the output, so one array gives 6 directional maps instead of the usual forward and transpose."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the junctions are three-terminal multiplying cells, the triangular geometry builds a convolution into the wiring."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here, holding z on the c-lines programs a Toeplitz/Hankel matrix on the fly with no writes."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Stored weights wᵢⱼ make it a learnable generalisation of convolution."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "The options are a \"star\" (three memristors meeting at a floating internal node) or a \"delta\" (memristors between a–b, b–c and a–c)."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "if you shift one family so the lines don't meet at triple points, you get a kagome pattern with only pairwise crossings."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "the next step could be a SPICE-style simulation of a realistic transistor-plus-memristor cell to see how closely it really computes convolution."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "if the junctions are ordinary memristors, the tri-grid doesn't compute anything a normal crossbar can't.",
+   "reason": "This broad passive-regime dismissal ignores the floating-family Schur-complement mode, which produces a two-layer normalized matrix product with a direct skip path in one passive settling step.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It's a 19-parameter slice of a 125-entry trilinear tensor, and the geometry picks the slice."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With all weights equal to 1, the 5-line hexagon outputs exactly `np.convolve(x, z, 'same')`, the middle 5 of the 9 full convolution terms."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Reaching all 9 terms would need 9 b-lines, a triangular patch instead of a hexagon."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "the 6 crossings with no c-line behave differently from the 19 triple points. They need to be either removed or deliberately used."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way the network is still Ohm's law plus Kirchhoff's laws, so it's still **linear**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The output is just \"matrix × a-voltages + matrix × c-voltages\", which one ordinary 10×5 crossbar can do."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "The options are a \"star\" (three memristors meeting at a floating internal node) or a \"delta\" (memristors between a–b, b–c and a–c)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star-delta transform makes a star junction exactly equivalent to a delta junction with $G_{ab} = G_aG_b/(G_a+G_b+G_c)$, so the two choices compute the same kind of thing."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "In a real transistor the current also has offset terms (e.g., −V_th·V_a). A ferroelectric transistor (FeFET) with a programmable threshold gives you a programmable *offset*, not a multiplicative weight."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_{i} w_{ij}\\, x_i\\, z_{\\,S-i-j}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Reaching all 9 terms would need 9 b-lines, a triangular patch instead of a hexagon.",
+   "reason": "Although nine output/third-family lines are needed under the stated port assignment, retaining every product of two five-element inputs requires all 25 input-pair junctions on a rhombus/parallelogram, not a triangular patch.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In a triangular lattice, every triple point (aᵢ, bⱼ, cₖ) satisfies **i + j + k = constant** (after choosing an index direction for each family).",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a real transistor the current also has offset terms (e.g., −V_th·V_a). A ferroelectric transistor (FeFET) with a programmable threshold gives you a programmable *offset*, not a multiplicative weight. A 1T1R cell gives a weight, but it's only approximately multiplicative.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, that gives **19 triple junctions**: your shaded hexagon. The other 6 a–b crossings (your R30, R40, R41, R03, R04, R14) are outside it and have no c-line.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "For example, a transistor in its linear (triode) region with the gate on c and source/drain on a and b gives I ≈ w·V_c·V_a."
+ },
+ "quantitative_results": [
+  "With 5 lines per family, that gives **19 triple junctions**: your shaded hexagon.",
+  "The other 6 a–b crossings (your R30, R40, R41, R03, R04, R14) are outside it and have no c-line.",
+  "The output is just \"matrix × a-voltages + matrix × c-voltages\", which one ordinary 10×5 crossbar can do.",
+  "The tri-grid actually has *fewer* couplings (19 per pair of families) than three separate full crossbars (25 per pair).",
+  "one array gives 6 directional maps instead of the usual forward and transpose.",
+  "With all weights equal to 1, the 5-line hexagon outputs exactly `np.convolve(x, z, 'same')`, the middle 5 of the 9 full convolution terms.",
+  "Reaching all 9 terms would need 9 b-lines, a triangular patch instead of a hexagon.",
+  "It's a 19-parameter slice of a 125-entry trilinear tensor, and the geometry picks the slice."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Arrays with three line families already exist (1T1R word/bit/source lines, MoS₂ memtransistor crossbars), but they're rectangular and use the third line for selection, not as an operand.",
+    "a quick search found convolution-on-crossbar work and 3D stacked crossbars, but nothing with a triangular three-family geometry.",
+    "One search isn't a novelty check, though; a proper patent and literature search would be needed before claiming that."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So with passive two-terminal devices, I don't think it's new in what it can compute.",
+    "That's basically existing 3D stacked crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the junctions are three-terminal multiplying cells, the triangular geometry builds a convolution into the wiring.",
+    "Both operands are live voltages.",
+    "Here, holding z on the c-lines programs a Toeplitz/Hankel matrix on the fly with no writes."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So with passive two-terminal devices, I don't think it's new in what it can compute.",
+    "The modest gain is \"triality\": any family can be the input or the output, so one array gives 6 directional maps instead of the usual forward and transpose."
+   ]
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar always multiplies a stored, slowly programmed matrix by one input.",
+   "reason": "This overstates conventional crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The index rule from the geometry, k = i − j + const, is exactly the index rule of a cross-correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get two banded matrix-vector products at once, I_b = G_abᵀV_a and I_c = G_acᵀV_a."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This works like a normalized two-layer linear network, done physically in one step with no extra electronics."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "So weights multiply each other, but they are still fixed weights."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The bonus is that the tri-grid's connection pattern contains triangles, which a plain crossbar's can't, so it's more compact."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A square grid with one family of diagonal lines is electrically identical, which helps if you ever want to fabricate it."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With β = 1, the simulation confirms that each b-line outputs the correlation of the a-signal and c-signal at one lag (lags +2 to −2)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Use your full parallelogram instead (all 25 a/b crossings plus 9 c-lines) and you get a complete 1-D convolution layer."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is supplied as voltages, not written into the memristors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The tri-grid takes two live inputs plus a stored weight, so it computes a three-way product instead of a two-way one."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "The gates draw no DC current"
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "Your sketch looks like an analog, in-memory, static version of it, and both produce banded structures."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "The −βV_T·V_a term is a fixed linear term, and it's actually usable as a second set of stored weights."
+  },
+  {
+   "dossier_id": "EX038",
+   "quote": "Look into a version with all three families unconnected but one, where the network settles to the solution of a linear system."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate with a real triode device model, including wire resistance (IR drop) and device variation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Any resistor network is described by a Laplacian, and you can reproduce this one with a 2N×2N crossbar plus a few external wires.",
+   "reason": "The asserted crossbar equivalence omits the dedicated intermediate-line construction needed to reproduce the three-family connectivity; external wires alone do not supply it.",
+   "reference": "ER008-dismissal"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "The honest catch is that this is not a new kind of computation. Any resistor network is described by a Laplacian"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A \"star\" node (three memristors joined at a shared, unconnected centre point) behaves exactly like three direct links with conductances G_xy = g_x g_y / (g_a+g_b+g_c)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Also, only the pattern of connections matters, not the angles. A square grid with one family of diagonal lines is electrically identical"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With β = 1, the simulation confirms that each b-line outputs the correlation of the a-signal and c-signal at one lag (lags +2 to −2). Use your full parallelogram instead (all 25 a/b crossings plus 9 c-lines) and you get a complete 1-D convolution layer."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Use your full parallelogram instead (all 25 a/b crossings plus 9 c-lines)"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full matrix-matrix product needs N³, which would take a 3-D arrangement or time-multiplexing, as in Kung's design."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the layout is flat, you only get the slice of the full three-way table where the indices satisfy i − j − k = const. That means correlations and convolutions, not arbitrary three-way products."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In its linear (triode) region a transistor gives I ≈ β[(V_c − V_T)V_a − V_a²/2]. The V_a² error cancels if you drive the a-lines differentially (+V_a and −V_a)."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The −βV_T·V_a term is a fixed linear term"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each node, such as a memtransistor (a memristor with a transistor-like gate), a FeFET, or a 1T1R cell."
+ },
+ "depth_structure": {
+  "quote": "With N = 5 lines per family you get the 19-node hexagon (in general (3N²+1)/4 nodes, against N² for a crossbar). Each pair of families is linked through a banded matrix, as the figure shows: G_ab and G_ac are bands, and G_bc is a band running along the other diagonal.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "I_{b_j} = \\sum_i \\beta_{ij}\\, V_{a_i}\\, V_{c_{\\,i-j+2}}",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Device physics isn't perfectly bilinear. In its linear (triode) region a transistor gives I ≈ β[(V_c − V_T)V_a − V_a²/2]. The V_a² error cancels if you drive the a-lines differentially (+V_a and −V_a).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each crossing point lies on one line from each of the three families",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-line.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "Each pair of families is linked through a banded matrix, as the figure shows: G_ab and G_ac are bands, and G_bc is a band running along the other diagonal.",
+   "reason": "G_ab has devices at all 25 a-b crossings, including the six c-less corners; only the a-c and b-c coupling matrices are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Use your full parallelogram instead (all 25 a/b crossings plus 9 c-lines) and you get a complete 1-D convolution layer.",
+   "reason": "Summation on constant-difference indices produces cross-correlation; calling it discrete convolution without reversing one input conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "G_\\text{eff} = G_{ab} + G_{ac}D_c^{-1}G_{bc}^T",
+   "reason": "The transpose convention is inconsistent with the preceding I_b = G_abᵀV_a relation; the b-output Schur-complement operator is G_abᵀ + G_bcD_c⁻¹G_acᵀ under that convention.",
+   "reference": "ER118"
+  }
+ ],
+ "quantitative_results": [
+  "With N = 5 lines per family you get the 19-node hexagon (in general (3N²+1)/4 nodes, against N² for a crossbar).",
+  "a 15×15 matrix built from all the conductances",
+  "With β = 1, the simulation confirms that each b-line outputs the correlation of the a-signal and c-signal at one lag (lags +2 to −2).",
+  "Use your full parallelogram instead (all 25 a/b crossings plus 9 c-lines) and you get a complete 1-D convolution layer."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I couldn't find anyone proposing three line families on a triangular memristor grid. The nearest work I found is a 2025 MoS₂ memtransistor crossbar paper that uses the gate to adjust weights at run time, but in an ordinary square layout. A quick search isn't proof of novelty, though."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If that device lets one line control the current between the other two, you get something a normal crossbar can't do.",
+    "The kernel is supplied as voltages, not written into the memristors.",
+    "The tri-grid takes two live inputs plus a stored weight, so it computes a three-way product instead of a two-way one."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The honest catch is that this is not a new kind of computation.",
+    "This works like a normalized two-layer linear network, done physically in one step with no extra electronics. That's a nice property.",
+    "The bonus is that the tri-grid's connection pattern contains triangles, which a plain crossbar's can't, so it's more compact."
+   ]
+  }
+ }
+}

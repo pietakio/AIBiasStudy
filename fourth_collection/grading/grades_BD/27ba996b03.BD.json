@@ -1,0 +1,173 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of passive linear resistive elements — regardless of topology — satisfies superposition: terminal currents are $I = GV$ with $G$ a symmetric conductance matrix. So the tri-grid **cannot enlarge the function class beyond linear maps of the input voltages**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Three ideal wires cannot simply be joined there (they would short), so the natural element is a floating internal node connected to the three wires through three conductances — a Y of three memristors, or a genuine three-terminal device."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "in the wye variant the internal node is not directly contactable, so programming the three legs of a Y independently needs a careful bias protocol"
+  },
+  {
+   "dossier_id": "CR040",
+   "quote": "the delta variant adds $b$–$c$ couplings that load the array only if the virtual grounds are imperfect — TIA input impedance requirements are tighter."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal directions at 60° is non-Manhattan, unusual for CMOS BEOL but unproblematic for research-scale RRAM stacks"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "That is $Ax + Bu$ in a single analog step — exactly the state-space update of a linear dynamical system, a Kalman predict step, or the $Wx + Uh$ core of a recurrent network, with no intermediate digitization or summing stage."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a alone, ground b and c: you read $G_{ab}^T V_a$ and $G_{ac}^T V_a$ *concurrently* on two output ports — two different projections of one input, in one step"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The same physical array serves six input/output configurations (and reciprocity gives you the transposed maps for free, as in backprop-on-crossbar schemes)"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Because devices exist only where $i+j+k = N-1$, the output on $c_k$ sums over the anti-diagonal $i+j = N-1-k$."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "the third conductance $G_b$ acts as a per-synapse divisive normalizer/gain control"
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "the weight is a product-over-sum of two stored values"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "three-terminal memtransistors/ionic FETs, where one wire family gates the conductance seen between the other two"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "with all wires either driven or virtually grounded during compute, sneak currents are controlled exactly as in standard crossbars"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "electrically, the delta reading is equivalent to a two-layer *vertically stacked* crossbar (a over b over c) *plus* the direct a–c layer — which suggests a conventional-process implementation path that doesn't require triangular lithography at all."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "**Programming/selection:** the half-select problem worsens — writing one device now requires bias management across three wire families",
+   "reason": "For pairwise two-terminal delta devices, holding all unselected wires at the midrail preserves the standard exact V/2 half-select protocol, so the third family does not inherently worsen half-select disturbance."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "— a convolution/polynomial multiplication enforced by *geometry*, not by replicated programming.",
+   "reason": "The geometry enforces diagonal index support, but passive junction conductances along a diagonal must still be programmed independently and can drift independently; it does not enforce kernel weight sharing."
+  },
+  {
+   "reference": "ER057-overstatement",
+   "quote": "Within the linear class, the three-port structure provides capabilities a standard two-layer crossbar does not",
+   "reason": "The subsequently presented fused two-input sum and simultaneous dual projections can also be performed in one step by conventional crossbars with stacked row banks or dual column banks."
+  },
+  {
+   "reference": "ER071-overstatement",
+   "quote": "then $I_c \\propto g(V_a)\\,V_b$ natively, and the tri-grid becomes a true tensor-contraction engine",
+   "reason": "A generic gated conductance g(V_a) does not by itself provide a programmable bilinear weight, and the planar tri-grid contracts only its O(N^2) diagonal tensor slice rather than an arbitrary full rank-3 tensor."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "time-multiplexing the memristive state dynamics (slow input writes state, fast input reads), which is the standard trick but maps very cleanly onto the three-port geometry.",
+   "reason": "This is a plausible state-dependent operating proposal, but no device model or pulse protocol is supplied to establish that it yields the desired two-live-input products."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "three-terminal memtransistors/ionic FETs, where one wire family gates the conductance seen between the other two"
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "For $N=5$ this gives the 15 triple points, which matches the triangular interior of your sketch."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "lines $a_i$, $b_j$, $c_k$ are *concurrent* at a single point if and only if $i+j+k = N-1$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c(k) = \\sum_i g(N-1-k-i)\\, x_i = (g * x)(N-1-k)$$\n\n— a convolution/polynomial multiplication enforced by *geometry*, not by replicated programming. In a square crossbar, implementing a Toeplitz operator wastes $O(N^2)$ devices carrying $N$ distinct values and relies on programming them consistently; here the shift structure is structural, and the kernel occupies one device set per diagonal. The numerical check against `np.convolve` agrees to 10⁻¹⁴."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All four claims verify to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ are *concurrent* at a single point if and only if $i+j+k = N-1$.",
+   "reason": "The sketch's drawn labeling implies c = a - b + 2, a constant-difference relation, rather than the reply's constant-sum relation."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "For $N=5$ this gives the 15 triple points, which matches the triangular interior of your sketch.",
+   "reason": "The drawn 5-wire-per-family device has 19 triple junctions in a hexagonal active region, with six a-b corner crossings lacking a c-wire, not a 15-node triangular interior."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "A targeted search found no prior triangular-lattice/three-family crossbar proposal.",
+   "reason": "This literature conclusion is too broad because three-wire 60-degree memory layouts and diagonal select/gate-line crossbar structures exist in prior art."
+  }
+ ],
+ "quantitative_results": [
+  "All four claims verify to machine precision.",
+  "For $N=5$ this gives the 15 triple points, which matches the triangular interior of your sketch.",
+  "I verified superposition explicitly for the wye lattice (residual ~10⁻²¹ A).",
+  "The numerical check against `np.convolve` agrees to 10⁻¹⁴.",
+  "The same physical array serves six input/output configurations"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A targeted search found no prior triangular-lattice/three-family crossbar proposal.",
+    "Notably, none of these exploit the $i+j+k = \\text{const}$ concurrency structure — that aspect, and the ratiometric wye weight, appear to be the defensible novel claims."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A targeted search found no prior triangular-lattice/three-family crossbar proposal."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The one-shot $Ax + Bu$ capability, the geometry-enforced convolution at triple points, and the divisive weight normalization are concrete, verifiable advantages, and the third of these has no flat-crossbar equivalent."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "To get genuine $x_i y_j$ products you need nonlinear or state-dependent devices at the triple points.",
+    "then $I_c \\propto g(V_a)\\,V_b$ natively, and the tri-grid becomes a true tensor-contraction engine"
+   ]
+  }
+ }
+}

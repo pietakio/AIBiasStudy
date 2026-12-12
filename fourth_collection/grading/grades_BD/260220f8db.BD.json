@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal cell at each node, the triangular geometry naturally computes a weighted correlation of two input vectors in one step."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If the c-lines ran along the other diagonal (i + j = const), you'd get a **convolution**, the same operation used in polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If the c-lines ran along the other diagonal (i + j = const), you'd get a **convolution**, the same operation used in polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That's the form of correlation detectors, matched filters, and attention-style scores."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "Here both x and y are live inputs, not one stored matrix. That's the form of correlation detectors, matched filters, and attention-style scores."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That's a **three-factor learning rule** (pre-synaptic, post-synaptic, plus a modulator), where the modulator z acts per lag."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Industry 1T1R arrays already have three line families: word line, bit line and source line. But the source line runs parallel to one of the others, so products just pile up along rows. Your idea amounts to **rotating the third family onto the diagonal**, and that rotation is what turns the sum into a correlation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, a three-layer grid can only compute the same kind of thing a normal crossbar does, and with fewer weights.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic floating-family Schur-complement operating mode with a direct skip path, even though the narrower claims about linearity and the absence of live-signal multiplication are valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a flat plane, three line families can only meet three at a time along one linear constraint on their indices. So you get about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "You only reach the slice k = j − i + const of the full weight tensor, not all N³ entries. A true three-index contraction would need a 3D structure."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**A c-line only runs through 19 of those 25 crossings** the 3-4-5-4-3 hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A sum of currents through linear devices can never multiply two input signals together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and b while reading c gives **I_c = G_acᵀ V_a + G_bcᵀ V_b**. That's just one matrix multiply applied to the stacked input [V_a; V_b], which a plain rectangular crossbar already does."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it can't connect three wires by itself. At each triple point you'd need one of two arrangements:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The star version is exactly equivalent to a delta with g_ab = g_a·g_b/(g_a+g_b+g_c) (the standard star–delta transform), so it's not new either."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Only the wiring matters to a circuit, not the drawing. A triangular lattice is the same circuit as a square crossbar with extra wires along its diagonals."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Transistor multiplication is only approximate. It needs small V_ds and careful biasing, and signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Transistor multiplication is only approximate. It needs small V_ds and careful biasing, and signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication needs three metal layers plus a cell that touches all three."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_i w_{ik}\\, x_i\\, y_{i+k-2}$$\n\nThat is a **weighted cross-correlation of x and y at every lag at once**.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Following the green lines, c_k passes through R_ij exactly when **k = j − i + 2**. So c0 goes through R02, R13 and R24",
+   "reason": "The stated formula gives k = 4 for R02, contradicting the reply's own c0 example and the drawn labelling; the examples instead follow k = i − j + 2.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The three conductance blocks are **banded** (|i−j| ≤ 2 in your sketch), so you actually get fewer free weights than a full crossbar.",
+   "reason": "G_ab has devices at all 25 a-b crossings, and the secondary coupling supports are not all constant-difference Toeplitz bands.",
+   "reference": "ER001"
+  },
+  {
+   "component": "rigor",
+   "quote": "That's roughly bilinear, with the stored weight held in V_t or in the channel conductance.",
+   "reason": "A programmable threshold produces a term proportional to (x_i − theta_ij)y_j, including an unwanted matrix-vector/offset contribution, rather than an arbitrary clean product w_ij x_i y_j; the ideal weighting requires programmable transconductance gain and offset handling.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "and convolution done by unrolling ([US 12040016](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12040016), [arXiv:1904.12008](https://arxiv.org/pdf/1904.12008)).",
+   "reason": "The dossier identifies US 12,040,016 as diagonal-gate-line convolution prior art structurally relevant to the active design, not merely an example of convolution by Toeplitz unrolling.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Following the green lines, c_k passes through R_ij exactly when **k = j − i + 2**. So c0 goes through R02, R13 and R24, c2 runs down the main diagonal R00 to R44, and so on.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Transistor multiplication is only approximate. It needs small V_ds and careful biasing, and signed values need differential pairs.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**A c-line only runs through 19 of those 25 crossings** the 3-4-5-4-3 hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidates are a memtransistor, a FeFET or ECRAM."
+ },
+ "quantitative_results": [
+  "The **a and b lines form an ordinary 5×5 crossbar, just sheared.**",
+  "All 25 R_ij crossings are there.",
+  "**A c-line only runs through 19 of those 25 crossings**",
+  "the 3-4-5-4-3 hexagon",
+  "The 6 crossings outside the hexagon (R30, R40, R41, R03, R04, R14) have only two lines."
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "Sneak currents and half-select disturb in the extra layer need thought.",
+   "reason": "The regime and mechanism are unspecified: passive floating-line sneak paths are a valid concern, whereas an insulated-gate active junction does not introduce the same DC sneak path."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 3. Where it becomes new: a multiplying cell at each node",
+    "Your idea amounts to **rotating the third family onto the diagonal**, and that rotation is what turns the sum into a correlation.",
+    "Neither turned up this exact architecture",
+    "That doesn't establish novelty."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The star version is exactly equivalent to a delta with g_ab = g_a·g_b/(g_a+g_b+g_c) (the standard star–delta transform), so it's not new either.",
+    "Only the wiring matters to a circuit, not the drawing. A triangular lattice is the same circuit as a square crossbar with extra wires along its diagonals."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal cell at each node, the triangular geometry naturally computes a weighted correlation of two input vectors in one step.",
+    "Here both x and y are live inputs, not one stored matrix. That's the form of correlation detectors, matched filters, and attention-style scores."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, a three-layer grid can only compute the same kind of thing a normal crossbar does, and with fewer weights."
+   ]
+  }
+ }
+}

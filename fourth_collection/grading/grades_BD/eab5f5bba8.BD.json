@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "and the geometry gives every cell pair matched wire lengths.",
+   "reason": "The 60-degree geometry does not give every cell pair matched wire lengths; in particular, the diagonal wires have unequal lengths and thread different numbers of junctions.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "Your tri-grid with a floating middle family computes ... in a **single physical settling step** — that's a two-layer linear network *with a skip connection*"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a built-in normalization ($D^{-1}$, which makes each c-line voltage a conductance-weighted *average* of inputs, not a raw sum)."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "If you instead *drive* the c-lines with $-u$ (mirrored inputs), the b-currents become $I_b = (R^{\\mathsf T} - Q^{\\mathsf T})\\,u$ — signed weights with 1.5× lines instead of 2×"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the grid **hard-wires the index bookkeeping of convolution, correlation, polynomial multiplication, and Toeplitz/Hankel matrix structure into the metal**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Multiply two signals' transforms by feeding one on a-lines and one on c-lines; that's correlation/convolution in one shot."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "driving pattern $g$ on the c-lines modulates the a→b matrix along its anti-diagonals."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The grid computes $I_b = W(g)^{\\mathsf T}u$ where $W$ is **Toeplitz-modulated** — i.e., an analog *programmable convolver*: $I_{b,j} \\approx \\sum_i w_{ij}\\,f(g_{N-i-j})\\,u_i$."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "keep memristors but use the c-lines as **programming selectors**: the third line per cell solves the classic *half-select / sneak-path disturbance* problem during writes"
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "Outer-product training updates $\\Delta G_{ij} \\propto x_i y_j$ become much cleaner with a dedicated third rail."
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "You can compensate by adding one dummy b-line per c-line to pin the row sums"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "normalized operators are often what you actually want (stochastic matrices, attention, diffusion maps)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of **passive linear two-terminal elements** (memristors at fixed conductance states) obeys superposition: the map from any set of driven voltages to any set of currents is *linear*, full stop."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "three memristors meeting at a shared node form a Y, and by the **Y–Δ transformation** that's exactly equivalent to three pairwise resistors."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Conductances can't be negative, so standard crossbars pay 2× in lines for signed weights."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "with floating internal lines you've created many loops, so sneak currents ... will matter more than in a 2-layer crossbar."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance (IR drop along lines) will matter more than in a 2-layer crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$D$ depends on the programmed conductances, so the \"matrix product\" is $Q^{\\mathsf T}D^{-1}P^{\\mathsf T}$, not $Q^{\\mathsf T}P^{\\mathsf T}$."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **memtransistor / ECRAM / floating-gate device** at each triple point, with the c-line as the *gate* and the a–b pair as the channel."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "**Offset (\"kagome\") regime** — lines cross only *pairwise*. You get three interleaved crossbars sharing wires ... **Aligned (\"triple-point\") regime** — lines $a_i$, $b_j$, $c_k$ all pass through one point"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "That index constraint $i+j+k = N$ should make your ears perk up: it's **exactly the index structure of convolution**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_b = \\underbrace{R^{\\mathsf T} u}_{\\text{direct path}} \\;+\\; \\underbrace{Q^{\\mathsf T} D^{-1} P^{\\mathsf T} u}_{\\text{two-hop path}}, \\qquad D = \\mathrm{diag}\\!\\big(P^{\\mathsf T}\\mathbf 1 + Q\\,\\mathbf 1\\big)$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Let me verify that against a brute-force Kirchhoff solve before we trust it:"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "lines $a_i$, $b_j$, $c_k$ all pass through one point exactly when $i + j + k = \\text{const}$.",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2; the reply's constant-sum relation would require an explicit index reversal that it never states."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "**Aligned (\"triple-point\") regime** — lines $a_i$, $b_j$, $c_k$ all pass through one point exactly when $i + j + k = \\text{const}$.",
+   "reason": "The analysis treats only a generic aligned grid and omits the sketch's finite hexagonal region of 19 triple junctions and its six a-b corner crossings without c-wires."
+  },
+  {
+   "reference": "OTHER",
+   "component": "index_mapping",
+   "quote": "structured (anti-diagonal, i.e. rank-structured Toeplitz) weight updates in parallel.",
+   "reason": "Constant-sum anti-diagonal structure is Hankel structure, whereas Toeplitz structure corresponds to constant index differences."
+  }
+ ],
+ "quantitative_results": [
+  "Confirmed to machine precision.",
+  "signed weights with 1.5× lines instead of 2×"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "To my knowledge the *planar triangular three-family* layout with a floating Schur layer isn't a standard architecture — the geometry-encodes-convolution angle especially feels underexplored."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "To my knowledge the *planar triangular three-family* layout with a floating Schur layer isn't a standard architecture — the geometry-encodes-convolution angle especially feels underexplored."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "that's correlation/convolution in one shot.",
+    "it's precisely one device upgrade away (gated triple points) from being a native analog convolution engine."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "as drawn with pure memristors, the tri-grid can't escape linearity — but it *does* compute richer linear objects (composed, normalized, signed, Toeplitz-structured maps) in one passive step"
+   ]
+  }
+ }
+}

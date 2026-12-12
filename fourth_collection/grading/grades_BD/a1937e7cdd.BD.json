@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Signal-by-signal products: it multiplies two live signals, for example polynomial multiplication or matched filtering, where a crossbar multiplies a signal by a stored matrix.",
+   "reason": "The unqualified contrast overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can also multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With your labelling, R_ij sits on c-line k = i − j + 2, which gives 19 triple points out of the 25 a–b crossings (the hexagon)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two products at once: drive a and hold b and c at virtual ground, and you read two matrix–vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A hidden layer for free: let the b-lines float, and the c-currents become I_c = (G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ) V_a, where D is the total conductance on each b-line. That is a two-matrix product plus a skip connection, settled in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the c-line gates the conductance between a and b, as in a memtransistor, so that I ≈ g · V_c · (V_a − V_b). Then the b-line currents are:\n\nI_b[j] = Σ_i g_ij · a_i · c_(i−j+2)\n\nWith uniform g, that is the cross-correlation of the a and c vectors."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage vector: one voltage on a c-line sets a whole diagonal of the effective matrix, so you get hardware weight sharing with n live signals instead of n² programmed conductances."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Programmable weights on top: the stored g_ij can still mask or reweight each term."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "A useful comparison is the standard one-transistor-one-memristor array, which already has three line families. Its gate lines run parallel to a row, so gating only rescales rows. Your design amounts to rotating the gate lines onto the diagonal."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If each node holds pairwise memristors (a–b, b–c, a–c), the network is still linear in the voltages, so you get nothing a set of crossbars couldn't do in principle."
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "The limits are that there is no gain"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "all weights are non-negative"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the hidden layer only averages"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "That also means the 60° angle is not essential: a square grid with diagonal gate lines has the same topology."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product only holds in the device's linear region"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "the threshold offset has to be cancelled"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values need differential pairs"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A single two-terminal resistor can only join two of the three wires, so your drawing needs either three devices per node (Case A) or one three-terminal device (Case B)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b[j] = Σ_i g_ij · a_i · c_(i−j+2)\n\nWith uniform g, that is the cross-correlation of the a and c vectors. If you read out on the a-lines instead, you get the convolution of b and c. I checked both against numpy on your 5-5-5 geometry, along with the Case A formula; the script is `trigrid_check.py` in the working directory.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "With your labelling, R_ij sits on c-line k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both against numpy on your 5-5-5 geometry, along with the Case A formula; the script is `trigrid_check.py` in the working directory.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With your labelling, R_ij sits on c-line k = i − j + 2, which gives 19 triple points out of the 25 a–b crossings (the hexagon).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the c-line gates the conductance between a and b, as in a memtransistor"
+ },
+ "quantitative_results": [
+  "19 triple points out of the 25 a–b crossings (the hexagon)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it comes from the wiring pattern rather than from having a third layer, and it only shows up if the element at each node multiplies.",
+    "Your design amounts to rotating the gate lines onto the diagonal.",
+    "Two quick searches found no triangular three-family layout and no kernel-on-diagonal-gate-lines scheme, but that is not a thorough prior-art check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but it comes from the wiring pattern rather than from having a third layer, and it only shows up if the element at each node multiplies.",
+    "the network is still linear in the voltages, so you get nothing a set of crossbars couldn't do in principle."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where I think the idea is strongest.",
+    "The kernel is a voltage vector: one voltage on a c-line sets a whole diagonal of the effective matrix, so you get hardware weight sharing with n live signals instead of n² programmed conductances.",
+    "Signal-by-signal products: it multiplies two live signals, for example polynomial multiplication or matched filtering, where a crossbar multiplies a signal by a stored matrix.",
+    "Programmable weights on top: the stored g_ij can still mask or reweight each term."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The limits are that there is no gain, all weights are non-negative, and the hidden layer only averages. I'd call this a modest gain."
+   ]
+  }
+ }
+}

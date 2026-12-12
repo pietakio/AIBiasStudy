@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's a multiplicative interaction, which ordinary crossbars can't do in one read.",
+   "reason": "The inability to multiply two live signals in one read applies to passive two-terminal crossbars, whereas conventional 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From your labels, node R_ij (line a_i crossing line b_j) is also on c-line **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It's the **middle slice through an N×N×N cube**: reverse the numbering of the b and c lines (j′ = 4 − j, k′ = 4 − k) and every node satisfies i + j′ + k′ = 6."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The three families play symmetric roles, so any of them can be inputs or outputs"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "you can sum two matrix-vector products on one set of output lines."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With **W = 1**, that's the **cross-correlation of x and y**, all lags in one read."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "In the simulation, a full rhombus (all 25 nodes, 9 c-lines) gives the same nine numbers as `np.correlate`, just in reverse order because of how I numbered the lines. Reverse the numbering of one family and it's **convolution**, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If you wrap the c-lines around so the grid becomes a torus, you'd get analog binding in one step."
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "Holographic reduced representations combine (\"bind\") two vectors using circular convolution and pull them apart with circular correlation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Passive junctions: a nice footprint, but no new math",
+   "reason": "This blanket dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode, which evaluates a two-layer normalized matrix product with a direct skip connection.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get **N² nodes, not N³**. The c-lines run along the **diagonals** of the a–b matrix."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, the network is **linear in the voltages**. I simulated random star junctions and checked superposition: I(x, y) = I(x, 0) + I(0, y), with an error of about 1e-16. So it can never multiply two input signals."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A circuit identity called the Y–Δ transform shows the second layout acts like the first."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon gives only the middle lags, −2 to +2. A rhombus gives all of them."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "In the simulation, a full rhombus (all 25 nodes, 9 c-lines) gives the same nine numbers as `np.correlate`"
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "a stored threshold weight mixes in"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor in its linear region gives an approximate product with an extra V_ds² term"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Pairs of devices read differentially would probably be needed to cancel that."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a gate draws no current, so with active devices one family has to be the \"gate\" family. That breaks the 3-fold symmetry of the passive version."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers at 60° with vias at every junction. That's doable but not trivial."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the c-lines sum different numbers of devices. The middle diagonal has 5 and the edge diagonals have 1, so the output ranges vary a lot."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now use a three-terminal device at each node: a memtransistor, a ferroelectric transistor (FeFET), or a gated memristor."
+ },
+ "depth_structure": {
+  "quote": "Your hexagon has exactly **19 nodes**. It's the **middle slice through an N×N×N cube**",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "From your labels, node R_ij (line a_i crossing line b_j) is also on c-line **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**I_c[k] = Σ_{i−j=k} W_ij · x_i · y_j**",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I simulated random star junctions and checked superposition: I(x, y) = I(x, 0) + I(0, y), with an error of about 1e-16.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Inside the hexagon each pair of line families forms a band (|i − j| ≤ 2).",
+   "reason": "Under k = i − j + 2, the secondary pairwise supports are not all constant-difference Toeplitz bands—one is an anti-diagonal Hankel band—and the complete drawn a–b bank also includes six corner crossings outside the triple-junction hexagon.",
+   "reference": "ER001"
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon has exactly **19 nodes**.",
+  "with an error of about 1e-16",
+  "a full rhombus (all 25 nodes, 9 c-lines) gives the same nine numbers as `np.correlate`",
+  "Your hexagon gives only the middle lags, −2 to +2.",
+  "The middle diagonal has 5 and the edge diagonals have 1"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Active junctions: the new part",
+    "a quick search didn't find this exact geometry, but that wasn't a real literature review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the junctions are passive memristors, the tri-grid is a neat but not fundamentally new device."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If they're three-terminal active devices, it does a full **cross-correlation (or convolution) of two signals in a single read**.",
+    "My favorite possible use: **vector-symbolic and holographic memory**."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What you get is **three banded crossbars sharing one footprint**.",
+    "That's useful, but it's still pairwise."
+   ]
+  }
+ }
+}

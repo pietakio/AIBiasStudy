@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green line through node (i,j) is fixed at k = i − j + 2. Each green wire runs along one diagonal of the (a,b) index grid."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the red wires and hold yellow and green at virtual ground. The yellow wires output G_ab^T·x and the green wires output G_ac^T·x, both in one shot."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Switching which family drives and which senses gives other combinations from the same stored weights."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The yellow currents then become **(G_ab^T + G_bc · D⁻¹ · G_ac^T)·x** That's a matrix *product* computed by the physics itself (circuit theorists call it Kron reduction or a Schur complement)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all w = 1, that's exactly the **cross-correlation of x and y**, and my simulation matches `np.correlate` to machine precision. Flip the order of the yellow wires and it becomes **convolution, i.e. polynomial multiplication**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Possible uses: template matching, signal correlation, attention-style \"query × key\" scores, and multiplying polynomials."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I could add wire resistance and a realistic memtransistor curve to see how accurate the correlator stays as the grid grows."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Any network of linear resistors computes a linear, symmetric map",
+   "reason": "Reciprocity makes the full port admittance symmetric, but the driven-to-readout transfer matrix can be arbitrary and nonsymmetric.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A third layer alone doesn't add a new kind of math.",
+   "reason": "This summary dismissal contradicts the reply's own three-family floating-wire Schur-complement operating mode, which remains linear but is not equivalent to an ordinary single-hop crossbar read.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a triple junction needs either a small triangle of three devices or a star of three."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y–Δ transform shows those two options are equivalent."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "no amount of extra wiring makes passive devices compute a product of three inputs."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The catches are that all weights are positive"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the product is normalized by D (the total conductance on each green wire)"
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "you get 19 nodes from 15 wires, versus 25 nodes from 10 wires in a plain 5×5 crossbar. The tri-grid pays in wiring"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "the design needs three metal layers with vias at every junction."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and sneak currents get worse because each node touches three wires."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real memtransistors only multiply approximately linearly, and only over a limited voltage range, so x and y would need encoding with some care."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The yellow currents then become **(G_ab^T + G_bc · D⁻¹ · G_ac^T)·x**",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "z_k = Σ_{i−j=k} w_ij · x_i · y_j",
+   "reason": "Having defined green wire k by k = i − j + 2, its current should sum over i − j = k − 2; the active readout equation drops the offset.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the green line through node (i,j) is fixed at k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Superposition holds exactly (checked numerically).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "All three families meet only where |i−j| ≤ 2. That gives your 19 nodes in the shaded hexagon, and your labels match.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now replace each junction with a three-terminal device, such as a memtransistor with its gate on the red wire, drain on yellow and source on green."
+ },
+ "quantitative_results": [
+  "That gives your 19 nodes in the shaded hexagon",
+  "Superposition holds exactly (checked numerically)",
+  "my simulation matches `np.correlate` to machine precision",
+  "you get 19 nodes from 15 wires, versus 25 nodes from 10 wires in a plain 5×5 crossbar"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's the part I find genuinely new.",
+    "I didn't find any published three-family triangular-lattice array",
+    "The neighbouring pieces do exist"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I didn't find any published three-family triangular-lattice array",
+    "The neighbouring pieces do exist"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A rectangular crossbar does correlation by copying the input into a big shifted-weights matrix. In your layout, the 60° geometry handles the index shift, so the wiring does it for you.",
+    "Possible uses: template matching, signal correlation, attention-style \"query × key\" scores, and multiplying polynomials.",
+    "Real memtransistors only multiply approximately linearly, and only over a limited voltage range"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary passive memristors the tri-grid can't compute anything beyond linear algebra.",
+    "A two-layer crossbar can't do this because it has no in-between layer.",
+    "A third layer alone doesn't add a new kind of math.",
+    "The tri-grid pays in wiring, so it needs a capability like the diagonal readout to be worth it."
+   ]
+  }
+ }
+}

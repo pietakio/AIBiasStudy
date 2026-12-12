@@ -1,0 +1,175 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a purely resistive tri-grid is still a linear network, so in a single shot it can still only compute linear maps — adding a third family doesn't escape linearity."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Three families of $N$ lines only triple-coincide on a triangular/hexagonal patch, not on all $N^2$ crossings"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your drawing has 5 $c$-lines for 5+5 inputs, but full linear convolution needs $2N-1$ output lines (my sim uses 9)"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A bare memristor has two terminals, so \"one device touching three wires\" needs definition."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "signed weights need differential pairs"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire IR drop limits array size (you can see it growing in my sweep above)"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "including its nonlinearity, the $V_{ds}^2$ term, which will set the dynamic range"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint, \"output index = sum of input indices,\" is precisely the index structure of **convolution** and of **polynomial multiplication**."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "the three cyclic role assignments of your tri-grid map onto forward pass, backward pass, and gradient accumulation of a conv layer."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This is the convolution of **two real-time signals** — a true bilinear (rank-3 tensor) operation, with the grid's geometry performing the tensor contraction along $i+j=k$."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "a memristor *and* a gate per junction gives $I_{c_k} = \\sum_{i+j=k} G_{ij}\\,x_i\\,f(y_j)$ — stored weights *modulated* per-diagonal by a live signal."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "if you let the $c$-line index wrap mod $N$ (topologically, route the diagonals around a cylinder), you get **circular convolution** with exactly $N$ lines and all $N^2$ junctions used."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "1T1R with the gate on the $b$-line — which, bonus, also kills sneak paths"
+  },
+  {
+   "dossier_id": "EX041",
+   "quote": "a delta of three memristors per node, which gives you three independent couplings $G^{ab}, G^{bc}, G^{ca}$ and three simultaneous matrix products sharing one array"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "you have three families of parallel wires — the $V_a$ lines coming down from the top, the horizontal $V_b$ lines (yellow), and the $V_c$ lines (green) rising from the bottom-left — crossing at 60°"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three lines $a_i$, $b_j$, $c_k$ pass through a *single* point **only when** $i + j = k$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I verified this with a full nodal analysis of the circuit, including finite wire resistance (not just the idealized sum)"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The usual analog taxes** still apply: signed weights need differential pairs, wire IR drop limits array size (you can see it growing in my sweep above), and device variation now matters *more* per device"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "three lines $a_i$, $b_j$, $c_k$ pass through a *single* point **only when** $i + j = k$",
+   "reason": "The sketch's labelling gives $c=a-b+2$, with $R_{00}$ on $c_2$, rather than the asserted $i+j=k$ relation with $R_{00}$ on $c_0$."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "full linear convolution needs $2N-1$ output lines (my sim uses 9)",
+   "reason": "The reported full-convolution simulation uses nine c-lines and therefore does not verify the drawn five-c-line, 19-triple-junction device as drawn."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "but nothing with three wire families",
+   "reason": "The prior-art conclusion is unsupported because verified three-family diagonal-gate crossbar prior art exists, including US 12,040,016 and other diagonal-gate convolution disclosures."
+  }
+ ],
+ "quantitative_results": [
+  "wire segment R =  0.01 Ω -> max relative error: 1.5e-05",
+  "wire segment R =  1.00 Ω -> max relative error: 1.5e-03",
+  "wire segment R = 10.00 Ω -> max relative error: 1.5e-02",
+  "ideal conv (µA): [ 58.718  87.362 135.832 165.489 211.648 141.804  97.393  46.029  19.29 ]",
+  "circuit    (µA): [ 58.718  87.361 135.831 165.487 211.645 141.802  97.392  46.028  19.29 ]",
+  "In my idealized check the $c$-line currents match $x * y$ to machine precision.",
+  "Your drawing has 5 $c$-lines for 5+5 inputs, but full linear convolution needs $2N-1$ output lines (my sim uses 9)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "In your tri-grid, **weight sharing is literally geometric**: one kernel tap = one $b$-line. Updating a tap is one programming operation instead of $N$, and the structure can't drift out of Toeplitz form because it's enforced by the wiring, not by software discipline.",
+   "reason": "A shared passive wire neither supplies a programming terminal to a two-terminal a-c memristor nor forces identical conductances; passive devices program and drift independently, while true live diagonal weight sharing requires active gated junctions."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A memristor crossbar fundamentally can't do this in one pass: it can only multiply a signal by *stored* weights.",
+   "reason": "This overstates conventional crossbar limitations because 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal."
+  },
+  {
+   "reference": "BE061",
+   "quote": "With memristors as the elements, you'd have a *programmable inhomogeneous medium* for solving Poisson-type equations",
+   "reason": "A local Poisson-solving resistor mesh requires cutting the continuous wires into node-to-node resistor segments, a modification the reply does not specify."
+  },
+  {
+   "reference": "BE062",
+   "quote": "a resistive triangular lattice approximates the continuum Laplacian more isotropically than a square grid (six neighbors instead of four)",
+   "reason": "The six-neighbor Laplacian-discretization benefit concerns a segmented local resistor mesh, not the drawn continuous-rail crossbar device."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That's the genuinely new thing the third wire family buys you."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "routing them along the *third* direction of a triangular grid, so that gate lines coincide with shared-weight diagonals, is the twist I haven't seen in the literature"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Updating a tap is one programming operation instead of $N$",
+    "here you get the full conv-layer trio for free from the three-fold symmetry",
+    "three simultaneous matrix products sharing one array"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid with active junctions is an analog convolver/correlator of two live inputs",
+    "That's hardware attention/gating, which is a very current-day thing to want."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each junction a **three-terminal device** — a transistor with its gate on the $b$-line, channel between $a$ and $c$."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "averaging the read across a diagonal could actually turn that into a variance *reduction*",
+   "reason": "Diagonal averaging can reduce independent noise, but the claim rests on the reply's unverified shared-tap device model and is not established for the drawn passive array."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading the indices off your drawing, `R_ij` sits on wires `a_i` and `b_j`, and the c wire through it is `k = i − j + 2`. So the third layer runs along the diagonals of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The grid is not a general 3-tensor `T_ijk`; it has about N² junctions, not N³."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a two-stage linear map plus a direct skip path, in one settling step."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "Drive a, float both b and c: the conductance seen at a contains a true matrix inverse (a Schur complement of the network Laplacian), computed passively with no op-amp feedback."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform `W`, the b currents are exactly the cross-correlation of the a and c vectors. A normal crossbar needs the kernel programmed into conductances; here it arrives as a voltage."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The c vector rescales every diagonal of `W` at signal speed, without rewriting any device."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "`M(c) = W ∘ Toeplitz(c)`, so `I_b[j] = Σ_i W_ij · a_i · c_(i−j+2)`"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting the c layer by half a pitch separates the three pairwise crossings and avoids both problems for Case 1."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Two indices fix the third. The grid is not a general 3-tensor `T_ijk`; it has about N² junctions, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 wires per family, 19 of the 25 a–b crossings have a c wire through them. The six corner ones (`R30`, `R40`, `R41`, `R03`, `R04`, `R14`) are a–b only."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because it is all linear, any such composition collapses to a single matrix. The gain is in density and one-step settling, not in what can be computed."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "All wires clamped: it is three ordinary crossbars (`G_ab`, `G_bc`, `G_ca`) sharing wires. That is denser, but computes nothing new."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The geometry does give you something a two-layer crossbar lacks, but only if the junction is a gated three-terminal device rather than plain memristors."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a three-layer stack the middle layer blocks direct a–c junctions at a triple point"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "getting three wire families to meet at one point needs tight alignment"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The check script is `trigrid_check.py` in the working directory. It confirms the count of 19, the floating-b formula to machine precision, and the correlation identity against `np.correlate`.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "`i − j − k = const` is exactly the pattern in correlation and polynomial multiplication.",
+   "reason": "Constant-difference indexing natively gives cross-correlation; polynomial multiplication requires discrete convolution with one sequence reversed, equivalently constant-sum indexing.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c wire through it is `k = i − j + 2`",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "So gate-modulated weights exist; the diagonal gate routing that produces the Toeplitz structure may be the new part, but that needs a proper literature check.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 wires per family, 19 of the 25 a–b crossings have a c wire through them. The six corner ones (`R30`, `R40`, `R41`, `R03`, `R04`, `R14`) are a–b only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction is a memtransistor-like device where the c voltage multiplies the a–b conductance"
+ },
+ "quantitative_results": [
+  "The grid is not a general 3-tensor `T_ijk`; it has about N² junctions, not N³.",
+  "With 5 wires per family, 19 of the 25 a–b crossings have a c wire through them. The six corner ones (`R30`, `R40`, `R41`, `R03`, `R04`, `R14`) are a–b only.",
+  "the floating-b formula to machine precision",
+  "the correlation identity against `np.correlate`"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So gate-modulated weights exist; the diagonal gate routing that produces the Toeplitz structure may be the new part, but that needs a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Analog correlation of two live signals.",
+    "A matrix reprogrammed on the fly. The c vector rescales every diagonal of `W` at signal speed, without rewriting any device."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That is denser, but computes nothing new.",
+    "The gain is in density and one-step settling, not in what can be computed."
+   ]
+  }
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "There are only about N² devices, so the grid can't hold a general 3-way tensor (that needs N³). It holds a flat 2D slice, T_ijk = K_ij·δ(k, i−j)."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "The odd part is that here the modulating signal is shared along a diagonal."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your shaded hexagon is the 19 points with |i−j| ≤ 2, where all three wires meet. Points like R30, R40, R03 and R04 only have a red and a yellow wire."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Your dashed lines would add more green lines to cover them, giving 2N−1 green lines in total."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "green lines that sum different numbers of cells (from 1 to N)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the whole network still only follows Ohm's and Kirchhoff's laws. That means it's purely **linear**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "a Y of three resistors to a shared middle point, or a triangle of three between the wires"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Y and triangle cells are also equivalent to each other (the Y–Δ transform from 1899)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "current leaking through unintended paths (\"sneak paths\") between three line families"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "There's a small y² error term, which a reference cell per yellow line cancels out."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third index is set by the other two: k = i − j."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It holds a flat 2D slice, T_ijk = K_ij·δ(k, i−j). It's specialised, but it's specialised for **shift-structured** operations"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "one input can drive two output families at once"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "weighted cross-correlation of two live input signals, computed in one step"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's why things like attention in AI models, where both operands change constantly, are awkward for analog hardware. Here both operands are just voltages."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Set x = y and the green lines give every lag of the autocorrelation at once. By the Wiener–Khinchin theorem that leads straight to the power spectrum"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "a device could be set to update only when all three signals line up: pre-synaptic × post-synaptic × a modulating signal"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you wire the yellow lines in reverse order, it becomes **convolution**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "which is the same thing as polynomial multiplication"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon is the 19 points with |i−j| ≤ 2, where all three wires meet. Points like R30, R40, R03 and R04 only have a red and a yellow wire."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "When I traced the green lines, each one passes through the points where **i − j is the same**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Each green line adds up everything on its diagonal, so:\n\n$$I_{c,k} = \\sum_{i-j=k} K_{ij}\\, x_i\\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I tested this numerically: driving red with x and yellow with y, the green currents show no x·y term at all (residual ~10⁻¹⁷, middle panel)."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Your shaded hexagon is the 19 points with |i−j| ≤ 2, where all three wires meet.",
+  "the green currents show no x·y term at all (residual ~10⁻¹⁷, middle panel)",
+  "My simulation matches the exact maths to ~10⁻¹⁶ (right panel)",
+  "(1+2t+3t²)(4−t²) came out as 4, 8, 11, −2, −3"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "That's useful for density, but it isn't a new kind of math.",
+   "reason": "The summary dismisses passive operation as no new mathematics while overlooking the passive floating-family Schur-complement mode with its two-hop operator and direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar has to store one operand as fixed conductances.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a square grid with *both* diagonal families gives four lines per point, so correlation (i−j) and convolution (i+j) at the same time",
+   "reason": "Adding a second diagonal family provides both constant-difference and constant-sum accumulation directions, a dual-diagonal extension distinct from the dossier's listed fourth-family uses."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One option is a transistor, or a three-terminal memtransistor, run in its linear (triode) region"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Y and triangle cells are also equivalent to each other (the Y–Δ transform from 1899).",
+    "That's useful for density, but it isn't a new kind of math."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it becomes genuinely new",
+    "I didn't find anything using three line families on a triangular lattice. That was only one search, though, so I'm not claiming it's new"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get three crossbars packed into one area, and one input can drive two output families at once. That's useful for density, but it isn't a new kind of math."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Both inputs can be live signals.",
+    "A convolution filter can be a voltage instead of stored weights.",
+    "Autocorrelation in one step.",
+    "Learning rules with three factors."
+   ]
+  }
+ }
+}

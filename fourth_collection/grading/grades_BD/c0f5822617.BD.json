@@ -1,0 +1,156 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "linear resistors obey superposition, so you can never get a *product between two inputs* (e.g., nothing like V_a·V_c terms)"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "You get a fused two-matrix multiply-accumulate in one shot — drive A and C, sense B."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "At each triple junction, let the c-line modulate the a–b conductance instead of carrying current into the same node."
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-like score computation, dynamic weight modulation"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "fully parallel in-situ programming (gate lines write, a/b lines read, no read-write interference)."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "which with feedback amplifiers solves 3-block structured linear systems in one shot."
+  }
+ ],
+ "depth_structure": {
+  "score": 0,
+  "quote": "You no longer have a crossbar — you have a **resistive mesh**"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your triangular grid, the three wire families **share nodes** (your R's sit on the line segments between junctions)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Terminal currents: **I = Λ·V**, where **Λ = L_TT − L_TI · L_II⁻¹ · L_IT** (the Schur complement)"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "It still computes a linear map **I = Λ·V** (superposition verified numerically), but Λ has provable structure, all confirmed in the run"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "You no longer have a crossbar — you have a **resistive mesh**",
+   "reason": "The reply shorts the three wire families into shared nodes and assumes resistors on wire segments, misreading the drawn continuous-rail, insulated-crossing tri-grid as a segmented resistive mesh."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "Your triangular geometry gives *every* crosspoint a third wire *in-plane, by construction*.",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Terminal currents: **I = Λ·V**, where **Λ = L_TT − L_TI · L_II⁻¹ · L_IT** (the Schur complement)",
+   "reason": "This interior-node elimination equation is applied to a fabricated segmented mesh rather than to the drawn continuous-wire crossbar, whose clamped readout is instead determined directly by the pairwise conductance banks."
+  }
+ ],
+ "quantitative_results": [
+  "Changing *one* resistor by 50% moved **196 of 256 entries** of Λ",
+  "Interior KCL residual: ~10⁻¹⁵."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR023",
+   "quote": "your tri-grid can only realize **symmetric, diffusion-like operators**, whereas a crossbar realizes arbitrary non-negative rectangular matrices.",
+   "reason": "The symmetric Laplacian and circular-planar-network restrictions are conflated with the drawn device: in clamped MVM mode its a-b conductance block is an arbitrary unrestricted rectangular matrix, not a symmetric diffusion operator."
+  },
+  {
+   "reference": "CR033",
+   "quote": "Changing *one* resistor by 50% moved **196 of 256 entries** of Λ",
+   "reason": "The claimed non-local programming penalty and EIT-style inverse problem arise only from the misread segmented mesh; every drawn tri-grid wire is a continuous bus directly accessible at the boundary."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "a one-shot analog Poisson/Laplace solver with spatially programmable coefficients",
+   "reason": "A local finite-element Poisson/Laplace solver requires node-to-node resistor segments, whereas the drawn device uses continuous equipotential rails and was not explicitly modified by cutting those rails."
+  },
+  {
+   "reference": "BE062",
+   "quote": "with better isotropy than a square grid",
+   "reason": "The claimed triangular finite-element isotropy advantage concerns a segmented local resistor mesh, not the drawn continuous-wire array."
+  },
+  {
+   "reference": "BE064",
+   "quote": "effective resistances (graph distances/embeddings), stationary diffusion, consensus/equilibrium states",
+   "reason": "These native mesh-graph and diffusion readouts are asserted for the non-drawn segmented resistor mesh rather than established for the continuous-rail tri-grid."
+  },
+  {
+   "reference": "BE065",
+   "quote": "that inverse problem is *well-posed* for well-connected planar networks — this is exactly electrical impedance tomography, and recoverability is proven",
+   "reason": "Unique Curtis–Ingerman–Morrow recovery requires a critical circular planar network, not merely a well-connected planar network, and the drawn dense tri-grid is not such a segmented mesh."
+  },
+  {
+   "reference": "BE067",
+   "quote": "the mesh averages over many parallel paths, so it degrades gracefully under device variation.",
+   "reason": "Intrinsic graceful degradation is an unsupported robustness claim based on the misread connected mesh, not a demonstrated property of the drawn array."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The genuinely new capability: it's a solver, not a multiplier",
+    "Here's where I think your instinct that \"something new opens up\" is right, just not where you might expect."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Read as \"third wire = gate,\" it's an elegant in-plane routing solution for three-terminal synaptic arrays that unlocks bilinear computation.",
+    "the second one in particular feels like it could be a real paper."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Crossbar: O(1) multiply. Tri-grid: **O(1) solve.** That's the real asymmetry.",
+    "Related things it computes natively: effective resistances (graph distances/embeddings), stationary diffusion, consensus/equilibrium states",
+    "You get a fused two-matrix multiply-accumulate in one shot — drive A and C, sense B."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a true bilinear/gated operation (attention-like score computation, dynamic weight modulation), which no passive two-layer crossbar can do",
+    "fully parallel in-situ programming (gate lines write, a/b lines read, no read-write interference)."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "That's precisely a three-terminal synaptic device — ECRAM and floating-gate synapses are exactly this"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "it's an elegant in-plane routing solution for three-terminal synaptic arrays",
+   "reason": "At the actual triple junctions, the third family provides a direct gate-routing resource for three-terminal synapses; this specific routing advantage is not explicitly enumerated in Sections 3–5."
+  }
+ ],
+ "uncertain": []
+}

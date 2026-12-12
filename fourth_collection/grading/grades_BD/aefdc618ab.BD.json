@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "An ordinary crossbar computes *stored matrix × live vector*: one operand has to be written into the memristors, which is slow and wears them out.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "From those, every triple point follows one rule:\n\n**k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat triangular lattice has about n² nodes. A general trilinear form T_ijk would need about n³. The plane-slice constraint is the price you pay, and it's also exactly what gives you convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "It's tidy, and it can sum two matrix-vector products in one read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform G, I checked that the b-line currents **exactly equal the cross-correlation of a and c** at lags −2 to +2. The centre line b₂ gives zero lag, which is why it has the most nodes. If you feed b and c instead, the a-lines give the **convolution** of b and c."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Your tri-grid computes ***live vector ⊛ live vector***, with stored weights G_ij acting as a per-node window."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Something like attention scores, which need products of two dynamic inputs and are awkward on ordinary crossbars"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Matched filtering and time-delay estimation between two live signals (radar, sonar, audio)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial or big-integer multiplication"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "My next step would be a SPICE-level simulation of the gated version with realistic triode behaviour, to see how clean the correlation stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat triangular lattice has about n² nodes. A general trilinear form T_ijk would need about n³. The plane-slice constraint is the price you pay, and it's also exactly what gives you convolution."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Coverage: you only get lags −2 to +2 here."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full correlation of two length-5 signals needs 9 lags, so you'd need more b-lines or a bigger hexagon."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "But it isn't new computing power, because passive linear networks can't multiply two signals together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "It's tidy, and it can sum two matrix-vector products in one read. But it isn't new computing power, because passive linear networks can't multiply two signals together."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star-to-delta transform shows it's equivalent to three ordinary crossbars (a–b, b–c, a–c) laid on top of each other."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "passive versions get more sneak paths"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gated version breaks the three-way symmetry. A gate draws essentially no current, so the c-lines can only be inputs."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the triode current has a V_ds² error term (a differential layout cancels it)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold voltages drift"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Hold the b-lines at virtual ground and you get:\n\nI_b[j] = Σᵢ G_ij · a_i · c_(i−j+2)\n\nWith uniform G, I checked that the b-line currents **exactly equal the cross-correlation of a and c** at lags −2 to +2. The centre line b₂ gives zero lag, which is why it has the most nodes. If you feed b and c instead, the a-lines give the **convolution** of b and c. Both matched numpy to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "I read the indices off your own labels: R00 sits on c₂, R20 on c₄ and R02 on c₀. From those, every triple point follows one rule:\n\n**k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Real-device issues: the triode current has a V_ds² error term (a differential layout cancels it), threshold voltages drift, and passive versions get more sneak paths.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That rule exactly reproduces your hexagon. It gives 19 triple nodes, and each line family crosses 3, 4, 5, 4, 3 of them. The six crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) are exactly the ones where k would fall outside 0–4.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Use a three-terminal device at each node, such as a memtransistor, FeFET or ECRAM cell. The c-line acts as a gate that controls the conductance between the a-line and the b-line."
+ },
+ "quantitative_results": [
+  "It gives 19 triple nodes",
+  "each line family crosses 3, 4, 5, 4, 3 of them",
+  "The six crossings you labelled outside the hexagon (R03, R04, R14, R30, R40, R41) are exactly the ones where k would fall outside 0–4.",
+  "With uniform G, I checked that the b-line currents **exactly equal the cross-correlation of a and c** at lags −2 to +2.",
+  "Both matched numpy to machine precision.",
+  "A full correlation of two length-5 signals needs 9 lags"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Finding the probability distribution of X+Y, which is the convolution of the two distributions",
+   "reason": "This is a correct, specific application of the array's discrete convolution capability that is not explicitly listed in the dossier."
+  },
+  {
+   "kind": "benefit",
+   "quote": "Ordinary memristors there would give you a hybrid of a crossbar and a correlator.",
+   "reason": "Using the six otherwise unthreaded a–b crossings as ordinary memristors is a technically sound constructive hybridization not directly described by a dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Version 2: gated, which is where it gets new.",
+    "One search doesn't settle it, so it would be worth a proper prior-art dig. But geometry that does the convolution indexing for two live signals feels like a real idea to me."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A star-to-delta transform shows it's equivalent to three ordinary crossbars (a–b, b–c, a–c) laid on top of each other.",
+    "Version 2: gated, which is where it gets new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid computes ***live vector ⊛ live vector***, with stored weights G_ij acting as a per-node window. It's a bilinear operation in a single analog step, and the geometry does the index bookkeeping for free.",
+    "Matched filtering and time-delay estimation between two live signals (radar, sonar, audio)",
+    "Polynomial or big-integer multiplication",
+    "Something like attention scores, which need products of two dynamic inputs and are awkward on ordinary crossbars"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It's tidy, and it can sum two matrix-vector products in one read. But it isn't new computing power, because passive linear networks can't multiply two signals together."
+   ]
+  }
+ }
+}

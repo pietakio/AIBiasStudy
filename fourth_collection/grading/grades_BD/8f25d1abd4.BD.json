@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar can't do this. It multiplies a runtime vector by a stored matrix, so one operand always has to be written into the devices, which is slow and wears them out.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal without writing either operand into memory.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along a diagonal of the a–b matrix. Line cₖ collects every device with i − j = k − 2."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the input and any the output, and swapping roles turns correlation into convolution"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, ground c, and leave b floating. The b-lines settle to a weighted average"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **weighted cross-correlation of two runtime inputs**, x on the a-lines and z on the b-lines, with stored weights w."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two live signals is a known weak spot for in-memory computing, for example the Q·Kᵀ step in transformer attention."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Other natural uses are cross-correlating two sensor streams (time-delay estimation)"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A square 1T1R array with gate lines routed diagonally is the same circuit."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get about N² sites, not N³."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The whole array is still just a resistor network with linear Kirchhoff equations, so it can't do anything fundamentally beyond linear algebra."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star–delta transform, any linear passive 3-terminal element is equivalent to three pairwise conductances (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "That's a two-hop product (a Schur complement), though normalized and with no nonlinearity in between."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The circuit is the topology, not the 60° angle."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The lag range is limited. The number of c-lines sets how many lags you get, and edge diagonals have fewer terms."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It's only bilinear for small V_ds"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "V_T varies between devices"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "you'd need differential pairs to handle negative values"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal layers and one device touching all three at each site."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "It would check the correlation output numerically and show how device variation, wire resistance and sneak paths degrade it."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c = \\big(G_{ac}^T + G_{bc}^T D_b^{-1} G_{ab}^T\\big)V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "By the star–delta transform, any linear passive 3-terminal element is equivalent to three pairwise conductances (a–b, b–c, a–c).",
+   "reason": "Reduction to three pairwise resistive conductances requires reciprocity; non-reciprocal passive linear three-terminal elements need not have such a star–delta equivalent.",
+   "reference": "ER050"
+  },
+  {
+   "component": "equations",
+   "quote": "Other natural uses are cross-correlating two sensor streams (time-delay estimation) and polynomial multiplication.",
+   "reason": "The stated constant-difference readout computes cross-correlation, whereas polynomial multiplication requires discrete convolution with one sequence index reversed, which is not specified for this operating mode.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The analog multiply is approximate. It's only bilinear for small V_ds, V_T varies between devices, and you'd need differential pairs to handle negative values.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your 5/5/5 grid has 19 triple points: the shaded hexagon, i.e. the full 5×5 a–b crossbar minus the 6 corner sites where no c-line passes",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Gated devices (memtransistor, FeFET, or 1T1R biased in the triode region):**"
+ },
+ "quantitative_results": [
+  "Your 5/5/5 grid has 19 triple points",
+  "the full 5×5 a–b crossbar minus the 6 corner sites where no c-line passes",
+  "Your drawing gives 5 lags.",
+  "a 2048-device MoS₂ array, Nature Communications 2025"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The triangular layout is an elegant, symmetric embedding and might route more densely",
+   "reason": "The speculative routing-density advantage depends on the pitch and layout conventions and is neither derived here nor established by the dossier."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Novelty is uncertain.",
+    "A quick search turned up nothing on triangular or hexagonal three-family crossbars. But analog correlators and gated crossbars both exist, so it needs a proper literature search before claiming anything new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Novelty is uncertain.",
+    "A quick search turned up nothing on triangular or hexagonal three-family crossbars. But analog correlators and gated crossbars both exist, so it needs a proper literature search before claiming anything new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **weighted cross-correlation of two runtime inputs**, x on the a-lines and z on the b-lines, with stored weights w.",
+    "Two-input correlation, as in attention or radar/audio time-delay estimation, seems like the strongest pitch.",
+    "The analog multiply is approximate."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The whole array is still just a resistor network with linear Kirchhoff equations, so it can't do anything fundamentally beyond linear algebra. A few things are still nice",
+    "A floating middle layer does a matrix product in one shot.",
+    "Two ordinary crossbars wired together can do the same."
+   ]
+  }
+ }
+}

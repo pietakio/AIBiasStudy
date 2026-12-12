@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "More couplings per wire: 15 wires give 75 pairwise crossings instead of the 56 a two-family split allows.",
+   "reason": "Presented as a benefit of the drawn passive device, this overstates its usable couplings: the concurrent tri-grid holds 57 triple-point delta devices, or 63 including the corner a-b devices, while 75 independent pairwise devices require the subsequently mentioned half-pitch offset layout.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "What's different is that in a crossbar one operand is stored and slow to rewrite. Here both operands are live signals, and the weights are a third, independent thing.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal, so live-operand multiplication is not unique to the tri-grid.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, R_ij sits on c-wire k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the grid holds about N² weights, not N³. It is one slice of a 3-tensor, not a general one."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A physical matrix product: if the c layer floats, the a→b response becomes G_ab + G_bc·D⁻¹·G_ca, where D is the total conductance on each c-wire."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch separates the crossings into a kagome pattern, which solves that."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Suppose the current into c is w_ij · V_a · V_b, for example a transistor in its linear region with the gate on a, drain on b and source on c."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With 2N − 1 c-wires, every a–b crossing becomes a triple point and you get the full product."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Adaptive filtering: matched filters whose kernel is itself a live input."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Autocorrelation: feed the same signal to a and b."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "Three-body couplings: the energy Σ w_ij · a_i · b_j · c_k is a native third-order term."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the grid holds about N² weights, not N³. It is one slice of a 3-tensor, not a general one."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with 5 wires per family there are 19 triple points, plus 6 a–b crossings with no c-wire."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is linear, so it stays a matrix machine."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The costs are more sneak paths"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "at a triple point the b-wire sits between a and c."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "only if the device at each intersection has three terminals and multiplies."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "An ideal linear-region transistor has an extra V_b² term and a threshold offset."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "An ideal linear-region transistor has an extra V_b² term and a threshold offset."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then each c-wire sums:\n\nI_k = Σ w_ij · a_i · b_j over all points with i − j = k − 2",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "if the c layer floats, the a→b response becomes G_ab + G_bc·D⁻¹·G_ca, where D is the total conductance on each c-wire.",
+   "reason": "The floating-family formula is stated without specifying the driven and virtual-ground boundary conditions or the junction circuit model required for that Schur-complement response.",
+   "reference": "ER039"
+  },
+  {
+   "component": "equations",
+   "quote": "G_ab + G_bc·D⁻¹·G_ca",
+   "reason": "The expression drops the transpose/index conventions required for the a-to-b floating-c transfer, whose direct and two-hop blocks must be written consistently.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "Driving gates differentially (bias ± a) cancels both in the textbook model",
+   "reason": "Changing only the gate drive to ±a does not cancel the threshold-offset and V_b² terms; exact product isolation requires suitable reference subtraction or the multi-pass differential protocol.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling, R_ij sits on c-wire k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The costs are more sneak paths, and a fabrication problem: at a triple point the b-wire sits between a and c.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "with 5 wires per family there are 19 triple points, plus 6 a–b crossings with no c-wire. Those six are exactly your R03, R04, R14, R30, R40 and R41.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the current into c is w_ij · V_a · V_b, for example a transistor in its linear region with the gate on a, drain on b and source on c."
+ },
+ "quantitative_results": [
+  "with 5 wires per family there are 19 triple points, plus 6 a–b crossings with no c-wire.",
+  "15 wires give 75 pairwise crossings instead of the 56 a two-family split allows.",
+  "my simulation matches `np.correlate` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "four quick searches found neighbours but not this geometry.",
+    "There are 60° three-layer interconnect patents for conventional chips, and three-terminal memtransistor crossbars where the gate is used mainly for tuning. That is not a real prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "four quick searches found neighbours but not this geometry.",
+    "There are 60° three-layer interconnect patents for conventional chips, and three-terminal memtransistor crossbars where the gate is used mainly for tuning. That is not a real prior-art search."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In that case it is a native correlator/convolver of two live analog signals.",
+    "Adaptive filtering: matched filters whose kernel is itself a live input.",
+    "Autocorrelation: feed the same signal to a and b.",
+    "Three-body couplings: the energy Σ w_ij · a_i · b_j · c_k is a native third-order term."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still a matrix machine, though a richer one.",
+    "A physical matrix product: if the c layer floats, the a→b response becomes G_ab + G_bc·D⁻¹·G_ca",
+    "The costs are more sneak paths, and a fabrication problem"
+   ]
+  }
+ }
+}

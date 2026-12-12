@@ -1,0 +1,158 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Without virtual grounds, it's a PDE solver.",
+   "reason": "The drawn continuous-wire array is not a local triangular finite-element mesh; Laplace/Poisson relaxation requires explicitly cutting the rails into segmented node-to-node resistors.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "This is the thing a crossbar categorically cannot do.",
+   "reason": "Only passive two-terminal crossbar reads are barred from multiplying two live signals; 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The $c$-read performs a weighted *projection along anti-diagonals* — if you program the junctions with a kernel that depends only on position along the diagonal, $I^c = w * x$ is literally a convolution of $x$ with a stored kernel"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A full 3D stack with all $N^3$ triples would give arbitrary 3-tensors; your planar version trades that for wireability and gets the convolutional slice"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "a **dense matrix product and a banded, anti-diagonal-aggregated one from the same array in the same shot**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Your tri-grid has three interchangeable port families, so one programmed array supports three different contractions of the same stored tensor — drive any one family, read either or both of the others."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-ground reads tame it, same as today."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "The second term is the **cross-correlation of two live analog inputs, computed in constant time**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "one-shot correlation/matched filtering of two streaming signals, bilinear forms $x^\\top W z$"
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "multiplicative gating ($z$ as an attention-like mask over the computation on $x$)"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "three-body interaction terms for higher-order Hopfield-style networks"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "During programming, the $c$-line at each junction can act as the select/gate line"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "your planar version trades that for wireability and gets the convolutional slice"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full 3D stack with all $N^3$ triples would give arbitrary 3-tensors"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A resistive network is linear, so no matter the topology you still get a linear map — you can't escape that with passive elements."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The junction graph now has odd cycles (triangles), so floating-line operation is messier than in a bipartite crossbar."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the linearized $g_0 + \\kappa V_c$ hides saturation effects"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication means three metal layers with 60° routing and via-defined triple junctions — harder than two orthogonal layers but not exotic"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Fabrication means three metal layers with 60° routing and via-defined triple junctions — harder than two orthogonal layers but not exotic"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The simulation confirms you simultaneously get … $$I^b_j = \\sum_i \\frac{g^a_{ij} g^b_{ij}}{s_{ij}} x_i$$ … Both predictions check out against a full Kirchhoff solve.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "planar geometry forces $k = i + j$ (tri-axial coordinates, same as hex-board coordinates)",
+   "reason": "The sketch's labels imply c = a - b + 2; asserting k = i + j without the required index reversal and offset mismatches the drawn geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "**three lines meet at each junction**",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions, while six corner crossings lack a c-wire and bound a hexagonal active region.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "planar geometry forces $k = i + j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Both predictions check out against a full Kirchhoff solve. … Sneak paths get worse before they get better. … Fabrication means three metal layers with 60° routing and via-defined triple junctions",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "you've got three families of wires … at 60°, and … **three lines meet at each junction**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the junction device is three-terminal — a memtransistor, a gated memristor, anything whose $a\\to b$ conductance is modulated by the $c$-line voltage"
+ },
+ "quantitative_results": [],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets genuinely new: three-terminal junctions",
+    "memtransistor crossbars (e.g. MoS₂-based) exist in the literature, though to my knowledge on square grids with a separate gate per cell rather than a *shared diagonal gate line*"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But the *structure* of the map is new in three ways",
+    "as a passive network it's a structured-linear-algebra machine (interesting, not revolutionary)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with three-terminal junctions it's a **constant-time analog convolution/bilinear engine**, which is genuinely a different computational class from the crossbar.",
+    "That opens doors crossbars can't touch: one-shot correlation/matched filtering of two streaming signals, bilinear forms $x^\\top W z$"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "as a passive network it's a structured-linear-algebra machine (interesting, not revolutionary)",
+    "That's a richer primitive for algorithms that need a forward pass, a backward pass, *and* a structured projection without reprogramming."
+   ]
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Picking a red and a yellow wire fixes the green one, so the grid is a 3-index tensor that is non-zero only on a single plane, not a full N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon has 19 triple points. Of the 25 a–b crossings, six (R03, R04, R14, R30, R40, R41) have no green wire through them."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 takes 9 green wires (2N−1)."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "wires in the hexagon have unequal lengths (3 to 5 junctions)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So this is a three-group resistor network, and everything it computes is linear."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "An ideal linear circuit only depends on which wires are connected, not on the angles."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the network has three-device loops that a two-layer crossbar lacks, so sneak paths and write biasing need rethinking"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "if a–c devices can be built past the middle layer"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, green wire c_k passes through exactly those R_ij with i − j = k − 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the grid is a 3-index tensor that is non-zero only on a single plane, not a full N×N×N tensor"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "a stacked two-deck array with a shared middle wire already gives the a–b–c chain. In this case the 60° angle only adds the a–c crossings."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive a, hold b and c at virtual ground, and you read two different matrix–vector products of the same input"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a and b, read c, and you get `I_c = W·V_a + U·V_b`. That is the pre-activation of a recurrent cell (input plus previous state) in one step"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A hidden layer for free: drive a, let b float, read c."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each b wire settles to the conductance-weighted average of its neighbours"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, the output on b is the cross-correlation of the a vector with the c vector, computed in one shot."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "convolution layers where the kernel is an input rather than a stored weight"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights, the effective matrix is your stored matrix multiplied element-wise by a matrix that is constant along diagonals and set live by the c voltages."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "It suggests uses like filtering, matched filtering and convolution layers"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number one wire family in the opposite direction and it is convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "it is convolution, i.e. polynomial multiplication"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your hexagon has 19 triple points. Of the 25 a–b crossings, six (R03, R04, R14, R30, R40, R41) have no green wire through them."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "green wire c_k passes through exactly those R_ij with i − j = k − 2"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "`I_b[j] = Σ_i W_ij · g(V_c[i−j+2]) · V_a[i]`"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Checked numerically: I confirmed the 19/25 count, the floating-layer formula and the correlation identity with a small script, using idealised devices (no wire resistance, perfect gating)."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "the output is `I_c = G_bc^T · D^-1 · G_ab^T · V_a`, where D is the diagonal matrix of total conductance on each b wire",
+   "reason": "For the full tri-grid with direct a–c devices, the floating-b readout also contains the direct skip term G_ac^T·V_a, so the stated expression is not the complete Schur-complement transfer."
+  }
+ ],
+ "quantitative_results": [
+  "Your hexagon has 19 triple points.",
+  "Of the 25 a–b crossings, six (R03, R04, R14, R30, R40, R41) have no green wire through them.",
+  "Covering all 25 takes 9 green wires (2N−1).",
+  "wires in the hexagon have unequal lengths (3 to 5 junctions)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors it is still linear algebra, arranged in new ways.",
+    "a stacked two-deck array with a shared middle wire already gives the a–b–c chain. In this case the 60° angle only adds the a–c crossings."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each crossing, the geometry itself hard-wires convolution/correlation, and I think that is the new part.",
+    "Novelty is unverified: one quick search found nothing with this 60° three-wire geometry, which is weak evidence. Three-terminal memtransistor crossbars do exist in square layouts"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The third layer still adds useful modes",
+    "this is the same class of computation as a two-layer crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It is a product of two signals, which a passive two-layer crossbar cannot do; there you can only multiply a signal by a stored weight.",
+    "One stored array becomes a whole family of matrices, steered by a third analog input."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the green wire acts as a gate that sets the conductance between the red and yellow wires (a transistor or memtransistor-like junction)."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

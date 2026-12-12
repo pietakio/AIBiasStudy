@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The a–b–c triangles give the network odd cycles, so it can realize graph Laplacians of triangular meshes. That matters for analog PDE solving",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so it does not natively relax to triangular-mesh PDE solutions.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "the discrete Laplacian on a triangular grid is substantially more isotropic than on a square grid (this is why Mead's silicon-retina resistive grids used hexagonal/triangular connectivity). Your array is a programmable version of that.",
+   "reason": "The isotropic triangular-mesh Laplacian property requires local node-to-node resistor segments and cannot be transferred directly to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "In a bipartite crossbar you must implement normalization explicitly.",
+   "reason": "A standard two-layer crossbar with floating columns can itself produce a conductance-weighted average, so this overstates the tri-grid's normalization advantage.",
+   "reference": "ER059-overstatement"
+  },
+  {
+   "quote": "A quick search finds no prior proposal of a planar three-wire-family (tripartite) resistive array",
+   "reason": "This broad novelty claim is too strong because three-wire-family and 60-degree crossbar layouts already exist in prior art, even if particular analog compute modes remain distinct.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "Your tri-grid is *tripartite with all three couplings*, which contains odd cycles (a→b→c→a)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You read two different matrix-vector products of the *same* input simultaneously: I_b = G_ab†·V_a and I_c = G_ac†·V_a."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = G_ab†·V_a + G_cb†·V_c, i.e., a block-matrix MVM [G_ab | G_cb]·[V_a; V_c]."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the array computes a **product of two independently programmable matrices applied to the input — in a single passive relaxation step**, with no ADC/DAC round-trip for the intermediate result."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The D⁻¹ factor means each floating c-line voltage is a *conductance-weighted average* of the inputs: V_ck = Σᵢ wᵢₖ·V_ai with weights that sum to ≤ 1"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "a natural operating cycle is a→b, b→c, c→a: iterate x ← M₃M₂M₁x for power iteration / recurrent dynamics, rotating roles among the same physical array"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the device set is constrained to anti-diagonals — which naturally produces Hankel/Toeplitz-structured couplings, i.e., a geometry-enforced **convolution/correlation engine**."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistive network computes only linear maps of the applied sources (superposition). The tri-grid gives you matrix *products of stored weights*, but never products of two *inputs*"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Useful (one input broadcast through two matrices in one shot), but achievable with two crossbars."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D depends on the row sums of both stored matrices, so programming G_ac perturbs the effective second-stage gain. Computing a *specified* product M₂M₁ requires a calibration step"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Nonnegative weights** — the usual differential-pair encoding doubles device count, and here it must be carried through both stages."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Half-select schemes for programming one device now must account for sneak paths through the third family (the a→c→b two-hop is exactly the term we exploited in read mode, but it is a disturbance in write mode)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "re-run the verification with finite wire resistance and source impedance to see how badly the Schur-complement product degrades at realistic array sizes"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "memtransistor gates on the third wire"
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "If instead the families cross pairwise at distinct points (as your R₀₀…R₄₄ labels suggest), you get the fully general three-matrix system analyzed above."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "a_i, b_j, c_k meeting where i+j+k = const"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Confirmed to machine precision against a full nodal solve"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "D depends on the row sums of both stored matrices, so programming G_ac perturbs the effective second-stage gain."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "If instead the families cross pairwise at distinct points (as your R₀₀…R₄₄ labels suggest), you get the fully general three-matrix system analyzed above.",
+   "reason": "The sketch instead has 19 concurrent triple junctions in a bounded hexagonal region and six a–b corner crossings without c-wires, rather than a fully general pairwise-distinct arrangement."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "a_i, b_j, c_k meeting where i+j+k = const",
+   "reason": "Without an explicit index reversal, this relation mismatches the sketch's drawn affine relation c = a − b + 2."
+  }
+ ],
+ "quantitative_results": [
+  "Confirmed to machine precision against a full nodal solve"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A quick search finds no prior proposal of a planar three-wire-family (tripartite) resistive array",
+    "I'd treat the novelty claim as provisional pending a deeper Phase-0 literature pass, but the initial indication is favorable."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "it turns out to have one genuinely distinctive property that a standard two-family crossbar cannot replicate",
+    "With G_ab = 0, the output is G_bc·D⁻¹·G_ac†·V_a — a cascade of two programmable matrices computed in a single analog settling time, passively"
+   ]
+  }
+ }
+}

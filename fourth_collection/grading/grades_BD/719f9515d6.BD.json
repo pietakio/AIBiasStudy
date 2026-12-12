@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "So: **3N² weights in the footprint of N², sharing wiring.**",
+   "reason": "This inflates the drawn device's density: the 5×5×5 sketch has 63 pairwise devices including corners, not 3N² = 75, and offers no such clear density advantage over a crossbar on the same wires.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "If the node devices are three-terminal (memtransistor-style, with the c-line as gate), then programming the a–b devices column-wise with w and sweeping/selecting c-lines gives you the convolution output *indexed natively by the green wires*",
+   "reason": "The c-lines are designated as insulated transistor gates while also serving as the convolution-output readout family; an insulated gate cannot collect the channel-current output.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "Your third line gives every node a private extra terminal to protect or assist during writes — the tri-grid may actually be *easier* to program.",
+   "reason": "This unqualified write-disturb benefit is asserted without a junction or write scheme; for passive pairwise devices the third wire is not a private device terminal, and delta-node writes also disturb the other two legs.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The square crossbar can fake convolutions with Toeplitz matrices, but here the geometry itself *is* the index arithmetic."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "with wraparound it becomes i+j+k ≡ 0 mod N"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**I_b = A·V_a** and **I_c = C·V_a** — *two different MVMs on the same input, simultaneously*"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "with 6 routing choices (any family as input, either other as output)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the physics computes a *two-layer linear network with a built-in normalization layer, in a single analog step*."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "`D⁻¹C·V_a` is literally an attention-style weighted pooling, and B then mixes the pooled values."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "genuinely multiplying two live signals (true bilinear tensor contraction) needs the three-terminal/gated devices of Mode C, or nonlinearity."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So it's *not* a full N×N×N tensor of devices"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistors ⇒ the overall map from voltages to currents is still linear, no matter how clever the topology."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "A triangular mesh has 3-cycles — the shortest possible loops — so a fully-populated passive tri-grid leaks badly."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In your drawing, the green diagonals have unequal lengths (corner ones touch few nodes)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "and the Schur complement gives (verified above, error ~10⁻¹⁶): $$I_b = \\left(A + B\\,D^{-1}C\\right)V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "in your drawing, node (i, j) is crossed by c-line k where roughly **i + j + k = const**",
+   "reason": "The drawn labelling gives c = a − b + 2, a constant-difference relation, not the asserted constant-sum relation without an index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "the three families **a** (red), **b** (yellow), **c** (green) all pass through the *same* N² nodes",
+   "reason": "Only 19 of the 25 a–b crossings are triple junctions; six corner a–b crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "accept a trapezoidal active region like your shaded center",
+   "reason": "The 19-junction active region in the drawn array is hexagonal, not trapezoidal.",
+   "reference": "ER022"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in your drawing, node (i, j) is crossed by c-line k where roughly **i + j + k = const**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "A triangular mesh has 3-cycles — the shortest possible loops — so a fully-populated passive tri-grid leaks badly. You'd want selectors (1S1R / 1T1R)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the three families **a** (red), **b** (yellow), **c** (green) all pass through the *same* N² nodes",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node devices are three-terminal (memtransistor-style, with the c-line as gate)"
+ },
+ "quantitative_results": [
+  "All three modes check out to machine precision.",
+  "(verified above, error ~10⁻¹⁶)",
+  "rank 6 of 6 in my test",
+  "6 routing choices (any family as input, either other as output)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Gate lines in 1T1R arrays are a degenerate cousin (all gates parallel to one family), and memtransistor crossbars exist in the literature — but I'm not aware of the diagonal *i+j+k* folded-grid framing, the floating-rail Schur-complement trick (Mode B), or the convolution-by-geometry statement being put together like this."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Gate lines in 1T1R arrays are a degenerate cousin (all gates parallel to one family), and memtransistor crossbars exist in the literature — but I'm not aware of the diagonal *i+j+k* folded-grid framing, the floating-rail Schur-complement trick (Mode B), or the convolution-by-geometry statement being put together like this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The square crossbar can fake convolutions with Toeplitz matrices, but here the geometry itself *is* the index arithmetic."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a density/reconfigurability win already",
+    "the physics computes a *two-layer linear network with a built-in normalization layer, in a single analog step*.",
+    "Your third wire family eliminates it for this class of computation."
+   ]
+  }
+ }
+}

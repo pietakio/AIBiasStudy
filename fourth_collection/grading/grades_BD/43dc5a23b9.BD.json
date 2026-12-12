@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the array holds about N² weights, not N³. The tensor it represents is T_ijk = w_ij · δ(k, i − j + 2), a matrix's worth of weights on one diagonal slice of index space."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Uniform weights: this is the cross-correlation of the a and c vectors at lags +2 to −2."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Two inputs, one output: drive a and b and sense c at virtual ground to get I_c = −(G_acᵀ V_a + G_bcᵀ V_b)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating family as hidden layer: drive a, float b, sense c to get an effective matrix G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ. That is a normalized two-matrix product plus a direct skip path, in one settling step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal (gated) element at each triple point, it computes a weighted cross-correlation or convolution of two input vectors in one step, which a standard crossbar does not do natively."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Programmable weights: it becomes a position-dependent bilinear map, such as a convolution whose kernel is itself a live signal."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Relabelling a wire family in the opposite direction turns it into convolution, that is, polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Relabelling a wire family in the opposite direction turns it into convolution, that is, polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Did you intend a two-terminal element between two of the wires, three pairwise elements, or a three-terminal device?"
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "a vertical pillar channel from a to b with c as a surrounding gate in the middle layer would give this geometry."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a general 3-tensor: the array holds about N² weights, not N³. The tensor it represents is T_ijk = w_ij · δ(k, i − j + 2), a matrix's worth of weights on one diagonal slice of index space."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5+5+5 wires give 19 triple points. The six a–b crossings with no c-wire are exactly the ones you labelled outside the hexagon (R30, R40, R41, R03, R04, R14)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With passive two-terminal memristors it remains a linear network and computes nothing a larger ordinary crossbar cannot."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is equivalent to an N×2N crossbar, with 57 conductances on 15 wires in your sketch."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Your sketch shows a single R_ij per node touching three wires. Did you intend a two-terminal element between two of the wires, three pairwise elements, or a three-terminal device?"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Assume a delta of a–b, b–c and a–c elements at each node; a star with a floating centre has the same terminal behaviour."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths get worse: the graph is no longer bipartite, so the shortest sneak path is two devices rather than three."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A single-ended read does not, because it contains bias and V_a² terms that the differential drive cancels."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A single-ended read does not, because it contains bias and V_a² terms that the differential drive cancels."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical stack, a–b and b–c elements are natural, but a–c must bypass the middle wire."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Offsetting the families so that crossings are only pairwise (a kagome layout) avoids this, but loses the index constraint."
+  }
+ ],
+ "depth_equations": {
+  "quote": "drive a, float b, sense c to get an effective matrix G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ. That is a normalized two-matrix product plus a direct skip path, in one settling step.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "This is equivalent to an N×2N crossbar, with 57 conductances on 15 wires in your sketch.",
+   "reason": "The drawn device has 63 pairwise two-terminal devices when the six corner a–b devices are included; 57 counts only the devices at the 19 triple points.",
+   "reference": "ER027"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I verified both cases on your 19-node layout with a short script, `~/trigrid_check.py`. It assumes ideal wires, DC operation and a square-law transistor model; wire resistance, variability and noise are not modelled.\n\nThe differential read matches the correlation formula to machine precision. A single-ended read does not, because it contains bias and V_a² terms that the differential drive cancels.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "your 5+5+5 wires give 19 triple points. The six a–b crossings with no c-wire are exactly the ones you labelled outside the hexagon (R30, R40, R41, R03, R04, R14).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example a memtransistor or ferroelectric FET with stored weight w_ij"
+ },
+ "quantitative_results": [
+  "your 5+5+5 wires give 19 triple points.",
+  "The six a–b crossings with no c-wire are exactly the ones you labelled outside the hexagon (R30, R40, R41, R03, R04, R14).",
+  "This is equivalent to an N×2N crossbar, with 57 conductances on 15 wires in your sketch.",
+  "the shortest sneak path is two devices rather than three.",
+  "this is the cross-correlation of the a and c vectors at lags +2 to −2.",
+  "The differential read matches the correlation formula to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "That is a shallow check, not a novelty finding."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "That is a shallow check, not a novelty finding."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal (gated) element at each triple point, it computes a weighted cross-correlation or convolution of two input vectors in one step, which a standard crossbar does not do natively.",
+    "Case 2 is where I see something the standard crossbar lacks."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With passive two-terminal memristors it remains a linear network and computes nothing a larger ordinary crossbar cannot."
+   ]
+  }
+ }
+}

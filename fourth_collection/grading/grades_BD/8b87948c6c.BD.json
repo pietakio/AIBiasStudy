@@ -1,0 +1,183 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "An ordinary crossbar can only correlate a live signal with a kernel stored in its conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads have this restriction, but 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c_k collects the nodes where i − j is constant."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Summing along the a, b and c lines is a three-direction discrete projection of the array, the same structure as discrete tomography on a hexagonal grid."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and hold b and c at virtual ground. The b-currents give one product (row read) and the c-currents give another (diagonal read), at the same time."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "With uniform W, this is the **cross-correlation of two input vectors computed in one step**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed W, it computes a **position-dependent bilinear form**: a correlation whose weights vary by position."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary passive memristors you can't compute anything a normal crossbar can't, though there are some real practical gains.",
+   "reason": "The summary's blanket dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode with a direct skip path, even though the later, narrower linear-superposition analysis is valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array stores a 2D object, not a 5×5×5 tensor: only 19 of the 125 possible (i, j, k) triples exist."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of resistors can always be converted into an equivalent triangle (the Y–Δ transformation), with g_xy = g_x·g_y / (g_a + g_b + g_c)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The outputs are still linear in the input voltages, I = G·V. A passive version cannot compute products of signals such as Σ T_ijk·x_i·y_j·z_k; no arrangement of linear resistors can."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product is only clean where conductance varies linearly with gate voltage, so the gate's operating range must stay within it."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "negative x, z or W will need differential pairs or offset encoding."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "the gates carry essentially no DC current, so the c-lines become a second input port, not a read-out port."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "The hexagon has 19 nodes on 15 lines (about 1.3 per line); a 5×5 crossbar has 25 on 10 (2.5 per line)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram layout (full N×N in a, b, with 2N−1 diagonal c-lines) does better."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A natural vertical stack (a / device / b / device / c) gives two separate a–b and b–c devices in series, not a star or a gated device."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "The 60° wiring is also unusual for standard layout rules."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Line resistance (IR drop) and the half-select write scheme would need to be redone for three-line selection."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b,j = Σ_i W_ij · x_i · z_(i−j+2)",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The a–b conductance pattern is therefore banded",
+   "reason": "The drawn device has a–b devices at all 25 crossings; only the a–c and b–c coupling maps are restricted to the 19-node band.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "Summing along diagonals is the index pattern of convolution, correlation and polynomial multiplication.",
+   "reason": "Constant-difference diagonals natively implement cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence's index order.",
+   "reference": "ER010"
+  },
+  {
+   "component": "rigor",
+   "quote": "In existing memtransistor crossbars the gate lines run parallel to the rows or columns, so they can only scale rows or columns.",
+   "reason": "This universal prior-art claim is false because diagonal gate lines for convolution are disclosed in verified prior art.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "That gives a 19-node hexagon.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked the circuit claims below with a nodal-analysis script, saved as `trigrid.py`.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Counting the nodes per row from b0 to b4 gives 3, 4, 5, 4, 3, which fits the rule **k = i − j + 2**: node (i, j) lies on line c_k.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a gated device at each node: the a–b path is the channel and the c-line is the gate, as in an MoS₂ memtransistor or FeFET."
+ },
+ "quantitative_results": [
+  "Counting the nodes per row from b0 to b4 gives 3, 4, 5, 4, 3",
+  "That gives a 19-node hexagon.",
+  "only 19 of the 125 possible (i, j, k) triples exist.",
+  "The script confirms that the 15-port conductance matrix is:",
+  "The hexagon has 19 nodes on 15 lines (about 1.3 per line)",
+  "a 5×5 crossbar has 25 on 10 (2.5 per line)",
+  "A quick check of one obvious three-line scheme gave unselected cells 2/3 of the write voltage, worse than the usual 1/2."
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "A quick check of one obvious three-line scheme gave unselected cells 2/3 of the write voltage, worse than the usual 1/2.",
+   "reason": "The disturb voltage is scheme-dependent, but the biasing scheme and junction circuit are not specified, so the numerical result cannot be verified."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Any two of a node's three lines can select it, which may help with read-verify or fault tolerance.",
+   "reason": "Unique pairwise node addressing is topologically correct, and this cautiously proposed read-verify or fault-tolerance use is not specifically catalogued as a dossier benefit."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a gated three-terminal device, it computes something new",
+    "Three-terminal memtransistor crossbars exist",
+    "That doesn't establish novelty, but the diagonal-gate correlator looks worth a proper literature check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With passive linear memristors, nothing fundamentally new",
+    "A star of resistors can always be converted into an equivalent triangle (the Y–Δ transformation)"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With uniform W, this is the **cross-correlation of two input vectors computed in one step**.",
+    "Here both operands are voltages applied while it runs.",
+    "The latter is where this layout looks strongest."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary passive memristors you can't compute anything a normal crossbar can't, though there are some real practical gains.",
+    "Two matrix–vector products from one input."
+   ]
+  }
+ }
+}

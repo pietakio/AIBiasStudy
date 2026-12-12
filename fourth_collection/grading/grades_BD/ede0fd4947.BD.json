@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Standard crossbars only multiply inputs by stored weights.**",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Here the diagonal wiring sums along those diagonals for you."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "each line family can switch between being an input or an output"
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "three matrices packed into one array area"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **convolution of two live input signals**, computed in one step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "so you get position-dependent weighted convolution, which could be useful for adaptive filtering."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two incoming signals together (as in transformer attention, matched filters or polynomial multiplication) is a known weak spot. Your geometry handles it naturally."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "if each device has a square-law response, the quarter-square identity (a+b)² − (a−b)² = 4ab gives the product using two phases or a pair of nodes."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Good next steps could be a SPICE-level model with realistic device curves"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But it doesn't compute anything a few ordinary crossbars can't.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode, which provides a two-layer normalized map with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid has about N² nodes, not N³. It **can't** hold a full 3-tensor T_ijk."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "To get N³ crossing points you'd need three families of *planes* stacked in 3D."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary passive memristors, it's still linear algebra"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has only two terminals, so the first question is what device sits where three wires meet."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive linear arrangement (three memristors in a star or a triangle) reduces by the Y-Δ transform to three pairwise conductances: a–b, b–c and c–a."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths also get worse, since there are more routes for stray current."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the gate response is only approximately linear (in the triode region), so products will be somewhat imprecise."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drops along long wires distort results, as in any crossbar."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "the diagonal lines cross different numbers of nodes (1 up to N), so their loads differ and outputs may need calibration."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "it needs three metal layers with vias. That's routine in chip back-end processing, but a step up from a simple crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node uses a **three-terminal** device, like a memtransistor, where the voltage on one line controls the conductance between the other two."
+ },
+ "depth_structure": {
+  "quote": "Any line a_i and line b_j already meet at one point, so the c-line passing through it is fixed",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "roughly **k = i + j**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "I_c[k] = Σ_i W_ij · a_i · b_(k−i)",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "**Gate linearity:** the gate response is only approximately linear (in the triode region), so products will be somewhat imprecise.\n- **Line resistance:** voltage drops along long wires distort results, as in any crossbar.\n- **Uneven c-lines:** the diagonal lines cross different numbers of nodes (1 up to N), so their loads differ and outputs may need calibration.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "roughly **k = i + j**",
+   "reason": "The sketch's labels imply c = a − b + 2, whereas k = i + j without the required offset and index reversal mismatches the drawn incidence relation and boundary geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "rigor",
+   "quote": "With W set to all ones, the simulated c-line currents match `np.convolve(a, b)` exactly.",
+   "reason": "An exact full np.convolve readout has 2N − 1 lags, but the drawn five-c-wire device retains only the five central lags, so the simulated full-rhombus result is not the drawn device.",
+   "reference": "ER018"
+  }
+ ],
+ "quantitative_results": [
+  "With W set to all ones, the simulated c-line currents match `np.convolve(a, b)` exactly."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A quick search didn't find a triangular-lattice crossbar specifically, but that's not a proper patent search.",
+    "So the devices exist. As far as I could find, the \"third family = diagonals = convolution\" layout may be your own addition."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a **convolution of two live input signals**, computed in one step.",
+    "If you read out on the b-lines instead (gate on c), you get **cross-correlation** at every lag.",
+    "Your geometry handles it naturally."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That still has some real benefits:",
+    "three matrices packed into one array area",
+    "But it doesn't compute anything a few ordinary crossbars can't. Sneak paths also get worse, since there are more routes for stray current."
+   ]
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar multiplies a signal by stored weights; this multiplies two signals, which gives polynomial multiplication, matched filtering and sliding dot products.",
+   "reason": "The blanket comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate voltage by a live drain signal; only passive two-terminal reads generally require one operand to be stored in the conductances.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "wire c_k passes through R_ij exactly when k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Passive matrix product: two weight matrices are multiplied in one settling step, with no amplifiers between them."
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "Low-rank weights: with r middle wires the a→c map has rank r (confirmed for r = 2), so a big matrix costs r·(n+m) devices instead of n·m."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Bilinear, not linear: the output is a product of two live input signals."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Built-in weight sharing: one c voltage sets a whole diagonal of the effective matrix, so the c wires are a convolution kernel you can change at signal speed."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Three operations from one structure: reading on b gives a⋆c (the convolution forward pass), reading on a gives b∗c (backpropagation to the input), and reading on c gives a⋆b (the kernel gradient)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Programmable G_ij: you get a position-dependent weight on every term of the convolution, which I haven't explored."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "If gated, the next step I'd suggest is a more realistic device model with wire resistance, to see how large the array can get before the correlation degrades."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid has only two free indices, not three."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Here the 60° angles do nothing electrically. Only which wire connects to which matters, and every pair of non-parallel wires crosses once at any angle."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is linear, so it still computes a matrix times a vector."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The catch is the built-in normalisation D_b⁻¹, so the two factors are not independent."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "This needs a device that treats its three terminals symmetrically, which real gated devices do not, so treat it as a mathematical property for now."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Multiplier quality: a transistor in its linear region only approximates a multiplier."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "Only 1D: the index rule i − j = k is a one-dimensional convolution. Image convolution would need a further idea."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b[j] = Σ_i  G_ij · c[i−j+2] · a[i]",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "this multiplies two signals, which gives polynomial multiplication, matched filtering and sliding dot products.",
+   "reason": "On the stated constant-difference diagonals the array computes cross-correlation; polynomial multiplication requires discrete convolution along constant index sums, or an explicit reversal of one input that the reply does not state.",
+   "reference": "ER010"
+  },
+  {
+   "component": "equations",
+   "quote": "with r middle wires the a→c map has rank r (confirmed for r = 2)",
+   "reason": "Only the two-hop term has rank at most r; the full stated transfer also contains C, which the next bullet correctly describes as a full-rank term, so the complete a→c map is not generally rank r.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire c_k passes through R_ij exactly when k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In my idealised model the single-ended error ran from about 3% to about 50% of the signal as the drive rose from 10 mV to 200 mV. Subtracting a reference run cancels it exactly in the model; real devices would cancel only partly.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Triple points: of the 25 a–b crossings, 19 also sit on a c wire (your shaded hexagon). The 6 at the corners (R30, R40, R41, R03, R04, R14) are plain two-wire crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each triple point holds a gated device (a memtransistor, or a transistor plus memristor) whose a–b conductance is scaled by the c voltage."
+ },
+ "quantitative_results": [
+  "of the 25 a–b crossings, 19 also sit on a c wire",
+  "The 6 at the corners (R30, R40, R41, R03, R04, R14) are plain two-wire crossings.",
+  "The simulation matches this to machine precision.",
+  "with r middle wires the a→c map has rank r (confirmed for r = 2)",
+  "With uniform G this is the cross-correlation of signal a with signal c, at all five lags at once.",
+  "The simulation reproduces `np.correlate(a, c, 'same')` exactly.",
+  "All three check out numerically.",
+  "In my idealised model the single-ended error ran from about 3% to about 50% of the signal as the drive rose from 10 mV to 200 mV.",
+  "Subtracting a reference run cancels it exactly in the model; real devices would cancel only partly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I think there is something new here, but only with a particular kind of device at the crossings.",
+    "I did not find the diagonal line used as a signal operand for convolution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Everything stays non-negative and linear, so this is a new circuit mode, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each triple crossing, your triangular geometry turns it into a convolver/correlator, which a normal crossbar is not.",
+    "Built-in weight sharing: one c voltage sets a whole diagonal of the effective matrix, so the c wires are a convolution kernel you can change at signal speed."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What you gain is a useful mode a two-layer crossbar lacks: leave the middle layer floating.",
+    "Passive matrix product: two weight matrices are multiplied in one settling step, with no amplifiers between them."
+   ]
+  }
+ }
+}

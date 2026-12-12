@@ -1,0 +1,153 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Partly; still one linear map overall"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "with ordinary two-terminal memristors the tri-grid is just three crossbars sharing one fabric"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Not a full 3-tensor: in a plane, two wires meet only once, so (i, j) fixes k. You get n² weights, not n³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5 c-wires catch lags −2…+2, which is 19 of the 25 products."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Nine c-wires would catch all of them."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "a passive tri-grid has triangles, so the shortest sneak path is two devices rather than three. Unclamped reads would be worse than in a crossbar."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a gate terminal draws no current, so the three families would play different roles"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the multiplication is only approximately linear"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-wires run along the diagonals of the a–b matrix. A crossbar's geometry does the sum over an index; your third wire family also does the index arithmetic i − j."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Nine c-wires would catch all of them."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a matrix product through a weighted-average hidden layer, plus a skip connection, in one settling step"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a weighted-average hidden layer"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Three-terminal multiplier (c-current ∝ W_ij · a_i · b_j)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Live kernels: the voltages on b act as a convolution kernel, so the a→c matrix is a banded Toeplitz matrix set by 5 voltages instead of 25 stored devices."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "feed the same signal into a and b and you read out its autocorrelation"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip b's ordering and it's polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "this is the gating and attention-style \"input times input\" operation"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "no unselected cell shares more than one wire with the selected one. That should beat the half-select problem of a two-wire grid if the device needs all three wires to switch."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points in the hexagon, plus the 6 a–b-only corners you labelled (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "node R_ij is where a_i meets b_j, and c_k passes through it exactly when k = i − j + 2."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked the last two rows numerically in `trigrid.py`: the floating case matches Kirchhoff to machine precision, and the multiplier case reproduces `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Real devices aren't symmetric: a gate terminal draws no current, so the three families would play different roles, and the multiplication is only approximately linear."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "That gives 19 triple points in the hexagon, plus the 6 a–b-only corners you labelled (R03, R04, R14, R30, R40, R41).",
+  "the floating case matches Kirchhoff to machine precision",
+  "the multiplier case reproduces `np.correlate` exactly",
+  "the a→c matrix is a banded Toeplitz matrix set by 5 voltages instead of 25 stored devices",
+  "your 5 c-wires catch lags −2…+2, which is 19 of the 25 products. Nine c-wires would catch all of them.",
+  "the shortest sneak path is two devices rather than three"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "Three ordinary matrix-vector products at once (a↔b, b↔c, a↔c)",
+   "reason": "A clamped passive tri-grid provides two independent readouts for a single driven family, or one fused sum when two families are driven; it cannot perform three independent MVMs simultaneously."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "with a three-terminal multiplying device it becomes a hard-wired correlation/convolution engine"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "No, just compact",
+    "Partly; still one linear map overall"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Yes, this is the distinctive one",
+    "three quick searches (not a thorough survey) turned up nothing with three wire directions on a triangular lattice",
+    "So the diagonal third wire looks like the part worth chasing."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "No, just compact",
+    "a matrix product through a weighted-average hidden layer, plus a skip connection, in one settling step"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live kernels: the voltages on b act as a convolution kernel",
+    "feed the same signal into a and b and you read out its autocorrelation. Flip b's ordering and it's polynomial multiplication.",
+    "this is the gating and attention-style \"input times input\" operation that a plain crossbar can't do in one step."
+   ]
+  }
+ }
+}

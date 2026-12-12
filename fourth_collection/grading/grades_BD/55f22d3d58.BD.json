@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The grid is a 5×5 matrix in which **each c wire owns one diagonal**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get the sum of two matrix-vector products, I_b = AᵀV_a + C·V_c"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "One small bonus: if you leave the middle layer floating, the network computes a Schur complement (a matrix expression with an inverse in it)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The current becomes I_b[j] = Σ_i T_ij · a_i · c_(i−j+2), which is bilinear in the two inputs."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Filtering and pattern matching:** put the filter taps on c and the signal on a, with no weights to program."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Filtering and pattern matching:** put the filter taps on c and the signal on a, with no weights to program."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed weights T, the c wires rescale the stored matrix diagonal by diagonal, live."
+  },
+  {
+   "dossier_id": "BE058",
+   "quote": "Shifting:** a single active c wire selects one diagonal, so the output is a shifted, weighted copy of the input."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "in principle the forward pass, the backward pass and the kernel gradient are the same array read from different layers."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "This needs a device that is symmetric in all three terminals"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Cyclic convolution:** wrapping the wires around a cylinder would give the cyclic version, which is the operation the Fourier transform diagonalises."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full convolution:** using n_a + n_c − 1 wires in the b layer turns the hexagon into a parallelogram and gives the full, untruncated result."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the same index structure works with staircase diagonals on a normal grid."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "What did you picture sitting at each triple point: three memristors meeting, or one device where a wire controls the other two? That decides which path we go down."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the third layer does not add a third free index."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points out of the 25 a–b crossings (your shaded hexagon)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The network is linear, so superposition holds and the output has no a×c product term (the toy model gives a cross-term of about 1e-16)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You get the sum of two matrix-vector products, I_b = AᵀV_a + C·V_c, which is what stacked crossbars already do, with fewer devices."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a real gate carries no current, so you could read from a or b but not c."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor only multiplies cleanly at small drain voltage"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "it has a threshold offset you would need to cancel, for example differentially."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° wiring fights standard design rules"
+  }
+ ],
+ "depth_equations": {
+  "quote": "The current becomes I_b[j] = Σ_i T_ij · a_i · c_(i−j+2), which is bilinear in the two inputs.\n- With uniform weights, reading on the b wires gives the cross-correlation of a and c, and reading on the a wires gives the convolution of b and c. Both match numpy exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, R_ij sits on wires a_i and b_j, and wire c_k passes through exactly when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked both claims with a small toy model (idealised devices, no wire resistance).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points out of the 25 a–b crossings (your shaded hexagon).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A multiplying device, where the c wire gates the a–b conductance (memtransistor-style)"
+ },
+ "quantitative_results": [
+  "That gives 19 triple points out of the 25 a–b crossings (your shaded hexagon).",
+  "the toy model gives a cross-term of about 1e-16",
+  "Both match numpy exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Hersam's group built [dual-gated MoS₂ memtransistor crossbars](https://eld.bl.uk/catalog/100113706196_0x000001)",
+    "my one search for triangular three-layer layouts found nothing. That is weak evidence, because the search was narrow."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "which is what stacked crossbars already do, with fewer devices.",
+    "my one search for triangular three-layer layouts found nothing. That is weak evidence, because the search was narrow."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "with a three-terminal multiplying device at each crossing, your triangular geometry computes convolutions natively.",
+    "Filtering and pattern matching:** put the filter taps on c and the signal on a, with no weights to program.",
+    "With programmed weights T, the c wires rescale the stored matrix diagonal by diagonal, live."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary memristors the tri-grid still computes a plain matrix product",
+    "which is what stacked crossbars already do, with fewer devices.",
+    "One small bonus: if you leave the middle layer floating, the network computes a Schur complement (a matrix expression with an inverse in it)."
+   ]
+  }
+ }
+}

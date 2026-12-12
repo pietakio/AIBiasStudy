@@ -1,0 +1,183 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The tri-grid can't hold a general N×N×N tensor (N³ entries). It holds only the entries on one plane, about 3N²/4 junctions."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "This holds at **19 of the 25** a–b crossings: the shaded hexagon. The other six (R03, R04, R14, R30, R40, R41) are a–b crossings only, which matches your labels."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "the six a–b-only sites and the shortened sums at the edges break the correlation pattern unless the corners are left unpopulated or deliberately padded."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "superposition holds, so I_c = G_ac·V_a + G_bc·V_b. The outputs never contain V_a × V_b terms."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive linear three-terminal junction is equivalent to three pairwise conductances (a–b, b–c, c–a), by the star–delta transform."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "for linear devices only which wires connect to which matters, not the angles."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A real transistor-type device is not symmetric, though, so in practice that only works partly."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "in the triode region, I ∝ (V_g − V_t)V_ds − V_ds²/2."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The squared term and the threshold offset have to be cancelled, for example by a differential pair of devices."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drop along the wires and leakage paths involve three line families instead of two, so they need their own circuit-level analysis."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires meeting at one point need three metal layers."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A gated device fits poorly into a vertical stack, so a side-by-side device with vias at each triple point is more realistic, at some cost in density."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "a c-line passes through a–b crossing (a, b) only when **c = a − b + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the hexagon is the slice through the centre of a 5×5×5 grid of indices, cut at right angles to its main diagonal."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if you leave the c-lines floating, the effective a–b conductance becomes G_ab + G_ac D_c⁻¹ G_bcᵀ, a matrix product computed physically (confirmed numerically)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a gated (three-terminal) device at each crossing, it computes something a standard crossbar cannot do in a single step: a weighted cross-correlation of two live input vectors."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The practical advantage is avoiding writes. To correlate two changing signals on a conventional crossbar, you must either write one of them into the conductances on every update, which is slow and wears the devices, or spread it into a much larger matrix. The tri-grid does it in one step with nothing rewritten."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**set by the b-voltages:** M(y) = W ∘ (constant-along-diagonals matrix built from y)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "layers where the weights depend on the input (gated or multiplicative networks, attention-like products)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "If the junction device were symmetric, you could choose any family as input, gate or output and get three different products from the same stored weights."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "multiplying two polynomials together"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "I'd write down the gated-junction model properly and run a circuit simulation (SPICE with a published memtransistor model) on a small hexagon."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "This holds at **19 of the 25** a–b crossings: the shaded hexagon. The other six (R03, R04, R14, R30, R40, R41) are a–b crossings only, which matches your labels."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "a c-line passes through a–b crossing (a, b) only when **c = a − b + 2**. ... If you flip the numbering of b and c (j = 4 − b, k = 4 − c), the rule becomes **i + j + k = 6**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_c[c] = Σ_a w_{a,c} · x_a · y_{a−c+2}**\n\nWith all weights equal, output line c gives the **cross-correlation of x and y at lag c − 2**, which the script checks against `np.convolve`."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Fabrication:** three wires meeting at one point need three metal layers. A gated device fits poorly into a vertical stack, so a side-by-side device with vias at each triple point is more realistic, at some cost in density.\n- **Imperfect multiplication:** in the triode region, I ∝ (V_g − V_t)V_ds − V_ds²/2. The squared term and the threshold offset have to be cancelled, for example by a differential pair of devices."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each pair is a banded crossbar: every pairwise matrix is 5×5 but banded, with 19 of 25 entries present.",
+   "reason": "The drawn a–b bank has devices at all 25 crossings, including the six corners; only the a–c and b–c banks are restricted to the 19 triple junctions."
+  },
+  {
+   "reference": "ER050",
+   "component": "rigor",
+   "quote": "Any passive linear three-terminal junction is equivalent to three pairwise conductances (a–b, b–c, c–a), by the star–delta transform.",
+   "reason": "Reduction to three pairwise resistive conductances requires reciprocity; a non-reciprocal passive linear three-terminal element need not have such a star–delta equivalent."
+  }
+ ],
+ "quantitative_results": [
+  "This holds at **19 of the 25** a–b crossings: the shaded hexagon. The other six (R03, R04, R14, R30, R40, R41) are a–b crossings only, which matches your labels.",
+  "It holds only the entries on one plane, about 3N²/4 junctions.",
+  "MoS₂ memtransistor arrays have reached 64×32."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "with passive memristors the tri-grid is a sparser version of existing architectures, not a new kind of computation.",
+   "reason": "The summary dismisses any new passive computation despite the reply itself deriving the floating-family Schur-complement matrix-product mode with a direct path, whose cyclic three-family operating mode is not captured by the clamped-crossbar dismissal."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "With a gated (three-terminal) device at each crossing, it computes something a standard crossbar cannot do in a single step: a weighted cross-correlation of two live input vectors.",
+   "reason": "The comparison is too broad: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line signal by a live channel signal, so two live operands are not unique to the tri-grid."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One example is a memtransistor biased in its linear (triode) region, where I ≈ w·V_a·V_b."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A realistic vertical stack (a on metal layer 1, device, b on layer 2, device, c on layer 3) is just a two-layer 3-D crossbar with the middle wires shared, and that is already published work.",
+    "with passive memristors the tri-grid is a sparser version of existing architectures, not a new kind of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case B: a gated junction, where the idea is new",
+    "I found no published triangular or 60° three-family crossbar, where the third wire direction is what produces the correlation structure. That search was brief, so it doesn't establish novelty."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "In short, the triangular grid by itself doesn't compute anything new.",
+    "with passive memristors the tri-grid is a sparser version of existing architectures, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a gated (three-terminal) device at each crossing, it computes something a standard crossbar cannot do in a single step: a weighted cross-correlation of two live input vectors.",
+    "The tri-grid does it in one step with nothing rewritten."
+   ]
+  }
+ }
+}

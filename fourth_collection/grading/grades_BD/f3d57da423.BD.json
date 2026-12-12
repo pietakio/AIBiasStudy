@@ -1,0 +1,180 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a tri-grid with fixed (even random!) $a,b$ weights and trainable $c$ weights is natively a **shift-structured, convolution-flavored operator with N parameters controlling N² couplings** — hardware weight-sharing",
+   "reason": "A shared passive c-wire does not program or tie the independent star-junction conductances along a diagonal, so N diagonal parameters do not control N² couplings or enforce Toeplitz weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "with zero extra input energy",
+   "reason": "The second conductance bank draws additional current and power from the input drivers; the mode shares an input broadcast and DACs, but does not make the added readout energetically free.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "mode 3 (floating lines) plus memristor state evolution gives you a lattice with lateral coupling — that's reaction–diffusion territory, potentially an analog PDE solver along diagonals",
+   "reason": "Continuous floating wires remain equipotential buses rather than a local segmented reaction–diffusion resistor mesh; PDE-solver operation requires an explicit wire-segmentation modification.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "line $a_i$, line $b_j$, and line $c_k$ all pass through the *same point* only when the indices satisfy a linear relation, roughly $k = i - j + \\text{const}$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What you get instead is a **structured slice**: each $c_k$ wire threads through exactly one *diagonal* of the $(i,j)$ matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $x$ on the $a$ lines; read currents on both $b$ and $c$: you get $I_b = A x$ *and* $I_c = C x$ simultaneously from one input pass"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Symmetrically, you can drive two families and read one: $I_b = Ax + Cy$ — a hardwired affine/block operation."
+  },
+  {
+   "dossier_id": "BE031",
+   "quote": "That's diffusive lateral coupling — pooling / smoothing / lateral-interaction dynamics — again at zero device cost, just by tri-stating a driver."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "the *same physical grid* becomes three different machines depending on the boundary condition on the third wire family"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The third memristor is a *gain knob* on the other two."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That is precisely the structure of a **three-factor learning rule**: pre-synaptic ($a$), post-synaptic ($b$), and a modulatory/reward signal ($c$) that gates whether plasticity happens"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you can require coincidence on three lines instead of two to select a junction for writing, which sharpens write selectivity"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You do **not** get an arbitrary rank-3 tensor $G_{ijk}$ (that would need N³ junctions; you have ~N²)."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is linear superposition — it decomposes into three independent 2-grids sharing wires. Useful (see \"modes\" below), but nothing a pair of crossbars couldn't do."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "At a triple intersection there are two natural ways to place memristors:"
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "the gating is divisive (compressive), not linear. Training must account for this"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "$g_c$ appears in the denominator of *both* $g_{ab}^{\\text{eff}}$ and $g_{ac}^{\\text{eff}}$"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "A star junction needs 3 memristors + a floating center node per crossing, vs. 1 device in a crossbar."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three routing directions need three metal layers (though standard 2-layer crossbars already need two, so this is incremental)"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop analysis would need redoing for the diagonal wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The full Kirchhoff simulation (exact nodal analysis, no approximations — saved as `trigrid_sim.py` and `trigrid_results.png`) confirms all of it to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each $c_k$ wire threads through exactly one *diagonal* of the $(i,j)$ matrix",
+   "reason": "The structural description omits the sketch's finite hexagonal active region, where only 19 of the 25 a-b crossings are triple junctions and six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "exact nodal analysis, no approximations",
+   "reason": "The linear passive readout model is a small-signal idealization of memristive junctions, and calling the physical modeling approximation-free overlooks intrinsic device I-V nonlinearity.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "nobody gets the *diagonal* gating topology",
+   "reason": "This categorical prior-art statement is unsupported and conflicts with verified diagonal-gate-line convolution prior art identified in the dossier.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "roughly $k = i - j + \\text{const}$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A star junction needs 3 memristors + a floating center node per crossing, vs. 1 device in a crossbar. Floating nodes are noise-sensitive; three routing directions need three metal layers",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your triangular grid, the three wire families aren't independent: line $a_i$, line $b_j$, and line $c_k$ all pass through the *same point* only when the indices satisfy a linear relation",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": "Three-terminal synapses exist (ECRAM, 1T1R), but they spend an active device per cell and the gate lines run parallel to rows"
+ },
+ "quantitative_results": [
+  "Verified: error ~1e-16.",
+  "simulation sits on the theory curve over four decades of $g_c$",
+  "A star junction needs 3 memristors + a floating center node per crossing, vs. 1 device in a crossbar.",
+  "three routing directions need three metal layers (though standard 2-layer crossbars already need two, so this is incremental)"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the dual hexagonal arrangement gives each junction *two* c-diagonals (both $i-j$ and $i+j$) — full 2D-separable structure",
+   "reason": "The proposed dual-hexagonal wiring is not defined or derived, so it is unclear how it supplies the second diagonal family or whether the claimed full 2D-separable capability follows."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Floating nodes are noise-sensitive",
+   "reason": "High-impedance floating center nodes in the proposed Y cells are indeed noise-sensitive; the dossier's floating-family critiques do not explicitly cover this internal-star-node noise issue."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The planar tri-directional incidence geometry is, as far as I know, genuinely under-explored.",
+    "I think the three-factor-learning framing is the strongest \"genuinely new\" claim."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "the *same physical grid* becomes three different machines depending on the boundary condition on the third wire family",
+    "it's a crossbar with a built-in modulation bus whose geometry imposes convolution structure, plus a free lateral-coupling mode"
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a triangular resistive mesh is the natural finite-element discretization of the Laplacian — better isotropy than a square mesh — so a tri-grid is a native analog **Poisson solver**",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so it is not natively a finite-element Poisson solver.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "better isotropy than a square mesh",
+   "reason": "The claimed finite-element isotropy advantage applies to a segmented triangular resistor mesh, not to the drawn continuous-wire tri-grid.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "That's something a two-layer crossbar fundamentally cannot express in one array.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "analog tensor contraction, triple correlations, three-way Hebbian updates",
+   "reason": "The stated equation contains only two live voltage factors and therefore supports pairwise correlation, not third-order triple correlation without an additional live operand and mechanism.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "since that's where the physics does something a standard crossbar simply can't",
+   "reason": "Loop-closed linear-system solving is not unique to the tri-grid; conventional crossbars with operational-amplifier feedback already implement in-memory linear solvers.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your geometry gives the shift structure **for free**, baked into the wiring."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The graph is no longer bipartite — it has triangles."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Non-bipartite resistive networks with feedback can relax to solutions of *implicit* equations (linear-system solving, à la the in-memory `Ax = b` solvers), not just feed-forward multiplies."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can drive any two families and read the third: three operating modes from one physical array"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "reading on `b` while driving `a` and `c` gives `I_b = G₁·x + G₂·y` — a **sum of two matrix-vector products in one shot**."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Program the per-line weights and you shape the kernel"
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That's a residual connection, an affine op, or one half of a complex-valued MVM (verified exactly)."
+  },
+  {
+   "dossier_id": "BE016",
+   "quote": "That's a residual connection, an affine op, or one half of a complex-valued MVM (verified exactly)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "or one line gates the conductance seen by the others), you get genuine **bilinear outputs**: `I_c(k) = Σ T_ijk · V_a(i) · V_b(j)`"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "three-way Hebbian updates"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "the half-select V/2 scheme becomes a messier three-family problem",
+   "reason": "For pairwise two-terminal delta devices, holding all unselected wires across all three families at V_write/2 preserves the standard exact V/2 half-select scheme; the claimed three-family programming objection is refuted.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR035",
+   "quote": "Your tri-grid has odd cycles (`a→b→c→a`). That's \"sneak paths\" if you're careless"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With *linear* resistors, everything stays linear in voltages — the three-index coupling `T_ijk` only buys you structured matrices."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "my `W₂ = −B` needs differential pairs in real hardware, since conductances are positive"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal layers with 60° routing and triple-point junctions is harder than orthogonal crossbars"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three metal layers with 60° routing and triple-point junctions is harder than orthogonal crossbars"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Finite tri-grids natively compute *truncated* convolutions."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "This is essentially a hardware-native 1D conv layer — and I suspect a stack of tri-grids tiles into 2D convs."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "I suspect a stack of tri-grids tiles into 2D convs",
+   "reason": "Tiling or stacking one-dimensional convolution arrays to construct two-dimensional convolutions is a plausible design-specific extension, but no Section 3 or Section 5 item specifically states this extension."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "or one line gates the conductance seen by the others"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "5 lines per family, star-junctions at the triple points `i+j+k = 6`"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "line `a_i`, line `b_j`, and line `c_k` pass through a *common point* only when `i + j + k = const`"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Drive `a` and `c`, read `b`: you get `I_b = W₁ᵀx + W₂ᵀy` in a single analog step. That's a residual connection, an affine op, or one half of a complex-valued MVM (verified exactly)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Caveat: my `W₂ = −B` needs differential pairs in real hardware, since conductances are positive — but that's the standard trick anyway."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "line `a_i`, line `b_j`, and line `c_k` pass through a *common point* only when `i + j + k = const`",
+   "reason": "The sketch's drawn labeling gives c = a − b + 2; the reply asserts a constant-sum relation without the required index reversals."
+  },
+  {
+   "reference": "ER022",
+   "component": "structure",
+   "quote": "your shaded rhombus region is where all three highlighter colors overlap",
+   "reason": "The 19-junction triple-covered active region is hexagonal, not a rhombus; the rhombus corners include crossings lacking a c-wire."
+  }
+ ],
+ "quantitative_results": [
+  "With uniform devices, the effective matrix came out as a perfect anti-diagonal band of ⅓'s",
+  "The random-input check matched an explicit box-kernel correlation to 10⁻¹⁷.",
+  "one half of a complex-valued MVM (verified exactly)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the odd-cycle story — wilder, closer to new territory"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you get genuine **bilinear outputs**: `I_c(k) = Σ T_ijk · V_a(i) · V_b(j)` — analog tensor contraction, triple correlations, three-way Hebbian updates. That's something a two-layer crossbar fundamentally cannot express in one array."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Convolution is a *geometric* primitive, not a programmed one.",
+    "Fused two-matrix operations in one pass.",
+    "Three stored \"views\" in one array",
+    "Odd cycles → implicit computation."
+   ]
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "So this case gives density and one-shot matrix products, not a new function class.",
+   "reason": "The unqualified density advantage is unsupported for the drawn hexagonal device: it holds about as many devices per wire as an optimized rectangular crossbar and has lower junction density per unit area at equal pitch.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀ V_a + G_bcᵀ V_b. This is a 10-input, 5-output matrix–vector product, the same as a stacked 10×5 crossbar."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "I_c = (G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ) V_a, where D_b is the total conductance on each b-line. This is a direct path plus a normalised matrix product in one shot"
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "b and c floating: the network solves a Laplacian-type linear system"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c[k] = Σ_{i−j=k−2} W_ij · V_a[i] · V_b[j]"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel sits on 5 wires as voltages rather than in 25 programmed devices, and the weight sharing comes from the wiring itself."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "a parallelogram with 9 c-lines instead of the hexagon would give the full convolution."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number b backwards and it is convolution, i.e. the middle coefficients of a polynomial product."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "b and c floating: the network solves a Laplacian-type linear system, which a two-layer crossbar with floating lines can also do.",
+   "reason": "This overstates the two-layer comparison: floating both layers of a conventional two-layer crossbar is singular, whereas the tri-grid's two floating families can couple into a non-diagonal inverse/Laplacian solve.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Any two wires fix the third, so the array has about N² sites, not N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "The general case can't be laid out this way, because two straight lines meet only once."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives 19 triple points in the hexagon, plus 6 plain a–b crossings outside it (R03, R04, R14, R30, R40, R41)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "a parallelogram with 9 c-lines instead of the hexagon would give the full convolution."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the array is a linear resistor network on 15 wires, so every output is linear in the applied voltages and no products of signals appear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is a 10-input, 5-output matrix–vector product, the same as a stacked 10×5 crossbar."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "but still a single linear map with non-negative weights."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Suppose b gates the a–c conductance at each crossing (a transistor or memtransistor)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Device nonlinearity: in a square-law transistor model, the unwanted quadratic term cancels exactly if you drive a differentially (+V_a and −V_a)."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "I did not model wire resistance, device mismatch or limited linear range, and those are what would decide the achievable precision."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "I did not model wire resistance, device mismatch or limited linear range, and those are what would decide the achievable precision."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "in a square-law transistor model, the unwanted quadratic term cancels exactly if you drive a differentially (+V_a and −V_a).",
+   "reason": "Differential drive cancellation of the quadratic term is a correct active-mode mitigation, but it is not the four-pass, four-quadrant readout protocol described by EX033."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose b gates the a–c conductance at each crossing (a transistor or memtransistor)."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives 19 triple points in the hexagon, plus 6 plain a–b crossings outside it (R03, R04, R14, R30, R40, R41)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "line c_k passes through exactly the crossings with **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked both claims numerically with idealised device models (`trigrid_check.py` in the working directory)."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I did not model wire resistance, device mismatch or limited linear range, and those are what would decide the achievable precision."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "That gives 19 triple points in the hexagon",
+  "plus 6 plain a–b crossings outside it (R03, R04, R14, R30, R40, R41)",
+  "the array is a linear resistor network on 15 wires",
+  "This is a 10-input, 5-output matrix–vector product, the same as a stacked 10×5 crossbar.",
+  "this is the cross-correlation of the a and b vectors at lags −2…+2",
+  "the kernel sits on 5 wires as voltages rather than in 25 programmed devices",
+  "a parallelogram with 9 c-lines instead of the hexagon would give the full convolution",
+  "you get a bilinear map with 19 free parameters, against 125 for a general 3-tensor"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A few searches (not a thorough survey) turned up no three-family triangular crossbar. The ingredients exist separately:",
+    "The combination I didn't find is getting the convolution index structure from the wiring geometry itself."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "A few searches (not a thorough survey) turned up no three-family triangular crossbar. The ingredients exist separately:",
+    "The combination I didn't find is getting the convolution index structure from the wiring geometry itself."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the triangular geometry does something a square crossbar can't. It turns the array into a correlator/convolver if the element at each crossing can multiply two signals.",
+    "the kernel sits on 5 wires as voltages rather than in 25 programmed devices, and the weight sharing comes from the wiring itself."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the third layer by itself doesn't add computing power",
+    "So this case gives density and one-shot matrix products, not a new function class."
+   ]
+  }
+ }
+}

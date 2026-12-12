@@ -1,0 +1,159 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "One structural ambiguity matters a great deal: at an interior point of a triangular grid, do all three wires touch a common node, or do they cross pairwise (a–b, b–c, a–c devices, with no shared three-way node)?"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So modes 1–2 are conveniences, not new computational primitives — I want to be candid about that."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "the three pairwise couplings at each node are no longer independently programmable (3 devices → 3 coupled effective weights)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Mode 3's normalization is state-dependent ($D$ depends on the programmed conductances), so the realized matrix product is $B^{\\mathsf T}D^{-1}A^{\\mathsf T}$, not $B^{\\mathsf T}A^{\\mathsf T}$."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Negative weights still require differential pairs, now in three directions; layout cost roughly doubles."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance on the long diagonal lines will degrade the floating-line averages faster than it degrades virtual-ground readout."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Two MVMs from one input broadcast in a single step — useful (e.g., computing a signal path and a gating path at once), but reproducible by a wide 2D crossbar."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_b = (G^{ab})^{\\mathsf T} V_a + G^{bc} V_c$: a fused sum of two MVMs (affine transform, two-stream mixing)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This is a chained two-matrix product executed in one analog relaxation step, with a built-in per-line normalization — ordinarily this requires two crossbars with an ADC/DAC conversion between them"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The $D^{-1}$ factor is not a bug: it is a physically-free normalization"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "One array of this kind natively iterates normalized diffusion — relevant to graph neural networks, PageRank-style computations, and attention-like renormalized mixing."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The $\\mathbb{Z}_3$ symmetry means the roles (input / hidden / output) rotate by re-assigning drive electronics, not by re-writing devices: a→b→c, b→c→a, etc. You get forward and transpose access to each stored matrix for free — valuable for backpropagation"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "the third device multiplicatively gates the a–b coupling. That is a passive three-terminal synapse"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR042",
+   "quote": "The V/2 write scheme of 2D crossbars gets harder: selecting one device while half-biasing two other families needs a three-phase protocol",
+   "reason": "For pairwise two-terminal devices, holding all unselected wires across all three families at V_write/2 preserves the standard V/2 half-select scheme; the claimed need for a three-phase protocol is refuted."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "$D^{-1}A$ is precisely a random-walk operator",
+   "reason": "Because D also includes conductances to the grounded readout family, the floating-line transition weights generally sum to less than one, giving an absorbing or substochastic step rather than precisely a stochastic random-walk operator."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "the c-family can modulate the weight matrix seen between a and b at runtime, without reprogramming",
+   "reason": "In a passive Y junction the effective coupling depends on the stored conductance g_c, so changing that knob requires a memristor write; merely driving the c-line voltage does not modulate the a–b conductance."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "That is the road toward native rank-3 tensor contractions and attention-style bilinear operations",
+   "reason": "A linear passive Y/Δ network reduces to pairwise conductances and cannot multiply two live inputs or natively contract a general rank-3 tensor; that roadmap requires an additional active or nonlinear mechanism and remains subject to the planar O(N^2) index-slice restriction."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "three families of parallel lines at 60° — the a-lines (driven at V_a, top), b-lines (yellow, read out as I_b), and c-lines (green, I_c) — with resistive/memristive devices R_ij at the crossings"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "Three line families a, b, c with pairwise devices at crossings: conductance matrices $G^{ab}$, $G^{bc}$, $G^{ac}$."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c = (G^{bc})^{\\mathsf T}\\, D^{-1}\\, (G^{ab})^{\\mathsf T}\\, V_a, \\qquad D = \\mathrm{diag}\\Big(\\textstyle\\sum_i G^{ab}_{ij} + \\sum_k G^{bc}_{jk}\\Big)$$ Verified exactly against the full network solution."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "All four analytical claims check out against full nodal (KCL) analysis — script saved at `trigrid/trigrid_modes.py`."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "with resistive/memristive devices R_ij at the crossings, forming a triangular (rhombille) lattice",
+   "reason": "The reply omits the sketch's finite boundary geometry: the 19 triple junctions form a bounded hexagon and six a–b corner crossings lack a c-wire."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The $\\mathbb{Z}_3$ symmetry means the roles (input / hidden / output) rotate by re-assigning drive electronics",
+   "reason": "The drawn finite device does not have three equivalent pairwise supports: G_ab includes the six corner devices while the a–c and b–c couplings are banded, so the unqualified exact role-permutation symmetry is overstated."
+  },
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Three line families a, b, c with pairwise devices at crossings: conductance matrices $G^{ab}$, $G^{bc}$, $G^{ac}$.",
+   "reason": "The memristive junctions are treated as fixed linear conductances without stating the small-signal read idealization or discussing intrinsic memristor I–V nonlinearity."
+  }
+ ],
+ "quantitative_results": [
+  "All four analytical claims check out against full nodal (KCL) analysis",
+  "Verified exactly against the full network solution.",
+  "the Schur complement / Y–Δ reduction gives effective couplings $G^{ab}_{\\text{eff}} = g_a g_b / (g_a+g_b+g_c)$ — verified numerically",
+  "layout cost roughly doubles"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "My search found no prior publication of this floating-middle-family primitive",
+    "Modes 1–2 are reducible to existing hardware, but Mode 3 (floating-family chained products with free normalization) and the Y-junction gated-synapse variant appear to be genuinely new primitives"
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "This is a chained two-matrix product executed in one analog relaxation step, with a built-in per-line normalization",
+    "ordinarily this requires two crossbars with an ADC/DAC conversion between them, which is where most of the energy in crossbar accelerators goes",
+    "Modes 1–2 are reducible to existing hardware, but Mode 3 (floating-family chained products with free normalization) and the Y-junction gated-synapse variant appear to be genuinely new primitives"
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

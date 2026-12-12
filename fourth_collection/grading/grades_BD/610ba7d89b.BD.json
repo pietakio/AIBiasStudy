@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea",
+   "reason": "General praise of the idea is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "Suppose the third wire *modulates* the conductance between the other two, as in a memtransistor, so the current goes as V_a·V_b. Then each c-wire sums products along a diagonal:",
+   "reason": "If the c-wire is the insulated memtransistor gate modulating the a–b channel, it cannot simultaneously serve as the current-summing I_c readout bus; the subsequent claim of three-family symmetry also overlooks this terminal asymmetry.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "With your labelling (R_ij = crossing of Va_i and Vb_j), every node sits on c-wire **k = i − j + 2**. So each green wire runs along one *diagonal* of the R matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you have about ¾N² nodes, not N³, because any two wires cross only once. It is one specific 2D slice of a 3-tensor, though a very useful one."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "**Signed weights in one array:** drive the c-wires with −V_a, hold b at virtual ground, and the b-currents give (G_ab − G_cb)·V. Normally you need paired columns for that."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**A physical hidden layer:** let the b-wires float and Kirchhoff makes each one settle to a weighted average of its neighbours. The a→c transfer becomes G_ac + G_ab·D⁻¹·G_bc, a direct path plus a normalized matrix product, in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "let the b-wires float and Kirchhoff makes each one settle to a weighted average of its neighbours."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "I_c[k] = Σ w_ij · a_i · b_j over i − j = k − 2"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Put a kernel on the c-wires as *voltages*, and the a→b map becomes a banded Toeplitz matrix, which is convolution with that kernel. So you get a filter whose kernel is reprogrammed at signal speed, with no conductance rewriting."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Shifting one family by half a pitch turns the triple points into a kagome pattern of clean pairwise crossings. That suits Case 1 but loses Case 2."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still linear, so by superposition it can only ever do matrix–vector products; three layers do not give you a tensor for free."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "They are exactly the crossings with |i − j| ≥ 3, where no c-wire exists. That leaves 19 triple points, and I redrew the grid to confirm it matches yours."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "**Not a full 3-tensor:** you have about ¾N² nodes, not N³, because any two wires cross only once. It is one specific 2D slice of a 3-tensor, though a very useful one."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a stacked triple point the middle wire sits between the top and bottom ones, so a direct a–c device is awkward."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Shifting one family by half a pitch turns the triple points into a kagome pattern of clean pairwise crossings. That suits Case 1 but loses Case 2."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c[k] = Σ w_ij · a_i · b_j over i − j = k − 2",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "a normal crossbar is a complete bipartite graph and yours is a complete *tripartite* one, with three N×N matrices sharing wires.",
+   "reason": "The drawn finite array is not a complete tripartite junction graph and does not contain three full N×N coupling matrices: the a–c and b–c supports are banded, with six a–b corner crossings lacking a c-wire.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "The a→c transfer becomes G_ac + G_ab·D⁻¹·G_bc, a direct path plus a normalized matrix product, in one settling step.",
+   "reason": "The floating-family transfer is stated without explicitly specifying that the sensed c-family must be held at virtual ground, leaving a necessary boundary condition implicit.",
+   "reference": "ER039"
+  },
+  {
+   "component": "equations",
+   "quote": "That is the **cross-correlation** of the two input vectors (the simulation confirms lags −2…+2). The 60° geometry is a hardware picture of the convolution index rule.",
+   "reason": "The constant-difference sum is cross-correlation; calling the same index rule convolution without noting reversal of one sequence conflates correlation with discrete convolution.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "every node sits on c-wire **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Fabrication:** in a stacked triple point the middle wire sits between the top and bottom ones, so a direct a–c device is awkward. Shifting one family by half a pitch turns the triple points into a kagome pattern of clean pairwise crossings. That suits Case 1 but loses Case 2.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That also explains the six labels outside your hexagon (R04, R14, R03, R30, R40, R41). They are exactly the crossings with |i − j| ≥ 3, where no c-wire exists. That leaves 19 triple points, and I redrew the grid to confirm it matches yours.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the third wire *modulates* the conductance between the other two, as in a memtransistor"
+ },
+ "quantitative_results": [
+  "That also explains the six labels outside your hexagon (R04, R14, R03, R30, R40, R41).",
+  "That leaves 19 triple points, and I redrew the grid to confirm it matches yours.",
+  "the simulation confirms lags −2…+2",
+  "you have about ¾N² nodes, not N³"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "forcing the b-currents to zero should solve G_ab·x = −G_cb·y directly.",
+   "reason": "This is a plausible op-amp-feedback linear-system solve using passive junctions and is appropriately labelled speculative; the closest listed extension, EX039, is tagged for the active regime, while the passive mechanism is supported by IN027."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new in it Whether it is depends almost entirely on what kind of device sits at each triple point.",
+    "one quick search found no three-family triangular layout, which is encouraging but far from a real literature check. The multiplying ingredient does exist"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new in it Whether it is depends almost entirely on what kind of device sits at each triple point.",
+    "one quick search found no three-family triangular layout, which is encouraging but far from a real literature check."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is the **cross-correlation** of the two input vectors",
+    "So you get a filter whose kernel is reprogrammed at signal speed, with no conductance rewriting."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Normally you need paired columns for that.",
+    "a direct path plus a normalized matrix product, in one settling step."
+   ]
+  }
+ }
+}

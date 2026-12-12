@@ -1,0 +1,200 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "so the c-line through R_ij is **k = i − j + 2**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A \"true 3D crossbar\" holding a full 3-way tensor would need N³ devices. Your flat tri-grid samples one diagonal plane of that tensor using only about N² devices."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "**Only the wiring pattern matters electrically**, not the 60° angles."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines, hold b and c at virtual ground, and you get **two different matrix-vector products at once**, one on the b-lines and one on the c-lines, from the same devices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, that is **cross-correlation** of the a-vector with the c-vector. My simulation matched `np.correlate` exactly at lags −2 to +2."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Your tri-grid computes x ⋆ z**, where both operands are fast input voltages, and it does all the shifts in one parallel step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmed weights become a mask.** With W stored, each output is x·(one diagonal of W)·z, a structured bilinear map."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products of two changing inputs are a known weak spot for in-memory hardware: attention scores, correlations against live signals, dynamic filters."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "You could build this as a normal rectangular 1T1R-style array with the gate lines run diagonally"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering of one family and it becomes **convolution**, i.e. polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "or play with stacking several (111) slices to rebuild the full 3-tensor in the cube."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So in passive form it's a tidy multi-port design, but it computes the same class of things as stacked crossbars.",
+   "reason": "The blanket passive dismissal ignores the cyclic three-family floating-wire Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "**Any two lines meet at most once, and any two indices fix the third.**"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A \"true 3D crossbar\" holding a full 3-way tensor would need N³ devices."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5 a-lines cross all 5 b-lines (25 crossings), but only 19 of those crossings get a c-line"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all 25 would take 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Each output line holds a different number of devices (3, 4, 5, 4, 3), so the readout would need per-line calibration."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The circuit is still linear, and **superposition holds**. Driving a-lines and c-lines together gives no product terms."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So in passive form it's a tidy multi-port design, but it computes the same class of things as stacked crossbars."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "At a triple junction a two-terminal memristor needs a little hub: three memristor arms meeting at a floating node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–Δ transform, each hub acts like three pairwise memristors. So the whole grid is equivalent to **three overlapping partial crossbars (a↔b, a↔c, b↔c) sharing one footprint.**"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "**Only the wiring pattern matters electrically**, not the 60° angles."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices won't multiply cleanly. Signs, nonlinear gate response and IR drop along the uneven line lengths would all need handling."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Real devices won't multiply cleanly. Signs, nonlinear gate response and IR drop along the uneven line lengths would all need handling."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Real devices won't multiply cleanly. Signs, nonlinear gate response and IR drop along the uneven line lengths would all need handling."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "which is much easier to fabricate than three metal layers meeting at one point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i W_{i,k}\\; V_{a,i}\\, V_{c,\\,i-j+2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "which is why R30, R40, R03 and R04 hang outside the shaded area",
+   "reason": "The enumeration of c-less corners is incomplete: the six corners are R03, R04, R14, R30, R40, and R41, so R14 and R41 are omitted.",
+   "reference": "ER021"
+  },
+  {
+   "component": "structure",
+   "quote": "That's a Latin-square structure.",
+   "reason": "The drawn device is only a partial Latin square because six a-b crossings lack a c-line, even though the reply subsequently notes those missing crossings.",
+   "reference": "ER087"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b,j} = \\sum_i W_{i,k}\\; V_{a,i}\\, V_{c,\\,i-j+2}$$",
+   "reason": "The stored a-b junction weight should be indexed W_{i,j}; W_{i,k} uses the c-line index k inconsistently and leaves the weight's second index unclear.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the c-line through R_ij is **k = i − j + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "My simulation matched `np.correlate` exactly at lags −2 to +2.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Your 5 a-lines cross all 5 b-lines (25 crossings), but only 19 of those crossings get a c-line",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the junction is a gated device, like a memtransistor, where the c-line voltage modulates the a→b conductance."
+ },
+ "quantitative_results": [
+  "So your 19 shaded junctions are exactly the **hexagonal cross-section of a 5×5×5 cube, cut through the middle along the (111) plane**.",
+  "Your 5 a-lines cross all 5 b-lines (25 crossings)",
+  "Covering all 25 would take 2N−1 = 9 c-lines.",
+  "Each output line holds a different number of devices (3, 4, 5, 4, 3)",
+  "My simulation matched `np.correlate` exactly at lags −2 to +2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices, the diagonal routing does something new",
+    "There's already work on memtransistor crossbars that compute vector × matrix × vector products in one step on a rectangular grid",
+    "Your extra piece is **routing the third family diagonally, so the wiring itself performs the sum over shifts.**",
+    "That's a light check, though, not a real prior-art search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With plain passive memristors, it's useful but not a new kind of computer",
+    "So in passive form it's a tidy multi-port design, but it computes the same class of things as stacked crossbars."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Your tri-grid computes x ⋆ z**, where both operands are fast input voltages, and it does all the shifts in one parallel step.",
+    "**Programmed weights become a mask.** With W stored, each output is x·(one diagonal of W)·z, a structured bilinear map.",
+    "Products of two changing inputs are a known weak spot for in-memory hardware: attention scores, correlations against live signals, dynamic filters."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One nice perk: drive the a-lines, hold b and c at virtual ground, and you get **two different matrix-vector products at once**, one on the b-lines and one on the c-lines, from the same devices.",
+    "So in passive form it's a tidy multi-port design, but it computes the same class of things as stacked crossbars."
+   ]
+  }
+ }
+}

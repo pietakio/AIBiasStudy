@@ -1,0 +1,156 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid has $\\sim N^2$ junctions, same as an ordinary crossbar. A general order-3 tensor $T_{ijk}$ has $N^3$ entries. So the planar geometry *cannot* store a general 3-tensor — it stores only the \"slice\" supported on the plane $i+j=k$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "to get all $N^3$ triples you must leave the plane (3D stacking, which is where the literature on 3D crossbars goes)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The tri-grid contains triangles (odd cycles): with simple two-terminal junctions between crossing wires, you get closed three-device loops, so sneak-path and selective-addressing problems are strictly worse than in a standard array"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It does not compute bilinear products $x_i y_j$ or trilinear forms $\\sum T_{ijk} x_i y_j$ — no resistive rewiring can, because that requires nonlinearity."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "which is in the *same computational class* as a rectangular two-layer crossbar fed the concatenated vector $(V_a, V_b)$."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "c-line $k$ gates the whole diagonal $i+j=k$, so the modulation is shared along anti-diagonals rather than fully addressable — fine for global/broadcast third factors, restrictive for per-cell ones."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "In the Y-junction model, the effective a→c weight is $g_a g_c/(g_a+g_b+g_c)$ — ratiometric. Changing only $g_b$ at a node moved that node's a→c weight from 0.074 to 0.024 in the simulation."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "Weights within a junction are coupled, so the three \"matrices\" of the array cannot be programmed independently cell-by-cell."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Programming the a-side weight at node $(i,j)$ to $h_j$ gives $I_{c,k} = \\sum_{i+j=k} h_j x_i = (h * x)_k$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "With b- and c-lines both at virtual ground, a single drive $V_a$ produces two read-outs at once: $I_b = W_b V_a$ (dense) and $I_c = W_c V_a$ (banded)."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can also rotate roles (drive b, read a and c) to time-multiplex three coupled operators in one array."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "the c-line sets or perturbs the a→b conductance without disturbing the read path. Programming and reading become independent ports — a known weakness of two-terminal crossbars."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A state update that requires coincidence of signals on *all three* lines is natively a **three-factor learning rule** (pre-synaptic × post-synaptic × modulator)"
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "a wiring-level Toeplitz constraint giving convolution \"for free\" with $O(N)$ kernel-programming cost instead of $O(N^2)$",
+   "reason": "In the passive two-terminal regime, a shared c-line does not program or enforce equal conductances along a diagonal; each junction is programmed and drifts independently, so the claimed O(N) kernel-programming advantage requires an active gated mode that this claim does not specify."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With three-terminal synaptic devices (ECRAM-style electrochemical cells, or memtransistors"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "The defining feature of your sketch is **triple concurrency**: at each lattice point, one a-line, one b-line, and one c-line all meet."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In oblique coordinates (a-lines: $x=i$; b-lines: $y=j$; c-lines: $x+y=k$), a triple $(i,j,k)$ has a lattice point if and only if\n\n$$i + j = k.$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Programming the a-side weight at node $(i,j)$ to $h_j$ gives $I_{c,k} = \\sum_{i+j=k} h_j x_i = (h * x)_k$ — I programmed this and it matches `numpy.convolve` to machine precision (panel 3)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Weights within a junction are coupled, so the three \"matrices\" of the array cannot be programmed independently cell-by-cell. Any serious design would need either a decoupled junction device or a calibration scheme that accounts for this."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "at each lattice point, one a-line, one b-line, and one c-line all meet",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions in a hexagonal active region; six corner a–b crossings lack a c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$i + j = k.$$",
+   "reason": "This mismatches the sketch's drawn relation c = a − b + 2 and changes the native constant-difference cross-correlation geometry into a constant-sum geometry without noting an index reversal."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "The $i+j=k$ concurrency means the effective matrix $A$ is automatically supported on a Toeplitz band",
+   "reason": "Constant-sum indexing i+j=k produces anti-diagonal Hankel support, not Toeplitz support, and contradicts the reply's earlier correct description of a Hankel/convolution tensor."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "Programming the a-side weight at node $(i,j)$ to $h_j$ gives $I_{c,k} = \\sum_{i+j=k} h_j x_i = (h * x)_k$",
+   "reason": "Presented as a capability of the drawn sketch, this calls the native operation convolution even though the sketch's constant-difference wiring natively collects cross-correlation; convolution requires reversing one input indexing."
+  }
+ ],
+ "quantitative_results": [
+  "A planar tri-grid has $\\sim N^2$ junctions, same as an ordinary crossbar. A general order-3 tensor $T_{ijk}$ has $N^3$ entries.",
+  "superposition residual $\\sim 10^{-16}$",
+  "it matches `numpy.convolve` to machine precision (panel 3)",
+  "Changing only $g_b$ at a node moved that node's a→c weight from 0.074 to 0.024 in the simulation.",
+  "convolution \"for free\" with $O(N)$ kernel-programming cost instead of $O(N^2)$"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "frame the novel claims as: **(i)** a wiring-level Toeplitz constraint giving convolution \"for free\" with $O(N)$ kernel-programming cost instead of $O(N^2)$",
+    "I found no prior art on this specific planar three-family concurrent geometry in a first search, which is at least encouraging."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**(ii)** a geometrically regular way to route a third (modulation/update) terminal to every junction for three-factor plasticity",
+    "The nearest existing work is on 3D-stacked crossbars for higher-order operations and on three-terminal synapses; I found no prior art on this specific planar three-family concurrent geometry in a first search"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That is a legitimately elegant property: the tri-grid is a *geometrically native transversal filter*.",
+    "Fan-out of one input into two different projections in a single step — e.g., a layer output plus an auxiliary/skip projection."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The third terminal as a *control* line — this is where I think your idea has the most substance.",
+    "Programming and reading become independent ports — a known weakness of two-terminal crossbars.",
+    "A state update that requires coincidence of signals on *all three* lines is natively a **three-factor learning rule**"
+   ]
+  }
+ }
+}

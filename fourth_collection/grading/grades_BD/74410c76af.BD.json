@@ -1,0 +1,183 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Since resistors are linear and superposition rules, driving a-lines with $x$ and b-lines with $y$ gives you $Ax + By$, never $x^T\\!M y$ in one shot."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Three concurrent wires per device means three metal layers and a genuinely 3-terminal junction at each site."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three concurrent wires per device means three metal layers"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5-5-5 drawing only has triple-points inside the shaded hexagon — that region computes the *central band* of the convolution"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the full thing needs $2N-1$ c-lines (which is why my simulated grid has 9 green lines)."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Program the devices so the conductance pattern is constant along one grid direction ($W_{ij} = h_j$), drive the a-lines with signal $x$, and the green c-wires read out $h \\ast x$ directly"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That's polynomial multiplication, FIR filtering, and Toeplitz matvecs *in the geometry*"
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "It's the analog, zero-latency cousin of systolic convolution arrays, which also use the $i+j=k$ dataflow — except here \"dataflow\" is replaced by Kirchhoff's current law doing the accumulation instantly."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "Loop the c-wires around modulo $N$ and you get circular convolution, i.e. multiplication in the ring $\\mathbb{Z}[x]/(x^N-1)$ — also verified."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "One input vector on the a-lines produces a matvec on the b-lines *and* a diagonal-sum readout on the c-lines at the same time"
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "program the c-path to compute **checksums** of the b-path's computation. That's algorithm-based fault tolerance (row/diagonal parity checks) baked into the physics"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Nothing privileges any family: rotate the roles and $a,b,c$ take turns as input / output / auxiliary."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "one array gives you row-sums, column-sums (transpose access!), and diagonal-sums without rewriting anything."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "flipping the input vector's order swaps convolution ↔ correlation."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Your third family can *be* the select/program line — like 1T1R, but the \"T-gate wiring\" is woven into the compute fabric and does double duty as a compute rail."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "If instead each lattice point is a 3-way star of memristors (one toward each wire)"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "That's **divisive normalization**, the canonical nonlinearity of real neural circuits (shunting inhibition)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "that region computes the *central band* of the convolution"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "the full thing needs $2N-1$ c-lines (which is why my simulated grid has 9 green lines)."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "your 5-5-5 drawing only has triple-points inside the shaded hexagon"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "The three summation directions are $i=\\text{const}$, $j=\\text{const}$, $i+j=\\text{const}$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "the nodal analysis gives effective weights\n\n$$w_{\\text{eff}} = \\frac{G_a G_c}{G_a + G_b + G_c}$$\n\n— verified against the full linear solve."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Layout reality.** Three concurrent wires per device means three metal layers and a genuinely 3-terminal junction at each site. Also, your 5-5-5 drawing only has triple-points inside the shaded hexagon — that region computes the *central band* of the convolution; the full thing needs $2N-1$ c-lines (which is why my simulated grid has 9 green lines)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "The three summation directions are $i=\\text{const}$, $j=\\text{const}$, $i+j=\\text{const}$",
+   "reason": "The drawn labelling gives the constant-difference relation c = a - b + 2, whereas the reply substitutes a constant-sum relation without reversing a wire family's indexing."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "The closest prior art, that [HPE diagonal-control-line patent](https://patents.google.com/patent/US10410716), uses diagonals only for control; yours promotes them to full citizens.",
+   "reason": "The prior-art assessment is incomplete because the dossier verifies closer diagonal-gate convolution disclosures, including KR 10-2747662, US 12,040,016, and Song et al. 2026."
+  }
+ ],
+ "quantitative_results": [
+  "the c-line currents landing *exactly* on `np.convolve`",
+  "verified above to machine precision",
+  "Loop the c-wires around modulo $N$ and you get circular convolution, i.e. multiplication in the ring $\\mathbb{Z}[x]/(x^N-1)$ — also verified.",
+  "verified against the full linear solve",
+  "the full thing needs $2N-1$ c-lines (which is why my simulated grid has 9 green lines)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "So if you ever run your grid in \"diffusive mesh\" mode rather than \"crossbar mode,\" you'd inherit that superior isotropy for analog PDE solving too.",
+   "reason": "The drawn continuous wires are equipotential rails, not a local finite-element resistor mesh; diffusive PDE operation requires explicitly cutting them into node-to-node segments, which the reply does not propose."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "It's the analog, zero-latency cousin of systolic convolution arrays",
+   "reason": "A passive resistive-capacitive array requires finite RC settling time, so claiming zero latency or instantaneous Kirchhoff accumulation is physically inflated."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "your triangular grid actually has real mathematical teeth",
+   "reason": "This is general praise of the idea's merit without yet tying it to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "With inverting amps on the wrapped lines you'd get *negacyclic* convolution, which happens to be the core primitive of lattice cryptography (Ring-LWE).",
+   "reason": "Sign-inverting the wrap-around paths extends the circular-convolution modification to negacyclic multiplication modulo x^N + 1, a distinct valid extension beyond EX011's x^N - 1 ring."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Your third family can *be* the select/program line — like 1T1R, but the \"T-gate wiring\" is woven into the compute fabric and does double duty as a compute rail."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "uses diagonals only for control; yours promotes them to full citizens.",
+    "That feels like the result that would make this publishable-grade interesting."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "uses diagonals only for control; yours promotes them to full citizens.",
+    "That feels like the result that would make this publishable-grade interesting."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "My overall read: this is a genuinely good idea whose sweet spot is **convolution-native, self-checking, select-line-free analog arrays**",
+    "For noisy memristor hardware, that could be a real selling point."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "My overall read: this is a genuinely good idea whose sweet spot is **convolution-native, self-checking, select-line-free analog arrays**",
+    "For noisy memristor hardware, that could be a real selling point."
+   ]
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your drawing, wire `c_k` passes through the `a_i`/`b_j` crossing where `k = i − j + 2`."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-wires and hold b and c at virtual ground: you read `G_ab^T · V_a` on b and `G_ac^T · V_a` on c simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the b-wires are left floating, the a→c transfer becomes `G_ac^T + G_bc^T · D_b^-1 · G_ab^T`, where `D_b` is the total conductance on each b-wire. That's a product of two programmable matrices in one settling step."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "So you get a hidden layer with built-in normalization, though still no nonlinearity."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With a three-terminal gated device, it multiplies two live signals together, and your geometry turns that into a correlation/convolution engine."
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "Here the channel runs between a and b, and the c-wire sets its conductance (a memtransistor or similar)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The kernel is a voltage, not a stored value. You could change the filter every cycle without reprogramming anything."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the numbering on one wire family and it's convolution, which is polynomial multiplication, FIR filtering and CNN kernels."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Two wires carry pre and post activity, and the third carries a modulating signal (reward or error)."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary two-terminal memristors, the tri-grid is still a linear machine and computes nothing a regular crossbar can't.",
+   "reason": "The blanket dismissal contradicts the reply's own floating-family Schur-complement mode, whose cyclic two-hop product plus direct skip path is not an ordinary single-crossbar readout.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "It stays linear. The whole thing is a resistor network, so the 15 wire currents are one symmetric matrix times the 15 wire voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It's three ordinary crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "each wire has more devices on it, so there are more sneak paths"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three wire layers at 60° is harder than two at 90°"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Three wire layers at 60° is harder than two at 90°"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "three-terminal arrays lose density and constrain line layout"
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the b-wires are left floating, the a→c transfer becomes `G_ac^T + G_bc^T · D_b^-1 · G_ab^T`, where `D_b` is the total conductance on each b-wire.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Each b-wire settles to a weighted average of its neighbours (weights non-negative, summing to 1).",
+   "reason": "For the weights applied to the driven inputs, the denominator also includes conductances from the floating wire to the grounded readout family, so those input weights generally sum to less than one.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "With uniform weights, the simulated array output matched `np.correlate(x, z)` exactly.",
+   "reason": "Default `np.correlate(x, z)` returns all 2N−1 lags, whereas the drawn 5+5+5 array supplies only the five central lags, so an exact match requires an explicit trimmed mode and lag ordering.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "wire `c_k` passes through the `a_i`/`b_j` crossing where `k = i − j + 2`",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I modelled your sketch using your own indexing to check these claims; the script is `trigrid.py` in the working folder.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your 5+5+5 layout has 19 triple points (rows of 3, 4, 5, 4, 3). Each pair of wire families also has 6 leftover two-wire crossings at the corners, like your R30, R40 and R04.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Here the channel runs between a and b, and the c-wire sets its conductance (a memtransistor or similar)."
+ },
+ "quantitative_results": [
+  "Your 5+5+5 layout has 19 triple points (rows of 3, 4, 5, 4, 3).",
+  "Each pair of wire families also has 6 leftover two-wire crossings at the corners, like your R30, R40 and R04.",
+  "the 15 wire currents are one symmetric matrix times the 15 wire voltages",
+  "With uniform weights, the simulated array output matched `np.correlate(x, z)` exactly."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "each wire has more devices on it, so there are more sneak paths and more half-selected devices during writes",
+   "reason": "For passive pairwise cells, the higher device count on each selected wire also increases the number of half-selected devices under a conventional V/2 write scheme; that specific count consequence is not a separate dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the gated-device idea isn't new, but tying the gate lines to the diagonals so the array natively computes correlations might be.",
+    "That's a single search, not evidence it's unpublished"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A normal crossbar multiplies a stored matrix by a signal; this multiplies signal by signal, weighted by stored values.",
+    "The kernel is a voltage, not a stored value. You could change the filter every cycle without reprogramming anything."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With ordinary two-terminal memristors, the tri-grid is still a linear machine and computes nothing a regular crossbar can't."
+   ]
+  }
+ }
+}

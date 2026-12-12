@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "scale all conductances by a drift factor $\\alpha$ and $D^{-1}$ cancels it. Self-normalizing analog compute.",
+   "reason": "Scaling every conductance by $\\alpha$ leaves the two-hop product proportional to $\\alpha$, since $D^{-1}$ cancels only one conductance factor; complete drift cancellation is therefore overstated.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This directly attacks the two worst problems of 2D crossbars — write disturb and half-select — because write and read paths are now physically different wires.",
+   "reason": "Separate read and write paths can reduce read disturb, but they do not by themselves establish immunity to write half-select without a selection and biasing analysis.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "$$W_\\text{eff} = (G^{ab})^{\\top} + G^{bc}\\, D^{-1} (G^{ac})^{\\top}$$"
+  },
+  {
+   "dossier_id": "BE029",
+   "quote": "It's hardware LoRA. Look at the structure: a dense base matrix $W_0 = (G^{ab})^\\top$ **plus a low-rank correction** $B D^{-1} A$"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each floating $c$-line computes a conductance-weighted *average* (rows of $D^{-1}(G^{ac})^\\top$ sum to ≤ 1, see output). That's divisive normalization"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "The same physical array does different ops depending on what you do with each wire family — no reprogramming"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "| drive $x$ | drive $y$ | read | $(G^{ac})^\\top x + (G^{bc})^\\top y$ — fused two-operand MVM |"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices stored in one footprint, six pairwise MVMs plus composite ops, selected purely by per-family switch settings."
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "read through $a$–$b$, program through the $c$ (gate) line."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "a kagome-like layout where triple points are deliberately split into three pairwise crossings. The *electrical* analysis above is identical either way."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "the moment you add active elements — coupled oscillators, negative-differential-resistance devices — odd cycles support *frustration*"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "any passive resistive network, no matter how it's wired, computes a *linear* map from driven voltages to measured currents."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "**Signed weights** still need differential pairs; for the product term, differential encoding through the normalization needs a careful look (products of nonnegative normalized matrices don't span everything)."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the normalization couples your weights — programming $G^{ac}$ changes $d_k$ and hence the effective $G^{bc}$ rows, so write-verify has to target the *effective* matrix."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "$a$–$c$ devices must bridge past the $b$ metal layer — a tall via device"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Confirmed to machine precision. So the tri-grid in \"float-$c$\" mode computes, in a single analog settling step:\n\n$$W_\\text{eff} = (G^{ab})^{\\top} + G^{bc}\\, D^{-1} (G^{ac})^{\\top}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your drawing, all three lines meet at shared lattice points",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "whose rank is exactly the number of $c$-lines",
+   "reason": "The two-hop correction has rank at most the number of floating c-lines, and its rank can be lower for rank-deficient factors.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Confirmed to machine precision.",
+   "reason": "The passive analysis and its caveats do not address sneak-path corruption or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Forget geometry for a second.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Let me verify that against a brute-force circuit solve before claiming anything",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing has three families of wires — $a$-lines, $b$-lines, $c$-lines — and each pair of families crosses, with a resistive (memristive) device at crossings.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "real three-terminal analog synapses like **ECRAM** (gate-programmed electrochemical cells): read through $a$–$b$, program through the $c$ (gate) line."
+ },
+ "quantitative_results": [
+  "Confirmed to machine precision.",
+  "the simulation confirms: rank 3 with $n_c=3$",
+  "rows of $D^{-1}(G^{ac})^\\top$ sum to ≤ 1, see output",
+  "Three matrices stored in one footprint, six pairwise MVMs plus composite ops"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The novelty is which linear maps become one-shot, dense, and cheap — factored, normalized, Schur-complement-structured ones — not super-linear magic."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This directly attacks the two worst problems of 2D crossbars — write disturb and half-select",
+    "An oscillator tri-grid would natively tackle max-3-cut and 3-coloring, where 2-layer analog Ising machines natively do max-2-cut."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is genuinely different from a 2-layer crossbar, in several ways worth unpacking",
+    "The same physical array does different ops depending on what you do with each wire family — no reprogramming"
+   ]
+  }
+ }
+}

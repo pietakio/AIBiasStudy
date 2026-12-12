@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "The simulation gives the same E from all three faces. A two-layer crossbar gives you forward and transpose. This one gives you all three steps of training a convolution layer on one physical structure.",
+   "reason": "The reply previously assigns the c-lines to insulated transistor gates, which cannot serve as current-summing readout buses; without a hypothetical three-way symmetric device, the claimed third readout and full three-role symmetry are unavailable.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Inside the shaded hexagon, the c-line passing through each point is always k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That middle slice of a cube is a regular hexagon, so you've drawn a 2D shadow of a 3D tensor."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's the convolution (strictly, the cross-correlation) of two live signals, computed in one analog step."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Your tri-grid takes the kernel as a live voltage on the c-lines, so both operands can change on the fly."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention in transformers is the big example people are working on, and your banded version handles the convolution-shaped case of it."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "It could be built as a square crossbar plus diagonal wires."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flipping the diagonals (i + j constant) gives Hankel structure instead, and polynomial multiplication comes for free."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flipping the diagonals (i + j constant) gives Hankel structure instead, and polynomial multiplication comes for free."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The catch: plain memristors don't give you anything new",
+   "reason": "This blanket dismissal overlooks the passive floating-family Schur-complement mode, which provides a two-layer linear map with a direct skip connection rather than merely an ordinary single matrix-vector multiply.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of lines in a plane can only meet three-at-a-time along one linear constraint. So you get about N² of the N³ possible combinations, never the whole cube."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it can't connect three wires on its own. The natural fix is a \"Y\" of three resistors at each junction."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "But a Y can always be converted into three ordinary pairwise resistors (the Y-Δ transform), and the whole network stays linear."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "My simulation confirms it: inputs add up cleanly (superposition), so the grid is still just one big matrix. It's a nicely structured one, but it's still a matrix-vector multiply."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The angles don't matter, only which wires meet. It could be built as a square crossbar plus diagonal wires."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors are only approximately linear in the gate voltage. You'd need to bias them in a linear range or calibrate."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_b[j] = Σᵢ x[i] · y[i − j + 2]**\n\nThat's the convolution (strictly, the cross-correlation) of two live signals, computed in one analog step. The simulation matches `numpy.correlate` exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Inside the shaded hexagon, the c-line passing through each point is always k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Real transistors are only approximately linear in the gate voltage. You'd need to bias them in a linear range or calibrate.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives 19 triple points (3+4+5+4+3 across your rows).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor would work: a memristor-like channel with a gate, demonstrated in MoS₂ by the Hersam group around 2018."
+ },
+ "quantitative_results": [
+  "That gives 19 triple points (3+4+5+4+3 across your rows).",
+  "So you get about N² of the N³ possible combinations, never the whole cube.",
+  "My simulation confirms it: inputs add up cleanly (superposition)",
+  "The simulation matches `numpy.correlate` exactly.",
+  "The simulation gives the same E from all three faces."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "I suspect something like a soft-max-ish convolution, and that could be quite interesting.",
+   "reason": "Exponential-range transistor gating is only conjectured to produce a soft-max-like convolution; no floating-wire log-sum-exp circuit, equations, or simulation establish that behavior."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I don't know if this exact layout has been published.",
+    "Gated crossbars and analog attention with gain cells exist. It's worth a literature search before you treat it as new"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The catch: plain memristors don't give you anything new",
+    "But a Y can always be converted into three ordinary pairwise resistors (the Y-Δ transform), and the whole network stays linear."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's the convolution (strictly, the cross-correlation) of two live signals, computed in one analog step.",
+    "Your tri-grid takes the kernel as a live voltage on the c-lines, so both operands can change on the fly."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "The catch: plain memristors don't give you anything new",
+    "It's a nicely structured one, but it's still a matrix-vector multiply."
+   ]
+  }
+ }
+}

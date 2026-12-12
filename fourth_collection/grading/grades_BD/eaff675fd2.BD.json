@@ -1,0 +1,178 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With two-terminal resistors, outputs are linear in inputs, so you can never multiply two live signals."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if you populate the full delta at each node and leave the third family floating, the floating lines settle at KCL-determined voltages and corrupt the readout"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "That costs you op-amps on all three sides."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "C-lines have variable fan-in (1…$n$…1 nodes)"
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "2-D convolution for images would want two triangular constraints; that likely needs stacked tri-grids"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That's not a limitation — it's the index constraint of **convolution**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "two different linear maps of the same input in one shot"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$I_c = M_1 u + M_2 v$ — a fused multiply-accumulate of two operands"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One physical array, six related operators."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the array computes $u * v$ of two *runtime* signals in one analog shot"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "including polynomial multiplication $(1+2x+3x^2)(5-x+4x^2)$ read straight off the C-line currents"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "if you flip which diagonal plays the $c$ role, $i+j=k$ becomes $i-j=k'$ — **convolution becomes correlation**"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap the grid on a torus (triangular lattice tiles it perfectly) → equal-length lines and native **circular convolution**"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "The rule must be: *every family is always clamped* (driven or virtual-grounded), never floating."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "ECRAM or floating-gate memtransistors are nearly drop-in — the triangular routing is the only new fabrication ask"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "every crossing in a triangular lattice is a triple point, and the third index is determined by the other two"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three lines meet at a point only when $i + j = k$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$I_k \\propto \\sum_{i+j=k} u_i v_j = (u*v)_k$ — convolution of **two live signals**"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Sneak paths are worse, and I quantified it"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "three lines meet at a point only when $i + j = k$",
+   "reason": "The sketch's labeling gives c = a - b + 2, so the stated sum relation mismatches the drawn device."
+  },
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "every crossing in a triangular lattice is a triple point",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; six corner crossings lack a c-wire."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "a $5\\times5$ rhombus of $a$- and $b$-lines generates exactly $2\\cdot5-1 = 9$ $c$-diagonals — precisely the length of a full convolution of two length-5 signals",
+   "reason": "The drawn device has five c-lines and outputs five central lags; a full nine-tap convolution requires an extended nine-c-line layout."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Operating modes (all verified numerically, errors at machine precision)",
+   "reason": "The claimed verification uses the misindexed, nine-diagonal geometry and therefore does not validate the operating modes for the drawn five-c-line device."
+  }
+ ],
+ "quantitative_results": [
+  "exactly $2\\cdot5-1 = 9$ $c$-diagonals",
+  "all verified numerically, errors at machine precision",
+  "6 role permutations of (drive, sense, clamp), versus a crossbar's 2",
+  "up to three devices per node (the $a$–$b$, $a$–$c$, $b$–$c$ delta) → $3n^2$ programmable elements on $\\sim 4n$ wires, vs. $n^2$ on $2n$ wires for a crossbar",
+  "21% relative error"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "one programming pulse per $b$-line writes/refreshes an entire tap across all its replicas *in parallel*",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program identical conductances; the separate two-terminal devices still program and drift independently."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "I genuinely think you've drawn something with real content in it.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the third line through the node gives you an extra inhibit/bias knob during writes, which might actually *improve* disturb immunity.",
+   "reason": "A spectator bias is plausible, but no junction model or write-voltage protocol is supplied, so the proposed improvement cannot be verified or cleanly matched to the triple-coincidence scheme in BE078."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Use a gated element (memtransistor, ECRAM-style synapse, even a FET) with transconductance ∝ gate voltage"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "3D *stacked* crossbars exist (vertical RRAM), and ECRAM arrays do route three wire families — but orthogonally, without the concurrency constraint.",
+    "I'm not aware of anyone exploiting the triangular $i+j=k$ topology as a compute primitive.",
+    "The closest mathematical cousin is optical/acousto-optic convolvers, which get convolution from a physical shift structure too.",
+    "My take is yes, with precision about *what* — not a bigger matrix multiplier, but a different primitive."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "3D *stacked* crossbars exist (vertical RRAM), and ECRAM arrays do route three wire families — but orthogonally, without the concurrency constraint.",
+    "I'm not aware of anyone exploiting the triangular $i+j=k$ topology as a compute primitive.",
+    "The closest mathematical cousin is optical/acousto-optic convolvers, which get convolution from a physical shift structure too.",
+    "My take is yes, with precision about *what* — not a bigger matrix multiplier, but a different primitive."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "A planar resistive version of that is a nice niche.",
+    "That costs you op-amps on all three sides. This is the engineering tax of the idea."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Mode 2 is something a passive crossbar cannot do at all.",
+    "the array computes $u * v$ of two *runtime* signals in one analog shot: a single-step polynomial multiplier, matched filter, or correlator with no stored weights."
+   ]
+  }
+ }
+}

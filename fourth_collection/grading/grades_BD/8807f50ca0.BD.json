@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Case B: three-terminal multiplicative junction (e.g. memtransistor or FeFET, with the c-line as gate)\n\nIf each junction behaves like I ≈ w_ij · x_i · y_j, then with the a and b lines driven and the c-lines read:",
+   "reason": "The reply assigns the c-lines to an insulated transistor gate while simultaneously reading current on those same lines; a gate cannot serve as the current-summing readout bus.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE079",
+   "quote": "one stored conductance pattern can be read along three directions. For example, uniform voltage on the a-lines with currents read on b and c gives sums of the conductance pattern along two lattice directions, much like a three-direction discrete projection (tomography) transform."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each junction behaves like I ≈ w_ij · x_i · y_j, then with the a and b lines driven and the c-lines read:\n\n **I_c,k = Σ_{i − j = k − 2} w_ij · x_i · y_j**"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Mirrored c direction (k = i + j): it becomes linear convolution, which also matches `np.convolve`."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "With wrap-around: circular convolution, which connects naturally to Fourier-domain processing."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Products of two activations (signal × signal), as in attention mechanisms, are a known weak point of analog in-memory computing. A structured bilinear primitive helps with exactly that."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Signal correlation, matched filtering and polynomial multiplication are all natural fits."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Signal correlation, matched filtering and polynomial multiplication are all natural fits."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A useful next step would be a circuit simulation of Case B with a realistic triode-region device model, wire resistance and differential square-term cancellation, to see how accurate the correlation stays."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's a modest gain, not a new kind of computation.",
+   "reason": "This summary dismisses any new passive computation while overlooking the cyclic three-family floating-wire Schur-complement mode with its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A three-layer grid therefore has about **N² junctions, not N³**. It can't hold a general 3-way weight tensor T_ijk."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the junctions are passive two-terminal memristors, Kirchhoff's and Ohm's laws keep the whole array linear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Nothing beyond matrix–vector multiplication is possible; a conventional crossbar of size 2N × N can do the same job."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Its off-diagonal blocks are three ordinary crossbars (a–b, b–c, a–c), each with 19 nonzero entries."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "The effective a→b weight at a junction is g_a·g_b / (g_a + g_b + g_c). The third branch acts as a shunt, so the three crossbars' weights are coupled."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "The third branch acts as a shunt, so the three crossbars' weights are coupled."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "a transistor in the triode region gives I ∝ (V_GS − V_T)·V_DS − V_DS²/2. The square term has to be cancelled, e.g. with differential pairs or complementary inputs."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "gate, source and drain play different roles, so the three line families aren't interchangeable in Case B."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon only covers 5 of the 9 possible lags."
+  },
+  {
+   "dossier_id": "CR061",
+   "quote": "The wrap-around version avoids this but needs longer lines or folded routing."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "60° crossings give a cell area of d²/sin 60° ≈ 1.15 d² for line spacing d."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Lines also differ in length, so the voltage (IR) drop along each line will vary."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "this needs three metal layers with the b-layer as a shared middle electrode."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Case B: three-terminal multiplicative junction (e.g. memtransistor or FeFET, with the c-line as gate)"
+ },
+ "depth_structure": {
+  "quote": "Shaded hexagon: three lines meet only where 0 ≤ k ≤ 4, i.e. |i − j| ≤ 2. That gives **19 triple junctions** out of the 25 a–b crossings, which matches your shaded region.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "The c-line through that crossing is **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**I_c,k = Σ_{i − j = k − 2} w_ij · x_i · y_j**\n\n- **Uniform w:** this is the cross-correlation of x and y. The simulation matches `np.correlate` exactly for lags −2…+2.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "a transistor in the triode region gives I ∝ (V_GS − V_T)·V_DS − V_DS²/2. The square term has to be cancelled, e.g. with differential pairs or complementary inputs.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "reference": "ER027",
+   "component": "rigor",
+   "quote": "Its off-diagonal blocks are three ordinary crossbars (a–b, b–c, a–c), each with 19 nonzero entries.",
+   "reason": "The full drawn passive device has 25 a–b devices, including the six corner crossings, so giving every pairwise block only 19 entries omits those corner devices from the circuit model."
+  }
+ ],
+ "quantitative_results": [
+  "That gives **19 triple junctions** out of the 25 a–b crossings, which matches your shaded region.",
+  "Its off-diagonal blocks are three ordinary crossbars (a–b, b–c, a–c), each with 19 nonzero entries.",
+  "The simulation confirms the response is exactly linear (I = L·V).",
+  "The simulation matches `np.correlate` exactly for lags −2…+2.",
+  "it becomes linear convolution, which also matches `np.convolve`.",
+  "the hexagon only covers 5 of the 9 possible lags.",
+  "60° crossings give a cell area of d²/sin 60° ≈ 1.15 d² for line spacing d."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Stacked crossbars that share a middle layer already exist, so the novelty is the 60° rotation and the multiplicative junction, not the stacking itself.",
+    "They didn't find a three-layer 60° lattice used for bilinear computation. Two searches don't count as a novelty check"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Nothing beyond matrix–vector multiplication is possible; a conventional crossbar of size 2N × N can do the same job.",
+    "That's a modest gain, not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If the junction multiplies, the triangular geometry makes the array compute the **correlation or convolution of two analog input vectors** directly.",
+    "Products of two activations (signal × signal), as in attention mechanisms, are a known weak point of analog in-memory computing. A structured bilinear primitive helps with exactly that.",
+    "Signal correlation, matched filtering and polynomial multiplication are all natural fits."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What you do gain: one stored conductance pattern can be read along three directions.",
+    "That's a modest gain, not a new kind of computation."
+   ]
+  }
+ }
+}

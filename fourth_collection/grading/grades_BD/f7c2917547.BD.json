@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "Each line touches each triple point once, so you'd connect the three lines there with memristors in a Y (to a floating middle node) or a triangle."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "All the cells on one c‑line share the same k, so they all sit on one anti‑diagonal of the a–b matrix (i + j fixed)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Here there is, so you could program or read a whole diagonal at once. Matrices that are constant along their diagonals (Toeplitz/Hankel) are exactly convolution kernels, so this could suit convolution layers."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "With three families you can pick any one as output and get **6 read directions** without reprogramming."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then each junction gives I ≈ w · V_a · V_c"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all weights equal, that's exactly the **convolution of two live input signals**, i.e. multiplying two polynomials in a single step."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "With programmed weights, you get a weighted product of two inputs, which amounts to one slice of a 3‑D weight array (a 3‑tensor)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a known bottleneck for analog hardware running transformer attention, where two computed vectors have to be multiplied together. Your geometry gives that operation a natural layout."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "My simulation confirms it: with b‑lines held at 0 V, the b‑line currents contain **no x·z product terms** (the cross term is about 10⁻¹⁶, i.e. zero). So passive memristors don't give you a true three‑way multiply."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "You can always convert a Y into an equivalent triangle, so mathematically you get three ordinary crossbars (a–b, b–c, a–c) sharing their wires."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "**A flat chip only has about N² junctions**, so you get one slice (the plane i + j + k = S) of an N³ tensor, not the whole thing."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**The hexagon only gives the middle 5 of the 9 convolution outputs.**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full convolution needs 2N−1 b‑lines."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers meeting at one point, plus a gate‑like device at each crossing."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**Fabrication:** three metal layers meeting at one point, plus a gate‑like device at each crossing."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Normal crossbar issues (sneak currents, voltage drop along wires, device nonlinearity) all carry over."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**b_j = Σᵢ w_ij · xᵢ · z₍S−i−j₎**\n\nWith all weights equal, that's exactly the **convolution of two live input signals**, i.e. multiplying two polynomials in a single step. My simulation checks this against `numpy.convolve` and matches.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the three indices are tied together: **i + j + k = constant**.",
+   "reason": "The sketch's labeling gives c = a − b + 2; a constant-sum relation requires an explicit index reversal, which the reply never states.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "With all weights equal, that's exactly the **convolution of two live input signals**, i.e. multiplying two polynomials in a single step.",
+   "reason": "For the drawn constant-difference geometry, the native diagonal sum is cross-correlation; calling it convolution and polynomial multiplication without reversing one input's indexing conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the three indices are tied together: **i + j + k = constant**.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "My simulation confirms it: with b‑lines held at 0 V, the b‑line currents contain **no x·z product terms** (the cross term is about 10⁻¹⁶, i.e. zero).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, the shaded hexagon has **19 triple points**. Not every a/b crossing has a c‑line through it",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real devices like this exist: Sangwan et al. built MoS₂ \"memtransistors\" in 2018."
+ },
+ "quantitative_results": [
+  "With 5 lines per family, the shaded hexagon has **19 triple points**.",
+  "(the cross term is about 10⁻¹⁶, i.e. zero)",
+  "With three families you can pick any one as output and get **6 read directions** without reprogramming.",
+  "My simulation checks this against `numpy.convolve` and matches.",
+  "**The hexagon only gives the middle 5 of the 9 convolution outputs.**"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is the part that feels like a new tile to me.",
+    "I don't know of anyone using this triangular geometry for computation, but a prior‑art search would be worthwhile before we get too excited"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "In one version it's a neat rearrangement of familiar physics.",
+    "You can always convert a Y into an equivalent triangle, so mathematically you get three ordinary crossbars (a–b, b–c, a–c) sharing their wires."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In the other it computes something a regular crossbar can't.",
+    "Regular crossbars are good at static‑weights × input, and weak at **input × input**.",
+    "Your geometry gives that operation a natural layout."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Still, the geometry gives you two useful things:",
+    "In a normal crossbar there's no wire along the diagonals. Here there is, so you could program or read a whole diagonal at once."
+   ]
+  }
+ }
+}

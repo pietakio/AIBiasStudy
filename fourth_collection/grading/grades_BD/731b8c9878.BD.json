@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "in a conventional crossbar, one operand must be *programmed* into conductances",
+   "reason": "This overstates conventional crossbar limitations: the claim holds for passive two-terminal reads, but 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the plane enforces an incidence constraint $i + j = k$ — and that constraint is exactly the index structure of **convolution**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your tri-grid realizes a rank-3 index set restricted to the slice $i + j = k$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "or both simultaneously since the currents add"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "a dense MVM from the $a$-ports **superposed with a banded, Toeplitz-addressed operator** from the $c$-ports"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "viewed as a resistor lattice rather than as device-coupled ideal lines, is the triangular discretization of the Laplacian — better isotropy than a square grid for analog PDE solving"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the junction device is gated — the $c$-line modulates the $a\\to b$ conductance (memtransistor, FeFET, or 1T1R with the gate routed diagonally) — the readout becomes **bilinear**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With $G_{ij}$ as a stored mask and $f$ approximately linear, this computes $\\sum_i u_i w_{i+j}$"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "the **cross-correlation of two electrically applied vectors in a single analog step**"
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "cyclic convolution and polynomial multiplication (wrap the lines periodically to get $i+j \\equiv k \\bmod N$)"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-style query–key products where both vectors are activations"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a *normalized* two-matrix product in one passive step"
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "(diffusion/Markov-like operators natively)"
+  },
+  {
+   "dossier_id": "BE027",
+   "quote": "if each B-line's total attached conductance is equalized, $D = c\\,\\mathbb{I}$ and you get an **exact cascaded matrix–matrix–vector product with zero intermediate conversion**"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A SPICE-level simulation with finite line resistance and realistic device models for Regime B"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "programming a junction on three shared lines worsens half-select disturb, though the third line also adds selection freedom (a $V/3$-type scheme with three independent handles is worth analyzing)",
+   "reason": "For pairwise two-terminal Delta devices, the standard V/2 half-select scheme remains valid; V/3 selection can improve margins for three-terminal coincidence-selected cells rather than generally worsening disturb.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a plane, three line families cannot cross pairwise-independently. A junction is fixed by two indices $(i,j)$, and the third line through it is forced"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With resistive two-terminal devices at each junction and $b$-lines at virtual ground, the network is strictly linear."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "with B at virtual ground, $a$–$c$ devices don't corrupt the read, but they load the drivers"
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "for pure convolution, note the kernel values still replicate across junctions ($G^{cb}_{ij} = g_i$ for all $j$), so you don't beat Toeplitz-unrolled crossbars on device count"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "the diagonal lines are geometrically longer per cell; line resistance will set the practical array size"
+  }
+ ],
+ "depth_equations": {
+  "quote": "KCL gives, in closed form (verified against the nodal solve),",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "the $c$-line through junction $(i,j)$ is the one with $k = i+j$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, so this constant-sum relation misreads the native incidence and changes correlation into convolution without the required index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "with a device $R$ at each junction",
+   "reason": "The reading omits the finite boundary geometry: only 19 of the 25 a-b crossings are triple junctions, while six corner a-b crossings lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "the $c$-line through junction $(i,j)$ is the one with $k = i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "I verified superposition numerically (residual $\\sim 10^{-16}$)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of parallel lines in one plane",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "memtransistor, FeFET, or 1T1R with the gate routed diagonally"
+ },
+ "quantitative_results": [
+  "I verified superposition numerically (residual $\\sim 10^{-16}$)",
+  "My simulation reproduces `np.correlate` exactly",
+  "(verified to machine precision)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My search found adjacent but not identical work",
+    "so the diagonal-gate incidence appears to be an open niche."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "That is the genuinely novel property here, and everything below follows from it.",
+    "my quick search found nothing on the three-family planar topology itself"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The gated version (Regime B) is where the triangular incidence buys something a square crossbar structurally cannot do: one-shot analog correlation of two live signals."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the passive version is a reconfigurable but still linear operator — useful, not revolutionary.",
+    "so you don't beat Toeplitz-unrolled crossbars on device count"
+   ]
+  }
+ }
+}

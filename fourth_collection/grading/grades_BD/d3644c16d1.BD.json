@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Density**: $3N$ wires host $3N^2$ devices vs. $N^2$ for $2N$ wires — 3× devices for 1.5× wiring.",
+   "reason": "This density advantage does not describe the drawn hexagonal device, which has 57 delta devices at triple points, or 63 including corner a-b devices, rather than 3N^2 = 75.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Your sketch has actual dots where lines meet — shared electrical nodes with resistive segments between them. That's no longer a crossbar at all. It's a **triangular resistive mesh**, and a resistive mesh doesn't multiply by a matrix… **it inverts one**.",
+   "reason": "The drawn device has continuous wire buses and junction devices, not a segmented shared-node resistor mesh; passive mesh PDE solving requires an explicit wire-segmentation modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "Fun detail on B: the triangular lattice's discrete Laplacian annihilates $x^2 - y^2$ *exactly* (the six neighbor directions give $\\sum\\cos 2\\theta = 0$), so your tri-grid is a particularly faithful Laplace machine — a square grid is less isotropic.",
+   "reason": "This finite-element isotropy property applies to a local segmented triangular resistor mesh, not to the drawn continuous-rail crossbar device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "$$I_{a_i} = \\sum_j G_{ij}(V_{c_k})\\, V_{b_j} \\quad\\Longrightarrow\\quad y = \\big(T \\cdot z\\big)\\, x \\;\\sim\\; \\text{a rank-3 tensor contraction } T_{ijk}x_j z_k$$",
+   "reason": "The planar tri-grid supports only the O(N^2) diagonal slice k = i - j + 2 and contracted lag or row sums, not an arbitrary unconstrained three-index tensor contraction.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "But there's one thing your geometry begs for that *neither* existing architecture has:\n\n**A three-terminal device where all three wires meet.**",
+   "reason": "This overstates prior-art novelty because three-terminal gated cells and crossbars with diagonal gate lines are already disclosed.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "**Fused two-input ops**: ground the a-lines, drive b and c → $I_a = G_{ab}V_b + G_{ac}V_c$ in one shot. That's $y = Ax + Bz$ — affine combinations, residual-style sums — with no digital adder."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Six read modes from one array**: any family can be the output, and every matrix comes with its transpose for free (the device is symmetric). Transposes-for-free is exactly what backprop wants."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "You get a **two-layer network in a single passive analog step**: $I_c = G_{bc}^T D^{-1} G_{ab}^T x + G_{ac}^T x$, where $D$ is a diagonal loading term — depth without inter-stage ADCs."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "the loading term $D$ in the fused two-layer trick means the \"hidden layer\" is normalized rather than ideal (though that resembles attention's denominator more than it resembles a bug…)"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "But put a gated element at each triple point (memtransistors are real devices — MoS₂ ones were demonstrated around 2018), with the c-wire as the gate"
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "**Multiplicative gating in analog** — the third family *modulates* the matrix at runtime without reprogramming memristor states."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**Three-factor learning rules**: memristor updates would depend on pre-activity × post-activity × a third broadcast signal."
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "And since the tripartite conductance matrix is symmetric, the whole thing doubles as an energy-minimizing network — a three-partite Hopfield/Boltzmann-style machine that settles by physics."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "writing individual devices gets trickier with three half-select directions instead of two.",
+   "reason": "For pairwise two-terminal delta devices, conventional V/2 biasing still gives exactly V/2 to half-selected devices and 0 V to unselected devices; three-terminal coincidence selection can instead improve the margin to V/3.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With only two-terminal resistors, linearity forces everything to decompose into *pairwise* (matrix) interactions — superposition won't let you build a true three-way product."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "With only two-terminal resistors, linearity forces everything to decompose into *pairwise* (matrix) interactions — superposition won't let you build a true three-way product."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak paths get *worse* with three families (more loops)"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the loading term $D$ in the fused two-layer trick means the \"hidden layer\" is normalized rather than ideal"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But put a gated element at each triple point (memtransistors are real devices — MoS₂ ones were demonstrated around 2018), with the c-wire as the gate"
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "Your sketch has actual dots where lines meet — shared electrical nodes with resistive segments between them."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "If the a-lines, b-lines, c-lines only touch *pairwise* through devices, you've built a **tripartite** conductance network storing *three matrices at once*"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "You get a **two-layer network in a single passive analog step**: $I_c = G_{bc}^T D^{-1} G_{ab}^T x + G_{ac}^T x$, where $D$ is a diagonal loading term — depth without inter-stage ADCs."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me verify the spicy claims numerically before we celebrate"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "If the a-lines, b-lines, c-lines only touch *pairwise* through devices, you've built a **tripartite** conductance network storing *three matrices at once*:",
+   "reason": "The analysis treats the pairwise matrices as unrestricted and omits the sketch's finite hexagonal active region, 19 triple junctions, and six a-b corners lacking c-wires."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "sneak paths get *worse* with three families (more loops), the loading term $D$ in the fused two-layer trick means the \"hidden layer\" is normalized rather than ideal",
+   "reason": "The passive circuit analysis addresses sneak paths and normalization but never addresses interconnect series resistance, one of the dominant physical non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "**Density**: $3N$ wires host $3N^2$ devices vs. $N^2$ for $2N$ wires — 3× devices for 1.5× wiring.",
+  "A1: $I_a = G_{ab}V_b + G_{ac}V_c$ (fused two-input matvec) | ~3×10⁻¹⁶",
+  "A2: floating b-family → two matrix layers in one passive step | ~1×10⁻¹⁶",
+  "B: shared-node mesh exactly reproduces a harmonic function (Laplace solver) | ~2×10⁻¹³"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "But there's one thing your geometry begs for that *neither* existing architecture has:\n\n**A three-terminal device where all three wires meet.**",
+    "memtransistors are real devices — MoS₂ ones were demonstrated around 2018"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "tripartite crossbars and triangular resistive meshes have close cousins in the literature (Mead's resistive-net vision chips; crossbar-with-feedback linear solvers like Sun et al.'s 2019 one-shot matrix inversion work"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's qualitatively beyond any two-layer crossbar.",
+    "**Multiplicative gating in analog** — the third family *modulates* the matrix at runtime without reprogramming memristor states.",
+    "**Three-factor learning rules**: memristor updates would depend on pre-activity × post-activity × a third broadcast signal."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's $y = Ax + Bz$ — affine combinations, residual-style sums — with no digital adder.",
+    "You get a **two-layer network in a single passive analog step**",
+    "A normal crossbar fundamentally can't chain like this; it has nowhere to put the hidden layer."
+   ]
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "with gated junctions, one-pass correlation of two live signals, which flat crossbars provably can't do",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal crossbars cannot multiply two live signals, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "in a triangular lattice, the three lines $a_i$, $b_j$, $c_k$ pass through a common node **only when the indices satisfy a linear constraint**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So the tri-grid isn't a free 3-tensor — it's the *diagonal slice* of one, with $O(n^2)$ junctions."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The tri-grid has a cyclic three-fold symmetry: clamp any two families with input voltages, read the third at virtual ground."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a **one-shot sum of two matrix–vector products** on independent inputs"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "The third port is natively a *sliding-window operator*."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "or an affine layer $Wx + b$ with the bias physically resident on the third port"
+  },
+  {
+   "dossier_id": "BE015",
+   "quote": "you get the residual $Ax - b$ of a linear system in a single analog step (the core operation of iterative solvers)"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "The nice exactness above holds because every wire is voltage-clamped."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if the junction at each node is **three-terminal** — a memtransistor or 1T1R cell where the $c$-wire acts as a *gate* modulating the $a$–$b$ conductance"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip the $c$-line orientation (your $i-j$ vs $i+j$ diagonal choice) and you get convolution instead."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Programming a convolution kernel (constant along diagonals) takes $O(n)$ line-pulses instead of $O(n^2)$ cell-writes — the select geometry matches the weight-sharing geometry."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your third wire adds a *modulatory* factor on diagonals — hardware-native neuromodulated plasticity, $\\Delta G \\propto x_i\\, y_j\\, m_{i+j}$."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if you instead place resistors along the wire *segments* of the triangular lattice, you get an analog Poisson/Laplace solver with better isotropy than a square grid"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "But that would need $n^3$ junctions, which can't fit in a plane."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "full trilinear forms $\\sum T_{ijk}x_i y_j z_k$ would need a genuinely 3D stack"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive crossbar is linear: it multiplies one live vector by a *stored* matrix; it can never multiply two live vectors (superposition forbids it)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "current leaks $a \\to c \\to b$ through series device pairs"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if you leave the $c$-family floating, current leaks $a \\to c \\to b$ through series device pairs and corrupts the intended $G^{ab^T}x$ by **43%** in my random 5×5 instance"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "you need either a Δ of three memristors per node (3× devices) or one genuinely three-terminal element"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "a Δ of three memristors per node (3× devices)"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "three-way wiring congestion at 60° is harder to fabricate than orthogonal metal layers"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "simulate finite wire resistance (the real killer in large crossbars — the triangular geometry changes the IR-drop pattern)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_i G^{ab}_{ij}\\,x_i \\;+\\; \\sum_k M_{jk}\\,z_k$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$i + j + k = \\text{const}.$$",
+   "reason": "The sketch's drawn labeling gives c = a - b + 2; the reply asserts a constant-sum relation as the sketch's relation without deriving the required index reversal.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "each $R$ node has exactly one line from each family through it",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "rigor",
+   "quote": "[[1 1 1 1 1 0 0 0 0]",
+   "reason": "The simulated 5-by-9 M pattern assumes nine diagonal positions rather than the sketch's five c-lines and five central lags, undermining the numerical verification as a model of the drawn device.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "i.e., up to a constant offset, **the sliding correlation of two live analog vectors $x \\star z$, computed in one pass**",
+   "reason": "The preceding sum over x_i z_{i+j} is a constant-sum discrete convolution, not cross-correlation; correlation requires a constant-difference relation or reversal of one sequence.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "essentially\n\n$$i + j + k = \\text{const}.$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Demo 2 shows that if you leave the $c$-family floating, current leaks $a \\to c \\to b$ through series device pairs and corrupts the intended $G^{ab^T}x$ by **43%** in my random 5×5 instance.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "You can see it in your own sketch: each $R$ node has exactly one line from each family through it, and which $c$-line crosses node $R_{ij}$ is fully determined by $i$ and $j$.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor or 1T1R cell where the $c$-wire acts as a *gate* modulating the $a$–$b$ conductance"
+ },
+ "quantitative_results": [
+  "Demo 1, error ~1e-16",
+  "I verified this matches `np.correlate` to machine precision.",
+  "Programming a convolution kernel (constant along diagonals) takes $O(n)$ line-pulses instead of $O(n^2)$ cell-writes",
+  "corrupts the intended $G^{ab^T}x$ by **43%** in my random 5×5 instance",
+  "a Δ of three memristors per node (3× devices)",
+  "The planar constraint prunes $n^3 \\to n^2$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the building blocks exist",
+    "the *triangular concurrence constraint as a computational primitive* didn't turn up",
+    "Worth a deeper literature dive under terms like \"kagome crossbar\" or \"non-orthogonal crosspoint array\" before claiming novelty"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "the building blocks exist",
+    "the *triangular concurrence constraint as a computational primitive* didn't turn up",
+    "Worth a deeper literature dive under terms like \"kagome crossbar\" or \"non-orthogonal crosspoint array\" before claiming novelty"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here's where I think your idea opens real new ground.",
+    "with gated junctions, one-pass correlation of two live signals",
+    "think matched filtering, synchronization, attention-score-like products, with neither operand stored"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Immediately useful: drive $a$ with $x$ and $c$ with $-\\mathbb{1}$-scaled bias and you get the residual $Ax - b$ of a linear system in a single analog step",
+    "your tri-grid is a *convolution-native* analog array",
+    "two mat-vecs per shot"
+   ]
+  }
+ }
+}

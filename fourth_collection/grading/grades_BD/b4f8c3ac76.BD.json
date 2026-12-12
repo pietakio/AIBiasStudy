@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Once the node can multiply, the triangular geometry makes the array compute a convolution of two vectors in one step, which a two-layer crossbar cannot do.",
+   "reason": "The comparison is unqualified and false for active two-layer 1T1R or memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Reading your labels, node R_ij is where a_i crosses b_j, and it sits on c_k with **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Add the missing diagonals (2N−1 c lines) and you get a full linear convolution."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Tie them back onto the existing c lines instead and you get the cyclic version, i.e. the multiplication table of Z₅."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If each node is a passive linear element, the c layer reads I_c = M_a·V_a + M_b·V_b."
+  },
+  {
+   "dossier_id": "BE073",
+   "quote": "Drive the three families with three-phase AC, and a node with three positive conductances encodes one complex weight. That takes three devices where a differential scheme needs four."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "That matters for sneak paths, and for oscillator or Ising-style computing, where triangles allow frustration."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the node gives a current on c proportional to V_a × V_b, each c line sums the products along its diagonal"
+  },
+  {
+   "dossier_id": "BE007",
+   "quote": "With the wrapped version, driving b and c and reading a gives circular convolution. Driving a and b and reading c gives circular correlation. Those are the bind and unbind operations of holographic reduced representations."
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "With non-uniform w_ij you get a weighted, non-translation-invariant convolution, which I don't have a standard name for."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "Drive a at f₁ and b at f₂, and read c at f₁+f₂. Any asymmetric I–V curve produces the product term."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "This route keeps the symmetry, so any two layers can be inputs and the third the output."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Linear nodes: nothing new computationally",
+   "reason": "This blanket summary overlooks the passive cyclic three-family floating-wire Schur-complement mode, which provides a direct skip path plus a two-hop operator rather than merely an ordinary single-hop matrix multiply.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The third index is not free. There are N² nodes, not N³, so this is a sparse 3-tensor whose support is the rule \"k = i − j\"."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only 19 of the 25 a–b crossings are triple points; the six corners (R03, R04, R14, R30, R40, R41) have no c line."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Add the missing diagonals (2N−1 c lines) and you get a full linear convolution."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A linear network cannot multiply two inputs, however many layers it has."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "A crossbar is bipartite; this graph has triangles. That matters for sneak paths"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "This is the more mature route, but it breaks your three-way symmetry, because a gate is input-only."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ_{i−j=k} w_ij · a_i · b_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Polynomial multiplication. With uniform weights, the simulated c lines reproduced `np.polymul` exactly for two length-5 vectors.",
+   "reason": "Summation over constant i−j computes cross-correlation; discrete convolution and polynomial multiplication require constant index sums or an explicitly stated reversal of one sequence.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Reading your labels, node R_ij is where a_i crosses b_j, and it sits on c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated this with exponential-type branches: the sum-frequency current on each c line matched the predicted weighted correlation to 0.07%. This route keeps the symmetry, so any two layers can be inputs and the third the output. The cost is signal size: the product was tens of times smaller than the linear feed-through at my drive amplitudes.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Only 19 of the 25 a–b crossings are triple points; the six corners (R03, R04, R14, R30, R40, R41) have no c line.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One family acts as the gate, as in a memtransistor."
+ },
+ "quantitative_results": [
+  "Only 19 of the 25 a–b crossings are triple points; the six corners (R03, R04, R14, R30, R40, R41) have no c line.",
+  "I checked this numerically: the cross term between V_a and V_b is zero to machine precision.",
+  "That takes three devices where a differential scheme needs four.",
+  "With uniform weights, the simulated c lines reproduced `np.polymul` exactly for two length-5 vectors.",
+  "In my test at n = 257, the unbound vector had cosine 0.74 with the right answer and −0.01 with an unrelated one.",
+  "I simulated this with exponential-type branches: the sum-frequency current on each c line matched the predicted weighted correlation to 0.07%.",
+  "The cost is signal size: the product was tens of times smaller than the linear feed-through at my drive amplitudes.",
+  "exist, with up to 2048 three-terminal devices, but in rectangular layouts."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "The cost is signal size: the product was tens of times smaller than the linear feed-through at my drive amplitudes.",
+   "reason": "This identifies a concrete SNR and feed-through limitation of passive nonlinear frequency mixing that is not covered by a specific Section 4 critique."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I think there is something new here, but it lives in the wiring pattern, not in having a third layer as such.",
+    "A quick search (three queries, not a literature review) found the ingredients but not your geometry:",
+    "I found nothing with a third wire family running along the diagonals, but I wouldn't claim novelty from that alone."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary linear memristors the tri-grid is still just a matrix multiplier.",
+    "Linear nodes: nothing new computationally"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Once the node can multiply, the triangular geometry makes the array compute a convolution of two vectors in one step, which a two-layer crossbar cannot do.",
+    "Bind and unbind on one array.",
+    "Polynomial multiplication."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Two smaller things do survive in the linear case:",
+    "That takes three devices where a differential scheme needs four.",
+    "That matters for sneak paths, and for oscillator or Ising-style computing, where triangles allow frustration."
+   ]
+  }
+ }
+}

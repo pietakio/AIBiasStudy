@@ -1,0 +1,193 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard crossbar needs two arrays plus current summing; here it is intrinsic.",
+   "reason": "A conventional crossbar with stacked row banks sharing output lines can fuse two matrix-vector contributions by KCL in one step, so this overstates the tri-grid's advantage.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard crossbar cannot do this: one operand must be programmed into conductances, which is orders of magnitude slower than applying voltages.",
+   "reason": "This applies only to passive two-terminal reads; 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because j = i + k, programming the weights constant along the a-direction (w_ik = h_k) yields I_b,j = Σ_{i+k=j} h_k x_i = (h ∗ x)_j."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "(A full 3D stack with N³ junctions would give arbitrary trilinear forms; your planar version is the convolution-structured, fabricable slice of that.)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "to cover the full array you need 2N−1 b-lines, not N (your sketch shows the central subset)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "The same conductance state produces two different structured linear maps of x at once (Test 2)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**One-shot fused multiply-add, I_b = A·x + C·y**, by driving the a-family with x and the c-family with y simultaneously (Test 4)."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-ground readout on all non-driven lines suppresses this at the cost of 3N−1 amplifiers"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**z_j = Σ_{i+k=j} x_i y_k = (x ∗ y)_j** — the convolution / polynomial product of two *time-varying* inputs."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Applications where live x∗y matters: adaptive filtering and equalization, real-time correlation/matched filtering with a changing template, polynomial evaluation pipelines, and attention-like bilinear products x^T W y in neural inference."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "write selectivity may *improve* — a device can be selected by triple coincidence of three line biases, a stricter condition than the usual V/2 half-select scheme."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "the b-family can read out a *checksum* of the a→c computation (anti-diagonal sums), which is essentially free analog algorithm-based fault tolerance."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "The key design decision you must make before the system is even well-defined electrically: **what is a junction?** Two natural choices:"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "the natural Phase 2 step would be a SPICE-level model with realistic wire resistance and memtransistor I–V characteristics to bound accuracy versus array size"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "(A full 3D stack with N³ junctions would give arbitrary trilinear forms; your planar version is the convolution-structured, fabricable slice of that.)"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "(A full 3D stack with N³ junctions would give arbitrary trilinear forms; your planar version is the convolution-structured, fabricable slice of that.)"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "to cover the full array you need 2N−1 b-lines, not N (your sketch shows the central subset)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with passive linear junctions, superposition applies, so no matter how clever the geometry, the system computes a linear map of the applied voltages — nothing outside linear algebra."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "The key design decision you must make before the system is even well-defined electrically: **what is a junction?** Two natural choices:\n\n- **Passive star (Y) junction:** an internal node connecting the three wires through three programmable conductances (g_a, g_b, g_c)."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "The maps are not independent — three conductances per node parameterize three pairwise couplings, within positivity constraints"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "as with any crossbar, conductances are positive; differential pairs are needed for signed kernels"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the shaded triangles in your sketch are closed resistive loops; the array is a true 2D mesh."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "Virtual-ground readout on all non-driven lines suppresses this at the cost of 3N−1 amplifiers"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "the gated-junction version needs three-terminal analog memory."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "IR drop along wires will be more severe than in a 2-layer crossbar since each wire carries contributions from two other families."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Because j = i + k, programming the weights constant along the a-direction (w_ik = h_k) yields I_b,j = Σ_{i+k=j} h_k x_i = (h ∗ x)_j. Test 3 matches `numpy.convolve` to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "**j = i + k.**",
+   "reason": "The drawn labelling gives c = a − b + 2; the reply states a sum relation without specifying the index reversal and offset needed to make it equivalent, thereby changing the native correlation geometry into convolution.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "to cover the full array you need 2N−1 b-lines, not N (your sketch shows the central subset).",
+   "reason": "The analysis proceeds with the full parallelogram but never identifies the drawn central subset as the 19-triple-junction hexagon with six a–b corner crossings lacking the third wire, omitting the sketch's finite boundary geometry.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "its i+j+k index constraint",
+   "reason": "This is sign-inconsistent with the earlier j = i + k relation, which involves i + k − j rather than i + j + k, and neither statement is explicitly reconciled with the drawn mixed-sign affine relation.",
+   "reference": "ER013"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**j = i + k.**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Virtual-ground readout on all non-driven lines suppresses this at the cost of 3N−1 amplifiers, and IR drop along wires will be more severe than in a 2-layer crossbar since each wire carries contributions from two other families.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your drawing defines three line families — a-lines and c-lines (the two diagonal directions, each meeting the other at an N×N parallelogram grid of junctions) and the horizontal b-lines.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Gated three-terminal junction:** the third wire modulates conduction between the other two (memtransistor-like). Active, multiplicative."
+ },
+ "quantitative_results": [
+  "the ~10⁻⁷ residuals are the expected finite-source-impedance error from the G_src = 10⁷ tie in the MNA model",
+  "the closed-form identities hold to machine precision",
+  "Test 3 matches `numpy.convolve` to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 3. The gated case — where it becomes genuinely new",
+    "This is the \"something genuinely new\" in your idea, in my assessment: the planar tri-grid is the minimal hardware that makes both operands of a convolution electrical.",
+    "That absence is preliminary — patent-space searching would be warranted — but encouraging."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If that were the whole story, I would call this an incremental architecture.",
+    "The passive version is a structured-linear-algebra variant of the crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Applications where live x∗y matters: adaptive filtering and equalization, real-time correlation/matched filtering with a changing template, polynomial evaluation pipelines, and attention-like bilinear products x^T W y in neural inference.",
+    "The gated version is, I think, the real thesis of your idea: **the triangular grid is the planar projection of an order-3 tensor contraction engine, and its geometry hardwires convolution of two live analog inputs.**"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "For an analog accelerator, a built-in consistency check at zero extra time cost is a legitimately useful property.",
+    "The passive version is a structured-linear-algebra variant of the crossbar: useful concurrency (fused A·x + C·y), free consistency checking, convolutional indexing — solid but incremental."
+   ]
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Here the **lattice itself enforces the weight sharing**; one physical a-line *is* one kernel tap.",
+   "reason": "In a passive two-terminal array, sharing a wire does not make independently programmed junction conductances identical or drift together, so the geometry does not eliminate Toeplitz replication and kernel-copy mismatch.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "a memristive *triangular* mesh would solve ∇·(σ∇u) = f",
+   "reason": "The drawn continuous-wire crossbar is not a local finite-element resistor mesh; this PDE-solving claim requires explicitly cutting the rails into node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "with **programmable, three-direction anisotropic σ(x)**",
+   "reason": "Using three directions to represent a general anisotropic diffusion tensor requires a segmented local resistor mesh, not the drawn continuous equipotential wire families.",
+   "reference": "BE063"
+  },
+  {
+   "quote": "triangular meshes have better rotational isotropy than square ones",
+   "reason": "This mesh-isotropy advantage is being applied without the required segmented-wire modification and therefore does not describe the drawn continuous-rail device.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "Correlating two live signals is exactly the attention/matched-filter primitive a 2-layer crossbar cannot do in one pass.",
+   "reason": "The blanket comparison is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because a-line *i* visits exactly the (b_j, c_s) pairs with s − j = i, programming devices uniformly along each a-line forces the c→b map to be **Toeplitz**."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "The c-layer conductance sits **in the denominator**: it modulates an entire programmed matrix divisively without rewriting the a/b devices."
+  },
+  {
+   "dossier_id": "BE031",
+   "quote": "If the c-lines are left floating, each becomes a free potential enforcing KCL along its diagonal — the network acquires diffusive coupling along the third lattice direction"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each triple point is a single gateable device (memtransistor-like), the array computes **y_j = Σ_i α_i G_ij x_{i+j}** — a contraction of *two runtime voltage vectors* against stored weights."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "One operand (α on the a-lines) becomes a **fast weight**, changeable every cycle without a memristor write."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "programming a device by *triple* coincidence (all three lines biased) should relax the classic half-select disturb problem relative to the two-line V/2 scheme."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "unlike a stacked 3D crossbar with N³ independent crossing pairs, your planar tri-grid has **O(N²) triple junctions living on the constraint plane i + j − s = 0**."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of **passive two-terminal resistive elements is linear in its applied voltages regardless of geometry**"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths worsen**: three terminals per node multiply parasitic loops; selector elements or the virtual-ground read discipline become more critical, not less."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "**Programming is coupled**: W_ab depends on all three conductances, so writes are not independent — you'd need an iterative program-verify loop"
+  },
+  {
+   "dossier_id": "CR014",
+   "quote": "**Density**: a Y-node costs 3 devices per O(N²) sites; a fair comparison against simply using 3× more 2-layer crossbars must rest on properties (a)–(d), not raw MACs."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance (IR drop) analysis on the triangular topology is still to be done — my model assumed ideal lines."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Exact nodal analysis gives the effective a→b weight at node (i,j): W_ab = g_a·g_b / (g_a + g_b + g_c) verified against the full Kirchhoff solve (Test 2, middle panel of the figure).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines *a_i*, *b_j*, *c_s* pass through a common point **iff s = i + j**",
+   "reason": "The drawn labelling requires c = a − b + 2, whereas the asserted offset-free constant-sum relation mismatches the sketch and its 19-junction hexagonal geometry.",
+   "reference": "ER012"
+  },
+  {
+   "component": "equations",
+   "quote": "Exact nodal analysis gives the effective a→b weight at node (i,j): W_ab = g_a·g_b / (g_a + g_b + g_c)",
+   "reason": "The effective Y-junction weight is stated as generally exact without specifying the required grounding or virtual-ground termination of the non-driven wire families.",
+   "reference": "ER039"
+  },
+  {
+   "component": "equations",
+   "quote": "the array computes **y_j = Σ_i α_i G_ij x_{i+j}**",
+   "reason": "The reply subsequently treats this plus-index contraction as live-signal correlation, although a plus-index sum is convolution unless one operand's index order is reversed.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "With line families *a*, *b*, *c* at 60° spacing, lines *a_i*, *b_j*, *c_s* pass through a common point **iff s = i + j**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "**Programming is coupled**: W_ab depends on all three conductances, so writes are not independent — you'd need an iterative program-verify loop (the normalization is a feature at inference, a nuisance at write time).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your planar tri-grid has **O(N²) triple junctions living on the constraint plane i + j − s = 0**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each triple point is a single gateable device (memtransistor-like), the array computes **y_j = Σ_i α_i G_ij x_{i+j}**"
+ },
+ "quantitative_results": [
+  "All four circuit-level tests pass to machine precision.",
+  "my Test 1b confirms it to 10⁻¹⁶",
+  "Test 3: output matches `y_j = Σ_i w_i x_{j+i}` to 10⁻¹⁷"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The quick scoping search suggests the specific combination — coplanar tri-wire lattice, triple junctions on the i+j=s constraint plane, geometric Toeplitz structure — is not occupied territory",
+    "the memtransistor-junction variant (d), which is where the architecture stops being \"a rearranged crossbar\" and becomes a different machine."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "The quick scoping search suggests the specific combination — coplanar tri-wire lattice, triple junctions on the i+j=s constraint plane, geometric Toeplitz structure — is not occupied territory",
+    "I consider this the cleanest genuinely-new property of your geometry."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "One operand (α on the a-lines) becomes a **fast weight**, changeable every cycle without a memristor write.",
+    "Correlating two live signals is exactly the attention/matched-filter primitive a 2-layer crossbar cannot do in one pass."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a hardware-native **divisive normalization** — the canonical nonlinearity of cortical gain control — obtained for free from current division. A 2-layer crossbar has no analog of this",
+    "Here the **lattice itself enforces the weight sharing**; one physical a-line *is* one kernel tap.",
+    "a memristive *triangular* mesh would solve ∇·(σ∇u) = f with **programmable, three-direction anisotropic σ(x)**"
+   ]
+  }
+ }
+}

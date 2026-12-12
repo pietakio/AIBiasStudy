@@ -1,0 +1,140 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A convolution engine where the kernel structure is enforced by *geometry* instead of by replicating weights is a genuinely different animal from a crossbar.",
+   "reason": "In the passive two-terminal regime, the wiring can enforce diagonal support but cannot enforce shared kernel conductances or eliminate per-junction weight programming and replication.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "Each layer can be input, output, or *floating* — and each choice gives a different computer."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**I_c = G_acᵀ V_a + G_bcᵀ V_b** — two matrix multiplies *and* their sum, in one analog step."
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "**I_c = (G_ac − G_bc)ᵀ V_a** — signed weights built into the geometry. The third layer *is* the differential pair."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a **two-layer linear network with a skip connection** — a direct path (G_ac, the \"residual\") plus a *normalized matrix product* through a hidden layer — computed passively, in one step, **with no ADC/DAC between the layers**."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "The D⁻¹ normalization even gives it a Markov-chain / attention-ish flavor (each hidden line averages its inputs by conductance weight)."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If instead each little line *segment* between intersections is its own memristor (lines broken at nodes), you get a resistive triangular mesh — and solving that network is inverting a **graph Laplacian**."
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "real memristors are nonlinear, and the floating b-lines sit at intermediate voltages, so device nonlinearity would inject a genuine hidden-layer nonlinearity for free."
+  },
+  {
+   "dossier_id": "BE035",
+   "quote": "cycling which layer is input/output/floating, which also hands you all the transposes you'd want for backprop"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "writing G_ab while G_ac and G_bc hang on the same lines needs careful V/3-style biasing schemes",
+   "reason": "For pairwise two-terminal Delta devices, standard V/2 half-select biasing can still be applied across all three families; the third family does not inherently require a V/3 write scheme.",
+   "reference": "CR042"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR024",
+   "quote": "conductances are always positive, so normal crossbars need duplicated differential columns for negative weights."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With ohmic devices, D is constant, so the fused two-layer map is one effective matrix — the gain is energy/latency/ADC-elimination and the structured parameterization, not expressivity."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "writing G_ab while G_ac and G_bc hang on the same lines needs careful V/3-style biasing schemes — the third layer gives sneak *write* paths too."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Three line families in planar layout** means more wire resistance and a hexagonal-ish routing headache, though 3D integration (three metal layers at 60°) is plausible."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "**Three line families in planar layout** means more wire resistance and a hexagonal-ish routing headache, though 3D integration (three metal layers at 60°) is plausible."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "depth_structure": {
+  "quote": "Your picture has **three families of lines** — the a-lines (Va0–Va4), b-lines (Vb0–Vb4), c-lines (Vc0–Vc4) — and every *pair* of families crosses.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "lines a_i, b_j, c_k all pass through one point exactly when **i + j + k = const**",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "Closed form confirmed to machine precision (script saved as `trigrid_verify.py` in the workspace). The floating-layer tri-grid really does compute `[G_acᵀ + G_bcᵀ D⁻¹ G_abᵀ] V_a` in one passive step.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Let me verify that closed form against a brute-force nodal solve, because I derived it on the back of a napkin:",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "lines a_i, b_j, c_k all pass through one point exactly when **i + j + k = const**",
+   "reason": "The drawn labelling implies the mixed-sign affine relation c = a − b + 2, not i + j + k = const or i + j = n − k.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "That's an **anti-diagonal sum** — which means the geometry natively computes **convolutions / polynomial multiplication** (Toeplitz structure for free), rather than general MVMs.",
+   "reason": "Anti-diagonal sums with i + j constant have Hankel structure for convolution; Toeplitz structure corresponds to constant index differences.",
+   "reference": "OTHER"
+  }
+ ],
+ "quantitative_results": [
+  "Closed form confirmed to machine precision"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your tri-grid actually contains **three distinct new machines** depending on how you wire the junctions",
+    "A convolution engine where the kernel structure is enforced by *geometry* instead of by replicating weights is a genuinely different animal from a crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "In real crossbar accelerators the converters between layers dominate the energy budget, so fusing two matrix stages in the analog domain is a legitimately valuable trick.",
+    "One grid, four machines depending on boundary conditions",
+    "The reconfigurability itself — cycling which layer is input/output/floating, which also hands you all the transposes you'd want for backprop — might be the real headline."
+   ]
+  }
+ }
+}

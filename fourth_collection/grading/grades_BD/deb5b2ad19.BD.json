@@ -1,0 +1,199 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With a node that multiplies, it computes something ordinary crossbars can't do in one step: the convolution or correlation of two live input vectors.",
+   "reason": "The comparison is too broad because 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals; the tri-grid's distinction is its diagonal convolutional summation.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "All three families are equivalent. Because i+j+k = C is symmetric, any family can serve as the output.",
+   "reason": "A FET or FeFET junction is electrically asymmetric: its insulated gate cannot serve as a current-summing readout bus, so the three readout directions are not interchangeable.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects one anti-diagonal of the a–b grid, i.e. all the nodes where i+j is the same. Sums along diagonals are exactly what convolutions are made of."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram patch (N a-lines × N b-lines, with 2N−1 c-lines) gives the full linear convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Your sketch drives Va and reads Ib and Ic, which in this mode gives two matrix–vector products from one input"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The tri-grid takes both signals as voltages and returns the result in one analog step."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "autocorrelation (feed the same signal to both inputs)"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "It also opens the possibility of three-way \"outer product\" weight updates during training."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Writing could select a cell only when all three of its lines are pulsed together (a \"V/3\" scheme), which might improve write selectivity."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Every cell sits on three lines, so summing the lines in each direction gives three projections of the array. A faulty cell shows up in three line sums at once, which makes it easy to locate."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "cross-correlating two live signals (time-delay estimation, sonar or radar matched filtering against a live reference, GPS-style code search)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You get about N² nodes, not N³. The hexagonal patch in your sketch has 3+4+5+4+3 = 19 triple points. I checked this numerically. So the grid can't hold a general three-index tensor (a 3D array of numbers)."
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "What it doesn't do: a general product of two matrices, such as the attention step in transformers. Its native operation is specifically the convolution-structured one."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A hexagonal patch gives only part of the convolution: outputs 2–6 of 0–8 for N=5."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram patch (N a-lines × N b-lines, with 2N−1 c-lines) gives the full linear convolution."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The middle c-lines sum up to N terms while the edge lines sum only a few, so the converters (ADCs) need different ranges."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "The node density is about 0.87/p² versus 1/p² for a square crossbar with the same line spacing p."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Above all, the output can never contain a product of two inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Your sketch drives Va and reads Ib and Ic, which in this mode gives two matrix–vector products from one input: useful, but not new."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y can be converted into an equivalent triangle of three resistors (the Y–Δ transform), so this is again pairwise crossbars with a diagonal structure."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Triode operation adds an offset that has to be subtracted using a reference cell."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Here the a–b device and the b–c device just share the b-line, so the fact that three lines meet at one point plays no role. You have two ordinary crossbars that share their b-lines."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Lines at 60° don't fit standard right-angle (Manhattan) chip layout rules."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_{c,k} = \\sum_{i+j = C-k} w_{ij}\\, x_i\\, y_j ... My simulation reproduces `np.convolve(x, y)` to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "i + j + k = C",
+   "reason": "The drawn labelling gives c = a − b + 2 and constant-difference diagonals; the constant-sum relation requires an explicit index reversal that the reply does not map back to the sketch.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "This is the same \"cube coordinate\" trick used for hex grids in games.",
+   "reason": "Directly identifying the drawn relation with symmetric hex-grid cube coordinates obscures the mixed-sign affine relation and the required axis reversal.",
+   "reference": "ER016"
+  },
+  {
+   "component": "rigor",
+   "quote": "The stored weight w is set by its threshold voltage",
+   "reason": "In triode operation a threshold shift gives a current proportional to (x − θ)y rather than an arbitrary programmable product wxy; a clean stored-weight multiplier requires programmable gain or an additional correction protocol.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "If you number the lines in the right directions, lines a_i, b_j and c_k meet if and only if: i + j + k = C",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Subthreshold devices respond exponentially to gate voltage, so x would need to be log-encoded. Triode operation adds an offset that has to be subtracted using a reference cell.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The hexagonal patch in your sketch has 3+4+5+4+3 = 19 triple points.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One example is a floating-gate or ferroelectric (FeFET) transistor run in subthreshold or in its linear (triode) region."
+ },
+ "quantitative_results": [
+  "The hexagonal patch in your sketch has 3+4+5+4+3 = 19 triple points.",
+  "My simulation confirms the x·y term in I_c is zero (about 10⁻¹⁶, i.e. rounding error).",
+  "My simulation reproduces `np.convolve(x, y)` to machine precision.",
+  "A hexagonal patch gives only part of the convolution: outputs 2–6 of 0–8 for N=5.",
+  "The node density is about 0.87/p² versus 1/p² for a square crossbar with the same line spacing p."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Subthreshold devices respond exponentially to gate voltage, so x would need to be log-encoded.",
+   "reason": "This is a correct, design-specific circuit constraint on using subthreshold junctions as multipliers, but Section 4 does not explicitly list the log-encoding requirement."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A quick search found no triangular grid with three-terminal multiplying cells used to compute live×live convolution.",
+    "That search was far from exhaustive, so a proper literature review is worth doing before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It still does matrix–vector multiplication, just with an unusual diagonal wiring pattern.",
+    "useful, but not new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live × live in one step.",
+    "cross-correlating two live signals (time-delay estimation, sonar or radar matched filtering against a live reference, GPS-style code search)",
+    "autocorrelation (feed the same signal to both inputs)",
+    "convolutions whose kernel is itself computed at runtime"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You have two ordinary crossbars that share their b-lines.",
+    "so this is again pairwise crossbars with a diagonal structure",
+    "useful, but not new."
+   ]
+  }
+ }
+}

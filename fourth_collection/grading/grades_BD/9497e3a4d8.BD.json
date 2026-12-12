@@ -1,0 +1,176 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid has ~3N ports but only realizes the $k=i+j$ slice — it doesn't give you a *general* N×N×N tensor without stacking."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "it doesn't give you a *general* N×N×N tensor without stacking. That's a feature for convolution, a limit for general trilinear ops."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With linear resistors, the output is linear in voltages (that's a theorem — no passive linear network multiplies signals)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Your drawing shows one R label per junction; the clean analysis wants a Y of three devices"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "with 2 Ω per wire segment and realistic memristor conductances (1–200 µS), error is only **0.4%**, scaling linearly."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a triangular three-metal-layer process with vias at triple points is unusual but not crazy — it's essentially a 3-layer interconnect problem."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A sum over $i+j=k$ is a sum along anti-diagonals — **that is the index structure of a convolution.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "is exactly a planar slice of a third-order tensor"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Drive c instead and read b, and the sum runs over $k - i = j$: you get **correlation** instead of convolution."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "The third terminal *divides*."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "But replace the Y-junction with a **three-terminal memtransistor** where the c-line (or b-line) voltage modulates the a→output conductance"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "Stack planar tri-grids and you reach full trilinear contraction"
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "three-body Hopfield networks (which have provably super-linear storage capacity)"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "three lines pass through every junction, and their indices are not independent."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "**k = i + j** (up to orientation/offset conventions)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$u_{ij} = \\frac{G^a_{ij}\\,x_i}{G^a_{ij}+G^b_{ij}+G^c_{ij}}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Let me verify all of this with an exact Kirchhoff solver, including finite wire resistance to be honest about non-idealities"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "three lines pass through every junction",
+   "reason": "The drawn five-line-per-family device has 19 triple junctions and six corner a-b crossings without a c-line, so not every junction is threaded by all three families."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "**k = i + j** (up to orientation/offset conventions).",
+   "reason": "The sketch's labels imply c = a - b + 2, a constant-difference relation, rather than k = i + j; this also changes the native operation from correlation to convolution only after an index reversal."
+  },
+  {
+   "reference": "ER018",
+   "component": "equations",
+   "quote": "$$I_c[k] = \\sum_j w[j]\\, x[k-j] = (w * x)[k]$$",
+   "reason": "This untruncated full-convolution expression ignores the sketch's five c-lines and 19-junction hexagon, which support only the five central lags rather than a full nine-tap output."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "It works — exactly as derived.",
+   "reason": "The simulation validates the reply's incorrect k=i+j, untruncated model rather than the drawn c=a-b+2 device, so it does not verify the claimed properties of the sketch."
+  }
+ ],
+ "quantitative_results": [
+  "the error being *exactly* 200% means the hardware output is the perfect negative of the ideal",
+  "hardware currents match $(w*x)[k]$ to ~10⁻⁹ relative error with ideal wires",
+  "with 2 Ω per wire segment and realistic memristor conductances (1–200 µS), error is only **0.4%**, scaling linearly."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "Your grid needs the kernel written once per b-line, and device nonideality *cannot break the Toeplitz property*",
+   "reason": "A shared passive wire applies a common voltage, not a common programmed conductance; each two-terminal junction must still be programmed independently and drifts independently, so geometry alone does not provide O(N) writes or mismatch-proof weight sharing."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "(driving a and b simultaneously, reading c) a banded bilinear mix of two signals",
+   "reason": "Driving two families of the passive linear Y network produces a linear superposition of the two inputs, not a bilinear signal-times-signal operation."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "If you drive the b-lines with a control signal instead of grounding them, or load the lines with finite impedance, you get analog gain control / normalization",
+   "reason": "Driving b merely adds another linear input contribution while the conductance denominator remains fixed, and finite impedance changes static gain; neither provides the implied signal-dependent divisive normalization or multiplicative gain control."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "Oh, this is a *good* one.",
+   "reason": "This is general praise of the idea's merit without yet tying it to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the third line actually *helps* here: it's a natural select line during programming.",
+   "reason": "Whether the third line can serve as a useful select line depends on the unspecified junction and selector topology, and no selection or disturb analysis is supplied."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "But replace the Y-junction with a **three-terminal memtransistor** where the c-line (or b-line) voltage modulates the a→output conductance"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "I can't find your geometry in the literature.",
+    "Yours is different: three families of *long lines* with ports at the edges. That's a genuinely different object.",
+    "Now let me show you what I think you've actually invented."
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "square crossbars are hardware for matrices; tri-grids are the natural hardware for tensors",
+    "that's where this stops being a better convolver and becomes a new primitive."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's a real robustness advantage.",
+    "For FIR filtering, polynomial multiplication, and CNN layers, that's a genuine architectural win.",
+    "Built-in divisive normalization."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That's single-shot **polynomial multiplication of two live inputs**",
+    "Stack planar tri-grids and you reach full trilinear contraction — attention scores, three-body Hopfield networks (which have provably super-linear storage capacity) — in one analog step."
+   ]
+  }
+ }
+}

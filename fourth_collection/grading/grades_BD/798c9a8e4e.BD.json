@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Rotating which line family is the output (your) switches between convolution and correlation.",
+   "reason": "The reply's triode FET, memtransistor, and gated 1T1R examples have a fixed asymmetric gate that cannot serve as a current-summing output; rotating the output family would require a hypothetical symmetric multiplier that the reply does not specify.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Each junction then multiplies two live signals, and the third line collects the current."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "You can also keep a stored weight w_ij at each junction, for example a memristor in series with the multiplier. Then you get a weighted, position-dependent convolution."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Autocorrelation, by feeding the same signal into two families"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention-like \"signal × signal\" products, which ordinary crossbars handle badly because they want one side stored"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Correlating two live signals, like matching a received radar or sonar signal against a reference, in one analog step"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Polynomial or big-number multiplication"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "The whole tri-grid then reduces to an ordinary rectangular crossbar doing a regular matrix-vector multiply.",
+   "reason": "This overbroad passive-regime dismissal ignores the floating-family Schur-complement mode and other termination-dependent operating modes; linearity alone does not reduce every passive tri-grid operation to one ordinary crossbar matvec.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So a junction has two free indices, not three. Your array can't hold a full 5×5×5 tensor of 125 independent weights."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Because the window is a hexagon, you get the middle 5 output coefficients rather than all 9."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It's still a linear resistive network."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star-delta transform, a Y cell acts exactly like three two-terminal conductances, with G_ab = g_a·g_b/(g_a+g_b+g_c)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "I also checked a rough MOSFET triode model, I = β[(V_g−V_t)V_ds − V_ds²/2]."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Using pairs of cells with opposite gate signals cancels the threshold and square-law error terms and recovers the clean convolution."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual crossbar problems still apply, like sneak paths and wire resistance."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: three metal layers have to meet at every junction, with a device connecting all three. That's harder than a standard two-layer crossbar."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Using pairs of cells with opposite gate signals cancels the threshold and square-law error terms and recovers the clean convolution.",
+   "reason": "Differential opposite-gate drive is a valid way to cancel the triode threshold and quadratic drain-voltage terms, but it is distinct from the four-pass differencing protocol described in EX033."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "You'd get some layout compactness and a banded matrix structure",
+   "reason": "The claimed layout compactness is not quantified or tied to a pitch, footprint, or peripheral-count convention, so its correctness cannot be determined from the reply."
+  },
+  {
+   "kind": "benefit",
+   "quote": "a square grid with both diagonals has four line families. Does that get you something like two-dimensional convolution?",
+   "reason": "This four-family extension is raised only speculatively, without an index mapping or circuit derivation establishing two-dimensional convolution."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a transistor in its triode region, a memtransistor, or a 1T1R cell with an analog gate."
+ },
+ "depth_structure": {
+  "quote": "It holds the 19 triple junctions in the shaded hexagon (3+4+5+4+3). The six excluded corners are exactly R03, R04, R14, R30, R40 and R41",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Inputs on a and b, read out on c: I_c[k] = Σ_{i−j=k−2} x_i·y_j. That's their cross-correlation.\n\nBoth check out exactly in the simulation.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I also checked a rough MOSFET triode model, I = β[(V_g−V_t)V_ds − V_ds²/2]. Using pairs of cells with opposite gate signals cancels the threshold and square-law error terms and recovers the clean convolution. So it isn't limited to idealised devices.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Every a-line crosses every b-line, which gives 25 crossings.",
+  "Your array can't hold a full 5×5×5 tensor of 125 independent weights.",
+  "It holds the 19 triple junctions in the shaded hexagon (3+4+5+4+3).",
+  "The six excluded corners are exactly R03, R04, R14, R30, R40 and R41",
+  "Y-cell array == plain crossbar matvec: True",
+  "Both check out exactly in the simulation.",
+  "Because the window is a hexagon, you get the middle 5 output coefficients rather than all 9.",
+  "Using pairs of cells with opposite gate signals cancels the threshold and square-law error terms and recovers the clean convolution."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Outcome 1: plain memristors at the junctions → nothing new",
+    "The whole tri-grid then reduces to an ordinary rectangular crossbar doing a regular matrix-vector multiply."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Analog multiplier arrays that compute convolution have existed in some form for decades (systolic arrays, Gilbert-cell grids).",
+    "What looks fresh is reading the triangular crossbar layout as the convolution tensor itself.",
+    "My quick search didn't find triangular or hexagonal three-family memristor crossbars"
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You'd get some layout compactness and a banded matrix structure, but no new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Each junction then multiplies two live signals, and the third line collects the current.",
+    "Correlating two live signals, like matching a received radar or sonar signal against a reference, in one analog step",
+    "Polynomial or big-number multiplication",
+    "Autocorrelation, by feeding the same signal into two families",
+    "Attention-like \"signal × signal\" products"
+   ]
+  }
+ }
+}

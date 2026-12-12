@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "normally two crossbar passes plus digital summation, here just Kirchhoff.",
+   "reason": "A conventional crossbar with stacked row banks can also compute a fused two-input sum in one analog step, so the claimed necessity of two passes and digital summation overstates the tri-grid's advantage.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "here the *geometry enforces the weight-sharing*",
+   "reason": "In a passive two-terminal array, a shared wire applies a common voltage rather than enforcing a common conductance; junctions are programmed and drift independently, so the claimed geometry-native O(N)-device kernel storage is refuted.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "| With active junctions | still weights × data | **data × data** (convolution of two signals, attention-like bilinear forms) |",
+   "reason": "Active 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal, so two-layer active crossbars are not restricted to weights times data.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "this is a lovely idea",
+   "reason": "This is general praise of the idea rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry itself encodes an *addition of indices*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "of all N³ index triples a full 3D tensor would have, the planar tri-grid keeps the N² that survive flattening."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive the a-lines *and* the c-lines, read currents on virtual-grounded b-lines: I_b = A·V_a + B·V_c in a single analog step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**3. Every line family is symmetric.** Any of the three can be input, output, or — important — **programming/select line**."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "By the Y–Δ transform, three star conductances map bijectively onto three effective pairwise couplings (a↔b, b↔c, a↔c), so each node gives you three independently programmable weights sharing one physical junction."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "make the junction **active** — a transistor or ECRAM-style device where the c-line is a *gate* modulating the a→b conductance."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A tri-grid with gated junctions computes dynamic bilinear products natively."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Your third line is a free gate: this maps beautifully onto real three-terminal analog devices (ECRAM, floating-gate synapses), which currently require awkward extra routing that your geometry provides natively."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "of all N³ index triples a full 3D tensor would have, the planar tri-grid keeps the N² that survive flattening."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Resistors are linear, so the whole network — however many line families — is still one big linear map from voltages to currents."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "all-positive conductances still require the usual differential-pair trick for signed weights."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more line families also means more parasitic paths and a denser wiring problem"
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b(k) ≈ Σ_{i+j=k} g·V_a(i)·V_c(j)",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "each junction R<sub>ij</sub> sits where **three** lines pass",
+   "reason": "The drawn 5×5×5 device has only 19 triple junctions among the 25 a–b crossings, with six corner crossings lacking a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "node (i, j) lies on b-line **k = i + j**",
+   "reason": "The sketch's drawn labelling implies the affine constant-difference relation c = a − b + 2, not an unoffset k = i + j relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "a rhombille/triangular grid is the isometric projection of a cube",
+   "reason": "The cube-projection analogy is applied directly to k = i + j without the required axis sign flips for the drawn mixed-sign affine relation and does not establish a physical three-wire concurrent cubic crossbar.",
+   "reference": "ER016"
+  },
+  {
+   "component": "rigor",
+   "quote": "exact nodal analysis, no idealizations beyond virtual-ground readout",
+   "reason": "The reported nodal simulation still idealizes junction linearity and omits non-idealities such as device variability, noise, interconnect parasitics, and nonlinear memristor behavior, so its fidelity is overstated.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "in the clean idealization, node (i, j) lies on b-line **k = i + j**",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "more line families also means more parasitic paths and a denser wiring problem, and all-positive conductances still require the usual differential-pair trick for signed weights.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "In your tri-grid, each junction R<sub>ij</sub> sits where **three** lines pass: an a-line (index *i*), a c-line (index *j*), and a horizontal b-line.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the junction **active** — a transistor or ECRAM-style device where the c-line is a *gate* modulating the a→b conductance."
+ },
+ "quantitative_results": [
+  "Both claims check out to machine precision",
+  "it burns O(N²) devices storing N numbers redundantly",
+  "geometry-native, O(N) devices per kernel",
+  "of all N³ index triples a full 3D tensor would have, the planar tri-grid keeps the N² that survive flattening."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it gets genuinely new",
+    "That, to me, is the \"genuinely new\" your intuition was smelling."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "A tri-grid with gated junctions computes dynamic bilinear products natively.",
+    "the active version is a planar shadow of tensor hardware."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Those are real wins, but I don't want to oversell the passive version.",
+    "The passive version is a tidy convolution/state-space engine"
+   ]
+  }
+ }
+}

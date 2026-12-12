@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your tri-grid gives every junction a **third wire**, and that unlocks two things rectangular crossbars fundamentally can't do",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain signal, so bilinear computation is not fundamentally exclusive to the tri-grid.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Nobody's planar wiring does this cleanly.",
+   "reason": "This absolute uniqueness claim is unsupported and overlooks planar 1T1R, ECRAM, and memtransistor arrays that already route third gate or source lines for gated operation and learning.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "this is a lovely drawing, and there's real mathematical meat here",
+   "reason": "This is general praise of the drawing and idea rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because *\"sum over all $i,j$ with $i+j=k$\"* is the defining index structure of **convolution**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**The tri-grid is a 2D slice of a 3D tensor.**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "the $b$-rails output an ordinary matrix-vector product $A^\\top x$ **while** the $c$-rails simultaneously output diagonal-projected sums"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ with $x$ *and* $c$ with $z$, read $b$: you get $y = A^\\top x + Bz$ in a single shot."
+  },
+  {
+   "dossier_id": "BE014",
+   "quote": "That's residual connections / bias terms / two-operand accumulation in one analog step."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Virtual-ground sensing (Modes 1–3) handles it"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leave the $c$-rails floating and something qualitatively new happens: each $c_k$ settles to the conductance-weighted *mean* of the inputs on its diagonal, then feeds that back into the outputs."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "That's **pooling and lateral interaction as a passive side effect** — the kind of normalization/smoothing operation neural nets pay real compute for."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "$\\Delta w = f(\\text{pre}, \\text{post}, \\text{reward})$. Your $c$-lines are a natural broadcast path for that third factor"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "compute on $a$–$b$, *teach* through $c$, without disturbing the inference path"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$I_{b_j} = \\sum_i \\sigma(V_{c_{i+j}})\\,G_{ij}V_{a_i}$ — input-dependent weights."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Every crossing is a **triple point** — that's the deep structural difference from a crossbar, and it means the third index is not free"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A true third-order tensor engine $T_{ijk}$ would need $N^3$ devices in a 3D volume."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive resistors are linear — they can multiply a signal by a *stored* weight but never by *another signal*."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triple points make sneak paths worse, not better — three families of parallel paths instead of two."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "wire resistance bites harder because $c$-lines have varying lengths."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive $a$ with $x$ *and* $c$ with $z$, read $b$: you get $y = A^\\top x + Bz$ in a single shot. ... I derived the closed form and it matches the full solve exactly",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Every crossing is a **triple point**",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a–b crossings are triple junctions; six corner crossings lack a c-wire and the active region is hexagonal.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "line $a_i$, line $b_j$, and line $c_k$ all pass through the *same point* exactly when $i + j + k = \\text{const}$ ... $k = i + j$",
+   "reason": "The sketch's labeling gives the constant-difference affine relation c = a − b + 2, not the stated sum relation.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "$i + j + k = \\text{const}$ ... $k = i + j$",
+   "reason": "The first constraint gives k = C − i − j, whereas the second gives k = i + j, so the two stated index relations are sign-inconsistent.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "the $c$-rail currents are *exactly* `np.convolve(x, h)` — matched to 4 decimal places",
+   "reason": "The drawn array has only five c-lines and therefore produces five central lags, not the full nine-sample linear convolution returned by np.convolve for two length-five inputs.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "Program $G^{ac}_{ij} = h_j$ and the $c$-rail currents are *exactly* `np.convolve(x, h)`",
+   "reason": "As written, a conductance depending only on output index j yields h_j times a sum of inputs; convolution requires the stored kernel weight to vary with the relative lag between input and output indices.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "at each triple point you stack two devices vertically (a–b and b–c) sharing the middle wire — a two-deck crosspoint, which is existing technology",
+   "reason": "This two-deck construction provides only a–b and b–c devices and omits the direct a–c coupling required by the preceding model, as well as a coincident three-terminal multiplying junction.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "lines $a_i$, $b_j$, $c_k$ meet at one point exactly when $k = i+j$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "triple points make sneak paths worse, not better ... Virtual-ground sensing (Modes 1–3) handles it; passive selection would need selector devices. And wire resistance bites harder because $c$-lines have varying lengths.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "in your triangular grid, **every crossing is a triple point**",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device (memtransistor, gated memristor) at each triple point, with $c$ as the gate"
+ },
+ "quantitative_results": [
+  "the $c$-rail currents are *exactly* `np.convolve(x, h)` — matched to 4 decimal places"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search found nothing on triangular/three-family crossbar arrays — the field is overwhelmingly rectangular",
+    "3D *stacked* crossbars exist, but the triple-point planar geometry with its $k=i+j$ convolutional constraint — I didn't find that. It may genuinely be open territory, though I'd want a deeper literature pass"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "my search found nothing on triangular/three-family crossbar arrays — the field is overwhelmingly rectangular",
+    "3D *stacked* crossbars exist, but the triple-point planar geometry with its $k=i+j$ convolutional constraint — I didn't find that. It may genuinely be open territory, though I'd want a deeper literature pass"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "that unlocks two things rectangular crossbars fundamentally can't do",
+    "**Three-factor learning.**",
+    "**Bilinear computation.**",
+    "That's the primitive underneath gating and attention"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "two different linear maps from one input broadcast, one device array, zero extra time",
+    "That's residual connections / bias terms / two-operand accumulation in one analog step.",
+    "That's **pooling and lateral interaction as a passive side effect** — the kind of normalization/smoothing operation neural nets pay real compute for.",
+    "your tri-grid is hardware for the diagonal slice of a tensor — which makes convolution, fused accumulation, and three-factor gating geometric primitives instead of workarounds."
+   ]
+  }
+ }
+}

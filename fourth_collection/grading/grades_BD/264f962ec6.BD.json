@@ -1,0 +1,161 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Seen from the ordinary a-b crossbar, **each c-line runs along one diagonal of the matrix.**"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "In those, the third layer runs parallel to the first, so it repeats the row indexing. Turning it by 60° makes it index diagonals instead."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your 5-line hexagon (all w = 1) gives the central 5 lags of the cross-correlation of V_a and V_b."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "An extended lattice (9 c-lines, b numbered the other way so k = i + j) gives exactly `np.convolve(Va, Vb)`. That's the full convolution, which is the same as multiplying two polynomials."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines and read both b and c. You get G_abᵀV_a and G_acᵀV_a in one step, for example two projections of the same input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a direct path plus a two-step path through c. Think of it as a skip connection plus a two-layer linear network with a built-in normalisation D."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then the current is about I ≈ w_ij · V_b · V_a, and every c-line adds up the products along its diagonal"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying **two changing signals** (correlation, matched filtering, attention-style Q·K, polynomial products) usually needs extra steps or rewriting the array. Here the geometry itself does the \"sum over i+j=k\", and it finishes in one step."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A device that treats all three terminals equally would be needed for the full symmetry. That could be valuable: the forward and backward passes of a convolution layer are exactly these three arrangements."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "One possible build: a vertical channel from the a-line (bottom) to the c-line (top), switched by the b-line (middle layer) acting as a gate, much like a vertical cell in 3D NAND or a ferroelectric transistor."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Next, I could model a realistic transistor cell with nonlinearity, V_T offset and device variation to see how accurate the convolution stays."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of passive two-terminal devices always obeys I = L·V, where L is a fixed conductance matrix of the network. So it stays linear in the inputs."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "These are nice, but you could get them by wiring up a larger ordinary crossbar."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "for this kind of circuit only the wiring matters, not the shape of the layout."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "I rebuilt your lattice exactly: 5 lines per family, 19 points where all three lines meet, forming a hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "An extended lattice (9 c-lines, b numbered the other way so k = i + j) gives exactly `np.convolve(Va, Vb)`."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "With a transistor-like cell, one family (the gate) is always an input, so you get two of the three possible input/output arrangements, not all three."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "A real transistor in its linear region adds a −V_T·V_a term. You'd subtract it with reference columns."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° lines are not Manhattan routing (the standard right-angle layout), which costs density and lithography effort."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Line lengths also differ across the hexagon, so voltage drop along the lines will vary."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "It doesn't map directly; flattening a 2D image breaks the simple diagonal structure."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = \\big[G_{ab}^T + G_{bc}\\,D^{-1}G_{ac}^T\\big]V_a$$ ... $$I_{c,k} = \\sum_{i-j+2=k} w_{ij}\\, V_{a,i}\\, V_{b,j}$$ ... The simulation confirms",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "A network of passive two-terminal devices always obeys I = L·V, where L is a fixed conductance matrix of the network.",
+   "reason": "The universal linear fixed-matrix claim is only a small-signal linear-read idealization; general passive two-terminal memristors can have nonlinear, state-dependent I–V behavior.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A third line only passes through an a/b crossing when $$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A real transistor in its linear region adds a −V_T·V_a term. You'd subtract it with reference columns.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I rebuilt your lattice exactly: 5 lines per family, 19 points where all three lines meet, forming a hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "One possible build: a vertical channel from the a-line (bottom) to the c-line (top), switched by the b-line (middle layer) acting as a gate, much like a vertical cell in 3D NAND or a ferroelectric transistor."
+ },
+ "quantitative_results": [
+  "I rebuilt your lattice exactly: 5 lines per family, 19 points where all three lines meet, forming a hexagon.",
+  "Your tri-grid becomes a 15-line resistor network",
+  "The six a-b crossings with no c-line come out of the code as R03, R04, R14, R30, R40 and R41.",
+  "Your 5-line hexagon (all w = 1) gives the central 5 lags of the cross-correlation of V_a and V_b.",
+  "An extended lattice (9 c-lines, b numbered the other way so k = i + j) gives exactly `np.convolve(Va, Vb)`."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I couldn't find a three-family triangular crossbar in prior work. The closest are 3D stacked crossbars with parallel layers, and dual-gated MoS₂ memtransistor crossbars that do quadratic multiplications. My search was quick, though, not a proper prior-art review."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "I couldn't find a three-family triangular crossbar in prior work. The closest are 3D stacked crossbars with parallel layers, and dual-gated MoS₂ memtransistor crossbars that do quadratic multiplications. My search was quick, though, not a proper prior-art review."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If it's a three-terminal device, it can do something ordinary crossbars can't do in one step.",
+    "Multiplying **two changing signals** (correlation, matched filtering, attention-style Q·K, polynomial products) usually needs extra steps or rewriting the array. Here the geometry itself does the \"sum over i+j=k\", and it finishes in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the device there is a normal two-terminal memristor, the grid is interesting but can't compute anything a regular crossbar can't.",
+    "These are nice, but you could get them by wiring up a larger ordinary crossbar."
+   ]
+  }
+ }
+}

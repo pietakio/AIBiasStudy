@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Forward, backward, and update are the three rotations of one triangle.",
+   "reason": "The claimed three-port learning cell is not available from an unspecified passive junction or an ordinary insulated-gate FET: passive two-terminal devices cannot form the stated products, while a FET breaks terminal symmetry; no three-way symmetric multiplier is proposed.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "A 2D crossbar fundamentally can't do signal×signal.",
+   "reason": "This overstates standard crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "This is a genuinely good question",
+   "reason": "This is general praise of the question rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint $\\delta_{k,\\,i+j}$ is the *defining index structure of convolution*"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The planar tri-grid computes only tensors of the form $T_{ijk} = w_{ij}\\,\\delta_{k,i+j}$ — convolution-type bilinear maps."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A full linear-convolution tri-grid needs $2N{-}1$ c-lines"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "with exactly $N$ of each family wrapped around (k = i+j mod N — topologically, three line families on a *torus*), you get **circular convolution**, verified against the DFT product."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "in every mode above, *every* line is either driven or held at virtual ground, so all potentials are pinned and sneaks vanish."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "true **polynomial multiplication** of two live signals, kernels changeable at signal speed."
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Put the grid in op-amp feedback and injecting $y$ makes the network relax to $x = T^{-1}y$ — one-shot analog **deconvolution** / Toeplitz solving."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "segment-devices give a hexagonal resistor network with different (also interesting — more Laplacian-solver-flavored) physics."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "stacking tri-grid planes into a true 3D array for full tensor contractions"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A *full* 3-tensor contraction would need every $(i,j,k)$ triple to meet, which planarity forbids."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "full tensor hardware needs 3D stacking"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A full linear-convolution tri-grid needs $2N{-}1$ c-lines"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths** would be nastier with triangle loops at every node"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "getting all three to contact at shared crosspoints is a real fabrication constraint, harder than 2-layer crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i+j=k} h_j\\, x_i = (x * h)_k$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "$$k = i + j$$",
+   "reason": "The sketch's drawn labelling gives c = a - b + 2, not k = i + j; the drawn device natively collects constant-difference diagonals rather than the stated anti-diagonals.",
+   "reference": "ER012"
+  },
+  {
+   "component": "structure",
+   "quote": "The green line $I_{c4}$ collects exactly $G_{04}, G_{13}, G_{22}, G_{31}, G_{40}$ — the anti-diagonal.",
+   "reason": "This full five-entry anti-diagonal example assumes a full-convolution layout with 2N-1 c-lines and omits the drawn 5-5-5 device's 19-junction hexagonal boundary and six c-less corners.",
+   "reference": "ER018"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{c,k} = \\sum_{i+j=k} h_j\\, x_i = (x * h)_k$$",
+   "reason": "The readout equation specifies neither junction circuit model nor virtual-ground boundary conditions, and a passive two-terminal network cannot produce the stated voltage-by-voltage products merely by driving the line families.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Then $I_{c,k} = \\sum_{i+j=k} x_i v_j$: true **polynomial multiplication** of two live signals",
+   "reason": "A standard gated 1T1R cell does not inherently provide this exact product, and a real triode memtransistor single-pass read contains bias and quadratic terms that require calibration or differential multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "c-line $k$ passes through node $(i,j)$ **if and only if** $$k = i + j$$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "2. **Triple-via alignment.** Three metal layers at 60° is fine; getting all three to contact at shared crosspoints is a real fabrication constraint, harder than 2-layer crossbars.\n3. **Sneak paths** would be nastier with triangle loops at every node — but the standard cure works: in every mode above, *every* line is either driven or held at virtual ground, so all potentials are pinned and sneaks vanish.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Three straight lines in a plane almost never pass through a common point — triple concurrence is a *special condition*.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the node device is three-terminal (memtransistor / 1T1R with gate on the b-line)"
+ },
+ "quantitative_results": [
+  "I verified all of this numerically (`sim_trigrid.py`, all six modes PASS to machine precision)",
+  "4.9–13.8× core reduction vs. Toeplitz"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "My searches found nothing with this geometry.",
+    "the idea that a third line family converts incidence geometry itself into the convolution constraint appears to be yours."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "My searches found nothing with this geometry.",
+    "the idea that a third line family converts incidence geometry itself into the convolution constraint appears to be yours."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "true **polynomial multiplication** of two live signals, kernels changeable at signal speed.",
+    "one-shot analog **deconvolution** / Toeplitz solving."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "your tri-grid is a convolution engine, and the convolution isn't programmed in, it's forced by the geometry of the plane.",
+    "Forward, backward, and update are the three rotations of one triangle.",
+    "But this is specialization, not weakness — convolution is arguably *the* workhorse op."
+   ]
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a passive linear network can *only* ever compute a linear map — no amount of clever geometry gets you multiplication of two live inputs out of fixed resistors."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "triangles = loops = sneak paths. If a line floats instead of being held at virtual ground, currents leak around triangles and corrupt the result."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "Let the c-lines float and the triangles bite: the b-line readout was off by **74.6%**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "full convolution of two length-5 vectors needs **9** c-lines (k = 0…8), and you drew 5 — so your sketch as-drawn computes the central band, which is literally `numpy.convolve(..., mode=\"same\")`."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "full convolution of two length-5 vectors needs **9** c-lines (k = 0…8), and you drew 5"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "If each node is a *three-terminal* device where one terminal gates the conduction between the other two"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Finite wire resistance (IR drop) along the long diagonal c-lines — the usual analog-array villain; worth simulating."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "for full tensor contractions rather than the i+j=k slice"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "going truly 3D (the cube lattice your drawing is a shadow of) for full tensor contractions"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your tri-grid is literally the isometric *shadow* of a 3D cubic crossbar — the plane i+j+k = const sliced out of a cube lattice."
+  },
+  {
+   "dossier_id": "EX068",
+   "quote": "your tri-grid is literally the isometric *shadow* of a 3D cubic crossbar — the plane i+j+k = const sliced out of a cube lattice."
+  },
+  {
+   "dossier_id": "EX041",
+   "quote": "Each triple-node can hold a little Δ of three conductances (g_ab, g_ac, g_bc), so one array embodies three coupled matrices A (a↔b), C (a↔c), B (b↔c) sharing one geometry."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines, hold b and c at virtual ground → you read **I_b = Aᵀv_a** and **I_c = Cᵀv_a** *simultaneously*."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "drive a *and* b, read c → **I_c = Cᵀv_a + Bᵀv_b**. That's exactly the shape of an RNN cell pre-activation (W_x·x + W_h·h) in a single analog step."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the a→c matrix is forced into a sheared/banded (Toeplitz-like) pattern by the k = i+j rule — which is precisely the matrix shape of a *convolution layer*."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all G equal, that is **exactly the convolution of the two input vectors** — i.e., your grid multiplies two polynomials in O(1) time."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The weighted version (programmable G_ij) gives you a tunable bilinear form — attention-score territory."
+  },
+  {
+   "dossier_id": "BE076",
+   "quote": "Hebbian outer-product learning (ΔG_ij ∝ v_a(i)·v_b(j), with the third line delivering the programming pulse"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "Your geometry gets the selector *as wiring*, shared along diagonals."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "full convolution of two length-5 vectors needs **9** c-lines (k = 0…8), and you drew 5"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "going truly 3D (the cube lattice your drawing is a shadow of) for full tensor contractions rather than the i+j=k slice"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "when does an **a**-line, a **b**-line, *and* a **c**-line pass through the *same* point?"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "three lines meet ⟺ k = i + j"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c(k) = \\sum_{i+j=k} G_{ij}\\, v_a(i)\\, v_b(j)$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Everything checks out — full Kirchhoff solves, not shortcuts!"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "$$a_i, \\; b_j, \\; c_k \\text{ are concurrent} \\iff k = i + j$$",
+   "reason": "The sketch's drawn labelling gives c = a − b + 2; asserting k = i + j without reversing an index family mismatches the device and changes its native operation."
+  },
+  {
+   "reference": "ER016",
+   "component": "structure",
+   "quote": "your tri-grid is literally the isometric *shadow* of a 3D cubic crossbar — the plane i+j+k = const sliced out of a cube lattice.",
+   "reason": "This literal cubic-crossbar identification ignores the drawn mixed-sign affine relation and the fact that a physical 3D crossbar does not provide three-wire concurrent junctions."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "With all G equal, that is **exactly the convolution of the two input vectors** — i.e., your grid multiplies two polynomials in O(1) time.",
+   "reason": "The drawn constant-difference diagonals natively collect cross-correlation; polynomial convolution requires reversing one input's index order."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "the grid naturally wants to be a *trapezoid*, not a rhombus",
+   "reason": "Covering every a–b crossing with 2N−1 third-family wires produces the full rhombus/parallelogram coupling region, not a trapezoid."
+  }
+ ],
+ "quantitative_results": [
+  "all 25 pairings, no structure",
+  "full convolution of two length-5 vectors needs **9** c-lines (k = 0…8), and you drew 5",
+  "exact to machine precision (~10⁻¹⁷)",
+  "in one analog step, error ~10⁻¹⁶",
+  "the b-line readout was off by **74.6%**",
+  "the c-lines read out `[3, 14, 9, 10, 4, 2...]` — exactly `numpy.convolve(p, q)`",
+  "the 5-c-line version from your actual drawing matched `mode=\"same\"` perfectly"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A square crossbar simply can't do this — two matrix products for the price of one input.",
+   "reason": "A conventional crossbar with two column banks sharing driven rows can compute two simultaneous matrix-vector products."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A crossbar does matrix × vector; your tri-grid does a **bilinear, tensor-slice operation on two live vector inputs**.",
+   "reason": "The unqualified contrast falsely implies that conventional crossbars cannot multiply two live signals, although active 1T1R and three-terminal memtransistor crossbars can."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Your tri-grid is, as far as I can tell, a rather natural wiring fabric for ECRAM that nobody draws this way",
+   "reason": "This broad prior-art claim is inflated because diagonal gate-line and convolutional crossbar wiring is already disclosed in the verified prior art, even if a narrower port assignment remains distinctive."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "your triangular grid has a hidden algebraic structure that a normal crossbar doesn't have.",
+    "the linear map you get is new and useful"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a genuinely different computational primitive",
+    "Your tri-grid is, as far as I can tell, a rather natural wiring fabric for ECRAM that nobody draws this way"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you get a richer, structured linear machine (three coupled matrices, banded conv-layer sparsity, multi-port I/O), which is already practically interesting."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the *big* unlock is that your topology is practically begging for **three-terminal memristive devices**",
+    "With all G equal, that is **exactly the convolution of the two input vectors** — i.e., your grid multiplies two polynomials in O(1) time.",
+    "The weighted version (programmable G_ij) gives you a tunable bilinear form — attention-score territory."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each node is a *three-terminal* device where one terminal gates the conduction between the other two — and such devices exist, **ECRAM** (electrochemical RAM) is literally a three-terminal memristor with gate/source/drain"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the c-output of one tri-grid feeding the a-input of the next → analog polynomial *pipelines* (composition, filtering, maybe analog Karatsuba-flavored tricks).",
+   "reason": "Cascading tri-grid stages into polynomial-composition and filtering pipelines is a design-specific constructive extension not listed in Sections 3 or 5."
+  }
+ ],
+ "uncertain": []
+}

@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "standard crossbars handle input × stored weight well, but input × input poorly, because one operand has to be written into the devices.",
+   "reason": "This overgeneralizes passive two-terminal crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live drain signal without writing either operand into a memristor.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green line through it has index k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In tensor terms, the array implements a trilinear form T_ijk that is nonzero only on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "All three families meet at the 19 points where |i − j| ≤ 2, which is your shaded hexagon."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the \"Va0\" at the lower right of your sketch means the lines wrap around, then k ≡ i − j (mod N) and the array becomes a **circular correlator**, whose structure is diagonalised by the DFT."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "A staircase or remapped Manhattan layout gives the same connectivity."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a with b and c at virtual ground, and one input pulse yields G_abᵀV_a and G_acᵀV_a together."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, ground c and leave b floating. The transfer becomes G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ, where D_b is the diagonal of total conductance on each b line (confirmed numerically)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "with uniform β, this is exactly the **cross-correlation of the two input vectors a and c, at lags −2…+2**, one lag per b line."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "programmed thresholds turn this into an ordinary stored-weight matrix-vector multiply, computed in the same pass."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Candidate uses are analog matched filtering, polynomial multiplication, and correlation kernels in signal processing."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the array implements a trilinear form T_ijk that is nonzero only on the plane i − j − k = const."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Each b line sees only the lags inside the hexagon, so the number of lags is set by the array's shape."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "There is no multiplication between inputs"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A passive junction therefore has to be a \"Y\": an internal node tied to a_i, b_j and c_k through three memristances."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y-Δ transform turns that into three pairwise conductances (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "It is equivalent to three overlaid crossbars (a×b, b×c, a×c), each limited to the hexagon, with every device shared by all three pairs."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "the degree normalisation and positivity constraint make it hard to use as a general matrix multiply."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° geometry matters for layout and parasitics, not for what the circuit computes."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Physics does the matrix product here, but the degree normalisation and positivity constraint make it hard to use as a general matrix multiply."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Getting a multiplicative interaction requires one family to act as a control terminal (or a deliberately nonlinear junction)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the V_DS²/2 term in the triode equation gave about 2% error at ±50 mV drain drive."
+  },
+  {
+   "dossier_id": "CR052",
+   "quote": "A gate that is also a long wire shared across many junctions brings IR drop, subthreshold leakage, V_T drift and temperature dependence of β."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "A gate that is also a long wire shared across many junctions brings IR drop"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° routing is non-Manhattan."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Drive a, ground c and leave b floating. The transfer becomes G_acᵀ + G_bcᵀ D_b⁻¹ G_abᵀ, where D_b is the diagonal of total conductance on each b line (confirmed numerically).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Candidate uses are analog matched filtering, polynomial multiplication, and correlation kernels in signal processing.",
+   "reason": "The constant-difference wiring natively computes cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not state.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through it has index k = i − j + 2. For example, c₀ passes through R02, R13 and R24, and c₂ runs along the main diagonal R00 to R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Error:** the V_DS²/2 term in the triode equation gave about 2% error at ±50 mV drain drive. Applying +V_a and −V_a (differential drive) cancels it to machine precision in the model.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "All three families meet at the 19 points where |i − j| ≤ 2, which is your shaded hexagon. The six other points (R30, R40, R41, R03, R04, R14) are ordinary two-line crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Make each junction a memtransistor, a ferroelectric FET or a gated ECRAM cell."
+ },
+ "quantitative_results": [
+  "All three families meet at the 19 points where |i − j| ≤ 2, which is your shaded hexagon.",
+  "The six other points (R30, R40, R41, R03, R04, R14) are ordinary two-line crossings.",
+  "The 15-terminal response is **I = L·V**",
+  "(19×3 = 57 versus 75)",
+  "at lags −2…+2",
+  "the V_DS²/2 term in the triode equation gave about 2% error at ±50 mV drain drive.",
+  "Applying +V_a and −V_a (differential drive) cancels it to machine precision in the model."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "V_T drift and temperature dependence of β. These would set the achievable precision.",
+   "reason": "Temporal threshold drift and temperature sensitivity of transconductance are valid active-junction precision limitations, distinct from the dossier's static device-to-device mismatch item and its temperature item specific to exponential translinear devices."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Novelty is in the connectivity, not the class of device.",
+    "The diagonal gate routing, k = i − j, is the specific idea here.",
+    "My two quick searches found no triangular or hexagonal three-family arrays, but they were shallow and do not establish novelty; a proper prior-art search is needed."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "In this regime it is a re-packaging of known crossbar operations rather than a new primitive."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal (gated) device, it computes something a standard crossbar does not: a cross-correlation of two runtime input vectors in one step, with the correlation structure set by the triangular geometry.",
+    "This arrangement multiplies two runtime vectors in place."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "With passive two-terminal memristors, the tri-grid computes nothing a set of ordinary crossbars can't.",
+    "Passive two-terminal devices: no new function"
+   ]
+  }
+ }
+}

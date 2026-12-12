@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "It's an analog **elliptic PDE solver**: the triangular lattice is precisely the finite-element discretization of $\\nabla\\cdot(\\sigma\\nabla u) = 0$",
+   "reason": "This requires a segmented node-to-node resistive mesh; the drawn device has continuous equipotential wire rails with junction devices.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "with *better isotropy than a square grid*",
+   "reason": "The triangular-mesh isotropy advantage applies to a segmented finite-element resistor mesh, not to the drawn continuous-wire crossbar array.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "the grid **finds the minimum-cost path** between two corners",
+   "reason": "The Physarum-style optimization result concerns the reply's separately constructed adaptive segmented mesh, but is presented as a capability of the user's drawn continuous-wire device.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "For memristive networks with bistable elements, odd cycles create **geometric frustration**: not all triangles can be \"satisfied\" simultaneously.",
+   "reason": "Bistability alone does not create frustration in a passive non-negative resistive network; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "your instinct that \"something genuinely new\" opens up is correct",
+   "reason": "This is an ungrounded general endorsement of the idea's novelty and merit rather than a validated merit tied to a correctly analyzed feature of the drawn design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE035",
+   "quote": "Reciprocity shows up as $\\Lambda_{ab} = \\Lambda_{ba}^T$: driving b and reading a gives you the **transpose map for free**."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a **fused two-matrix multiply-accumulate in one shot**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can rotate roles cyclically (a→b→c→a) to pipeline iterated maps, approximating products like $G_{cb}G_{ba}x$ in phases."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "make the triple-points *three-terminal* devices (memtransistors: c-line gates the a–b conductance), you escape linearity entirely"
+  },
+  {
+   "dossier_id": "EX050",
+   "quote": "You'd need in-situ gradient training"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In reading A you can't dial in $\\Lambda_{ba}$ entry-by-entry; each memristor affects every entry.",
+   "reason": "This nonlocal EIT-style programming objection conflates a segmented resistor mesh with the drawn continuous-wire array, whose wire families are directly accessible at peripheral terminals.",
+   "reference": "CR033"
+  },
+  {
+   "quote": "Planarity imposes sign/total-positivity constraints on achievable $\\Lambda$ — not every matrix is reachable even on the 57-dim manifold.",
+   "reason": "The drawn clamped crossbar has an arbitrary unrestricted bipartite transfer block, not the circular-planar segmented-mesh response cone asserted here.",
+   "reference": "CR023"
+  },
+  {
+   "quote": "Here there's no virtual ground anywhere — *everything* is a \"sneak path.\"",
+   "reason": "This criticism applies only to the reply's fused-node segmented mesh; the insulated drawn crossbar can use driven and virtual-ground terminations and does not make every path a sneak path.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Variability and drift compound globally rather than per-device.",
+   "reason": "Global compounding is asserted for the non-drawn segmented mesh without establishing it for the drawn clamped pairwise-device array.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR022",
+   "quote": "The tri-grid is a form of **physical weight-sharing**: three correlated linear maps from one set of devices. That's a constraint if you want arbitrary matrices"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "make the triple-points *three-terminal* devices (memtransistors: c-line gates the a–b conductance)"
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "Reading A matches your drawing best, so I built and simulated it."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "you get three interleaved crossbars sharing terminals."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "The response is a Schur complement:\n\n$$\\Lambda = L_{TT} - L_{TI}\\,L_{II}^{-1}\\,L_{IT}$$\n\nThat $L_{II}^{-1}$ means the physics performs a **matrix inversion** — the collective relaxation of the interior nodes — in one settling time."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The 15×15 response has 105 independent entries, but you only have 57 memristors. The Jacobian $\\partial\\Lambda/\\partial g$ has rank exactly 57"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The resistance has to live *in the line segments between nodes*, which is what your `R_ij` labels on the segments suggest.",
+   "reason": "This misreads the drawn continuous-wire junction array as a segmented resistive mesh and consequently omits the actual triple-junction hexagonal geometry."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "with all three matrices now fully independent (75 free memristors)",
+   "reason": "The drawn 5×5×5 concurrent tri-grid has 63 pairwise devices, whereas 75 distinct pairwise crossings require a half-pitch-offset kagome-style modification."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "If the layers stay insulated and memristors sit at pairwise crossings, you get, with virtual grounds on the readout family:",
+   "reason": "The passive two-terminal crossbar analysis omits sneak-path currents and interconnect series resistance, the two dominant physical non-idealities."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "this is the discrete EIT problem of Curtis–Morrow, known to be solvable for planar networks",
+   "reason": "This overgeneralizes Curtis–Morrow solvability, which requires particular critical circular-planar network conditions rather than arbitrary planar networks."
+  }
+ ],
+ "quantitative_results": [
+  "Optimum is around `gs=5`",
+  "a clean 2× noise reduction",
+  "5 a-lines, 5 b-lines, 5 c-lines, triangular lattice, memristive segments, 15 external terminals",
+  "asymmetry ~0.27 in my run",
+  "The 15×15 response has 105 independent entries",
+  "you only have 57 memristors",
+  "The Jacobian $\\partial\\Lambda/\\partial g$ has rank exactly 57",
+  "the Jacobian has **full rank 25**",
+  "The within-family block $\\Lambda_{aa}$ has significant off-diagonals (~0.15).",
+  "rms error drops from 0.318 to 0.143",
+  "79% of total conductance condenses onto the top 10% of edges",
+  "75 free memristors"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "your instinct that \"something genuinely new\" opens up is correct",
+    "If you're hunting for the \"genuinely new\" headline, I'd put my money here."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you escape linearity entirely",
+    "is a **bilinear/gated operation** — the analog primitive underlying attention — which no passive two-layer crossbar can do."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "It solves equations instead of just multiplying.",
+    "The tri-grid isn't just evaluating a function; it's doing analog optimization.",
+    "A square grid literally cannot have this; yours gets it by construction."
+   ]
+  }
+ }
+}

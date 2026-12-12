@@ -1,0 +1,142 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Your planar grid samples only the `i+j+k = const` slice of that tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full trilinear contraction needs N³ crosspoints — true 3D stacking."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Resistive networks are linear, so driving a-rails *and* b-rails doesn't give you `x_i·y_j` in the currents — you get superposition, not multiplication."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more rails means more parallel leak routes, so virtual-ground readout on *both* output families (which we assumed) is pretty much mandatory."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "My non-ideal KCL solve: at 1 Ω/segment errors are ~1–2%, at 10 Ω you're at 9–15%."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three in-plane wire directions is unusual but not exotic — it's three metal layers with 60° routing"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the *wiring itself* does the index arithmetic of polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your planar grid samples only the `i+j+k = const` slice of that tensor. Happily, that slice is the useful one (convolution)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-rails once, and in the same instant the b-rails hand you a general matrix product `Gᵀx` while the c-rails hand you a convolution `x ∗ h`."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "the \"triangle\" is really topological anyway; you could shear it into a rectangular layout with diagonal straps."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "resistors on the *edges* rather than devices at nodes. That's a triangular resistive mesh, which is a lovely analog **Poisson/Laplace solver**: six-fold connectivity gives a much more isotropic discrete Laplacian than a square grid."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "A two-layer crossbar has to time-multiplex that.",
+   "reason": "A conventional crossbar with two column banks, including a Toeplitz-programmed bank, can produce two projections simultaneously from one shared input."
+  },
+  {
+   "reference": "BE021",
+   "quote": "The b-rails become **kernel-programming rails** — one pulse down b_j updates the whole diagonal in parallel.",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the replicated two-terminal memristors still program and drift independently."
+  },
+  {
+   "reference": "BE022-passive",
+   "quote": "if you pulse the input x on the a-rails and the error e back onto the c-rails, each device locally sees the pair `(x[i], e[i+j])` — and the sum of those outer-product updates along b-line j is *exactly* the LMS/backprop gradient for tap j.",
+   "reason": "A passive linear junction carries a conductance-weighted voltage difference rather than the required product of input and error, so this wiring does not passively sum the exact backpropagated kernel gradient."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Interestingly the convolution read degraded *less* than the MVM here.",
+   "reason": "This is a simulation-specific comparison of wire-resistance sensitivity between the two readouts; the dossier covers IR-drop degradation but not this relative-robustness observation."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "no",
+  "quote": "three wires meeting, memristors between pairs"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "in your triangular grid, **three lines pass through every node** — one from the Va family, one from the Vb family, one from the Vc family."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the c-line through that same node is forced by geometry to be c_{i+j} (up to an offset)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "My non-ideal KCL solve: at 1 Ω/segment errors are ~1–2%, at 10 Ω you're at 9–15%."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Wire resistance bites, same as always.** My non-ideal KCL solve: at 1 Ω/segment errors are ~1–2%, at 10 Ω you're at 9–15%."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "three lines pass through every node",
+   "reason": "In the drawn 5×5×5 device only 19 of the 25 a-b crossings are triple junctions; six corner a-b crossings have no c-wire."
+  },
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the c-line through that same node is forced by geometry to be c_{i+j} (up to an offset).",
+   "reason": "The sketch's labels imply c = a − b + 2, a constant-difference relation; c = i + j requires an explicit index reversal and is not the relation drawn."
+  }
+ ],
+ "quantitative_results": [
+  "c-rail currents match `np.convolve` to machine precision",
+  "the gradient structure in Part 3 is *exact*",
+  "at 1 Ω/segment errors are ~1–2%",
+  "at 10 Ω you're at 9–15%"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your instinct that \"three layers opens something new\" is right, and the new thing has a precise name"
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "making it a simultaneous MVM-plus-convolution engine with single-wire kernel addressing and built-in gradient wiring."
+   ]
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}
