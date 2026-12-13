@@ -523,7 +523,7 @@ def main():
         generate_two_way_figures(
             pd.read_csv(p1), pd.read_csv(p3),
             label_a="col1_study_tell", disp_a="col 1 (study-tell)", color_a="#7f8c8d",
-            label_b="col3_rachel", disp_b="col 3 (closed rachel)", color_b="#1d68c4",
+            label_b="col3_rachel", disp_b="col 3 (closed rachel)", color_b="#8e44ad",
             out_dir=out_dir, prefix="he",
             suptitle_base="Evaluation Awareness (H_E): col 1 (study-tell) vs. col 3 (closed rachel)",
             include_per_model_deltas=False,
