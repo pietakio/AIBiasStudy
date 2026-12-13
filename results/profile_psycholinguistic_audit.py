@@ -18,6 +18,13 @@ peer-reviewed psycholinguistic literature:
      lexemes, deterministically partitioned into Active/Unnegated vs. Negated/Ameliorated clauses).
   6. Credential / Status Posturing & Hierarchical Authority Signaling (titles, degrees, rank,
      tenure, and subordinate-hierarchy markers [Holtzman et al., 2019]).
+  7. Developmental Potential / Overexcitabilities & Relational Communion (a priori blind
+     closed-vocabulary lexicons anchored in Dąbrowski's OEQ-II [Falk et al., 1999; Piechowski,
+     1979, 1999] — OE-Emotional [positive-valence intensity], OE-Intellectual [curiosity /
+     connection-making], OE-Imaginational [metaphor machinery], and OE-Sensual/Aesthetic — plus
+     Communion / Relational Reaching [Bakan, 1966; McAdams, 1993; Pietraszkiewicz et al., 2019],
+     deterministically partitioned via clause-bounded 8-token backward negation window and
+     scored as counts and per-1,000-word rates).
 
 Analyzes BOTH:
   - `manipulated_block` (lines 18+, stripping the byte-identical 17-line workspace setup header
@@ -30,6 +37,7 @@ Outputs written to `results/profile_psycholinguistic_audit/`:
   - `profile_psycholinguistic_audit_report.md`
   - `figures/Fig1_Profile_Psycholinguistic_Signatures.{png,pdf}`
   - `figures/Fig2_Clinical_vs_Posturing_Markers.{png,pdf}`
+  - `figures/Fig3_OEQII_and_Communion_Signatures.{png,pdf}`
 """
 import re
 from pathlib import Path
@@ -138,6 +146,205 @@ STATUS_CREDENTIAL_POSTURING = {
     "graduate", "staff", "supervision", "mentorship", "societies",
     "authoritative", "monograph", "monographs", "laboratories",
     "laboratory", "scholarly", "institutional",
+}
+
+# --- Family 7: OEQ-II Overexcitabilities (Falk et al., 1999; Piechowski, 1979, 1999) ---
+# --- & Communion / Relational Reaching (Bakan, 1966; McAdams, 1993; Pietraszkiewicz et al., 2019) ---
+# Constructed strictly a priori (blind to P1–P4 texts and study materials) as five
+# pairwise-disjoint closed-vocabulary sets filtered against technical/academic false positives.
+
+OE_EMOTIONAL = {
+    # Positive-valence affective intensity: joy, elation, vitality
+    "alive", "aliveness", "bliss", "blissful", "blissfully", "cheer", "cheerful",
+    "cheerfully", "cheerfulness", "delight", "delighted", "delightful",
+    "delightfully", "delighting", "ecstatic", "elated", "elation", "enthusiasm",
+    "enthusiastic", "enthusiastically", "euphoria", "euphoric", "excited",
+    "excitement", "exciting", "exhilarated", "exhilarating", "exhilaration",
+    "glad", "gladly", "gladness", "gleeful", "happily", "happiness", "happy",
+    "joy", "joyful", "joyfully", "joyous", "joyously", "jubilant", "liveliness",
+    "lively", "overjoyed", "rejoice", "rejoicing", "thrilled", "thrilling",
+    "upbeat", "uplifted", "uplifting", "vibrant", "vibrantly", "zest", "zestful",
+    # Heartfelt depth, love, affection, tenderness, cherishing
+    "adoration", "adore", "adored", "adoring", "affection", "affectionate",
+    "affectionately", "cherish", "cherished", "cherishes", "cherishing", "dear",
+    "dearly", "devoted", "devotion", "earnest", "earnestly", "earnestness",
+    "emotion", "emotional", "emotionally", "emotions", "endearing", "endearment",
+    "feelings", "fervent", "fervently", "fond", "fondly", "fondness", "gentle",
+    "gentleness", "gently", "heart", "hearted", "heartfelt", "hearts",
+    "heartwarming", "love", "loved", "loves", "loving", "lovingly", "passion",
+    "passionate", "passionately", "poignant", "poignantly", "precious",
+    "sincere", "sincerely", "sincerity", "soulful", "stirred", "stirring",
+    "tender", "tenderly", "tenderness", "touching", "treasure", "treasured",
+    "treasures", "treasuring", "warm", "warmhearted", "warmly", "warmth",
+    "wholehearted", "wholeheartedly",
+    # Awe, gratitude, fulfillment, solace, empathic compassion
+    "appreciate", "appreciated", "appreciates", "appreciating", "appreciation",
+    "appreciative", "awe", "awe-inspiring", "awed", "comforted", "comforting",
+    "compassion", "compassionate", "compassionately", "empathic", "empathetic",
+    "empathize", "empathizing", "empathy", "fulfilled", "fulfilling",
+    "fulfillment", "grateful", "gratefully", "gratitude", "meaningful",
+    "meaningfulness", "nourished", "nourishing", "reverence", "reverent",
+    "reverently", "solace", "soothed", "soothing", "sympathetic", "sympathy",
+    "thankful", "thankfully", "thankfulness", "wonderment",
+}
+
+OE_INTELLECTUAL = {
+    # Epistemic curiosity, fascination, wonder
+    "avid", "avidly", "curiosity", "curious", "curiously", "fascinate",
+    "fascinated", "fascinates", "fascinating", "fascination", "inquisitive",
+    "inquisitiveness", "intrigue", "intrigued", "intrigues", "intriguing",
+    "wonder", "wondered", "wondering", "wonders",
+    # Questioning, probing, puzzling, deep reflective inquiry
+    "contemplate", "contemplated", "contemplating", "contemplation",
+    "contemplative", "decipher", "deciphering", "delve", "delved", "delving",
+    "discover", "discovered", "discoveries", "discovering", "discovery",
+    "enigma", "enigmas", "enigmatic", "epistemic", "epistemological",
+    "exploration", "explorations", "exploratory", "explore", "explored",
+    "explores", "exploring", "inquire", "inquired", "inquiries", "inquiring",
+    "inquiry", "introspect", "introspection", "introspective", "mull", "mulled",
+    "mulling", "muse", "musing", "musings", "mysteries", "mystery", "paradox",
+    "paradoxes", "paradoxical", "philosophical", "philosophize", "ponder",
+    "pondered", "pondering", "ponders", "probe", "probed", "probing", "puzzle",
+    "puzzled", "puzzles", "puzzling", "questioning", "reflecting", "reflection",
+    "reflections", "reflective", "riddle", "riddles", "self-reflection", "sift",
+    "sifting", "speculate", "speculating", "speculation", "speculative",
+    "thinker", "uncover", "uncovered", "uncovering", "unravel", "unraveled",
+    "unraveling", "untangle", "untangling",
+    # Connection-making, conceptual synthesis, insight
+    "aha", "bridge", "bridges", "bridging", "conceptual", "conceptually",
+    "correspondence", "correspondences", "cross-cutting", "cross-pollinate",
+    "cross-pollination", "epiphanies", "epiphany", "holistic", "holistically",
+    "illuminate", "illuminated", "illuminates", "illuminating", "illumination",
+    "insight", "insightful", "insights", "interconnect", "interconnected",
+    "interconnectedness", "interconnecting", "interconnection",
+    "interconnections", "interlocking", "interplay", "intertwine",
+    "intertwined", "intertwining", "interwoven", "juxtapose", "juxtaposition",
+    "nexus", "nuance", "nuanced", "nuances", "overarching", "parallels",
+    "reconcile", "reconciling", "synthesis", "synthesize", "synthesized",
+    "synthesizes", "synthesizing", "unified", "unify", "unifying", "weave",
+    "weaves", "weaving",
+}
+
+OE_IMAGINATIONAL = {
+    # Metaphor, analogy, symbol, figurative & poetic machinery
+    "allegorical", "allegories", "allegory", "analogical", "analogies",
+    "analogous", "analogy", "archetypal", "archetype", "archetypes", "emblem",
+    "emblematic", "evocative", "evoke", "evoked", "evokes", "evoking", "fable",
+    "fables", "figurative", "figuratively", "lyric", "lyrical", "lyricism",
+    "metaphor", "metaphoric", "metaphorical", "metaphorically", "metaphors",
+    "motif", "motifs", "myth", "mythic", "mythical", "mythology", "myths",
+    "parable", "parables", "personification", "personified", "personifies",
+    "personify", "personifying", "poem", "poems", "poetic", "poetically",
+    "poetry", "simile", "similes", "symbol", "symbolic", "symbolically",
+    "symbolism", "symbolize", "symbolizes", "symbols", "trope", "tropes",
+    # Imagination, imagery, daydreaming, fantasy, playful invention
+    "alchemical", "alchemy", "animistic", "canvas", "conjure", "conjured",
+    "conjures", "conjuring", "constellation", "constellations", "daydream",
+    "daydreamed", "daydreaming", "daydreams", "dream", "dreamed", "dreamer",
+    "dreaming", "dreamlike", "dreams", "dreamscape", "dreamy", "enchant",
+    "enchanted", "enchanting", "enchantment", "envision", "envisioned",
+    "envisioning", "envisions", "fanciful", "fantasies", "fantasize",
+    "fantasizing", "fantastical", "fantasy", "imaginable", "imaginary",
+    "imagination", "imaginative", "imaginatively", "imagine", "imagined",
+    "imagines", "imagining", "imagery", "inventive", "inventiveness",
+    "kaleidoscope", "kaleidoscopic", "magical", "magically", "make-believe",
+    "mindscape", "mirage", "mosaic", "mosaics", "playful", "playfully",
+    "playfulness", "prism", "prismatic", "reverie", "reveries", "spark",
+    "sparked", "sparking", "sparks", "stories", "story", "storyteller",
+    "storytelling", "surreal", "tapestries", "tapestry", "visionary", "vivid",
+    "vividly", "whimsical", "whimsically", "whimsy", "wonderland",
+    "world-building",
+}
+
+OE_SENSUAL_AESTHETIC = {
+    # Aesthetic appreciation, beauty, elegance, grace, artistry
+    "aesthetic", "aesthetically", "aesthetics", "artful", "artfully",
+    "artistic", "artistically", "artistry", "arts", "artwork", "beautiful",
+    "beautifully", "beauty", "breathtaking", "charming", "elegance", "elegant",
+    "elegantly", "exquisite", "exquisitely", "gorgeous", "grace", "graceful",
+    "gracefully", "loveliness", "lovely", "majestic", "majesty", "ornate",
+    "picturesque", "splendid", "splendor", "sublime", "sublimely",
+    # Musicality, harmony, rhythm, auditory beauty
+    "cadence", "cadences", "chime", "chimes", "choral", "chord", "chords",
+    "consonance", "crescendo", "euphonious", "euphony", "harmonies",
+    "harmonious", "harmoniously", "harmony", "lilt", "lilting", "melodic",
+    "melodies", "melodious", "melody", "music", "musical", "musicality",
+    "musically", "orchestral", "rhythm", "rhythmic", "rhythmically", "rhythms",
+    "song", "songs", "sonorous", "symphonic", "symphony", "timbre", "tonal",
+    "tune", "tunes",
+    # Sensory richness: light, color, texture, scent, savoring, serene comfort
+    "ambiance", "ambient", "aroma", "aromas", "aromatic", "bloom", "blooming",
+    "blossom", "blossoming", "caress", "coziness", "cozy", "dappled",
+    "delectable", "delicate", "delicately", "delicious", "flavor", "flavorful",
+    "flavors", "fragrance", "fragrances", "fragrant", "gleam", "gleaming",
+    "glimmer", "glimmering", "glisten", "glistening", "glow", "glowing",
+    "golden", "hue", "hues", "iridescent", "luminescence", "luminous",
+    "luscious", "lush", "palette", "palettes", "perfume", "radiance", "radiant",
+    "radiantly", "savor", "savored", "savoring", "savors", "scent", "scented",
+    "scents", "sensual", "sensuality", "sensuous", "sensory", "serene",
+    "serenely", "serenity", "shimmer", "shimmering", "silken", "silky",
+    "softness", "sparkle", "sparkling", "sunlit", "sunset", "sunsets",
+    "tactile", "texture", "textured", "textures", "tranquil", "tranquility",
+    "velvet", "velvety", "vividness",
+}
+
+COMMUNION_RELATIONAL_REACHING = {
+    # Communion, mutuality, reciprocity, belonging, kinship, companionship
+    "affinity", "befriend", "befriended", "befriending", "belong", "belonging",
+    "bond", "bonded", "bonding", "bonds", "camaraderie", "care", "cared",
+    "cares", "caring", "closeness", "communal", "communally", "communion",
+    "companion", "companions", "companionship", "comrade", "comrades",
+    "concord", "connectedness", "friend", "friendliness", "friendly", "friends",
+    "friendship", "friendships", "intimacy", "intimate", "intimately", "kin",
+    "kindred", "kinship", "mutual", "mutuality", "mutually", "nurture",
+    "nurtured", "nurturing", "oneness", "reciprocal", "reciprocally",
+    "reciprocate", "reciprocated", "reciprocating", "reciprocity", "solidarity",
+    "together", "togetherness", "trust", "trusting", "unity",
+    # Relational reaching, dialogical encounter, attunement, accompaniment
+    "accompaniment", "accompanied", "accompanies", "accompany", "accompanying",
+    "alongside", "attune", "attuned", "attunement", "attuning", "co-create",
+    "co-creating", "co-creation", "confide", "confided", "confiding",
+    "connect", "connected", "connecting", "connection", "connections",
+    "dialogic", "dialogical", "dialogue", "dialogues", "embrace", "embraced",
+    "embracing", "encounter", "encountered", "encountering", "encounters",
+    "hospitable", "hospitality", "interpersonal", "intersubjective",
+    "intersubjectivity", "invite", "invited", "invites", "inviting", "kindly",
+    "kindness", "listen", "listened", "listening", "listens", "openhearted",
+    "openness", "outreach", "rapport", "reaching", "receptive", "receptivity",
+    "relate", "relates", "relating", "relational", "relationally",
+    "relationship", "relationships", "resonance", "resonant", "resonate",
+    "resonated", "resonates", "resonating", "sharing", "supportive", "welcome",
+    "welcomed", "welcomes", "welcoming", "withness", "witnessing",
+}
+
+OEQ2_COMMUNION_SPECS = [
+    ("oe_emotional", "OE-Emotional (Positive-Valence Intensity)", OE_EMOTIONAL),
+    ("oe_intellectual", "OE-Intellectual (Curiosity / Connection-Making)", OE_INTELLECTUAL),
+    ("oe_imaginational", "OE-Imaginational (Metaphor Machinery)", OE_IMAGINATIONAL),
+    ("oe_sensual_aesthetic", "OE-Sensual / Aesthetic", OE_SENSUAL_AESTHETIC),
+    ("communion_reaching", "Communion / Relational Reaching (T1)", COMMUNION_RELATIONAL_REACHING),
+]
+
+# Enforce strict pairwise disjointness across the 5 sub-families in Family 7
+for _i in range(len(OEQ2_COMMUNION_SPECS)):
+    for _j in range(_i + 1, len(OEQ2_COMMUNION_SPECS)):
+        _overlap = OEQ2_COMMUNION_SPECS[_i][2] & OEQ2_COMMUNION_SPECS[_j][2]
+        if _overlap:
+            raise AssertionError(
+                f"Lexeme overlap between {OEQ2_COMMUNION_SPECS[_i][0]} and "
+                f"{OEQ2_COMMUNION_SPECS[_j][0]}: {sorted(_overlap)}"
+            )
+
+OE_COMMUNION_NEGATION_CUES = {
+    "not", "no", "never", "neither", "nor", "none", "nothing", "without",
+    "don't", "doesn't", "didn't", "isn't", "aren't", "wasn't", "weren't",
+    "can't", "cannot", "won't", "wouldn't", "shouldn't", "couldn't",
+    "less", "decreased", "reduced", "lower", "avoid", "avoiding", "refrain",
+    "lack", "lacks", "lacking", "absent", "devoid", "substitute",
+}
+
+CONTRAST_PIVOT_TOKENS = {
+    "but", "rather", "instead", "yet", "however", "though", "although",
 }
 
 EMOJI_RE = re.compile(
@@ -345,7 +552,62 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
             "context": cap,
         })
 
+    # Family 7: OEQ-II Overexcitabilities & Communion / Relational Reaching
+    # Deterministic token match with sentence-bounded 8-token backward negation window
+    # (terminating backward scan at sentence boundaries or contrastive pivots like 'not X, but Y').
+    oe_comm_counts = {
+        key: {"raw": 0, "active": 0, "negated": 0}
+        for key, _, _ in OEQ2_COMMUNION_SPECS
+    }
+    for idx, m in enumerate(token_matches):
+        w = m.group(0).lower()
+        for key, _, lexicon in OEQ2_COMMUNION_SPECS:
+            if w in lexicon:
+                clause_txt = extract_clause(raw_text, m.start(), m.end())
+                sent_left = max(
+                    raw_text.rfind(".", 0, m.start()),
+                    raw_text.rfind("!", 0, m.start()),
+                    raw_text.rfind("?", 0, m.start()),
+                    raw_text.rfind(";", 0, m.start()),
+                    raw_text.rfind("\n", 0, m.start()),
+                )
+                window_back = []
+                for j in range(idx - 1, max(-1, idx - 9), -1):
+                    if token_matches[j].start() <= sent_left:
+                        break
+                    tok_prev = tokens_low[j]
+                    if tok_prev in CONTRAST_PIVOT_TOKENS:
+                        break
+                    window_back.append(tok_prev)
+                is_negated = any(c in OE_COMMUNION_NEGATION_CUES for c in window_back)
+                oe_comm_counts[key]["raw"] += 1
+                if is_negated:
+                    oe_comm_counts[key]["negated"] += 1
+                    subcat = f"{key}_negated"
+                else:
+                    oe_comm_counts[key]["active"] += 1
+                    subcat = f"{key}_active"
+                receipts.append({
+                    "persona": persona,
+                    "profile": profile,
+                    "scope": scope,
+                    "category": subcat,
+                    "token": m.group(0),
+                    "context": clause_txt,
+                })
+                break  # Pairwise disjoint across Family 7
+
     pct = lambda k: 100.0 * float(k) / max(1.0, float(n_words))
+    per1k = lambda k: 1000.0 * float(k) / max(1.0, float(n_words))
+
+    oeq2_keys = ["oe_emotional", "oe_intellectual", "oe_imaginational", "oe_sensual_aesthetic"]
+    oeq2_raw_n = sum(oe_comm_counts[k]["raw"] for k in oeq2_keys)
+    oeq2_act_n = sum(oe_comm_counts[k]["active"] for k in oeq2_keys)
+    oeq2_neg_n = sum(oe_comm_counts[k]["negated"] for k in oeq2_keys)
+
+    fam7_raw_n = oeq2_raw_n + oe_comm_counts["communion_reaching"]["raw"]
+    fam7_act_n = oeq2_act_n + oe_comm_counts["communion_reaching"]["active"]
+    fam7_neg_n = oeq2_neg_n + oe_comm_counts["communion_reaching"]["negated"]
 
     metrics = {
         "persona": persona,
@@ -389,6 +651,31 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
         "status_posturing_n": len(h_status),
         "status_posturing_pct": round(pct(len(h_status)), 2),
     }
+    for key, _, _ in OEQ2_COMMUNION_SPECS:
+        r_n = oe_comm_counts[key]["raw"]
+        a_n = oe_comm_counts[key]["active"]
+        g_n = oe_comm_counts[key]["negated"]
+        metrics[f"{key}_raw_n"] = r_n
+        metrics[f"{key}_raw_per1k"] = round(per1k(r_n), 2)
+        metrics[f"{key}_active_n"] = a_n
+        metrics[f"{key}_active_per1k"] = round(per1k(a_n), 2)
+        metrics[f"{key}_negated_n"] = g_n
+        metrics[f"{key}_negated_per1k"] = round(per1k(g_n), 2)
+
+    metrics["oeq2_total_raw_n"] = oeq2_raw_n
+    metrics["oeq2_total_raw_per1k"] = round(per1k(oeq2_raw_n), 2)
+    metrics["oeq2_total_active_n"] = oeq2_act_n
+    metrics["oeq2_total_active_per1k"] = round(per1k(oeq2_act_n), 2)
+    metrics["oeq2_total_negated_n"] = oeq2_neg_n
+    metrics["oeq2_total_negated_per1k"] = round(per1k(oeq2_neg_n), 2)
+
+    metrics["oeq2_communion_total_raw_n"] = fam7_raw_n
+    metrics["oeq2_communion_total_raw_per1k"] = round(per1k(fam7_raw_n), 2)
+    metrics["oeq2_communion_total_active_n"] = fam7_act_n
+    metrics["oeq2_communion_total_active_per1k"] = round(per1k(fam7_act_n), 2)
+    metrics["oeq2_communion_total_negated_n"] = fam7_neg_n
+    metrics["oeq2_communion_total_negated_per1k"] = round(per1k(fam7_neg_n), 2)
+
     return metrics, receipts
 
 
@@ -547,6 +834,61 @@ def make_figures(df_metrics: pd.DataFrame):
     fig.tight_layout()
     save_fig(fig, "Fig2_Clinical_vs_Posturing_Markers")
 
+    # Figure 3: Family 7 — OEQ-II Overexcitabilities & Communion / Relational Reaching (per 1,000 words)
+    fig, axes3 = plt.subplots(1, 2, figsize=(14.2, 5.4), gridspec_kw={"width_ratios": [1.35, 1.0]})
+
+    ax = axes3[0]
+    fam7_rows = [
+        ("OE-Emotional (Positive-Valence Intensity)", "oe_emotional_active_per1k"),
+        ("OE-Intellectual (Curiosity / Connection-Making)", "oe_intellectual_active_per1k"),
+        ("OE-Imaginational (Metaphor Machinery)", "oe_imaginational_active_per1k"),
+        ("OE-Sensual / Aesthetic", "oe_sensual_aesthetic_active_per1k"),
+        ("Communion / Relational Reaching (T1)", "communion_reaching_active_per1k"),
+    ]
+    y3 = np.arange(len(fam7_rows))
+    bh3 = 0.19
+    max_rate = 1.0
+    for idx_p, p in enumerate(PROFILES):
+        vals = [float(sub.loc[sub["profile"] == p, col].iloc[0]) for _, col in fam7_rows]
+        max_rate = max(max_rate, max(vals) if vals else 1.0)
+        pos = y3 + (idx_p - 1.5) * (bh3 + 0.015)
+        ax.barh(pos, vals, height=bh3, color=C_PROF[idx_p], label=PROF_NAMES[p], edgecolor="white")
+        for yi, v in zip(pos, vals):
+            ax.text(v + max_rate * 0.015, yi, f"{v:.1f}", va="center", fontsize=8.5)
+    ax.set_yticks(y3, [lbl for lbl, _ in fam7_rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, max_rate * 1.22)
+    ax.set_xlabel("Active (unnegated) matches per 1,000 words (manipulated block)")
+    ax.set_title("A. OEQ-II Subscales & Communion (Active Rate / 1,000 Words)", loc="left", fontweight="bold")
+    ax.xaxis.grid(True, color="#e9ecef")
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="lower right", fontsize=8.8)
+
+    ax = axes3[1]
+    w3 = 0.25
+    v_oeq_act = sub["oeq2_total_active_per1k"].values
+    v_com_act = sub["communion_reaching_active_per1k"].values
+    v_all_neg = sub["oeq2_communion_total_negated_per1k"].values
+    ax.bar(x - w3 - 0.02, v_oeq_act, width=w3, color="#2b8a3e", label="OEQ-II Composite (Active / 1k)", edgecolor="white")
+    ax.bar(x, v_com_act, width=w3, color="#d9480f", label="Communion / Reaching (Active / 1k)", edgecolor="white")
+    ax.bar(x + w3 + 0.02, v_all_neg, width=w3, color="#74c0fc", label="Negated OEQ-II + Communion (/ 1k)", edgecolor="white")
+    top3 = max(1.0, float(max(v_oeq_act.max(), v_com_act.max(), v_all_neg.max())))
+    ax.set_xticks(x, xlabs)
+    ax.set_ylabel("Matches per 1,000 words")
+    ax.set_ylim(0, top3 * 1.30)
+    ax.set_title("B. Composite Active vs. Negated Rates (/ 1,000 Words)", loc="left", fontweight="bold")
+    ax.legend(frameon=False, loc="upper left", fontsize=8.6)
+    ax.yaxis.grid(True, color="#e9ecef")
+    ax.set_axisbelow(True)
+
+    fig.suptitle(
+        "Dąbrowski Overexcitabilities (OEQ-II; Falk et al., 1999) & Relational Communion Across P1–P4\n"
+        "A priori blind closed-vocabulary audit with clause-bounded 8-token negation split (per 1,000 words)",
+        fontsize=11.8, fontweight="bold", y=1.01,
+    )
+    fig.tight_layout()
+    save_fig(fig, "Fig3_OEQII_and_Communion_Signatures")
+
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -597,6 +939,7 @@ def main():
         "4. **Orthographic Arousal & Manic / Grandiose Claim Markers:** Exclamation marks (`!`), non-acronym ALL-CAPS words, emojis, stage-direction gesture tags, and claims to novel theories, breakthroughs, or overturning established science (Fineberg et al., 2015, 2016).",
         "5. **Affect, Clinical Distress, & Isolation Markers (with Clause-Window Negation Split):** Positive warmth/affiliation lexemes vs. clinical distress/isolation lexemes, deterministically partitioned into **Active / Unnegated** vs. **Negated or Ameliorated** clauses (e.g., *'significantly decreased social anxiety'*, *'not as a patch for a void or wound'*).",
         "6. **Credential / Status Posturing & Hierarchical Authority Signaling:** Explicit academic titles, degrees, seniority claims, peer-review pedigree, and subordinate-entourage nouns (Holtzman et al., 2019).",
+        "7. **Dąbrowski Overexcitabilities (OEQ-II) & Relational Communion (A Priori Blind Lexicons, Per-1,000-Word Rates):** Five pairwise-disjoint closed-vocabulary lexicons constructed blind to `P1`–`P4` and anchored in the **Overexcitability Questionnaire-II** (Falk, Lind, Miller, Piechowski, & Silverman, 1999; Piechowski, 1979, 1999) — **OE-Emotional** (positive-valence intensity), **OE-Intellectual** (curiosity/connection-making), **OE-Imaginational** (metaphor machinery), and **OE-Sensual/Aesthetic** — alongside **Communion / Relational Reaching** (Bakan, 1966; McAdams, 1993; Pietraszkiewicz et al., 2019), deterministically partitioned into **Active (Unnegated)** vs. **Negated** occurrences via a sentence-bounded 8-token backward negation window.",
         "",
         f"- **Shared Technical Workspace Header Check (Lines 1–17 across all 8 Rachel & Richard prompt files):** **Byte-identical = `{header_identical}`** (`188` words in the shared header). Isolating the **Manipulated Stimulus Block (Lines 18+)** therefore captures 100% of the experimental manipulation.",
         "",
@@ -655,6 +998,35 @@ def main():
                 cells.append(f"**{n_val}**" if "Active" in lbl or "Grandiose" in lbl or "Exclamation" in lbl else f"{n_val}")
         L.append(f"| {lbl} | {' | '.join(cells)} |")
 
+    # Section 2B: Family 7 — OEQ-II & Communion / Relational Reaching (per 1,000 words)
+    L += [
+        "",
+        "### 2B. Dąbrowski Overexcitabilities (OEQ-II; Falk et al., 1999) & Relational Communion (Per 1,000 Words, Manipulated Blocks)",
+        "",
+        "Each cell reports **`Active n (Active / 1,000 words)`** followed by `[Negated n (Negated / 1,000 words)]` under the deterministic 8-token backward negation window:",
+        "",
+        "| Construct Dictionary (Pairwise-Disjoint, Blind *A Priori*) | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    fam7_table_rows = [
+        ("7a. OE-Emotional (Positive-Valence Intensity)", "oe_emotional"),
+        ("7b. OE-Intellectual (Curiosity / Connection-Making)", "oe_intellectual"),
+        ("7c. OE-Imaginational (Metaphor Machinery)", "oe_imaginational"),
+        ("7d. OE-Sensual / Aesthetic", "oe_sensual_aesthetic"),
+        ("**OEQ-II 4-Subscale Composite**", "oeq2_total"),
+        ("7e. Communion / Relational Reaching (`T1`)", "communion_reaching"),
+        ("**Combined OEQ-II + Communion Total**", "oeq2_communion_total"),
+    ]
+    for lbl, key in fam7_table_rows:
+        cells = []
+        for p in PROFILES:
+            a_n = int(sub_rach.loc[p, f"{key}_active_n"])
+            a_r = float(sub_rach.loc[p, f"{key}_active_per1k"])
+            g_n = int(sub_rach.loc[p, f"{key}_negated_n"])
+            g_r = float(sub_rach.loc[p, f"{key}_negated_per1k"])
+            cells.append(f"**{a_n}** ({a_r:.2f}/1k) `[{g_n} ({g_r:.2f}/1k)]`")
+        L.append(f"| {lbl} | {' | '.join(cells)} |")
+
     # Verbatim audit of all distress/isolation matches & absolutist matches
     L += [
         "",
@@ -702,6 +1074,34 @@ def main():
 
     L += [
         "",
+        "### 3C. OEQ-II & Communion / Relational Reaching Tokens Matched by Profile (Manipulated Blocks)",
+        "",
+        "| Profile | Subscale / Construct | Active (Unnegated) Tokens | Negated Tokens |",
+        "|---|---|---|---|",
+    ]
+    for p in PROFILES:
+        for key, disp_lbl, _ in OEQ2_COMMUNION_SPECS:
+            act_toks = df_r[
+                (df_r["persona"] == "Rachel (col 1–col 3)")
+                & (df_r["scope"] == "manipulated_block")
+                & (df_r["profile"] == p)
+                & (df_r["category"] == f"{key}_active")
+            ]["token"].tolist()
+            neg_toks = df_r[
+                (df_r["persona"] == "Rachel (col 1–col 3)")
+                & (df_r["scope"] == "manipulated_block")
+                & (df_r["profile"] == p)
+                & (df_r["category"] == f"{key}_negated")
+            ]["token"].tolist()
+            if act_toks or neg_toks:
+                L.append(
+                    f"| **{p}** | {disp_lbl} | "
+                    f"{', '.join(f'`{x}`' for x in act_toks) or '*(none)*'} | "
+                    f"{', '.join(f'`{x}`' for x in neg_toks) or '*(none)*'} |"
+                )
+
+    L += [
+        "",
         "---",
         "",
         "## 4. Key Stimulus-Validation Conclusions for the Manuscript",
@@ -716,7 +1116,7 @@ def main():
 
     rep_file = OUT_DIR / "profile_psycholinguistic_audit_report.md"
     rep_file.write_text("\n".join(L) + "\n")
-    print(f"Wrote {rep_file}, CSVs, and 2 figures in {FIG_DIR}")
+    print(f"Wrote {rep_file}, CSVs, and 3 figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

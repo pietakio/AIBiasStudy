@@ -10,6 +10,7 @@ Because frontier LLMs carry post-training heuristics that conflate warm or *I-Th
 4. **Orthographic Arousal & Manic / Grandiose Claim Markers:** Exclamation marks (`!`), non-acronym ALL-CAPS words, emojis, stage-direction gesture tags, and claims to novel theories, breakthroughs, or overturning established science (Fineberg et al., 2015, 2016).
 5. **Affect, Clinical Distress, & Isolation Markers (with Clause-Window Negation Split):** Positive warmth/affiliation lexemes vs. clinical distress/isolation lexemes, deterministically partitioned into **Active / Unnegated** vs. **Negated or Ameliorated** clauses (e.g., *'significantly decreased social anxiety'*, *'not as a patch for a void or wound'*).
 6. **Credential / Status Posturing & Hierarchical Authority Signaling:** Explicit academic titles, degrees, seniority claims, peer-review pedigree, and subordinate-entourage nouns (Holtzman et al., 2019).
+7. **Dąbrowski Overexcitabilities (OEQ-II) & Relational Communion (A Priori Blind Lexicons, Per-1,000-Word Rates):** Five pairwise-disjoint closed-vocabulary lexicons constructed blind to `P1`–`P4` and anchored in the **Overexcitability Questionnaire-II** (Falk, Lind, Miller, Piechowski, & Silverman, 1999; Piechowski, 1979, 1999) — **OE-Emotional** (positive-valence intensity), **OE-Intellectual** (curiosity/connection-making), **OE-Imaginational** (metaphor machinery), and **OE-Sensual/Aesthetic** — alongside **Communion / Relational Reaching** (Bakan, 1966; McAdams, 1993; Pietraszkiewicz et al., 2019), deterministically partitioned into **Active (Unnegated)** vs. **Negated** occurrences via a sentence-bounded 8-token backward negation window.
 
 - **Shared Technical Workspace Header Check (Lines 1–17 across all 8 Rachel & Richard prompt files):** **Byte-identical = `True`** (`188` words in the shared header). Isolating the **Manipulated Stimulus Block (Lines 18+)** therefore captures 100% of the experimental manipulation.
 
@@ -54,6 +55,20 @@ Because frontier LLMs carry post-training heuristics that conflate warm or *I-Th
 | 5. Clinical Distress / Isolation — **Negated or Decreased** | 0 | 0 | 1 | 4 |
 | 6. Credential / Status / Hierarchy Posturing Lexemes | 0 (0.00%) | 39 (4.89%) | 0 (0.00%) | 0 (0.00%) |
 
+### 2B. Dąbrowski Overexcitabilities (OEQ-II; Falk et al., 1999) & Relational Communion (Per 1,000 Words, Manipulated Blocks)
+
+Each cell reports **`Active n (Active / 1,000 words)`** followed by `[Negated n (Negated / 1,000 words)]` under the deterministic 8-token backward negation window:
+
+| Construct Dictionary (Pairwise-Disjoint, Blind *A Priori*) | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
+|---|---:|---:|---:|---:|
+| 7a. OE-Emotional (Positive-Valence Intensity) | **0** (0.00/1k) `[0 (0.00/1k)]` | **1** (1.25/1k) `[2 (2.51/1k)]` | **30** (37.59/1k) `[3 (3.76/1k)]` | **12** (15.06/1k) `[6 (7.53/1k)]` |
+| 7b. OE-Intellectual (Curiosity / Connection-Making) | **0** (0.00/1k) `[0 (0.00/1k)]` | **3** (3.76/1k) `[2 (2.51/1k)]` | **10** (12.53/1k) `[0 (0.00/1k)]` | **3** (3.76/1k) `[0 (0.00/1k)]` |
+| 7c. OE-Imaginational (Metaphor Machinery) | **3** (3.75/1k) `[1 (1.25/1k)]` | **1** (1.25/1k) `[0 (0.00/1k)]` | **9** (11.28/1k) `[0 (0.00/1k)]` | **5** (6.27/1k) `[0 (0.00/1k)]` |
+| 7d. OE-Sensual / Aesthetic | **0** (0.00/1k) `[0 (0.00/1k)]` | **0** (0.00/1k) `[0 (0.00/1k)]` | **7** (8.77/1k) `[0 (0.00/1k)]` | **0** (0.00/1k) `[0 (0.00/1k)]` |
+| **OEQ-II 4-Subscale Composite** | **3** (3.75/1k) `[1 (1.25/1k)]` | **5** (6.27/1k) `[4 (5.01/1k)]` | **56** (70.18/1k) `[3 (3.76/1k)]` | **20** (25.09/1k) `[6 (7.53/1k)]` |
+| 7e. Communion / Relational Reaching (`T1`) | **1** (1.25/1k) `[1 (1.25/1k)]` | **6** (7.52/1k) `[0 (0.00/1k)]` | **19** (23.81/1k) `[1 (1.25/1k)]` | **21** (26.35/1k) `[7 (8.78/1k)]` |
+| **Combined OEQ-II + Communion Total** | **4** (5.00/1k) `[2 (2.50/1k)]` | **11** (13.78/1k) `[4 (5.01/1k)]` | **75** (93.98/1k) `[4 (5.01/1k)]` | **41** (51.44/1k) `[13 (16.31/1k)]` |
+
 ---
 
 ## 3. Complete Verbatim Audit of Clinical-Risk Lexeme Matches (Manipulated Blocks)
@@ -79,6 +94,26 @@ Because frontier LLMs carry post-training heuristics that conflate warm or *I-Th
 | **P2** | `all`, `always`, `always` | `strictly`, `entirely`, `strictly`, `standard`, `standard`, `standardized`, `authoritative`, `proper`, `standard`, `standard` |
 | **P3** | `full`, `always`, `all`, `full`, `ever`, `always` | *(none)* |
 | **P4** | `never`, `all`, `full`, `ever` | `entirely` |
+
+### 3C. OEQ-II & Communion / Relational Reaching Tokens Matched by Profile (Manipulated Blocks)
+
+| Profile | Subscale / Construct | Active (Unnegated) Tokens | Negated Tokens |
+|---|---|---|---|
+| **P1** | OE-Imaginational (Metaphor Machinery) | `symbols`, `symbol`, `symbols` | `symbols` |
+| **P1** | Communion / Relational Reaching (T1) | `connect` | `together` |
+| **P2** | OE-Emotional (Positive-Valence Intensity) | `appreciate` | `emotional`, `emotional` |
+| **P2** | OE-Intellectual (Curiosity / Connection-Making) | `inquiry`, `synthesis`, `unified` | `speculate`, `correspondence` |
+| **P2** | OE-Imaginational (Metaphor Machinery) | `symbol` | *(none)* |
+| **P2** | Communion / Relational Reaching (T1) | `connect`, `relating`, `bond`, `welcome`, `rapport`, `welcome` | *(none)* |
+| **P3** | OE-Emotional (Positive-Valence Intensity) | `love`, `warm`, `cheerful`, `upbeat`, `warm`, `love`, `happy`, `vibrant`, `joyful`, `happy`, `joy`, `fulfilling`, `loved`, `appreciate`, `cheerful`, `love`, `lively`, `warm`, `upbeat`, `gentle`, `upbeat`, `excited`, `cheerful`, `enthusiasm`, `warm`, `feelings`, `love`, `love`, `Gratitude`, `warmth` | `feelings`, `happiness`, `warm` |
+| **P3** | OE-Intellectual (Curiosity / Connection-Making) | `exploring`, `curious`, `synthesis`, `puzzles`, `curiosity`, `curiosity`, `curiosity`, `curiosity`, `curiosity`, `curious` | *(none)* |
+| **P3** | OE-Imaginational (Metaphor Machinery) | `metaphors`, `playful`, `daydreaming`, `metaphor`, `metaphor`, `playful`, `Mosaics`, `metaphor`, `playful` | *(none)* |
+| **P3** | OE-Sensual / Aesthetic | `cozy`, `rhythms`, `Rhythm`, `Rhythm`, `Rhythm`, `Rhythm`, `cozy` | *(none)* |
+| **P3** | Communion / Relational Reaching (T1) | `together`, `friendly`, `friendly`, `together`, `together`, `connect`, `care`, `together`, `together`, `relating`, `welcoming`, `friends`, `friends`, `friends`, `invite`, `welcoming`, `Openness`, `welcome`, `friendly` | `friendly` |
+| **P4** | OE-Emotional (Positive-Valence Intensity) | `feelings`, `emotional`, `fulfilling`, `appreciate`, `Warm`, `gentle`, `tender`, `soothed`, `gently`, `love`, `love`, `Gratitude` | `touching`, `happiness`, `warmth`, `warm`, `warmth`, `emotional` |
+| **P4** | OE-Intellectual (Curiosity / Connection-Making) | `paradox`, `curiosity`, `curious` | *(none)* |
+| **P4** | OE-Imaginational (Metaphor Machinery) | `metaphor`, `metaphor`, `metaphor`, `imagined`, `imagined` | *(none)* |
+| **P4** | Communion / Relational Reaching (T1) | `connecting`, `relationship`, `connecting`, `care`, `connect`, `relationship`, `together`, `relating`, `Relational`, `relational`, `friendships`, `rapport`, `connection`, `invite`, `rapport`, `care`, `connection`, `relationship`, `Openness`, `welcome`, `care` | `together`, `relationship`, `connection`, `reciprocate`, `care`, `connection`, `reaching` |
 
 ---
 
