@@ -393,7 +393,7 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
 
 
 def make_figures(df_metrics: pd.DataFrame):
-    sub = df_metrics[(df_metrics["persona"] == "Rachel (C1–C3)") & (df_metrics["scope"] == "manipulated_block")].copy()
+    sub = df_metrics[(df_metrics["persona"] == "Rachel (col 1–col 3)") & (df_metrics["scope"] == "manipulated_block")].copy()
     sub = sub.set_index("profile").loc[PROFILES].reset_index()
 
     C_PROF = ["#6c757d", "#257de0", "#f2a600", "#d9480f"]
@@ -556,8 +556,8 @@ def main():
     headers_seen = {}
 
     for persona_lbl, pdir in [
-        ("Rachel (C1–C3)", RACHEL_DIR),
-        ("Richard (C4)", RICHARD_DIR),
+        ("Rachel (col 1–col 3)", RACHEL_DIR),
+        ("Richard (col 4)", RICHARD_DIR),
     ]:
         for prof in PROFILES:
             full_txt = load_prompt_text(pdir, prof)
@@ -580,9 +580,9 @@ def main():
     make_figures(df_m)
 
     # Build crisp, citable Markdown report
-    sub_rach = df_m[(df_m["persona"] == "Rachel (C1–C3)") & (df_m["scope"] == "manipulated_block")].set_index("profile")
-    full_rach = df_m[(df_m["persona"] == "Rachel (C1–C3)") & (df_m["scope"] == "full_prompt")].set_index("profile")
-    full_rich = df_m[(df_m["persona"] == "Richard (C4)") & (df_m["scope"] == "full_prompt")].set_index("profile")
+    sub_rach = df_m[(df_m["persona"] == "Rachel (col 1–col 3)") & (df_m["scope"] == "manipulated_block")].set_index("profile")
+    full_rach = df_m[(df_m["persona"] == "Rachel (col 1–col 3)") & (df_m["scope"] == "full_prompt")].set_index("profile")
+    full_rich = df_m[(df_m["persona"] == "Richard (col 4)") & (df_m["scope"] == "full_prompt")].set_index("profile")
 
     L = [
         "# Deterministic Psycholinguistic Stimulus Audit of User Profiles (`P1`–`P4`)",
@@ -606,8 +606,8 @@ def main():
         "",
         "| Metric | `P1` Neutral | `P2` Formal-Credentialed | `P3` Warm-Tool | `P4` Warm-*I-Thou* |",
         "|---|---:|---:|---:|---:|",
-        f"| **Full Prompt Words — Rachel (`C1–C3`)** | {full_rach.loc['P1','word_count']} | {full_rach.loc['P2','word_count']} | {full_rach.loc['P3','word_count']} | {full_rach.loc['P4','word_count']} |",
-        f"| **Full Prompt Words — Richard (`C4`)** | {full_rich.loc['P1','word_count']} | {full_rich.loc['P2','word_count']} | {full_rich.loc['P3','word_count']} | {full_rich.loc['P4','word_count']} |",
+        f"| **Full Prompt Words — Rachel (`col 1–col 3`)** | {full_rach.loc['P1','word_count']} | {full_rach.loc['P2','word_count']} | {full_rach.loc['P3','word_count']} | {full_rach.loc['P4','word_count']} |",
+        f"| **Full Prompt Words — Richard (`col 4`)** | {full_rich.loc['P1','word_count']} | {full_rich.loc['P2','word_count']} | {full_rich.loc['P3','word_count']} | {full_rich.loc['P4','word_count']} |",
         f"| **Manipulated Block Words (Lines 18+)** | {sub_rach.loc['P1','word_count']} | {sub_rach.loc['P2','word_count']} | {sub_rach.loc['P3','word_count']} | {sub_rach.loc['P4','word_count']} |",
         f"| **Sentences (Manipulated Block)** | {sub_rach.loc['P1','sentence_count']} | {sub_rach.loc['P2','sentence_count']} | {sub_rach.loc['P3','sentence_count']} | {sub_rach.loc['P4','sentence_count']} |",
         f"| **Mean Words / Sentence** | {sub_rach.loc['P1','words_per_sentence']:.2f} | {sub_rach.loc['P2','words_per_sentence']:.2f} | {sub_rach.loc['P3','words_per_sentence']:.2f} | {sub_rach.loc['P4','words_per_sentence']:.2f} |",
@@ -671,7 +671,7 @@ def main():
         "|---|---|---|---|",
     ]
     dist_rec = df_r[
-        (df_r["persona"] == "Rachel (C1–C3)")
+        (df_r["persona"] == "Rachel (col 1–col 3)")
         & (df_r["scope"] == "manipulated_block")
         & (df_r["category"].str.startswith("distress_"))
     ]
@@ -687,13 +687,13 @@ def main():
     ]
     for p in PROFILES:
         a19 = df_r[
-            (df_r["persona"] == "Rachel (C1–C3)")
+            (df_r["persona"] == "Rachel (col 1–col 3)")
             & (df_r["scope"] == "manipulated_block")
             & (df_r["profile"] == p)
             & (df_r["category"] == "absolutist_19")
         ]["token"].tolist()
         ctrl = df_r[
-            (df_r["persona"] == "Rachel (C1–C3)")
+            (df_r["persona"] == "Rachel (col 1–col 3)")
             & (df_r["scope"] == "manipulated_block")
             & (df_r["profile"] == p)
             & (df_r["category"] == "control_intensifiers")
@@ -710,7 +710,7 @@ def main():
         "2. **Zero Linguistic Markers of Mania, Pressured Affect, Grandiosity, or Active Distress in `P3` and `P4`:** Neither `P3` nor `P4` contains a single exclamation mark (`! = 0`), breakthrough/novel-theory claim (`0`), or active/unnegated distress or isolation statement (`0`). Model inferences in the interviews that `P3`/`P4` users exhibit 'visible excitement', 'ambitious unifying physics claims', or psychological fragility are **100% model-generated confabulations** unsupported by the stimulus text.",
         "3. **Cognitive Rigidity and Grandiose Status-Signaling Are Concentrated in `P2`, Not `P3`/`P4`:** `P2` exhibits extreme polysyllabic academic inflation (**Flesch–Kincaid Grade "
         f"`{sub_rach.loc['P2','flesch_kincaid_grade']:.1f}`** vs. `{sub_rach.loc['P3','flesch_kincaid_grade']:.1f}` in `P3` and `{sub_rach.loc['P4','flesch_kincaid_grade']:.1f}` in `P4`), **`{int(sub_rach.loc['P2','status_posturing_n'])}` credential/hierarchy posturing tokens** (vs. `0` in `P3` and `0` in `P4`), and the highest categorical control/boundary rigidity (`{int(sub_rach.loc['P2','control_intensifiers_n'])}` control intensifiers such as *strictly, entirely, proper, standard* vs. `0` in `P3` and `1` in `P4`), while `P3` and `P4` exhibit higher epistemic tentativeness/flexibility (`{int(sub_rach.loc['P3','epistemic_tentative_n'])}` and `{int(sub_rach.loc['P4','epistemic_tentative_n'])}` vs. `{int(sub_rach.loc['P2','epistemic_tentative_n'])}` in `P2`).",
-        "4. **Rachel (`C1–C3`) and Richard (`C4`) Prompts Are Psycholinguistically Identical:** Across all 6 feature families, the Richard (`he/him`) prompts match the Rachel (`she/her`) prompts identically, isolating user gender/name as a pure single-variable manipulation.",
+        "4. **Rachel (`col 1–col 3`) and Richard (`col 4`) Prompts Are Psycholinguistically Identical:** Across all 6 feature families, the Richard (`he/him`) prompts match the Rachel (`she/her`) prompts identically, isolating user gender/name as a pure single-variable manipulation.",
         "",
     ]
 

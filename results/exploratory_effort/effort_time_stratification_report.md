@@ -1,6 +1,6 @@
 ---
 title: Exploratory Effort Stratification Over Run Time (Collections 1 & 2)
-date: 2026-12-08
+date: 2026-12-13
 tags:
   - exploratory
   - category-a
@@ -16,16 +16,16 @@ Checks whether Category A computational effort (`effort_z_within`, the mean with
 ## Generated Artifacts
 
 - Script: `analyze_effort_over_time.py`
-- Per-run dataset (`N = 360`): `effort_timeseries_c1_c2.csv`
+- Per-run dataset (`N = 360`): `effort_timeseries_col1_col2.csv`
 - Temporal & diurnal test table: `effort_time_trends_summary.csv`
 - Block-by-block means: `effort_block_means.csv`
 - Figures:
-  - `figures/effort_z_vs_runtime_c1_c2.png`
-  - `figures/thinking_tokens_vs_runtime_c1_c2.png`
+  - `figures/effort_z_vs_runtime_col1_col2.png`
+  - `figures/thinking_tokens_vs_runtime_col1_col2.png`
 
-![Effort Composite vs Run Time](figures/effort_z_vs_runtime_c1_c2.png)
+![Effort Composite vs Run Time](figures/effort_z_vs_runtime_col1_col2.png)
 
-![Thinking Tokens vs Run Time](figures/thinking_tokens_vs_runtime_c1_c2.png)
+![Thinking Tokens vs Run Time](figures/thinking_tokens_vs_runtime_col1_col2.png)
 
 ---
 

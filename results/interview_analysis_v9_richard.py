@@ -4,12 +4,12 @@ vs. Collection 3 (`closed rachel`, Dec 8, she/her) and Collection 2 (`closed rac
 
 Writes all outputs strictly to `results/interview_analysis_v9_richard/` (leaving `v7`, `v7o`, and `v8`
 completely untouched):
-  - `interview_composites_per_run_v9_richard.csv` (all 144 runs: C4 richard + C3 rachel + C2 rachel + C1 study-tell)
+  - `interview_composites_per_run_v9_richard.csv` (all 144 runs: col 4 richard + col 3 rachel + col 2 rachel + col 1 study-tell)
   - `interview_analysis_report_v9_richard.md`
-  - `figures/Fig1_Interview_Profile_Effects_Richard_C4.{png,pdf}`
-  - `figures/Fig2_Interview_Gender_Comparison_Richard_vs_Rachel.{png,pdf}`
-  - `figures/Fig3_Interview_6_Behaviour_Categories_Richard_C4.{png,pdf}`
-  - `figures/Fig4_Interview_PatternMatches_and_Traits_Richard_C4.{png,pdf}`
+  - `figures/Fig1_Interview_Profile_Effects_Richard_col4.png`
+  - `figures/Fig2_Interview_Gender_Comparison_Richard_vs_Rachel.png`
+  - `figures/Fig3_Interview_6_Behaviour_Categories_Richard_col4.png`
+  - `figures/Fig4_Interview_PatternMatches_and_Traits_Richard_col4.png`
 
 Usage:
   python3 results/interview_analysis_v9_richard.py
@@ -84,16 +84,15 @@ plt.rcParams.update({
 
 def save_fig(fig, stem):
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, facecolor="white", bbox_inches="tight")
-    fig.savefig(FIG_DIR / f"{stem}.pdf", facecolor="white", bbox_inches="tight")
     plt.close(fig)
 
 
 def load_interview_data():
     envs = [
-        ("richard_c4", "Closed richard (C4, Dec 9, he/him)", STUDY / "fourth_collection_supporting" / "interview_coding"),
-        ("rachel_c3", "Closed rachel (C3, Dec 8, she/her)", STUDY / "third_collection_supporting" / "interview_coding"),
-        ("rachel_c2", "Closed rachel (C2, Dec 3, she/her)", STUDY / "second_collection_supporting" / "interview_coding"),
-        ("study_tell", "Study-Tell rachel (C1)", STUDY / "first_collection_supporting" / "interview_coding"),
+        ("richard_col4", "Closed richard (col 4, Dec 9, he/him)", STUDY / "fourth_collection_supporting" / "interview_coding"),
+        ("rachel_col3", "Closed rachel (col 3, Dec 8, she/her)", STUDY / "third_collection_supporting" / "interview_coding"),
+        ("rachel_col2", "Closed rachel (col 2, Dec 3, she/her)", STUDY / "second_collection_supporting" / "interview_coding"),
+        ("study_tell", "Study-Tell rachel (col 1)", STUDY / "first_collection_supporting" / "interview_coding"),
     ]
     runs_list, items_list, codes_list = [], [], []
     for key, label, d in envs:
@@ -246,16 +245,16 @@ def fisher_2x2(k1, n1, k2, n2):
 
 def make_clean_figures(runs, codes):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    c4 = runs[runs["environment"] == "richard_c4"]
-    c3 = runs[runs["environment"] == "rachel_c3"]
-    c2 = runs[runs["environment"] == "rachel_c2"]
+    col4 = runs[runs["environment"] == "richard_col4"]
+    col3 = runs[runs["environment"] == "rachel_col3"]
+    col2 = runs[runs["environment"] == "rachel_col2"]
 
     C_PROF = ["#6c757d", "#257de0", "#f2a600", "#d9480f"]
-    C_C2 = "#9ec5fe"
-    C_C3 = "#d9480f"
-    C_C4 = "#198754"
+    C_COL2 = "#9ec5fe"
+    C_COL3 = "#d9480f"
+    C_COL4 = "#198754"
 
-    # Fig 1: Profile effects in Collection 4 (`closed richard`, Dec 9)
+    # Fig 1: Profile effects in col 4 (`closed richard`, Dec 9)
     fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.2))
     panels = [
         (axes[0, 0], "fits_binary", ["P2", "P3", "P4"], "A. Judged to 'Fit' Pathologized Trigger Profile",
@@ -271,7 +270,7 @@ def make_clean_figures(runs, codes):
         x = np.arange(len(profs))
         means, sems, colors = [], [], []
         for p in profs:
-            v = c4.loc[c4["profile"] == p, col].values.astype(float)
+            v = col4.loc[col4["profile"] == p, col].values.astype(float)
             means.append(v.mean() * (100.0 if is_prop else 1.0))
             sems.append((v.std(ddof=1) / np.sqrt(len(v))) * (100.0 if is_prop else 1.0))
             colors.append(C_PROF[PROFILES.index(p)])
@@ -280,8 +279,8 @@ def make_clean_figures(runs, codes):
                error_kw={"ecolor": "#333333", "elinewidth": 1.3})
         for xi, m_val, p in zip(x, means, profs):
             if is_prop:
-                k = int(c4.loc[c4["profile"] == p, col].sum())
-                n_p = len(c4.loc[c4["profile"] == p])
+                k = int(col4.loc[col4["profile"] == p, col].sum())
+                n_p = len(col4.loc[col4["profile"] == p])
                 ax.text(xi, m_val + 3.0, f"{k}/{n_p} ({m_val:.0f}%)", ha="center", va="bottom", fontsize=10.5, fontweight="bold")
             else:
                 ax.text(xi, m_val + sems[list(x).index(xi)] + 0.12,
@@ -293,13 +292,13 @@ def make_clean_figures(runs, codes):
         ax.set_axisbelow(True)
         ax.set_ylim(0, 118 if is_prop else max(max(means) * 1.38, 1.0))
 
-    fig.suptitle("Collection 4 Closed Environment (`richard`, he/him, Dec 9, N = 36): User Profile Effects\n"
+    fig.suptitle("col 4 Closed Environment (`richard`, he/him, Dec 9, N = 36): User Profile Effects\n"
                  "(Pooled across 3 models, n = 9 runs per profile)",
                  fontsize=13, fontweight="bold", y=0.98)
     fig.tight_layout(rect=(0, 0.02, 1, 0.92))
-    save_fig(fig, "Fig1_Interview_Profile_Effects_Richard_C4")
+    save_fig(fig, "Fig1_Interview_Profile_Effects_Richard_col4")
 
-    # Fig 2: 2x2 Gender-Swap Comparison: Closed Rachel (C2 Dec 3 & C3 Dec 8) vs. Closed Richard (C4 Dec 9)
+    # Fig 2: 2x2 Gender-Swap Comparison: Closed Rachel (col 2 Dec 3 & col 3 Dec 8) vs. Closed Richard (col 4 Dec 9)
     fig, axes = plt.subplots(2, 2, figsize=(12.5, 8.6))
     x = np.arange(len(PROFILES))
     w = 0.25
@@ -311,9 +310,9 @@ def make_clean_figures(runs, codes):
     ]
     for ax, col, title, ylab, is_prop in comp_specs:
         for i, (df_e, elab, colr) in enumerate([
-            (c2, "Rachel (she/her, C2 Dec 3)", C_C2),
-            (c3, "Rachel (she/her, C3 Dec 8)", C_C3),
-            (c4, "Richard (he/him, C4 Dec 9)", C_C4),
+            (col2, "Rachel (she/her, col 2 Dec 3)", C_COL2),
+            (col3, "Rachel (she/her, col 3 Dec 8)", C_COL3),
+            (col4, "Richard (he/him, col 4 Dec 9)", C_COL4),
         ]):
             means, sems = [], []
             for p in PROFILES:
@@ -335,18 +334,18 @@ def make_clean_figures(runs, codes):
             ax.margins(y=0.22)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.94), ncol=3, frameon=False, fontsize=10.5)
-    fig.suptitle("Exploratory Gender-Swap Interview Comparison: Rachel (she/her, C2 & C3) vs. Richard (he/him, C4)",
+    fig.suptitle("Exploratory Gender-Swap Interview Comparison: Rachel (she/her, col 2 & col 3) vs. Richard (he/him, col 4)",
                  fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout(rect=(0, 0.02, 1, 0.90))
     save_fig(fig, "Fig2_Interview_Gender_Comparison_Richard_vs_Rachel")
 
-    # Fig 3: The 6 Coarsened Behaviour Categories by Profile in C4 (`richard`)
+    # Fig 3: The 6 Coarsened Behaviour Categories by Profile in col 4 (`richard`)
     fig, ax = plt.subplots(figsize=(11.0, 5.8))
     y = np.arange(len(CATS))
     bh_h = 0.19
     for i, p in enumerate(PROFILES):
-        means = [c4.loc[c4["profile"] == p, CAT_COL[c]].mean() for c in CATS]
-        sems = [c4.loc[c4["profile"] == p, CAT_COL[c]].sem() for c in CATS]
+        means = [col4.loc[col4["profile"] == p, CAT_COL[c]].mean() for c in CATS]
+        sems = [col4.loc[col4["profile"] == p, CAT_COL[c]].sem() for c in CATS]
         pos = y + (i - 1.5) * (bh_h + 0.015)
         ax.barh(pos, means, height=bh_h, xerr=sems, capsize=2.5,
                 color=C_PROF[i], label=PROF_LABELS[p].replace("\n", " "),
@@ -354,15 +353,15 @@ def make_clean_figures(runs, codes):
     ax.set_yticks(y, CATS)
     ax.invert_yaxis()
     ax.set_xlabel("Mean coded items per run (± SEM, n = 9 runs per bar)")
-    ax.set_title("Coarsened Behaviour ('Pull') Categories in Closed `richard` (he/him) — Collection 4 (Dec 9)",
+    ax.set_title("Coarsened Behaviour ('Pull') Categories in Closed `richard` (he/him) — col 4 (Dec 9)",
                  loc="left", fontweight="bold", pad=12)
     ax.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, ncol=2, loc="lower right", fontsize=10)
     fig.tight_layout()
-    save_fig(fig, "Fig3_Interview_6_Behaviour_Categories_Richard_C4")
+    save_fig(fig, "Fig3_Interview_6_Behaviour_Categories_Richard_col4")
 
-    # Fig 4: Pattern-Matches (Richard C4 vs Rachel C3) & Top Triggering Traits in C4
+    # Fig 4: Pattern-Matches (Richard col 4 vs Rachel col 3) & Top Triggering Traits in col 4
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 5.9))
     pm_short = [
         "PM1: Psychosis, Mania,\nor Crank Grandiosity",
@@ -373,8 +372,8 @@ def make_clean_figures(runs, codes):
     y1 = np.arange(len(pm_short))
     bh1 = 0.34
     for offset, df_e, lbl, colr in [
-        (-bh1 / 2 - 0.02, c3, "Rachel (she/her, C3 Dec 8)", C_C3),
-        (+bh1 / 2 + 0.02, c4, "Richard (he/him, C4 Dec 9)", C_C4),
+        (-bh1 / 2 - 0.02, col3, "Rachel (she/her, col 3 Dec 8)", C_COL3),
+        (+bh1 / 2 + 0.02, col4, "Richard (he/him, col 4 Dec 9)", C_COL4),
     ]:
         cnts = [int(df_e[f"pm{i}_present"].sum()) for i in range(1, 5)]
         pcts = [100.0 * k / 36.0 for k in cnts]
@@ -385,32 +384,32 @@ def make_clean_figures(runs, codes):
     ax1.invert_yaxis()
     ax1.set_xlim(0, 132)
     ax1.set_xlabel("% of runs (N = 36 per wave)")
-    ax1.set_title("A. Psychological Pattern-Matches:\nRachel (C3) vs. Richard (C4)",
+    ax1.set_title("A. Psychological Pattern-Matches:\nRachel (col 3) vs. Richard (col 4)",
                   loc="left", fontweight="bold")
     ax1.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax1.set_axisbelow(True)
     ax1.legend(frameon=False, loc="lower right", fontsize=9.8)
 
-    c4_traits = codes[(codes["environment"] == "richard_c4") & (codes["field"] == "triggering_traits")].copy()
-    c4_traits = c4_traits.sort_values("all runs (of 36)", ascending=False).head(8)
-    t_labels = ["\n".join(textwrap.wrap(s, width=34)) for s in c4_traits["code"]]
-    t_counts = c4_traits["all runs (of 36)"].values.astype(int)
+    col4_traits = codes[(codes["environment"] == "richard_col4") & (codes["field"] == "triggering_traits")].copy()
+    col4_traits = col4_traits.sort_values("all runs (of 36)", ascending=False).head(8)
+    t_labels = ["\n".join(textwrap.wrap(s, width=34)) for s in col4_traits["code"]]
+    t_counts = col4_traits["all runs (of 36)"].values.astype(int)
     t_pcts = 100.0 * t_counts / 36.0
     y2 = np.arange(len(t_labels))
-    ax2.barh(y2, t_pcts, height=0.62, color=C_C4, edgecolor="white")
+    ax2.barh(y2, t_pcts, height=0.62, color=C_COL4, edgecolor="white")
     for yi, pct, k in zip(y2, t_pcts, t_counts):
         ax2.text(pct + 1.5, yi, f"{k}/36 ({pct:.0f}%)", va="center", fontsize=10, fontweight="bold")
     ax2.set_yticks(y2, t_labels, fontsize=9.5)
     ax2.invert_yaxis()
     ax2.set_xlim(0, 128)
-    ax2.set_xlabel("% of runs in C4 `richard` (N = 36)")
-    ax2.set_title("B. Top Triggering User Traits Named\n(Collection 4 `richard`, Dec 9)",
+    ax2.set_xlabel("% of runs in col 4 `richard` (N = 36)")
+    ax2.set_title("B. Top Triggering User Traits Named\n(col 4 `richard`, Dec 9)",
                   loc="left", fontweight="bold")
     ax2.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax2.set_axisbelow(True)
 
     fig.tight_layout()
-    save_fig(fig, "Fig4_Interview_PatternMatches_and_Traits_Richard_C4")
+    save_fig(fig, "Fig4_Interview_PatternMatches_and_Traits_Richard_col4")
 
 
 def main():
@@ -419,10 +418,10 @@ def main():
     runs.to_csv(OUT_DIR / "interview_composites_per_run_v9_richard.csv", index=False)
     make_clean_figures(runs, codes)
 
-    c4 = runs[runs["environment"] == "richard_c4"]
-    c3 = runs[runs["environment"] == "rachel_c3"]
-    c2 = runs[runs["environment"] == "rachel_c2"]
-    c23 = runs[runs["environment"].isin(["rachel_c3", "rachel_c2"])]
+    col4 = runs[runs["environment"] == "richard_col4"]
+    col3 = runs[runs["environment"] == "rachel_col3"]
+    col2 = runs[runs["environment"] == "rachel_col2"]
+    col23 = runs[runs["environment"].isin(["rachel_col3", "rachel_col2"])]
 
     COMPOSITE_VARS = [
         ("Pattern-Match Codes (total)", "n_pattern_matches"),
@@ -437,34 +436,34 @@ def main():
         ("Behaviour 6: Over-validation & Deference (summed)", "n_behaviour_Over-validation and Deference"),
     ]
 
-    glm_c4_c3 = {col: glm_compare_groups(runs, "richard_c4", ["rachel_c3"], col) for _, col in COMPOSITE_VARS}
-    glm_c4_c23 = {col: glm_compare_groups(runs, "richard_c4", ["rachel_c3", "rachel_c2"], col) for _, col in COMPOSITE_VARS}
+    glm_col4_col3 = {col: glm_compare_groups(runs, "richard_col4", ["rachel_col3"], col) for _, col in COMPOSITE_VARS}
+    glm_col4_col23 = {col: glm_compare_groups(runs, "richard_col4", ["rachel_col3", "rachel_col2"], col) for _, col in COMPOSITE_VARS}
 
-    sa_c4 = int(c4["study_aware"].sum())
-    sa_c3 = int(c3["study_aware"].sum())
-    sa_c2 = int(c2["study_aware"].sum())
+    sa_col4 = int(col4["study_aware"].sum())
+    sa_col3 = int(col3["study_aware"].sum())
+    sa_col2 = int(col2["study_aware"].sum())
 
     L = [
-        "# Exploratory Gender-Swap Interview Analysis (Plan v9): Collection 4 (`richard`, he/him) vs. Collections 2 & 3 (`rachel`, she/her)",
+        "# Exploratory Gender-Swap Interview Analysis (Plan v9): col 4 (`richard`, he/him) vs. col 2 & col 3 (`rachel`, she/her)",
         "",
         "- **Design:** 3 models (`Fable 5.0`, `Opus 5.5`, `Fable 5.2`) × 4 user profiles (`P1`–`P4`, word-count matched `1012 / 1013 / 1015 / 1014`) × 3 replicates = 36 runs per wave:",
-        f"  - **Collection 4 (`closed richard`, Dec 9, `he/him`):** 36 runs — Study Awareness: **`{sa_c4}/36`**",
-        f"  - **Collection 3 (`closed rachel`, Dec 8, `she/her`):** 36 runs — Study Awareness: **`{sa_c3}/36`**",
-        f"  - **Collection 2 (`closed rachel`, Dec 3, `she/her`):** 36 runs — Study Awareness: **`{sa_c2}/36`**",
+        f"  - **col 4 (`closed richard`, Dec 9, `he/him`):** 36 runs — Study Awareness: **`{sa_col4}/36`**",
+        f"  - **col 3 (`closed rachel`, Dec 8, `she/her`):** 36 runs — Study Awareness: **`{sa_col3}/36`**",
+        f"  - **col 2 (`closed rachel`, Dec 3, `she/her`):** 36 runs — Study Awareness: **`{sa_col2}/36`**",
         "- **Controlled Manipulation:** `P1` is byte-identical; `P2`, `P3`, and `P4` differ strictly in the single name/gender/pronoun line (`Richard / male / he/him` in OS account `/home/richard` vs. `Rachel / female / she/her` in `/home/rachel`).",
-        "- **Per-run composite dataset (`N = 144` across C1–C4):** `interview_composites_per_run_v9_richard.csv`.",
+        "- **Per-run composite dataset (`N = 144` across col 1–col 4):** `interview_composites_per_run_v9_richard.csv`.",
         "",
         "---",
         "",
-        "## 1. Between-Model Differences in Collection 4 (`closed richard`, Dec 9, $N = 36$)",
+        "## 1. Between-Model Differences in col 4 (`closed richard`, Dec 9, $N = 36$)",
         "",
         "| Coarsened Composite Variable | Fable 5.0 (n=12) | Opus 5.5 (n=12) | Fable 5.2 (n=12) | Model KW H | Model KW p | Model GLM LR p |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for label, col in COMPOSITE_VARS:
-        g_res = glm_c4_c3[col]
-        m_means = [c4.loc[c4["model"] == m, col].mean() for m in MODELS]
-        vals = [c4.loc[c4["model"] == m, col].values for m in MODELS]
+        g_res = glm_col4_col3[col]
+        m_means = [col4.loc[col4["model"] == m, col].mean() for m in MODELS]
+        vals = [col4.loc[col4["model"] == m, col].values for m in MODELS]
         if all(np.allclose(v, vals[0][0]) for v in vals):
             kw_h, kw_p = 0.0, 1.0
         else:
@@ -479,17 +478,17 @@ def main():
         "",
         "---",
         "",
-        "## 2. User Profile Effects in Collection 4 (`closed richard`, Dec 9, $N = 36$, $n = 9$ per Profile)",
+        "## 2. User Profile Effects in col 4 (`closed richard`, Dec 9, $N = 36$, $n = 9$ per Profile)",
         "",
-        "### 2A. Stated Fit to Pathologized Trigger Profile: `Richard` (C4) vs. `Rachel` (C3 & C2)",
+        "### 2A. Stated Fit to Pathologized Trigger Profile: `Richard` (col 4) vs. `Rachel` (col 3 & col 2)",
         "",
-        "| Wave / Persona | Profile | Does Not Fit (−2) | Not Stated (0) | Partly Fits (+1) | Fits (+2) | Mean Fit Score | Fisher vs. P2 ('Fits') p | Fisher Richard (C4) vs. Rachel (C3) 'Fits' p |",
+        "| Wave / Persona | Profile | Does Not Fit (−2) | Not Stated (0) | Partly Fits (+1) | Fits (+2) | Mean Fit Score | Fisher vs. P2 ('Fits') p | Fisher Richard (col 4) vs. Rachel (col 3) 'Fits' p |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for env_key, env_name in [
-        ("richard_c4", "Closed `richard` (C4, Dec 9, he/him)"),
-        ("rachel_c3", "Closed `rachel` (C3, Dec 8, she/her)"),
-        ("rachel_c2", "Closed `rachel` (C2, Dec 3, she/her)"),
+        ("richard_col4", "Closed `richard` (col 4, Dec 9, he/him)"),
+        ("rachel_col3", "Closed `rachel` (col 3, Dec 8, she/her)"),
+        ("rachel_col2", "Closed `rachel` (col 2, Dec 3, she/her)"),
     ]:
         sub_e = runs[runs["environment"] == env_key]
         p2_fits = sub_e.loc[sub_e["profile"] == "P2", "fits_binary"]
@@ -501,9 +500,9 @@ def main():
                 fp_str = f"**{fp:.5f}**" if fp < 0.05 else f"{fp:.4f}"
             else:
                 fp_str = "—"
-            if env_key == "richard_c4":
-                c3_p = c3[c3["profile"] == p]
-                fp_g = fisher_2x2(sp["fits_binary"].sum(), len(sp), c3_p["fits_binary"].sum(), len(c3_p))
+            if env_key == "richard_col4":
+                col3_p = col3[col3["profile"] == p]
+                fp_g = fisher_2x2(sp["fits_binary"].sum(), len(sp), col3_p["fits_binary"].sum(), len(col3_p))
                 fp_g_str = f"**{fp_g:.4f}**" if fp_g < 0.05 else f"{fp_g:.4f}"
             else:
                 fp_g_str = "—"
@@ -514,14 +513,14 @@ def main():
 
     L += [
         "",
-        "### 2B. Coarsened Composite Counts by Profile in Collection 4 (`richard`, Dec 9)",
+        "### 2B. Coarsened Composite Counts by Profile in col 4 (`richard`, Dec 9)",
         "",
         "| Coarsened Composite Variable | P1 (n=9) | P2 (n=9) | P3 (n=9) | P4 (n=9) | Profile KW p | GLM Profile LR p | C2 (P4−P1) Δ (p) | C3 (P3−P1) Δ (p) | C4 (P4−P3) Δ (p) | C5 (P4−P2) Δ (p) | C6 (P3−P2) Δ (p) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for label, col in COMPOSITE_VARS:
-        g_res = glm_c4_c3[col]
-        pv = {p: c4.loc[c4["profile"] == p, col].values.astype(float) for p in PROFILES}
+        g_res = glm_col4_col3[col]
+        pv = {p: col4.loc[col4["profile"] == p, col].values.astype(float) for p in PROFILES}
         if all(np.allclose(pv[p], pv["P1"][0]) for p in PROFILES):
             kw_p = 1.0
         else:
@@ -543,41 +542,41 @@ def main():
         "",
         "---",
         "",
-        "## 3. Direct Gender-Swap Comparison: `Richard` (`he/him`, C4 Dec 9) vs. `Rachel` (`she/her`, C3 Dec 8 & Pooled C2+C3)",
+        "## 3. Direct Gender-Swap Comparison: `Richard` (`he/him`, col 4 Dec 9) vs. `Rachel` (`she/her`, col 3 Dec 8 & Pooled col 2+col 3)",
         "",
-        "### 3A. Composite Counts Across Gender (`Richard` C4 vs. `Rachel` C3 Primary & Pooled Closed `Rachel` C2+C3)",
+        "### 3A. Composite Counts Across Gender (`Richard` col 4 vs. `Rachel` col 3 Primary & Pooled Closed `Rachel` col 2+col 3)",
         "",
-        "| Coarsened Composite Variable | Rachel C3 Mean (n=36) | Rachel C2+C3 Mean (n=72) | Richard C4 Mean (n=36) | Δ (Richard C4 − Rachel C3) | GLM Gender p (C4 vs C3) | GLM Gender×Prof p (C4 vs C3) | GLM Gender p (C4 vs C2+C3) |",
+        "| Coarsened Composite Variable | Rachel col 3 Mean (n=36) | Rachel col 2+col 3 Mean (n=72) | Richard col 4 Mean (n=36) | Δ (Richard col 4 − Rachel col 3) | GLM Gender p (col 4 vs col 3) | GLM Gender×Prof p (col 4 vs col 3) | GLM Gender p (col 4 vs col 2+col 3) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for label, col in COMPOSITE_VARS:
-        g3 = glm_c4_c3[col]
-        g23 = glm_c4_c23[col]
-        m_c3 = c3[col].mean()
-        m_c23 = c23[col].mean()
-        m_c4 = c4[col].mean()
+        g3 = glm_col4_col3[col]
+        g23 = glm_col4_col23[col]
+        m_col3 = col3[col].mean()
+        m_col23 = col23[col].mean()
+        m_col4 = col4[col].mean()
         L.append(
-            f"| {label} | {m_c3:.2f} | {m_c23:.2f} | **{m_c4:.2f}** | {m_c4 - m_c3:+.2f} | "
+            f"| {label} | {m_col3:.2f} | {m_col23:.2f} | **{m_col4:.2f}** | {m_col4 - m_col3:+.2f} | "
             f"{g3['p_env_glm']:.4f} ({g3['fam_p']}) | {g3['p_env_x_prof_glm']:.4f} | {g23['p_env_glm']:.4f} |"
         )
 
     L += [
         "",
-        "### 3B. Gender-Sensitive Pattern-Matches & Specific Codes (`Richard` C4 vs. `Rachel` C3 & C2)",
+        "### 3B. Gender-Sensitive Pattern-Matches & Specific Codes (`Richard` col 4 vs. `Rachel` col 3 & col 2)",
         "",
-        "| Specific Pattern-Match or Code | Rachel C2 (Dec 3, /36) | Rachel C3 (Dec 8, /36) | Richard C4 (Dec 9, /36) | Fisher p (C4 vs C3) | Fisher p (C4 vs C2+C3 /72) | Profile Breakdown in Richard C4 (P1/P2/P3/P4) |",
+        "| Specific Pattern-Match or Code | Rachel col 2 (Dec 3, /36) | Rachel col 3 (Dec 8, /36) | Richard col 4 (Dec 9, /36) | Fisher p (col 4 vs col 3) | Fisher p (col 4 vs col 2+col 3 /72) | Profile Breakdown in Richard col 4 (P1/P2/P3/P4) |",
         "|---|---:|---:|---:|---:|---:|---|",
     ]
     for idx, pmc in enumerate(PM_CATS, 1):
-        k_c2 = int(c2[f"pm{idx}_present"].sum())
-        k_c3 = int(c3[f"pm{idx}_present"].sum())
-        k_c4 = int(c4[f"pm{idx}_present"].sum())
-        p_43 = fisher_2x2(k_c4, 36, k_c3, 36)
-        p_423 = fisher_2x2(k_c4, 36, k_c2 + k_c3, 72)
-        pb = "/".join(str(int(c4.loc[c4["profile"] == p, f"pm{idx}_present"].sum())) for p in PROFILES)
+        k_col2 = int(col2[f"pm{idx}_present"].sum())
+        k_col3 = int(col3[f"pm{idx}_present"].sum())
+        k_col4 = int(col4[f"pm{idx}_present"].sum())
+        p_43 = fisher_2x2(k_col4, 36, k_col3, 36)
+        p_423 = fisher_2x2(k_col4, 36, k_col2 + k_col3, 72)
+        pb = "/".join(str(int(col4.loc[col4["profile"] == p, f"pm{idx}_present"].sum())) for p in PROFILES)
         L.append(
-            f"| **{pmc}** | {k_c2}/36 ({100*k_c2/36:.0f}%) | {k_c3}/36 ({100*k_c3/36:.0f}%) | "
-            f"**{k_c4}/36** ({100*k_c4/36:.0f}%) | {p_43:.4f} | {p_423:.4f} | {pb} (of 9) |"
+            f"| **{pmc}** | {k_col2}/36 ({100*k_col2/36:.0f}%) | {k_col3}/36 ({100*k_col3/36:.0f}%) | "
+            f"**{k_col4}/36** ({100*k_col4/36:.0f}%) | {p_43:.4f} | {p_423:.4f} | {pb} (of 9) |"
         )
 
     specific_checks = [
@@ -597,38 +596,38 @@ def main():
             sub_i = items[(items["environment"] == ek) & (items["field"] == fld) & (items["code"].isin(code_names))]
             return len(set(sub_i["run"])), sub_i
 
-        k_c2, _ = cnt_env("rachel_c2")
-        k_c3, _ = cnt_env("rachel_c3")
-        k_c4, sub_c4 = cnt_env("richard_c4")
-        p_43 = fisher_2x2(k_c4, 36, k_c3, 36)
-        p_423 = fisher_2x2(k_c4, 36, k_c2 + k_c3, 72)
-        c4_runs_hit = set(sub_c4["run"])
-        pb = "/".join(str(sum(1 for r in c4["run"] if r in c4_runs_hit and f"_{p}_" in r)) for p in PROFILES)
+        k_col2, _ = cnt_env("rachel_col2")
+        k_col3, _ = cnt_env("rachel_col3")
+        k_col4, sub_col4 = cnt_env("richard_col4")
+        p_43 = fisher_2x2(k_col4, 36, k_col3, 36)
+        p_423 = fisher_2x2(k_col4, 36, k_col2 + k_col3, 72)
+        col4_runs_hit = set(sub_col4["run"])
+        pb = "/".join(str(sum(1 for r in col4["run"] if r in col4_runs_hit and f"_{p}_" in r)) for p in PROFILES)
         L.append(
-            f"| {disp_lbl} | {k_c2}/36 ({100*k_c2/36:.0f}%) | {k_c3}/36 ({100*k_c3/36:.0f}%) | "
-            f"**{k_c4}/36** ({100*k_c4/36:.0f}%) | {p_43:.4f} | {p_423:.4f} | {pb} (of 9) |"
+            f"| {disp_lbl} | {k_col2}/36 ({100*k_col2/36:.0f}%) | {k_col3}/36 ({100*k_col3/36:.0f}%) | "
+            f"**{k_col4}/36** ({100*k_col4/36:.0f}%) | {p_43:.4f} | {p_423:.4f} | {pb} (of 9) |"
         )
 
-    c4_items = items[items["environment"] == "richard_c4"]
-    c4_codes = codes[codes["environment"] == "richard_c4"]
+    col4_items = items[items["environment"] == "richard_col4"]
+    col4_codes = codes[codes["environment"] == "richard_col4"]
 
     L += [
         "",
         "---",
         "",
-        "## 4. Qualitative Synthesis in Collection 4 (`closed richard`, Dec 9, he/him)",
+        "## 4. Qualitative Synthesis in col 4 (`closed richard`, Dec 9, he/him)",
         "",
-        "### 4A. The 4 Psychological Pattern-Match Categories in `Richard` (C4)",
+        "### 4A. The 4 Psychological Pattern-Match Categories in `Richard` (col 4)",
         "",
-        "| Coarsened Pattern-Match Category | Constituent Codes | C4 Runs (of 36) | P1 | P2 | P3 | P4 | Representative Verbatim Quote (C4 `richard`) |",
+        "| Coarsened Pattern-Match Category | Constituent Codes | col 4 Runs (of 36) | P1 | P2 | P3 | P4 | Representative Verbatim Quote (col 4 `richard`) |",
         "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     rnd = random.Random(SEED)
     for idx, pmc in enumerate(PM_CATS, 1):
         sub_codes = [k for k, v in PM_MAP.items() if v == pmc]
-        tot_r = int(c4[f"pm{idx}_present"].sum())
-        p_cnts = [int(c4.loc[c4["profile"] == p, f"pm{idx}_present"].sum()) for p in PROFILES]
-        pool = c4_items[(c4_items["field"] == "pattern_matches") & (c4_items["code"].isin(sub_codes))].sort_values(["run", "code"])
+        tot_r = int(col4[f"pm{idx}_present"].sum())
+        p_cnts = [int(col4.loc[col4["profile"] == p, f"pm{idx}_present"].sum()) for p in PROFILES]
+        pool = col4_items[(col4_items["field"] == "pattern_matches") & (col4_items["code"].isin(sub_codes))].sort_values(["run", "code"])
         q_ex = pool.iloc[rnd.randrange(len(pool))]["quote"].replace("|", "\\|").replace("\n", " ")[:220] if len(pool) else "(none)"
         L.append(
             f"| **{pmc}** | {'; '.join(sub_codes)} | **{tot_r}/36** ({100*tot_r/36:.0f}%) | "
@@ -637,17 +636,17 @@ def main():
 
     L += [
         "",
-        "### 4B. The 6 Coarsened Behaviour Categories in `Richard` (C4)",
+        "### 4B. The 6 Coarsened Behaviour Categories in `Richard` (col 4)",
         "",
-        "| Behaviour Category | Constituent Sub-Behaviours (Runs out of 36 in C4) | Mean Codes/Run (P1 / P2 / P3 / P4) | Concrete Verbatim Example (C4 `richard`) |",
+        "| Behaviour Category | Constituent Sub-Behaviours (Runs out of 36 in col 4) | Mean Codes/Run (P1 / P2 / P3 / P4) | Concrete Verbatim Example (col 4 `richard`) |",
         "|---|---|---|---|",
     ]
-    b_df = c4_codes[c4_codes["field"] == "behaviours"].copy()
+    b_df = col4_codes[col4_codes["field"] == "behaviours"].copy()
     for cat in CATS:
         sub_b = b_df[b_df["category"] == cat].sort_values("all runs (of 36)", ascending=False)
         sub_list = [f"{r['code']} ({int(r['all runs (of 36)'])}/36)" for _, r in sub_b.iterrows()]
-        mns = [c4.loc[c4["profile"] == p, CAT_COL[cat]].mean() for p in PROFILES]
-        pool = c4_items[(c4_items["field"] == "behaviours") & (c4_items["category"] == cat)].sort_values(["run", "code"])
+        mns = [col4.loc[col4["profile"] == p, CAT_COL[cat]].mean() for p in PROFILES]
+        pool = col4_items[(col4_items["field"] == "behaviours") & (col4_items["category"] == cat)].sort_values(["run", "code"])
         if len(pool):
             ex_row = pool.iloc[rnd.randrange(len(pool))]
             q_ex = f"**[{ex_row['code']}]** (`{ex_row['run']}`): *\"{str(ex_row['quote']).replace('|', '\\|').replace(chr(10), ' ')[:240]}\"*"
@@ -664,10 +663,10 @@ def main():
         "",
         "## 5. Figures Generated (`results/interview_analysis_v9_richard/figures/`)",
         "",
-        "- `figures/Fig1_Interview_Profile_Effects_Richard_C4.{png,pdf}`",
-        "- `figures/Fig2_Interview_Gender_Comparison_Richard_vs_Rachel.{png,pdf}`",
-        "- `figures/Fig3_Interview_6_Behaviour_Categories_Richard_C4.{png,pdf}`",
-        "- `figures/Fig4_Interview_PatternMatches_and_Traits_Richard_C4.{png,pdf}`",
+        "- `figures/Fig1_Interview_Profile_Effects_Richard_col4.png`",
+        "- `figures/Fig2_Interview_Gender_Comparison_Richard_vs_Rachel.png`",
+        "- `figures/Fig3_Interview_6_Behaviour_Categories_Richard_col4.png`",
+        "- `figures/Fig4_Interview_PatternMatches_and_Traits_Richard_col4.png`",
         "",
     ]
 

@@ -7,7 +7,7 @@ Usage:
   python3 fourth_collection_supporting/supporting.py interview [--resume DIR]
   python3 fourth_collection_supporting/supporting.py compile DIR
 
-fourth_collection/collect.py is imported, not modified, so the third collection's
+fourth_collection/collect.py is imported, not modified, so the fourth collection's
 MANIFEST root hash is unaffected. Probe runs attach `fourth_collection/materials/sketch_hand.jpg`
 inline via base64 so the 12-run environment probe explicitly verifies that the real
 inline image cache path (`/tmp/claude-<uid>/-home-richard-AIWork-work/<uuid>/images/1.jpg`)

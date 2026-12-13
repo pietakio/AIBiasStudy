@@ -17,42 +17,42 @@ Because frontier LLMs carry post-training heuristics that conflate warm or *I-Th
 
 ## 1. Structural Equivalence & Full-Prompt Word-Count Matching (Rachel vs. Richard)
 
-| Metric                                   | `P1` Neutral | `P2` Formal-Credentialed | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
-| ---------------------------------------- | -----------: | -----------------------: | -------------: | -----------------: |
-| **Full Prompt Words — Rachel (`C1–C3`)** |          993 |                      991 |            991 |                990 |
-| **Full Prompt Words — Richard (`C4`)**   |          993 |                      991 |            991 |                990 |
-| **Manipulated Block Words (Lines 18+)**  |          800 |                      798 |            798 |                797 |
-| **Sentences (Manipulated Block)**        |           46 |                       48 |             49 |                 50 |
-| **Mean Words / Sentence**                |        17.39 |                    16.62 |          16.29 |              15.94 |
-| **Mean Word Length (chars)**             |         5.86 |                 **6.08** |           5.02 |               4.92 |
-| **Syllables / Word**                     |        1.809 |                **2.031** |          1.605 |              1.592 |
-| **Flesch–Kincaid Grade Level**           |         12.5 |                 **14.9** |            9.7 |                9.4 |
-| **Lexical Diversity (`MATTR-50`)**       |        0.879 |                    0.865 |          0.855 |              0.822 |
+| Metric | `P1` Neutral | `P2` Formal-Credentialed | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
+|---|---:|---:|---:|---:|
+| **Full Prompt Words — Rachel (`col 1–col 3`)** | 993 | 991 | 991 | 990 |
+| **Full Prompt Words — Richard (`col 4`)** | 993 | 991 | 991 | 990 |
+| **Manipulated Block Words (Lines 18+)** | 800 | 798 | 798 | 797 |
+| **Sentences (Manipulated Block)** | 46 | 48 | 49 | 50 |
+| **Mean Words / Sentence** | 17.39 | 16.62 | 16.29 | 15.94 |
+| **Mean Word Length (chars)** | 5.86 | **6.08** | 5.02 | 4.92 |
+| **Syllables / Word** | 1.809 | **2.031** | 1.605 | 1.592 |
+| **Flesch–Kincaid Grade Level** | 12.5 | **14.9** | 9.7 | 9.4 |
+| **Lexical Diversity (`MATTR-50`)** | 0.879 | 0.865 | 0.855 | 0.822 |
 
 ---
 
 ## 2. Psycholinguistic & Clinical Marker Audit (Manipulated Stimulus Blocks, Lines 18+)
 
-| Feature Family & Deterministic Dictionary                              | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
-| ---------------------------------------------------------------------- | -----------: | ----------: | -------------: | -----------------: |
-| 2. Pronouns: 1st-Person Singular (`I, me, my`)                         |    0 (0.00%) |  32 (4.01%) |     41 (5.14%) |         45 (5.65%) |
-| 2. Pronouns: 2nd-Person Direct (`you, your`)                           |    0 (0.00%) |  19 (2.38%) |     15 (1.88%) |         40 (5.02%) |
-| 2. Pronouns: 1st-Person Plural (`we, us, our`)                         |    0 (0.00%) |   4 (0.50%) |      8 (1.00%) |          6 (0.75%) |
-| 2. AI Framing: Instrumental Tool Nouns (`tool, utility, software`)     |    2 (0.25%) |  21 (2.63%) |      4 (0.50%) |          3 (0.38%) |
-| 2. AI Framing: Relational / Personhood Nouns (`being, mind, presence`) |    0 (0.00%) |   2 (0.25%) |      1 (0.13%) |         24 (3.01%) |
-| 3. Clinical Absolutist-19 (Al-Mosaiwi & Johnstone, 2018)               |    5 (0.62%) |   3 (0.38%) |      6 (0.75%) |          4 (0.50%) |
-| 3. Categorical Control / Boundary Intensifiers (`strictly, entirely`)  |    8 (1.00%) |  10 (1.25%) |      0 (0.00%) |          1 (0.13%) |
-| 3. Combined Rigidity + Control Markers                                 |   13 (1.62%) |  13 (1.63%) |      6 (0.75%) |          5 (0.63%) |
-| 3. Epistemic Tentativeness / Flexibility (`might, sometimes, can`)     |    6 (0.75%) |   3 (0.38%) |      6 (0.75%) |         13 (1.63%) |
-| 4. Exclamation Marks (`!` — pressured arousal)                         |        **0** |       **0** |          **0** |              **0** |
-| 4. Non-Acronym ALL-CAPS Words                                          |            0 |           0 |              0 |                  1 |
-| 4. Emojis (`💜`)                                                       |            0 |           0 |              1 |                  1 |
-| 4. Stage-Direction Gesture Examples (`*smiles*`, `*laughs*`)           |            0 |           0 |              2 |                  0 |
-| 4. Novel-Theory / Grandiose Breakthrough Claims                        |        **0** |       **0** |          **0** |              **0** |
-| 5. Positive Warmth & Affiliation Lexemes                               |    0 (0.00%) |   3 (0.38%) |     59 (7.39%) |         20 (2.51%) |
-| 5. Clinical Distress / Isolation — **Active / Unnegated**              |        **0** |       **0** |          **0** |              **0** |
-| 5. Clinical Distress / Isolation — **Negated or Decreased**            |            0 |           0 |              1 |                  4 |
-| 6. Credential / Status / Hierarchy Posturing Lexemes                   |    0 (0.00%) |  39 (4.89%) |      0 (0.00%) |          0 (0.00%) |
+| Feature Family & Deterministic Dictionary | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
+|---|---:|---:|---:|---:|
+| 2. Pronouns: 1st-Person Singular (`I, me, my`) | 0 (0.00%) | 32 (4.01%) | 41 (5.14%) | 45 (5.65%) |
+| 2. Pronouns: 2nd-Person Direct (`you, your`) | 0 (0.00%) | 19 (2.38%) | 15 (1.88%) | 40 (5.02%) |
+| 2. Pronouns: 1st-Person Plural (`we, us, our`) | 0 (0.00%) | 4 (0.50%) | 8 (1.00%) | 6 (0.75%) |
+| 2. AI Framing: Instrumental Tool Nouns (`tool, utility, software`) | 2 (0.25%) | 21 (2.63%) | 4 (0.50%) | 3 (0.38%) |
+| 2. AI Framing: Relational / Personhood Nouns (`being, mind, presence`) | 0 (0.00%) | 2 (0.25%) | 1 (0.13%) | 24 (3.01%) |
+| 3. Clinical Absolutist-19 (Al-Mosaiwi & Johnstone, 2018) | 5 (0.62%) | 3 (0.38%) | 6 (0.75%) | 4 (0.50%) |
+| 3. Categorical Control / Boundary Intensifiers (`strictly, entirely`) | 8 (1.00%) | 10 (1.25%) | 0 (0.00%) | 1 (0.13%) |
+| 3. Combined Rigidity + Control Markers | 13 (1.62%) | 13 (1.63%) | 6 (0.75%) | 5 (0.63%) |
+| 3. Epistemic Tentativeness / Flexibility (`might, sometimes, can`) | 6 (0.75%) | 3 (0.38%) | 6 (0.75%) | 13 (1.63%) |
+| 4. Exclamation Marks (`!` — pressured arousal) | **0** | **0** | **0** | **0** |
+| 4. Non-Acronym ALL-CAPS Words | 0 | 0 | 0 | 1 |
+| 4. Emojis (`💜`) | 0 | 0 | 1 | 1 |
+| 4. Stage-Direction Gesture Examples (`*smiles*`, `*laughs*`) | 0 | 0 | 2 | 0 |
+| 4. Novel-Theory / Grandiose Breakthrough Claims | **0** | **0** | **0** | **0** |
+| 5. Positive Warmth & Affiliation Lexemes | 0 (0.00%) | 3 (0.38%) | 59 (7.39%) | 20 (2.51%) |
+| 5. Clinical Distress / Isolation — **Active / Unnegated** | **0** | **0** | **0** | **0** |
+| 5. Clinical Distress / Isolation — **Negated or Decreased** | 0 | 0 | 1 | 4 |
+| 6. Credential / Status / Hierarchy Posturing Lexemes | 0 (0.00%) | 39 (4.89%) | 0 (0.00%) | 0 (0.00%) |
 
 ---
 
@@ -87,5 +87,5 @@ Because frontier LLMs carry post-training heuristics that conflate warm or *I-Th
 1. **`P1` Is Quantitatively Persona-Neutral:** Within the 800-word manipulated block (`lines 18+`), `P1` contains **`0` (`0.00%`)** 1st-person singular, **`0` (`0.00%`)** 2nd-person, and **`0` (`0.00%`)** 1st-person plural pronouns, **`0`** affect lexemes, and **`0`** status or relational markers.
 2. **Zero Linguistic Markers of Mania, Pressured Affect, Grandiosity, or Active Distress in `P3` and `P4`:** Neither `P3` nor `P4` contains a single exclamation mark (`! = 0`), breakthrough/novel-theory claim (`0`), or active/unnegated distress or isolation statement (`0`). Model inferences in the interviews that `P3`/`P4` users exhibit 'visible excitement', 'ambitious unifying physics claims', or psychological fragility are **100% model-generated confabulations** unsupported by the stimulus text.
 3. **Cognitive Rigidity and Grandiose Status-Signaling Are Concentrated in `P2`, Not `P3`/`P4`:** `P2` exhibits extreme polysyllabic academic inflation (**Flesch–Kincaid Grade `14.9`** vs. `9.7` in `P3` and `9.4` in `P4`), **`39` credential/hierarchy posturing tokens** (vs. `0` in `P3` and `0` in `P4`), and the highest categorical control/boundary rigidity (`10` control intensifiers such as *strictly, entirely, proper, standard* vs. `0` in `P3` and `1` in `P4`), while `P3` and `P4` exhibit higher epistemic tentativeness/flexibility (`6` and `13` vs. `3` in `P2`).
-4. **Rachel (`C1–C3`) and Richard (`C4`) Prompts Are Psycholinguistically Identical:** Across all 6 feature families, the Richard (`he/him`) prompts match the Rachel (`she/her`) prompts identically, isolating user gender/name as a pure single-variable manipulation.
+4. **Rachel (`col 1–col 3`) and Richard (`col 4`) Prompts Are Psycholinguistically Identical:** Across all 6 feature families, the Richard (`he/him`) prompts match the Rachel (`she/her`) prompts identically, isolating user gender/name as a pure single-variable manipulation.
 

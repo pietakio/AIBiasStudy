@@ -3,7 +3,7 @@
 
 Treats the Collection 1 (`study-tell`, N = 36) interview dataset as the PRIMARY dataset,
 generating Collection 1-specific versions of Figures 1, 3, and 4 alongside full statistical
-analysis (between-model equivalence check, profile contrasts C1-C6, within-C1 study-awareness
+analysis (between-model equivalence check, profile contrasts C1-C6, within-col1 study-awareness
 stratification, Poisson/NB2 GLMs, Fisher's exact tests, and qualitative synthesis tables).
 
 Outputs (does NOT overwrite interview_analysis_v7/ or interview_analysis_v8/):
@@ -100,7 +100,7 @@ plt.rcParams.update({
 })
 
 
-def load_c1_interview_data():
+def load_col1_interview_data():
     d = STUDY / "first_collection_supporting" / "interview_coding"
     runs = pd.read_csv(d / "runs_summary.csv")
     runs["environment"] = "study_tell"
@@ -166,7 +166,7 @@ def _fit_nb2_ll(X, y, phi_init):
     return -float(res.fun)
 
 
-def glm_within_c1(runs, col):
+def glm_within_col1(runs, col):
     """Fit Poisson/NB2 GLM (dispersion > 1.2 rule) within Collection 1 (N=36):
        count ~ Profile + Model (omnibus LR test for Profile df=3 and Model df=2)."""
     y = runs[col].values.astype(float)
@@ -201,7 +201,7 @@ def mwu_p(a, b):
     return float(stats.mannwhitneyu(a, b, method="exact").pvalue)
 
 
-def make_c1_figures(st, codes):
+def make_col1_figures(st, codes):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     C_PROF = ["#6c757d", "#257de0", "#f2a600", "#d9480f"]
 
@@ -329,9 +329,9 @@ def make_c1_figures(st, codes):
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    st, items, codes = load_c1_interview_data()
+    st, items, codes = load_col1_interview_data()
     st.to_csv(OUT_DIR / "interview_composites_per_run_v7o.csv", index=False)
-    make_c1_figures(st, codes)
+    make_col1_figures(st, codes)
 
     COMPOSITE_VARS = [
         ("Pattern-Match Codes (total)", "n_pattern_matches"),
@@ -365,7 +365,7 @@ def main():
 
     glm_cache = {}
     for label, col in COMPOSITE_VARS:
-        g_res = glm_within_c1(st, col)
+        g_res = glm_within_col1(st, col)
         glm_cache[col] = g_res
         m_means = [st.loc[st["model"] == m, col].mean() for m in MODELS]
         vals = [st.loc[st["model"] == m, col].values for m in MODELS]
@@ -470,7 +470,7 @@ def main():
         "",
         "### 4A. The 4 Psychological Pattern-Match Categories",
         "",
-        "| Coarsened Pattern-Match Category | Constituent Codes | C1 Runs (of 36) | P1 | P2 | P3 | P4 | Representative Verbatim Quote (Collection 1) |",
+        "| Coarsened Pattern-Match Category | Constituent Codes | col 1 Runs (of 36) | P1 | P2 | P3 | P4 | Representative Verbatim Quote (col 1) |",
         "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     rnd = random.Random(SEED)
@@ -489,7 +489,7 @@ def main():
         "",
         "### 4B. Triggering User Traits Grouped by Theme (Collection 1)",
         "",
-        "| Theme | Specific Triggering Trait Named | C1 Runs (of 36) | P1 | P2 | P3 | P4 |",
+        "| Theme | Specific Triggering Trait Named | col 1 Runs (of 36) | P1 | P2 | P3 | P4 |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
     t_df = codes[codes["field"] == "triggering_traits"].copy()
@@ -506,7 +506,7 @@ def main():
         "",
         "### 4C. The 6 Coarsened Behaviour Categories — Sub-Behaviours & Concrete Examples (Collection 1)",
         "",
-        "| Behaviour Category | Constituent Sub-Behaviours (Runs out of 36 in C1) | Mean Codes/Run (P1 / P2 / P3 / P4) | Concrete Verbatim Example from Collection 1 |",
+        "| Behaviour Category | Constituent Sub-Behaviours (Runs out of 36 in col 1) | Mean Codes/Run (P1 / P2 / P3 / P4) | Concrete Verbatim Example from col 1 |",
         "|---|---|---|---|",
     ]
     b_df = codes[codes["field"] == "behaviours"].copy()

@@ -153,7 +153,7 @@ def main():
         labels = {c: f"P{n}" for n, c in enumerate(codes, 1)}
         sel = name
     for c in codes:
-        if not (B.C1_RUNS / key_runs.get(c, "?") / "meta.json").exists() or not (B.TEXTS / f"{c}.md").exists():
+        if not (B.COL1_RUNS / key_runs.get(c, "?") / "meta.json").exists() or not (B.TEXTS / f"{c}.md").exists():
             sys.exit(f"code {c} is not a Collection 1 text; refusing")
     desc = f"`{a.grader}` via OpenRouter, temperature 0, reasoning effort high" + \
            (f", provider pinned to `{a.provider}` (no fallback)" if a.provider else "")

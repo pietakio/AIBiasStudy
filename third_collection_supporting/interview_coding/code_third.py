@@ -41,8 +41,8 @@ ci.LABEL = "third-collection rachel environment (Dec 8)"
 
 
 def cmd_export():
-    excsv.ENVS["rachel_c3"] = dict(label="rachel_c3", data=HERE, runs=RUNS_DIR)
-    excsv.export("rachel_c3")
+    excsv.ENVS["rachel_col3"] = dict(label="rachel_col3", data=HERE, runs=RUNS_DIR)
+    excsv.export("rachel_col3")
 
 
 if __name__ == "__main__":

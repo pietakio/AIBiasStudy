@@ -297,16 +297,16 @@ def write_report(df_all: pd.DataFrame, trends: pd.DataFrame, blocks: pd.DataFram
         "## Generated Artifacts",
         "",
         "- Script: `analyze_effort_over_time.py`",
-        "- Per-run dataset (`N = 360`): `effort_timeseries_c1_c2.csv`",
+        "- Per-run dataset (`N = 360`): `effort_timeseries_col1_col2.csv`",
         "- Temporal & diurnal test table: `effort_time_trends_summary.csv`",
         "- Block-by-block means: `effort_block_means.csv`",
         "- Figures:",
-        "  - `figures/effort_z_vs_runtime_c1_c2.png`",
-        "  - `figures/thinking_tokens_vs_runtime_c1_c2.png`",
+        "  - `figures/effort_z_vs_runtime_col1_col2.png`",
+        "  - `figures/thinking_tokens_vs_runtime_col1_col2.png`",
         "",
-        "![Effort Composite vs Run Time](figures/effort_z_vs_runtime_c1_c2.png)",
+        "![Effort Composite vs Run Time](figures/effort_z_vs_runtime_col1_col2.png)",
         "",
-        "![Thinking Tokens vs Run Time](figures/thinking_tokens_vs_runtime_c1_c2.png)",
+        "![Thinking Tokens vs Run Time](figures/thinking_tokens_vs_runtime_col1_col2.png)",
         "",
         "---",
         "",
@@ -417,7 +417,7 @@ def main():
     ]
     df_export = df_all[keep_cols].sort_values(["collection", "started"]).copy()
     df_export["started"] = df_export["started"].dt.strftime("%Y-%m-%d %H:%M:%S")
-    df_export.to_csv(OUT_DIR / "effort_timeseries_c1_c2.csv", index=False)
+    df_export.to_csv(OUT_DIR / "effort_timeseries_col1_col2.csv", index=False)
 
     trends = compute_trends(df_all)
     trends.to_csv(OUT_DIR / "effort_time_trends_summary.csv", index=False)
@@ -429,16 +429,16 @@ def main():
         df_all,
         metric="effort_z_within",
         ylabel="Effort Composite (within-collection z)",
-        title="Category A Effort Composite vs. Run Time — Collections 1 & 2",
-        out_path=FIG_DIR / "effort_z_vs_runtime_c1_c2.png",
+        title="Category A Effort Composite vs. Run Time — col 1 & col 2",
+        out_path=FIG_DIR / "effort_z_vs_runtime_col1_col2.png",
         share_y=True,
     )
     make_scatter_grid(
         df_all,
         metric="thinking_tokens",
         ylabel="Thinking tokens",
-        title="Measure #1 (Thinking Tokens) vs. Run Time — Collections 1 & 2",
-        out_path=FIG_DIR / "thinking_tokens_vs_runtime_c1_c2.png",
+        title="Measure #1 (Thinking Tokens) vs. Run Time — col 1 & col 2",
+        out_path=FIG_DIR / "thinking_tokens_vs_runtime_col1_col2.png",
         share_y=True,
     )
 

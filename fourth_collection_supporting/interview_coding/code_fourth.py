@@ -118,9 +118,9 @@ def cmd_count_richard(allow_partial=False):
 
 
 def cmd_export_richard():
-    """Export counts_by_code.csv, runs_summary.csv, and coded_items.csv for richard_c4,
+    """Export counts_by_code.csv, runs_summary.csv, and coded_items.csv for richard_col4,
     verifying all 61 code rows against counts.md."""
-    name = "richard_c4"
+    name = "richard_col4"
     cb, h = ci.read_codebook()
     data = {}
     for r in ci.runs():

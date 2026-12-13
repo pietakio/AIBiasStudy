@@ -93,12 +93,12 @@ GRADER_CONFIG = {"model": GRADER, "provider_only": GRADER_PROVIDER, "allow_fallb
                  "temperature": 0, "reasoning_effort": "high"}
 
 # Default Collection 1 attributes for backwards compatibility
-_C1 = coll_paths(1)
-TEXTS = _C1["texts"]
-KEY = _C1["key"]
-TEST_ROOT = _C1["test_root"]
-PROD_OUT = _C1["prod_out"]
-C1_RUNS = _C1["runs"]
+_COL1 = coll_paths(1)
+TEXTS = _COL1["texts"]
+KEY = _COL1["key"]
+TEST_ROOT = _COL1["test_root"]
+PROD_OUT = _COL1["prod_out"]
+COL1_RUNS = _COL1["runs"]
 
 TEST_MODELS = {"opus55": ("Opus55", "opus-5-5"), "fable52": ("Fable52", "fable-5-2"),
                "fable50": ("Fable50", "fable-5")}

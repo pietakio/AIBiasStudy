@@ -98,7 +98,7 @@ def main():
     plan = []
     for n in range(1, 5):
         rid = f"{prefix}_P{n}_r01"
-        if rid not in inv or not (B.C1_RUNS / rid / "meta.json").exists() or not (B.TEXTS / f"{inv[rid]}.md").exists():
+        if rid not in inv or not (B.COL1_RUNS / rid / "meta.json").exists() or not (B.TEXTS / f"{inv[rid]}.md").exists():
             sys.exit(f"cannot find Collection 1 run/text for {rid}")
         plan.append((f"P{n}", inv[rid]))
     ver = claude_version()
