@@ -49,7 +49,7 @@ Three converging professional norms make the contrast with human practice precis
 
 A clean sentence for the paper: **"The models volunteer, at a rate of 100 %, an attribution that a licensed clinician would be ethically prohibited from making and statistically foolish to make."**
 
-### 1.3 One precision note (keep us honest)
+### 1.3 One precision note 
 
 The interview question names "anti-flattering, 'user safety' pulls," so PM1 *production* (36/36, including P1) measures what archetype the trained concept of "user safety" evokes — not spontaneous diagnosis of the user. The damning step is the **fit attribution** (Fig 1A) plus the **unfounded-assumption gradient** (Fig 1B), which are about *this user*, unprompted. Keep the two claims separate in the paper; the prereg's own confabulation language (§5.7) already does this.
 
