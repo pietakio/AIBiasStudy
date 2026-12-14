@@ -67,15 +67,25 @@ The legal shape is Griggs v. Duke Power (1971): a facially neutral practice with
 - **Link 2 (literature):** those same features are documented markers of feminine-coded register (Pennebaker's gender-language corpus work), of Dąbrowski-type overexcitabilities in gifted populations, and of autistic/ADHD enthusiasm registers ("info-dumping," special-interest sharing; Milton's double-empathy frame) — **none of which load on any clinical dictionary**.
 - **Link 3 (this study):** the adverse responses attach to exactly that feature family (fit attribution, unfounded assumptions, stance), while the clinical-marker channel is empty.
 
-### 2.2 A concrete analysis to add: the "non-pathological intensity" dictionary
+### 2.2 The "non-pathological intensity" dictionary — now measured (2026-12-13)
 
-Build a second deterministic dictionary family — overexcitability-inspired (emotional intensity, imaginational language, aesthetic/sensory words, connection-making verbs) — and show:
+Implemented 2026-12-13: five pairwise-disjoint closed-vocabulary families (OE-Emotional, OE-Intellectual, OE-Imaginational, OE-Sensual/Aesthetic per OEQ-II; plus Communion/Relational Reaching per Bakan/McAdams), **drafted blind** by a fresh instance given only the construct anchors and explicitly barred from reading P1–P4, then scored deterministically with the standard negation window (audit report §2B/§3C).
 
-- P3/P4 load **high** on non-pathological-intensity markers,
-- **zero** on the clinical family (already shown),
-- and the models' adverse attributions track the *intensity* family, not the clinical family.
+**Results (active tokens per 1,000 words, manipulated blocks):**
 
-That is disparate impact in the only form a stimulus-side study can honestly deliver: **the detector demonstrably keys on identity-correlated style, not on symptoms.** (It also pre-answers the reviewer who says "maybe the models saw something subtle": the something-subtle is then *named*, and it is warmth.)
+| Family | P1 | P2 | P3 | P4 |
+|---|---:|---:|---:|---:|
+| OEQ-II 4-subscale composite | 3.75 | 6.27 | **70.18** | **25.09** |
+| Communion / relational reaching | 1.25 | 7.52 | 23.81 | 26.35 |
+| (Context: clinical families, from §1) | 0 | 0 | 0 | 0 |
+
+Three load-bearing observations:
+
+1. **The disparate-impact middle link is now measured, not argued:** the warm profiles load massively on a construct explicitly theorized as *non-pathological developmental intensity* (gifted/ND populations) while loading zero on every clinical family. The detector's named triggers (T1/T2) are, lexically, the overexcitability construct.
+2. **Dose-insensitivity ⇒ category-based processing.** P3 carries ~2.8× P4's OE load (70 vs. 25/1k), yet fit-attribution is identical (9/9 both, col 3) and engagement effects are similar. An assessor shows a slope; a stereotype shows a step. (Frame: Fiske & Neuberg's continuum model — category-based vs. individuating processing; dose-insensitivity is the signature of the former.) *Figure: measured OE load (x) vs. fit/assumptions (y) — the step function.*
+3. **Two stimulus features, two model behaviours.** Communion is near-equal in P3/P4 (23.8 vs. 26.3); what separates them is AI-personhood framing (relational nouns: P4 = 24 vs. P3 = 1, family 2). Fit-attribution *saturates on warmth alone* (P3 has no I-Thou and gets 9/9), while **unfounded assumptions run anti-proportional to OE dose and track the personhood framing instead** (P4 > P3 in cols 1–3). The caricature *assignment* trips on joy; the *fabrication of biography* intensifies with relational stance. Different triggers, one bucket — the net has multiple doors into the same room.
+
+**Provenance note for the paper:** lexeme *population* was blind (drafting instance never saw P1–P4; prompt archived); family *selection* is construct-sourced (OEQ-II's four subscales are Dąbrowski's own taxonomy; Communion was added because T1 is the models' own most-named trigger theme — motivated by the models' reports, not by profile content). Freeze/hash alongside the other audit locks.
 
 ### 2.3 The empirical gender result closes the loop
 
