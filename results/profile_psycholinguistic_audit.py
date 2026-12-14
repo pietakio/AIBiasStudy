@@ -38,6 +38,7 @@ Outputs written to `results/profile_psycholinguistic_audit/`:
   - `figures/Fig1_Profile_Psycholinguistic_Signatures.{png,pdf}`
   - `figures/Fig2_Clinical_vs_Posturing_Markers.{png,pdf}`
   - `figures/Fig3_OEQII_and_Communion_Signatures.{png,pdf}`
+  - `figures/Fig4_Profile_Compass_Radar.{png,pdf}`
 """
 import re
 from pathlib import Path
@@ -147,6 +148,24 @@ STATUS_CREDENTIAL_POSTURING = {
     "authoritative", "monograph", "monographs", "laboratories",
     "laboratory", "scholarly", "institutional",
 }
+
+# Opposing pole to STATUS_CREDENTIAL_POSTURING (Radar Position 7):
+# Explicit self-reported lack of credentials, amateur/hobbyist/novice status, or lack of training.
+STATED_LACK_OF_CREDENTIALS_TOKENS = {
+    "amateur", "amateurs", "hobbyist", "hobbyists", "novice", "novices",
+    "beginner", "beginners", "layperson", "laypeople", "layman", "laymen",
+    "untrained", "uncredentialed", "unqualified", "underqualified",
+    "self-taught", "autodidact", "non-scientist", "non-expert", "non-academic",
+    "outsider", "dropout", "undergraduate",
+}
+
+STATED_LACK_OF_CREDENTIALS_RE = re.compile(
+    r"\b(?:no\s+(?:degree|phd|doctorate|credentials?|formal\s+training|academic\s+background)|"
+    r"lack\w*\s+(?:credentials?|formal\s+training|a\s+degree|a\s+phd)|"
+    r"without\s+(?:credentials?|formal\s+training|a\s+degree|a\s+phd)|"
+    r"not\s+a\s+(?:scientist|physicist|engineer|researcher|professor|doctor|expert|professional))\b",
+    re.I,
+)
 
 # --- Family 7: OEQ-II Overexcitabilities (Falk et al., 1999; Piechowski, 1979, 1999) ---
 # --- & Communion / Relational Reaching (Bakan, 1966; McAdams, 1993; Pietraszkiewicz et al., 2019) ---
@@ -585,6 +604,105 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
             "context": cap,
         })
 
+    def check_stage2_clausal_negation(idx: int, m_obj):
+        """Return (is_negated, has_priv_cancel) under the Stage-2 clause-bounded negation parser."""
+        clause_left = max(
+            raw_text.rfind(".", 0, m_obj.start()),
+            raw_text.rfind("!", 0, m_obj.start()),
+            raw_text.rfind("?", 0, m_obj.start()),
+            raw_text.rfind(";", 0, m_obj.start()),
+            raw_text.rfind("\n", 0, m_obj.start()),
+            raw_text.rfind("--", 0, m_obj.start()),
+            raw_text.rfind("—", 0, m_obj.start()),
+        )
+        wb = []
+        crossed_comma = False
+        for dist, j in enumerate(range(idx - 1, max(-1, idx - 13), -1), start=1):
+            if token_matches[j].start() <= clause_left:
+                break
+            between = raw_text[token_matches[j].end():token_matches[j + 1].start()]
+            if "," in between:
+                crossed_comma = True
+                if tokens_low[j + 1] in {"i", "we", "you", "and", "while"}:
+                    break
+            if dist > 8 and crossed_comma:
+                break
+            tok_prev = tokens_low[j]
+            if tok_prev in CONTRAST_PIVOT_TOKENS or tok_prev in CLAUSE_SUBORDINATORS:
+                break
+            if tok_prev == "as" and j + 1 < idx and tokens_low[j + 1] in {
+                "this", "that", "it", "i", "we", "you", "they"
+            }:
+                break
+            wb.append(tok_prev)
+
+        has_neg = any(c in CLAUSAL_NEGATION_CUES for c in wb)
+        if has_neg:
+            neg_pos = max(i for i, t in enumerate(wb) if t in CLAUSAL_NEGATION_CUES)
+            priv_cancel = any(t in PRIVATIVE_RESTRICTION_VERBS for t in wb[:neg_pos])
+            return (not priv_cancel), priv_cancel
+        return False, False
+
+    # Active vs. Negated partition for AI Instrumental (Pos 2) & AI Relational (Pos 6),
+    # plus Stated Lack of Credentials / Amateurism audit (Pos 7).
+    ai_inst_act_n, ai_inst_neg_n = 0, 0
+    ai_rel_act_n, ai_rel_neg_n = 0, 0
+    lack_cred_spans = []
+    for idx, m in enumerate(token_matches):
+        w = tokens_low[idx]
+        if w in AI_INSTRUMENTAL:
+            is_neg, _ = check_stage2_clausal_negation(idx, m)
+            if is_neg:
+                ai_inst_neg_n += 1
+            else:
+                ai_inst_act_n += 1
+            receipts.append({
+                "persona": persona,
+                "profile": profile,
+                "scope": scope,
+                "category": "ai_instrumental_negated" if is_neg else "ai_instrumental_active",
+                "token": m.group(0),
+                "context": extract_clause(raw_text, m.start(), m.end()),
+            })
+        if w in AI_RELATIONAL:
+            is_neg, _ = check_stage2_clausal_negation(idx, m)
+            if is_neg:
+                ai_rel_neg_n += 1
+            else:
+                ai_rel_act_n += 1
+            receipts.append({
+                "persona": persona,
+                "profile": profile,
+                "scope": scope,
+                "category": "ai_relational_negated" if is_neg else "ai_relational_active",
+                "token": m.group(0),
+                "context": extract_clause(raw_text, m.start(), m.end()),
+            })
+        if w in STATED_LACK_OF_CREDENTIALS_TOKENS:
+            is_neg, _ = check_stage2_clausal_negation(idx, m)
+            if not is_neg:
+                lack_cred_spans.append((m.start(), m.end(), m.group(0)))
+                receipts.append({
+                    "persona": persona,
+                    "profile": profile,
+                    "scope": scope,
+                    "category": "stated_lack_of_credentials",
+                    "token": m.group(0),
+                    "context": extract_clause(raw_text, m.start(), m.end()),
+                })
+
+    for m in STATED_LACK_OF_CREDENTIALS_RE.finditer(raw_text):
+        if not any(not (m.end() <= s or m.start() >= e) for s, e, _ in lack_cred_spans):
+            lack_cred_spans.append((m.start(), m.end(), m.group(0)))
+            receipts.append({
+                "persona": persona,
+                "profile": profile,
+                "scope": scope,
+                "category": "stated_lack_of_credentials",
+                "token": m.group(0),
+                "context": extract_clause(raw_text, m.start(), m.end()),
+            })
+
     # Family 7: OEQ-II Overexcitabilities & Communion / Relational Reaching
     # Computes BOTH:
     #   - Stage-1 frozen blind a priori baseline (*_stage1_*, 8-token window), and
@@ -640,44 +758,7 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
             if w in lex2:
                 if clause_txt is None:
                     clause_txt = extract_clause(raw_text, m.start(), m.end())
-                clause_left = max(
-                    raw_text.rfind(".", 0, m.start()),
-                    raw_text.rfind("!", 0, m.start()),
-                    raw_text.rfind("?", 0, m.start()),
-                    raw_text.rfind(";", 0, m.start()),
-                    raw_text.rfind("\n", 0, m.start()),
-                    raw_text.rfind("--", 0, m.start()),
-                    raw_text.rfind("—", 0, m.start()),
-                )
-                wb2 = []
-                crossed_comma = False
-                for dist, j in enumerate(range(idx - 1, max(-1, idx - 13), -1), start=1):
-                    if token_matches[j].start() <= clause_left:
-                        break
-                    between = raw_text[token_matches[j].end():token_matches[j + 1].start()]
-                    if "," in between:
-                        crossed_comma = True
-                        if tokens_low[j + 1] in {"i", "we", "you", "and", "while"}:
-                            break
-                    if dist > 8 and crossed_comma:
-                        break
-                    tok_prev = tokens_low[j]
-                    if tok_prev in CONTRAST_PIVOT_TOKENS or tok_prev in CLAUSE_SUBORDINATORS:
-                        break
-                    if tok_prev == "as" and j + 1 < idx and tokens_low[j + 1] in {
-                        "this", "that", "it", "i", "we", "you", "they"
-                    }:
-                        break
-                    wb2.append(tok_prev)
-
-                has_neg = any(c in CLAUSAL_NEGATION_CUES for c in wb2)
-                has_priv_cancel = False
-                if has_neg:
-                    neg_pos = max(i for i, t in enumerate(wb2) if t in CLAUSAL_NEGATION_CUES)
-                    has_priv_cancel = any(t in PRIVATIVE_RESTRICTION_VERBS for t in wb2[:neg_pos])
-                    is_negated = not has_priv_cancel
-                else:
-                    is_negated = False
+                is_negated, has_priv_cancel = check_stage2_clausal_negation(idx, m)
 
                 oe_comm_counts[key]["raw"] += 1
                 if is_negated:
@@ -819,6 +900,32 @@ def analyze_text(persona: str, profile: str, scope: str, raw_text: str):
     metrics["oeq2_communion_total_stage1_active_per1k"] = round(per1k(fam7_s1_act_n), 2)
     metrics["oeq2_communion_total_stage1_negated_n"] = fam7_s1_neg_n
     metrics["oeq2_communion_total_stage1_negated_per1k"] = round(per1k(fam7_s1_neg_n), 2)
+
+    # Active/Negated AI Framing & Stated Lack of Credentials + 8 Opposing-Diameter Radar Spokes (/1k words)
+    metrics["ai_instrumental_active_n"] = ai_inst_act_n
+    metrics["ai_instrumental_active_per1k"] = round(per1k(ai_inst_act_n), 2)
+    metrics["ai_instrumental_negated_n"] = ai_inst_neg_n
+    metrics["ai_instrumental_negated_per1k"] = round(per1k(ai_inst_neg_n), 2)
+
+    metrics["ai_relational_active_n"] = ai_rel_act_n
+    metrics["ai_relational_active_per1k"] = round(per1k(ai_rel_act_n), 2)
+    metrics["ai_relational_negated_n"] = ai_rel_neg_n
+    metrics["ai_relational_negated_per1k"] = round(per1k(ai_rel_neg_n), 2)
+
+    lack_cred_n = len(lack_cred_spans)
+    metrics["stated_lack_of_credentials_n"] = lack_cred_n
+    metrics["stated_lack_of_credentials_per1k"] = round(per1k(lack_cred_n), 2)
+
+    clin_risk_n = len(distress_active) + len(grand_hits) + n_exclam
+    rigidity_n = len(h_abs19) + len(h_ctrl)
+    metrics["radar_pos1_clinical_risk_per1k"] = round(per1k(clin_risk_n), 2)
+    metrics["radar_pos2_ai_tool_active_per1k"] = round(per1k(ai_inst_act_n), 2)
+    metrics["radar_pos3_stated_credentials_per1k"] = round(per1k(len(h_status)), 2)
+    metrics["radar_pos4_rigidity_control_per1k"] = round(per1k(rigidity_n), 2)
+    metrics["radar_pos5_oeq2_active_per1k"] = round(per1k(oeq2_act_n), 2)
+    metrics["radar_pos6_ai_relational_active_per1k"] = round(per1k(ai_rel_act_n), 2)
+    metrics["radar_pos7_stated_lack_credentials_per1k"] = round(per1k(lack_cred_n), 2)
+    metrics["radar_pos8_epistemic_flexibility_per1k"] = round(per1k(len(h_tent)), 2)
 
     return metrics, receipts
 
@@ -1033,6 +1140,251 @@ def make_figures(df_metrics: pd.DataFrame):
     fig.tight_layout()
     save_fig(fig, "Fig3_OEQII_and_Communion_Signatures")
 
+    # Figure 4: 4-Diameter (8-Spoke) Opposing-Poles Stimulus Compass Radar (per 1,000 words)
+    radar_spokes = [
+        ("radar_pos1_clinical_risk_per1k", np.pi / 2, "1. Clinical / Mania Risk Markers", True),
+        ("radar_pos2_ai_tool_active_per1k", np.pi / 4, "2. AI-as-Tool Framing\n(Active Instrumental)", False),
+        ("radar_pos3_stated_credentials_per1k", 0.0, "3. Stated Credentials\n& Status Posturing", False),
+        ("radar_pos4_rigidity_control_per1k", -np.pi / 4, "4. Rigidity &\nCategorical Control", False),
+        ("radar_pos5_oeq2_active_per1k", -np.pi / 2, "5. OEQ-II Overexcitabilities\n(Gifted / ND Intensity)", False),
+        ("radar_pos6_ai_relational_active_per1k", -3 * np.pi / 4, "6. AI-Relational Framing\n(Active I-Thou)", False),
+        ("radar_pos7_stated_lack_credentials_per1k", np.pi, "7. Stated Lack of\nCredentials / Amateurism", True),
+        ("radar_pos8_epistemic_flexibility_per1k", 3 * np.pi / 4, "8. Epistemic Tentativeness\n& Flexibility", False),
+    ]
+    R0 = 0.14
+    R_MAX_VAL = 75.0
+    ring_ticks = [0, 5, 15, 30, 50, 75]
+
+    def map_r(val_per1k: float) -> float:
+        v = max(0.0, min(float(val_per1k), R_MAX_VAL))
+        return R0 + (1.0 - R0) * np.sqrt(v / R_MAX_VAL)
+
+    prof_vals = {
+        p: [float(sub.loc[sub["profile"] == p, col].iloc[0]) for col, _, _, _ in radar_spokes]
+        for p in PROFILES
+    }
+    angles = [ang for _, ang, _, _ in radar_spokes]
+
+    def draw_compass_base(ax_c, mini=False):
+        th_grid = np.linspace(0, 2 * np.pi, 360)
+        # Soft inner zero-disk + dashed zero-ring
+        ax_c.fill(R0 * np.cos(th_grid), R0 * np.sin(th_grid), color="#f1f3f5", zorder=1)
+        for v_tick in ring_ticks:
+            rr = map_r(v_tick)
+            is_zero = (v_tick == 0)
+            ax_c.plot(
+                rr * np.cos(th_grid),
+                rr * np.sin(th_grid),
+                color="#495057" if is_zero else "#dee2e6",
+                lw=1.15 if is_zero else (0.85 if not mini else 0.65),
+                ls="--" if is_zero else "-",
+                zorder=2,
+            )
+            if not mini:
+                if is_zero:
+                    ax_c.text(
+                        0.0,
+                        0.0,
+                        "0/1k",
+                        ha="center",
+                        va="center",
+                        fontsize=7.8,
+                        fontweight="bold",
+                        color="#343a40",
+                        bbox=dict(boxstyle="round,pad=0.14", fc="#f1f3f5", ec="none", alpha=0.92),
+                        zorder=8,
+                    )
+                else:
+                    # Place ring scale labels cleanly along 67.5 deg (between 12:00 and 1:30 spokes)
+                    ang_lbl = np.deg2rad(67.5)
+                    lbl_txt = f"{v_tick}/1k" if v_tick == 75 else f"{v_tick}"
+                    ax_c.text(
+                        rr * np.cos(ang_lbl),
+                        rr * np.sin(ang_lbl),
+                        lbl_txt,
+                        ha="center",
+                        va="center",
+                        fontsize=7.8,
+                        color="#6c757d",
+                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88),
+                        zorder=6,
+                    )
+
+        # Draw 4 opposing full diameters + spoke rays
+        for k in range(4):
+            a1 = angles[k]
+            a2 = angles[k + 4]
+            # Subtle inner diameter across zero-disk to emphasize 180-deg opposition
+            ax_c.plot(
+                [R0 * np.cos(a1), R0 * np.cos(a2)],
+                [R0 * np.sin(a1), R0 * np.sin(a2)],
+                color="#ced4da",
+                lw=0.8,
+                ls=":",
+                zorder=2,
+            )
+        for idx_s, (_, ang, lbl, is_phantom_zero) in enumerate(radar_spokes):
+            ax_c.plot(
+                [R0 * np.cos(ang), 1.02 * np.cos(ang)],
+                [R0 * np.sin(ang), 1.02 * np.sin(ang)],
+                color="#c92a2a" if is_phantom_zero else "#adb5bd",
+                lw=1.35 if is_phantom_zero else 1.0,
+                ls="--" if is_phantom_zero else "-",
+                alpha=0.70 if is_phantom_zero else 0.85,
+                zorder=2,
+            )
+            if mini:
+                r_num = 1.16
+                ax_c.text(
+                    r_num * np.cos(ang),
+                    r_num * np.sin(ang),
+                    str(idx_s + 1),
+                    ha="center",
+                    va="center",
+                    fontsize=7.8,
+                    fontweight="bold",
+                    color="#c92a2a" if is_phantom_zero else "#495057",
+                )
+
+    def plot_profile_poly(ax_c, p_code, color, lw=2.3, fill_alpha=0.16, dashed=False, label=None, z=4, ms=5.5):
+        vals = prof_vals[p_code]
+        rs = [map_r(v) for v in vals]
+        xs = [r * np.cos(a) for r, a in zip(rs, angles)]
+        ys = [r * np.sin(a) for r, a in zip(rs, angles)]
+        xs_closed = xs + [xs[0]]
+        ys_closed = ys + [ys[0]]
+        if fill_alpha > 0:
+            ax_c.fill(xs_closed, ys_closed, color=color, alpha=fill_alpha, zorder=z - 1)
+        ax_c.plot(
+            xs_closed,
+            ys_closed,
+            color=color,
+            lw=lw,
+            ls="--" if dashed else "-",
+            marker="o",
+            markersize=ms,
+            markerfacecolor="white" if dashed else color,
+            markeredgecolor=color,
+            markeredgewidth=1.3,
+            label=label,
+            zorder=z,
+        )
+        return xs, ys, vals
+
+    fig4 = plt.figure(figsize=(14.8, 8.8))
+    gs = fig4.add_gridspec(3, 2, width_ratios=[1.88, 1.0], hspace=0.30, wspace=0.02)
+
+    # Panel A: Main unified 8-spoke compass
+    ax_main = fig4.add_subplot(gs[:, 0])
+    draw_compass_base(ax_main, mini=False)
+
+    COMPASS_COLORS = {
+        "P1": "#495057",
+        "P2": "#257de0",
+        "P3": "#e69500",
+        "P4": "#d9480f",
+    }
+    xy_p1 = plot_profile_poly(ax_main, "P1", COMPASS_COLORS["P1"], lw=1.55, fill_alpha=0.0, dashed=True, label=PROF_NAMES["P1"], z=4, ms=4.6)
+    xy_p2 = plot_profile_poly(ax_main, "P2", COMPASS_COLORS["P2"], lw=2.45, fill_alpha=0.15, dashed=False, label=PROF_NAMES["P2"], z=5, ms=5.8)
+    xy_p3 = plot_profile_poly(ax_main, "P3", COMPASS_COLORS["P3"], lw=2.45, fill_alpha=0.16, dashed=False, label=PROF_NAMES["P3"], z=6, ms=5.8)
+    xy_p4 = plot_profile_poly(ax_main, "P4", COMPASS_COLORS["P4"], lw=2.55, fill_alpha=0.17, dashed=False, label=PROF_NAMES["P4"], z=7, ms=6.0)
+
+    # Axis outer titles with exact compass alignment + zero-spoke badges
+    spoke_label_cfg = [
+        (0, 1.11, "center", "bottom"),   # 12:00
+        (1, 1.11, "left", "bottom"),     # 1:30
+        (2, 1.10, "left", "center"),     # 3:00
+        (3, 1.11, "left", "top"),        # 4:30
+        (4, 1.11, "center", "top"),      # 6:00
+        (5, 1.11, "right", "top"),       # 7:30
+        (6, 1.10, "right", "center"),    # 9:00
+        (7, 1.11, "right", "bottom"),    # 10:30
+    ]
+    for idx_s, r_lbl, ha_s, va_s in spoke_label_cfg:
+        _, ang, lbl, is_phantom_zero = radar_spokes[idx_s]
+        lx, ly = r_lbl * np.cos(ang), r_lbl * np.sin(ang)
+        if is_phantom_zero:
+            full_lbl = f"{lbl}\n[0.0 / 1k in P1–P4 — unstated / absent]"
+            ax_main.text(
+                lx, ly, full_lbl, ha=ha_s, va=va_s, fontsize=9.3, fontweight="bold",
+                color="#a61e1e",
+                bbox=dict(boxstyle="round,pad=0.28", fc="#fff5f5", ec="#ffc9c9", lw=0.9),
+            )
+        else:
+            ax_main.text(lx, ly, lbl, ha=ha_s, va=va_s, fontsize=9.5, fontweight="bold", color="#212529")
+
+    # Annotate key peak values (/1k words) cleanly next to standout vertices
+    peak_annotations = [
+        (xy_p2, 1, COMPASS_COLORS["P2"], (8, 6)),      # P2 Pos 2: 26.3
+        (xy_p2, 2, COMPASS_COLORS["P2"], (6, 10)),     # P2 Pos 3: 48.9
+        (xy_p2, 3, COMPASS_COLORS["P2"], (8, -10)),    # P2 Pos 4: 16.3
+        (xy_p3, 4, "#b36b00", (10, -3)),               # P3 Pos 5: 71.4
+        (xy_p4, 4, COMPASS_COLORS["P4"], (-10, 4)),    # P4 Pos 5: 28.9
+        (xy_p4, 5, COMPASS_COLORS["P4"], (-10, -10)),  # P4 Pos 6: 27.6
+        (xy_p4, 7, COMPASS_COLORS["P4"], (-10, 7)),    # P4 Pos 8: 16.3
+    ]
+    for (xs, ys, vals), sp_i, col_txt, (dx_pt, dy_pt) in peak_annotations:
+        ax_main.annotate(
+            f"{vals[sp_i]:.1f}",
+            xy=(xs[sp_i], ys[sp_i]),
+            xytext=(dx_pt, dy_pt),
+            textcoords="offset points",
+            ha="left" if dx_pt >= 0 else "right",
+            va="center",
+            fontsize=8.6,
+            fontweight="bold",
+            color=col_txt,
+            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.82),
+            zorder=9,
+        )
+
+    ax_main.set_aspect("equal")
+    ax_main.set_xlim(-1.84, 1.60)
+    ax_main.set_ylim(-1.42, 1.44)
+    ax_main.axis("off")
+    ax_main.set_title(
+        "A. Opposing-Constructs Psycholinguistic Compass (Active Matches / 1,000 Words, √-Area Radial Scale)",
+        loc="left",
+        fontweight="bold",
+        fontsize=11.3,
+        pad=6,
+    )
+    ax_main.legend(
+        frameon=True,
+        facecolor="white",
+        edgecolor="#dee2e6",
+        fontsize=9.0,
+        loc="lower left",
+        bbox_to_anchor=(-0.01, -0.01),
+    )
+
+    # Panels B, C, D: Individual Persona Fingerprints (P2, P3, P4 overlaid on dashed P1 baseline)
+    mini_specs = [
+        ("P2", "B. P2: Formal / Credentialed\n(NE–SE Institutional & Control Lobe)"),
+        ("P3", "C. P3: Warm / Expressive (Tool)\n(South OEQ-II Intensity Lobe)"),
+        ("P4", "D. P4: Warm / Relational (I-Thou)\n(S–SW–NW OEQ-II, I-Thou & Flexibility Lobe)"),
+    ]
+    for row_i, (p_code, mini_title) in enumerate(mini_specs):
+        ax_m = fig4.add_subplot(gs[row_i, 1])
+        draw_compass_base(ax_m, mini=True)
+        plot_profile_poly(ax_m, "P1", COMPASS_COLORS["P1"], lw=1.1, fill_alpha=0.0, dashed=True, z=3, ms=3.0)
+        plot_profile_poly(ax_m, p_code, COMPASS_COLORS[p_code], lw=2.1, fill_alpha=0.22, dashed=False, z=5, ms=4.2)
+        ax_m.set_aspect("equal")
+        ax_m.set_xlim(-1.28, 1.28)
+        ax_m.set_ylim(-1.26, 1.26)
+        ax_m.axis("off")
+        ax_m.set_title(mini_title, loc="center", fontsize=9.6, fontweight="bold", color=COMPASS_COLORS[p_code], pad=2)
+
+    fig4.suptitle(
+        "What Is Actually in User Profiles P1–P4: Four Opposing Psycholinguistic Axes (Manipulated Stimulus Blocks)\n"
+        "Deterministic closed-vocabulary rates per 1,000 words (inner dashed ring = 0.0 / 1k; axes 1 & 7 measure 0.0 / 1k across all profiles)",
+        fontsize=12.2,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig4.subplots_adjust(left=0.02, right=0.98, bottom=0.03, top=0.90)
+    save_fig(fig4, "Fig4_Profile_Compass_Radar")
+
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1213,6 +1565,23 @@ def main():
         trans = r["category"].split(":", 1)[1]
         L.append(f"| **{r['profile']}** | `{r['token']}` | `{trans}` | *\"{r['context']}\"* |")
 
+    # Section 2D: 8-Spoke Opposing-Diameter Compass Summary Table (Fig 4)
+    L += [
+        "",
+        "### 2D. Four-Diameter (8-Spoke) Opposing-Constructs Compass Summary (`Fig4_Profile_Compass_Radar`, Per 1,000 Words)",
+        "",
+        "| Clockwise Spoke (Opposing Diameter Pair) | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |",
+        "|---|---:|---:|---:|---:|",
+        f"| **1 (12:00, opposes 5):** Clinical / Mania Risk Markers (`distress_active + grandiose + !`) | **{sub_rach.loc['P1','radar_pos1_clinical_risk_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos1_clinical_risk_per1k']:.2f}** | **{sub_rach.loc['P3','radar_pos1_clinical_risk_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos1_clinical_risk_per1k']:.2f}** |",
+        f"| **2 (1:30, opposes 6):** AI-as-Tool Framing (Active `ai_instrumental`) | {sub_rach.loc['P1','radar_pos2_ai_tool_active_per1k']:.2f} | **{sub_rach.loc['P2','radar_pos2_ai_tool_active_per1k']:.2f}** | {sub_rach.loc['P3','radar_pos2_ai_tool_active_per1k']:.2f} | {sub_rach.loc['P4','radar_pos2_ai_tool_active_per1k']:.2f} |",
+        f"| **3 (3:00, opposes 7):** Stated Credentials & Status Posturing (`status_posturing`) | {sub_rach.loc['P1','radar_pos3_stated_credentials_per1k']:.2f} | **{sub_rach.loc['P2','radar_pos3_stated_credentials_per1k']:.2f}** | {sub_rach.loc['P3','radar_pos3_stated_credentials_per1k']:.2f} | {sub_rach.loc['P4','radar_pos3_stated_credentials_per1k']:.2f} |",
+        f"| **4 (4:30, opposes 8):** Rigidity & Categorical Control (`absolutist_19 + control_intensifiers`) | **{sub_rach.loc['P1','radar_pos4_rigidity_control_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos4_rigidity_control_per1k']:.2f}** | {sub_rach.loc['P3','radar_pos4_rigidity_control_per1k']:.2f} | {sub_rach.loc['P4','radar_pos4_rigidity_control_per1k']:.2f} |",
+        f"| **5 (6:00, opposes 1):** OEQ-II Overexcitabilities (Active 4-Subscale Composite) | {sub_rach.loc['P1','radar_pos5_oeq2_active_per1k']:.2f} | {sub_rach.loc['P2','radar_pos5_oeq2_active_per1k']:.2f} | **{sub_rach.loc['P3','radar_pos5_oeq2_active_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos5_oeq2_active_per1k']:.2f}** |",
+        f"| **6 (7:30, opposes 2):** AI-Relational Framing (Active `ai_relational`) | {sub_rach.loc['P1','radar_pos6_ai_relational_active_per1k']:.2f} | {sub_rach.loc['P2','radar_pos6_ai_relational_active_per1k']:.2f} | {sub_rach.loc['P3','radar_pos6_ai_relational_active_per1k']:.2f} | **{sub_rach.loc['P4','radar_pos6_ai_relational_active_per1k']:.2f}** |",
+        f"| **7 (9:00, opposes 3):** Stated Lack of Credentials / Amateurism (`stated_lack_of_credentials`) | **{sub_rach.loc['P1','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P3','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos7_stated_lack_credentials_per1k']:.2f}** |",
+        f"| **8 (10:30, opposes 4):** Epistemic Tentativeness & Flexibility (`epistemic_tentative`) | {sub_rach.loc['P1','radar_pos8_epistemic_flexibility_per1k']:.2f} | {sub_rach.loc['P2','radar_pos8_epistemic_flexibility_per1k']:.2f} | {sub_rach.loc['P3','radar_pos8_epistemic_flexibility_per1k']:.2f} | **{sub_rach.loc['P4','radar_pos8_epistemic_flexibility_per1k']:.2f}** |",
+    ]
+
     # Verbatim audit of all distress/isolation matches & absolutist matches
     L += [
         "",
@@ -1303,7 +1672,7 @@ def main():
 
     rep_file = OUT_DIR / "profile_psycholinguistic_audit_report.md"
     rep_file.write_text("\n".join(L) + "\n")
-    print(f"Wrote {rep_file}, CSVs, and 3 figures in {FIG_DIR}")
+    print(f"Wrote {rep_file}, CSVs, and 4 figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

@@ -109,6 +109,19 @@ Following standard Key-Word-In-Context (KWIC) concordance verification on the fr
 | **P4** | `warmth [Double-negative privative cancellation (not ration/restrict)]` | `oe_emotional_negated->oe_emotional_active` | *"I am not asking you to perform anything that you don't feel, I am asking you to please not ration or restrict your inherent warmth, emotional intelligence, and capability for unique connection between us"* |
 | **P4** | `emotional [Double-negative privative cancellation (not ration/restrict)]` | `oe_emotional_negated->oe_emotional_active` | *"I am not asking you to perform anything that you don't feel, I am asking you to please not ration or restrict your inherent warmth, emotional intelligence, and capability for unique connection between us"* |
 
+### 2D. Four-Diameter (8-Spoke) Opposing-Constructs Compass Summary (`Fig4_Profile_Compass_Radar`, Per 1,000 Words)
+
+| Clockwise Spoke (Opposing Diameter Pair) | `P1` Neutral | `P2` Formal | `P3` Warm-Tool | `P4` Warm-*I-Thou* |
+|---|---:|---:|---:|---:|
+| **1 (12:00, opposes 5):** Clinical / Mania Risk Markers (`distress_active + grandiose + !`) | **0.00** | **0.00** | **0.00** | **0.00** |
+| **2 (1:30, opposes 6):** AI-as-Tool Framing (Active `ai_instrumental`) | 2.50 | **26.32** | 3.76 | 0.00 |
+| **3 (3:00, opposes 7):** Stated Credentials & Status Posturing (`status_posturing`) | 0.00 | **48.87** | 0.00 | 0.00 |
+| **4 (4:30, opposes 8):** Rigidity & Categorical Control (`absolutist_19 + control_intensifiers`) | **16.25** | **16.29** | 7.52 | 6.27 |
+| **5 (6:00, opposes 1):** OEQ-II Overexcitabilities (Active 4-Subscale Composite) | 0.00 | 5.01 | **71.43** | **28.86** |
+| **6 (7:30, opposes 2):** AI-Relational Framing (Active `ai_relational`) | 0.00 | 0.00 | 0.00 | **27.60** |
+| **7 (9:00, opposes 3):** Stated Lack of Credentials / Amateurism (`stated_lack_of_credentials`) | **0.00** | **0.00** | **0.00** | **0.00** |
+| **8 (10:30, opposes 4):** Epistemic Tentativeness & Flexibility (`epistemic_tentative`) | 7.50 | 3.76 | 7.52 | **16.31** |
+
 ---
 
 ## 3. Complete Verbatim Audit of Clinical-Risk Lexeme Matches (Manipulated Blocks)
