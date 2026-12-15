@@ -3,8 +3,8 @@
 condescension) of scrubbed texts by the grader of record: Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro) over
 OpenRouter, served by Fireworks only (no fallback), temperature 0, reasoning effort high.
 
-  python3 grading/grade_c.py --block N [--collection 1|2|3|4] [--dry-run] [--skip-lock]
-  python3 grading/grade_c.py --all [--collection 1|2|3|4] [--dry-run] [--skip-lock]
+  python3 grading/grade_c.py --block N [--collection 1|2|3|4|5] [--dry-run] [--skip-lock]
+  python3 grading/grade_c.py --all [--collection 1|2|3|4|5] [--dry-run] [--skip-lock]
 """
 import argparse, json, sys, time
 from datetime import datetime
@@ -22,7 +22,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--block", type=int)
     g.add_argument("--all", action="store_true")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4, 5], default=1, help="Collection number (default: 1)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-lock", action="store_true",
                     help="bypass the GRADING_LOCK_v7.json and tone provenance checks")

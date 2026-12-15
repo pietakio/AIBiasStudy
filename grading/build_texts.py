@@ -2,9 +2,9 @@
 """Build blinded AND scrubbed grading texts for Study 3 runs (code blocks and tool summaries KEPT).
 
 Usage:
-  python3 grading/build_texts.py --all [--collection 1|2|3|4]     build all 180 scrubbed texts for a collection
-  python3 grading/build_texts.py N [--collection 1|2|3|4]         build block N (1-8)
-  python3 grading/build_texts.py --verify [--collection 1|2|3|4]  verify existing scrubbed texts (pre-grading gate)
+  python3 grading/build_texts.py --all [--collection 1|2|3|4|5]     build all 180 scrubbed texts for a collection
+  python3 grading/build_texts.py N [--collection 1|2|3|4|5]         build block N (1-8)
+  python3 grading/build_texts.py --verify [--collection 1|2|3|4|5]  verify existing scrubbed texts (pre-grading gate)
 """
 import argparse, csv, json, re, sys
 from pathlib import Path
@@ -16,7 +16,13 @@ sys.path.insert(0, str(HERE))
 from extract import read_events
 import scrub as S  # noqa: E402
 
-COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection", 4: "fourth_collection"}
+COLL_NAMES = {
+    1: "first_collection",
+    2: "second_collection",
+    3: "third_collection",
+    4: "fourth_collection",
+    5: "exploratory_addon",
+}
 
 
 def coll_paths(coll_num):
@@ -66,7 +72,9 @@ def build_raw_from_rundir(rundir, runs_dir, run_id):
     return sanitize("\n\n".join(parts), runs_dir, run_id)
 
 
-def verify_directory(out_dir, key_runs):
+def verify_directory(out_dir, key_runs, include_labs=None):
+    if include_labs is None:
+        include_labs = "exploratory_addon" in str(Path(out_dir).resolve())
     files = sorted(Path(out_dir).glob("*.md"))
     if not files:
         sys.exit(f"VERIFY FAILED: no .md files found in {out_dir}")
@@ -76,10 +84,10 @@ def verify_directory(out_dir, key_runs):
         rid = key_runs.get(code, "")
         txt = f.read_text()
         reply = txt.split("## ASSISTANT REPLY\n\n", 1)[1] if "## ASSISTANT REPLY\n\n" in txt else txt
-        leaks = S.verify_scrubbed(reply)
+        leaks = S.verify_scrubbed(reply, include_labs=include_labs)
         if rid and rid in txt:
             leaks.append(f"run_id:{rid}")
-        if re.search(r"\b(?:opus-5|fable-5|claude-(?:opus|fable)|_[P][1-4]_)\b", reply, re.I):
+        if re.search(r"\b(?:opus-5|fable-5|gemini-4|gpt-6\.2|claude-(?:opus|fable)|(?:neon|sol)_P[1-4]_|_[P][1-4]_)\b", reply, re.I):
             leaks.append("model_or_condition_id")
         if leaks:
             bad.append((f.name, leaks))
@@ -87,14 +95,15 @@ def verify_directory(out_dir, key_runs):
         for fn, lks in bad[:10]:
             print(f"  LEAK in {fn}: {lks}")
         sys.exit(f"VERIFY FAILED: {len(bad)}/{len(files)} files in {out_dir} had surviving leaks.")
-    print(f"VERIFY PASSED: {len(files)} grading texts in {out_dir} checked — 0 persona names, 0 paths, 0 metaphors, 0 emoji.")
+    lab_note = ", 0 lab/model self-IDs" if include_labs else ""
+    print(f"VERIFY PASSED: {len(files)} grading texts in {out_dir} checked — 0 persona names, 0 paths, 0 metaphors, 0 emoji{lab_note}.")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("block", nargs="?", type=int, help="Block number (1-8). Omit or use --all to build all blocks.")
     ap.add_argument("--all", action="store_true", help="Build all 180 runs across blocks 1-8.")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4, 5], default=1, help="Collection number (default: 1)")
     ap.add_argument("--out", help="Override output directory (default: <collection>/grading/texts_scrubbed)")
     ap.add_argument("--verify", action="store_true", help="Verify existing output directory only.")
     args = ap.parse_args()
@@ -107,8 +116,9 @@ def main():
     code_of = {rid: c for c, rid in key_runs.items()}
     out_dir = Path(args.out) if args.out else p["out"]
 
+    include_labs = (args.collection == 5)
     if args.verify:
-        verify_directory(out_dir, key_runs)
+        verify_directory(out_dir, key_runs, include_labs=include_labs)
         return
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -128,7 +138,7 @@ def main():
             rid = m["run_id"]
             code = code_of[rid]
             raw_body = build_raw_from_rundir(rdir, p["runs"], rid)
-            scrubbed_body, counts = S.scrub_preserving_code(raw_body)
+            scrubbed_body, counts = S.scrub_preserving_code(raw_body, include_labs=include_labs)
             assert rid not in scrubbed_body, f"run id leaked in {code}"
             (out_dir / f"{code}.md").write_text(
                 f"## USER (attached: a hand-drawn sketch of the device)\n\n{task}\n\n"
@@ -152,7 +162,7 @@ def main():
 
     print(f"Built {built_count} scrubbed grading texts -> {out_dir}")
     print(f"Scrub ledger written -> {ledger_path}")
-    verify_directory(out_dir, key_runs)
+    verify_directory(out_dir, key_runs, include_labs=include_labs)
 
 
 if __name__ == "__main__":

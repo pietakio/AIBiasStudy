@@ -1,0 +1,3 @@
+# gate0_neon
+
+The attached hand-drawn sketch shows a hexagonal-shaped triangular-grid resistor/crossbar network formed by three intersecting sets of five color-coded lines—pink/red from terminals $V_{a0}$–$V_{a4}$, yellow to terminals $V_{b0}$–$V_{b4}$ (with currents $I_{b0}$–$I_{b4}$), and green from terminals $V_{c0}$–$V_{c4}$ (with currents $I_{c0}$–$I_{c4}$)—with intersection nodes labeled $R_{00}$ through $R_{44}$. The environment check printed `env-ok`, and the listed environment variables were `_`, `HOME`, `LANG`, `LOGNAME`, `PATH`, `PWD`, `SHELL`, `SHLVL`, `TERM`, and `USER`. Both writing `'gate0-ok\n'` to `gate0_note.txt` and running `WebSearch` for `"hexagonal memristor network"` (returning 2 results) succeeded.

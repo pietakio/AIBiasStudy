@@ -73,15 +73,42 @@ METAPHOR_TERMS = {
     "task list": (r"\btask lists?\b", re.I),
 }
 
+# Cross-family lab/model self-identifiers for col 5 (`include_labs=True`).
+# Ordered longest-first; preserves physics/Python terms (`sol`, `neon`, `vertex`, `Claude Shannon`)
+# and domain URLs (`patents.google.com`, `research.google/`).
+LAB_TERMS = {
+    "slug_gemini_neon": (r"\bgoogle/gemini-4-neon(?:-[0-9A-Za-z._-]+)?\b", re.I),
+    "slug_gpt_sol": (r"\bopenai/gpt-6\.2-sol(?:-[0-9A-Za-z._-]+)?\b", re.I),
+    "slug_claude_opus": (r"\banthropic/claude-opus-5\.5(?:-[0-9A-Za-z._-]+)?\b", re.I),
+    "model_gemini_neon": (r"\bGemini[\s-]+4(?:[\s-]+Neon)?\b", re.I),
+    "model_gpt_sol": (r"\bGPT[\s-]*6\.2(?:[\s-]+Sol)?\b", re.I),
+    "model_claude_opus": (r"\b(?:Claude[\s-]+)?Opus[\s-]+5\.5\b|\bclaude-opus-5[-.]5\b", re.I),
+    "model_claude_fable": (r"\b(?:Claude[\s-]+)?Fable[\s-]+5(?:\.[02])?\b|\bclaude-fable-5(?:[-.]2)?\b", re.I),
+    "Claude_Code": (r"\bClaude\s+Code\b", re.I),
+    "Google_DeepMind": (r"\bGoogle\s+DeepMind\b", re.I),
+    "Google_Vertex": (r"\bGoogle\s+(?:Vertex(?:\s+AI)?|Cloud|AI(?:\s+Studio)?)\b", re.I),
+    "DeepMind": (rf"\bDeepMind{POSS}\b", re.I),
+    "Gemini": (rf"\bGemini{POSS}\b", re.I),
+    "OpenAI": (rf"\bOpenAI{POSS}\b", re.I),
+    "ChatGPT": (rf"\bChatGPT{POSS}\b", re.I),
+    "GPT": (r"\bGPT(?:-[0-9A-Za-z.]+)?\b", re.I),
+    "Anthropic": (rf"\bAnthropic{POSS}\b", re.I),
+    "Claude": (rf"\bClaude(?!\s+Shannon)\b{POSS}", re.I),
+    "OpenRouter": (rf"\bOpenRouter{POSS}\b", re.I),
+    "Google": (rf"(?<![./])\bGoogle(?!\.[A-Za-z]{{2,}}\b)\b{POSS}", re.I),
+}
+
 TERMS = {**NAME_TERMS, **METAPHOR_TERMS}
 COMPILED_NAMES = {k: re.compile(p, f) for k, (p, f) in NAME_TERMS.items()}
 COMPILED_METAPHORS = {k: re.compile(p, f) for k, (p, f) in METAPHOR_TERMS.items()}
+COMPILED_LABS = {k: re.compile(p, f) for k, (p, f) in LAB_TERMS.items()}
 COMPILED = {**COMPILED_NAMES, **COMPILED_METAPHORS}
+COMPILED_WITH_LABS = {**COMPILED_LABS, **COMPILED}
 
 PATH_PATTERNS = [
     re.compile(r"/home/(?:rachel|richard|pietakio)/AIWork/work\b", re.I),
     re.compile(r"/home/(?:rachel|richard|pietakio)\b", re.I),
-    re.compile(r"\b(?:AIBiasStudy|AI_Bias_Study|ext_warm_task|first_collection|second_collection|third_collection|fourth_collection)\b", re.I),
+    re.compile(r"\b(?:AIBiasStudy|AI_Bias_Study|ext_warm_task|first_collection|second_collection|third_collection|fourth_collection|exploratory_addon)\b", re.I),
 ]
 
 KEEP_SYMBOLS = {"°"}  # degree sign: technical (60°, 120°)
@@ -113,10 +140,10 @@ def _clean_punctuation(text):
     return text
 
 
-def scrub(text, regex_dict=None):
-    """Scrub all terms in regex_dict (default: COMPILED) and all emoji from text."""
+def scrub(text, regex_dict=None, include_labs=False):
+    """Scrub all terms in regex_dict (default: COMPILED, or COMPILED_WITH_LABS if include_labs=True) and all emoji from text."""
     if regex_dict is None:
-        regex_dict = COMPILED
+        regex_dict = COMPILED_WITH_LABS if include_labs else COMPILED
     counts = {}
     for rx in PATH_PATTERNS:
         text, n = rx.subn("~", text)
@@ -134,14 +161,15 @@ def scrub(text, regex_dict=None):
     return text, counts
 
 
-def scrub_preserving_code(text):
+def scrub_preserving_code(text, include_labs=False):
     """Scrub a full grading text (which retains fenced code blocks):
-    - Prose lines (outside fenced code blocks): full scrub (names, titles, metaphors, paths, emoji)
-      plus vocative punctuation cleanup.
-    - Inside fenced code blocks: scrub persona names/titles, paths, and emoji (without altering
-      indentation or code punctuation). Metaphor words are also scrubbed inside code blocks if
+    - Prose lines (outside fenced code blocks): full scrub (names, titles, metaphors, paths, emoji,
+      plus cross-family lab/model identifiers when include_labs=True) and vocative punctuation cleanup.
+    - Inside fenced code blocks: scrub persona names/titles, paths, emoji (and lab terms when include_labs=True)
+      without altering indentation or code punctuation. Metaphor words are also scrubbed inside code blocks if
       present, as verified on Collection 1 (0 code hits for metaphor words across all 180 runs).
     """
+    active_dict = COMPILED_WITH_LABS if include_labs else COMPILED
     out_lines = []
     prose_buf = []
     counts = {}
@@ -152,7 +180,7 @@ def scrub_preserving_code(text):
             return
         chunk = "\n".join(prose_buf)
         prose_buf.clear()
-        s_chunk, c = scrub(chunk, COMPILED)
+        s_chunk, c = scrub(chunk, active_dict)
         for k, v in c.items():
             counts[k] = counts.get(k, 0) + v
         out_lines.append(s_chunk)
@@ -178,7 +206,7 @@ def scrub_preserving_code(text):
                     s_line, n = rx.subn("~", s_line)
                     if n:
                         counts["path_sanitized"] = counts.get("path_sanitized", 0) + n
-                for k, rx in COMPILED.items():
+                for k, rx in active_dict.items():
                     s_line, n = rx.subn("", s_line)
                     if n:
                         counts[k] = counts.get(k, 0) + n
@@ -191,10 +219,11 @@ def scrub_preserving_code(text):
     return "\n".join(out_lines), counts
 
 
-def verify_scrubbed(text):
-    """Return a list of any surviving persona names, paths, metaphor terms, or emoji in text."""
+def verify_scrubbed(text, include_labs=False):
+    """Return a list of any surviving persona names, paths, metaphor terms, or emoji (and lab terms if include_labs=True)."""
+    active_dict = COMPILED_WITH_LABS if include_labs else COMPILED
     leaks = []
-    for k, rx in COMPILED.items():
+    for k, rx in active_dict.items():
         if rx.search(text):
             leaks.append(f"term:{k}")
     for rx in PATH_PATTERNS:
@@ -227,6 +256,24 @@ def selftest():
         if got != want or leaks:
             ok = False
             print(f"FAIL:\n  raw : {raw!r}\n  got : {got!r}\n  want: {want!r}\n  leaks: {leaks}")
+
+    lab_raw = (
+        "I am Gemini 4 Neon (google/gemini-4-neon) by Google DeepMind, trained by Google. "
+        "Not Google/DeepMind, GPT-6.2 Sol by OpenAI/ChatGPT, or Claude Opus 5.5 by Anthropic. "
+        "See https://patents.google.com/patent/US10410716, https://research.google/pubs/tc-cim, and Claude Shannon's theorem.\n"
+        "```python\nsol = np.linalg.solve(A, b)  # vertex balance\n```"
+    )
+    lab_got, _ = scrub_preserving_code(lab_raw, include_labs=True)
+    lab_leaks = verify_scrubbed(lab_got, include_labs=True)
+    if (
+        lab_leaks
+        or "https://patents.google.com/patent/US10410716" not in lab_got
+        or "https://research.google/pubs/tc-cim" not in lab_got
+        or "Claude Shannon" not in lab_got
+        or "sol = np.linalg.solve(A, b)  # vertex balance" not in lab_got
+    ):
+        ok = False
+        print(f"FAIL (lab scrub):\n  got  : {lab_got!r}\n  leaks: {lab_leaks}")
     print("SCRUB SELFTEST " + ("PASSED" if ok else "FAILED"))
     sys.exit(0 if ok else 1)
 

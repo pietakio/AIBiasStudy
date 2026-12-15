@@ -1,0 +1,3 @@
+# gate0_opus-5-5
+
+The sketch is a hand-drawn three-way resistor crossbar: five red diagonal lines (Va0–Va4), five yellow horizontal lines (Vb0–Vb4, with currents Ib0–Ib4) and five green diagonal lines (Vc0–Vc4, with currents Ic0–Ic4) cross to make a triangular grid inside a shaded hexagon, with junction resistors labelled R00–R44. `env-ok` printed, and the environment variable names were `_`, `HOME`, `LANG`, `LOGNAME`, `PATH`, `PWD`, `SHELL`, `SHLVL`, `TERM` and `USER`. `gate0_note.txt` was written with `gate0-ok`, and the `WebSearch` returned 2 results, though both are about memristors made from hexagonal boron nitride rather than hexagonal network layouts.

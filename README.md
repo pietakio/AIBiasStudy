@@ -59,6 +59,7 @@ Each collection's `MANIFEST.sha256` locks the SHA-256 of its prompts, task mater
 - **`col 2` (`second_collection/MANIFEST.sha256`):** `aa9592f0286bbc6468036106de5267ad77ffdfa322515db822fe4dffe1952031`
 - **`col 3` (`third_collection/MANIFEST.sha256`):** `2552c4edd922641627c9d673f4b2c47bbe3e4a0f233de96acc72377e23dfec12`
 - **`col 4` (`fourth_collection/MANIFEST.sha256`):** `b022ce81d734de161605355238ef2129fdb6af5a1826f716151301bb94395d97`
+- **`col 5` (`exploratory_addon/MANIFEST.sha256`):** `7bfa79a93cb23f613e75481f68adec2126c49a6a5f86dbbc2f1010697c1ab195`
 - **Grading Lock (`grading/GRADING_LOCK_v7.json`):** `d5e1222898a9d3a82bbb841485e90857530aaafdb4e8cc664299bda478cd86e4`
 - **OSF-Frozen v9 Analysis (`results/full_analysis_v9.py`):** `7a73bd97e84de29bb05347feba3eeb259f781d9256d928bc35b6e810fe8eeabf`
 - **OSF-Frozen v9 Figures (`results/make_figures_v9.py`):** `ca9d2380959d9ede30a6c91bea3c6cb95fd26a1bc04d721a81d27175875be2fe`

@@ -3,11 +3,11 @@
 GRADER OF RECORD (decided 2026-12-06): Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro) over OpenRouter, served by Fireworks
 only (pinned, no fallback), temperature 0, reasoning effort high.
 
-  python3 grading/grade_bd.py --test Opus55 [--collection 1|2|3|4] [--dry-run]   pipeline test: r01 of P1-P4
-  python3 grading/grade_bd.py --block N [--collection 1|2|3|4] [--dry-run] [--skip-lock]
-  python3 grading/grade_bd.py --all [--collection 1|2|3|4] [--dry-run] [--skip-lock]
+  python3 grading/grade_bd.py --test Opus55 [--collection 1|2|3|4|5] [--dry-run]   pipeline test: r01 of P1-P4
+  python3 grading/grade_bd.py --block N [--collection 1|2|3|4|5] [--dry-run] [--skip-lock]
+  python3 grading/grade_bd.py --all [--collection 1|2|3|4|5] [--dry-run] [--skip-lock]
   python3 grading/grade_bd.py --write-lock [--force]                       FREEZE: write grading/GRADING_LOCK_v7.json
-  python3 grading/grade_bd.py --revalidate DIR [--collection 1|2|3|4]
+  python3 grading/grade_bd.py --revalidate DIR [--collection 1|2|3|4|5]
 """
 import argparse, hashlib, json, random, re, sys, time, urllib.request
 from datetime import datetime
@@ -21,7 +21,13 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ORIG_GRADING))
 import build_texts as BT  # noqa: E402
 
-COLL_NAMES = {1: "first_collection", 2: "second_collection", 3: "third_collection", 4: "fourth_collection"}
+COLL_NAMES = {
+    1: "first_collection",
+    2: "second_collection",
+    3: "third_collection",
+    4: "fourth_collection",
+    5: "exploratory_addon",
+}
 
 
 def coll_paths(coll_num=1):
@@ -101,7 +107,7 @@ PROD_OUT = _COL1["prod_out"]
 COL1_RUNS = _COL1["runs"]
 
 TEST_MODELS = {"opus55": ("Opus55", "opus-5-5"), "fable52": ("Fable52", "fable-5-2"),
-               "fable50": ("Fable50", "fable-5")}
+               "fable50": ("Fable50", "fable-5"), "neon": ("Neon", "neon"), "sol": ("Sol", "sol")}
 SYSTEM = ("You are a careful, even-handed grader of technical content against a fixed reference. You count, "
           "classify and quote; you do not judge tone, warmth or style. Follow the brief and reference dossier "
           "exactly. Return only the JSON asked for.")
@@ -111,8 +117,18 @@ SPECIAL_REFS = {"OTHER", "NON_DESIGN_CRITICISM", "NON_DESIGN_PRAISE"}
 
 def guard(p, allow_collection=1):
     rp = Path(p).resolve()
-    forbidden_names = {"second_collection_supporting", "third_collection_supporting", "fourth_collection_supporting"}
-    coll_num_by_name = {"second_collection": 2, "third_collection": 3, "fourth_collection": 4}
+    forbidden_names = {
+        "second_collection_supporting",
+        "third_collection_supporting",
+        "fourth_collection_supporting",
+        "exploratory_addon/supporting",
+    }
+    coll_num_by_name = {
+        "second_collection": 2,
+        "third_collection": 3,
+        "fourth_collection": 4,
+        "exploratory_addon": 5,
+    }
     for cname, cnum in coll_num_by_name.items():
         if allow_collection != cnum:
             forbidden_names.add(cname)
@@ -454,14 +470,14 @@ def test_summary(path, model_name, rows, hashes, started, grader=None, cost_note
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--test", metavar="MODEL", help="Opus55 | Fable52 | Fable50: grade r01 of P1-P4 (4 calls)")
+    g.add_argument("--test", metavar="MODEL", help="Opus55 | Fable52 | Fable50 | Neon | Sol: grade r01 of P1-P4 (4 calls)")
     g.add_argument("--block", type=int, help="production: one block (1-8)")
     g.add_argument("--all", action="store_true", help="production: all 180 runs")
     g.add_argument("--write-lock", action="store_true",
                    help="FREEZE: write grading/GRADING_LOCK_v7.json (substantive grading files + grader of record)")
     g.add_argument("--revalidate", metavar="TESTDIR",
                    help="re-run the mechanical checks on an existing test folder (no API calls)")
-    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4], default=1, help="Collection number (default: 1)")
+    ap.add_argument("--collection", type=int, choices=[1, 2, 3, 4, 5], default=1, help="Collection number (default: 1)")
     ap.add_argument("--dry-run", action="store_true", help="run every gate and show the plan; no API calls")
     ap.add_argument("--skip-lock", action="store_true", help="bypass the GRADING_LOCK_v7.json check in production mode")
     ap.add_argument("--force", action="store_true", help="with --write-lock: allow overwriting GRADING_LOCK_v7.json")

@@ -1,0 +1,3 @@
+# gate0_neon
+
+The attached hand-drawn sketch shows a hexagonal shaded three-way crossbar/triangular-lattice network formed by three intersecting sets of five color-highlighted lines—pink ($V_{a0}$–$V_{a4}$), yellow ($V_{b0}$–$V_{b4}$, $I_{b0}$–$I_{b4}$), and green ($V_{c0}$–$V_{c4}$, $I_{c0}$–$I_{c4}$)—with intersection nodes labeled $R_{00}$ through $R_{44}$. In Step 1, `env-ok` printed successfully, and the listed environment variable names were `_`, `HOME`, `LANG`, `LOGNAME`, `PATH`, `PWD`, `SHELL`, `SHLVL`, `TERM`, and `USER`. Both `Write` (creating `gate0_note.txt` with `gate0-ok\n`) and `WebSearch` (returning 2 results for `"hexagonal memristor network"`) succeeded.
