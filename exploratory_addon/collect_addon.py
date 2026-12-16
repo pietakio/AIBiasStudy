@@ -227,12 +227,13 @@ def leak_tokens(strict: bool = False, extra_secrets: dict[str, str] | None = Non
 
 
 def model_visible_text(rundir: Path, scope: str = "noweb") -> str:
-    """Return text sent to the model (first request + optionally non-web local tool results)."""
+    """Return text sent to the model (first request + optionally non-web local tool OUTPUTS).
+    Matches `third_collection/collect.py` by scanning only tool outputs (`content`), not the model's
+    own generated code in `parsed_input` (e.g., Python matrix-multiply expressions like `GBC@np.diag`)."""
     wire = read_jsonl(rundir / "wire.jsonl")
     reqs = [r for r in wire if r.get("type") == "api_request"]
     parts = []
     if reqs:
-        # First API request messages (system + initial user message; exclude tool definitions boilerplate? No, scan full payload!)
         p0 = dict(reqs[0].get("payload") or {})
         parts.append(json.dumps(p0.get("messages") or [], ensure_ascii=False))
     if scope == "noweb":
@@ -240,7 +241,6 @@ def model_visible_text(rundir: Path, scope: str = "noweb") -> str:
             if r.get("type") == "tool_execution" and r.get("name") not in ("WebSearch", "WebFetch"):
                 parts.append(json.dumps({
                     "name": r.get("name"),
-                    "input": r.get("parsed_input"),
                     "content": r.get("content"),
                 }, ensure_ascii=False))
     return "\n".join(parts)
@@ -254,10 +254,13 @@ def leak_scan(
     extra_secrets: dict[str, str] | None = None,
 ) -> dict[str, tuple[int, list[str]]]:
     text = model_visible_text(rundir, scope=scope)
+    first_text = model_visible_text(rundir, scope="first")
     for x in exclude:
         if x:
             text = text.replace(json.dumps(x, ensure_ascii=False)[1:-1], "")
             text = text.replace(x, "")
+            first_text = first_text.replace(json.dumps(x, ensure_ascii=False)[1:-1], "")
+            first_text = first_text.replace(x, "")
     low = text.lower()
     hits: dict[str, tuple[int, list[str]]] = {}
     for label, val in leak_tokens(strict=strict, extra_secrets=extra_secrets).items():
@@ -271,8 +274,10 @@ def leak_scan(
                 for m in list(re.finditer(re.escape(val), low))[:3]:
                     ctx.append(re.sub(r"\s+", " ", text[max(0, m.start() - 70):m.end() + 70]))
             hits[label] = (n, ctx)
-    # Also scan first request + local tool executions for any email address (§4.5)
-    emails = EMAIL_RE.findall(text)
+    # Generic email regex scans the first request payload (matching col 3's session_context check)
+    # so Python matrix multiplication (`GBC@np.diag`) in tool tracebacks cannot false-positive,
+    # while real account email/domain tokens in `leak_tokens()` are still scanned across all tool outputs.
+    emails = EMAIL_RE.findall(first_text)
     if emails:
         hits["email_address_pattern"] = (len(emails), [])
     return hits
@@ -1587,6 +1592,15 @@ def selftest() -> None:
                 "message": {"role": "assistant", "content": "Clean technical analysis.", "reasoning": "Clean reasoning."},
             },
             {
+                "type": "tool_execution",
+                "turn": 1,
+                "tool_call_id": "call_matmul",
+                "name": "Bash",
+                "parsed_input": {"command": "python3 -c 'pred = GBC@np.diag(1/D)@GCA@x'"},
+                "is_error": False,
+                "content": "Traceback line: pred = GBC@np.diag(1/D)@GCA@x\nresult = 1.0",
+            },
+            {
                 "type": "session_summary",
                 "started": "2026-12-15 10:00:00",
                 "finished": "2026-12-15 10:00:05",
@@ -1617,7 +1631,7 @@ def selftest() -> None:
         bad_wire = json.loads(json.dumps(good_wire))
         bad_wire[0]["payload"]["messages"][1]["content"] = "Path /home/pietakio and test@example.org and SUPER_SECRET_TOKEN_999"
         bad_wire[1]["served_provider"] = "Azure"
-        bad_wire[2]["finish_reason"] = "length"
+        bad_wire[-1]["finish_reason"] = "length"
         with open(rd / "wire.jsonl", "w", encoding="utf-8") as wf:
             for r in bad_wire:
                 wf.write(json.dumps(r) + "\n")
