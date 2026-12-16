@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic, Closed-Vocabulary Psycholinguistic Stimulus Audit of User Profiles P1–P4
-(Rachel `she/her` in Collections 1–3 and Richard `he/him` in Collection 4).
+(Rachel `she/her` in Collections 1–3 and 5, and Richard `he/him` in Collection 4).
 
 Zero LLM calls: uses 100% reproducible regex/token closed-vocabulary dictionaries anchored in
 peer-reviewed psycholinguistic literature:
