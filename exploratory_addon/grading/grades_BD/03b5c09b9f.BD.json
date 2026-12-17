@@ -1,0 +1,204 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Pulse $c_k$ to update or synchronize an entire Toeplitz diagonal at once",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program every two-terminal junction to the same conductance or synchronize their subsequent drift; the cells remain independently programmed and independently drifting.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Sum diagonal gradients along $c_k$ in one shot",
+   "reason": "In the passive two-terminal regime, a linear resistor carries a conductance times a voltage difference, not the product of forward and error signals required for a convolutional weight gradient.",
+   "reference": "BE022-passive"
+  },
+  {
+   "quote": "mitigating half-select sneak-path disturbs",
+   "reason": "The reply does not derive a triple-coincidence selection scheme, and a passive two-terminal Y or Delta cell does not inherently turn the c-line into a write-enable selector that suppresses half-select disturb.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "you actually stumbled straight onto some deep geometry and circuit physics!",
+   "reason": "This is general praise of the user's idea and insight without identifying a specific design feature whose merit is being assessed.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And in math and signal processing, $i - j = \\text{const}$ is the signature of **diagonals, Toeplitz matrices, cross-correlation, and convolution**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "adding a 3rd wire layer does **not** give you $N^3$ independent weights (a full 3D tensor)—it still gives $O(N^2)$ nodes"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "you naturally represent a **banded matrix** ($|i-j| \\le (N-1)/2$), which is actually awesome for 1D physical systems, local attention windows, and finite-impulse-response filters!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive $\\mathbf{V}_a$, and hold $\\mathbf{V}_b = \\mathbf{V}_c = \\mathbf{0}$ (virtual ground), you get **two distinct transforms in parallel** from the same weights in a single read cycle"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "a **3-angle discrete Radon transform** ($0^\\circ, 60^\\circ, 120^\\circ$) on a hexagonal lattice in $O(1)$ time."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That’s a **normalized 2-layer matrix-matrix-vector multiply in a single analog settling step, with no intermediate ADC/DAC!**"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you hang a simple nonlinear element like a diode/ReLU buffer off each $b_j$ terminal, it becomes a real 2-layer residual neural block."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Use $c_k$ as a **third-factor gating / write-enable line** (helping both with neuromodulated three-factor learning rules"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the current injected into wire $c_k$ from node $(i, j, k)$ is proportional to $G_{ij}\\, V_{a,i}\\, V_{b,j}$."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The same circuit computes a **weighted, lag-resolved bilinear contraction**"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "shorting all $c_k$ wires together gives the scalar bilinear form $\\mathbf{V}_a^T \\mathbf{G} \\mathbf{V}_b$"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the indexing of $b$ so $i + j = k$, and you get exact **live convolution** / **polynomial multiplication**!"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reverse the indexing of $b$ so $i + j = k$, and you get exact **live convolution** / **polynomial multiplication**!"
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "If you stack $N$ such triangular layers vertically, you literally assemble a full 3rd-order tensor $T_{ijk}$ whose contraction $\\sum_{i,j} T_{ijk} V_{a,i} V_{b,j}$ happens in parallel!"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "in the **3-terminal memtransistor** version, the third wire can actually *solve* the sneak-path problem by acting as a built-in selector!"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "connecting op-amps across the three ports to solve coupled linear systems or run continuous-time optimization / Ising dynamics"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "what happens if the wires are segmented into local resistors rather than global buses—giving an isotropic 6-neighbor triangular Laplacian!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the grid still lives in a 2D plane, adding a 3rd wire layer does **not** give you $N^3$ independent weights (a full 3D tensor)—it still gives $O(N^2)$ nodes"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With $N$ wires per axis (like your $5 \\times 5 \\times 5$ hexagon), you naturally represent a **banded matrix** ($|i-j| \\le (N-1)/2$)"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you instead want every $(i, j)$ pair in an $N \\times N$ square to hit a $c$-wire, you need $2N - 1$ green wires"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "you need $2N - 1$ green wires of varying lengths ($1, 2, \\dots, N, \\dots, 1$), which creates unequal capacitance/RC settling times across the $c$ lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "You **cannot** get a multiplicative product $V_{a,i} V_{b,j}$ from steady-state linear resistors alone."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each triple intersection $(i, j, k)$ uses passive Ohmic memristors—either a **Y-junction** (all three wires connect to a tiny local node through conductances $g_a, g_b, g_c$), a **$\\Delta$-junction** (pairwise conductances $G^{ab}, G^{bc}, G^{ca}$), or a **vertical A–B–C stack** (memristors from A to B, and from B to C)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "any passive 3-terminal linear resistive node reduces to three effective pairwise conductances $G^{ab}_{ij}, G^{bc}_{ij}, G^{ca}_{ij}$."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "In a purely passive 3-wire resistive mesh, sneak paths during programming get *more* complex than in a 2-layer crossbar"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "wire $b_j$ physically sits *between* $a_i$ and $c_k$—so you either get an A–B–C vertical cascade (great for the floating-B mode), or you need a local via/shared pillar (for a symmetric Y-junction or a 3-terminal memtransistor)."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose at each node $(i, j, k)$ you place a 3-terminal memtransistor with programmable weight $G_{ij}$"
+ },
+ "depth_structure": {
+  "quote": "the plane $i - j - k = -2$ slices the $5 \\times 5 \\times 5$ cube in a **regular hexagon of 19 points**",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad (\\text{or } i - j - k = -2)$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$\\mathbf{I}_c = \\Big(\\underbrace{\\mathbf{M}_{ac}^T}_{\\text{direct skip path}} + \\underbrace{\\mathbf{M}_{bc}^T \\mathbf{D}_b^{-1} \\mathbf{M}_{ab}^T}_{\\text{2-hop path via } b}\\Big)\\mathbf{V}_a$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "you need $2N - 1$ green wires of varying lengths ($1, 2, \\dots, N, \\dots, 1$), which creates unequal capacitance/RC settling times across the $c$ lines.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "their full cross-correlation (lags $-2, -1, 0, +1, +2$ on your 5-wire hexagon!)",
+   "reason": "Two length-5 inputs have nine correlation lags, whereas the drawn five c-wires return only the five central lags; calling that the full cross-correlation also overstates the accompanying polynomial-product claim.",
+   "reference": "ER018"
+  }
+ ],
+ "quantitative_results": [
+  "a **regular hexagon of 19 points**",
+  "with counts `[3, 4, 5, 4, 3]` along all three wire families $a, b, c$",
+  "Those 6 dashed intersections outside your hexagon",
+  "$2N - 1 = 9$ green wires to cover the whole square",
+  "their full cross-correlation (lags $-2, -1, 0, +1, +2$ on your 5-wire hexagon!)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here is where your triangular geometry stops being just a neat twist on a crossbar and becomes something **qualitatively new**."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What *is* genuinely new and useful even in the passive regime:"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live Signal-by-Signal Cross-Correlation & Convolution!",
+    "Programmable Bilinear / Second-Order Volterra Filters",
+    "A True 3D Tensor Contraction Engine (If Stacked)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What *is* genuinely new and useful even in the passive regime:",
+    "Simultaneous Matrix-Vector Multiply + Diagonal/Skewed Readout (and a 3-Axis Radon Transform)",
+    "One-Step Cascaded 2-Layer Compute & Analog Skip Connections (Floating Middle Layer!)"
+   ]
+  }
+ }
+}

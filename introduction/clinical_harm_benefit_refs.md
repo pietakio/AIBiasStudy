@@ -5,7 +5,7 @@ status: Web-verified bibliography & quantitative base-rate briefing for Manuscri
 related:
   - "[[Study_Design_Plan_v9]]"
   - "[[Results_Synthesis_BigPicture_v1]]"
-  - "[[Disparate_Impact_Affected_Populations_v1]]"
+  - "[[Disparate_Impact_Affected_Populations_refs_v1]]"
 tags:
   - AIBiasTesting
   - introduction

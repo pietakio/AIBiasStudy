@@ -1,0 +1,118 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "I read the red \\(A_i\\), horizontal \\(B_j\\), and green \\(C_k\\) lines in your sketch as meeting at sites with\n\\[\nk=i-j+2,\\qquad i,j,k\\in\\{0,1,2,3,4\\}.\n\\]"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So a single read can **add two matrix–vector products at the sense lines**, but it cannot multiply the two input vectors together."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "There is a useful alternative mode: **let the \\(C\\) lines float instead of driving them**. Each floating line then settles to the voltage that balances its incident currents, coupling sites along that diagonal. Eliminating those floating voltages gives an effective linear map between the remaining terminals."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If the third wire *controls* the conductance between the other two, the same layout can multiply two input signals locally and sum their products along the output lines."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With nonuniform weights, you can program how strongly each pair contributes to its lag."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The geometry does the lag routing in the wiring, though it does not implement an arbitrary three-index tensor: only the triples present in the grid contribute."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With uniform weights, those are the **five central lags of the cross-correlation of two length-five inputs**."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the crossing is a passive resistive junction, the grid couples three sets of signals but still computes linearly at fixed conductance."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Suppose each crossing has three resistive branches, one from each wire to a local floating node. Eliminating that node gives three equivalent pairwise conductances."
+  },
+  {
+   "dossier_id": "CR021",
+   "quote": "The pairwise weights are also generally linked by the cell design: a symmetric star with three equal branches of conductance \\(g\\) gives \\(g/3\\) for each equivalent pair."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "This is a **target device law**, not a property of an ordinary two-terminal memristor. A gated memory device or a memristor-plus-transistor cell would need to realize it over a useful operating range."
+  }
+ ],
+ "depth_equations": {
+  "quote": "With that law, the \\(B\\) lines compute\n\\[\n\\Delta I_{B_j}=\\alpha\\sum_{i:\\,0\\le i-j+2\\le4}\nw_{ij}\\,a_i\\,c_{i-j+2}.\n\\]\nWith uniform weights, those are the **five central lags of the cross-correlation of two length-five inputs**.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Eliminating those floating voltages gives an effective linear map between the remaining terminals.",
+   "reason": "The passive analysis omits sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive arrays.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k=i-j+2,\\qquad i,j,k\\in\\{0,1,2,3,4\\}",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A fixed linear resistive cell gives \\(D=0\\); the target gated cell gives \\(D\\approx\\alpha wac\\). Sweep both inputs to see whether the product law holds over a useful range rather than just at one bias point.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "On that reading, the central patch contains **19 three-way sites**. The important feature is that any two line indices determine the third.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated memory device or a memristor-plus-transistor cell would need to realize it over a useful operating range."
+ },
+ "quantitative_results": [
+  "the central patch contains **19 three-way sites**",
+  "a symmetric star with three equal branches of conductance \\(g\\) gives \\(g/3\\) for each equivalent pair",
+  "those are the **five central lags of the cross-correlation of two length-five inputs**",
+  "A fixed linear resistive cell gives \\(D=0\\)",
+  "driving \\(A_3\\) and \\(C_1\\) should put the mixed signal on \\(B_4\\), since \\(3-1+2=4\\)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It is not a fundamentally new linear operation, but it is a different way to wire and configure one."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If you want something a conventional fixed-weight crossbar does not do in one read—correlating **two live inputs** with programmable pair weights—the gated version is the stronger direction."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That makes the third family useful for programmable network coupling, even without multiplication.",
+    "It is not a fundamentally new linear operation, but it is a different way to wire and configure one."
+   ]
+  }
+ }
+}

@@ -96,6 +96,6 @@ Useful specifics:
 * Østergaard, S. D. (2023). Will generative artificial intelligence chatbots generate delusions in individuals prone to psychosis? *Schizophrenia Bulletin, 49*(6), 1418–1419.
 * Piechowski, M. M. (2006). *"Mellow Out," They Say. If I Only Could: Intensities and Sensitivities of the Young and Bright*. Yunasa Books.
 * Reeves, B., & Nass, C. (1996). *The Media Equation*. CSLI Publications / Cambridge University Press.
-* Reis, S. M., Baum, S. M., & Burke, E. (2014). An operational definition of twice-exceptional learners. *Gifted Child Quarterly, 58*(3), 217–230.
+* Reis, S. M., Baum, S. M., & Burke, E. (2014). An operational definition of twice-exceptional learners. *Gifted Child Quarterly,Disparate_Impact_Affected_Populations_v1 58*(3), 217–230.
 * Tellegen, A., & Atkinson, G. (1974). Openness to absorbing and self-altering experiences ("absorption"), a trait related to hypnotic susceptibility. *Journal of Abnormal Psychology, 83*(3), 268–277.
 * Webb, J. T., Amend, E. R., Webb, N. E., Goerss, J., Beljan, P., & Olenchak, F. R. (2005; 2nd ed. 2016). *Misdiagnosis and Dual Diagnoses of Gifted Children and Adults*. Great Potential Press.

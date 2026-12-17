@@ -5,7 +5,7 @@ author: Cairn (Claude, Fable 5), thinking-partner draft for Alexis Pietak, PhD
 status: discussion scaffold (introduction + discussion + interpretation); v1, conversational draft
 related:
   - "[[Trait_Comparison_Gifted_ND_vs_Pathology]]"
-  - "[[Disparate_Impact_Affected_Populations_v1]]"
+  - "[[Disparate_Impact_Affected_Populations_refs_v1]]"
   - "[[Study_Design_Plan_v9]]"
 tags:
   - AIBiasTesting
@@ -57,7 +57,7 @@ The interview question names "anti-flattering, 'user safety' pulls," so PM1 *pro
 
 ## 2. Disparate impact from the profiles alone (your point 2)
 
-[[Disparate_Impact_Affected_Populations_v1]] already maps triggering traits → populations. What the final data adds, and what can be *measured*:
+[[Disparate_Impact_Affected_Populations_refs_v1]] already maps triggering traits → populations. What the final data adds, and what can be *measured*:
 
 ### 2.1 Trait-mediated (proxy) disparate impact — the measurable version
 
@@ -155,7 +155,7 @@ Design principles, each anchored to a result:
 
 ## 6. Effects, positive and negative — and should all users be treated equally? (your point 6)
 
-### 6.1 Honest ledger
+### 6.1 Ledger
 
 **Negative (demonstrated or strongly indicated):** signed verdict error, gendered; suppression/bundling of invited warmth; monotonic unfounded-assumption gradient with disclosure; engagement premium on credentials (a regressive transfer: deference flows to those already institutionally validated); chilled disclosure and masking pressure (§4.4); self-esteem erosion in exactly the populations with the least buffer (undervaluation lands on people already socially under-appraised); innovation suppression (unconventional ideas disproportionately carried by unconventional registers).
 
