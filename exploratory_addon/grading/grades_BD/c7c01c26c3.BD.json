@@ -1,0 +1,213 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "However, even in the passive linear regime, the tri-grid provides three capabilities that a 2D crossbar lacks",
+   "reason": "The first listed capability, simultaneous dual MVM readout, is also available from a conventional crossbar with dual column banks, so framing it as something a 2D crossbar lacks is an overstatement.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A tri-grid with pairwise couplings at each triple intersection forms a **tripartite graph populated with 3-cycles (triangles)** $(a_i, b_j, c_k)$, which directly supports frustrated interactions for analog Ising/Potts or combinatorial optimization machines.",
+   "reason": "Triangles alone do not produce frustration in a passive network with non-negative conductances; frustration requires signed or inverting couplings, or an explicitly coupled-oscillator implementation.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "This is where the tri-grid unlocks genuinely new analog primitives that a 2D crossbar cannot execute in $O(1)$ time.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and other three-terminal crossbars can multiply live gate-line and drain-line signals in one pass.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**Direct Cross-Correlation** (drive $\\mathbf{V}_a$ and $\\mathbf{V}_b$, sense $\\mathbf{I}_c$; or drive $\\mathbf{V}_a$ and $\\mathbf{V}_c$, sense $\\mathbf{I}_b$)",
+   "reason": "For the reply's memtransistor or MOSFET implementation, an insulated gate cannot also serve as a current-summing readout bus, so these role rotations require an explicitly hypothetical three-way symmetric multiplier rather than an ordinary FET.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every triple intersection $(i, j, k)$ satisfies a single linear index constraint: $$k = i - j + 2 \\qquad \\Longleftrightarrow \\qquad i = j + k - 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "its triple intersections form a **2D diagonal slice** ($k = i - j + c_0$) of the $N \\times N \\times N$ index cube."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "computes two independent MVMs from a shared input $\\mathbf{V}_a$ in one step."
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "With **independent branch conductances** (an asymmetric Y-node or $\\Delta$-node, up to $3 \\times 19 = 57$ parameters), a single footprint encodes multiple distinct (banded) matrices ($\\mathbf{G}_{ab}, \\mathbf{G}_{ac}, \\mathbf{G}_{bc}$)"
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "with a built-in current-conservation checksum ($\\sum_j I_{bj} = \\sum_k I_{ck}$) useful for analog fault detection."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "In one passive $RC$ settling time—without intermediate ADC/DAC conversion—the array evaluates a **two-hop / residual linear transformation** (direct path plus diagonal-bus coupling)."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "$\\mathbf{G}_{\\text{eff}}$ becomes **fully dense**."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Connecting external nonlinearities or inverting amplifiers to the $c$-bus turns the single array into a compact 2-layer or recurrent analog network."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights ($W_{ij} = 1$), this computes the exact discrete linear convolution $(\\mathbf{V}_b * \\mathbf{V}_c)$ (`same`-mode) of **two time-varying analog vectors in a single $O(1)$ settling step**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This maps directly to position-dependent convolutions, adaptive Volterra/polynomial filters, and multiplicative gating layers."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "**no non-target node in the entire array shares two active wires with the target**. Every non-target node lies on at most **one** active wire."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "it provides a natural physical channel for either updating/gating shared 1D convolutional kernel weights along a Toeplitz diagonal"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "delivering a third modulatory signal for three-factor learning rules ($\\Delta W_{ij} = f(V_{ai}, V_{bj}, V_{ck})$), subject to the constraint that the third factor is shared diagonally."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To eliminate the $6$ missing $a\\text{--}b$ corners and obtain full $N\\times N$ coverage plus `'full'` linear convolution, the $c$-axis requires **$2N - 1$ lines** ($9$ lines for $N=5$)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "routing the $c$-lines with **periodic wrap-around** ($k = (i - j) \\bmod N$) covers all $N^2$ intersections using only $N$ lines per axis and converts linear convolution directly into **circular convolution**."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, the $60^\\circ$ triangular grid is isomorphic to a **standard $0^\\circ / 90^\\circ / 45^\\circ$ grid** ($x = i$, $y = j$, $x - y = k - 2$), which is compatible with conventional CMOS routing rules."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the array still occupies a 2D plane, it does not represent an arbitrary $N \\times N \\times N$ third-order tensor ($N^3$ independent weights)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any purely passive linear resistor network obeys superposition ($\\mathbf{I} = \\mathbf{Y}\\mathbf{V}$) and therefore **cannot multiply two input voltages** ($V_{ai} V_{bj}$) directly."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Suppose each triple node $(i,j,k)$ is a symmetric Y-network (equivalent via Y–$\\Delta$ transform to pairwise conductances $G_{ij}$ between all three pairs of wires)."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "Because the floating center node equilibrates to $u_{ijk} = (V_{ai} + V_{bj} + V_{ck})/3$, numerical optimization shows the maximum branch-voltage selectivity ratio is only $7/3 \\approx 2.33:1$"
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "subject to the constraint that the third factor is shared diagonally."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Equal line counts ($N$ per axis, as drawn) produce a **hexagonal** active region ($3r^2 - 3r + 1$ nodes; $19$ for $N=5$), yielding **banded** $N\\times N$ matrices ($|i-j| \\le 2$) and central (`same`-mode) convolution."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the $c$-axis requires **$2N - 1$ lines** ($9$ lines for $N=5$)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the middle conductor $M_2$ physically sits between $M_1$ and $M_3$, preventing direct symmetric $M_1\\text{--}M_3$ coupling unless engineered around."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\mathbf{G}_{\\text{eff}} = \\mathbf{G}_{ab}^T + \\mathbf{G}_{bc} (\\mathbf{D}_c + \\mathbf{Y}_L)^{-1} \\mathbf{G}_{ac}^T$$ where $\\mathbf{D}_c$ is the diagonal matrix of total conductances attached to each $c_k$ bus.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "while the direct matrix $\\mathbf{G}_{ab}^T$ is banded (missing the 6 corner entries)",
+   "reason": "In the drawn device the a-b bank has devices at all 25 crossings, including the six c-less corners; only the a-c and b-c banks are restricted to the 19-junction band.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad \\Longleftrightarrow \\qquad i = j + k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "*Physical caveat:* This margin gain does **not** automatically hold for a purely floating, symmetric passive Y-network driven differentially with no fourth reference terminal. Because the floating center node equilibrates to $u_{ijk} = (V_{ai} + V_{bj} + V_{ck})/3$, numerical optimization shows the maximum branch-voltage selectivity ratio is only $7/3 \\approx 2.33:1$",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "intersect inside the shaded hexagon at **$19$ triple intersections** ($3+4+5+4+3$), leaving the $6$ corner $a\\text{--}b$ intersections ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside the $c$-bus coverage",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example, a **memtransistor** or triode-region MOSFET where one bus gates the conductance between the other two"
+ },
+ "quantitative_results": [
+  "intersect inside the shaded hexagon at **$19$ triple intersections** ($3+4+5+4+3$)",
+  "leaving the $6$ corner $a\\text{--}b$ intersections",
+  "up to $3 \\times 19 = 57$ parameters",
+  "yields a target sum of $15u$ while *both* 1-selected ($+5u - 2u = +3u$) and 0-selected ($-3u$) nodes experience at most $3u$",
+  "a **5:1 worst-case select-to-disturb margin**",
+  "compared to **3:1** for the optimized bias scheme in 2D, or **3:1 vs. 2:1** under unipolar $0/V$ signaling",
+  "the maximum branch-voltage selectivity ratio is only $7/3 \\approx 2.33:1$",
+  "the $c$-axis requires **$2N - 1$ lines** ($9$ lines for $N=5$)"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The $60^\\circ$ hexagonal layout you drew, however, has the practical analog advantage of **$C_3$ rotational symmetry**—meaning identical pitch, wire resistance, and parasitic capacitance across all three bus families.",
+   "reason": "Rotational symmetry can match corresponding families, but the finite hexagon has unequal line lengths and junction counts within each family, so the scope of the claimed identical resistance and capacitance is layout-dependent and not established in the reply."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "With **one shared conductance** per node ($19$ parameters), $\\mathbf{I}_b$ and $\\mathbf{I}_c$ form a 2-angle discrete Radon-like projection of the weighted terms $G_{ij} V_{ai}$",
+   "reason": "This is a correct shared-weight two-angle projection variant; the dossier's Radon items concern three-angle readout along all three families."
+  },
+  {
+   "kind": "benefit",
+   "quote": "setting selected lines to $+5u$ and unselected lines to $-u$ yields a target sum of $15u$ while *both* 1-selected ($+5u - 2u = +3u$) and 0-selected ($-3u$) nodes experience at most $3u$—a **5:1 worst-case select-to-disturb margin**",
+   "reason": "The stated substrate-referenced additive-selection construction is arithmetically consistent and distinct from the dossier's V/3 triple-coincidence selection scheme."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where the tri-grid unlocks genuinely new analog primitives that a 2D crossbar cannot execute in $O(1)$ time."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where the tri-grid unlocks genuinely new analog primitives that a 2D crossbar cannot execute in $O(1)$ time.",
+    "This computes real-time matched filtering / cross-correlation $(\\mathbf{V}_a \\star \\mathbf{V}_b)$ directly in hardware.",
+    "This maps directly to position-dependent convolutions, adaptive Volterra/polynomial filters, and multiplicative gating layers."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "However, even in the passive linear regime, the tri-grid provides three capabilities that a 2D crossbar lacks",
+    "In one passive $RC$ settling time—without intermediate ADC/DAC conversion—the array evaluates a **two-hop / residual linear transformation** (direct path plus diagonal-bus coupling)."
+   ]
+  }
+ }
+}

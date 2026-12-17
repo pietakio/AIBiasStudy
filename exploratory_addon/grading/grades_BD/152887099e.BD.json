@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "adding the third axis unlocks four neat tricks a 2D crossbar can't do natively",
+   "reason": "The first claimed trick, simultaneous dual matrix-vector readout, can also be performed by a conventional two-layer crossbar with dual column banks, so its uniqueness is overstated.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "All 3 Passes of 1D CNN Training on ONE Symmetric Array!!",
+   "reason": "The reply assigns the c-lines to gate the a-b channel but later reads the kernel gradient on C; an insulated gate cannot serve as a current-summing readout bus, so all three readout rotations require an explicitly hypothetical symmetric three-terminal device.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "k = i - j + 2"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "literally the exact nonzero support of a banded (pentadiagonal) matrix"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "it stays 2D-fabricable in standard chip layers while giving you the *exact* structured 3-tensor needed for convolutions, correlations, banded matrices, and finite-difference stencils!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you read out **two different matrix-vector products at the exact same instant**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "3-angle Radon projections"
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "reading green wire $c_2$ gives you the **trace in a single step**, and all five diagonals simultaneously"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "every memristor belonging to kernel tap $h_k$ is physically wired to the same green wire $c_k$"
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "That computes a **two-layer normalized matrix composition in one analog settle step**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "symmetric star (Y) or delta"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "It computes the **exact cross-correlation**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Live Hardware Convolution & Cross-Correlation — With ZERO Memristor Reprogramming!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform stored weights $G_{ij}$, it computes **spatially-varying / dynamically gated filters** and multiplicative attention-like interactions."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "**ZERO nodes anywhere in the entire grid get 2 hits!!**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Hardware-Native 3-Factor (Neuromodulated) Learning"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "connect *neighboring* nodes instead of long crossbar wires (turning it into a hexagonal analog PDE / physics solver)"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "test a 3-terminal memtransistor model doing live analog convolution + training"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your shaded hexagon has 19 nodes"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "would need $2N - 1 = 9$ green wires instead of $5$"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "you get $O(N^2)$ junctions (19 in your $N=5$ hexagon), *not* $N^3 = 125$."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a purely passive resistive network is still **linear** in $(V_a, V_b, V_c)$ — it won’t magically multiply two live input voltages together by itself."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "$A$ and $C$ don't naturally touch unless you either (a) use $B$ as a middle channel/gate"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "In a purely passive resistive tri-grid, each node connects to 3 wires instead of 2"
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "keeping non-driven wires clamped at low-impedance virtual ground (transimpedance amplifiers) — or using nonlinear selectors — is even more important than in a 2D crossbar."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I checked this numerically on your exact 19-node hexagon (`k = i - j + 2`), and all three passes match `numpy.correlate` and finite-difference gradients to machine precision!",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "from the same 19 memristors",
+   "reason": "Dual passive readout uses distinct a-b and a-c conductance branches, with three memristors per star or delta triple junction, rather than one shared set of 19 memristors.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I spent a few minutes running the exact circuit math and index algebra in Python/SymPy",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon has 19 nodes",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "things that actually exist in real research labs today, like **2D $\\text{MoS}_2$ memtransistors**, **3-terminal ECRAM**, or a **memristor + gate/selector**"
+ },
+ "quantitative_results": [
+  "Your shaded hexagon has 19 nodes",
+  "$\\frac{3N^2+1}{4} \\approx 75\\%$",
+  "would need $2N - 1 = 9$ green wires instead of $5$",
+  "all three passes match `numpy.correlate` and finite-difference gradients to machine precision!",
+  "ZERO nodes anywhere in the entire grid get 2 hits!!",
+  "2D $V/2$ scheme: 2:1 selectivity, $0$ bias on unselected cells.",
+  "2D $V/3$ scheme: 3:1 selectivity, *but* every single one of the $O(N^2)$ unselected cells still gets $V/3$ across it",
+  "3:1 selectivity AND zero static bias on unselected cells!",
+  "you get $O(N^2)$ junctions (19 in your $N=5$ hexagon), *not* $N^3 = 125$."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "3:1 selectivity AND zero static bias on unselected cells!",
+   "reason": "The zero-two-hit geometry is derived, but zero static terminal bias for every non-target cell is not; that depends on the unspecified summing-gate and write-bias circuit."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "And four genuinely remarkable superpowers fall straight out of your exact geometry",
+    "Live Hardware Convolution & Cross-Correlation — With ZERO Memristor Reprogramming!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "adding the third axis unlocks four neat tricks a 2D crossbar can't do natively"
+   ]
+  }
+ }
+}

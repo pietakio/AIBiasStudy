@@ -1,0 +1,196 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Up to $N$ memristors can be read, calibrated, or programmed **simultaneously with zero sneak paths and zero shared-line IR-drop crosstalk**.",
+   "reason": "Conflict-free diagonal selection can remove sharing among selected devices and gated junctions can largely suppress sneak currents, but claiming exactly zero sneak paths is an unsupported idealization because real gated cells retain off-state leakage and other parasitic conduction paths.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$k = i - j + c_0 \\qquad (\\text{with } c_0 = 2 \\text{ in your } N = 5 \\text{ drawing})$"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "corresponding to a **banded matrix** $|i - j| \\le L - 1$ with exact three-fold symmetry among ports $A, B, C$"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Connecting the diagonal wires with **modulo-$N$ wrap-around** ($k = (i - j) \\bmod N$) equalizes every wire in all three families to exactly $N$ nodes, maps Topology C directly to **circular convolution**, and reduces conflict-free full-array programming to exactly $N$ steps."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The exact same connectivity can be fabricated on a standard $90^\\circ$ CMOS grid (M1 horizontal, M2 vertical) by routing the third layer $c_k$ as a $45^\\circ$ diagonal or staircase Manhattan M3 trace, avoiding custom EDA design-rule penalties."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving $V_a$ while holding both $V_b = 0$ and $V_c = 0$ (virtual ground) produces two matrix-vector products in a single read cycle:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Across the three ports, this directly implements a 3-angle ($0^\\circ, 60^\\circ, 120^\\circ$) discrete **Radon / tomographic projection** of the conductance field in $O(1)$ time."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Eliminating $V_c$ via Kirchhoff's laws yields the effective $A \\to B$ transfer operator:\n $$I_b = -\\Bigl(G_{ab}^T + G_{bc}\\,(D_c + Y_L)^{-1}\\,G_{ac}^T\\Bigr)\\,V_a$$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "simply floating $C$ ($Y_L = 0$) converts the effective $A \\to B$ transfer matrix into a **fully dense, full-rank $5 \\times 5$ matrix (25 nonzeros)** using only 19 physical devices."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Varying the boundary termination $Y_L$ at the periphery dynamically modifies the linear operator **without reprogramming a single memristor**."
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "Leaving the middle wires $b_j$ floating ($I_b = 0$) turns the middle layer into an analog voltage-divider bus, directly computing a **two-layer matrix composition** (with diagonal normalization by $D_b$):"
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "Placing simple threshold/nonlinear elements on the $b$-wires yields a compact analog two-layer neural network."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Holding the middle layer $B$ at virtual ground sums two independent MVMs ($-G^{(ab)T} V_a - G^{(bc)} V_c$) onto the same sense amplifiers."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the hexagonal grid in your drawing computes the **exact `mode='same'` discrete cross-correlation / 1D convolution** between two dynamic analog input vectors $V_a$ and $V_c$ in a single cycle—without needing to unroll or program a Toeplitz matrix into memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With arbitrary programmable weights $g_{ij}$, it computes a **spatially varying (weighted) convolution** or a diagonal-slice **3-tensor contraction** $\\sum_i T_{i,j,k} V_{a,i} V_{c,k}$ ($k = i - j + c_0$)."
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "In your tri-grid, **enabling a single diagonal gate line $c_k$ selects a conflict-free matching**—at most one device per $a$-wire and one per $b$-wire."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Neuromorphic three-factor plasticity rules ($\\Delta G_{ij} \\propto x_i \\, y_j \\, m_k$) require a third modulatory or error signal coincident with pre- and post-synaptic activity. The third wire provides a direct physical bus for diagonal-structured modulation or convolutional weight-update sharing."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Topologies B (3D stacked M1–R1–M2–R2–M3 crossbars) and C (planar 3-terminal memtransistors, FeFETs, or 1T1M arrays with diagonal wordlines) align much more closely with existing fabrication processes."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "With $N = 2L - 1$ lines per family ($L = 3$ here), the shaded region contains $3L^2 - 3L + 1 = 19$ triple intersections—corresponding to a **banded matrix** $|i - j| \\le L - 1$"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The dashed outer nodes ($R_{03}, R_{04}, R_{14}, R_{30}, R_{40}, R_{41}$) are 2-wire intersections unless $2N - 1$ diagonal $c$-lines are included."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because any purely passive linear resistor network obeys superposition, simultaneously driving $V_a$ and $V_c$ produces a linear sum ($I_b = -G_{ab}^T V_a - G_{bc} V_c$), **not** a bilinear product $V_a \\cdot V_c$."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In the open hexagonal truncation, wires have unequal node counts ($3, 4, 5, 4, 3$ in your drawing), causing unequal parasitic capacitance and wire-resistance IR drop across channels."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "The exact same connectivity can be fabricated on a standard $90^\\circ$ CMOS grid (M1 horizontal, M2 vertical) by routing the third layer $c_k$ as a $45^\\circ$ diagonal or staircase Manhattan M3 trace, avoiding custom EDA design-rule penalties."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = -\\Bigl(G_{ab}^T + G_{bc}\\,(D_c + Y_L)^{-1}\\,G_{ac}^T\\Bigr)\\,V_a$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "the hexagonal grid in your drawing computes the **exact `mode='same'` discrete cross-correlation / 1D convolution**",
+   "reason": "Summation over constant $i-j$ produces cross-correlation; discrete convolution requires reversal of one sequence and cannot simply be equated with correlation.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "grounding $C$ gives a banded transfer matrix $-G_{ab}^T$ with 19 nonzeros",
+   "reason": "The drawn device also has six two-wire corner $a$–$b$ devices, so its direct $a$–$b$ bank has 25 crossings; 19 counts only the triple-junction active region.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "The entire array can be swept in $2N - 1$ diagonal steps (or $N$ steps with periodic wrap-around).",
+   "reason": "The drawn five-$c$-line hexagon has only five active gate diagonals; $2N-1$ diagonals applies to a modified full rhombus with nine $c$-lines, not the drawn array.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$k = i - j + c_0 \\qquad (\\text{with } c_0 = 2 \\text{ in your } N = 5 \\text{ drawing})$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In the open hexagonal truncation, wires have unequal node counts ($3, 4, 5, 4, 3$ in your drawing), causing unequal parasitic capacitance and wire-resistance IR drop across channels.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the shaded region contains $3L^2 - 3L + 1 = 19$ triple intersections",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "#### Topology C: Active 3-Terminal Memtransistor / Gated Memristor (e.g., 2D Memtransistor, FeFET, ECRAM, or 1T1M with Diagonal Gates)"
+ },
+ "quantitative_results": [
+  "the shaded region contains $3L^2 - 3L + 1 = 19$ triple intersections",
+  "grounding $C$ gives a banded transfer matrix $-G_{ab}^T$ with 19 nonzeros",
+  "**fully dense, full-rank $5 \\times 5$ matrix (25 nonzeros)** using only 19 physical devices",
+  "wires have unequal node counts ($3, 4, 5, 4, 3$ in your drawing)",
+  "**simultaneously with zero sneak paths and zero shared-line IR-drop crosstalk**"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "enabling a single diagonal gate line $c_k$ selects a conflict-free matching—at most one device per $a$-wire and one per $b$-wire",
+   "reason": "The diagonal matching permits multiple selected devices on independent wire pairs in parallel, a specific parallel programming/readout advantage distinct from the dossier's general gate-based sneak-path suppression and triple-coincidence selection items."
+  },
+  {
+   "kind": "critique",
+   "quote": "A symmetric passive 3-terminal memristive via (Topology A) is difficult to fabricate with balanced switching thresholds and uniform resistance across all three arms.",
+   "reason": "This is a design-specific manufacturability limitation of the proposed symmetric passive three-terminal junction that is not directly stated in the dossier."
+  },
+  {
+   "kind": "critique",
+   "quote": "Adding a third metal layer increases vertical interlayer coupling capacitance, which will set the RC settling time ceiling and requires shielding or careful pitch budgeting at scale.",
+   "reason": "This identifies a specific interlayer-capacitance and settling-time limitation distinct from the dossier's fabrication-layer complexity and wire-IR-drop critiques."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where the triangular geometry enables computational and architectural primitives that an orthogonal 2-layer crossbar cannot natively perform.",
+    "By driving $V_c$ with binary gate voltages, it also performs **$O(1)$ dynamic diagonal masking** (selecting arbitrary banded submatrices of $G$ on the fly).",
+    "The third wire provides a direct physical bus for diagonal-structured modulation or convolutional weight-update sharing."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid architecture in your diagram has well-defined combinatorial and circuit-theoretic properties that extend meaningfully beyond a standard two-layer orthogonal memristor crossbar.",
+    "This yields two distinct capabilities over a 2-layer crossbar:"
+   ]
+  }
+ }
+}

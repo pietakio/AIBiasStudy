@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive three-terminal resistive element works out to the same thing as a **triangle (Δ) of three conductances**: one each for a↔b, b↔c and a↔c. This is the Y-Δ transform, and I checked it numerically."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "One caveat: weights are all positive and normalized, so this layer is a gentle averager rather than a fully free matrix product."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A general three-way tensor T_ijk needs N³ entries, but a flat grid only has room for N² junctions. So your planar tri-grid can only ever hold a **2D slice of a 3D tensor**, namely the entries where k = i ± j + const."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with purely linear resistors it's still a resistive network, so it doesn't compute anything a big enough ordinary crossbar can't."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** three metal layers plus a vertical device that touches all three. The middle layer is the tricky one."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "**Fabrication:** three metal layers plus a vertical device that touches all three. The middle layer is the tricky one."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Wire resistance** (IR drop) along long diagonal lines."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In general, **each c-line runs along a diagonal of the a-b matrix.** That's the geometry of Toeplitz matrices and convolutions. It's built into the triangular lattice for free."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "So if you hold every line at a fixed voltage, each weight can be read on its own, with no ambiguity."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines with x and hold b and c at virtual ground. The b-currents give G_abᵀx and the c-currents give G_acᵀx at the same moment."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**I_b = G_abᵀx + G_bc · D_c⁻¹ · G_acᵀx**\n\nThat's a direct path plus a normalized two-layer path, like a skip connection, and simulation matches the formula exactly."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each one settles to a weighted average of its neighbors"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Mode 3: multiplying junctions → convolution of two live signals.**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Use a full parallelogram with k = i + j. Then each c-line collects\n\n **I_c[k] = Σ_{i+j=k} g_ij · x_i · y_j**\n\nwhich with uniform g is exactly `np.convolve(x, y)` (matched in the sim)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So your planar tri-grid can only ever hold a **2D slice of a 3D tensor**, namely the entries where k = i ± j + const. And that slice is exactly the structure of convolution and correlation."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "The hexagon is exactly the set of nodes where all three indices fall between 0 and 4. That gives 3+4+5+4+3 = **19 triple junctions on 15 lines**."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your hexagon, each node R_ij sits where three lines meet: a_i, b_j, and **c_k with k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b = G_abᵀx + G_bc · D_c⁻¹ · G_acᵀx**\n\nThat's a direct path plus a normalized two-layer path, like a skip connection, and simulation matches the formula exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "That's a direct path plus a normalized two-layer path, like a skip connection, and simulation matches the formula exactly. The best part is that c-lines never touch each other, so D_c is diagonal and that inverse costs nothing; the physics does it. One caveat: weights are all positive and normalized, so this layer is a gentle averager rather than a fully free matrix product."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "**G_ab** is a **band matrix** (only |i−j| ≤ 2 is nonzero)",
+   "reason": "The drawn a–b coupling has devices at all 25 crossings, including the six corners lacking c-wires; only the a–c and b–c couplings are restricted to the 19 triple-junction support."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 3+4+5+4+3 = **19 triple junctions on 15 lines**.",
+  "with three-line coincident writing, the worst unselected node sees 2/3 of the write signal, versus 1/2 for a normal crossbar."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "with three-line coincident writing, the worst unselected node sees 2/3 of the write signal, versus 1/2 for a normal crossbar. That's a tighter margin, so the write scheme needs care.",
+   "reason": "The 2/3 disturb figure is unsupported: pairwise Δ-device writes can retain the usual V/2 half-select condition, while three-terminal triple-coincidence selection can reduce the maximum unselected disturb to V/3 rather than worsen it to 2V/3."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar can only convolve a live input with a stored kernel. Here **both signals can be live inputs**.",
+   "reason": "This overstates conventional crossbar limitations because 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with purely linear resistors it's still a resistive network, so it doesn't compute anything a big enough ordinary crossbar can't.",
+    "The novelty is in the **built-in structure, density, and modes**. The truly new computing appears once the junction is nonlinear or gated."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Mode 3: multiplying junctions → convolution of two live signals.**",
+    "The truly new computing appears once the junction is nonlinear or gated."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's a direct path plus a normalized two-layer path, like a skip connection",
+    "One caveat: weights are all positive and normalized, so this layer is a gentle averager rather than a fully free matrix product.",
+    "That's a real niche"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "which with uniform g is exactly `np.convolve(x, y)` (matched in the sim).",
+    "A normal crossbar can only convolve a live input with a stored kernel. Here **both signals can be live inputs**."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the junction is a gated device (like the multi-terminal MoS₂ \"memtransistors\" from Hersam's group, *Nature* 2018), where the current goes roughly as g·V_a·V_b."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

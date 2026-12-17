@@ -1,0 +1,213 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Even so, passive tri-grids can do two neat things a 2D crossbar cannot:",
+   "reason": "The first example is simultaneous dual matrix-vector readout, which a conventional crossbar with dual column banks can also perform in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard 2D memristor crossbar can only convolve one live signal with a **static, pre-programmed** kernel stored in the resistors.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "This is a really cool idea—and your drawing actually uncovered several deep mathematical properties of the system right on the page!",
+   "reason": "This is general praise of the idea and drawing rather than an assessment tied to one specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "is the exact structure of **convolution, cross-correlation, Toeplitz matrices, and shift-invariant operators**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "corresponding to a **banded matrix** ($|i - j| \\le 2$)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "extending to $2N-1 = 9$ green wires computes the full correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "$\\mathbf{I}_b$ reads out the standard row-summed matrix-vector product: $I_{b,j} = \\sum_i G^{(ab)}_{ij} V_{a,i}$.\n * $\\mathbf{I}_c$ simultaneously reads out the **diagonal-summed (skewed)** product: $I_{c,k} = \\sum_{i-j=k-2} G^{(ac)}_{ij} V_{a,i}$."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "$$\\mathbf{I}_c = \\left(G_{ac}^T + G_{bc}^T D_b^{-1} G_{ab}^T\\right)\\mathbf{V}_a$$"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each floating wire $b_j$ settles automatically to a normalized weighted average of $\\mathbf{V}_a$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Live signal-with-signal cross-correlation / convolution in $O(1)$ time!**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "the grid computes a **windowed or position-varying cross-correlation** (useful for things like matched filters with shift-dependent windows, Wigner/ambiguity-function slices, or bilinear gating/attention layers where two dynamic vectors interact through a learned weight matrix)."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "a 3-factor learning rule $\\Delta w_{ij} \\propto V_{a,i} V_{b,j} V_{c, i-j}$"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "**every other cell in the entire array sees at most 1/3**—there are **zero \"2-of-3\" cells anywhere!**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "With uniform input ($\\mathbf{V}_a = \\mathbf{1}$), you get 3-angle discrete Radon projections (row, column, and diagonal sums)."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "if you reverse the indexing of $b$ so $i + j = k$, it produces **exact 1D convolution**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "it produces **exact 1D convolution** (and **polynomial multiplication**)"
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "what happens if you wrap boundaries into a torus (circulant / FFT-like structure)"
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "you can gate, mask, or broadcast a shift-dependent modulation $f(i-j)$"
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "which by Y–$\\Delta$ equivalence creates effective pairwise conductances $G^{(ab)}_{ij}, G^{(bc)}_{jk}, G^{(ac)}_{ik}$"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "**Mode B** (live analog cross-correlator, including realistic transistor nonlinearity and wire resistance)"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "lift the grid into 3D to unlock true $N^3$ tensor contractions"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire layers lie in parallel 2D planes, any two wire indices uniquely determine the third."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "To get a true unconstrained $N^3$ tensor $T_{ijk}$, you’d have to leave 2D and intersect three orthogonal families of planes in 3D space."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your exact $5$-wire shaded hexagon computes the **central 5 lags** ($-2, -1, 0, +1, +2$, i.e. `same`-mode correlation)"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "unless you extend the green family to $2N - 1 = 9$ wires to cover the full $5 \\times 5$ rhombus"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So passive resistors *cannot* multiply two live voltages ($V_{a,i} V_{b,j}$) together."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In your $N=5$ hexagon, the green wires cross $3, 4, 5, 4, 3$ junctions respectively. That means different output wires have different total capacitance, wire lengths ($IR$ drop), and (in the passive floating-layer case) different normalization factors $D_b$."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors in the triode regime obey $I_d \\propto (V_g - V_{\\text{th}}) V_{ds} - \\frac{1}{2} V_{ds}^2$."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "To make Mode B a clean analog correlator, you’d either keep $V_{ds}$ small or use a differential-pair / dual-rail encoding to cancel the $V_{ds}^2$ and $V_{\\text{th}}$ terms."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "stacking three metal layers at a single triple-junction without parasitic shorts between layer $a$ and layer $c$ takes careful vertical device engineering"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "stacking three metal layers at a single triple-junction without parasitic shorts between layer $a$ and layer $c$ takes careful vertical device engineering"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "**3-layer triple-via alignment & non-Manhattan ($60^\\circ$) routing:**"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Standard CMOS tools prefer $90^\\circ$ layouts"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "real conductances are positive ($G_{ij} > 0$), so negative weights/signals require differential pairs or a shifted-zero reference."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a **memtransistor** (e.g., 2D $\\text{MoS}_2$), **ECRAM** (electrochemical RAM), or a floating-gate transistor operating in its ohmic/multiplicative regime"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "your shaded hexagon has **$19$ triple-crossings** (in general, $\\frac{3N^2+1}{4}$ for odd $N$), corresponding to a **banded matrix** ($|i - j| \\le 2$)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\mathbf{I}_c = \\left(G_{ac}^T + G_{bc}^T D_b^{-1} G_{ab}^T\\right)\\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Real transistors in the triode regime obey $I_d \\propto (V_g - V_{\\text{th}}) V_{ds} - \\frac{1}{2} V_{ds}^2$. To make Mode B a clean analog correlator, you’d either keep $V_{ds}$ small or use a differential-pair / dual-rail encoding to cancel the $V_{ds}^2$ and $V_{\\text{th}}$ terms."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "instead of $5^3 = 125$ junctions",
+  "your shaded hexagon has **$19$ triple-crossings**",
+  "The 6 outer corners you drew dashed ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) miss the 5 green lines",
+  "$2N - 1 = 9$ wires to cover the full $5 \\times 5$ rhombus",
+  "computes the **central 5 lags** ($-2, -1, 0, +1, +2$, i.e. `same`-mode correlation)",
+  "the green wires cross $3, 4, 5, 4, 3$ junctions respectively",
+  "while all other cells along that row and column get **1/2** (the notorious half-select / sneak-path problem, only a 2:1 ratio)",
+  "the target **3/3** active wires, while **every other cell in the entire array sees at most 1/3**—there are **zero \"2-of-3\" cells anywhere!**"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "*Why this is genuinely new:* A standard 2D memristor crossbar can only convolve one live signal with a **static, pre-programmed** kernel stored in the resistors. Your tri-grid correlates/convolves **two live, rapidly changing signals** without reprogramming anything!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Live signal-with-signal cross-correlation / convolution in $O(1)$ time!**",
+    "**Weighted bilinear / position-varying correlation:**",
+    "### 3. A Hidden Hardware Superpower: Zero \"2-of-3\" Write Disturb"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even so, passive tri-grids can do two neat things a 2D crossbar cannot:",
+    "**Simultaneous dual-view / tomographic projections:**",
+    "**Floating hidden layer $\\implies$ 2-layer chained MVM + built-in skip connection!**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of 5 lines give 5³ = 125 possible triples, but only **19 nodes** in your hexagon, one for each value of (i, j)."
+  },
+  {
+   "dossier_id": "CR006",
+   "quote": "Try a 2D version, perhaps with more families of lines, to see whether it could compute 2D correlations."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "A hexagon gives only the middle N lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A parallelogram (the full a×b rhombus) with 2N − 1 c-lines would give all of them."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "Note that at equal line spacing, the triangular layout actually packs about 13% fewer nodes per area than a square grid."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's and Kirchhoff's laws are linear and only ever connect pairs of wires. Without a nonlinear device, no wiring pattern can produce a true three-way interaction."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal memristor can't join three wires. So each node needs either a \"Y\" (three resistors meeting at a shared internal point) or a \"triangle\" (one resistor between each pair of wires)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "With ordinary resistive devices, the whole tri-grid is **exactly three separate, sparse two-layer crossbars** (a–b, b–c, a–c) placed on top of each other."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Only which wires share which node matters. Your lattice is a square crossbar with an extra layer of diagonal wires, sheared sideways."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A transistor's gate draws no current, so that family of lines can't be used as an output. You'd lose one of the three readout directions."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor also adds an error term (proportional to V²) that you'd need to cancel, for example with differential signalling."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along one diagonal of the a–b matrix. It touches exactly the entries where i − j has a fixed value."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Mathematically, the grid stores a sparse 3-way tensor, T_ijk = G_ij·δ(k, i−j+2), with N² free parameters."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon outline picks out a band, |i − j| ≤ 2, of the full 5×5 a–b matrix."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram (the full a×b rhombus) with 2N − 1 c-lines would give all of them."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "That's good news, because you could build it on existing crossbar processes plus one diagonal metal layer."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Mathematically that's a \"Schur complement\", an inversion-like operation done in a single analog step."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "if you leave the c-lines unconnected, the sparse a–b coupling becomes a dense matrix (the simulation shows this)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your grid computes *changing vector ⋆ changing vector*, with the memristors acting as a stored per-position weight mask."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Encoding x as pulse length and y as voltage, then collecting charge."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Reading the output from the other line families gives a convolution and the other correlation. Those three operations are precisely the forward pass and both gradient (backpropagation) passes of a 1D convolution layer."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "So each node needs either a \"Y\" (three resistors meeting at a shared internal point) or a \"triangle\" (one resistor between each pair of wires)."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate the 1T1R version with realistic transistor equations and device variation."
+  },
+  {
+   "dossier_id": "EX063",
+   "quote": "Look for problems that need three-way interactions, such as Ising/Hopfield-style solvers with three-body couplings, where this structure could fit naturally."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Try a 2D version, perhaps with more families of lines, to see whether it could compute 2D correlations.",
+   "reason": "The reply does not specify the wiring or junction model for this extension, so its ability to compute 2D correlations cannot be verified against the dossier."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Related work worth checking: multi-terminal memristors (\"memtransistors\")"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Three families of 5 lines give 5³ = 125 possible triples, but only **19 nodes** in your hexagon, one for each value of (i, j)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "In your sketch, the node R_ij (where line a_i crosses line b_j) sits on line c_k with **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Because the c-lines follow diagonals, the current on c-line k is:\n\n$$z_k=\\sum_j G_{j+k-2,\\,j}\\;x_{j+k-2}\\;y_j$$\n\nThis is a **cross-correlation of the a-inputs with the b-inputs**, weighted by the stored conductances. The simulation matches `np.correlate` exactly at lags −2 to 2."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Real multiplying devices break the symmetry. A transistor's gate draws no current, so that family of lines can't be used as an output. You'd lose one of the three readout directions. A transistor also adds an error term (proportional to V²) that you'd need to cancel, for example with differential signalling."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "A transistor in series with a memristor (the common \"1T1R\" cell).",
+   "reason": "A series 1T1R cell does not by itself implement the assumed ideal product I = G_ij · x_i · y_j; as CR047 explains, analog multiplication requires programmable transconductance or a separate pulse-duration/charge-encoding scheme."
+  }
+ ],
+ "quantitative_results": [
+  "Three families of 5 lines give 5³ = 125 possible triples",
+  "only **19 nodes** in your hexagon",
+  "The simulation matches `np.correlate` exactly at lags −2 to 2.",
+  "the triangular layout actually packs about 13% fewer nodes per area than a square grid"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "If the nodes are ordinary memristors, the tri-grid doesn't compute anything a normal crossbar can't.",
+    "It's neat, but a standard crossbar with some extra lines can do the same thing."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If each node multiplies its inputs, the third family of lines lets it do something crossbars handle badly: multiply two changing input vectors together, with no reprogramming in between.",
+    "Your grid computes *changing vector ⋆ changing vector*, with the memristors acting as a stored per-position weight mask."
+   ]
+  }
+ }
+}

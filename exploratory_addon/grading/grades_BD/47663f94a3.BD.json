@@ -1,0 +1,204 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That lets it multiply two input vectors together, which a standard crossbar cannot do",
+   "reason": "The inability to multiply two live signals applies to passive two-terminal reads, not to conventional 1T1R or three-terminal memtransistor crossbars, which can multiply live gate and drain signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines and hold the b- and c-lines at virtual ground. You get y = G_abᵀx and z = G_acᵀx in one step"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is a **normalized matrix–matrix product, done passively in one step**."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "D⁻¹G is row-stochastic, so it can be read as a two-step random walk."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "If you offset the c-lines so the three families cross in pairs instead of all at one point (a kagome-style layout), each matrix becomes full: three complete crossbars sharing their wiring."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform W this is exactly the **cross-correlation of x and z**, which I checked against `np.correlate`."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flipping the orientation of one family (k = i + j) gives convolution instead."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Possible uses include correlation and matched filtering, polynomial multiplication, and attention-style scores computed between two sets of inputs."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "The index pattern comes from the layout."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "If the weights are stored as threshold voltages, you get *uniform correlation minus a programmable matrix–vector product*, not a weighted three-way product."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR056",
+   "quote": "The three families would have to be on three separate metal layers, with a vertical stack at each junction."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angles don't matter to the circuit."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "**A two-terminal device can't connect three lines.** You would need either three devices in a triangle (one between each pair of lines) or a Y with a floating centre node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A standard star-to-triangle (Y–Δ) conversion turns the Y into a triangle with G_ab = g_a·g_b/Σg"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The whole grid is still a linear resistor network, I = L·V, where L is now built on three groups of lines instead of two. It doesn't produce any new kind of function."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The shared junctions limit which weights can exist."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The caveats: the normalization depends on the stored weights themselves"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "and the signal is always attenuated, with no gain."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Three families of lines in a plane only have N² triple points."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Reaching all N³ entries would need three families of planar electrodes in 3D, since planes meet at points."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "If the weights are stored as threshold voltages, you get *uniform correlation minus a programmable matrix–vector product*, not a weighted three-way product."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "For a weighted version, the gate has to scale a programmed conductance multiplicatively, which memtransistors do only approximately."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Angled routing on three metal layers with vertical stacks; terminals on all six sides of the hexagon."
+  },
+  {
+   "dossier_id": "CR041",
+   "quote": "If two families are both driven, current flows directly between them through their pairwise devices. This wastes power but doesn't corrupt the output."
+  },
+  {
+   "dossier_id": "CR043",
+   "quote": "Writing one device in a three-device junction without disturbing the others needs a half-select-style voltage scheme"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "Floating lines bring back sneak paths."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "You also still have voltage drops along the wires and device nonlinearity."
+  }
+ ],
+ "depth_equations": {
+  "quote": "W_eff = G_ac + G_ab · D_b⁻¹ · G_bc, with D_b = diag(total conductance on each b-line).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each pairwise weight matrix has only 19 of its 25 entries",
+   "reason": "The drawn a-b bank has devices at all 25 crossings; only the a-c and b-c banks are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The constraint that the three indices are linked (i − j + k = constant)",
+   "reason": "This sign convention contradicts the reply's correct relation k = i − j + 2, which implies a constant i − j − k rather than i − j + k.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "D⁻¹G is row-stochastic, so it can be read as a two-step random walk.",
+   "reason": "Because the grounded family shunts part of each floating line's conductance, the two-hop transition rows sum to less than one, giving a substochastic random walk with absorption rather than a row-stochastic matrix.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labels R_ij (i = a-line, j = b-line), the c-line through each point is fixed by **k = i − j + 2**.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "A quick search turned up nothing that routes gates along a diagonal family to get the correlation structure, but that was not a proper novelty search.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon has 3-4-5-4-3 = 19 of these for N = 5 lines per family.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gated device (memtransistor, FeFET) at each junction, with source on a, drain on b, and gate on c."
+ },
+ "quantitative_results": [
+  "The shaded hexagon has 3-4-5-4-3 = 19 of these for N = 5 lines per family.",
+  "I confirmed numerically that the two give identical results.",
+  "Each pairwise weight matrix has only 19 of its 25 entries",
+  "With uniform W this is exactly the **cross-correlation of x and z**, which I checked against `np.correlate`.",
+  "a Nature Communications paper (2025) reports arrays of up to 2048 devices",
+  "which puts V/2 across each of the other two devices."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "that is where I see something potentially new.",
+    "Gate-modulated MoS₂ memtransistor crossbars exist",
+    "A quick search turned up nothing that routes gates along a diagonal family to get the correlation structure, but that was not a proper novelty search."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If each junction holds ordinary two-terminal memristors, the grid computes nothing beyond what standard crossbars already do, though it has two useful new ways of operating.",
+    "Network theory calls this Kron reduction, so the mathematics is known."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Both operands are live inputs.**",
+    "Possible uses include correlation and matched filtering, polynomial multiplication, and attention-style scores computed between two sets of inputs."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Two operating modes are still worth having:",
+    "That is a **normalized matrix–matrix product, done passively in one step**.",
+    "Having it as a built-in mode of the array is more interesting."
+   ]
+  }
+ }
+}

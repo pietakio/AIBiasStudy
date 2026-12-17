@@ -1,0 +1,182 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is genuinely awesome",
+   "reason": "General praise of the idea's merit without tying this clause to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "a passive tri-grid does several really neat things a 2-layer crossbar can't",
+   "reason": "The first advertised capability, two simultaneous projections of one input, can also be performed by a conventional crossbar with dual column banks, so the blanket comparison understates standard crossbars.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard 2D memristor crossbar *cannot* convolve two live signals without slowly reprogramming the memristors every cycle.",
+   "reason": "This holds for passive two-terminal reads, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every single triple intersection satisfies one exact algebraic lock:"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you get the exact 2D diagonal slice $i' + j' + k' = 0$ of a 3D tensor"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "which is the exact structure of **banded matrices** (local 1D PDE stencils, finite-difference operators, FIR filters)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "you just extend the green layer to $2N - 1$ wires — which is literally the exact length of a full linear convolution!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That's a standard matrix-vector product on $b$ *and* a diagonal-summed (skewed/Toeplitz) projection on $c$ simultaneously"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "which is **automatically summed along wire $c_k$ by Kirchhoff's Current Law**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "A floating middle layer becomes a folded 2-layer network with a skip connection"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a two-stage matrix multiplication with automatic divisive normalization"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "two banded layers compose into a *dense* effective operator."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "you physically pack a **two-layer ResNet-style neural layer** into one grid."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "One-shot real-time analog cross-correlation AND convolution of TWO live signals"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "your grid computes an arbitrary **weighted bilinear map**"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "you get **weighted autocorrelation** / **quadratic features** in one step"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "a bit like a 3-angle discrete Radon transform built right into the wiring!"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "$c_k$ can also act as the shared gate/programming line to update the entire diagonal weight at once!"
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "a single hexagonal grid naturally supports **all three contractions of the convolution triad**"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "With bidirectional 3-terminal or symmetric circuits, you can rotate roles on the fly"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Purely Linear Passive Junctions (Ohmic memristors in a $Y$ or $\\Delta$ at each node)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "because all three layers live in a 2D plane, you get $O(N^2)$ intersections rather than $N^3$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "if you want the full non-truncated convolution of two length-$N$ vectors without the hexagonal corner clipping"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "you just extend the green layer to $2N - 1$ wires"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "if the junctions are purely linear resistors/memristors, Ohm's law and Kirchhoff's laws are strictly linear, so the circuit can *never* multiply two live input voltages"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i - j = k - 2} w_{ij} \\, V_{a_i} \\, V_{b_j}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "If you want, we can also spin up a quick Python simulation right here in our workspace to test either the passive resistive tri-grid (e.g., watching the floating-layer Schur complement or sneak-path behavior)",
+   "reason": "The passive analysis omits sneak-path currents and interconnect series resistance, mentioning sneak paths only as a possible future simulation rather than analyzing these dominant non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "First, an honest physics sanity check: if the junctions are purely linear resistors/memristors, Ohm's law and Kirchhoff's laws are strictly linear",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Geometrically, your 19-node hexagon",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Think **memtransistors**"
+ },
+ "quantitative_results": [
+  "your 19-node hexagon",
+  "for $M = 2r+1$ lines per color, it's always the centered hexagonal number $3r(r+1)+1 \\approx \\frac{3}{4}M^2$",
+  "you get $O(N^2)$ intersections rather than $N^3$",
+  "in $O(1)$ settling time",
+  "you just extend the green layer to $2N - 1$ wires"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime B: 3-Terminal Devices at Each Node — *This* Is Where Something Genuinely New Explodes Open"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your intuition that it opens up something genuinely new is **spot on**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Three huge things fall right out of it",
+    "One-shot real-time analog cross-correlation AND convolution of TWO live signals"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "a passive tri-grid does several really neat things a 2-layer crossbar can't",
+    "Two projections of the same matrix in one shot",
+    "A floating middle layer becomes a folded 2-layer network with a skip connection"
+   ]
+  }
+ }
+}

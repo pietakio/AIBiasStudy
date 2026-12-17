@@ -1,0 +1,225 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "the linear passive tri-grid does **three genuinely interesting things** a standard 2D crossbar doesn't",
+   "reason": "This overstates the passive advantage because a conventional crossbar with dual column banks or stacked row banks can also compute simultaneous projections and a fused two-input sum in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard 2D crossbar can only convolve a live input signal against a *fixed kernel stored in the memristors*. To convolve or cross-correlate **two live, time-varying analog signals** (radar/sonar matched filtering, autocorrelation, adaptive filtering, signal alignment), a 2D crossbar would have to slowly reprogram its memristors every step.",
+   "reason": "The frozen-operand limitation applies to passive two-terminal reads, not to 1T1R or three-terminal memtransistor crossbars, which can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "| **Symmetry** | $C_2$ (row/col) | $C_3$ (3-way interchangeable) | $C_3$ (drain/gate/source assignable) |",
+   "reason": "A FET or memtransistor is electrically asymmetric, with an insulated gate that draws negligible DC current, so drain, gate, and source roles are not freely assignable and threefold readout symmetry does not hold.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That $c = a - b + 2$ constraint is **not a limitation—it is the exact index structure of diagonals, Toeplitz matrices, and discrete convolution/correlation.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**It is a *planar slice* of a 3-tensor, not a full $N^3$ tensor.**"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "where layer A and layer C are parallel and never cross, all three layers here cross each other symmetrically."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive $\\mathbf{V}_a$ and hold both $\\mathbf{V}_b = \\mathbf{0}$ and $\\mathbf{V}_c = \\mathbf{0}$ (virtual ground), a single voltage pulse simultaneously outputs:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading $I_b$, $I_c$, and $I_a$ simultaneously gives the **vertical, diagonal, and horizontal sums** of the weighted 2D array $G_{ab} V_a$—essentially a hardware 3-angle discrete Radon projection."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This natively computes state-space updates ($\\mathbf{A}\\mathbf{x} + \\mathbf{B}\\mathbf{u}$), residual additions"
+  },
+  {
+   "dossier_id": "BE017",
+   "quote": "signed differential weights (setting $\\mathbf{V}_b = -\\mathbf{V}_a$)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It computes a **2-layer linear network with a ResNet-style skip connection** in **one analog equilibrium step**, with zero ADC/DAC conversion between layers."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "**completely dense (all 25 entries nonzero) and full rank (rank 5)**"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "the entire hexagon settles into a **2-layer nonlinear neural block with skip connection** in one pass."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your tri-grid does **live-by-live convolution in one shot** without touching the weights."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "is the exact core primitive of modern **GLU / SwiGLU** gating layers in neural networks!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "With a 3-input coincidence selector (or a center-node threshold $V_{\\text{center}} = (V_a+V_b+V_c)/3$), the target sees $V$, third-selected nodes see $V/3$, and unselected nodes see **$0$**—a clean **3:1 selectivity ratio with zero unselected leakage**."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The third wire family $c$ gives you a direct physical bus to deliver a modulatory/error/write-enable signal right into every synapse."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you want full $N \\times N$ coverage or all $2N - 1$ convolution lags, you simply extend Layer $C$ to $2N - 1$ wires"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, a $0^\\circ / 60^\\circ / 120^\\circ$ triangular grid is identical to a sheared $0^\\circ / 90^\\circ / 45^\\circ$ grid"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "(radar/sonar matched filtering, autocorrelation, adaptive filtering, signal alignment)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "giving **exact discrete convolution** $(\\mathbf{V}_a * \\tilde{\\mathbf{V}}_b)$—or **analog polynomial multiplication**!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three layers live in parallel 2D planes, the third index $c$ is fixed once $(a, b)$ are chosen."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because Ohm's law is strictly linear, driving voltages on both $A$ and $B$ only **adds** currents—it can never multiply $V_a \\cdot V_b$."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each triple intersection only uses passive ohmic memristors—either a symmetric **Y-junction** (three equal arms of conductance $g_Y$ meeting at a floating center point) or a general **$\\Delta$-junction**"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the **Y–$\\Delta$ transform**, any linear passive 3-terminal resistive node reduces to a $\\Delta$ of three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With $N$ wires per layer, the triple-overlap core is a hexagon of $\\approx \\frac{3}{4}N^2$ nodes (banded matrices, central convolution lags)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you want full $N \\times N$ coverage or all $2N - 1$ convolution lags, you simply extend Layer $C$ to $2N - 1$ wires"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "requires staying strictly in the transistor's triode region ($|V_a|$ small)"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "calibrating out $V_{\\text{th}}$ offsets"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "using differential pairs if you want signed negative/positive signals and weights."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Eliminating $\\mathbf{V}_b$ via Kirchhoff's laws gives:",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "even though $\\mathbf{G}^{AB}$ (banded) and $\\mathbf{G}^{BC}$ (anti-banded) each only have 19 nonzero entries",
+   "reason": "The direct a-b bank has devices at all 25 a-b crossings, including the six corners; only the a-c and b-c banks are restricted to 19 entries.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_c = \\sum_{a} G^{AC}_{a,\\, a-c+2} V_a \\quad (\\text{diagonal-sum MVM})$$",
+   "reason": "The expression mixes index conventions: a-c+2 is the eliminated b index, whereas G^{AC} was defined on a and c and should be indexed directly by the output c-line.",
+   "reference": "ER118"
+  },
+  {
+   "component": "rigor",
+   "quote": "With uniform weights ($W_{ab} = 1$), this is the **exact discrete cross-correlation**",
+   "reason": "For the stated triode-region transistor, the current also contains threshold/offset and quadratic drain-voltage terms, so a single small-signal read is only approximate and an exact product requires reference or differential multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$c = a - b + 2 \\qquad (\\text{or in general, } c = a - b + m \\text{ for } N = 2m + 1)$$",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "Clean multiplication $W_{ab} V_a \\tilde{V}_b$ requires staying strictly in the transistor's triode region ($|V_a|$ small), calibrating out $V_{\\text{th}}$ offsets, and using differential pairs if you want signed negative/positive signals and weights.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Inside your shaded hexagon there are $3m^2 + 3m + 1 = 19$ triple intersections (a centered hexagonal number, with the 6 dashed nodes $R_{04}, R_{14}, R_{03}, R_{41}, R_{30}, R_{40}$ falling outside where the 5 green wires don't reach).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "#### Regime B: 3-Terminal Gated Memristive Devices (Memtransistors / FeFETs / OECTs) — *Where Something Truly New Opens Up*"
+ },
+ "quantitative_results": [
+  "$3m^2 + 3m + 1 = 19$ triple intersections",
+  "the 6 dashed nodes $R_{04}, R_{14}, R_{03}, R_{41}, R_{30}, R_{40}$ falling outside",
+  "each only have 19 nonzero entries in your $5\\times 5$ hexagon",
+  "all 25 entries nonzero",
+  "full rank (rank 5)",
+  "for lags $-2, -1, 0, +1, +2$",
+  "selecting row $a^*$ and column $b^*$ creates $2(N-1)$ **half-selected** cells",
+  "giving only a **2:1** selectivity ratio",
+  "**1** target node with all **3** wires selected",
+  "**ZERO** nodes anywhere in the grid with **2** wires selected",
+  "at most $3(N-1)$ nodes with **1** wire selected",
+  "a clean **3:1 selectivity ratio with zero unselected leakage**",
+  "a hexagon of $\\approx \\frac{3}{4}N^2$ nodes",
+  "9 green wires instead of 5 for $N=5$",
+  "the $45^\\circ$ diagonals have tighter pitch ($1/\\sqrt{2}$)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "*Where Something Truly New Opens Up*",
+    "Your tri-grid does **live-by-live convolution in one shot** without touching the weights."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Now look at what your exact triangular grid computes in **$O(1)$ time (a single clock cycle)**",
+    "**Two Useful Computations Simultaneously from the *Same* Currents**",
+    "**Native Three-Factor Neuromorphic Learning**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the linear passive tri-grid does **three genuinely interesting things** a standard 2D crossbar doesn't",
+    "**Simultaneous Dual-Axis Projection (3-Angle Discrete Radon Transform)**",
+    "**Native $\\mathbf{M}_1 \\mathbf{x} + \\mathbf{M}_2 \\mathbf{y}$ (Two-Input Linear Combination)**",
+    "**Floating Middle Layer = Single-Pass 2-Layer Network + Skip Connection (Schur Complement)**"
+   ]
+  }
+ }
+}

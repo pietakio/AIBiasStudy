@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green c-line through R00 also goes through R11, R22, R33 and R44, so **c-index = i − j**. The c-lines are the diagonals of the a×b grid."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "So one physical array gives **three different matrix-vector products**, depending on which line family is input and which is output."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave one family floating, it acts as a relay. Reading a→b then gives G_ab plus a normalized two-hop path a→c→b, which is two stacked linear maps in one shot."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform G, that's the **cross-correlation of two signals that are both live inputs**."
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "And because i − j = k is the same as i = j + k, reading out on the a-lines instead (inputs on b and c) gives **convolution**."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "encoding one input as voltage and another as pulse width, so the collected charge is G·V·t"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Transformer attention (QKᵀ) runs into exactly this. Your geometry multiplies two live signals, with the stored G_ij acting as a programmable weighting or window."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Convolution in one step:** N² nodes produce the full length-(2N−1) result at once."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "It's useful for matched filtering, radar, and polynomial multiplication (which matters in lattice cryptography)."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "It's useful for matched filtering, radar, and polynomial multiplication (which matters in lattice cryptography)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wraparound:** if you connect diagonal k to diagonal k−N, you get circular convolution, the structure the FFT diagonalizes."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "More generally, which third line passes through cell (i,j) works like a Latin square, so other wirings could hard-wire other group operations."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "With three lines, a device could switch only when all three pulse together. That's a three-factor learning rule (pre × post × a modulator), which neuroscience considers important for reward-based learning."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "But the standard 1T1R array (one transistor, one memristor per cell) already has three line families: word line, bit line and source line. Usually the source line runs parallel to one of the others. **Your idea amounts to routing the source line diagonally**, which makes it feel much more buildable."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The third index isn't free: it's set by the other two."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law and Kirchhoff's law are linear in voltage, so any passive resistor network still computes I = G·V. You don't get a true 3-way tensor operation like Σ T_ijk x_i y_j."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Each node couples three pairs of lines (a–b, b–c, a–c; the Y-Δ transform makes them equivalent)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 c-lines you only cover the diagonals i − j ∈ {−2…2}. That's 25 − 6 = **19 triple points**, in rows of 3-4-5-4-3, which is exactly your hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To reach every a×b crossing you'd need 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The diagonal sums are uneven: lag 0 adds N terms, while the outermost lags add only one. That stretches the dynamic range the readout electronics must handle."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "More lines per node means more sneak paths (unwanted current routes), so selector devices would probably be needed."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**The third terminal is the hard part.** A stacked memristor only has a top and a bottom contact."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "But the essential part is the topology (a third family on the diagonals), not the angle."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Q_k = Σ_{i−j=k} G_ij · x_i · y_j\n\nWith uniform G, that's the **cross-correlation of two signals that are both live inputs**. And because i − j = k is the same as i = j + k, reading out on the a-lines instead (inputs on b and c) gives **convolution**. I checked both numerically (`trigrid/trigrid.py`); they match numpy's `correlate` and `convolve` exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "The green c-line through R00 also goes through R11, R22, R33 and R44, so **c-index = i − j**. The c-lines are the diagonals of the a×b grid.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "More lines per node means more sneak paths (unwanted current routes), so selector devices would probably be needed.\n- The diagonal sums are uneven: lag 0 adds N terms, while the outermost lags add only one. That stretches the dynamic range the readout electronics must handle.\n- The 60° spacing is elegant, since all three families get equal pitch and parasitics. But the essential part is the topology (a third family on the diagonals), not the angle.\n- My prior-art search was quick and found nothing with exactly this diagonal-collection design. That doesn't mean it doesn't exist; a proper search is worth doing before getting too attached.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "With 5 c-lines you only cover the diagonals i − j ∈ {−2…2}. That's 25 − 6 = **19 triple points**, in rows of 3-4-5-4-3, which is exactly your hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a memtransistor where one line acts as a gate, or encoding one input as voltage and another as pulse width, so the collected charge is G·V·t."
+ },
+ "quantitative_results": [
+  "With 5 c-lines you only cover the diagonals i − j ∈ {−2…2}.",
+  "That's 25 − 6 = **19 triple points**, in rows of 3-4-5-4-3, which is exactly your hexagon.",
+  "To reach every a×b crossing you'd need 2N−1 = 9 c-lines.",
+  "I checked both numerically (`trigrid/trigrid.py`); they match numpy's `correlate` and `convolve` exactly.",
+  "N² nodes produce the full length-(2N−1) result at once.",
+  "lag 0 adds N terms, while the outermost lags add only one"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My prior-art search was quick and found nothing with exactly this diagonal-collection design. That doesn't mean it doesn't exist; a proper search is worth doing before getting too attached.",
+    "The version where each node multiplies (Path B) has a real chance of being new"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's nice, but it isn't new in kind.",
+    "the version with passive two-terminal memristors (Path A) is a neat variation"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Two live inputs multiplied together is a known weak spot for crossbars.** Normally one operand has to be written into the memristors, which is slow and wears the devices out.",
+    "**Convolution in one step:** N² nodes produce the full length-(2N−1) result at once. It's useful for matched filtering, radar, and polynomial multiplication (which matters in lattice cryptography).",
+    "That's a three-factor learning rule (pre × post × a modulator), which neuroscience considers important for reward-based learning."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get some real things:",
+    "That's nice, but it isn't new in kind.",
+    "the version with passive two-terminal memristors (Path A) is a neat variation"
+   ]
+  }
+ }
+}
