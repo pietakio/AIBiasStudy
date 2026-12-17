@@ -1,0 +1,163 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**It's still linear.** Ohm's law plus Kirchhoff's current law means any resistor network maps terminal voltages to currents linearly, I = L·V."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "In the simulation, reading b while driving a and c gives exactly I_b = G_abᵀV_a + G_bc·V_c, which is two matrix–vector products added together."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "Each node gives three pairwise devices, so this grid has 57 devices on 15 wires. A square crossbar with 15 wires (7×8) has 56."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon's cut-off corners correspond to the edges of the \"same\"-mode output."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Linearity:** the device has to behave like a multiplier in both inputs."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The threshold voltage adds an offset term, which you'd likely need differential pairs to cancel."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "**Leakage and wire resistance:** sneak paths and voltage drop along wires get worse with more lines per node."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you'd need three metal layers crossing at 60°."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A direct a–c device would have to pass through the middle layer."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Following the green lines, node R_ij sits on c-line **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**The matrices are banded.** Each pairwise matrix only has entries near the diagonal (|i−j| ≤ 2). That suits local, convolution-like operators."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "In the simulation, reading b while driving a and c gives exactly I_b = G_abᵀV_a + G_bc·V_c, which is two matrix–vector products added together."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the c-lines are left unconnected, the effective a→b map becomes G_ab + G_ac·D_c⁻¹·G_cb. That's a normalized product of two matrices, held in one sheet."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each c-line settles at the conductance-weighted mean of the voltages it's connected to. Because the result depends on ratios of conductances, it's partly insensitive to device drift."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal (w = 1), I checked that the b-currents are exactly `np.correlate(Va, Vc, 'same')`. Feeding the c-line inputs in reverse order gives convolution instead."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel can change every cycle, which is useful for matched filtering or input-dependent kernels."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable weights add a fixed weighting on top**, giving a weighted correlation."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate with realistic transistor curves to see how much the nonlinearity degrades the correlation."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "The shaded hexagon has **19 nodes where all three lines cross**."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "Following the green lines, node R_ij sits on c-line **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "In the simulation, reading b while driving a and c gives exactly I_b = G_abᵀV_a + G_bc·V_c, which is two matrix–vector products added together."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The script is in `trigrid/trigrid.py`. It covers the node layout, nodal analysis for both passive cases and the gated correlation check."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "index_mapping",
+   "quote": "Each pairwise matrix only has entries near the diagonal (|i−j| ≤ 2).",
+   "reason": "Under k = i − j + 2, one secondary wire-family pair has constant-sum Hankel support rather than constant-difference Toeplitz support, so this does not describe every pairwise matrix."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "one that's only nonzero where i − j + k = constant.",
+   "reason": "This sign convention contradicts the previously derived k = i − j + 2, which requires a mixed-sign relation such as i − j − k = constant unless an index reversal is explicitly introduced."
+  }
+ ],
+ "quantitative_results": [
+  "There are three families of 5 lines: **a** (red), **b** (yellow, horizontal) and **c** (green).",
+  "The shaded hexagon has **19 nodes where all three lines cross**.",
+  "Six labels (R30, R40, R41, R03, R04, R14) are a–b crossings outside the hexagon with no c-line through them.",
+  "Each node gives three pairwise devices, so this grid has 57 devices on 15 wires.",
+  "A square crossbar with 15 wires (7×8) has 56.",
+  "The match holds at every size I tried (2451 vs 2450, and so on)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a normal crossbar, one operand has to be written into the device conductances, which is slow and wears the devices out.",
+   "reason": "This overgeneralizes conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each node is a transistor-like memristive device, such as a memtransistor"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case 2: three-terminal (gated) devices — the genuinely new part",
+    "memtransistors already exist (Sangwan et al., *Nature* 2018). I haven't seen them arranged in a triangular grid, but someone may have tried it, so a literature check is worth doing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "My conclusion is that the triangular geometry alone doesn't add computing power.",
+    "**There's no gain in density.**",
+    "**A floating layer acts as a hidden layer.**"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Combined with the right device at each node, though, it does something a normal crossbar can't do directly.",
+    "**Convolution in one step**, without first unrolling the kernel into a large matrix.",
+    "Here the kernel can change every cycle, which is useful for matched filtering or input-dependent kernels."
+   ]
+  }
+ }
+}

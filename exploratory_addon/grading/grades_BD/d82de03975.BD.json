@@ -1,0 +1,166 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the tri-grid doesn't hold a full N×N×N tensor. It holds the slice of a 5×5×5 cube"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any passive linear network gives currents that are a linear function of voltages, so it can't multiply two input signals together."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "the star–delta transform says each one is exactly equivalent to three ordinary two-terminal conductances, one per pair of lines."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5 c-lines capture only the middle 5 lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Getting all 25 products needs 2N − 1 = 9 c-lines, running through the 6 unshaded corners."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Caveat: memtransistors aren't symmetric, since the gate line is special. Which family is the gate is a real design choice."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the approximate rather than exact multiplication of real devices"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "The hard parts would be fabrication (three metal layers meeting at each node)"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE002",
+   "quote": "It holds the slice of a 5×5×5 cube where i − j + k = constant. That plane cuts the cube in a hexagon, which is why your shaded region is one."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Every triple point satisfies k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b, read c, and you get **I_c = W_acᵀx + W_bcᵀy in one step**. That's the Wx + Uh sum a recurrent network computes at every time step."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a and read both b and c, and you get two matrix–vector products from one input."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now suppose each triple point is a **memtransistor**, where the b-line gates the channel between a and c. The current at a node is then roughly w·V_a·V_b."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering of the b-lines and it becomes **convolution, which is the same thing as polynomial multiplication.**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reverse the numbering of the b-lines and it becomes **convolution, which is the same thing as polynomial multiplication.**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Getting all 25 products needs 2N − 1 = 9 c-lines, running through the 6 unshaded corners."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wrap the lattice around a torus** (connect opposite edges) and you get circular convolution. That's the multiplication rule of the cyclic group Z_N, the structure the Fourier transform diagonalizes."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "A tri-grid allows triple coincidence: a \"1/3-select\" scheme where only a node hit by all three lines crosses the switching threshold."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That gives updates like pre × post × modulator, which is the three-factor rule neuroscience uses for reward-modulated plasticity."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "In a symmetric tri-grid, whichever family you read gives a different view of the same structure: for convolution, one direction is the forward pass and the other two are the correlations needed for backpropagation."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Your shaded hexagon has 19 points where all three lines meet: rows of 3, 4, 5, 4, 3. The 6 crossings in the corners (R03, R04, R14 at top left; R30, R40, R41 at bottom right) are left unshaded, because there only an a-line and a b-line cross."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "Every triple point satisfies k = i − j + 2. For example, R00 is on c₂, R20 is on c₄ and R02 is on c₀."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "c-line k carries Σ wᵢⱼ xᵢ yⱼ over the pairs with i − j = k − 2. ... My simulation matches `np.correlate` and `np.convolve` exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I checked this numerically and the two agree to 10⁻¹⁶."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "It holds the slice of a 5×5×5 cube where i − j + k = constant.",
+   "reason": "This sign convention contradicts the reply's correct relation k = i − j + 2, which implies i − j − k = −2 rather than i − j + k = constant."
+  }
+ ],
+ "quantitative_results": [
+  "Your shaded hexagon has 19 points where all three lines meet: rows of 3, 4, 5, 4, 3.",
+  "The 6 crossings in the corners (R03, R04, R14 at top left; R30, R40, R41 at bottom right) are left unshaded",
+  "I checked this numerically and the two agree to 10⁻¹⁶.",
+  "My simulation matches `np.correlate` and `np.convolve` exactly.",
+  "Your 5 c-lines capture only the middle 5 lags.",
+  "Getting all 25 products needs 2N − 1 = 9 c-lines, running through the 6 unshaded corners."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "But it isn't a new kind of computation. The new thing needs one more ingredient.",
+   "reason": "This summary dismisses passive operation after considering only clamped linear modes, overlooking the passive floating-family Schur-complement mode with its direct skip path."
+  }
+ ],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose each triple point is a **memtransistor**, where the b-line gates the channel between a and c."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "But it isn't a new kind of computation.",
+    "Overall: as a passive grid it's a clever way to multiplex crossbars"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My quick search didn't turn up a three-family triangular lattice where the geometry itself does the computing.",
+    "with multiplying junctions it does convolution natively, which I think is the \"genuinely new\" thing you sensed."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful:",
+    "Overall: as a passive grid it's a clever way to multiplex crossbars"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with multiplying junctions it does convolution natively, which I think is the \"genuinely new\" thing you sensed.",
+    "The hard parts would be fabrication (three metal layers meeting at each node), the approximate rather than exact multiplication of real devices, sneak currents, and extra readout for the 2N − 1 c-lines."
+   ]
+  }
+ }
+}

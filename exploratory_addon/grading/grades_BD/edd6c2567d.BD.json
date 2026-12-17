@@ -1,0 +1,159 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "**The hexagon shape sets the band.**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you used 2N − 1 c-lines, the region would become a parallelogram and you'd get the full correlation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The catch is that **a passive resistor network can never multiply two input signals together.** Changing the geometry alone can't fix that."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the star–delta (Y–Δ) transform, a three-memristor Y behaves exactly like a triangle of three memristors, one for each pair of lines. So the passive tri-grid is the same as **three interleaved crossbars (a-b, b-c, c-a)**"
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "with each node's three conductances tied together."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "sneak currents probably get worse."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A gated transistor breaks that symmetry, which is worth thinking about."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real devices only behave like clean multipliers in a limited operating range, so the \"x·y\" is approximate."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication needs three metal layers with connections between layers (vias) at every triple point"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**The main structural fact:** each c-line collects **one diagonal of the (a, b) matrix**."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "The tri-grid has a→b→c loops. That's a real topological difference for analog solvers of network (Laplacian) equations, though it's niche."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "So all three lines meet only where |i − j| ≤ 2."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you used 2N − 1 c-lines, the region would become a parallelogram and you'd get the full correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "drive the a-lines and read both b and c, and you get two matrix-vector products in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "So the hexagon computes a **banded cross-correlation of two live input vectors**, with an optional stored weight at each junction. Neither input has to be programmed in ahead of time."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Rotating which lines are inputs gives the other contractions. With a symmetric device, the same array would also give you the adjoint operations, just like swapping rows and columns gives Wᵀ in a crossbar for training."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "By the star–delta (Y–Δ) transform, a three-memristor Y behaves exactly like a triangle of three memristors, one for each pair of lines."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "We could simulate a realistic memtransistor model (nonlinearity, noise) and see how accurate the correlation stays"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives **19 triple points**, which is a centered hexagonal number, and it's exactly your shaded hexagon. The six corner labels you drew outside it (R03, R04, R14, R30, R40, R41) are where only a- and b-lines cross"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Using your labels, the a- and b-line indices pick out each junction R_ij, and the c-line is fixed by them: **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_c[k] = Σ over i − j = k of w_ij · x_i · y_j**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I haven't searched prior art, though."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER118",
+   "component": "equations",
+   "quote": "**I_c[k] = Σ over i − j = k of w_ij · x_i · y_j**",
+   "reason": "After defining the c-line index as k = i − j + 2, the readout for c_k should sum over i − j = k − 2; writing i − j = k without explicitly redefining k as a lag is an index-notation inconsistency."
+  }
+ ],
+ "quantitative_results": [
+  "That gives **19 triple points**, which is a centered hexagonal number, and it's exactly your shaded hexagon.",
+  "The six corner labels you drew outside it (R03, R04, R14, R30, R40, R41) are where only a- and b-lines cross, so they're just ordinary two-layer crossbar junctions.",
+  "Superposition holds to about 10⁻¹⁶, so the output is still just **I_c = A·V_a + B·V_b**.",
+  "With all weights equal to 1, my simulation matched `np.correlate` exactly for the five central offsets (lags):\n\n```\ntri-grid     : [-0.5126 -1.2547 -0.1593 -1.5726 -1.3193]\nnp.correlate : [-0.5126 -1.2547 -0.1593 -1.5726 -1.3193]\n```"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar only computes y = Wx.",
+   "reason": "The unqualified claim understates conventional crossbars: 1T1R and other three-terminal crossbar cells can multiply a live gate-line voltage by a live channel signal, and Toeplitz-programmed passive crossbars can perform static convolution."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "That's a real topological difference for analog solvers of network (Laplacian) equations, though it's niche.",
+   "reason": "The triangular coupling topology is real, but the reply does not specify an operating mode or structural modification showing how the continuous-rail tri-grid would solve Laplacian equations, so this application cannot be verified against the dossier."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors, ECRAM, and ferroelectric FETs (FeFETs) are real candidates."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Your 60° tilt is what makes the third index i − j**, and that's the new part. I haven't searched prior art, though. Systolic arrays for convolution and in-memory convolution work are the closest relatives to check."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That still gives you a few modest perks:",
+    "That's a real topological difference for analog solvers of network (Laplacian) equations, though it's niche.",
+    "geometry plus passive memristors gives you a fancier crossbar"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So the hexagon computes a **banded cross-correlation of two live input vectors**, with an optional stored weight at each junction. Neither input has to be programmed in ahead of time.",
+    "geometry plus three-terminal devices gives you an in-memory correlator"
+   ]
+  }
+ }
+}

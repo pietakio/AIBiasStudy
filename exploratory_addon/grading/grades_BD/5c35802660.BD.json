@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Your $c_k$ wires physically run along every diagonal of a Toeplitz matrix, which means they can **pool diagonal weight gradients** for weight-tied convolutional layers directly in hardware!",
+   "reason": "A passive linear resistor network does not form the required products of forward activations and backpropagated errors; reading diagonal sums of previously programmed conductances is not in-place convolutional gradient pooling.",
+   "reference": "BE022-passive"
+  },
+  {
+   "quote": "When you drive **any two** families of wires and read current on the **third**, each node multiplies its two input signals and wire-sums along the third axis.",
+   "reason": "For the proposed FET/memtransistor junctions, the insulated gate cannot serve as a current-summing readout and the terminal roles are asymmetric, so all three readout rotations and CNN backpropagation passes are unavailable without a hypothetical symmetric multiplier.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "your tri-grid unlocks **three different superpowers** that a standard 2D crossbar can't do natively",
+   "reason": "The umbrella uniqueness claim covers simultaneous dual projections, although a conventional crossbar with two column banks can likewise compute two MVMs from one broadcast input.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A native analog Holographic / Vector Symbolic Architecture (VSA) engine!",
+   "reason": "The drawn finite hexagon supplies truncated linear convolution and correlation, whereas holographic reduced representations use circular binding and unbinding; the reply itself later identifies toroidal wrapping as a further modification.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every green wire $c_k$ runs along a **constant diagonal** of the $(a_i, b_j)$ matrix: $$k = i - j + 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your 2D tri-grid is physically a **2D slice of a 3rd-order tensor** ($\\frac{3N^2+1}{4}$ nodes for odd $N$, rather than $N^3$)"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "All three passes of Convolutional Neural Network backpropagation (`mode='same'`!)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In **one analog step**, you get *two* matrix-vector multiplies at once"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "a single-step 3-angle discrete Radon / tomographic projection!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's literally a **physical ResNet-style block** (direct skip path + normalized 2-layer bottleneck $W_2 D^{-1} W_1$) computed in **one RC settling time with zero ADC/DAC conversion in the middle**!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the 2-hop term $M_{bc} D_c^{-1} M_{ac}^T$ **fills in the entire $5 \\times 5$ matrix with full rank**!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you put just $N$ simple nonlinearities (diodes/op-amps) on the $c$ boundary terminals, a single tri-grid becomes a **2-layer nonlinear neural net with skip connections**."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you jump naturally from 2:1 to **3:1 write selectivity** purely from the $60^\\circ$ geometry!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "each node multiplies its two input signals and wire-sums along the third axis"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "if you want clean $a \\to b$ readout without $c$ interfering, you must actively hold $V_c = 0$ (virtual ground)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap the hexagon into a torus (circular convolution & FFT-adjacent analog computing!)"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Passive Linear Resistive Tri-Grid (Y-Star or $\\Delta$ of Memristors) … a **3-terminal multiplicative element**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because it's planar, it holds $O(N^2)$ junctions ($\\frac{3N^2+1}{4}$ inside the hexagon) — specifically the *convolution/diagonal slice* of an $N \\times N \\times N$ tensor, not an arbitrary dense 3D volume."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive linear resistors can only *add* voltages ($I \\propto V_a + V_b$), not multiply two live signals together."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "if you want clean $a \\to b$ readout without $c$ interfering, you must actively hold $V_c = 0$ (virtual ground)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Reaching layer $a$ and layer $c$ at the same node without shorting through middle layer $b$ requires either vertical micro-vias, a Y-star vertical stack, or — arguably the cleanest physical version — a **planar 3-terminal memtransistor island**"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = -\\Big(\\underbrace{M_{ab}^T}_{\\text{direct 1-hop}} + \\underbrace{M_{bc}\\, D_c^{-1}\\, M_{ac}^T}_{\\text{2-hop through } c}\\Big) V_a$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "even though $M_{ab}$ has zeros in the 6 corners outside the hexagon",
+   "reason": "The six corner crossings lack only a c-wire; their a-b devices remain, so the drawn a-b coupling matrix has entries at all 25 crossings rather than being banded with six zeros.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i_c = j_c + k_c$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I ran the circuit math and simulations on your exact drawn $5 \\times 5$ grid … Honest Engineering Reality Check (The Fun Puzzles to Solve)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "your shaded hexagon of **19 triple-intersection nodes** … the 6 unshaded corner nodes ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "imagine putting a **3-terminal multiplicative element** (like a 2D-material **memtransistor** or planar 3-terminal FET-memristor with programmable weight $W_{ijk}$) at each triple intersection!"
+ },
+ "quantitative_results": [
+  "your shaded hexagon of **19 triple-intersection nodes**",
+  "the 6 unshaded corner nodes ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "The whole 15-terminal grid obeys a $3N \\times 3N$ conductance matrix",
+  "you jump naturally from 2:1 to **3:1 write selectivity**",
+  "**ZERO 2-of-3 (\"two-thirds-selected\") nodes anywhere in the entire array!**",
+  "the 2-hop term $M_{bc} D_c^{-1} M_{ac}^T$ **fills in the entire $5 \\times 5$ matrix with full rank**!",
+  "**Panel D:** Exact numerical match of all 3 CNN convolution/backprop passes on your 19-node grid!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your intuition that adding a third layer at $60^\\circ$ opens up something genuinely new is **spot on**"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your intuition that adding a third layer at $60^\\circ$ opens up something genuinely new is **spot on**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "your tri-grid unlocks **three different superpowers** that a standard 2D crossbar can't do natively"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "your tri-grid unlocks **three different superpowers** that a standard 2D crossbar can't do natively"
+   ]
+  }
+ }
+}

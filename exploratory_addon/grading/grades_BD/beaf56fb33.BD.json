@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you program every device in b-row j to the same value hⱼ, the a→c output is exactly x correlated with h (verified). The weight-sharing comes from the geometry.",
+   "reason": "Passive junctions are programmed and drift independently; the geometry provides diagonal summation, not hardware-enforced weight sharing, so the equal row weights must be replicated by individual programming.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "in a normal crossbar one operand has to be *stored* as conductances, and reprogramming is slow and wears the devices out.",
+   "reason": "This unqualified statement overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each node already sits on one a-line and one b-line, so its c-line is fixed by those two."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A neat consequence: with N a-lines and N b-lines you need **2N−1 c-lines**. In your sketch, the green lines at the right-hand end of the drawing really would need extra c-lines beyond c₄. 2N−1 is also exactly the length of a full convolution of two length-N signals."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Two matrix-vector multiplies at once** from one input: a→b and a→c."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "**Three directions of line sums** (rows, columns and diagonals) in one read. That might help find faulty \"stuck\" devices, a bit like a three-angle CT scan."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "**Three directions of line sums** (rows, columns and diagonals) in one read. That might help find faulty \"stuck\" devices, a bit like a three-angle CT scan."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all the weights equal to 1, **the c-lines output the full cross-correlation of two live input vectors**, and with the other b-numbering, their convolution (polynomial multiplication)."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the b-lines the other way, you get i + j = k instead."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Your grid handles it for correlation-type problems: matched filtering, estimating time delays between two signals, sliding-window comparison, multiplying long numbers."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Your grid handles it for correlation-type problems: matched filtering, estimating time delays between two signals, sliding-window comparison, multiplying long numbers."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "You could build it on an ordinary square crossbar with the third line family routed diagonally, which is much easier to fabricate than three layers meeting at one point."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "With symmetric Y-junctions, any family could act as input or output."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "When three families of lines all cross at the same points, you get a flat 2D lattice: N² nodes, not N³."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "A neat consequence: with N a-lines and N b-lines you need **2N−1 c-lines**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each junction has ordinary memristors, either three of them running from a shared middle node out to each line (a \"Y\"), or one between each pair of lines (a \"Δ\")."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y can always be swapped for an equivalent Δ, so it boils down to pairwise conductances between the three line families."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I checked superposition with a full Kirchhoff solve: driving a with x and b with y gives currents that just add. There are no x·y terms."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "To be honest, though, a regular crossbar can imitate all of this with some rewiring. Linear in, linear out."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "What the triangle really encodes is \"which lines share a node\". You could build it on an ordinary square crossbar with the third line family routed diagonally"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "It's only linear over a small voltage range."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Negative numbers need paired (differential) devices"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "plus the usual noise and voltage drop along the wires."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i-j=k} w_{ij}\\, x_i\\, y_j$$\n\nWith all the weights equal to 1, **the c-lines output the full cross-correlation of two live input vectors**, and with the other b-numbering, their convolution (polynomial multiplication). It matched numpy exactly in my simulation.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "When three families of lines all cross at the same points, you get a flat 2D lattice: N² nodes, not N³.",
+   "reason": "The drawn 5×5×5 device has 19 triple junctions in a bounded hexagon and six a–b corner crossings without c-lines, so an unqualified N² concurrent-node description misstates its finite geometry.",
+   "reference": "ER017"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "So in your drawing, **c-line k collects every node where i − j = k.**",
+   "reason": "The drawn zero-based labels require c = i − j + 2; omitting the +2 offset makes the stated c-line numbering inconsistent with the sketch, although the constant-lag diagonal interpretation is correct.",
+   "reference": "ER012"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So in your drawing, **c-line k collects every node where i − j = k.** If you number the b-lines the other way, you get i + j = k instead.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I checked superposition with a full Kirchhoff solve: driving a with x and b with y gives currents that just add. There are no x·y terms.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "When three families of lines all cross at the same points, you get a flat 2D lattice: N² nodes, not N³.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real examples exist: memtransistors (MoS₂, Hersam's group), FeFETs, ECRAM, or a transistor plus memristor (1T1R) with an analog gate."
+ },
+ "quantitative_results": [
+  "I checked superposition with a full Kirchhoff solve: driving a with x and b with y gives currents that just add. There are no x·y terms.",
+  "the a→c output is exactly x correlated with h (verified)",
+  "It matched numpy exactly in my simulation."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 3. Three-terminal devices: here's the new part",
+    "1T1R arrays already have three line families, but the third is used for selecting devices, not computing. I haven't searched yet for anyone using diagonal source lines to get analog correlation."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Here, **both operands are fast voltage signals**, and the stored weights are an optional third layer.",
+    "Your grid handles it for correlation-type problems: matched filtering, estimating time delays between two signals, sliding-window comparison, multiplying long numbers."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "To be honest, though, a regular crossbar can imitate all of this with some rewiring. Linear in, linear out."
+   ]
+  }
+ }
+}

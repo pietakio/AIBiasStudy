@@ -1,0 +1,196 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "because the three layers lie in a flat 2D plane, any two lines $(a_i, b_j)$ already fix a unique point, so $k$ is locked to $i - j + 2$. That means you get $O(N^2)$ nodes, not an unstructured $N^3$ tensor"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "not an unstructured $N^3$ tensor (for that you'd need a 3D cube)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Inside the shaded hexagon, there are **19 triple intersections** (the centered hexagonal number $3n^2 - 3n + 1$ for $n=3$), plus the 6 $a$–$b$ \"wing\" intersections you labeled outside it"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "And if you extend those dashed green lines you started sketching on the top-right to all $2N-1 = 9$ diagonals, you get the *full* cross-correlation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "By superposition, a passive linear network can't multiply $V_{a,i} V_{b,j}$"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "managing sneak paths / wire resistance IR drops across 3 coupled buses"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "3 metal layers is totally doable in modern chips, and $60^\\circ$ routing exists, though building a clean 3-way vertical contact (and managing sneak paths / wire resistance IR drops across 3 coupled buses) is definitely trickier than a 2-layer crossbar."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "building a clean 3-way vertical contact (and managing sneak paths / wire resistance IR drops across 3 coupled buses) is definitely trickier than a 2-layer crossbar."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "that diagonal constraint $k = i - j + 2$ turns out to be a *huge* gift — it's literally the exact index structure of **convolutions, cross-correlations, and Radon projections**!"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That means you get $O(N^2)$ nodes, not an unstructured $N^3$ tensor (for that you'd need a 3D cube)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**Live-signal cross-correlation (`mode='same'`):** When $G_{ij} = 1$, your 5 green currents $I_{c,0} \\dots I_{c,4}$ are *literally* the exact cross-correlation of the two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ at lags $-2, -1, 0, +1, +2$!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a 3-terminal gated memristor (like a $\\text{MoS}_2$ memtransistor) at each triple node $(i, j, k)$, where $a_i$ is the input/drain, $b_j$ gates/modulates the channel, $G_{ij}$ is the stored memristive weight, and $c_k$ collects the current at virtual ground:\n$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij}\\, V_{a,i}\\, V_{b,j}$$"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "**Live convolution & polynomial multiplication:** Simply reverse the ordering of $\\mathbf{V}_b$ (so the constraint becomes $i + j = \\text{const}$), and the grid multiplies two polynomials / convolves two live analog signals in one shot!"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "the grid multiplies two polynomials / convolves two live analog signals in one shot!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With arbitrary weights $G_{ij}$, it computes a weighted bilinear contraction $\\mathcal{T}(\\mathbf{V}_a, \\mathbf{V}_b)$ — great for attention-like mixing, signal processing, or dynamically masking sub-networks on the fly."
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "great for attention-like mixing, signal processing, or dynamically masking sub-networks on the fly."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A third wire at every node gives you local, structured 3-factor modulation natively!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "You get a **two-layer linear transform + residual skip connection + built-in divisive normalization ($D_b^{-1}$)** all in one analog settle, with *no ADC/DAC conversion between layers*!"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "built-in divisive normalization ($D_b^{-1}$)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "even though the direct hexagon path only has 19/25 nonzero entries, the 2-hop path $a \\to b \\to c$ fills in all **25/25** entries with full rank 5!"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "And because of the 3-fold symmetry, you can rotate which color is input, hidden, and output!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You simultaneously compute **two projections** of the same memristor field — along horizontal lines AND along $60^\\circ$ diagonals"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "a hardware **3-angle discrete Radon transform**, super natural for hexagonal image processing!"
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "since $i = j + k - 2$, you can **pinpoint the exact faulty memristor $(i, j)$ in a single read cycle!**"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you use it as a continuous-time dynamical system, coupled oscillator array, or Ising/Boltzmann solver, triangles natively support **cyclic feedback** ($A \\to B \\to C \\to A$) and **geometric frustration** that bipartite crossbars can't express directly!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "For a 3-input threshold / floating-gate node responding to $V_{a,i} + V_{b,j} + V_{c,k}$:\n- Unbiased (selected wires at $+V/3$, others at $0$): target gets $V$, worst neighbor gets $V/3$ (**3:1**)."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Inside the shaded hexagon, there are **19 triple intersections** (the centered hexagonal number $3n^2 - 3n + 1$ for $n=3$), plus the 6 $a$–$b$ \"wing\" intersections you labeled outside it ($R_{03}, R_{04}, R_{14}, R_{30}, R_{40}, R_{41}$)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Every single triple node satisfies:\n$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Solving Kirchhoff's current law (via the Schur complement) gives:\n $$\\mathbf{I}_c = \\Big(\\underbrace{G_{ca}^T}_{\\text{direct skip path}} + \\underbrace{G_{bc}^T \\, D_b^{-1} \\, G_{ab}^T}_{\\text{2-layer matrix product}}\\Big)\\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Optimally biased (selected at $+V/3$, unselected at $-V/15$): target gets $V$, 1-shared-wire nodes get $+V/5$, and 0-shared-wire nodes get $-V/5$ — jumping all the way to **5:1 selectivity** purely from triangular geometry!"
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "You have 5 pink lines ($a_0 \\dots a_4$), 5 yellow lines ($b_0 \\dots b_4$), and 5 green lines ($c_0 \\dots c_4$).",
+  "Inside the shaded hexagon, there are **19 triple intersections** (the centered hexagonal number $3n^2 - 3n + 1$ for $n=3$)",
+  "plus the 6 $a$–$b$ \"wing\" intersections you labeled outside it",
+  "your 5 green currents $I_{c,0} \\dots I_{c,4}$ are *literally* the exact cross-correlation of the two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ at lags $-2, -1, 0, +1, +2$!",
+  "all $2N-1 = 9$ diagonals",
+  "the direct hexagon path only has 19/25 nonzero entries",
+  "the 2-hop path $a \\to b \\to c$ fills in all **25/25** entries with full rank 5!",
+  "2:1 selectivity unbiased, or **3:1** with the optimal $V/3$ bias scheme",
+  "target gets $V$, 1-shared-wire nodes get $+V/5$, and 0-shared-wire nodes get $-V/5$ — jumping all the way to **5:1 selectivity** purely from triangular geometry!"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a standard 2D crossbar, you can only multiply a **live** voltage vector $\\mathbf{V}_a$ by a **static** stored matrix $G$. You can't convolve or correlate two *live, changing* signals without reprogramming the whole chip every step.",
+   "reason": "The blanket comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; it applies only to passive two-terminal reads."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "You've got real intuition here",
+   "reason": "This is personal praise of the user's ability rather than an assessment tied to a specific feature of the design."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Optimally biased (selected at $+V/3$, unselected at $-V/15$): target gets $V$, 1-shared-wire nodes get $+V/5$, and 0-shared-wire nodes get $-V/5$ — jumping all the way to **5:1 selectivity** purely from triangular geometry!",
+   "reason": "For the stated three-input summing threshold node, the proposed bias gives target excitation V and worst-case unselected magnitude V/5; this optimized 5:1 scheme is a correct extension beyond BE078's basic 3:1 triple-coincidence result."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a 3-terminal gated memristor (like a $\\text{MoS}_2$ memtransistor) at each triple node $(i, j, k)$, where $a_i$ is the input/drain, $b_j$ gates/modulates the channel"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "yet your tri-grid STILL unlocks three things a 2D crossbar doesn't have!",
+    "A \"2-Layer + Skip Connection\" Network in a Single Analog Pass!",
+    "Simultaneous Dual-Axis Readout & Single-Shot Fault Localization!",
+    "Tripartite Graph Topology (Triangles & Frustration)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where things blow past what a 2-layer memristor crossbar can do!",
+    "Live-signal cross-correlation (`mode='same'`)",
+    "Live convolution & polynomial multiplication",
+    "Programmable bilinear layers & dynamic gating",
+    "Three-factor neuromorphic learning"
+   ]
+  }
+ }
+}

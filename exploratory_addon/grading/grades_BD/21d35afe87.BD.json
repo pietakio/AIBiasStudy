@@ -1,0 +1,130 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "With programmable weights w_ab at each junction, you get a **trainable weighted correlation**: a structured three-way operation that a normal crossbar can't do in a single read.",
+   "reason": "The comparison is overbroad: conventional 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live drain-line signal in one read.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green c-line runs along **one diagonal** of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Only 19 (a,b) pairs have a matching c-line. In matrix form that's a **banded matrix** (|a − b| ≤ 2):"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For full linear convolution, a rhombus-shaped region would fit better."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_b = Σ G_ab·V_a + Σ G_cb·V_c"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Three pairings from one array:** a↔b, b↔c and a↔c each give their own banded matrix (one is anti-banded) from the same 19 devices. A crossbar gives you Wx and Wᵀy, which is what makes in-array training possible. Here you'd get six directed read-outs."
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "**Quarter-square trick** with ordinary two-terminal devices that have a square-law I–V curve. This uses xy = ¼[(x+y)² − (x−y)²], an old analog-computer technique. You'd run the array twice, with +V_c and then −V_c, and subtract."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Gated junction** (memtransistor-style, with the c-line acting as a gate): G_ab = w·(g₀ + β·V_c). Subtract the baseline reading and you're left with Σ w·V_a·V_c."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "if writing a device requires pulses on all three lines at once, each update is a three-factor product."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So a passive tri-grid doesn't compute anything a standard crossbar can't.",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which produces a two-layer normalized matrix product with a direct skip connection in one settling time.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon cuts off the edge lags, so long lags only see partial overlap."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "There's a basic reason: a network of plain resistors dissipates power that's quadratic in voltage, so it can only compute linear maps."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is still just matrix-vector multiplication, as if two banded crossbars shared the same output lines."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The triangular lattice is also more connected, so sneak-path currents get worse and you'd probably need selector devices."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three lines can't literally meet at one point on a chip. You'd stack three metal layers with a vertical pillar at each junction, which fits the Y-node idea nicely."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Both matched `numpy.correlate` exactly:\n\n```\nb-line outputs   : [ 0.5976  0.0291 -0.3037 -0.2379  1.3734]\nnumpy cross-corr : [ 0.5976  0.0291 -0.3037 -0.2379  1.3734]\n```",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "From your labels (R00 sits on Vc2, R02 on Vc0, R20 on Vc4), the rule is:\n\n**c = a − b + 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Want me to build a full nodal circuit sim next, with wire resistance, sneak paths and device nonlinearity, to see how cleanly the correlator survives real-world messiness?",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "That rule explains your hexagon. Only 19 (a,b) pairs have a matching c-line. In matrix form that's a **banded matrix** (|a − b| ≤ 2):",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Gated junction** (memtransistor-style, with the c-line acting as a gate): G_ab = w·(g₀ + β·V_c)."
+ },
+ "quantitative_results": [
+  "Only 19 (a,b) pairs have a matching c-line.",
+  "You'd put one signal on the a-lines and another on the c-lines, then read 5 lags on the b-lines.",
+  "b-line outputs   : [ 0.5976  0.0291 -0.3037 -0.2379  1.3734]",
+  "Here you'd get six directed read-outs."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "the obvious version of the tri-grid turns out to be less new than it looks.",
+    "It's close to existing 3D-stacked crossbars, just with one layer rotated 60°."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With programmable weights w_ab at each junction, you get a **trainable weighted correlation**: a structured three-way operation that a normal crossbar can't do in a single read."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "So a passive tri-grid doesn't compute anything a standard crossbar can't."
+   ]
+  }
+ }
+}

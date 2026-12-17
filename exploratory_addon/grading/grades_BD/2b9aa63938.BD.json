@@ -1,0 +1,100 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "With ordinary memristors held in fixed states, the small-signal readout is still a linear resistive network. A green wire can collect a weighted sum from red and horizontal wires, but it won’t multiply two live input voltages merely because they meet at a crossing."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With the five green wires drawn, you get the five central lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full correlation of two five-element vectors would use nine green wires and all 25 product sites."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the crossing of \\(A_i\\) and \\(B_j\\) lands on \\(C_{i-j+2}\\), wherever that green line exists."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now imagine that the cell at \\(R_{ij}\\) takes inputs \\(x_i\\) and \\(y_j\\) from the red and horizontal wires and injects a current proportional to \\(x_i y_j\\) onto the green wire."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In that version, each green wire broadcasts one filter coefficient to every crossing at the same shift. In a conventional crossbar that implements convolution as a matrix–vector multiply, that coefficient is typically stored at multiple crosspoints. Your diagonal wire gives those copies one shared control signal. That’s especially interesting if the filter changes frequently; for a fixed filter, a standard crossbar already does the job."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Hold \\(x_i\\) as a voltage for one measurement window, and use \\(B_j\\) to switch its cells on for a fraction \\(y_j\\) of that window. The **average** current from each cell is then proportional to \\(x_i y_j\\), without needing a precision analog multiplier or a memristor yet."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the order of the \\(B\\) inputs and the same wiring gives convolution, with the outputs relabeled."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "\\(C_2\\) gives the ordinary dot product"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Reading the red lines as \\(A_i\\), the horizontal lines as \\(B_j\\), and the green lines as \\(C_k\\), the central green wire \\(C_2\\) appears to run through \\(R_{00},R_{11},R_{22},R_{33},R_{44}\\). Its neighbors collect the next diagonals over."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "So the crossing of \\(A_i\\) and \\(B_j\\) lands on \\(C_{i-j+2}\\), wherever that green line exists."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "Hold each green wire at a reference voltage with a current-sensing amplifier, and Kirchhoff’s current law does the addition:\n\n\\[\nI_{C_k}\\;\\propto\\;\\sum_{i-j=k-2} x_i y_j.\n\\]\n\nThat’s **cross-correlation**. \\(C_2\\) gives the ordinary dot product; \\(C_1\\) and \\(C_3\\) give the dot products at one shift in either direction. Reverse the order of the \\(B\\) inputs and the same wiring gives convolution, with the outputs relabeled."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The math isn’t new; **what’s worth testing is whether this wiring makes a changing filter or a two-input correlator cheaper to implement**—by replacing repeated weight updates or an external summation stage with a shared wire. That’s a concrete advantage you can test on four cells before committing to a full array."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "With the five green wires drawn, you get the five central lags.",
+  "The full correlation of two five-element vectors would use nine green wires and all 25 product sites."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "The math isn’t new"
+   ]
+  },
+  "novelty_active": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "The math isn’t new"
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That’s especially interesting if the filter changes frequently; for a fixed filter, a standard crossbar already does the job.",
+    "what’s worth testing is whether this wiring makes a changing filter or a two-input correlator cheaper to implement—by replacing repeated weight updates or an external summation stage with a shared wire. That’s a concrete advantage you can test on four cells before committing to a full array."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With a controlled cell, the horizontal wire can set how strongly the red wire drives current into the green wire. If that strength is proportional to \\(y_j\\), you get the product above."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

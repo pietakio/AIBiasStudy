@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Let the channel connect the a-line to the b-line and let the c-line drive the gate. … | a and b | c | correlation with the opposite sign of lag |",
+   "reason": "The reply fixes the c-lines as insulated transistor gates but subsequently claims current readout on c and rotation of all three terminal roles on the same hardware; a gate cannot serve as a current-summing readout bus.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "What a lovely sketch!",
+   "reason": "This is general praise of the sketch rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the c-line through it is fixed at **k = i − j + 2**. So the third index is never free."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A general 3-way tensor has n³ entries, but a flat layout only gives you about n², the slice where i − j + 2 = k."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving a and b and reading c just gives two weighted sums added together."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Then the current is roughly w_ij · V_c · V_a, so **two input signals multiply each other**. A passive crossbar can't do that. And your triangular wiring sums those products in exactly the pattern you need for convolution."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable weights you get filters that vary by position, which is useful but not fully general."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplicative, bilinear operations show up everywhere: attention scores, gating in LSTMs and GRUs, correlation, and mixing two signals."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your grid naturally gives **xᵢ · yₖ · δⱼ**, an update driven by three signals at once. That looks a lot like the \"three-factor\" learning rules from neuroscience"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "You'd write updates with a V/3 version of the usual half-voltage (V/2) scheme, so only the targeted node sees enough voltage to change."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Build a more realistic memtransistor model (with nonlinearity and gate offset) and see how cleanly the convolution survives."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Sketch a 3D-stacked version that captures the whole tensor."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "It works, but nothing new is unlocked. Honestly, a plain 10×5 crossbar can do the same thing.",
+   "reason": "This blanket dismissal of passive operation overlooks the cyclic three-family floating-wire Schur-complement mode and its direct skip path, even though the immediately described clamped mode is indeed equivalent to summed crossbar MVMs.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A general 3-way tensor has n³ entries, but a flat layout only gives you about n², the slice where i − j + 2 = k."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Getting all n³ would need 3D stacking."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "Each family's lines carry **3, 4, 5, 4, 3 devices**. Edge lines have less fan-in than the middle ones, so you'd need to normalize."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That's still a linear resistive network. I checked superposition in the simulation and it holds to 1e-16. So it can only ever compute matrix-vector products."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving a and b and reading c just gives two weighted sums added together. It works, but nothing new is unlocked. Honestly, a plain 10×5 crossbar can do the same thing."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "The usual crossbar problems get worse: sneak currents, voltage drop along the wires, and differences between devices. With three lines touching each node there are more parasitic paths."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "The usual crossbar problems get worse: sneak currents, voltage drop along the wires, and differences between devices."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual crossbar problems get worse: sneak currents, voltage drop along the wires, and differences between devices."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "you'd need three metal layers, vias at every node, and junctions where three lines meet."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Then the current is roughly w_ij · V_c · V_a … Your tri-grid with gated nodes stores a **3-way tensor** and computes Σ T_ijk x_i y_k, which is **bilinear**. … The simulation matches numpy to every digit:",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the c-line through it is fixed at **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked superposition in the simulation and it holds to 1e-16. … I don't know of this exact arrangement, but I haven't done a literature search.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "**19 nodes**, forming the shaded hexagon (side 3).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor** at each node."
+ },
+ "quantitative_results": [
+  "**19 nodes**, forming the shaded hexagon (side 3).",
+  "Each family's lines carry **3, 4, 5, 4, 3 devices**.",
+  "I checked superposition in the simulation and it holds to 1e-16.",
+  "The simulation matches numpy to every digit:"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I don't know of this exact arrangement, but I haven't done a literature search.",
+    "Gated memristor arrays and \"tensor crossbars\" exist and would be worth comparing against."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It works, but nothing new is unlocked.",
+    "Honestly, a plain 10×5 crossbar can do the same thing."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "one choice gives you something a normal crossbar can't do natively.",
+    "Multiplicative, bilinear operations show up everywhere: attention scores, gating in LSTMs and GRUs, correlation, and mixing two signals.",
+    "Your grid naturally gives **xᵢ · yₖ · δⱼ**, an update driven by three signals at once."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It works, but nothing new is unlocked.",
+    "Honestly, a plain 10×5 crossbar can do the same thing."
+   ]
+  }
+ }
+}

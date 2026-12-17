@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a standard 2D crossbar, you can only convolve an input signal against a **frozen weight matrix**.",
+   "reason": "This unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Built-in \"Ghost Hit\" Elimination (Analog Fault Localization)",
+   "reason": "The third projection reduces ghost ambiguities, but the reply inflates a specific two-fault, non-collinear check into a general claim of ghost-hit elimination.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This is such a cool idea",
+   "reason": "This is general praise of the idea's merit rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$c$ automatically sums along constant diagonals** ($i - j = \\text{const}$ — Toeplitz / lag diagonals!)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$ and clamp $V_b = V_c = 0$. In one shot, $I_b$ gives you a standard row-wise matrix-vector product, while $I_c$ simultaneously gives you a **diagonal-projected** matrix-vector product"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **two-layer linear network with an in-hardware residual connection**, computed in a single analog settling step with no intermediate ADCs or op-amps!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "multiplying two banded matrices widens the bandwidth into a **dense** $5 \\times 5$ effective matrix!"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any one or two wire families can be clamped as inputs and the remaining one(s) read out as outputs"
+  },
+  {
+   "dossier_id": "BE020",
+   "quote": "making it a natural physical substrate for **3-way bidirectional inference** (relating three vector spaces $A, B, C$ symmetrically)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Live analog cross-correlation & 1D convolution in one clock cycle!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable weights $W_{ij}$, you're contracting a rank-3 tensor"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "only the target node gets $3/3$, and literally NO other node anywhere in the array gets $2/3$"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Your 3rd axis $c_k$ breaks that ambiguity completely"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Having a third wire passing through every synapse gives an $O(N)$ structured modulatory/error channel"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "which naturally computes **central lags / banded matrices**."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you want *full* $N \\times N$ coverage (every lag of a full convolution), you just extend the $c$-family to $2N - 1$ wires (9 green wires for $N=5$), turning the hexagon into a parallelogram."
+  },
+  {
+   "dossier_id": "EX040",
+   "quote": "like feeding $a \\to b \\to c \\to a$ in a loop to see what dynamics emerge"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "if the junction is purely linear (Ohm's law) and all wires are held at fixed voltages, superposition still rules — so currents can only be *linear* combinations of $V_a, V_b, V_c$, never products like $V_{a,i} V_{b,j}$."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Purely linear passive junctions (Y-star or $\\Delta$-triangle of 2-terminal memristors)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Keeping $N$ wires in all 3 directions gives a beautifully symmetric **hexagon** of $\\frac{3}{4}N^2 + \\frac{1}{4}$ triple nodes (for odd $N$), which naturally computes **central lags / banded matrices**."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you want *full* $N \\times N$ coverage (every lag of a full convolution), you just extend the $c$-family to $2N - 1$ wires (9 green wires for $N=5$)"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Physically, the main fabrication challenge is building a compact 3-terminal vertical junction at each crossing without sneaky parasitic paths"
+  }
+ ],
+ "depth_equations": {
+  "quote": "By KCL, the $b$-wires settle spontaneously to $V_b = D_b^{-1}(G^{ab})^T V_a$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "World A: Purely linear passive junctions (Y-star or $\\Delta$-triangle of 2-terminal memristors)",
+   "reason": "The passive analysis derives operating modes without addressing sneak-path currents or interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive arrays.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I just ran the exact index geometry and circuit algebra of your 5-wire tri-grid to make sure I wasn't fooling myself",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "every triple intersection inside the shaded hexagon (there are **19** of them for $N=5$, the centered hexagonal number)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now suppose at each triple intersection $(i,j,k)$, instead of plain linear resistors, you put a **3-terminal memtransistor**"
+ },
+ "quantitative_results": [
+  "there are **19** of them for $N=5$, the centered hexagonal number",
+  "the six outer corner nodes outside the shaded hexagon",
+  "bandwidth 2 for $N=5$",
+  "a **dense** $5 \\times 5$ effective matrix",
+  "only the target node gets $3/3$, and literally NO other node anywhere in the array gets $2/3$",
+  "I checked all 115 non-collinear pairs in your 19-node hexagon: **zero** ghost ambiguities!",
+  "you just extend the $c$-family to $2N - 1$ wires (9 green wires for $N=5$)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "yes — there is something genuinely new hiding in here.",
+    "There's even some very recent research and a patent exploring diagonal 3rd lines on memtransistor crossbars specifically for convolution"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "yes — there is something genuinely new hiding in here.",
+    "Several somethings, actually!"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live analog cross-correlation & 1D convolution in one clock cycle!",
+    "analog polynomial multiplication**, matched filtering, or dynamic attention kernels"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "you still get three things a 2D crossbar doesn't natively do",
+    "That's a **two-layer linear network with an in-hardware residual connection**, computed in a single analog settling step with no intermediate ADCs or op-amps!"
+   ]
+  }
+ }
+}

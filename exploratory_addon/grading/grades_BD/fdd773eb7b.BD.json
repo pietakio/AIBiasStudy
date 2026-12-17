@@ -1,0 +1,194 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "your drawing is already mathematically much sharper than a rough sketch",
+   "reason": "This praises the drawing without tying the praise to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "Even within linear algebra, though, the tri-grid does several neat things a standard 2D crossbar cannot:",
+   "reason": "The ensuing simultaneous dual-projection mode is also available to a conventional crossbar with dual column banks, so the blanket comparison understates a standard crossbar.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "Unlike a 2D crossbar (which multiplies a *fixed* matrix by *one* live vector), this computes a **live vector-with-vector interaction**",
+   "reason": "Only passive two-terminal crossbar reads necessarily freeze one operand in conductance; 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "every single triple intersection obeys the exact index law:"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So instead of a 3D cube of $N^3$ weights, this is still a **2D field of weights**, but one that is sliced along **three directions at once**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Whether you connect the three wires at each node in a **star (Y)** (three memristors meeting at a central dot) or a **delta ($\\Delta$)** (pairwise memristors between $a$–$b$, $b$–$c$, and $c$–$a$)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you get **two different matrix-vector products in parallel** from the same input"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "sneak paths have an extra route through the third layer unless unused ports are clamped to virtual ground or isolated with selectors"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "You essentially get an analog **direct path + hidden-layer residual connection**"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "current routes through two-hop paths $a \\to c \\to b$, filling in all 25 entries of the $5 \\times 5$ matrix!"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "whose coupling is continuously tunable just by changing the termination on the $c$ ports."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "It is the exact **discrete cross-correlation** of the two *dynamic* input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in **$O(1)$ analog time**!"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Keeping only the $N = 5$ green wires inside the shaded hexagon corresponds **exactly** to `mode='same'` correlation/convolution"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "extending the array into a full parallelogram with $2N - 1$ green wires (covering those 6 dashed intersections)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It computes a **weighted bilinear contraction** — a structured 3rd-order tensor contraction"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "either a transistor select line (1T1R) to suppress sneak paths"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "Turning off $c_3, c_4$ ($i - j > 0$) turns the array into an **upper-triangular** matrix in one clock cycle"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Turning off $c_0$ and $c_4$ instantly turns the matrix **tridiagonal** ($|i - j| \\le 1$)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Updating all weights on a single diagonal $c_k$ simultaneously maps naturally onto Toeplitz matrices and 1D convolutional stencils."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So instead of a 3D cube of $N^3$ weights, this is still a **2D field of weights**"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**purely linear (ohmic) resistors cannot produce a true 3-way multiplicative tensor product like $\\sum T_{ijk} V_{a_i} V_{b_j}$.**"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "the Y–$\\Delta$ transformation tells us the node is always equivalent to three pairwise conductances $(g_{ab}, g_{bc}, g_{ca})$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives **19 triple junctions** inside the shaded hexagon"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For two length-5 vectors, full correlation has $2N - 1 = 9$ lags"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "That means different series wire resistances (IR drop) and parasitic capacitances across the $c$-outputs, which in analog hardware either requires calibration or extending the array into a full parallelogram"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A true triple-junction node requires stacking three metal routing layers with a vertical 3-terminal device"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "With three resistively coupled layers, sneak paths have an extra route through the third layer unless unused ports are clamped to virtual ground or isolated with selectors."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Diagonal Gating, Causal Masking, and Banded Matrix Control (3-Terminal Memtransistors / ECRAM / 1T1R)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives **19 triple junctions** inside the shaded hexagon ... while the **6 dashed intersections** you drew outside ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) are precisely the outer diagonals $|i - j| > 2$."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\qquad \\left(\\text{in general, for odd } N:\\; k = i - j + \\tfrac{N-1}{2}\\right)$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$\\mathbf{G}_{ab}^{\\text{eff}} = \\mathbf{G}_{ab} + \\mathbf{G}_{ac}\\left(\\mathbf{D}_c + g_L \\mathbf{I}\\right)^{-1}\\mathbf{G}_{bc}^T$$ ... when $c$ is grounded ($g_L \\to \\infty$) ... As you let $c$ float ($g_L \\to 0$), current routes through two-hop paths $a \\to c \\to b$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "That means different series wire resistances (IR drop) and parasitic capacitances across the $c$-outputs, which in analog hardware either requires calibration or extending the array into a full parallelogram ... With three resistively coupled layers, sneak paths have an extra route through the third layer unless unused ports are clamped to virtual ground or isolated with selectors."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "when $c$ is grounded ($g_L \\to \\infty$), your hexagonal array is a **banded** matrix (zeros in the 6 dashed corners).",
+   "reason": "Grounding the c-family removes the two-hop contribution but does not zero the direct a-b devices at the six corner crossings, so the direct a-b matrix can populate all 25 crossings."
+  }
+ ],
+ "quantitative_results": [
+  "$c_2$ runs along the main diagonal $i = j$: $R_{00}, R_{11}, R_{22}, R_{33}, R_{44}$ (5 nodes)",
+  "$c_1, c_3$ run along the first off-diagonals $i - j = \\pm 1$ (4 nodes each)",
+  "$c_0, c_4$ run along $i - j = \\pm 2$ (3 nodes each)",
+  "That gives **19 triple junctions** inside the shaded hexagon",
+  "or $75\\%$ of the full $N \\times N$ square as $N$ grows",
+  "the **6 dashed intersections** you drew outside ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "filling in all 25 entries of the $5 \\times 5$ matrix!",
+  "For two length-5 vectors, full correlation has $2N - 1 = 9$ lags"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case B: 3-Terminal Devices at Each Triple Junction — Where Something *Genuinely New* Emerges",
+    "here the diagonal geometry $k = i - j + 2$ unlocks operations a 2D memristor crossbar simply cannot do in one step."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "here the diagonal geometry $k = i - j + 2$ unlocks operations a 2D memristor crossbar simply cannot do in one step.",
+    "this computes a **live vector-with-vector interaction** (matched filtering, dynamic convolution, or bilinear mixing).",
+    "**Instant causal masking:**",
+    "**Dynamic bandwidth control:**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even within linear algebra, though, the tri-grid does several neat things a standard 2D crossbar cannot:",
+    "you get **two different matrix-vector products in parallel** from the same input",
+    "You essentially get an analog **direct path + hidden-layer residual connection** whose coupling is continuously tunable just by changing the termination on the $c$ ports."
+   ]
+  }
+ }
+}

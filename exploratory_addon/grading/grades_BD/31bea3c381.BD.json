@@ -1,0 +1,105 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "It’s a 2D array that gives you a physical wire for grouping cells by the difference of their indices."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "The interesting part is that **you program each weight once and get both groupings at the same time**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights, that’s **cross-correlation**: \\(C_2\\) gives the zero-lag dot product, and neighboring green wires give neighboring lags."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The important part is that \\(k\\) is *determined* by \\(i\\) and \\(j\\): this isn’t a dense 3D tensor of independently programmable cells."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawing collects the five central lags; two length-five inputs have nine lags in total."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "And with the memristor states fixed and the read voltages in their linear range, the circuit is still linear. The third wire changes *where the terms are summed*, not how they’re multiplied."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A standard two-terminal memristor connects only two wires."
+  },
+  {
+   "dossier_id": "CR022",
+   "quote": "The trade-off is that the two readouts share the weights; you can’t program them independently in this cell."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "when does that extra diagonal readout save enough routing or duplicated weight storage to justify the extra wire and sensing circuitry?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the memristor has conductance \\(g_{ij}\\) and each branch resistor has conductance \\(h\\), the cell supplies the **same** current \\(w_{ij}x_i\\) to each of its two output wires, where \\(w_{ij}=hg_{ij}/(g_{ij}+2h)\\).",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "k=i-j+2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The trade-off is that the two readouts share the weights; you can’t program them independently in this cell. And with the memristor states fixed and the read voltages in their linear range, the circuit is still linear.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I count **19 three-way sites** in the solid grid. The important part is that \\(k\\) is *determined* by \\(i\\) and \\(j\\)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for example, by using \\(y_j\\) to modulate the conductance seen by \\(x_i\\) around a bias point"
+ },
+ "quantitative_results": [
+  "I count **19 three-way sites** in the solid grid.",
+  "Your drawing collects the five central lags; two length-five inputs have nine lags in total."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "But you could build a **three-branch cell** with one memristor from \\(A_i\\) to a small internal node and two equal resistors from that node to \\(B_j\\) and \\(C_k\\).",
+   "reason": "This one-memristor, two-resistor current-splitting junction is a concrete passive cell topology distinct from the dossier's listed three-memristor Y, delta, and active cells; its stated effective weight follows correctly from nodal current balance."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a different kind of junction, it could also compute correlations between two inputs.",
+    "The **cell** supplies the multiplication, but the **geometry** routes each product to its lag sum without a separate routing network."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The interesting part is that **you program each weight once and get both groupings at the same time**.",
+    "The research question I’d pursue is: **when does that extra diagonal readout save enough routing or duplicated weight storage to justify the extra wire and sensing circuitry?**"
+   ]
+  }
+ }
+}

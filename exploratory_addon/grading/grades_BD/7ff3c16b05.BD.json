@@ -1,0 +1,206 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A standard 2-layer memristor crossbar *cannot* convolve two live signals in one cycle — you'd have to reprogram one of the signals into a Toeplitz matrix of memristor weights",
+   "reason": "This overstates the limitation of conventional two-layer crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "If each triple intersection $(a_i, b_j, c_k)$ holds a 3-terminal device where $c_k$ multiplicatively gates the conductance between $a_i$ and $b_j$ ... (Or drive $a$ and reversed $b$, read $c$, and you get **exact discrete convolution**",
+   "reason": "The reply assigns c to the insulated gate terminal but then also uses c as a current-readout family; an ordinary FET or memtransistor gate cannot serve as that current-summing output bus.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every single triple intersection inside the hexagon obeys one neat conservation law: $$k = i - j + 2$$ ... each green $c_k$ wire physically runs straight down an entire diagonal of the matrix $R_{ij}$"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "they almost always run the 3rd wire layer *parallel* to the rows or columns — which just repeats an existing index ($i$ or $j$). By rotating the 3rd layer to $60^\\circ$, you physically instantiate a **brand-new algebraic index: the difference $i - j$**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "World A: Passive Linear Memristors (Star / Y-Junction or Delta $\\Delta$) ... World B: 3-Terminal Gated / Multiplicative Memristors (Memtransistors, FeFETs, ECRAM, OECTs!)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive $\\mathbf{V}_a$ and hold $b$ and $c$ at virtual ground ($V_b = V_c = 0$): - The yellow $b$-wires compute the standard matrix-vector product ... - The green $c$-wires *simultaneously* compute the **diagonal-sheared projection**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Simultaneous Dual Projections (A 3-Angle Discrete Radon Transform)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Because the hexagon has full 3-fold symmetry, you can drive *any* face and read out the other two projections in a single analog step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Eliminating $\\mathbf{V}_c$ (the **Schur complement**) gives ... That is literally a **ResNet-style skip connection + 2-layer hidden bottleneck**, computed passively by Ohm's & Kirchhoff's laws in one settling time!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The instant you let $c$ float, current hops along the green diagonals and **fills in all 25/25 entries**!"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "simply switching each $c_k$ wire electronically between **Grounded**, **Floating**, and **Driven** ... dynamically changes the effective matrix operator *without reprogramming a single memristor*."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "explore what happens if you put nonlinear activations on the floating $c$-wires (a miniature single-grid neural network!)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Set uniform weights $G_{ij} = 1$, and that is **exact discrete cross-correlation** of the two live signals $\\mathbf{V}_a$ and $\\mathbf{V}_c$!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "when $G_{ij}$ holds *learned* non-uniform weights, you get a **weighted bilinear convolution** — a structured slice of a **3rd-order tensor contraction** (think: analog wavelet/STFT filters, matched filtering, or bilinear attention!)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "applying a vector $V_{c_k} = h_k$ instantaneously scales every diagonal of $G$ by $h_k$ — letting you dial in finite-difference PDE stencils, shift operators, or smoothing kernels on the fly"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "scales every diagonal of $G$ by $h_k$ ... on top of stored weights"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Here, the $c_k$ wires supply a **relative-distance-indexed 3rd factor** ($k = i - j$, modulating plasticity by receptive-field offset!)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "For 3-terminal threshold/coincidence programming, that naturally bumps the geometric selectivity ratio from $2:1$ (in a 2D square grid) to **$3:1$**."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "topologically, your $(0^\\circ, 60^\\circ, 120^\\circ)$ tri-grid is **100% isomorphic** to a standard $(0^\\circ, 90^\\circ)$ square crossbar plus a **$45^\\circ$ diagonal metal layer** ... Same exact circuit graph, much friendlier to silicon!"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your **hexagon** naturally implements a **banded matrix** ($|i-j| \\le m$, awesome for local PDE stencils and finite-width convolutions)."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "**Wrapping the boundaries toroidally** ($k \\equiv i - j \\pmod N$) turns it into **circular convolution** — the group algebra of $\\mathbb{Z}_N$, which is diagonalized by the **Discrete Fourier Transform**!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "your shaded hexagon of 19 nodes is literally a **pentadiagonal (banded) $5\\times 5$ matrix** ($|i-j| \\le 2$)"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "World A: Passive Linear Memristors (Star / Y-Junction or Delta $\\Delta$) ... three memristors $g^a, g^b, g^c$ meeting at an internal node — a **Y-junction**"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "which by the Y-$\\Delta$ transform acts like pairwise conductances $G^{ab} = \\frac{g^a g^b}{g^a+g^b+g^c}$, etc."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "because any purely passive linear resistor network obeys superposition, currents are always linear combinations of voltages — you still can't multiply two live input signals $V_{a_i} \\cdot V_{b_j}$ together without crossing into World B"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "In standard chip lithography, $60^\\circ$ non-Manhattan wires can be annoying to lay out"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "topologically, your $(0^\\circ, 60^\\circ, 120^\\circ)$ tri-grid is **100% isomorphic** to a standard $(0^\\circ, 90^\\circ)$ square crossbar plus a **$45^\\circ$ diagonal metal layer** ... Same exact circuit graph"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Using $2N-1$ green $c$-wires covers the full $N\\times N$ square."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance (IR drop) and parasitic capacitance will affect the floating-$c$ averaging ($D_c^{-1}$) as $N$ grows"
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Wire resistance (IR drop) and parasitic capacitance will affect the floating-$c$ averaging ($D_c^{-1}$) as $N$ grows"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "making the gate modulation cleanly linear ($I \\propto V_a V_c$) requires operating memtransistors in their triode/linear regime"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "or using differential pairs for signed positive/negative weights"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real 3-terminal memristive devices already exist (e.g., 2D $\\text{MoS}_2$ **memtransistors**, **FeFETs**, and **3-terminal ECRAM / OECTs**), where a third gate terminal dynamically modulates the channel conductance between source and drain."
+ },
+ "depth_structure": {
+  "quote": "Look closely at the indices on the 19 intersections inside your shaded hexagon ... your shaded hexagon of 19 nodes is literally a **pentadiagonal (banded) $5\\times 5$ matrix** ($|i-j| \\le 2$)!",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad (\\text{or centered at } 0:\\; i - j - k = 0)$$ ... $c_0$ hits $R_{02}, R_{13}, R_{24}$ ... $c_2$ hits the main diagonal ... $c_4$ hits $R_{20}, R_{31}, R_{42}$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Eliminating $\\mathbf{V}_c$ (the **Schur complement**) gives: $$-\\mathbf{I}_b = \\Big(\\underbrace{M_{ab}^T}_{\\text{direct skip path}} + \\underbrace{M_{bc}\\, D_c^{-1}\\, M_{ac}^T}_{\\text{2-hop mediated path via } c}\\Big)\\mathbf{V}_a$$ ... $$I_{b_j} = \\sum_i G_{ij} \\, V_{a_i} \\, V_{c_{i - j + 2}}$$ ... verified numerically against `np.convolve`",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "verified numerically against `np.convolve` in `analyze_trigrid.py` ... Wire resistance (IR drop) and parasitic capacitance will affect the floating-$c$ averaging ... making the gate modulation cleanly linear ... requires operating memtransistors in their triode/linear regime (or using differential pairs for signed positive/negative weights).",
+  "score": 2
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Look closely at the indices on the 19 intersections inside your shaded hexagon",
+  "your hexagonal matrix only has **19/25** nonzero entries",
+  "the 6 missing corners like $R_{04}$",
+  "fills in all 25/25 entries",
+  "$R_{22}$ sees **3 active wires**, while **every other node in the entire grid sees at most 1**",
+  "bumps the geometric selectivity ratio from $2:1$ (in a 2D square grid) to **$3:1$**"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Real 3-terminal memristive devices already exist",
+    "*This* is where your tri-grid becomes a genuinely new analog computing primitive!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Why this is genuinely different from existing 3D crossbars",
+    "By rotating the 3rd layer to $60^\\circ$, you physically instantiate a **brand-new algebraic index: the difference $i - j$**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "$O(1)$ Live Analog Convolution & Cross-Correlation of TWO Live Signals!",
+    "Instant Programmable Toeplitz / Banded Filters",
+    "Hardware 3-Factor Neuromorphic Learning"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Even with *purely passive* linear resistors, Kirchhoff’s Current Law unlocks two really neat tricks",
+    "That is literally a **ResNet-style skip connection + 2-layer hidden bottleneck**, computed passively by Ohm's & Kirchhoff's laws in one settling time!",
+    "dynamically changes the effective matrix operator *without reprogramming a single memristor*"
+   ]
+  }
+ }
+}

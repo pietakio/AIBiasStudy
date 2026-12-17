@@ -1,0 +1,164 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can't do this in one step. It can only multiply by a fixed stored matrix.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your labelling, the c-line through R_ij is always k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The rows have 3, 4, 5, 4, 3 nodes, which is exactly how many terms go into each lag. The geometry carries the computation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two matrix-vector multiplies at once: drive the a-lines and read both I_b = Aᵀx and I_c = Cx."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get block operations, like I_c = Cx + Bᵀy in one step."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can act as input or output, because the network works the same in both directions."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In their linear regime, I ≈ g·V_gate·V_ds, so each node computes a product of two inputs. Combine that with the index constraint and each output line adds up products along the constraint:"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If you make each node's g_ij programmable, you get I_j = Σ g_ij x_i z_{i−j+2}. That's a programmable structured bilinear map: one stored array, two live input vectors, a correlation/convolution backbone with learnable weights."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "You'd stack them vertically, or offset one family slightly. Then each triple point splits into a tiny triangle of three pairwise crossings, a kagome-like lattice."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "Stacking planes with different index offsets might cover more."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But it doesn't compute anything new mathematically.",
+   "reason": "This blanket dismissal ignores the passive floating-family Schur-complement mode, which produces a two-layer normalized linear map with a direct skip connection rather than merely the enumerated clamped crossbar operations.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So you don't get an N×N×N cube of intersections. You get a 2D slice of it, with about ¾N² nodes."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 lines per family, only **19 points have all three lines crossing**, and they form exactly your shaded hexagon. The other 6 (R03, R04, R14, R30, R40, R41) are ordinary two-line crossings at the corners."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Networks of resistors only ever produce pairwise, linear relationships."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The Y-Δ transform says that's exactly the same as three separate pairwise conductances: a↔b, b↔c and c↔a."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "the product only holds for small V_ds"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "you have to subtract the threshold voltage."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Device variation hurts precision more here than in a plain crossbar."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wires can't meet at one point in a flat layer. You'd stack them vertically"
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "Then each triple point splits into a tiny triangle of three pairwise crossings, a kagome-like lattice. That's elegant, but it falls back to the passive pairwise case."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The simulation matches `np.correlate` and `np.convolve` exactly (the correlation comes out with the lags in reverse order, which is just index direction).",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "I checked this numerically and the line currents match exactly.",
+   "reason": "The passive analysis and numerical check omit both sneak-path currents and interconnect series resistance, the dominant physical non-idealities identified by ER097, so rigor cannot receive its top score.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your labelling, the c-line through R_ij is always k = i − j + 2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "the product only holds for small V_ds, and you have to subtract the threshold voltage. Device variation hurts precision more here than in a plain crossbar.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 lines per family, only **19 points have all three lines crossing**, and they form exactly your shaded hexagon. The other 6 (R03, R04, R14, R30, R40, R41) are ordinary two-line crossings at the corners.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Memtransistors** do this: multi-terminal memristive transistors, demonstrated in MoS₂ (Sangwan et al., *Nature* 2018)."
+ },
+ "quantitative_results": [
+  "19 points have all three lines crossing",
+  "The other 6 (R03, R04, R14, R30, R40, R41) are ordinary two-line crossings at the corners.",
+  "with about ¾N² nodes",
+  "I checked this numerically and the line currents match exactly.",
+  "The simulation matches `np.correlate` and `np.convolve` exactly",
+  "The rows have 3, 4, 5, 4, 3 nodes, which is exactly how many terms go into each lag.",
+  "you get about N² entries out of N³"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature yet, so I can't say whether anyone has done exactly this."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature yet, so I can't say whether anyone has done exactly this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a programmable structured bilinear map: one stored array, two live input vectors, a correlation/convolution backbone with learnable weights.",
+    "A normal crossbar can't do this in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So the passive tri-grid works out to **three crossbar matrices (A, B, C) stacked on one footprint, sharing wires**.",
+    "That's still useful:",
+    "But it doesn't compute anything new mathematically."
+   ]
+  }
+ }
+}

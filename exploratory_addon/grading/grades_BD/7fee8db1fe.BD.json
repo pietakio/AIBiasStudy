@@ -1,0 +1,216 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "all three layers share identical wire pitch, identical inter-node segment length, and balanced parasitic RC/IR-drop characteristics.",
+   "reason": "The finite hexagonal array has unequal diagonal wire lengths and junction counts (3, 4, 5, 4, 3), so geometric symmetry does not imply balanced parasitic loading or IR drop.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "A standard 2D crossbar can only convolve an input against a *fixed, stored* Toeplitz kernel.",
+   "reason": "This overstatement holds only for passive two-terminal reads; active 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Forward pass ($A \\to B$): $I_{b,j} = \\sum_i W_{ij} V_{a,i}$.",
+   "reason": "The reply previously assigned $b_j$ as the insulated gate of a channel between $a_i$ and $c_k$, so it cannot subsequently read a channel-current MVM on $b_j$ or rotate all three readout roles without changing the device model.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "This is a rich architectural concept.",
+   "reason": "This is general praise of the idea's merit rather than an assessment tied to a specific feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Tracing the intersections in the shaded hexagon reveals the exact incidence constraint:\n$$k = i - j + 2 \\qquad (|i - j| \\le 2)$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "but it *does* natively embed a **2D diagonal slice of a 3rd-order tensor** (the exact structure of shift-invariant / convolutional operators)."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, this network is isomorphic to a standard $90^\\circ$ Manhattan $(A,B)$ crossbar augmented with a $45^\\circ$ diagonal $C$ layer."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "a 3-way crossing admits **three physically distinct circuit topologies** with very different computational capabilities."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Driving $V_a$ and $V_b$ with $V_c = 0$ gives $I_{c,k} = \\sum_{i-j=k-2} G_{ij}(V_{a,i} + V_{b,j})$, not a multiplicative product $V_{a,i}V_{b,j}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Applying $\\mathbf{V}_a$ while holding $B$ and $C$ at virtual ground ($V_b = V_c = 0$) produces two distinct linear transforms in a single read cycle from the *same* stored weights $G_{ij}$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "By $120^\\circ$ symmetry, any axis can serve as input and the remaining two as dual outputs."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Storing a 2D field $G_{ij}$ on the hexagonal lattice and applying uniform probe biases computes line-integral projections along all three principal lattice axes ($0^\\circ, 60^\\circ, 120^\\circ$) in $O(1)$ analog time."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Physically, this implements a **residual (skip-connection) block**: a direct $A\\to B$ path plus a two-hop diagonal-coupled path through $C$."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Notably, even entries outside the shaded hexagon (zeros in $\\mathbf{G}$) become coupled via the floating $C$ buses."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "If the $N$ perimeter terminals of $C$ are instead terminated with analog nonlinearities (e.g., ReLU/diode buffers), $A \\to C \\to B$ acts as a 2-layer analog neural block using only $O(N)$ edge circuits and no intermediate ADCs/DACs."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights ($W_{ij} = 1$), $I_{c,k} = (V_a \\star V_b)[k-2]$ computes the exact cross-correlation (or convolution, by reversing $b$'s index order) of **two arbitrary, time-varying analog vectors** in one step—without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable $W_{ij}$, the array computes a **weighted bilinear convolution / structured 3-tensor contraction**, directly applicable to matched filtering, radar/sonar correlation, polynomial multiplication, and bilinear/attention-style ML layers."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "**Convolutional weight gradient:** $\\frac{\\partial \\mathcal{L}}{\\partial w_m} = \\sum_{i-j=m} V_{a,i}\\,\\delta_{b,j}$ is accumulated **directly as the current on green wire $c_k$** ($m = k - 2$)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Here, the $C$-bus provides both $O(1)$ diagonal gradient readout and diagonal-parallel gating for shared weight updates."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The tri-grid delivers an offset-indexed ($k = i - j + 2$) third factor locally to every synapse, natural for shift-invariant lateral modulation or lag-dependent plasticity."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "introducing differential (signed) or oscillatory couplings on this tripartite topology enables frustrated 3-way interactions relevant to analog optimization / Ising-Potts solvers."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Consequently, a planar tri-grid does **not** store an arbitrary $O(N^3)$ 3rd-order tensor—that requires a 3D volumetric lattice—but it *does* natively embed a **2D diagonal slice of a 3rd-order tensor**"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Consequently, a planar tri-grid does **not** store an arbitrary $O(N^3)$ 3rd-order tensor—that requires a 3D volumetric lattice"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "about $75\\%$ of the $N^2 = 25$ nodes in the bounding parallelogram, excluding the 6 dashed corner intersections"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2$ nodes would require $2N-1 = 9$ green lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because the network is linear and passive, voltages on $A$ and $B$ **add** rather than **multiply** on $C$."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–$\\Delta$ transformation, this is electrically equivalent to placing equal pairwise conductances $G_{ij}$ between $(a_i, b_j)$, $(b_j, c_k)$, and $(c_k, a_i)$."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "adding a third layer increases the number of parallel leakage paths ($A\\text{–}C\\text{–}B$ bypasses $A\\text{–}B$), making sneak-path suppression harder during read/write unless strong device nonlinearity or 3-terminal gating is present."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Triple-via vertical alignment and 3-terminal memristive devices increase BEOL complexity"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Triple-via vertical alignment and 3-terminal memristive devices increase BEOL complexity"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "non-Manhattan $60^\\circ$ metal layers complicate standard CMOS OPC/EDA flows"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "This improves the write-selectivity margin to **5:1** (at the cost of a fourth global reference plane).",
+   "reason": "Under the explicitly stated equal-branch, substrate-referenced switching model, the unique-intersection geometry and calculated $+V$ versus $\\pm V/5$ levels give the claimed 5:1 voltage margin, distinct from BE078's $V/3$ triple-coincidence scheme."
+  },
+  {
+   "kind": "benefit",
+   "quote": "Hexagonal sampling is also information-theoretically superior to square sampling for isotropic 2D bandlimited signals ($\\sim 13.4\\%$ fewer samples required).",
+   "reason": "This is the correct hexagonal-sampling efficiency result for circularly bandlimited isotropic signals, a sampling-density benefit distinct from BE080's directional-isotropy statement."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a 2D-material **memtransistor** (such as $\\text{MoS}_2$), an electrochemical synaptic transistor (ECRAM), or a FET+memristor cell"
+ },
+ "depth_structure": {
+  "quote": "$$M = 3L(L-1) + 1 = \\frac{3N^2 + 1}{4} = 19$$\n (about $75\\%$ of the $N^2 = 25$ nodes in the bounding parallelogram, excluding the 6 dashed corner intersections",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad (|i - j| \\le 2)$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "eliminating $\\mathbf{V}_c$ via KCL yields an effective $A \\to B$ transfer matrix:\n $$-\\mathbf{Y}_{ba}^{\\text{eff}} = \\mathbf{G}^T + \\mathbf{M}^{(bc)}\\left(\\mathbf{Y}_{cc} + \\mathbf{D}_c\\right)^{-1}\\mathbf{M}^{(ca)}$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "Triple-via vertical alignment and 3-terminal memristive devices increase BEOL complexity, and non-Manhattan $60^\\circ$ metal layers complicate standard CMOS OPC/EDA flows",
+  "score": 2
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "M = 3L(L-1) + 1 = \\frac{3N^2 + 1}{4} = 19",
+  "about $75\\%$ of the $N^2 = 25$ nodes in the bounding parallelogram, excluding the 6 dashed corner intersections",
+  "covering all $N^2$ nodes would require $2N-1 = 9$ green lines",
+  "($\\sim 13.4\\%$ fewer samples required)",
+  "the unique-intersection property guarantees **zero \"2-of-3 active\" nodes**",
+  "Enhanced passive write selectivity (5:1 vs. 3:1)",
+  "Partially selected nodes (1 active, 2 inactive): $(V - \\frac{2}{5}V)/3 = +V/5$",
+  "Unselected nodes (0 active): $-V/5$",
+  "at the expense of $\\sqrt{2}$ pitch asymmetry on the $C$-layer"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "others that unlock fundamentally new $O(1)$ analog operations if the triple-intersections use 3-terminal nonlinear/gated devices.",
+    "The sharpest computational departure from a 2-layer crossbar emerges when the node is **actively 3-terminal**"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is genuinely new even in the purely linear regime"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This unlocks three primitives that a standard 2-layer crossbar cannot execute in $O(1)$ analog time",
+    "directly applicable to matched filtering, radar/sonar correlation, polynomial multiplication, and bilinear/attention-style ML layers."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What is genuinely new even in the purely linear regime",
+    "Simultaneous multi-axis (sheared) matrix-vector products",
+    "Two-hop / residual computation via a floating or edge-loaded third layer (Schur complement)"
+   ]
+  }
+ }
+}

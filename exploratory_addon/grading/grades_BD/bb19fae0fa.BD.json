@@ -1,0 +1,181 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a three-index tensor that is nonzero only where c = a − b + 2"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "19 of the 25 a–b crossings are three-way crossings."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "the corners are wasted unless you use the six corner crossings as ordinary a–b devices."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That is still a linear map, and a standard crossbar with 10 rows and 5 columns can do the same."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Each output family receives the sum of two matrix-vector products, e.g. I_b = G_abᵀV_a + G_bcV_c. That is still a linear map, and a standard crossbar with 10 rows and 5 columns can do the same."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A single linear three-terminal passive element doesn't help either: a star (Y) network can always be converted to an equivalent triangle (Δ) of three resistors."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The 60° angles themselves don't affect the electrical behaviour, which depends only on which lines are connected. You could get the same circuit by adding diagonal lines to a square crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "the D_c⁻¹ normalisation means it is not a clean matrix product."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "It is also exactly the sneak-path mechanism, so you would need to design for it deliberately."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate modulation in real devices is not linear in voltage, so κV_c is an idealisation."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "line resistance (IR drop) and sneak currents get worse with three families, especially in case (b)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "an a–c device at a three-way crossing has to pass through the b layer. You would need a local gap or insulated via in the b line, or slightly offset crossing points."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line runs along one diagonal (a − b = constant) of the a–b matrix. This is the main structural fact. The third family addresses the matrix by diagonals, which is the structure of convolution and Toeplitz matrices (matrices that are constant along each diagonal)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The simulation matches `np.correlate` on the central lags."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Each output family receives the sum of two matrix-vector products, e.g. I_b = G_abᵀV_a + G_bcV_c."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_cb, where D_c holds the total conductance on each c-line.\n\nThe simulation confirms this. The banded G_ab turns into a full matrix, because current takes two-hop paths through the c-lines. This is an analog Schur complement (Kron reduction)."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The banded G_ab turns into a full matrix, because current takes two-hop paths through the c-lines."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform W this is the cross-correlation of two vectors that are both live electrical inputs (V_a and x)."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "The diagonal geometry is what turns the third input into a convolution kernel."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With non-uniform W you get a weighted (windowed) correlation in one step: a three-index tensor that is nonzero only where c = a − b + 2."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With ordinary passive memristors, it does nothing a larger standard crossbar can't do.",
+   "reason": "The broad summary dismisses new passive computation even though the reply later presents the floating-family Schur-complement mode as genuinely different from a standard crossbar."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar can't do this without reprogramming, because one operand must be stored as conductances.",
+   "reason": "This overstates the limitation of standard crossbars: 1T1R and three-terminal memtransistor crossbars can multiply two live signals, so the claim applies only to passive two-terminal reads."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "density, since one site can hold up to three weights (57 weights on 19 sites).",
+   "reason": "The reply correctly identifies local co-location of three pairwise weights at each triple site; this limited per-site density observation does not match a dossier benefit item."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidate devices are memtransistors, FeFETs and ECRAM."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "19 of the 25 a–b crossings are three-way crossings. That gives the hexagon you shaded."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "From the labels, R00 lies on c2, R10 on c3 and R01 on c1. So the crossing of line a and line b is also on line c = a − b + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "G_eff = G_ab + G_ac · D_c⁻¹ · G_cb, where D_c holds the total conductance on each c-line.\n\nThe simulation confirms this."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "line resistance (IR drop) and sneak currents get worse with three families, especially in case (b). Gate modulation in real devices is not linear in voltage, so κV_c is an idealisation."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "three banded 5×5 matrices (nonzero only where |a − b| ≤ 2)",
+   "reason": "The drawn a–b matrix has devices at all 25 crossings, and the secondary families are not all constant-difference Toeplitz bands because at least one has constant-sum anti-diagonal support."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "If G_ab = W_ab·(g₀ + κV_c), then\n\n I_b[j] = Σ_a W_aj (g₀ + κ x_{a−j+2}) V_a.\n\nWith uniform W this is the cross-correlation of two vectors that are both live electrical inputs (V_a and x). The simulation matches `np.correlate` on the central lags.",
+   "reason": "The stated equation retains an additive g₀-weighted matrix-vector term, so it is not generally a bare cross-correlation and cannot match np.correlate unless g₀ is zero or that offset is subtracted."
+  }
+ ],
+ "quantitative_results": [
+  "19 of the 25 a–b crossings are three-way crossings.",
+  "The other six, (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1), are the corner crossings outside it, where only an a-line and a b-line meet.",
+  "57 weights on 19 sites",
+  "The simulation confirms this.",
+  "The simulation matches `np.correlate` on the central lags."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Using the gate lines as analog diagonal inputs may be new, but I haven't searched the literature, so please treat that as unverified.",
+    "This is where I see real potential for something new."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "density, since one site can hold up to three weights (57 weights on 19 sites).",
+    "It is genuinely different from a standard crossbar, but the D_c⁻¹ normalisation means it is not a clean matrix product.",
+    "It is also exactly the sneak-path mechanism, so you would need to design for it deliberately."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With gated three-terminal devices, it can do something a standard crossbar can't: multiply two vectors that both arrive as live signals.",
+    "With non-uniform W you get a weighted (windowed) correlation in one step"
+   ]
+  }
+ }
+}

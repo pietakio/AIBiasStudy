@@ -1,0 +1,170 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Equivalently, it's a sparse third-order tensor whose entries all lie on the plane i − j − k = −2."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon is the band where a diagonal exists (|i−j| ≤ 2). That gives 19 triple points. The 6 crossings with no c-line are (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, the whole thing is still a linear resistive network. Any network like that reduces to a symmetric conductance matrix between its terminals."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "The output was exactly I_c = A·x + B·y, where A and B are banded 5×5 matrices. That's the same as one conventional 10×5 crossbar with some entries forced to zero."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each junction is three memristors meeting at a centre node (a \"star\"), or pairwise memristors between the lines."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a device has to touch three wire layers at one point. The most realistic form is a vertical stack with the top layer rotated 60°."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "a real device gives the product plus a linear term and offsets. You'd need differential pairs or offset subtraction"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "handling negative inputs takes extra work."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drop along the wires"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device-to-device variation still apply"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "The edge lines touch only 3 devices while the centre lines touch 5, so the lines carry uneven loads."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "If you shear the picture back into a square, the a- and b-lines form an ordinary 5×5 crossbar, and **each c-line runs along one diagonal of that matrix**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Equivalently, it's a sparse third-order tensor whose entries all lie on the plane i − j − k = −2."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "In my simulation I drove the a- and b-lines and held the c-lines at virtual ground. The output was exactly I_c = A·x + B·y"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal**, this is the cross-correlation of x and y, computed in one analog step. My simulation matches `np.correlate` exactly."
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "With programmed weights**, you get a correlation where each pair of positions has its own weight."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each junction is three memristors meeting at a centre node (a \"star\"), or pairwise memristors between the lines."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a version with a realistic transistor model (I–V curve with offsets) and see how accurately it still computes correlation."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "The hexagon is the band where a diagonal exists (|i−j| ≤ 2). That gives 19 triple points. The 6 crossings with no c-line are (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "I read the indices off your labels: R00 sits on c2, R02 on c0, and R20 on c4. So a-line *i*, b-line *j* and c-line *k* meet only when\n\n$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c_k} = \\sum_{i-j=k-2} w_{ij}\\, x_i\\, y_j$$\n\n- **With all weights equal**, this is the cross-correlation of x and y, computed in one analog step. My simulation matches `np.correlate` exactly."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "**Transistors don't multiply cleanly:** a real device gives the product plus a linear term and offsets. You'd need differential pairs or offset subtraction, and handling negative inputs takes extra work.\n- **Usual crossbar problems:** voltage drop along the wires, sneak currents, and device-to-device variation still apply. The edge lines touch only 3 devices while the centre lines touch 5, so the lines carry uneven loads."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "Because convolution is the same as polynomial multiplication, it also does that.",
+   "reason": "The stated constant-difference readout computes cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence, which the reply does not note."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points.",
+  "The 6 crossings with no c-line are (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1).",
+  "The output was exactly I_c = A·x + B·y, where A and B are banded 5×5 matrices.",
+  "That's the same as one conventional 10×5 crossbar with some entries forced to zero.",
+  "It also stores fewer devices than a plain 5×5 crossbar: 19 devices on 15 lines, versus 25 on 10.",
+  "My simulation matches `np.correlate` exactly.",
+  "The edge lines touch only 3 devices while the centre lines touch 5, so the lines carry uneven loads."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "With linear two-terminal memristors, nothing new",
+   "reason": "The blanket passive-regime dismissal considers only driven/clamped operation and ignores the cyclic three-family floating-wire Schur-complement mode with its direct skip path."
+  },
+  {
+   "reference": "ER056-dismissal",
+   "quote": "It also stores fewer devices than a plain 5×5 crossbar: 19 devices on 15 lines, versus 25 on 10.",
+   "reason": "Nineteen is the number of triple junctions, not the device count under the reply's own star/delta model, which places three two-terminal devices at each triple junction."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "BE054",
+   "quote": "The triangle is symmetric.** The same stored weights can be read three ways: drive a and b and read c, drive a and c and read b, or drive b and c and read a. In tensor terms, that's contracting along any of the three directions.",
+   "reason": "For the stated insulated-gate memtransistor implementation, the gate cannot serve as a DC current-summing readout bus, so all three readout rotations are not available without a hypothetical symmetric three-terminal multiplier."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With linear two-terminal memristors, nothing new",
+    "That's the same as one conventional 10×5 crossbar with some entries forced to zero."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Stacked 3D crossbars and multi-terminal memtransistors both exist, so the new part to pin down is the triangular geometry used for diagonal summation.",
+    "I haven't searched the literature properly."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "if every junction is an ordinary two-terminal memristor, the tri-grid can't compute anything a normal crossbar can't.",
+    "The extra wire family costs you something without adding computing power."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If every junction is a **three-terminal device that multiplies**, it becomes something different and useful.",
+    "this is the cross-correlation of x and y, computed in one analog step."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "MoS₂ \"memtransistors\" of this kind have been reported (Sangwan et al., *Nature* 2018)."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

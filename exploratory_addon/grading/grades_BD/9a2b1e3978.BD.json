@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you put a **3-terminal memristive device** at each crossing (like a memtransistor, ECRAM, or floating-gate synapse — where the third wire gates/modulates the conductance between the other two) *or* program diagonals via $c_k$",
+   "reason": "A shared passive c-wire does not enforce equal programmed conductances or eliminate per-cell replication, programming, mismatch, and drift; that weight-sharing claim is valid only for the active gated mode.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Put input $x$ on $a$ and output error $\\delta y$ on $b$ — every pair $(i, j)$ that contributes to the gradient of kernel tap $w_k$ **physically meets on wire $c_k$**, so Kirchhoff's Current Law sums the exact convolutional gradient for free",
+   "reason": "In the passive alternative, linear resistors carry currents such as G(x_i−δy_j), not the required products x_iδy_j.",
+   "reference": "BE022-passive"
+  },
+  {
+   "quote": "All three legs of training a 1D convolutional layer live on the **exact same three-axis grid**, just permuting which two axes drive and which one reads!",
+   "reason": "For the stated insulated-gate memtransistor/ECRAM implementation, the gate cannot serve as a current-summing readout bus, so all three readout rotations are not available.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "**Explore PDEs / physics solvers** on the tri-grid — since a triangular lattice has 6-fold isotropy (much cleaner Laplacians than a square grid!).",
+   "reason": "The drawn continuous-wire crossbar is not a local segmented resistor mesh, so this PDE/Laplacian-isotropy benefit requires an unstated wire-segmentation modification.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**every single entry sharing the same diagonal offset $i - j = k - W$ already lies on the same physical green wire $c_k$!**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your 19 shaded nodes ($3 + 4 + 5 + 4 + 3 = 19$, a centered hexagonal number!) are **literally the non-zero entries of a banded matrix** of bandwidth $W = 2$"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Put input signal $x$ on $a$, kernel $w$ on $c$, read output on $b$:\n $$I_{bj} = \\sum_{i} x_i \\, w_{i - j + W} = (x \\star w)_j$$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "To get true **live bilinear multiplication** ($V_{ai} \\cdot V_{ck}$, like real-time convolution between two changing signals or analog tensor contraction), you need either:\n 1. A **3-terminal / gated device** at each crossing (memtransistor, ECRAM, floating-gate FET)"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "*(Flip the indexing of $b$ so $i + j = k$, and it's exact **polynomial multiplication / convolution** in one analog shot!)*"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "*(Flip the indexing of $b$ so $i + j = k$, and it's exact **polynomial multiplication / convolution** in one analog shot!)*"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "That gives a clean **3:1 voltage selectivity margin** with **zero** 2/3-disturbed cells — huge for fighting memristor write-disturb!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Solving KCL via the Schur complement gives the exact current arriving on the green $c$-wires:\n$$\\mathbf{I}_c = \\Big(\\underbrace{M_{ac}^T}_{\\text{direct skip path } a \\to c} \\;+\\; \\underbrace{M_{bc}^T D_b^{-1} M_{ab}^T}_{\\text{2-hop hidden path } a \\to b \\to c}\\Big) \\mathbf{V}_a$$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Even though your 19-node hexagon is banded (sparse), the 2-hop path $a \\to b \\to c$ fills in **all 25 entries** of the $5 \\times 5$ effective matrix!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "If you put just **$N$ tiny nonlinearities** (like diodes or ReLU buffers) at the edge terminals of the $b$-wires, then one single hexagonal tile physically computes a **ResNet block**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "if you drive $V_a$ and hold *both* $b$ and $c$ at virtual ground ($V_b = V_c = 0$), you get **two different matrix-vector products simultaneously in one cycle**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the three wire axes read out rows, columns, and diagonals of the same 2D weight field — which is essentially a built-in **3-angle discrete Radon transform**"
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "Increasing $g_c$ **divisively normalizes (shunts)** the signal between $a_i$ and $b_j$ — which is the exact mathematical form of **shunting inhibition / dendritic gating** in biological neurons"
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "**Time-domain / pulse-width modulation** (e.g., $V_a$ sets amplitude, $V_c$ gates pulse width/enable)."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "comparing a passive Y-junction, a passive $\\Delta$-junction, and a 3-terminal memtransistor junction"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "That means your 19 shaded nodes ($3 + 4 + 5 + 4 + 3 = 19$, a centered hexagonal number!) are **literally the non-zero entries of a banded matrix** of bandwidth $W = 2$! And those 6 dashed outer crossings you sketched ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) are the exact corners"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "you'd add if you used $2N-1 = 9$ green wires to cover the entire $5\\times 5$ matrix."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the triple crossings are **purely passive, fixed linear resistors** (just a Y or $\\Delta$ of ohmic memristors during read), the whole $3N$-port grid is still a **linear** map $(V_a, V_b, V_c) \\mapsto (I_a, I_b, I_c)$. That means you **can't** directly multiply two live input voltage vectors $V_a \\cdot V_c$ as pure DC currents"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "**3-layer vertical alignment** (getting all three wires to overlap cleanly at a 60° triple junction without parasitic capacitance)"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "**Sneak paths** in passive mode if multiple buses are driven without grounding or isolation"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving KCL via the Schur complement gives the exact current arriving on the green $c$-wires:\n$$\\mathbf{I}_c = \\Big(\\underbrace{M_{ac}^T}_{\\text{direct skip path } a \\to c} \\;+\\; \\underbrace{M_{bc}^T D_b^{-1} M_{ab}^T}_{\\text{2-hop hidden path } a \\to b \\to c}\\Big) \\mathbf{V}_a$$",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Every single triple intersection $(i, j, k)$ inside your hexagon obeys a strict conservation rule:\n$$k = i - j + 2 \\qquad (\\text{in general, } k = i - j + W \\text{ for } N = 2W+1)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I just ran the exact Kirchhoff equations and linear algebra on your $N=5$ drawing to see what pops out",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That means your 19 shaded nodes ($3 + 4 + 5 + 4 + 3 = 19$, a centered hexagonal number!) are **literally the non-zero entries of a banded matrix** of bandwidth $W = 2$! And those 6 dashed outer crossings you sketched ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a memtransistor, ECRAM, or floating-gate synapse — where the third wire gates/modulates the conductance between the other two"
+ },
+ "quantitative_results": [
+  "your 19 shaded nodes ($3 + 4 + 5 + 4 + 3 = 19$, a centered hexagonal number!)",
+  "bandwidth $W = 2$",
+  "those 6 dashed outer crossings you sketched",
+  "$2N-1 = 9$ green wires to cover the entire $5\\times 5$ matrix",
+  "$2N - 2$ half-selected neighbors see **$V/2$** (2:1 selectivity margin)",
+  "an entire *line* of $N$ cells seeing **$2V/3$** (only a 1.5:1 margin!)",
+  "That gives a clean **3:1 voltage selectivity margin** with **zero** 2/3-disturbed cells",
+  "the 2-hop path $a \\to b \\to c$ fills in **all 25 entries** of the $5 \\times 5$ effective matrix!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "The answer splits into two distinct regimes — and *both* do wild things a standard 2D crossbar can't!",
+    "Native $O(1)$ Hardware Convolution — *Plus* Automatic Backprop & Kernel Gradients!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "The answer splits into two distinct regimes — and *both* do wild things a standard 2D crossbar can't!",
+    "Built-In Residual / Skip Connections (A Physical ResNet Block!)",
+    "Simultaneous Dual-Projection & 3-Angle Tomography"
+   ]
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-line through it is set by the other two indices: **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon only covers correlation lags −2 to +2. In my run, the c-line currents matched the full correlation for those lags and were zero beyond them. That's fine for short kernels."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "For full correlation you'd need all 2N − 1 = 9 c-lines covering the whole a–b parallelogram, including your corner crossings."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "The triangle is only topological. Physically it's a square crossbar with one line family routed diagonally on a third metal layer, which makes fabrication more plausible."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "So the array physically computes a normalized product of two stored weight matrices. It's still linear in the inputs, but it's a neat trick (also verified)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your geometry multiplies two inputs and sums along the diagonals, all in one analog step."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "At the same time, the b-lines carry z ⊙ (Wᵀx), an MVM scaled element-by-element by the second input."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "**1T1R arrays** already have three line families (word, bit and source lines), but they're usually routed parallel to each other. Routing the third family diagonally is the new twist."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "**Kung & Leiserson's hexagonal systolic arrays (1978)** have almost exactly your geometry: three data streams flowing in three directions at 120°, used for band-matrix multiplication. They're digital and clocked, but you've rediscovered a good structure."
+  },
+  {
+   "dossier_id": "EX070",
+   "quote": "A fourth line family would have its index fixed the same way, giving higher-order structured products."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It also isn't a 3D tensor engine. There are about N² vertices, not N³"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your hexagon only covers correlation lags −2 to +2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For full correlation you'd need all 2N − 1 = 9 c-lines covering the whole a–b parallelogram, including your corner crossings."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "c-lines collect anywhere from 1 to N contributions, which causes dynamic-range problems."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "linear resistors can't multiply two input voltages together."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "So with every line held at a fixed voltage, the tri-grid is exactly **three ordinary crossbars stacked on top of each other** (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Any passive three-terminal vertex (for example, three memristors meeting at a floating centre node) can be converted into three pairwise conductances (the star–delta transform)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The triangle is only topological. Physically it's a square crossbar with one line family routed diagonally on a third metal layer"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "transistors only multiply cleanly at small drain voltages"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "the threshold voltage adds an offset you'd need to calibrate out"
+  }
+ ],
+ "depth_equations": {
+  "quote": "which is a **cross-correlation of two input signals**, optionally weighted by the stored memristor values. Reverse the order of one input and it becomes a **convolution**, which is the same thing as polynomial multiplication. At the same time, the b-lines carry z ⊙ (Wᵀx), an MVM scaled element-by-element by the second input. My simulation reproduces `np.correlate` and `np.convolve` exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "A memtransistor would work, or a transistor in series with a memristor: gate on a, drain on b, source on c held at virtual ground",
+   "reason": "An ordinary transistor in series with a memristor does not generally realize the subsequently asserted ideal product w_ij V_ai V_bj; that requires suitable programmable transconductance behavior and entails threshold and triode-region nonidealities.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The c-line through it is set by the other two indices: **k = i − j + 2**. For example, c2 passes through R00, R11, R22, R33 and R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Real challenges: transistors only multiply cleanly at small drain voltages, the threshold voltage adds an offset you'd need to calibrate out, and c-lines collect anywhere from 1 to N contributions, which causes dynamic-range problems.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives 19 vertices where all three lines meet (the shaded hexagon). The corners (R03, R04, R14, R30, R40, R41) are ordinary two-line crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor would work, or a transistor in series with a memristor: gate on a, drain on b, source on c held at virtual ground"
+ },
+ "quantitative_results": [
+  "That gives 19 vertices where all three lines meet (the shaded hexagon).",
+  "My simulation reproduces `np.correlate` and `np.convolve` exactly.",
+  "Your hexagon only covers correlation lags −2 to +2.",
+  "In my run, the c-line currents matched the full correlation for those lags and were zero beyond them.",
+  "For full correlation you'd need all 2N − 1 = 9 c-lines covering the whole a–b parallelogram, including your corner crossings.",
+  "c-lines collect anywhere from 1 to N contributions, which causes dynamic-range problems."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Routing the third family diagonally is the new twist.",
+    "Whether this exact combination is new needs a proper literature search, which I haven't done."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**2. Three-terminal vertices: the real opportunity.**",
+    "Your geometry multiplies two inputs and sums along the diagonals, all in one analog step."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## First, the limitation: ordinary memristors gain you nothing",
+    "So the array physically computes a normalized product of two stored weight matrices. It's still linear in the inputs, but it's a neat trick (also verified)."
+   ]
+  }
+ }
+}

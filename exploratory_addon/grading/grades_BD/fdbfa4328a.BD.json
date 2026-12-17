@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's a **product of two inputs**, which a normal crossbar can't make.",
+   "reason": "The unqualified comparison overstates standard crossbar limitations: active 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The underlying fact: in a triangular lattice, **two indices fix the third.**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You can run several matrix-vector products at once with shared inputs."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "`I_b = G_abᵀV_a + G_cbᵀV_c`"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a direct path plus a chained matrix product in a single settle. It's simple because c-lines never touch each other, so D is diagonal."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**I_c = Σ_{a−b = c−2} W_ab · x_a · y_b**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full rhombus with 2N−1 c-lines gives all of them."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "convolution, correlation, matched filtering, 1-D CNN layers, maybe bilinear attention-style scores."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number one family in reverse, the c-lines collect a + b = const instead, which is **convolution.**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "That's also **polynomial multiplication**: I checked (1+2z+3z²)(4+5z) and got [4, 13, 22, 15] straight from the c-line currents"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "maybe bilinear attention-style scores."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law plus Kirchhoff's laws are linear, so the network can still only compute linear maps."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "The catch: everything is positive-only and linear, so a larger ordinary crossbar could reproduce all of this."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Wire resistance (IR drop) and sneak currents are harder than in two-layer arrays, especially in Case 1."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Multiply accuracy:** the x·y product is only as linear as the device's operating region."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance (IR drop) and sneak currents are harder than in two-layer arrays, especially in Case 1."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you'd need three metal layers, with devices linking layers that aren't adjacent."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "you'd need three metal layers, with devices linking layers that aren't adjacent."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Lags:** the hexagon only gives the central 5 lags."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full rhombus with 2N−1 c-lines gives all of them."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**M = G_ab + G_ac · D⁻¹ · G_cb**, where D is the total conductance on each c-line. That's a direct path plus a chained matrix product in a single settle. It's simple because c-lines never touch each other, so D is diagonal. My nodal simulation matches this formula to 2×10⁻¹⁶",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "G_ab only exists where |a−b| ≤ 2",
+   "reason": "The drawn array has a–b devices at all 25 crossings, including the six corners outside the hexagon; only the a–c and b–c couplings are restricted to the triple-junction band.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "From your labels, the c-line through node R_ab is **c = a − b + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "My nodal simulation matches this formula to 2×10⁻¹⁶",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Keeping only c = 0…4 cuts the 5×5 rhombus down to **exactly 19 nodes, which is your shaded hexagon.**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a gate-tunable memristor (a \"memtransistor\") at each node"
+ },
+ "quantitative_results": [
+  "exactly 19 nodes, which is your shaded hexagon.",
+  "The 6 corners left over, (0,3), (0,4), (1,4), (3,0), (4,0) and (4,1), are R03, R04, R14, R30, R40 and R41.",
+  "My nodal simulation matches this formula to 2×10⁻¹⁶",
+  "With W = 1, the simulated c-currents matched `np.correlate(x, y)` exactly.",
+  "I checked (1+2z+3z²)(4+5z) and got [4, 13, 22, 15] straight from the c-line currents",
+  "the hexagon only gives the central 5 lags."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "memtransistor crossbars exist (Sangwan & Hersam, *Nature* 2018; a multi-terminal crossbar in *ACS Nano* 2021), and so do stacked 3D crossbars.",
+    "A quick search didn't turn up a 60°-rotated three-family layout used to read out diagonals. That's not a thorough patent search, but the angle looks fresh."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, the triangular geometry gives you something genuinely different: **convolution/correlation in one analog step.**",
+    "That's a **product of two inputs**, which a normal crossbar can't make."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Within that, there are a few neat properties:",
+    "It's a nice packing trick, not new expressive power."
+   ]
+  }
+ }
+}

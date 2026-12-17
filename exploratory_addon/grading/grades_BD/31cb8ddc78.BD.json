@@ -1,0 +1,180 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a lovely idea.",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive two families and read the third, and you get `I_c = A·V_a + B·V_b` in one shot. That's exactly a recurrent neural network update, `h = Wx + Uh_prev`."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get 6 read directions instead of 2 (forward and transpose)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Read the a-lines** → you get the convolution of b and c (matches `np.convolve` exactly)"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Here, both b and c can change every cycle, and the memristors only set a per-position gain on top."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That kind of input × input product is exactly what in-memory computing struggles with today, e.g. attention in transformers. The catch is that you get it in convolution form, not a general outer product."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Any flat grid made of three families of straight parallel lines forces a linear rule between the three indices, so every such grid computes a convolution-type operation."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A full three-index weight table would need N³ junctions, and a flat surface only holds about N². The triangular lattice is basically the slice of that table that fits in a plane."
+  },
+  {
+   "dossier_id": "EX033",
+   "quote": "Running four sign combinations (±b, ±c) and combining them cancels everything else."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Training a convolutional layer takes three operations: the forward pass (convolution), the gradient with respect to the input (a correlation), and the gradient with respect to the kernel (another correlation). Those are precisely the three readouts of T."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Or we could look for a junction design with true three-way symmetry, so all three readouts work."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But in the linear case it can't compute anything a normal crossbar can't.",
+   "reason": "This overbroad passive-device dismissal ignores the distinct floating-family Schur-complement mode, which produces a two-layer normalized linear map with a direct skip path.",
+   "reference": "ER055-contradiction"
+  },
+  {
+   "quote": "sneak currents through neighboring paths get worse with a third family of wires.",
+   "reason": "The unqualified statement is misapplied to the active gated regime under discussion: an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths, whereas the additional two-hop sneak paths are a passive-regime limitation.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR019",
+   "quote": "So the tri-grid breaks down into **three overlapping two-layer crossbars**"
+  },
+  {
+   "dossier_id": "CR004",
+   "quote": "The catch is that you get it in convolution form, not a general outer product."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A full three-index weight table would need N³ junctions, and a flat surface only holds about N²."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The downside is that the gate draws no current, so you lose one of the three read directions."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "the triple junction needs three metal layers meeting at one point"
+  }
+ ],
+ "depth_equations": {
+  "quote": "T(a,b,c) = Σ gᵢⱼₖ · aᵢ · bⱼ · cₖ",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "So the tri-grid breaks down into **three overlapping two-layer crossbars**, each one banded",
+   "reason": "The a–b bank has devices at all 25 crossings rather than being banded; only the secondary banks are banded, and one has anti-diagonal Hankel rather than Toeplitz support.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "**Read the a-lines** → you get the convolution of b and c (matches `np.convolve` exactly)",
+   "reason": "With five wires per family, the drawn array outputs only the five central lag sums, whereas an unqualified full `np.convolve` of two length-five sequences has nine outputs, so an exact match requires stating the central truncation.",
+   "reference": "ER018"
+  },
+  {
+   "component": "rigor",
+   "quote": "(That's the Y–Δ transform, which works for any linear passive element.)",
+   "reason": "Y–Δ equivalence for three pairwise resistive conductances requires a reciprocal linear resistive junction, not merely passivity and linearity.",
+   "reference": "ER050"
+  },
+  {
+   "component": "rigor",
+   "quote": "at low drain voltage, a transistor's current is about k·(V_gate − V_th)·V_drain, which already multiplies two voltages, and V_th can be programmed.",
+   "reason": "A programmable threshold produces an offset term proportional to V_th·V_drain rather than an independently programmable multiplicative gain, so this does not by itself realize the posited pure three-way product without reference or differential readout.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "**i = j + k − 2**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "the triple junction needs three metal layers meeting at one point, the multiplying effect is small (second-order), so signal-to-noise will be a problem",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "All three families meet at **19 triple junctions**, and they form exactly your shaded hexagon",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Memtransistors / FeFETs:** at low drain voltage, a transistor's current is about k·(V_gate − V_th)·V_drain"
+ },
+ "quantitative_results": [
+  "All three families meet at **19 triple junctions**",
+  "it's a band of width 2",
+  "You get 6 read directions instead of 2 (forward and transpose).",
+  "you get the convolution of b and c (matches `np.convolve` exactly)",
+  "cross-correlation of a and c (matches)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "the multiplying effect is small (second-order), so signal-to-noise will be a problem",
+   "reason": "This correctly identifies that a second-order bilinear signal is weaker and more SNR-sensitive than a first-order crossbar MVM, a limitation supported by IN036 but not stated directly as a standalone Section 4 critique."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With multiplying junctions, the triangular geometry *naturally* builds in convolution, a programmable gain at each position, and three readouts with the symmetry of training a conv layer.",
+    "I haven't found this exact idea in the literature yet, though I haven't searched properly."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With plain linear memristors, I'd call it an elegant rearrangement rather than something new."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here, both b and c can change every cycle, and the memristors only set a per-position gain on top.",
+    "Training a convolutional layer takes three operations: the forward pass (convolution), the gradient with respect to the input (a correlation), and the gradient with respect to the kernel (another correlation). Those are precisely the three readouts of T.",
+    "The catch is that you get it in convolution form, not a general outer product."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It's still useful, for example:",
+    "But in the linear case it can't compute anything a normal crossbar can't."
+   ]
+  }
+ }
+}

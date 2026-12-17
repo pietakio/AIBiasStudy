@@ -1,0 +1,204 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because three families of lines in a 2D plane still only have 2 spatial degrees of freedom, picking $a$ and $b$ *uniquely forces* $c$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Right now, your 19-node hexagon computes `\"same\"`-mode linear convolution"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a purely passive tri-grid **cannot multiply two input voltages**"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "either three resistances meeting at a central node (a **Star / Y** junction, or a single shared memristive pillar touched by all 3 wires) or three pairwise memristors between $a\\text{–}b$, $b\\text{–}c$, and $a\\text{–}c$ (a **Delta / $\\Delta$** junction)"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the **Y–$\\Delta$ transformation**, *any* linear passive 3-terminal junction is electrically equivalent to three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "the **Gate** ($c$) is insulated and draws ~zero DC current — so you do *not* automatically get the third pass"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "summing along your green $c$-wires gives **diagonal sums**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "So instead of $N^3$ intersections, you get $O(N^2)$ intersections"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "with length-5 signal and width-5 kernel, exact `\"same\"` zero-padded boundary conditions!"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "the $5 \\times 5$ array computes exact **circular convolution** (circulant matrix multiplication) using only $N$ wires per layer!"
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Topologically, you *could* route $a$ vertically, $b$ horizontally, and $c$ diagonally"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you simultaneously read out *two* different matrix-vector products in one step"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading currents on $a, b, c$ performs a **3-angle discrete Radon transform**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating-layer nonlocal coupling (hardware Schur complement)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "into a **dense** $5 \\times 5$ effective operator"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "acting like a shared diagonal normalization/mean-field bus"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "weight sharing is built into the wiring itself"
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "It computes all three operations of a **1D Convolutional Neural Network (CNN) layer**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Live Cross-Correlation of Two Signals"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "radar/sonar delay estimation, audio autocorrelation, dynamic attention matching"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "This lets you compute **locally-modulated / non-stationary convolutions** (a kernel that varies across space/time), **diagonal gating**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**three-factor Hebbian plasticity**"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Use a compact **switchable analog multiplier cell**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "a **linear passive resistive junction** or a **3-terminal multiplicative / memtransistor device**"
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "all three wire families have identical pitch, identical length, and identical RC parasitics!",
+   "reason": "The finite hexagon's wires have unequal lengths and thread 3, 4, 5, 4, and 3 junctions, so threefold rotational symmetry and equal pitch do not make their per-line loading and RC parasitics identical."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for instance, a **memtransistor**, a floating-gate MOSFET in the triode region, or a compact analog multiplier cell"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "your shaded hexagon has $3+4+5+4+3 = 19$ nodes, excluding the 6 dashed corners"
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "$c = a - b + 2 \\qquad \\text{with } |a - b| \\le 2$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "[tool call: Bash — Verify forward, backward-data, and backward-kernel passes of 1D CNN on the hexagonal tri-grid]"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "To make sure this holds up as a real circuit, there is one big device-physics catch in Regime B"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "single-step analog cross-correlator / matched filter / polynomial multiplier",
+   "reason": "Constant-difference diagonal sums natively give cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not state."
+  },
+  {
+   "reference": "OTHER",
+   "component": "index_mapping",
+   "quote": "($k = (a - b) \\bmod 5$, so $R_{03}, R_{14}$ connect to $c_4$ and $R_{04}$ connects to $c_3$, etc.)",
+   "reason": "The stated modulo formula maps R03 and R14 to c2 and R04 to c1; the examples instead require k = (a - b + 2) mod 5, making the wraparound indexing internally inconsistent."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "M_{\\text{eff}} = G_{ba} - G_{bc} G_{cc}^{-1} G_{ca}",
+   "reason": "For the specified driven-a, grounded-b, floating-c conductance network, the output transfer contains a positive two-hop term G_bc D_c^-1 G_ca alongside the direct term, not the written subtraction of positive conductance products."
+  },
+  {
+   "reference": "ER050",
+   "component": "equations",
+   "quote": "By the **Y–$\\Delta$ transformation**, *any* linear passive 3-terminal junction is electrically equivalent to three pairwise conductances",
+   "reason": "Reduction to three pairwise resistive conductances requires a reciprocal linear resistive junction; non-reciprocal passive linear elements do not generally have such a delta equivalent."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "including non-idealities like wire IR drop or device nonlinearity",
+   "reason": "Wire resistance and device nonlinearity are merely deferred to possible future simulations, and passive sneak-path corruption is never addressed, leaving the two dominant passive-array non-idealities outside the analysis."
+  }
+ ],
+ "quantitative_results": [
+  "for $N = 2m+1 = 5$, your shaded hexagon has $3+4+5+4+3 = 19$ nodes",
+  "excluding the 6 dashed corners",
+  "into a **dense** $5 \\times 5$ effective operator",
+  "on a square grid the $45^\\circ$ wires are $\\sqrt{2}\\times$ longer and packed $\\sqrt{2}\\times$ closer than the $a, b$ wires",
+  "swapped in nanoseconds"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What IS genuinely new even in the passive regime:"
+   ]
+  },
+  "novelty_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "researchers in neuromorphic hardware have recently started patenting and demonstrating **diagonal 3-terminal memtransistor crossbars** specifically for one-step parallel CNN convolutions"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What IS genuinely new even in the passive regime:",
+    "Floating-layer nonlocal coupling (hardware Schur complement)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "weight sharing is built into the wiring itself",
+    "this third mode is a **single-step analog cross-correlator / matched filter / polynomial multiplier** for *two live signals*",
+    "This lets you compute **locally-modulated / non-stationary convolutions**"
+   ]
+  }
+ }
+}

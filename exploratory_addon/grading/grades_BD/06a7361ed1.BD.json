@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "That's a product of three things at every vertex, which no plain crossbar can do in one shot.",
+   "reason": "Only passive two-terminal crossbars cannot multiply two live signals; conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Reading any one family gives a different contraction of the same stored weights: one array, three operations.",
+   "reason": "For the realistic FET/memtransistor cells proposed, the insulated gate cannot serve as a current-summing readout bus, so at most two readout directions are usable unless a hypothetical fully symmetric multiplier is explicitly assumed.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So the c-lines run along the **diagonals** of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive two families and read the third, you just get **two matrix-vector products added together**."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a matrix product plus a sum, computed in one physical step, like a hidden layer with no nonlinearity."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "At each triple junction you have to decide what device sits there. That choice determines what the grid can compute."
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "Q_j = Σᵢ W_ij · xᵢ · z₍ᵢ₋ⱼ₊₂₎"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "And if you drive a = x and b = y and **read out on the c-lines**, each c-line adds up exactly one diagonal"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "means correlation and convolution come from the geometry itself, without copying weights into a big Toeplitz matrix."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you flip the orientation of one family, so that k = i + j, you get true convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "true convolution, which is the same as polynomial multiplication."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A fixed three-terminal \"Y\" device turns out to be equivalent to a triangle of three two-terminal devices (the star–delta transform), so it's still Mode A, just with more constrained values.",
+   "reason": "The positive star and delta conductance triples are related by an exact bijection with three degrees of freedom on both sides; programming is coupled, but the Y junction does not have a more restricted reachable value set.",
+   "reference": "CR020"
+  },
+  {
+   "quote": "Sneak-path currents get worse with more connectivity.",
+   "reason": "This unqualified criticism spans the active gated regime as well as the passive one, but an insulated gate adds no DC conduction path and off-state transistor channels isolate unselected paths.",
+   "reference": "CR035/CR036/CR037-misapplied"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "You also only get devices where |i − j| ≤ 2, which is why the region is a hexagon (19 vertices) and not a 5×5 square (25)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear resistors can only add things up, so this alone isn't new computing power."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "If you drive two families and read the third, you just get **two matrix-vector products added together**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "The catch: memristors only have two terminals"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A fixed three-terminal \"Y\" device turns out to be equivalent to a triangle of three two-terminal devices (the star–delta transform)"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Building three metal layers with devices exactly at the triple points is hard to fabricate."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Building three metal layers with devices exactly at the triple points is hard to fabricate."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Realistic cells always have a \"gate\" terminal that behaves differently from the other two."
+  }
+ ],
+ "depth_equations": {
+  "quote": "G_eff = G_ab + G_bc · D_c⁻¹ · G_ca",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "G_eff = G_ab + G_bc · D_c⁻¹ · G_ca",
+   "reason": "The expression mixes index/transpose conventions: for b-line readout the direct term must be written consistently as G_ab^T, or as G_ba under the corresponding alternative convention.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i − j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I ran a small simulation to check my reasoning (`trigrid/trigrid.py`).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I counted the vertices in your shaded hexagon (3 + 4 + 5 + 4 + 3) and got **19**.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "and so do the multi-terminal \"memtransistors\" from Hersam's group."
+ },
+ "quantitative_results": [
+  "I counted the vertices in your shaded hexagon (3 + 4 + 5 + 4 + 3) and got **19**.",
+  "the region is a hexagon (19 vertices) and not a 5×5 square (25)",
+  "The simulation matches `np.correlate` exactly at lags −2 to +2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This is where it gets new!",
+    "1T1R arrays already have three lines (the gate line is the third one).",
+    "means correlation and convolution come from the geometry itself, without copying weights into a big Toeplitz matrix."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Linear resistors can only add things up, so this alone isn't new computing power.",
+    "**Floating-layer mode** gives you matrix-product composition for free."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a product of three things at every vertex, which no plain crossbar can do in one shot.",
+    "means correlation and convolution come from the geometry itself, without copying weights into a big Toeplitz matrix."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That's a matrix product plus a sum, computed in one physical step, like a hidden layer with no nonlinearity.",
+    "**Floating-layer mode** gives you matrix-product composition for free."
+   ]
+  }
+ }
+}

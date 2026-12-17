@@ -1,0 +1,213 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "They can't multiply **two live inputs** in one step.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads cannot multiply two live inputs, but 1T1R and other three-terminal crossbars can multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the three line families sum the 2D field of cell currents along three directions",
+   "reason": "In the stated FET implementation the a-lines are insulated gates and cannot sum DC cell currents, so all three families cannot simultaneously serve as current-summing readouts.",
+   "reference": "ER069-contradiction"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The multiplying device computes x_i·y_j, and the geometry sums along diagonals for free."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A plane with N lines per family has about N² triple points, not N³. It holds a 2D grid of weights where the third index is fixed by the geometry, like w_ij·δ(k, i−j)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "My simulation reproduces `np.correlate(x, y)` exactly for lags −2…2."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Sketch a version with a rectangular patch instead of a hexagon, giving full linear convolution with all 2N−1 lags."
+  },
+  {
+   "dossier_id": "BE010",
+   "quote": "Any wiring that connects cell (i, j) to line i − j does the job, including staircase routing on a normal rectangular chip"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "reading two matrix-vector products at once (driving a, reading b and c)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The c-line currents exactly equal G_acᵀV_a + G_bcᵀV_b"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, **that's the cross-correlation of two input vectors.** Reverse one family's ordering and it's convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE051",
+   "quote": "The b-lines carry their own sums at the same time, y_j·Σ_i w_ij x_i."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Standard one-transistor-one-memristor (1T1R) arrays have word, bit, and source lines. What your sketch adds is **running the third line diagonally**"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlating two incoming signals to find a time delay"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse one family's ordering and it's convolution"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "multiplying polynomials, or numbers digit by digit"
+  },
+  {
+   "dossier_id": "EX013",
+   "quote": "attention-style products of two inputs, which crossbars handle awkwardly today"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a realistic transistor model to see how accurate the correlation stays."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "For a full 3D tensor you'd need to stack crossbars vertically."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Case 1: passive two-terminal memristors (honestly, nothing new)",
+   "reason": "The broad dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode with a direct skip path, even though the narrower claim about linear computability is valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A plane with N lines per family has about N² triple points, not N³."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "For a full 3D tensor you'd need to stack crossbars vertically."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "G_ac comes out banded (|i−k| ≤ 2)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Any network of resistors is linear and symmetric"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "One memristor has two terminals, so it can't join three lines by itself."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the standard Y-Δ (star-to-triangle) transform, a star is exactly equivalent to three pairwise conductances (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "Topology matters, not the 60° angle. Any wiring that connects cell (i, j) to line i − j does the job, including staircase routing on a normal rectangular chip"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A FET in its linear region gives I ≈ k[(V_GS − V_T)V_DS − V_DS²/2]. The squared term and the threshold offset need small voltages or differential pairs to cancel."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The squared term and the threshold offset need small voltages or differential pairs to cancel."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "device variation"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "voltage drops along the wires"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "chip design rules dislike odd angles"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "second-order Volterra filters (filters that include products of input pairs)",
+   "reason": "Programmable bilinear junction products followed by diagonal lag summation can directly implement second-order Volterra filtering, an application not explicitly itemized in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A memtransistor (a memristor-like transistor) or an ordinary FET does roughly this in its linear region"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "With 5 lines per family, only 19 points have all three lines passing through them, and that's exactly your shaded hexagon."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "So the c-line index is **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked this numerically with full nodal analysis of your 19-point hexagon. The c-line currents exactly equal G_acᵀV_a + G_bcᵀV_b, and G_ac comes out banded (|i−k| ≤ 2)."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "A FET in its linear region gives I ≈ k[(V_GS − V_T)V_DS − V_DS²/2]. The squared term and the threshold offset need small voltages or differential pairs to cancel."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER049",
+   "component": "rigor",
+   "quote": "By the standard Y-Δ (star-to-triangle) transform, a star is exactly equivalent to three pairwise conductances (a–b, b–c, a–c).",
+   "reason": "The equivalence is exact only for static linear resistive junctions; the reply does not qualify it when nonlinear I–V behavior or internal memristive state dynamics are present."
+  }
+ ],
+ "quantitative_results": [
+  "With 5 lines per family, only 19 points have all three lines passing through them",
+  "G_ac comes out banded (|i−k| ≤ 2)",
+  "My simulation reproduces `np.correlate(x, y)` exactly for lags −2…2."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Case 1: passive two-terminal memristors (honestly, nothing new)",
+    "But you get no new class of computation."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What your sketch adds is **running the third line diagonally** so it sums cells with the same i − j. That's the part to protect and develop.",
+    "Diagonal or Toeplitz arrays for in-memory convolution have probably been explored in some form"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "You do get some practical extras, such as reading two matrix-vector products at once (driving a, reading b and c) and a richer graph for feedback-based equation solvers. But you get no new class of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If that device multiplies two of its inputs, your layout naturally computes something a normal crossbar can't do in one step.",
+    "correlating two incoming signals to find a time delay",
+    "multiplying polynomials, or numbers digit by digit",
+    "attention-style products of two inputs, which crossbars handle awkwardly today"
+   ]
+  }
+ }
+}

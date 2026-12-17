@@ -1,0 +1,182 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "even though the direct $A \\to C$ matrix has 6 structural zeros (the clipped corners outside the hexagon)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If every junction is purely ohmic/linear during readout, superposition still holds — the entire array is a symmetric $3N$-port conductance network, so it cannot multiply two live input voltages ($V_{a,i} V_{b,j}$) on its own."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the middle wire $B$ physically sits *between* $A$ and $C$. If you just sandwich two oxide layers between them, you get two stacked 2D crossbars ($A\\text{-}B$ and $B\\text{-}C$) rather than symmetric 3-way junctions."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Summing along a green wire $C_k$ sums a **Toeplitz diagonal** — every single node on wire $C_k$ shares the **exact same offset/lag** $\\Delta = i - j$!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $\\mathbf{V}_a$ and hold both $\\mathbf{V}_b = 0$ and $\\mathbf{V}_c = 0$. In a single $O(1)$ analog step, you read out **both** the column sums $\\mathbf{I}_b$ *and* the diagonal sums $\\mathbf{I}_c$"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Simultaneous Dual-Axis Readout (3-Angle Discrete Radon Transform)"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "and you can rotate which layer is input and which two are outputs"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Floating One Layer = Fused 2-Layer Multiply + Skip Connection (Schur Complement)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "letting $B$ float fills in **all 25 entries** densely and at full rank through the two-hop path"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Put simple nonlinearities (ReLU/tanh buffers) on the perimeter of $B$, and you've got a **2-layer neural network with a built-in residual skip connection** in one footprint"
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "put nonlinearities on all 3 perimeters for a **3-population symmetric Hopfield/Boltzmann network** where $A$, $B$, and $C$ mutually relax into consistent states"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Set $W_{ij} = 1$: that is the **exact cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ of **two dynamic live vectors** in $O(1)$ time!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the numbering of $B$ so $i+j=k$, and it's exact **1D convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "or **polynomial multiplication**!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "with arbitrary stored weights $W_{ij}$ it computes a **weighted bilinear form / diagonal 3-tensor contraction**!"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Your green wire $C_k$ is literally a **hardware bus for lag-$\\Delta$ weight sharing and gradient summing**!"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "Your green wire $C_k$ is literally a **hardware bus for lag-$\\Delta$ weight sharing and gradient summing**!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "having 3 wires per synapse directly supports **3-factor learning rules** ($\\Delta W_{ij} \\propto \\text{pre}_i \\cdot \\text{post}_j \\cdot \\text{modulator}_k$)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "because any *two* of the three lines $A_{i^*}, B_{j^*}, C_{k^*}$ already uniquely pin down the **exact same single intersection**, there are **ZERO nodes anywhere in the array that get 2-of-3 activation**!"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "wrap the edges (periodic / toroidal tri-grid for circular convolution!)"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Inside the hexagon you have **19 triple intersections** (a centered hexagonal number, $\\frac{3N^2+1}{4}$ for odd $N$, asymptotically $75\\%$ of a square $N \\times N$ array"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "If you trace every triple intersection inside your shaded hexagon, it satisfies one exact invariant: $$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$-\\mathbf{I}_c = \\Bigl(\\underbrace{G_{ac}^T}_{\\text{direct skip path}} + \\underbrace{G_{bc}^T Y_{bb}^{-1} G_{ab}^T}_{\\text{2-hop } A \\to B \\to C}\\Bigr)\\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I sat down with your diagram and ran the exact circuit and index algebra in Python to see what falls out."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "12 other nodes (on the three lines): **1/3** active wire - Remaining 6 nodes: **0/3**",
+   "reason": "The 12-other/6-remaining split holds for the central target, whose three lines all contain five nodes, but not for peripheral targets with shorter lines, so the numerical enumeration is overgeneralized following the claimed every-target check."
+  }
+ ],
+ "quantitative_results": [
+  "Inside the hexagon you have **19 triple intersections**",
+  "asymptotically $75\\%$ of a square $N \\times N$ array",
+  "the direct $A \\to C$ matrix has 6 structural zeros",
+  "letting $B$ float fills in **all 25 entries** densely and at full rank through the two-hop path",
+  "there are **ZERO nodes anywhere in the array that get 2-of-3 activation**",
+  "Target node: **3/3** active wires",
+  "12 other nodes (on the three lines): **1/3** active wire",
+  "Remaining 6 nodes: **0/3**",
+  "the selectivity margin jumps cleanly from **2:1 to 3:1**"
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "In a standard 2D crossbar, only two wires meet at a node, so you're stuck with **2-terminal** elements (standard memristors).",
+   "reason": "Conventional 1T1R, ECRAM, and memtransistor crossbars can use three-terminal cells and word, bit, and source/gate wiring, so two-layer crossbars are not inherently restricted to two-terminal elements."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "*Even so*, it already does things a 2D crossbar doesn't: 1. **Simultaneous Dual-Axis Readout",
+   "reason": "A conventional crossbar with two column banks can compute two matrix-vector projections simultaneously from one input broadcast, so this mode is not unique to the tri-grid."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "a 2D crossbar can only multiply *one* live vector by a *static* stored matrix ($\\mathbf{y} = W\\mathbf{x}$). To convolve two live signals (audio/radar matched filtering, bilinear attention, polynomial algebra), a 2D crossbar has to reprogram its memristors every cycle.",
+   "reason": "This overstates the limitation of conventional crossbars: three-terminal 1T1R and memtransistor crossbars can multiply a live gate-line signal by a live channel signal without reprogramming weights every cycle."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a 2D $\\text{MoS}_2$ **memtransistor** or **ECRAM** cell — real hardware!"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "one really important physical fork in the road that separates what's neat from what's *radically* new",
+    "doing a **$60^\\circ/120^\\circ$ tri-grid** so that the third axis aligns with $i - j = \\text{const}$ diagonals is genuinely fresh territory!"
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "one really important physical fork in the road that separates what's neat from what's *radically* new",
+    "doing a **$60^\\circ/120^\\circ$ tri-grid** so that the third axis aligns with $i - j = \\text{const}$ diagonals is genuinely fresh territory!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "*Even so*, it already does things a 2D crossbar doesn't",
+    "Floating One Layer = Fused 2-Layer Multiply + Skip Connection (Schur Complement)",
+    "you've got a **2-layer neural network with a built-in residual skip connection** in one footprint"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid computes **live $\\times$ live** natively",
+    "with arbitrary stored weights $W_{ij}$ it computes a **weighted bilinear form / diagonal 3-tensor contraction**",
+    "having 3 wires per synapse directly supports **3-factor learning rules**"
+   ]
+  }
+ }
+}

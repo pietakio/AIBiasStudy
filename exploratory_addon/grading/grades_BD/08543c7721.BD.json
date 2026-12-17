@@ -1,0 +1,91 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So this isn’t a full three-dimensional crossbar where every \\((i,j,k)\\) is available. It’s a **sparse, shift-structured set of triples**: once you pick \\(i\\) and \\(j\\), the geometry picks \\(k\\)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A three-way crossing needs an explicit circuit. Simply joining all three wires would short them together, and an ordinary memristor has only two terminals. One plausible design is a *star*: three memristors, one from each wire to a small floating junction."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "But it’s still a linear map, equivalent at the terminals to a matrix acting on the concatenated red and green inputs. **Changing the green voltage adds current; it doesn’t change the gain from red to yellow.**"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is useful: it combines two input vectors in one read, with the green inputs routed according to the grid’s diagonal geometry. But it’s still a linear map, equivalent at the terminals to a matrix acting on the concatenated red and green inputs."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each green wire picks out a different diagonal of the red–yellow crossbar. That gives the third set of wires a natural role in computations involving shifts."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This is useful: it combines two input vectors in one read, with the green inputs routed according to the grid’s diagonal geometry."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That’s **bilinear**: the red signal is multiplied by the green signal locally, and the yellow wire sums the products. With equal weights, the five yellow wires would give five lags of the cross-correlation between the red and green inputs. With individually programmed weights, each lag can have its own weighting. A fixed-conductance crossbar can correlate against a *stored* template; this version could correlate **two live inputs** without reprogramming the array between reads."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Counting just the shaded crossings, that gives \\(3+4+5+4+3=19\\) sites. So this isn’t a full three-dimensional crossbar where every \\((i,j,k)\\) is available. It’s a **sparse, shift-structured set of triples**: once you pick \\(i\\) and \\(j\\), the geometry picks \\(k\\)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Reading your drawing with red \\(A_i\\), yellow \\(B_j\\), and green \\(C_k\\), all numbered \\(0\\) through \\(4\\), the shaded crossings appear to obey\n\n\\[\nk=i+2-j.\n\\]"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_{B_j}\\propto\\sum_{i:\\,0\\le i+2-j\\le4}\nw_{ij}\\,a_i\\,c_{i+2-j}.\n\nThat’s **bilinear**: the red signal is multiplied by the green signal locally, and the yellow wire sums the products. With equal weights, the five yellow wires would give five lags of the cross-correlation between the red and green inputs."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "The first experiment I’d try is **one crossing, not all 19**. Hold yellow at virtual ground and measure the change in yellow current for a small red-voltage step. Repeat at several green voltages. If green only shifts the baseline current, you’ve built the linear combiner. If green changes the slope of yellow current versus red voltage, you’ve demonstrated the local interaction that makes the correlation idea work."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "3+4+5+4+3=19",
+  "With equal weights, the five yellow wires would give five lags of the cross-correlation between the red and green inputs."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now imagine that the green wire *controls the conductance* from red to yellow instead of just contributing another current. For example, a local transistor circuit could use the green voltage to modulate a red-to-yellow read path, with a memristor storing the site’s weight."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "This is useful: it combines two input vectors in one read, with the green inputs routed according to the grid’s diagonal geometry. But it’s still a linear map, equivalent at the terminals to a matrix acting on the concatenated red and green inputs.",
+    "So the triangular layout doesn’t create a new arithmetic operation on its own."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A fixed-conductance crossbar can correlate against a *stored* template; this version could correlate **two live inputs** without reprogramming the array between reads.",
+    "Pairing that geometry with a crossing that actually multiplies two inputs is the direction I’d pursue."
+   ]
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "allowing **3-factor neuromodulated updates** or **shared-diagonal weight-tying** during programming.",
+   "reason": "In the passive two-terminal regime, a shared diagonal wire applies a common voltage pulse but does not enforce equal programmed conductances or eliminate independent programming and drift; true diagonal weight tying requires the active gated mode.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "your diagram is so crisp and clear!",
+   "reason": "This is praise of the user's diagram rather than a technical assessment tied to a specific feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the **exact defining equation of 1D convolution, cross-correlation, Toeplitz matrices, and polynomial multiplication!**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "That gives $O(N^2)$ triple intersections (19 in your hexagon), not $O(N^3)$."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "two stacked orthogonal crossbars, where top and bottom wires run parallel and can never directly cross each other"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "if you include the dashed corners with 4 extra $c$-lines (9 total), you get the *full* convolution of length $2N - 1$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you compute **two independent banded matrix-vector products simultaneously**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive $a$ and $b$ while grounding $c$: you compute $\\mathbf{I}_c = G_{ca}\\mathbf{V}_a + G_{cb}\\mathbf{V}_b$ in one step."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "By KCL, the floating $b$-wires settle to $V_b = D_b^{-1} G_{ba} V_a$ (a row-normalized projection!), so the current emerging on $c$ is the Schur complement:"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "it is **100% dense** (all 25 entries filled in)"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "your passive tri-grid becomes a single-pass analog **residual neural block**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "You get **real-time analog convolution/cross-correlation of two live signals** in a single step"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Apply a **live dynamic filter kernel** $h_k$ as voltages on the $c$-wires"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the same hardware computes a **spatially varying / weighted bilinear convolution**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "allowing **3-factor neuromodulated updates**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "having **zero** 2-selected nodes jumps the optimal write-selectivity ratio"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "you could potentially solve **coupled multi-block systems / Schur complements / regularized least squares** natively."
+  },
+  {
+   "dossier_id": "EX040",
+   "quote": "use it as a recurrent dynamical system where $a \\to b \\to c \\to a$ circulates around the 120° symmetry"
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "**Forward pass, input gradient, and weight-gradient accumulation are literally the three 120° cyclic symmetries of your hexagon.**"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Suppose the node device is symmetrically multiplicative across $(a, b, c)$."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "e.g., via a local $\\Delta$ or Star/Y junction of memristors"
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "top = source, bottom = drain, middle = wrap-around gate"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the three wire families live in a plane, any *two* wires uniquely determine an intersection point — so the third wire is geometrically locked by $k = i - j + 2$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That shaded hexagon has **19 triple-intersection nodes**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you include the dashed corners with 4 extra $c$-lines (9 total), you get the *full* convolution of length $2N - 1$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "you *cannot* multiply $V_a \\cdot V_c$ in steady state — the read operation stays linear."
+  }
+ ],
+ "depth_equations": {
+  "quote": "By KCL, the floating $b$-wires settle to $V_b = D_b^{-1} G_{ba} V_a$ (a row-normalized projection!), so the current emerging on $c$ is the Schur complement:",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Even though $G_{ab}, G_{bc}, G_{ca}$ are each **sparse/banded** (only 19 of 25 entries)",
+   "reason": "The direct a-b conductance bank has devices at all 25 a-b crossings, including the six c-less corners; only the a-c and b-c banks are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b,j} \\propto \\sum_i x_i \\, h_{i - j + 2} = (\\mathbf{x} \\star \\mathbf{h})_j$$",
+   "reason": "This constant-difference sum is a cross-correlation; calling this particular formula convolution requires actually reversing one sequence's indexing, not merely mentioning reversal generally earlier.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "Hold the $b$-wires at virtual ground and read their currents",
+   "reason": "The subsequent claim that nine c-lines yield a full 2N-1-output convolution is incompatible with this stated b-line readout: five b-wires still provide only five outputs, whereas the full lag vector must be collected on the 2N-1 diagonal lines.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Regime B: Purely Passive Linear 2-Terminal Memristors",
+   "reason": "The passive readout analysis omits accidental floating-family sneak-path corruption and interconnect series resistance, the two dominant physical non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad (\\text{i.e., } i - j = k - 2)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "*Subtle caveat I verified by optimization:*",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That shaded hexagon has **19 triple-intersection nodes** (the 3rd centered hexagonal number, $3r^2 + 3r + 1$ for $r=2$)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a **memtransistor** (where a 3rd gate terminal modulates the conductance between source and drain)"
+ },
+ "quantitative_results": [
+  "That shaded hexagon has **19 triple-intersection nodes**",
+  "add back the missing 6 corners of the $5 \\times 5$ matrix",
+  "($5^3 = 125$ entries)",
+  "if you include the dashed corners with 4 extra $c$-lines (9 total), you get the *full* convolution of length $2N - 1$",
+  "it is **100% dense** (all 25 entries filled in)",
+  "just 5 simple nonlinear elements",
+  "**1 node** sees all **3** energized wires (your target!)",
+  "**12 nodes** see **1** energized wire",
+  "**6 nodes** see **0** energized wires",
+  "**ZERO nodes see 2 energized wires!!**",
+  "it caps out at $7/3 \\approx 2.33:1$ vs $3:1$ for 2D's famous $V/3$ scheme",
+  "from **3:1** (2D crossbar limit) all the way to **5:1** ($V/5$ max disturb)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "it caps out at $7/3 \\approx 2.33:1$ vs $3:1$ for 2D's famous $V/3$ scheme",
+   "reason": "This is a specific LP-derived write-selectivity limitation of a floating-center passive Y cell, distinct from the dossier's CR043/CR044 programming-coupling and write-disturb items."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime A (The Big Breakthrough): 3-Terminal Gated / Multiplicative Nodes",
+    "You get **real-time analog convolution/cross-correlation of two live signals** in a single step",
+    "**Forward pass, input gradient, and weight-gradient accumulation are literally the three 120° cyclic symmetries of your hexagon.**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even so, your passive tri-grid still does genuinely new things compared to a 2D crossbar",
+    "The Floating-Layer Trick = A Native Residual (ResNet) Block!",
+    "3-Factor Learning / Shared Diagonal Modulation During Writing"
+   ]
+  }
+ }
+}

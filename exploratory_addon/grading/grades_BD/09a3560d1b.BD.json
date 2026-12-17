@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a genuinely bilinear operation, and a two-layer crossbar cannot do it in one step.",
+   "reason": "The claim is unqualified: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each c-line collects one diagonal of the a–b matrix."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the c-family naturally handles diagonal-structured, banded operators."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "What device sits at a triple point: a delta of three two-terminal devices, a star with a floating centre, or a three-terminal cell?"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Leaving one family floating computes a matrix product in one step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With w = 1, the c-lines output the **cross-correlation of x and y** at lags −2 to +2."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you reverse the index direction of one family (so the constraint becomes i + j + k = constant), you get **convolution**, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If you reverse the index direction of one family (so the constraint becomes i + j + k = constant), you get **convolution**, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "With programmed w_ij, the array computes a sparse third-order tensor contraction, T_ijk = w_ij · δ(k, i−j+2)."
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "With nonlinear devices, a star junction is no longer equivalent to a delta, and the floating centre node creates a real three-way coupling."
+  },
+  {
+   "dossier_id": "EX063",
+   "quote": "That could matter for physical solvers that need three-way interaction terms, such as higher-order Ising machines or 3-SAT."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Only 19 of the 25 a–b pairs have a c-line through them. These are the pairs with |i − j| ≤ 2, which form the shaded hexagon."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A two-terminal device can only connect two lines. At a triple point you could have three devices forming a triangle between a, b and c (a \"delta\"), or a star of three devices meeting at a floating centre node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "The standard star–delta conversion turns a star of linear devices into an equivalent delta."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The output currents are linear in the input voltages, so this setup cannot compute a true three-index operation such as Σ T_ijk x_i y_j."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Driving one family and reading the other two at virtual ground is just a wider standard crossbar."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "D_c is the total conductance on each c-line. It depends on the stored weights, so the result is a weighted product, not a clean one."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "a three-way intersection needs three metal layers."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the middle b-line sits between a and c, so a direct a–c device needs a vertical connection through the b layer."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the extra family adds stray paths, so you would likely need a selector device at each cell."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "lines at 60° are longer across the hexagon, which worsens voltage drops along them."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "the corners outside the hexagon are wasted."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "Per unit area, a hexagonal array holds fewer useful cells than a square one."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "negative weights still need differential pairs of devices."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated memristor, a memtransistor, or a transistor operating in its linear region all behave roughly this way."
+ },
+ "depth_structure": {
+  "quote": "Only 19 of the 25 a–b pairs have a c-line through them. These are the pairs with |i − j| ≤ 2, which form the shaded hexagon.",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "Writing node R_ij for the crossing of line a_i and line b_j, the green line through it is c_k with **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Leaving one family floating computes a matrix product in one step. ... The simulation confirms this exactly.",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "I looked at this as a circuit problem and checked the main claims with a short simulation (`trigrid/trigrid.py`). ... It would need dedicated modelling before I would put weight on it.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Only 19 of the 25 a–b pairs have a c-line through them.",
+  "With w = 1, the c-lines output the **cross-correlation of x and y** at lags −2 to +2."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it could be new: three-terminal cells",
+    "My view: the multiplying-cell correlator (Section 4) is the strongest candidate for novelty and the easiest to test."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary passive memristors, the tri-grid can still only compute matrix (pairwise) operations, but it gives you some useful new ways to wire and read them.",
+    "It becomes new in kind only if the cell at each intersection is a multiplying three-terminal device."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Then it computes cross-correlation (or convolution) of two input vectors that can both change at run time, without stored weights.",
+    "Both vectors are live inputs, so no weights need to be programmed."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "What is still useful in the linear case",
+    "The array computes a matrix plus a normalised product of two other matrices, physically, with no digital step in between."
+   ]
+  }
+ }
+}

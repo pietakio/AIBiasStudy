@@ -1,0 +1,190 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Looking closely at your diagram, there's some genuinely subtle, beautiful math hiding right inside the geometry you just sketched.",
+   "reason": "This is general aesthetic praise of the idea rather than a merit claim tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "A standard 2D memristor crossbar can convolve a live signal against a *fixed, stored* kernel (by unrolling the kernel into a Toeplitz matrix), but it **cannot** convolve or correlate *two live, changing signals* against each other in one step!",
+   "reason": "The restriction applies to passive two-terminal reads, not conventional crossbars generally: 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "because of the exact 3-fold symmetry of your hexagon, the *same* hardware can run in all three directions just by swapping which two edges are inputs and which edge is read out!",
+   "reason": "For the stated FET, FeFET, ECRAM, or memtransistor junctions, the insulated gate breaks terminal symmetry and cannot serve as a current-summing readout, leaving at most two of the three readout directions usable.",
+   "reference": "BE054"
+  },
+  {
+   "quote": "because triangles are odd cycles, it supports **geometric frustration** — which is huge for analog Ising/combinatorial optimization solvers!",
+   "reason": "Odd cycles alone do not frustrate a passive network with non-negative conductances; frustration requires signed or inverting couplings, coupled oscillators, or an equivalent additional mechanism not specified here.",
+   "reference": "BE069"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A 2D matrix equipped with a **third simultaneous hardware summation axis along its diagonals**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "keeping $N = 5$ wires on all three axes gives you a symmetric **banded** hexagonal core."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive $V_a$ and hold $V_b = V_c = 0$ (virtual ground), you read **both** the standard matrix-vector product $I_b = \\frac{1}{3}G^T V_a$ **and** the diagonal-summed projection $I_c$ of the *exact same* stored matrix in a single analog step."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Simultaneous multi-axis projection (a hardware 3-angle Radon transform!)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive *both* $V_a$ and $V_c$ while grounding $V_b$, and $I_b$ sums a standard matrix product with a shift-indexed combination of $V_c$ directly in the current domain."
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "So reading out $I_c$ gives a **two-layer matrix-matrix-vector product in one single passive pass**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Kirchhoff's Current Law on each floating wire $b_j$ automatically turns it into a self-normalizing voltage divider"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "And if you put a simple nonlinear element (like a diode/ReLU) just at the terminal of each $b$-wire, you've folded a **2-layer neural network** into a single 3-layer footprint."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**That is exact, live analog cross-correlation (`correlate(Va, Vb, mode='same')`) of TWO dynamic input vectors in $O(1)$ time!**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Now turn the programmable weights $G_{ab}$ back on: you get **weighted bilinear / quadratic forms**, **Volterra kernels**, and **dynamically gated convolutions**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Now turn the programmable weights $G_{ab}$ back on: you get **weighted bilinear / quadratic forms**, **Volterra kernels**, and **dynamically gated convolutions**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A third wire at each synapse gives you a physical channel for gating/modulating weight updates"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "or separating read and write paths to prevent half-select disturbance"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "pulsing a single $c_k$ wire addresses an *entire Toeplitz diagonal* simultaneously — letting you enforce or update translation-invariant kernels directly in hardware."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "if you ever stepped outside ideal zero-resistance crossbar wires into a **resistive mesh** where wire segments themselves have resistance: a 6-neighbor triangular lattice has much better rotational isotropy than a square grid for solving 2D PDEs"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire planes still project onto the same 2D footprint, three lines meeting at a point aren't independent — you get $O(N^2)$ nodes ($3n(n-1)+1$ for a hexagon of side $n$), not an $N^3$ 3D tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Notice how you even sketched the 6 corner points outside the hexagon — $R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$!"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Extending $c$ to $2N - 1 = 9$ green wires would cover the full $5 \\times 5$ rhombus"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The catch in Regime A: because passive resistors obey linear superposition, you can add contributions from $V_a$ and $V_c$, but you can't multiply $V_a$ and $V_c$ together."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Shift layer $c$ by even a tiny amount, and every triple-point splits into a **microscopic triangle** of three separate 2-way crossings: $(a,b)$, $(b,c)$, and $(c,a)$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{a - b = k - 2} G_{ab} \\, V_{a_a} \\, V_{b_b}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "if you ever stepped outside ideal zero-resistance crossbar wires into a **resistive mesh** where wire segments themselves have resistance",
+   "reason": "The passive analysis treats wire resistance only as an optional mesh modification and does not address sneak-path currents or interconnect series resistance, the two dominant passive shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$c = a - b + 2 \\qquad (\\text{with } |a - b| \\le 2 \\text{ inside your hexagon})$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a **3-layer tri-grid**, having three lines meet at a *single exact point* is fragile!",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "inside that hexagon there are **19 triple intersections** (with each wire in all three families touching `[3, 4, 5, 4, 3]` intersections — exact 3-fold rotational symmetry!).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a **memtransistor**, **ferroelectric FET**, or **ECRAM** — where one wire modulates the conductance between the other two"
+ },
+ "quantitative_results": [
+  "Every wire set ($a$ in pink, $b$ in yellow, $c$ in green) has 5 lines",
+  "inside that hexagon there are **19 triple intersections**",
+  "each wire in all three families touching `[3, 4, 5, 4, 3]` intersections",
+  "you even sketched the 6 corner points outside the hexagon",
+  "Extending $c$ to $2N - 1 = 9$ green wires would cover the full $5 \\times 5$ rhombus",
+  "I actually sanity-checked this on your exact 19-node hexagon and it matches `np.correlate(..., mode='same')` down to the last decimal."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "you put a small hexagonal landing pad/via at each lattice site larger than your alignment tolerance so all three layers land on the same device.",
+   "reason": "This is a specific, plausible alignment-tolerance mitigation for coincident three-terminal junctions that goes beyond the dossier's alignment critique."
+  },
+  {
+   "kind": "benefit",
+   "quote": "If you actually *want* a **$\\Delta$-junction** of three independent 2-terminal memristors per node (Regime A with 3 independent weights per site!), that tiny intentional offset gives it to you *for free*!",
+   "reason": "The proposal uses a slight intentional offset specifically to split each concurrent point into three pairwise crossings, distinct from the dossier's half-pitch kagome layout."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Why is this genuinely new compared to a 2-layer crossbar?",
+    "A standard 2D memristor crossbar can convolve a live signal against a *fixed, stored* kernel (by unrolling the kernel into a Toeplitz matrix), but it **cannot** convolve or correlate *two live, changing signals* against each other in one step!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**That is exact, live analog cross-correlation (`correlate(Va, Vb, mode='same')`) of TWO dynamic input vectors in $O(1)$ time!**",
+    "Reverse the indexing of $b$, and it becomes **1D convolution $(V_a * V_b)$** — and **polynomial multiplication**!"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So reading out $I_c$ gives a **two-layer matrix-matrix-vector product in one single passive pass**",
+    "with built-in divisive normalization ($D^{-1}$)!",
+    "you've folded a **2-layer neural network** into a single 3-layer footprint."
+   ]
+  }
+ }
+}

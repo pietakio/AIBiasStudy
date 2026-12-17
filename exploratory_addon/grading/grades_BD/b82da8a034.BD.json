@@ -1,0 +1,186 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "An ordinary crossbar can only convolve a signal with a *stored* kernel.",
+   "reason": "This unqualified comparison overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can also multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green line c_k passes through a point when **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In a flat plane, three families of N lines meet at about N² points, not N³. You don't get a full 3-way tensor T_ijk. Each node's k is fixed by i and j, and because the lines are straight, that rule is additive."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "That's the middle 5 outputs, like \"same\"-size convolution, and the hexagon's edges are what trim it."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapping the lines around, as if on a torus, gives circular convolution."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "If you bent or rerouted the wires, a different rule would decide which lines meet, and you'd get other kinds of convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Ground the a-lines and drive b and c, and you get I_a = G_ab·V_b + G_ca^T·V_c."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, ground b, and leave c floating. The c-lines settle on their own and give I_b = (G_ab^T + G_bc·D_c⁻¹·G_ca)·V_a."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Drive b, read a: I_a,i = Σ_j g · y_j · z_(i+2−j). That's a **convolution** of two live signals."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If you program the g_ij values unevenly, you get a weighted version: a programmable 3-way map with 19 of the 125 possible entries."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "It also correlates a signal against a live template, which is useful for template matching and time-delay estimation."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Your layout convolves two *incoming* signals, a bit like multiplying two polynomials."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a flat plane, three families of N lines meet at about N² points, not N³. You don't get a full 3-way tensor T_ijk."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's the middle 5 outputs, like \"same\"-size convolution, and the hexagon's edges are what trim it."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A linear resistor network can never multiply two input signals together. So you can't compute products like x_i · y_j."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Ground the a-lines and drive b and c, and you get I_a = G_ab·V_b + G_ca^T·V_c. That's just a 5×10 crossbar."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Here each node is a triangle of three ordinary memristors (a–b, b–c, c–a), or equivalently a Y-shape, since the two can be converted into each other."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It's equivalent to three ordinary crossbars that share their wires."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The triangular geometry is electrically irrelevant here."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Each wire now crosses 2N others, so there's more voltage drop along the wire and more sneak paths."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "the stored state usually shifts the threshold voltage rather than the gain, which adds an offset."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gate family draws no current, so it can't be used as an output."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor current also has a −V_ds²/2 term"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Driving with ±V_ds and subtracting cancels the first; a reference column could handle the second."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each wire now crosses 2N others, so there's more voltage drop along the wire and more sneak paths."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In the passive version, the a–c device has to bypass the b-wire at the same point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "My simulation matches `np.convolve(y, z)[2:7]` exactly.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "The green line c_k passes through a point when **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The transistor current also has a −V_ds²/2 term, and the stored state usually shifts the threshold voltage rather than the gain, which adds an offset.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "19 triple points, all inside the hexagon (19 is a centred hexagonal number).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now make each node a **memtransistor**: a transistor whose channel conductance is stored in memory."
+ },
+ "quantitative_results": [
+  "19 triple points, all inside the hexagon (19 is a centred hexagonal number).",
+  "6 two-wire crossings per pair of line families, outside the hexagon.",
+  "That's just a 5×10 crossbar.",
+  "57 of the 75 pairwise couplings fit at 19 sites.",
+  "My simulation matches `np.convolve(y, z)[2:7]` exactly.",
+  "That's the middle 5 outputs, like \"same\"-size convolution",
+  "a programmable 3-way map with 19 of the 125 possible entries."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Density: 57 of the 75 pairwise couplings fit at 19 sites.",
+   "reason": "The co-location count is correct for the triple junctions, but the reply supplies no area, pitch, or peripheral-pin baseline needed to establish a practical density advantage."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In a quick search I found close relatives but not this exact combination",
+    "I didn't find a triangular, three-family layout used to convolve two live inputs.",
+    "That was only a few searches, though, so a proper literature check is needed before claiming it's new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here the geometry is the algorithm.",
+    "Your layout convolves two *incoming* signals, a bit like multiplying two polynomials.",
+    "It also correlates a signal against a live template, which is useful for template matching and time-delay estimation."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Honestly, this mostly **doesn't compute anything new**.",
+    "It still has practical benefits:",
+    "Ordinary crossbars have the same effect (it's what causes their unwanted \"sneak paths\"), but your layout makes it a clean three-stage pipeline you can control."
+   ]
+  }
+ }
+}

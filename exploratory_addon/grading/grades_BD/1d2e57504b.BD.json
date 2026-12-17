@@ -1,0 +1,242 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "unattainable in a 2D crossbar",
+   "reason": "The unqualified comparison ignores 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals; only passive two-terminal reads require one operand to be stored in conductances.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "which is directly relevant to resistive analog PDE solvers",
+   "reason": "The drawn continuous-wire tri-grid does not form a local two-dimensional PDE resistor mesh; that application requires an explicit segmentation modification which the reply does not propose.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "precisely the index law of **Toeplitz operators, 1D convolution/correlation, and diagonal matrix projections**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Instead, it natively encodes a **2D planar slice** of a 3rd-order tensor supported on $i - j - k = -k_0$"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "A tri-grid's wire graph is tripartite and natively contains 3-cycles (triangles)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "driving $\\mathbf{V}_a$ produces two distinct linear transforms of $\\mathbf{V}_a$ simultaneously from the same physical conductance array"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "This supports native residual additions ($\\mathbf{W}_1 \\mathbf{x} + \\mathbf{W}_2 \\mathbf{z}$) or differential signed-weight schemes in a single tile."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "executes an **analog residual / two-hop matrix composition** in one settling time without intermediate ADC/DAC conversion"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the second term fills in all missing off-band entries (making the effective $5\\times 5$ matrix completely dense)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the gated tri-grid convolves **two rapidly varying live signals** in $O(1)$ analog settling time without reprogramming any memory element"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the gated tri-grid convolves **two rapidly varying live signals** in $O(1)$ analog settling time without reprogramming any memory element"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With general programmable weights $W_{ij}$, the array evaluates $\\sum_{i,k} \\mathcal{T}_{ijk} V_{ai} V_{ck}$ for the structured tensor $\\mathcal{T}_{ijk} = W_{ij}\\delta_{k,\\,i-j+k_0}$—applicable to dynamic filter banks, bilinear/Volterra kernels, and shift-equivariant gating layers."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "introduces shorter closed loops (triangles) that exacerbate sneak-path leakage unless nonlinear selectors or FET-like 3-terminal devices (Case C) are used"
+  },
+  {
+   "dossier_id": "BE070",
+   "quote": "Hopfield/Ising energy-minimization networks (minimizing dissipated power $\\frac{1}{2}\\mathbf{V}^T \\mathbf{L}\\mathbf{V}$)"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "the third wire provides native hardware coincidence for 3-factor updates $\\Delta W_{ij} \\propto f(V_{ai}, V_{bj}, V_{c,\\, i - j + k_0})$"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the target cell sees **3 active lines**, the remaining cells along those three lines see **only 1 active line**, and **zero cells see 2 active lines**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading across the three wire families yields row sums, column sums, and diagonal sums—a **3-angle discrete Radon projection** of the stored 2D field"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "assist in programming shift-invariant (Toeplitz) matrices in $O(N)$ parallel operations rather than $O(N^2)$"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reversing the ordering of $\\mathbf{V}_c$ produces exact discrete convolution $(\\mathbf{V}_a * \\mathbf{h})_j$."
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "it can dynamically gate matrix bandwidth (disabling outer bands in real time), apply diagonal windowing"
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "Current passes from $a$ through $G^{(1)}$ onto $b$ and out through $G^{(2)}$ into $c$, computing a **single-pass two-layer linear chain**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "What the tri-grid computes depends critically on what physical element sits at each triple intersection $(i, j, k)$. There are three distinct regimes:"
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "By the Y–$\\Delta$ transformation, this is algebraically equivalent to three pairwise conductances"
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "we can set up an exact circuit simulation (including finite wire resistance and non-ideal device IV curves) to quantify accuracy, SNR, and scaling behavior"
+  },
+  {
+   "dossier_id": "EX065",
+   "quote": "three-variable constraint satisfaction"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire families lie in parallel 2D planes, there are only $O(N^2)$ triple intersections, not $O(N^3)$."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "the array cannot store an arbitrary dense $N \\times N \\times N$ 3rd-order tensor (which would require a volumetric stack of $N$ crossbars)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Keeping $N$ lines per family preserves 3-fold rotational symmetry, yielding a **banded matrix** ($|i - j| \\le 2$) with $19$ triple intersections"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2$ intersections of $(a, b)$ requires $2N - 1$ diagonal $c$-lines, sacrificing 3-fold symmetry and increasing peripheral I/O from $3N$ to $4N - 1$"
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "central wires ($c_2, b_2, a_2$) cross $N$ nodes while edge wires ($c_0, c_4$, etc.) cross only $(N+1)/2$ nodes, creating position-dependent line resistance, parasitic capacitance, and RC settling times"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because Ohm's and Kirchhoff's laws satisfy superposition, a purely passive Ohmic tri-grid **cannot** compute bilinear/multiplicative products $V_{ai} V_{bj}$ in a single steady-state DC read."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–$\\Delta$ transformation, this is algebraically equivalent to three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "$\\mathbf{D}_b^{-1}$ introduces row-normalization coupling and voltage-divider SNR attenuation that must be accounted for during weight mapping"
+  },
+  {
+   "dossier_id": "CR029",
+   "quote": "$\\mathbf{D}_b^{-1}$ introduces row-normalization coupling and voltage-divider SNR attenuation that must be accounted for during weight mapping"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "in passive resistive realizations (Case A), introduces shorter closed loops (triangles) that exacerbate sneak-path leakage unless nonlinear selectors or FET-like 3-terminal devices (Case C) are used"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "a generic lateral misalignment $\\Delta \\mathbf{r}$ of one layer **splits every triple intersection into a small triangle of three separate pairwise crossings**"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "biasing selected lines at $+v$ and unselected lines at $-v/5$ yields a target signal of $3v$ against a maximum disturb of $\\pm \\frac{3}{5}v$ everywhere else—a **5:1 selectivity ratio**",
+   "reason": "The explicitly qualified additive three-gate biasing scheme, fourth reference node, and resulting 5:1 selectivity ratio are a correct addressing construction not listed in the dossier."
+  },
+  {
+   "kind": "benefit",
+   "quote": "In the tri-grid, activating any two distinct cells creates **zero** 3-of-3 ghost intersections",
+   "reason": "Pairwise uniqueness of the triple intersections indeed prevents a third three-family coincidence cell when only two cells' lines are activated; this two-cell parallel-addressing result is not a dossier item."
+  },
+  {
+   "kind": "critique",
+   "quote": "Adding a third metal plane increases wire-to-wire capacitive coupling",
+   "reason": "Additional interlayer capacitive coupling is a specific, physically valid limitation distinct from the dossier's nonuniform line-loading and overlay-alignment items."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "True 3-Terminal Gated / Nonlinear Memristive Device (Memtransistor, ECRAM, Floating-Gate FET)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "Keeping $N$ lines per family preserves 3-fold rotational symmetry, yielding a **banded matrix** ($|i - j| \\le 2$) with $19$ triple intersections—in general, the centered hexagonal number"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$k = i - j + k_0, \\qquad k_0 = \\frac{N - 1}{2} = 2.$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$\\mathbf{I}_b^{\\text{out}} = \\left(\\mathbf{G}^{ab,T} + \\mathbf{G}^{bc}\\,\\mathbf{D}_c^{-1}\\,\\mathbf{G}^{ac,T}\\right)\\mathbf{V}_a.$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Avoiding this requires enlarged landing pads, wider pitch, or self-aligned via/pillar processes, which reduces area density relative to a 2D crossbar."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Even though the direct $a \\to b$ coupling is banded (19 nonzero entries out of 25 for $N=5$)",
+   "reason": "The direct a-b bank also includes the six corner a-b devices and therefore has 25 possible entries; only the a-c and b-c banks are restricted to the 19 triple-junction support."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "In a 2D crossbar, activating any two distinct cells $(i_0, j_0)$ and $(i_1, j_1)$ unavoidably creates two fully selected \"ghost\" cells at $(i_0, j_1)$ and $(i_1, j_0)$.",
+   "reason": "Two ghost cells arise only when the selected cells occupy different rows and different columns; cells sharing a row or column do not create those two ghosts."
+  }
+ ],
+ "quantitative_results": [
+  "with $19$ triple intersections",
+  "(75% of $N^2$ asymptotically)",
+  "making the effective $5\\times 5$ matrix completely dense",
+  "the target cell sees **3 active lines**, the remaining cells along those three lines see **only 1 active line**, and **zero cells see 2 active lines**",
+  "a **5:1 selectivity ratio**, compared to the **3:1 ratio** of the optimal $V/3$ scheme in a 2D crossbar",
+  "unavoidably creates two fully selected \"ghost\" cells at $(i_0, j_1)$ and $(i_1, j_0)$",
+  "activating any two distinct cells creates **zero** 3-of-3 ghost intersections"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If realized with **3-terminal gated memristive devices** (Case C, e.g., memtransistors or 3-terminal ECRAM), it unlocks **single-step analog cross-correlation/convolution of two live dynamic vectors**, weighted bilinear tensor slices, and improved multi-line coincidence addressing."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "If realized with **passive Ohmic memristors** (Cases A/B), the tri-grid's primary advantages are simultaneous multi-angle readout (Radon/skewed MVM), single-pass Schur-complement or two-layer analog chaining via a floating bus, and tripartite connectivity for relaxation solvers."
+   ]
+  }
+ }
+}

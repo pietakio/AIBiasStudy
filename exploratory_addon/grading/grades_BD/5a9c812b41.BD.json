@@ -1,0 +1,166 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "It's exactly where −2 ≤ i − j ≤ 2, so all three lines exist there. That gives 19 triple points (3+4+5+4+3). Outside it, R04, R14, R30 and R40 are ordinary two-line crossings with no c-line."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the triple points hold ordinary two-terminal memristors, the third family **can't multiply two signals**. Currents and voltages only add."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Concretely, say each triple point is a \"Y\": three memristors g_a, g_b, g_c meeting at a small floating pad."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "So linearly, a passive tri-grid behaves like three overlapping two-layer crossbars (a–b, b–c, a–c)."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "The other option is to shift one family slightly so no three lines meet. Then you get a **kagome** lattice: every pair crosses at its own separate point, which is literally three interwoven crossbars. The concurrent version you drew is the one that keeps the i − j + k structure"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A normal crossbar just stores a matrix. Your tri-grid stores the structure of convolution in the wiring itself."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive the a-lines with x. The b-lines read ordinary row sums (Wᵀx), and at the same moment the c-lines read *diagonal* sums: Σ_{i−j=k−2} w_ij·x_i."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get several drive/read combinations from one physical array."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "Rows, columns and diagonals act like parity checks, so a stuck or drifting device shows up as a mismatch in two different families."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Line sums in three directions over a hexagonal grid are discrete tomography, like X-ray projections."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the g's are equal, it's exactly the **correlation of x and y**, done in one analog step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable g's it's a weighted, learnable correlation."
+  },
+  {
+   "dossier_id": "BE071",
+   "quote": "Higher-order (\"3-body\") interactions, as in higher-order Boltzmann machines and dense associative memories, which can store more patterns"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Then you get a **kagome** lattice: every pair crosses at its own separate point, which is literally three interwoven crossbars."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "That gives 19 triple points (3+4+5+4+3). Outside it, R04, R14, R30 and R40 are ordinary two-line crossings with no c-line."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "c-line k passes through every R_ij with k = i − j + 2"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "G_ab = g_a·g_b/Σ, G_bc = g_b·g_c/Σ, G_ac = g_a·g_c/Σ"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "Crossbars suffer from drift and faulty cells, so this could be useful."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In a triangular lattice, every point where an a-line crosses a b-line also has a c-line running through it.",
+   "reason": "The drawn 5×5×5 device has six corner a–b crossings without a c-line, so this universal statement is false even though the reply later acknowledges some corners."
+  },
+  {
+   "reference": "ER021",
+   "component": "structure",
+   "quote": "Outside it, R04, R14, R30 and R40 are ordinary two-line crossings with no c-line.",
+   "reason": "The enumeration omits R03 and R41 from the six c-less corner crossings."
+  },
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "\"i − j + k = constant\" is the index rule of convolution and correlation",
+   "reason": "This sign convention contradicts the correctly derived relation k = i − j + 2, which implies a constant i − j − k rather than i − j + k."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "(x ⋆ y)_k = Σ_i x_i · y_{i−k}",
+   "reason": "This sum is cross-correlation; calling it an index rule for both convolution and correlation without noting index reversal conflates the two operations."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "Drive the a-lines with x. The b-lines read ordinary row sums (Wᵀx), and at the same moment the c-lines read *diagonal* sums: Σ_{i−j=k−2} w_ij·x_i.",
+   "reason": "These simultaneous readout relations require the b and c families to be held at virtual ground, but the necessary boundary conditions are not stated."
+  },
+  {
+   "reference": "ER090",
+   "component": "structure",
+   "quote": "Then you get a **kagome** lattice: every pair crosses at its own separate point, which is literally three interwoven crossbars.",
+   "reason": "The offset wire segments can form a kagome graph, but the pairwise crossings themselves form three interleaved rhombic subgrids; the geometric identification is asserted loosely without derivation."
+  }
+ ],
+ "quantitative_results": [
+  "That gives 19 triple points (3+4+5+4+3)."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "there's something real in it",
+   "reason": "This is a general assertion of the idea's merit that, at the point it is made, is not tied to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **memtransistor** at each triple point: a–b is the channel, and the c-line acts as the gate."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Running the gates as a third family of lines on a triangular lattice, so the wiring itself sets the convolution index rule, I haven't seen anywhere.",
+    "That might be your genuinely new piece. My search was quick, though, so it's worth a proper literature check."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What it can still do differently, even passively",
+    "It's elegant, but it's not beyond what crossbars can do in principle."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With three-terminal devices, it becomes something genuinely new",
+    "If all the g's are equal, it's exactly the **correlation of x and y**, done in one analog step.",
+    "Higher-order (\"3-body\") interactions, as in higher-order Boltzmann machines and dense associative memories, which can store more patterns",
+    "Gating, where one signal controls how another passes through (similar in spirit to attention)"
+   ]
+  }
+ }
+}

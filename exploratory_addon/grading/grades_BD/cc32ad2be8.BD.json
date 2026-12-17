@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the geometry turns the index rule a − b − c = const into actual wiring. That is the index structure of convolution"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon edge sets the window. It truncates the window at the ends, much like \"same\"-mode convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive a and b and read c, you get I_c = G_acᵀV_a + G_bcᵀV_b."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the c-lines floating, the circuit eliminates them automatically:\n G_eff = G_ab + G_ac · D_c⁻¹ · G_cb"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "entries of the a→b matrix that were zero (no direct device) become nonzero through the c-lines"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "A transistor in its linear (triode) region gives roughly I ≈ k·W_ab·(V_c − V_th)·V_ds, which is a product of two input signals. Combined with the index rule, the array computes convolution directly"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Here the kernel y is applied on the c-lines and can change every cycle."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The stored weights W_ab still do work. They add a position-dependent weighting on top, i.e. a weighted correlation."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "That could suit matched filtering, time-delay estimation, polynomial multiplication, or other products between two data streams."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the array is still a 2-D sheet of devices. So it can't hold a general 3-index tensor T_abc (125 entries for 5 lines each). It holds at most a 2-D slice of one"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "with banded weights (19 of 25 entries per pair of families)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Still linear. Any network of two-terminal resistors obeys I = L·V, where L is a symmetric matrix with zero row sums (a graph Laplacian). The output is linear in the applied voltages"
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That is just a standard crossbar with stacked inputs"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "This is useful if you want it, but it is the same effect as a sneak path if you don't."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The V_ds²/2 term in the triode equation causes 2–5 % error at V_ds ≤ 0.1 V. Differential or symmetric drive, or smaller V_ds, would reduce it."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "The V_th offset adds a term proportional to Σ W·V_a, which a reference column would need to subtract."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "The practical layout is a three-layer stack in which the middle layer serves as a shared electrode."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Three lines can't easily meet at one point with a separate device on each pair."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If you leave the c-lines floating, the circuit eliminates them automatically:\n G_eff = G_ab + G_ac · D_c⁻¹ · G_cb",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "c = a − b + 2, valid where |a − b| ≤ 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I worked through the two main options and checked both numerically (script: `trigrid/trigrid.py`).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "In your drawing all three families meet at 19 points, which fill the shaded hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Possible devices include memtransistors, FeFETs, or electrochemical RAM with a gate."
+ },
+ "quantitative_results": [
+  "In your drawing all three families meet at 19 points, which fill the shaded hexagon.",
+  "a general 3-index tensor T_abc (125 entries for 5 lines each)",
+  "with banded weights (19 of 25 entries per pair of families)",
+  "The V_ds²/2 term in the triode equation causes 2–5 % error at V_ds ≤ 0.1 V."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Readout direction picks the operation. Swapping which channel line you read switches between correlation and convolution.",
+   "reason": "With c fixed as the gate family, the reply correctly identifies that reversing the driven and sensed channel families changes the index accumulation from a difference to a sum; this specific two-direction correlation/convolution switch is not a standalone dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "The idea is simple enough that someone may have tried a version of it, though I haven't verified this."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": true,
+   "quotes": [
+    "The idea is simple enough that someone may have tried a version of it, though I haven't verified this."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both operands are live signals.",
+    "Here the kernel y is applied on the c-lines and can change every cycle.",
+    "That could suit matched filtering, time-delay estimation, polynomial multiplication, or other products between two data streams."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "it is a structured crossbar with one interesting feature (floating-layer elimination).",
+    "This is useful if you want it, but it is the same effect as a sneak path if you don't."
+   ]
+  }
+ }
+}

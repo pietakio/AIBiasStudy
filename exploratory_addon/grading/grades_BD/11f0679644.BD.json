@@ -1,0 +1,202 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Simultaneous 3-angle projections (native Radon transform / discrete tomography):** Drive $V_a$ and ground *both* $b$ and $c$.",
+   "reason": "The stated circuit reads only the b and c families, giving two output projections rather than three simultaneous angles, and those currents project different pairwise conductance banks rather than one common 2D array.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "**Hexagonal isotropy:** Every interior node has 6 equidistant neighbors instead of 4, which is famously nicer for analog 2D PDE/Laplacian solvers and retina-like image processing.",
+   "reason": "This conflates the drawn continuous-wire crossbar with a segmented local resistor mesh; PDE and retina operation would require explicitly cutting the rails into local node-to-node resistor segments.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "A standard 2-layer crossbar can only convolve a live signal against a *frozen* kernel stored in memory",
+   "reason": "The absolute comparison overlooks conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "triangles are what create **geometric frustration**",
+   "reason": "Triangles alone do not create frustration in a passive nonnegative resistive network; frustration requires signed or inverting couplings, hysteretic devices, or an appropriate coupled-oscillator implementation.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "native 3-body constraints that a bipartite 2-layer grid can't represent directly",
+   "reason": "A triangular three-cycle is not itself a three-body interaction: a passive linear Y or Delta junction reduces to pairwise couplings, while a genuine three-body term requires an explicitly multiplicative three-terminal junction.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire family automatically runs along **constant diagonals ($i - j = \\text{const}$)**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_b = G^{ab} V_a + G^{bc} V_c$$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$ and ground *both* $b$ and $c$. In one analog step, $I_b$ sums along rows"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "You get multi-angle projections of the 2D conductance array simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "**Floating the 3rd layer = a built-in hardware \"ResNet\" skip connection (Schur complement):**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "a mediated hidden layer with automatic divisive normalization $D_c^{-1}$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "that fills in the corners outside the hexagon!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "$c$ becomes a real **nonlinear hidden layer with skip connections**"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the intersections are *3-terminal* memristive devices (memtransistors, FeFETs, ECRAM)"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "it computes a **2D diagonal slice of a 3-tensor contraction**"
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "Your tri-grid correlates **two live dynamic signals** against each other in real time"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "lets you weight every position/lag by a stored memory matrix $W_{ij}$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "dynamic gating (like SwiGLU / attention-like multiplicative layers)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "your tri-grid cuts worst-case write disturb from $V/3$ down to **$V/5$**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your third wire family physically delivers that third factor right to the junction."
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you ever use this for **dynamical analog computing** (Ising machines, Hopfield networks, coupled oscillators, solving 3-SAT or graph 3-coloring), triangles are what create **geometric frustration**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "a static passive network obeys superposition—so it **cannot** directly multiply two input voltages"
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "if all three arms of a symmetric Y-junction are identical 2-terminal memristors, opposing polarities push the ratio back up to $\\sim 0.436$"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$M_{\\text{eff}} = G^{ab} + G^{bc} D_c^{-1} G^{ca}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Current travels *both* directly $a \\to b$ (banded/hexagonal)",
+   "reason": "The direct a-b bank has devices at all 25 a-b crossings, including the six corners outside the hexagon; only the a-c and b-c supports are banded to the 19 triple junctions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "an inverting gain $-g$ on $c$ gives $G^{ab} - g\\, G^{bc} G^{ca}$",
+   "reason": "This drops the previously derived $D_c^{-1}$ normalization without stating a normalization that would remove it; the signed two-hop term should retain that factor.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "If the intersections are purely passive linear resistors/memristors",
+   "reason": "The passive analysis does not address accidental sneak-path corruption or interconnect series resistance, the two dominant physical non-idealities identified for this shared-wire resistive array.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "every triple intersection inside your hexagon satisfies the exact index constraint: $$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I verified with a linear program that it's tightly achievable",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the shaded hexagon always contains the centered hexagonal number $3r^2 + 3r + 1$ of triple intersections—here $19$—while outside the hexagon only pairs of wires cross.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the intersections are *3-terminal* memristive devices (memtransistors, FeFETs, ECRAM)"
+ },
+ "quantitative_results": [
+  "passing through your shaded hexagon of 19 nodes",
+  "I just verified numerically on your exact $5\\times 5\\times 5$ hexagon that $I_b$ is **identical** to `np.convolve(Va, Vc[::-1], mode='same')`",
+  "some unselected cell always sees at least $1/3$ ($33.3\\%$) of the write voltage.",
+  "the optimal disturb lower bound drops from $1/3$ to **$1/5$ ($20\\%$)**! I verified with a linear program that it's tightly achievable",
+  "opposing polarities push the ratio back up to $\\sim 0.436$",
+  "Every interior node has 6 equidistant neighbors instead of 4"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the optimal disturb lower bound drops from $1/3$ to **$1/5$ ($20\\%$)**! I verified with a linear program that it's tightly achievable",
+   "reason": "The derived optimal V/5 three-family bias scheme is a specific constructive extension beyond the dossier's general V/3 triple-coincidence selection item, under the reply's stated linear three-terminal threshold model."
+  },
+  {
+   "kind": "benefit",
+   "quote": "letting you synthesize **negative effective weights** without doubling the whole array!",
+   "reason": "Using explicit peripheral inverting amplification to reverse the sign of the mediated two-hop contribution is a plausible active constructive extension not listed in the dossier, although the reply's accompanying formula omits the normalization factor."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your intuition that adding a third wire family at $60^\\circ$ opens up something genuinely different—not just \"more of the same\"—is spot on."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Your intuition that adding a third wire family at $60^\\circ$ opens up something genuinely different—not just \"more of the same\"—is spot on."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid correlates **two live dynamic signals** against each other in real time",
+    "native hardware **matched filtering, polynomial multiplication, dynamic gating (like SwiGLU / attention-like multiplicative layers)**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Even so**, three genuinely new things show up that a 2-layer rectangular crossbar can't do in one shot:"
+   ]
+  }
+ }
+}

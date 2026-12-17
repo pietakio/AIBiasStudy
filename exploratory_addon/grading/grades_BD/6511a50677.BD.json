@@ -1,0 +1,187 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ordinary crossbars can only convolve with a kernel that has been written into the devices.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals rather than requiring every kernel to be stored.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Once you pick the a-line and the b-line, the c-line is fixed: in your labelling, k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all the G values are equal, the output is the convolution of the b-voltages with the c-voltages. Both are live analog signals"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "you could change the convolution kernel every clock cycle without rewriting any memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed G values, the c-lines scale whole diagonals at once, adjusting a stored matrix on the fly."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "The junction computes x·y·z along the constraint i + j + k = constant, which is exactly how coefficients combine when you multiply polynomials."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "If the grid wrapped around like a torus, the diagonals would wrap too. You'd get circular convolution, which is the operation the Fourier transform turns into simple multiplication."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The a-b network then behaves like G_ab + G_ac·D⁻¹·G_cb (D is a diagonal normalisation), so a normalised matrix product appears in a single layer."
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "Row, column and diagonal sums are three projections of the same data. That's the setting of discrete tomography"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Choosing a cell by three lines at once is reminiscent of magnetic core memory, which threaded several wires through each core. It might reduce \"half-select\" disturbance when writing."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "or slightly offset pairwise crossings, which turns the triangles into a \"kagome\" pattern."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "A good first step would be simulating a small array with a realistic gated-device model to check accuracy and noise."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "if the junctions are plain memristors, the tri-grid is a rearranged ordinary crossbar and doesn't compute anything new.",
+   "reason": "The blanket passive dismissal contradicts the reply's own later identification of the floating-family Schur-complement mode as a built-in normalized matrix product in a single layer.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-way junction needs something like three resistors meeting at a centre node (a \"Y\" or star)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A standard circuit fact, the Y-Δ transform, says any such junction behaves exactly like three separate two-terminal resistors: one between a and b, one between b and c, and one between a and c."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Also, a sheet of resistors can only produce pairwise interactions between lines, never genuine three-way products, however many line families you add."
+  },
+  {
+   "dossier_id": "CR012",
+   "quote": "That near-perfect tie isn't an accident: in a flat layout the number of possible connections only grows like (number of lines)²."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Your junctions aren't free (i, j, k) triples. Once you pick the a-line and the b-line, the c-line is fixed"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Three lines can't truly cross at one point in a flat chip. You'd need three metal layers with a vertical junction"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "More lines means more unintended leakage paths through neighbouring cells when reading."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your drawing, 6 of the 25 a×b crossings (R03, R04, R14, R30, R40, R41) have no c-line"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Gated memristive devices like this exist, e.g. MoS₂ memtransistors (Sangwan et al., *Nature* 2018)."
+ },
+ "depth_structure": {
+  "quote": "5 lines in each of the three directions and 19 three-way junctions in the shaded hexagon.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "in your labelling, k = i − j + 2",
+  "score": 1
+ },
+ "depth_equations": {
+  "quote": "The a-b network then behaves like G_ab + G_ac·D⁻¹·G_cb (D is a diagonal normalisation), so a normalised matrix product appears in a single layer. The simulation confirms this.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this by solving your whole network numerically; the match was exact to about 10⁻¹⁵.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "So the tri-grid is three ordinary crossbars laid on top of each other (a-b, b-c and a-c), each with 19 of its 25 cells filled.",
+   "reason": "Only the a-c and b-c matrices have 19 entries; the a-b matrix has all 25 crossings, and counting only 57 pairwise devices omits the six corner a-b devices, giving 63 in total.",
+   "reference": "ER027"
+  },
+  {
+   "component": "structure",
+   "quote": "so the three matrices are banded rather than full.",
+   "reason": "The a-b matrix is full with 25 devices; only the a-c and b-c coupling matrices are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "The junction computes x·y·z along the constraint i + j + k = constant",
+   "reason": "This contradicts the previously stated drawn relation k = i − j + 2 unless an index reversal or relabelling is explicitly introduced.",
+   "reference": "ER013"
+  },
+  {
+   "component": "equations",
+   "quote": "The a-b network then behaves like G_ab + G_ac·D⁻¹·G_cb",
+   "reason": "The floating-family Schur-complement expression is stated without specifying the required driven-input and virtual-ground readout boundary conditions.",
+   "reference": "ER039"
+  }
+ ],
+ "quantitative_results": [
+  "5 lines in each of the three directions and 19 three-way junctions in the shaded hexagon.",
+  "the match was exact to about 10⁻¹⁵.",
+  "| 3 (your drawing) | 15 | 19 | 57 | 56 |",
+  "| 10 | 57 | 271 | 813 | 812 |",
+  "| 100 | 597 | 29,701 | 89,103 | 89,102 |",
+  "each with 19 of its 25 cells filled",
+  "6 of the 25 a×b crossings (R03, R04, R14, R30, R40, R41) have no c-line"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "It becomes new if the junctions are three-terminal devices where one line controls the other two.",
+    "Gated memristive devices like this exist, e.g. MoS₂ memtransistors (Sangwan et al., *Nature* 2018)."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "if the junctions are plain memristors, the tri-grid is a rearranged ordinary crossbar and doesn't compute anything new.",
+    "A standard circuit fact, the Y-Δ transform"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "you could change the convolution kernel every clock cycle without rewriting any memristors.",
+    "the version worth pursuing is the controlled one, where c sets the a-b conductance, framed as a reconfigurable analog convolver."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Parameter count gives no free lunch either",
+    "Two cascaded crossbars can do the same thing, but here it's built in."
+   ]
+  }
+ }
+}

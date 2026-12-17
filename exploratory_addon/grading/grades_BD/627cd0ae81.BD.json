@@ -1,0 +1,166 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Ooh, I love this idea — and your hand-drawn diagram is *so* clean and perceptive! You actually stumbled onto a really rich piece of geometry and circuit physics here.",
+   "reason": "This is personal and general praise of the diagram and idea rather than a merit claim tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That constraint ($i - j = k - 2$) is NOT a limitation — it's actually a superpower**, because $i - j = \\text{const}$ is the exact mathematical signature of **diagonals, lags, shifts, and convolutions**!"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Geometrically, your hexagonal tri-grid is literally a **2D diagonal slice right through a $5 \\times 5 \\times 5$ cube**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$ while holding $B$ and $C$ at virtual ground: - $I_b$ gives a standard (banded) matrix-vector product $(G^{AB})^T V_a$. - $I_c$ *at the exact same instant* gives the **diagonal-sheared transform**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "**Instant 3-angle Radon transform / tomography:** Apply uniform voltages and you can read out row sums ($I_b$), column sums ($I_a$), and diagonal sums ($I_c$) of the 2D conductance map in a single $O(1)$ analog step."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving *both* $V_a$ and $V_b$ at once only **adds** their currents on $I_c$ ($\\sum (G^{AC} V_a + G^{BC} V_b)$)"
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "That performs a **fused 2-layer matrix-matrix-vector multiply in one analog relaxation**, with zero digital conversion in between!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "I just checked numerically that their product $G^{(2)T} D^{-1} G^{(1)T}$ fills out to a **full-rank, completely dense $5 \\times 5$ matrix**!"
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "Even **purely passive nonlinear (square-law) 2-terminal elements** using the classic **quarter-square trick**! If a local node averages $u_{ijk} = \\frac{1}{3}(V_{a,i} + V_{b,j})$ through a quadratic $I \\propto u^2$ element into $c_k$, then subtracting two differential reads — $(+V_a, +V_b)$ minus $(+V_a, -V_b)$ — cancels $V_a^2$ and $V_b^2$ and leaves pure $V_{a,i} V_{b,j}$!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Live analog cross-correlation & convolution of TWO live signals:** Set $W_{ij} = 1$, stream live analog signal $V_a$ on the pink wires and $V_b$ on the yellow wires, and the green wires *instantly* output $V_a \\star V_b$"
+  },
+  {
+   "dossier_id": "EX008",
+   "quote": "feed the same signal into both and it's instant **autocorrelation**!"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip the order of $V_b$ and it's exact **convolution / polynomial multiplication**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "**Programmable bilinear / 2nd-order Volterra filters:** With learned memristive weights $W_{ij}$, you get a weighted bilinear contraction — useful for nonlinear signal processing, matched filter banks, and relative-position-indexed bilinear attention!"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "**Hardware-native Toeplitz / CNN diagonal coupling & 3-factor learning:** Wire $c_k$ physically threads through an entire diagonal of constant relative offset $i - j = \\text{const}$. That means you can bias, tie, or modulate an entire convolutional diagonal at once"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "deliver a **3-factor Hebbian neuromodulator** indexed by relative distance ($\\Delta W_{ij} \\propto x_i \\cdot y_j \\cdot m_{i-j}$)!"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you add $2N - 1 = 9$ green wires, every single one of the 25 $(i, j)$ intersections gets a green wire, covering *all* lags $-4 \\dots +4$!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the grid lives in a 2D plane, **any two lines already fix a unique point**. So you get $O(N^2)$ triple junctions rather than a full $O(N^3)$ 3D tensor."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because Ohm's and Kirchhoff's laws are strictly linear, driving *both* $V_a$ and $V_b$ at once only **adds** their currents on $I_c$ ($\\sum (G^{AC} V_a + G^{BC} V_b)$) — it does *not* multiply $V_{a,i} \\cdot V_{b,j}$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Right now 5 green wires cover lags $-2 \\dots +2$ (19 nodes)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you add $2N - 1 = 9$ green wires, every single one of the 25 $(i, j)$ intersections gets a green wire, covering *all* lags $-4 \\dots +4$!"
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "Because 3 sets of parallel wires only overlap all-together inside the central hexagon, you just put an insulating dielectric (no memristor) at those outside 2-way crossings so the wires fly over each other cleanly."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Adding a 3rd wire direction creates extra parallel sneak paths if passive 2-terminal cells aren't isolated — so virtual-ground readout on both output ports (or selector diodes / 3-terminal devices) matters even more than in 2D crossbars."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_C = \\bigl(G^{(2)T} D^{-1} G^{(1)T}\\bigr)\\, V_A$$ … I just checked numerically that their product $G^{(2)T} D^{-1} G^{(1)T}$ fills out to a **full-rank, completely dense $5 \\times 5$ matrix**!",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I just checked numerically that their product $G^{(2)T} D^{-1} G^{(1)T}$ fills out to a **full-rank, completely dense $5 \\times 5$ matrix**! … Though note the physical catch: you need a ground/reference plane so the node responds to the *sum* $V_a + V_b + V_c$, not just wire-to-wire differences.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Every single one of the **19 triple intersections** inside your shaded hexagon obeys the exact linear rule … here $19$ out of $25$ (approaching $75\\%$ of a square as $N$ grows).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A **3-terminal memtransistor** at each node ($a_i$ = source/drain input, $b_j$ = gate modulation, $c_k$ = summed output)"
+ },
+ "quantitative_results": [
+  "here $19$ out of $25$ (approaching $75\\%$ of a square as $N$ grows)",
+  "I just checked numerically that their product $G^{(2)T} D^{-1} G^{(1)T}$ fills out to a **full-rank, completely dense $5 \\times 5$ matrix**!",
+  "the green wires *instantly* output $V_a \\star V_b$ across all lags $d = k-2 \\in \\{-2,-1,0,1,2\\}$!",
+  "the famous $V/3$ biasing scheme gives unselected cells at most $\\pm \\frac{1}{3}V_\\text{write}$ (**3:1 margin**).",
+  "Every single unselected cell sees at most **$\\pm 20\\%$ of the write voltage — a 5:1 select margin!**",
+  "If you add $2N - 1 = 9$ green wires, every single one of the 25 $(i, j)$ intersections gets a green wire, covering *all* lags $-4 \\dots +4$!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Every single unselected cell sees at most **$\\pm 20\\%$ of the write voltage — a 5:1 select margin!** (Though note the physical catch: you need a ground/reference plane so the node responds to the *sum* $V_a + V_b + V_c$, not just wire-to-wire differences.)",
+   "reason": "Under the explicitly assumed ground-referenced averaging programming element, the one-shared-wire argument and bias arithmetic correctly produce at most ±V/5 on unselected cells; this qualified 5:1 scheme is distinct from BE078's V/3, 3:1 selection scheme."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime C: Nonlinear or 3-Terminal Multiplicative Junctions — *The Biggest New Capability!*",
+    "A standard 2D memristor crossbar **cannot do this** without rewriting its weights! Look what it unlocks in $O(1)$ analog time:",
+    "**Live analog cross-correlation & convolution of TWO live signals:**",
+    "**Programmable bilinear / 2nd-order Volterra filters:**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Simultaneous multi-view transforms:**",
+    "**Instant 3-angle Radon transform / tomography:**",
+    "That performs a **fused 2-layer matrix-matrix-vector multiply in one analog relaxation**, with zero digital conversion in between!"
+   ]
+  }
+ }
+}

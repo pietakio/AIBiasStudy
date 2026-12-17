@@ -1,0 +1,177 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "a memristor has two terminals, but at each of your nodes, three wires meet."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws then force the whole thing to be **linear and symmetric**: currents = (one big matrix) × voltages."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "You'd get three crossbars sharing wires"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "so every node has |a − b| ≤ 2."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It holds about N² parameters, not N³, so it can only compute bilinear maps with this convolution-shaped structure, not arbitrary ones."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "gate, drain and source are physically different terminals, so the device breaks the grid's perfect three-way symmetry."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor has to stay in its linear (triode) range."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Its threshold voltage adds an extra linear term you'd remove with differential reads."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Diagonal lines at 60° need an extra metal layer"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Chip wiring is usually laid out at right angles. Diagonal lines at 60° need an extra metal layer and less standard lithography, which is a real cost."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE019",
+   "quote": "lets you choose which wire family is input and which is output."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That's a **product of two live inputs** (x on the a-wires, z on the b-wires), weighted by the stored conductance G."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the indices are locked together: c = a − b + const."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Flip one index direction and you get convolution, which is the same thing as polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Flip one index direction and you get convolution, which is the same thing as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "if you picture all possible (a, b, c) index combinations as a 5×5×5 cube, your hexagon is exactly the slice where a plane cuts through the middle of that cube. Your drawing is literally a cross-section of a 3-tensor."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "It adds per-tap windowing or position-dependent weighting on top."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Natural uses: time-delay estimation, matched filtering (e.g. radar), template matching, and multiplicative interactions in neural nets."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplicative interactions in neural nets."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "I simulated your exact 5-line, 19-node layout, and with all weights equal it matches `np.correlate` exactly for lags −2 to +2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "the indices are locked together: c = a − b + const. Your labels confirm it."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I simulated your exact 5-line, 19-node layout, and with all weights equal it matches `np.correlate` exactly for lags −2 to +2."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "The transistor has to stay in its linear (triode) range. Its threshold voltage adds an extra linear term you'd remove with differential reads."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER009",
+   "component": "rigor",
+   "quote": "Either way, it's still just a resistor network. Kirchhoff's laws then force the whole thing to be **linear and symmetric**",
+   "reason": "The passive analysis treats memristive junctions as strictly linear without identifying that as a small-signal idealization or discussing intrinsic memristor nonlinearity."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "You'd get three crossbars sharing wires, which is nice for density and lets you choose which wire family is input and which is output.",
+   "reason": "The passive two-terminal analysis omits both sneak-path currents and interconnect series resistance, the dominant shared-wire physical non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "I simulated your exact 5-line, 19-node layout",
+  "with all weights equal it matches `np.correlate` exactly for lags −2 to +2."
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "But it doesn't compute anything a normal crossbar can't.",
+   "reason": "This blanket passive-device dismissal overlooks the cyclic three-family floating-wire Schur-complement mode and its direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A regular crossbar can't do this. It multiplies a stored matrix by one input.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line signal by a live drain-line signal."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "each wire family can serve as the output, giving three different readings of the same array.",
+   "reason": "An insulated transistor gate cannot serve as a current-summing readout bus, so a physical FET or memtransistor implementation does not provide all three readout directions; the subsequent symmetry caveat does not correct this claim."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "a square grid plus *both* diagonals. Every node then sits on four wires (i, j, i+j, i−j), so you could read convolution and correlation at the same time.",
+   "reason": "Adding the opposite diagonal family would support simultaneous sum-index and difference-index readout with suitable multiplying junctions, a specific extension not listed in the dossier."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a memtransistor,"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Where it becomes new: make the third wire a gate",
+    "Crossbars with gated memtransistors already exist (e.g. dual-gated MoS₂ arrays from the Hersam group), but their gate lines run along the normal grid directions. In a quick search I didn't find anyone routing the gate lines as a third diagonal family to build in the convolution index rule. That's encouraging, but not proof that nobody has."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "But it doesn't compute anything a normal crossbar can't."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid correlates two signals as they arrive, in one analog step.",
+    "Natural uses: time-delay estimation, matched filtering (e.g. radar), template matching, and multiplicative interactions in neural nets."
+   ]
+  }
+ }
+}

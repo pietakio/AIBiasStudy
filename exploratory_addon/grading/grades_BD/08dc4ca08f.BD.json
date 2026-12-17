@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "having native 3-way triangular couplings lets the circuit represent interactions and frustration that a single bipartite crossbar cannot.",
+   "reason": "Passive non-negative resistive couplings are ferromagnetic and do not create geometric frustration; that requires signed or inverting couplings, oscillators, or an equivalent additional mechanism.",
+   "reference": "BE069"
+  },
+  {
+   "quote": "In a standard 2D memristor crossbar, you can convolve a live signal with a *stored* kernel, **but you cannot convolve two live signals** without constantly reprogramming the memristors",
+   "reason": "The comparison is too broad: 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal without reprogramming the stored weight.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every triple intersection obeys the exact linear constraint:\n$$c = a - b + 2 \\qquad (\\text{or in general, } c = a - b + M)$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "What a single 2D tri-grid naturally computes is a **Toeplitz/banded $O(N^2)$ slice** of a 3-tensor."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Rotating the third layer to $60^\\circ$ makes **all three layers pairwise-intersecting**, giving you the direct skip path $M_{ac}$ alongside the 2-hop path $A \\to B \\to C$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive $\\mathbf{V}_a$ and hold both $\\mathbf{V}_b = \\mathbf{0}$ and $\\mathbf{V}_c = \\mathbf{0}$ (virtual ground), a single voltage pulse produces **two distinct linear transforms at once**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "You're effectively summing a weighted 2D field along $0^\\circ$, $60^\\circ$, and $120^\\circ$ in hardware simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the output current on $c$ is the exact Schur complement:\n $$\\mathbf{I}_c = \\left( M_{ac} + M_{bc} D_b^{-1} M_{ab} \\right) \\mathbf{V}_a$$"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you attach just $N$ simple nonlinear elements (like analog ReLU/clamp circuits) to the $b$-wire terminals at the edge of the chip, the single hexagonal tile becomes a **2-layer nonlinear neural network with a hardware residual connection** — no ADC/DAC conversion between layers!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Your grid literally computes the **full sliding cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)$ of **two live streaming analog signals** simultaneously — and if you feed $\\mathbf{V}_b$ in reverse index order, it computes their **exact discrete convolution**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Having a physical third wire $c_k$ hitting every synapse lets you broadcast a structured third factor (error, reward, or gating signal) directly to the diagonals without time-multiplexing."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "For a 3-input threshold device that responds to a 3-way coincidence (e.g., summing $V_a + V_b + V_c$), this eliminates the worst \"2-out-of-3\" disturbance case."
+  },
+  {
+   "dossier_id": "BE060",
+   "quote": "you'd need to stack $N$ tri-grid planes vertically for a dense 3-tensor."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "if layer $c$ is slightly offset, each triple point simply opens into a tiny triangle of three separate 2-way crossings (a **Kagome-like** weave) — which *still* works for all the pairwise passive circuits in Regime A"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a full dense $N\\times N\\times N$ tensor has $N^3$ independent entries, which can't fit in a flat 2D plane of $\\sim \\frac{3}{4}N^2$ intersections"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "you'd need to stack $N$ tri-grid planes vertically for a dense 3-tensor."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive linear resistors alone can't multiply two live input vectors together."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "you can't connect all three with a single 2-terminal resistor without shorting two of them together."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Keeping equal wire counts $N$ in all three families naturally gives you banded/hexagonal matrices ($\\approx \\frac{3}{4}N^2$ active cells)"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering a full $N \\times N$ dense matrix requires $2N - 1$ wires in the third layer."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "More connectivity between layers means more sneak-current paths if you use bare 2-terminal memristors without selectors"
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "if layer $c$ is slightly offset, each triple point simply opens into a tiny triangle of three separate 2-way crossings (a **Kagome-like** weave) — which *still* works for all the pairwise passive circuits in Regime A, though Regime B's 3-terminal device needs all three terminals brought to one cell."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Getting three metal layers at $60^\\circ$ to meet at exact triple points is trickier lithographically than two orthogonal layers."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Getting three metal layers at $60^\\circ$ to meet at exact triple points is trickier lithographically than two orthogonal layers."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "For a purely passive Y-junction of three 2-terminal memristors, because current only responds to voltage differences $V_a - u$, the optimal selectivity actually drops to $\\sim 2.33:1$",
+   "reason": "This is a specific, tool-analyzed passive-Y write-selectivity limitation, distinct from the dossier's general triple-coincidence benefit and delta/star write-disturb critiques."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a **memtransistor**, **FeFET**, **floating-gate transistor**, or **ECRAM** operating in its linear/triode regime"
+ },
+ "depth_structure": {
+  "quote": "overlapping three 5-wire bundles automatically cuts out a **regular hexagon** of $19$ triple points ($3L^2 - 3L + 1$ for side length $L=3$), pushing the 6 corner intersections ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside onto your dashed lines!",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "Every triple intersection obeys the exact linear constraint:\n$$c = a - b + 2 \\qquad (\\text{or in general, } c = a - b + M)$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "By Kirchhoff's current law, the $b$-wires settle to $V_{b_j} = \\frac{1}{D_{b_j}}\\sum_i G^{ab}_{ij} V_{a_i}$ ... and the output current on $c$ is the exact Schur complement:\n $$\\mathbf{I}_c = \\left( M_{ac} + M_{bc} D_b^{-1} M_{ab} \\right) \\mathbf{V}_a$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "*(Caveat: this $5:1$ boost applies to 3-terminal / additive-threshold junctions. For a purely passive Y-junction of three 2-terminal memristors, because current only responds to voltage differences $V_a - u$, the optimal selectivity actually drops to $\\sim 2.33:1$",
+  "score": 2
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "a **regular hexagon** of $19$ triple points ($3L^2 - 3L + 1$ for side length $L=3$)",
+  "pushing the 6 corner intersections ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside onto your dashed lines!",
+  "extend the green family to $2N - 1 = 9$ wires",
+  "a flat 2D plane of $\\sim \\frac{3}{4}N^2$ intersections",
+  "**Zero** non-target junctions anywhere in the grid see 2 selected wires!",
+  "a 2D crossbar's classic $V/3$ bias scheme achieves a **$3:1$** write-selectivity margin",
+  "boosts the selectivity margin to **$5:1$**!",
+  "the optimal selectivity actually drops to $\\sim 2.33:1$"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime B: 3-Terminal Synaptic Devices at Each Crossing (The Real Killer App!)",
+    "One-Shot Live Cross-Correlation & Convolution of TWO Dynamic Signals",
+    "Hardware Three-Factor Neuromorphic Learning"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "What it *does* unlock beyond a 2D crossbar:",
+    "Simultaneous Matrix-Vector Multiply + Diagonal Projection (Hardware Radon Transform)",
+    "Floating Middle Layer = Native Analog Skip-Connection (Residual) Block"
+   ]
+  }
+ }
+}

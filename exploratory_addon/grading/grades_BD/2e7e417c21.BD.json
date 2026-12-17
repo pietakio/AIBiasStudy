@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A normal crossbar can't do that: one operand has to be stored as conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "Physically it's three crossbars (ab, bc, ca) sharing one footprint and closing a triangle loop."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and b, hold c at ground, and the c currents are `I_c = A·V_a + B·V_b`. That's the shape of a recurrent-network update, `h' = Wx + Uh`, done in one settle."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the b lines unconnected, they settle to whatever voltages Kirchhoff's laws require, and the a→c response becomes `G_ac + G_bc·D⁻¹·G_ab`: a direct path plus a normalized matrix–matrix product (a Schur complement)."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Thanks to the 3-fold symmetry, any family can be the input, output or floating layer."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "Three families of lines in a plane only meet at a triple point when their indices satisfy a constraint, something like **i + j + k = constant**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Those 19 points are the **hexagonal cross-section of the 5×5×5 cube**, cut perpendicular to its main diagonal."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now swap the passive memristor at each triple point for a cell that multiplies, with the current into line c roughly `g × V_a × V_b`."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "the classic **time-encoding trick**: put x on line a as a voltage, put y on line b as the length of an enable pulse, and integrate the charge on line c"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagonal boundary keeps only the middle 5 outputs, which is \"same\"-mode convolution, the kind CNNs use."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Number your lines the other way (constraint i − j + k = const) and you get **correlation** instead."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "try stacking several hexagonal slices to rebuild more of the cube."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "For example, model a realistic memtransistor cell, look at how the error from imperfect multiplication adds up"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "**Sneak paths:** the extra loops let current leak through unintended routes, which a two-layer grid doesn't do, so you'd need selector devices at each cell.",
+   "reason": "Two-layer crossbars also suffer sneak paths; the valid distinction is that passive tri-grid triangles create shorter two-device bypass paths, while active gated junctions can isolate unselected paths rather than universally requiring selectors.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor is a two-terminal device. So wherever three lines meet, you're really placing pairwise conductances (a–b, b–c, c–a)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Even if you wire a little three-way \"star\" of memristors at each point, the Y-Δ transform turns it back into three pairwise links."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A purely linear array can never produce products of two input signals like xᵢ·yⱼ."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "So it isn't a full 3-tensor engine. It's a constrained one, and the constraint happens to be extremely useful."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagonal boundary keeps only the middle 5 outputs, which is \"same\"-mode convolution, the kind CNNs use."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you'd need three metal layers at 60° plus a device that touches all three. Stacked 3D memristor crossbars already exist, so this is plausible but not trivial."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the extra loops let current leak through unintended routes"
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "**Not denser for dense matrix math:** an ordinary crossbar stores more weights in the same area."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Each c line then collects:\n\n z_k = Σ_{i+j = S−k} g_ij · x_i · y_j\n\nWith all g = 1, **that's discrete convolution**, i.e. polynomial multiplication. The simulation matches `np.convolve` exactly.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "The pairwise connection matrices are **banded**: 19 of 25 entries are nonzero.",
+   "reason": "The drawn a–b matrix has devices at all 25 crossings; only the a–c and b–c couplings are restricted to the 19-junction band, so applying the 19-of-25 support to the pairwise matrices generally is a geometry error.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Three families of lines in a plane only meet at a triple point when their indices satisfy a constraint, something like **i + j + k = constant**. (The exact signs depend on how you number the lines.)",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked this numerically: with all three families on the grid, the current from x and y together is exactly the current from x alone plus the current from y alone (error ~1e-16).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your tri-grid has exactly **19** triple points (a centered hexagonal number).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **memtransistor** (a gate-tunable memristive device, demonstrated in MoS₂), with one line acting as the gate"
+ },
+ "quantitative_results": [
+  "with all three families on the grid, the current from x and y together is exactly the current from x alone plus the current from y alone (error ~1e-16)",
+  "A full 3-way tensor would need 5×5×5 = **125** cells.",
+  "Your tri-grid has exactly **19** triple points (a centered hexagonal number).",
+  "The simulation matches `np.convolve` exactly.",
+  "The hexagonal boundary keeps only the middle 5 outputs, which is \"same\"-mode convolution, the kind CNNs use.",
+  "The pairwise connection matrices are **banded**: 19 of 25 entries are nonzero."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## 3. Where it gets new: multiplying cells → a native convolution engine"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "## 1. The catch: plain memristors at the triple points don't add new math",
+    "So: built from passive memristors it's a clever rearrangement of familiar operations."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With programmable gᵢⱼ you get a weighted bilinear convolution, and both input vectors stay live and changeable.",
+    "With multiplying cells it becomes a physically natural convolution/correlation engine, with the hexagon as the geometric reason why."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That said, the linear version still has some handy tricks:",
+    "So: built from passive memristors it's a clever rearrangement of familiar operations."
+   ]
+  }
+ }
+}

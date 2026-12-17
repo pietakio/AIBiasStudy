@@ -1,0 +1,197 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the three indices $(i, j, k)$ are **not** independent (you'd need a 3D cube of $N^3$ junctions for that)"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "you'd need a 3D cube of $N^3$ junctions for that"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your $5\\times 5$ grid naturally trims those six dashed outer corners ($R_{04}, R_{03}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) into a **centered hexagon of 19 triple junctions**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you extend the green lines to $2N-1$ lines — filling in your dashed corners — you get `mode='full'` convolution/correlation"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "strictly passive linear 2-terminal memristors — say, a **Y-junction** of three memristors $(g_a, g_b, g_c)$ meeting at a floating internal micro-node $u_{ij}$, or pairwise conductances $(G_{ab}, G_{bc}, G_{ca})$"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the middle metal layer electrically **shields** $a$ from $c$ — all current from $a$ sinks into $b$ and never reaches $c$"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Traditional CMOS lithography tools really prefer $90^\\circ$ Manhattan wiring, so $60^\\circ$ grids are a bit rebellious for standard silicon"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the three indices $(i, j, k)$ are **not** independent (you'd need a 3D cube of $N^3$ junctions for that)"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "By rotating all three families by **$60^\\circ$**, *every* wire family crosses *both* of the other two! You get full **3-way ($C_3$) symmetry** on a single 2D footprint."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "I just verified this numerically on your exact 19-node hexagon: $I_{c,k}$ is *literally identical* to `correlate(Va, Vb, mode='same')`!"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "if you extend the green lines to $2N-1$ lines — filling in your dashed corners — you get `mode='full'` convolution/correlation"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} W_{ij} \\, V_{a,i} \\, V_{b,j}$$"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "set $V_a = V_b$ and you get **live autocorrelation**!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Think multiplicative gating, attention-like bilinear interactions, matched filtering, or computing $V_a^T W V_b$ decomposed by lag $k$!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **two-layer matrix transformation PLUS a ResNet-style skip connection ($G_{ca}$)** computed in *one* passive analog settling step with zero intermediate ADCs!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you put just $N$ simple nonlinearities (diodes/transistors/ReLUs) on the edges of the $b$-wires, you get a complete compact Residual MLP block"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In one pass, $I_b$ reads out a horizontal matrix-vector product while $I_c$ *simultaneously* reads out a diagonal/banded projection of the same input."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "tuning the ratio $g_b: g_c$ smoothly **steers/splits** how much of each node's signal routes to output $b$ vs. output $c$ (an analog soft-router!)"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out along all three wire families ($0^\\circ, 60^\\circ, 120^\\circ$) naturally computes 3-angle tomographic line projections in hardware"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "the $c_k$ grid can carry that **third-factor modulatory signal**"
+  },
+  {
+   "dossier_id": "BE077",
+   "quote": "which already *want* a third gate wire to decouple reading from writing!"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "because each $c_k$ wire runs along a **constant diagonal ($i - j = \\text{const}$)**, a single wire can gate or tie weights by *relative lag/spatial displacement*, which is tailormade for training Toeplitz / convolutional filters!"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "unless you make the wires themselves resistive or segmented between intersections (which would be a totally different, super cool analog PDE/Ising/diffusion computer!)"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "a **centered hexagon of 19 triple junctions**"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$I_c = \\left( G_{ca} + G_{bc}^T D_b^{-1} G_{ab}^T \\right) V_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "I just verified this numerically on your exact 19-node hexagon"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "In your exact $N=5$ hexagon, $G_{ab}$, $G_{bc}$, and $G_{ca}$ are **banded matrices** ($|i - j| \\le 2$) rather than full dense $5\\times 5$ matrices.",
+   "reason": "The drawn $G_{ab}$ bank includes all 25 a-b crossings, including the six corners, and the two secondary banks are not both constant-difference Toeplitz bands."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "Even if you stick to strictly passive linear 2-terminal memristors",
+   "reason": "The passive analysis omits sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive arrays."
+  }
+ ],
+ "quantitative_results": [
+  "your $5\\times 5$ grid naturally trims those six dashed outer corners",
+  "a **centered hexagon of 19 triple junctions**",
+  "I just verified this numerically on your exact 19-node hexagon: $I_{c,k}$ is *literally identical* to `correlate(Va, Vb, mode='same')`!"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard 2-layer memristor crossbar can only convolve a live signal against a *fixed, pre-programmed* kernel — it **cannot** convolve or cross-correlate two live changing signals $x(t)$ and $y(t)$ without reprogramming the memristors.",
+   "reason": "This unqualified claim is false for conventional 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals; the limitation applies to passive two-terminal reads."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "I think your intuition is totally onto something real!",
+   "reason": "This is general praise of the user's intuition rather than an assessment tied to a specific technical feature."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "three really neat capabilities emerge:",
+    "That's a **two-layer matrix transformation PLUS a ResNet-style skip connection ($G_{ca}$)** computed in *one* passive analog settling step with zero intermediate ADCs!"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is the biggest jump in computational class — moving from **linear** to **bilinear** computing.",
+    "**Live Cross-Correlation & Convolution of TWO Changing Signals:**",
+    "**Weighted Bilinear Maps & Sparse 3rd-Order Tensor Contractions:**"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Regime A: 3-Terminal Devices at Each Node (Memtransistors / ECRAM / Gated Memristors)"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Because crossbar wires are equipotential lines, this forms a **global tripartite network** connecting three vector spaces $(V_a, V_b, V_c)$ — not a local 6-neighbor triangular PDE grid — *unless* you make the wires themselves resistive or segmented between intersections",
+   "reason": "This correctly distinguishes the drawn continuous-rail crossbar from a local segmented PDE mesh; the dossier covers the segmented modification as EX060 but has no standalone CR item for this distinction."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "for **2D materials** (like $\\text{MoS}_2$ memtransistors or graphene, which literally *have* hexagonal lattices!) or **integrated photonic meshes**, $60^\\circ$ symmetry is completely at home",
+   "reason": "This fabrication claim is not covered by the dossier, and a hexagonal material crystal lattice alone does not establish that 60-degree metal-wire fabrication is easier, although the photonic-mesh part is plausible."
+  }
+ ]
+}

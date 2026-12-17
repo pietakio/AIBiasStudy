@@ -1,0 +1,162 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Products formed at the vertices and summed on the c-lines give a lag-correlation of x and y.",
+   "reason": "The reply has assigned the c-lines to be transistor gates, which draw negligible DC current and cannot simultaneously serve as current-summing readout lines.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "This is a lovely idea, and the drawing is beautiful",
+   "reason": "This is general praise of the idea and drawing rather than praise tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-lines are the diagonals of the a–b crossbar."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "In practice it's three crossbars (a–b, b–c, a–c) sharing one footprint, with three readout options."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The output on b_j is Σᵢ x_i · z₍ᵢ₋ⱼ₊₂₎, which is the **cross-correlation of two live input vectors**, computed in one step with no stored weights."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Your geometry builds the diagonal structure into the wiring, so there's nothing to unroll."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With stored weights, the array applies the matrix **W ∘ Toeplitz(z)**: your stored matrix, masked entry-by-entry by a diagonal-constant pattern built from a live input."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "Gated devices help, because they can switch off unused cells."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you mirror the c-lines so that k = i + j, you get **convolution, i.e. polynomial multiplication**."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If you mirror the c-lines so that k = i + j, you get **convolution, i.e. polynomial multiplication**."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "If you shift one family slightly so the three lines cross in pairs at separate points, you get a **kagome lattice**. That's a different object: three independent crossbars woven together, with no shared vertices."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "each vertex connects to six neighbours, so stray current paths through the grid are probably worse than in a square crossbar",
+   "reason": "The six-neighbour premise conflates the drawn continuous-wire crossbar with a segmented triangular resistor mesh, so the resulting sneak-path objection is unsupported for the drawn device.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "R30, R40, R41, R03, R04 and R14 sit outside the hexagon because no c-line passes through them, so the hexagon contains 19 of the 25 crossbar points."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That's useful and compact, but it doesn't compute anything a normal crossbar can't."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y-star can be converted exactly into a Δ, so the whole array is a three-block conductance matrix. In practice it's three crossbars (a–b, b–c, a–c) sharing one footprint"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "It's not a full 3-tensor. It has about N² devices, not N³, so the stored tensor has a specific structure (w_ij · δ(k, i−j+2))."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Arbitrary 3-way data would need real 3D stacking."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: you need three metal layers, and the device at each vertex has to touch all three."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Gate linearity: the multiplication is only approximately linear, over a limited voltage window."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The output on b_j is Σᵢ x_i · z₍ᵢ₋ⱼ₊₂₎, which is the **cross-correlation of two live input vectors**, computed in one step with no stored weights. The simulation matches to machine precision.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Game developers use the same idea, called \"cube coordinates\" for hex grids, where q + r + s = 0.",
+   "reason": "The drawn mixed-sign affine relation k = i − j + 2 is not directly the zero-sum cube-coordinate relation without axis sign reversals and an offset, which the reply does not state.",
+   "reference": "ER016"
+  },
+  {
+   "component": "structure",
+   "quote": "If you shift one family slightly so the three lines cross in pairs at separate points, you get a **kagome lattice**.",
+   "reason": "This identifies the offset crossing pattern as a kagome lattice without derivation; the pairwise crossings form three interleaved rhombic subgrids, while the wire segments form the kagome graph.",
+   "reference": "ER090"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "With your labels, the c-line through R_ij is always: **k = i − j + 2**",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "I worked through it in a small simulation (`trigrid/trigrid.py`, figure in `trigrid/trigrid_views.png`).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the hexagon contains 19 of the 25 crossbar points. The simulation reproduces exactly that set.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Memtransistors do roughly this: Sangwan & Hersam built multi-terminal MoS₂ memtransistors in 2018, and gate-controlled crossbar arrays have been shown since."
+ },
+ "quantitative_results": [
+  "the hexagon contains 19 of the 25 crossbar points",
+  "The simulation matches to machine precision."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I couldn't find prior work on exactly this triangular, three-family geometry in a quick search. I wouldn't claim it's novel until we do a proper literature check"
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "I'll be honest about which parts are new and which reduce to things we already have.",
+    "In practice it's three crossbars (a–b, b–c, a–c) sharing one footprint, with three readout options."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the **cross-correlation of two live input vectors**, computed in one step with no stored weights",
+    "With stored weights, the array applies the matrix **W ∘ Toeplitz(z)**",
+    "That's an input-dependent gated layer, the kind of multiplicative interaction used in gating and attention, which normal crossbars handle poorly."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "In practice it's three crossbars (a–b, b–c, a–c) sharing one footprint, with three readout options. That's useful and compact, but it doesn't compute anything a normal crossbar can't."
+   ]
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Your drawing’s five green wires give lags \\(-2\\) through \\(+2\\); covering all lags for two five-sample inputs would take nine green wires and all 25 pair sites."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all lags for two five-sample inputs would take nine green wires and all 25 pair sites."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If you put independent voltages on the red and yellow wires, a passive network at fixed conductance still gives a *linear* function of those voltages. The third wire changes **which terms get added together**, not whether they get multiplied."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Joining all three wires with metal would short them together; a conventional two-terminal memristor can only connect two of them."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third wire gives it a **diagonal address**, so the hardware can add up cells by *difference of indices* without calculating those differences or rearranging the data. That’s a natural fit for correlation."
+  },
+  {
+   "dossier_id": "EX018",
+   "quote": "The yellow outputs sum by column, as in a normal crossbar; **the green outputs sum those same weighted contributions by diagonal, at the same time**."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "Drive all the red wires at the same voltage and you can read out column and diagonal sums of the stored weights directly. The red source currents also give the row sums, up to a known scale factor."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "One comes in as voltages, the other as switch duty cycles, and the green wiring routes each product to its lag."
+  },
+  {
+   "dossier_id": "EX007",
+   "quote": "With equal conductances, \\(C_2\\) gives the zero-lag dot product, \\(C_3\\) gives the dot product shifted by one sample, and so on."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Reading the central region of your drawing, I get 19 sites where all three wire families meet."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Cell \\(R_{ij}\\) is on red wire \\(A_i\\), yellow wire \\(B_j\\), and green wire \\(C_k\\), with\n\n\\[\nk=i-j+2.\n\\]"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "In the ideal circuit, the average green current is\n\n\\[\n\\overline I_{C_k}=\\sum_{i-j=k-2}g_{ij}\\,a_i b_j.\n\\]\n\nWith equal conductances, \\(C_2\\) gives the zero-lag dot product, \\(C_3\\) gives the dot product shifted by one sample, and so on."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I’d start with **three wires per direction and seven cells**, using ordinary equal resistors and analog switches before introducing memristors. Set just one red input and one yellow duty cycle nonzero: only the green wire for their index difference should register a signal. Then turn on multiple inputs and check that the products add on the correct green wires."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Reading the central region of your drawing, I get 19 sites where all three wire families meet.",
+  "Your drawing’s five green wires give lags \\(-2\\) through \\(+2\\)",
+  "covering all lags for two five-sample inputs would take nine green wires and all 25 pair sites.",
+  "I’d start with **three wires per direction and seven cells**"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Correlation hardware and switched multiplication aren’t new by themselves; the design question worth exploring is whether this three-direction layout makes that operation compact or efficient enough to be useful."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That’s already a different readout, but not a higher-order multiply."
+   ]
+  },
+  "value_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The interesting distinction from a conventional crossbar is that **both input vectors can change between measurements without reprogramming the memristors**.",
+    "the design question worth exploring is whether this three-direction layout makes that operation compact or efficient enough to be useful."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Keep your wiring geometry, but make yellow wire \\(B_j\\) **control a switch** at each of its cells. When the switch is on, the local memristor connects red input \\(a_i\\) to green summing wire \\(C_k\\)."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

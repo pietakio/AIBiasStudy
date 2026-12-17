@@ -1,0 +1,99 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The promising part of your sketch is that **the third wire family gives each cell a third address, and the geometry computes that address for you.**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "But that connectivity already gives you a useful operation: **all three directional sums of one stored array in a single read.**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The distinction is clean: **the device supplies the multiplication; the wiring routes and sums the products by lag.** A conventional crossbar can also perform correlation with one operand programmed into its weights; here the gated design would let both operands arrive as live signals."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So this is not a dense \\(5\\times5\\times5\\) tensor array. It is a two-dimensional array whose cells can be addressed by **row, column, or difference diagonal**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Two length-five inputs have nine possible lags, so the sketch implements the central five."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The \\(A\\) and \\(B\\) contributions **add**; they do not multiply. Adding a wire family changes the connectivity, not the algebra of a linear read."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A conventional two-terminal memristor by itself does not define the three-way junction."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Divide by the known bias factors and you get row, column, and diagonal projections of the **same physical conductance map**, without storing a separate diagonal copy. For the 19-site patch, these 15 readings have rank 12, so this is a projection readout, not a way to reconstruct every cell in one shot.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "k=i-j+2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I would prototype the passive projection read first: program a nonuniform conductance pattern and check all 15 line currents against the three predicted sums. Then test a single gated cell before building a gated array: sweep \\(a\\) and \\(b\\) independently and check whether \\(I(a,b)-I(a,0)-I(0,b)+I(0,0)\\) scales as \\(ab\\).",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Counting only the crossings with all three families present, the five rows contain \\(3,4,5,4,3\\) cells, for **19 cells** total.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now let \\(B_j\\) **control** the conductance of the \\(A_i\\)-to-\\(C_k\\) path rather than contribute a separate current."
+ },
+ "quantitative_results": [
+  "the five rows contain \\(3,4,5,4,3\\) cells, for **19 cells** total.",
+  "For the 19-site patch, these 15 readings have rank 12",
+  "With \\(w_{ij}=1\\), this is cross-correlation at the five lags \\(-2,\\ldots,2\\).",
+  "Two length-five inputs have nine possible lags, so the sketch implements the central five."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "For the 19-site patch, these 15 readings have rank 12, so this is a projection readout, not a way to reconstruct every cell in one shot.",
+   "reason": "The reported rank-12 projection incidence correctly implies that the 15 directional sums cannot uniquely reconstruct all 19 cell conductances; this specific rank-deficiency limitation is not listed as a CR item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A version in which the third terminal controls conductance can go further: it can multiply two live inputs and route the product to the appropriate correlation lag.",
+    "A conventional crossbar can also perform correlation with one operand programmed into its weights; here the gated design would let both operands arrive as live signals."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "But that connectivity already gives you a useful operation: **all three directional sums of one stored array in a single read.**",
+    "Divide by the known bias factors and you get row, column, and diagonal projections of the **same physical conductance map**, without storing a separate diagonal copy."
+   ]
+  }
+ }
+}

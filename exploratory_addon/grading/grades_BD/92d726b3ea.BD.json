@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "is something crossbars can't do directly.",
+   "reason": "The unqualified claim that crossbars cannot correlate or convolve two live runtime signals overlooks active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The tri-grid can only hold the slice where k = i − j + const, which is exactly the convolution structure."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Wrapping the routing around gives circular convolution."
+  },
+  {
+   "dossier_id": "BE008",
+   "quote": "Using a group's multiplication table should give convolution over that group, for example XOR/Walsh-type transforms."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "For example, drive a and read b and c at once to get two matrix–vector products from one input."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "if the b-lines float, they act like a hidden layer. The c-currents then become a Schur complement, a kind of matrix product."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform K, that is **the cross-correlation of two input vectors in one analog step**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmed K_ij, each output k is a separate bilinear form xᵀW_k z on its own diagonal."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "**Density:** up to three weight matrices (G_ab, G_bc, G_ac) in one footprint"
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "It works like an unclocked analog version of a systolic correlator."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "two straight wires cross at most once, so with N wires per family you get at most about N² triple points. A general 3-index tensor needs N³ weights. The tri-grid can only hold the slice where k = i − j + const"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full 3-way tensor would need a true 3D lattice with about N² wires per family."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Of the 25 a–b crossings, 19 are triple points (the shaded hexagon). The six corners (R30, R40, R41, R03, R04, R14) are ordinary two-line crossings."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Either way, it's still a passive linear resistor network. The output is just I = G·V, with no x·z cross terms"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so you have to choose how it meets three wires. You could put three pairwise devices (a–b, b–c, a–c) at each point, or one \"star\" device joining all three wires at a centre node."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "These are equivalent: by the Y–Δ transform, three positive star conductances map exactly onto three independent pairwise ones."
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "by topology alone, a triangular grid is the same as a square crossbar with one set of diagonal wires added."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The three-terminal cell is the hard part. You need well-controlled programmable V_th and K, three metal layers, and a stacked cell at each point."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "After subtracting a reference (z-only) reading, which also cancels the V_DS²/2 error term"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "You need offset and reference subtraction (I used a two-reading difference)."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "The usual crossbar issues still apply: IR drop on long lines, plus linearity limits on the drain voltage."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need well-controlled programmable V_th and K, three metal layers, and a stacked cell at each point."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_{c_k} = \\sum_{i-j=k-2} K_{ij}\\, x_i\\, z_j",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Correlating or convolving two signals that both change at runtime (matched filtering against a changing template, or polynomial multiplication)",
+   "reason": "The stated constant-difference summation is cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed, which the reply does not note.",
+   "reference": "ER010"
+  },
+  {
+   "component": "rigor",
+   "quote": "Your triangular grid would be the simplest case, the integers under addition.",
+   "reason": "The finite truncated wire-index set is not closed under addition or subtraction and therefore forms only a partial structure, not the integers-under-addition group.",
+   "reference": "ER088"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I simulated this with a triode FET model. After subtracting a reference (z-only) reading, which also cancels the V_DS²/2 error term, the output matched `np.correlate` exactly at lags −2 to +2.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Of the 25 a–b crossings, 19 are triple points (the shaded hexagon). The six corners (R30, R40, R41, R03, R04, R14) are ordinary two-line crossings.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidates are a FeFET, a floating-gate cell, or the MoS₂ memtransistors already shown in crossbars."
+ },
+ "quantitative_results": [
+  "Of the 25 a–b crossings, 19 are triple points (the shaded hexagon).",
+  "The six corners (R30, R40, R41, R03, R04, R14) are ordinary two-line crossings.",
+  "I checked superposition numerically and the residual was about 10⁻²¹",
+  "the output matched `np.correlate` exactly at lags −2 to +2."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "The six corner points don't take part in the correlation, but they could still serve as an ordinary crossbar.",
+   "reason": "Reusing the six c-less a–b corner crossings as ordinary pairwise crossbar devices is a correct, design-specific constructive use not listed as a benefit or extension in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "They did find three-terminal memtransistor crossbars (ACS Nano 2021), but those use the third terminal for programming, not for a bilinear correlation readout.",
+    "That was only a quick search, so do a proper literature and patent check before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "by topology alone, a triangular grid is the same as a square crossbar with one set of diagonal wires added.",
+    "With ordinary two-terminal memristors, the maths doesn't change",
+    "What's new is the third index tied to i − j."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid computes **live vector ⋆ live vector**.",
+    "With uniform K, that is **the cross-correlation of two input vectors in one analog step**.",
+    "The three-terminal cell is the hard part."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "These are useful engineering gains, but you can't compute anything a bigger normal crossbar couldn't."
+   ]
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "discretizations native to hexagonal/triangular lattices (6-neighbor isotropic stencils)",
+   "reason": "This attributes local triangular-mesh PDE behavior to the drawn continuous-wire array; such a stencil requires explicitly cutting the wires into local resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "It cannot compute the convolution or cross-correlation of **two dynamic input signals** $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$ without reprogramming the weights at every time step.",
+   "reason": "The unqualified claim about conventional crossbars ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate signal by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "every triple intersection satisfies\n $$c = a - b + k_0, \\qquad k_0 = \\frac{N-1}{2} = 2.$$"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Because $A$ and $C$ intersect at $60^\\circ$ rather than running parallel, $\\mathbf{G}^{ca}$ is a full-rank banded skip matrix rather than a trivial diagonal ($i=k$)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "this evaluates the **exact discrete cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)[k - k_0]$ (`same` lags $-k_0 \\dots +k_0$)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Reversing the input order on $B$ ($V_{b,j} \\to V_{b, N-1-j}$) yields the **exact discrete convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)[k]$ (`mode='same'`, or `mode='full'` if $C$ has $2N-1$ wires)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Applying input $\\mathbf{V}_a$ on $A$ while holding both $B$ and $C$ at virtual ground ($\\mathbf{V}_b = \\mathbf{V}_c = \\mathbf{0}$) yields two simultaneous matrix-vector products in one read cycle"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving both $\\mathbf{V}_a$ and $\\mathbf{V}_b$ while grounding $C$ computes an affine fusion $\\mathbf{I}_c = \\mathbf{G}^{ca}\\mathbf{V}_a + \\mathbf{G}^{bc,T}\\mathbf{V}_b$ in a single step."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "During backpropagation, summing update currents along $c_k$ natively executes the **tied-weight gradient reduction** $\\frac{\\partial \\mathcal{L}}{\\partial h_k} = \\sum_{i-j=k-k_0} \\frac{\\partial \\mathcal{L}}{\\partial G_{ij}}$ in hardware."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the middle layer $B$ is left **floating** ($\\mathbf{I}_b = \\mathbf{0}$), with input $\\mathbf{V}_a$ on $A$ and virtual ground on $C$ ($\\mathbf{V}_c = \\mathbf{0}$), eliminating $\\mathbf{V}_b$ via KCL (the Schur complement)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "their product fills in to a **dense, full-rank $N \\times N$ operator**."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Terminating the floating $B$ wires with simple passive or local nonlinear elements (e.g., diodes, threshold clamps, or compact inverters) rather than full TIA/ADC/DAC stages converts the floating layer into an analog hidden activation $\\sigma(\\mathbf{V}_b)$, yielding a true two-layer nonlinear network with a skip path."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Summing along wire $c_k$ gives:\n$$I_{c,k} = \\sum_{i - j = k - k_0} G_{ij}\\, V_{a,i}\\, V_{b,j}.$$"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "For programmable non-uniform weights $G_{ij}$, the array computes a bank of **$N$ programmable bilinear forms** (or windowed / shift-variant dynamic convolutions)."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "3-wire coincidence at $(i, j, k)$ supports **three-factor local learning rules** ($\\Delta G_{ij} \\propto f(V_{a,i}, V_{b,j}, V_{c,k})$)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "offers an extra degree of freedom for mitigating half-select write disturbances (via 3-way coincidence or decoupled diagonal gate-enable lines)."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "exciting each port in turn yields **three-axis discrete Radon/tomographic projections** ($0^\\circ, 60^\\circ, 120^\\circ$) rather than only two ($0^\\circ, 90^\\circ$)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Wire $c_k$ physically links the entire $k$-th Toeplitz diagonal, allowing **single-step diagonal programming or modulation** of a shared kernel weight $h_k$."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are two major regimes:\n\n1. **Linear passive 3-terminal junctions** (stacked two-terminal memristors $A\\text{--}B\\text{--}C$, or a shared resistive/memristive pillar forming a Star/Y or $\\Delta$ network at each node).\n2. **Nonlinear / active 3-terminal junctions**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because any pair $(a, b)$ uniquely determines $c$, the array stores $O(N^2)$ weights rather than an $O(N^3)$ rank-3 tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "there are $\\frac{3N^2 + 1}{4}$ triple-intersection nodes ($19$ for $N=5$, or $75\\%$ of $N^2$), corresponding to a **banded mask** $|a - b| \\le k_0$."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2$ intersections of $A \\times B$ as triple junctions requires extending $C$ to $2N - 1$ diagonal wires"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "if boundary voltages are fixed on all ports, superposition guarantees that currents remain strictly linear in the applied voltages"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Unlike a two-layer crossbar—where a two-terminal memristor between $a_i$ and $b_j$ is unambiguous—the computational power of a tri-grid depends fundamentally on what device sits at each triple intersection"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the Y–$\\Delta$ transformation, any linear passive 3-terminal resistive node at $p = (i, j, k)$ is electrically equivalent to three pairwise conductances"
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "The factor $\\mathbf{D}_b^{-1}$ couples all conductances attached to a given $B$ wire, so mapping target weights $(\\mathbf{W}_1, \\mathbf{W}_2)$ into $(\\mathbf{G}^{ab}, \\mathbf{G}^{bc})$ requires row/column normalization constraints"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "For signed bilinear operations ($V_a V_b$), differential signaling will be required to cancel zero-order and linear feedthrough terms."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "For signed bilinear operations ($V_a V_b$), differential signaling will be required to cancel zero-order and linear feedthrough terms."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Each wire sees capacitive and resistive loading from two other layers rather than one, increasing $IR$-drop sensitivity."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a direct $A\\text{--}C$ connection (needed for $\\Delta$/Y junctions or gated $A \\to C$ channels) requires either a local via bypassing $B$ (a small lateral offset at each node) or a 3D vertical pillar/nanowire contacted at three heights."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\mathbf{I}_c = \\left(\\mathbf{G}^{ca} + \\mathbf{G}^{bc,T}\\mathbf{D}_b^{-1}\\mathbf{G}^{ab,T}\\right)\\mathbf{V}_a.$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "even though $\\mathbf{G}^{ab}$ and $\\mathbf{G}^{bc}$ are each banded (19 nonzeros out of 25 for $N=5$)",
+   "reason": "The direct a-b bank has devices at all 25 a-b crossings, including the six c-less corners; only the a-c and b-c banks are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$c = a - b + k_0, \\qquad k_0 = \\frac{N-1}{2} = 2.$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Vertical topology of the $A\\text{--}C$ path:**",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Inside the shaded symmetric hexagon ($N$ lines per family, odd $N$), there are $\\frac{3N^2 + 1}{4}$ triple-intersection nodes ($19$ for $N=5$, or $75\\%$ of $N^2$), corresponding to a **banded mask** $|a - b| \\le k_0$.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Nonlinear / active 3-terminal junctions (such as memtransistors, 3-terminal electrochemical RAM / ECRAM, or gated memristors where one wire modulates conductance or switching between the other two)."
+ },
+ "quantitative_results": [
+  "($19$ for $N=5$, or $75\\%$ of $N^2$)",
+  "(19 nonzeros out of 25 for $N=5$)"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "the $3N \\times 3N$ admittance matrix with three coupled off-diagonal blocks naturally supports coupled multi-variable systems (e.g., saddle-point or regularized inverse problems)",
+   "reason": "A closed-loop coupled solver is plausible, but the reply supplies no feedback topology, boundary conditions, or derivation sufficient to verify this specific claim."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Why this is fundamentally new:**",
+    "Here, the $60^\\circ$ tri-grid geometry directly hardware-implements the lag alignment $i - j = k - k_0$ for two live analog inputs."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The $60^\\circ$ constraint $i - j = k - k_0$ becomes uniquely powerful when each triple intersection hosts a **3-terminal device**",
+    "During backpropagation, summing update currents along $c_k$ natively executes the **tied-weight gradient reduction**",
+    "3-wire coincidence at $(i, j, k)$ supports **three-factor local learning rules**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even within linear circuit physics, however, the tri-grid enables three behaviors beyond a standard 2D crossbar:"
+   ]
+  }
+ }
+}

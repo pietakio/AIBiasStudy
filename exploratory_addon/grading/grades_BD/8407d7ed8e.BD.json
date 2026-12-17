@@ -1,0 +1,172 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The green line through each point is always **c_k with k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It can only store a thin slice of a 3-tensor (the entries with i − j − k fixed), not all N³ entries."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That's just two ordinary crossbar multiplications added together, with banded weight matrices."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Because the c-lines follow diagonals, if you set all weights w = 1 the array computes the **cross-correlation of x and z** in one analog step."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With trained weights you get a weighted convolution, a structured three-index object (a 3-tensor)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That fits things like convolution layers, polynomial multiplication, signal matching, and attention-style \"input times input\" operations."
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "A transistor gate draws almost no current, so the c-lines are clean inputs. The gating also suppresses stray current paths better than passive arrays do."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Different slopes for the c-lines would map to other index combinations, such as i + j instead of i − j."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Build a SPICE-level model with real transistor equations to see how much accuracy you lose."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "A full three-way contraction would need stacked layers in 3D."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Version 1: passive memristors only (doesn't add new computation)",
+   "reason": "This blanket dismissal of passive operation overlooks the cyclic three-family floating-wire Schur-complement mode and other passive multi-mode capabilities.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid has about N² crossing points. It can only store a thin slice of a 3-tensor (the entries with i − j − k fixed), not all N³ entries."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full three-way contraction would need stacked layers in 3D."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon cuts off the ends of the correlation, so outputs near the edges sum fewer terms."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of resistors alone can never multiply two input signals, so it can never compute a true three-way interaction."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "That's just two ordinary crossbar multiplications added together, with banded weight matrices."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so three wires at one point have to be joined by pairs of memristors."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A star of three resistors behaves exactly like three separate resistors between the pairs of wires (the star-delta transform)."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Transistors are close to bilinear only for small voltages and away from the switch-on threshold."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Threshold variation between devices adds error, and you'd need calibration."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_b = G_{ab}^T V_a + G_{cb}^T V_c$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each pair of line families sees a 5×5 band matrix, and the layout looks the same from all three directions.",
+   "reason": "The a–b bank has devices at all 25 crossings, while only the a–c and b–c banks are banded, so the three pairwise coupling roles are not equivalent.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "$$y_j = \\sum_i w_{ij}\\, x_i\\, z_{\\,i-j+2}$$",
+   "reason": "This pure bilinear expression drops the additive threshold-dependent matrix-vector term present in the preceding cell law unless an unstated reference or differential cancellation is used.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "That fits things like convolution layers, polynomial multiplication, signal matching, and attention-style \"input times input\" operations.",
+   "reason": "Constant-difference indexing natively gives cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence or using constant-sum indexing.",
+   "reference": "ER010"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through each point is always **c_k with k = i − j + 2**. For example, c₂ runs through R₀₀, R₁₁, R₂₂, R₃₃ and R₄₄.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Transistors are close to bilinear only for small voltages and away from the switch-on threshold. Threshold variation between devices adds error, and you'd need calibration.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That's why your shaded region is a hexagon. Only 19 of the 25 a–b crossings have a c-line passing through them.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "That could be a memristor with a transistor in front of it (a \"1T1R\" cell), or a memtransistor (Sangwan et al., *Nature* 2018)."
+ },
+ "quantitative_results": [
+  "Only 19 of the 25 a–b crossings have a c-line passing through them.",
+  "The six missing corners are R₃₀, R₄₀, R₄₁, R₀₃, R₀₄ and R₁₄."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Version 2: the c-line controls the device (genuinely different)",
+    "The diagonal slant is what makes this new.",
+    "Parts of this may already exist, and the slanted layout may be your new contribution."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One version of the tri-grid turns out to be an ordinary crossbar in disguise.",
+    "The layout is pretty, but it isn't a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The other version computes something a standard crossbar can't do in a single step.",
+    "Because the c-lines follow diagonals, if you set all weights w = 1 the array computes the **cross-correlation of x and z** in one analog step.",
+    "The multiplication is only approximate."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Version 1: passive memristors only (doesn't add new computation)",
+    "That's just two ordinary crossbar multiplications added together, with banded weight matrices."
+   ]
+  }
+ }
+}

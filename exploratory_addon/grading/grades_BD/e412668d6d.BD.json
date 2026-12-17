@@ -1,0 +1,168 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A regular crossbar multiplies a *stored* matrix by a live vector. Your grid multiplies a live vector by another live vector, with the stored weights κᵢⱼ shaping each pair.",
+   "reason": "The blanket contrast overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "When |i−j| ≤ 2 it's also on c-line **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you can drive a and read b *and* c at once, which gives two matrix-vector products from one input in a single read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all κ = 1, my simulation matches `np.correlate(x, y)` exactly for lags −2…2."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In effect it computes with Tᵢⱼₖ = κᵢⱼ·δ(k, i−j+2): a 2D slice of a 3D array, cut out by the geometry."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Full correlation needs 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "**Correlation or convolution in one step**, for signal processing, matched filtering, or convolutional neural network layers."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "That's the index pattern of **correlation**, and if the third family ran along the other diagonal (i + j) it would be **convolution**."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "The transistor's current isn't perfectly κ·Vₐ·V_b: it has an extra −V_b²/2 term. In the sim I removed it by subtracting a second read with x = 0."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "So the passive version is pretty, but it isn't new.",
+   "reason": "This summary dismisses the passive design after considering only clamped linear operating modes, ignoring the cyclic three-family floating-wire Schur-complement mode with a direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so it can't connect three wires at a single point."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive resistor network always obeys superposition, so it can't compute a three-way product like Σ Tᵢⱼₖ xᵢ yⱼ."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "It's three crossbars sharing wires."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But a wider ordinary crossbar can do the same thing, and the extra connections add more sneak paths."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "the extra connections add more sneak paths."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 c-lines you only get lags −2…2. Full correlation needs 2N−1 = 9 c-lines. The dashed lines on the right of your sketch look like you were already heading there! R03, R04, R14, R30, R40 and R41 aren't on any c-line yet."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Full correlation needs 2N−1 = 9 c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The transistor's current isn't perfectly κ·Vₐ·V_b: it has an extra −V_b²/2 term."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "In the sim I removed it by subtracting a second read with x = 0. Differential pairs of devices would also work."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "C-lines have different lengths, so they carry different current ranges and voltage drops."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "And three wire layers plus a transistor at every vertex makes fabrication harder."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "And three wire layers plus a transistor at every vertex makes fabrication harder."
+  }
+ ],
+ "depth_equations": {
+  "quote": "**I_c,k = Σ over i−j=k−2 of κᵢⱼ · xᵢ · yⱼ**\n\nWith all κ = 1, my simulation matches `np.correlate(x, y)` exactly for lags −2…2.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Put a three-terminal device at each vertex, such as a programmable-threshold transistor (FeFET or floating-gate): gate on the a-line, drain on the b-line, source on the c-line held at virtual ground. In the linear operating region its current is roughly κᵢⱼ·Vₐ·V_b",
+   "reason": "A programmable threshold shifts the gate overdrive rather than programming a multiplicative transconductance κᵢⱼ; a threshold-programmed FeFET therefore does not by itself provide the stated independently weighted product and instead introduces a threshold-dependent matrix-vector term.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "When |i−j| ≤ 2 it's also on c-line **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The transistor's current isn't perfectly κ·Vₐ·V_b: it has an extra −V_b²/2 term. In the sim I removed it by subtracting a second read with x = 0. Differential pairs of devices would also work.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When |i−j| ≤ 2 it's also on c-line **k = i − j + 2**. For example, c₀ runs through R02, R13 and R24.\n\nR03, R04, R14, R30, R40 and R41 aren't on any c-line yet.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a three-terminal device at each vertex, such as a programmable-threshold transistor (FeFET or floating-gate): gate on the a-line, drain on the b-line, source on the c-line held at virtual ground."
+ },
+ "quantitative_results": [
+  "With all κ = 1, my simulation matches `np.correlate(x, y)` exactly for lags −2…2.",
+  "With 5 c-lines you only get lags −2…2.",
+  "Full correlation needs 2N−1 = 9 c-lines."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't searched the literature yet, so I can't tell you how new this is. Transistor-plus-memristor arrays already exist, but I don't know whether anyone has used a triangular layout for correlation."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "one version turns out to be a regular crossbar in disguise",
+    "So the passive version is pretty, but it isn't new."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the other really does compute something a regular crossbar can't.",
+    "Both inputs are live signals.",
+    "**Correlation or convolution in one step**, for signal processing, matched filtering, or convolutional neural network layers."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "you can drive a and read b *and* c at once, which gives two matrix-vector products from one input in a single read. But a wider ordinary crossbar can do the same thing, and the extra connections add more sneak paths."
+   ]
+  }
+ }
+}

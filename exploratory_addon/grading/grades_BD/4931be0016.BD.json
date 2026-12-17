@@ -1,0 +1,113 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The triangular grid gives you a useful wiring relation: **each cell can see two independently supplied signals and send its result to an output indexed by their relative position.**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "So the passive grid can **sum two programmed matrix–vector products at the same output bank**, with the diagonal wiring determining which \\(C\\) signals reach which cells."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a **programmable bilinear operation**: both \\(x\\) and \\(z\\) are live inputs, while \\(w\\) is stored. With uniform \\(w_{ij}\\), the five \\(B\\) outputs give five lags of the real cross-correlation of \\(x\\) and \\(z\\)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With nonuniform weights, each lag gets its own learned or calibrated weighting."
+  },
+  {
+   "dossier_id": "EX033",
+   "quote": "Measure\n\\[\nJ(x,z)-J(x,0)-J(0,z)+J(0,0)\n\\]\nwhile sweeping the two input amplitudes and then changing the stored state. This cancels additive feedthrough."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "But the resulting network is still linear at fixed conductance. Applying a voltage to a third wire does not, by itself, make one input modulate the weight seen by another."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "A transistor in series with a memristor is a candidate, but its gate voltage and stored resistance will not generally combine as an ideal product; the equation above is a small-signal target to verify, not an automatic property of that circuit."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The circuit question is whether a gated memristive cell can deliver a stable, programmable modulation slope over a useful signal range."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "Drive \\(A_i\\) with \\(x_i\\) relative to the \\(B\\)-line reference and subtract the current measured at \\(z=0\\)."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Equivalently, the array implements a structured three-index tensor contraction: it has one programmable coefficient per physical site, not an independently programmable coefficient for every \\((i,j,k)\\)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "\\(\\boxed{\\Delta J_j\\approx \\sum_{i:\\,0\\le i-j+2\\le4}w_{ij}\\,x_i\\,z_{i-j+2}.}\\) That is a **programmable bilinear operation**: both \\(x\\) and \\(z\\) are live inputs, while \\(w\\) is stored.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Assume the three wire families are insulated from one another except through devices, and the memristors are read in a fixed-state, approximately ohmic regime.",
+   "reason": "The passive analysis, including the suggestion to float the C lines, omits the dominant sneak-path and interconnect-series-resistance non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "\\(C_k,\\qquad k=i-j+2,\\qquad 0\\le i,j,k\\le4.\\)",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The circuit question is whether a gated memristive cell can deliver a stable, programmable modulation slope over a useful signal range. A transistor in series with a memristor is a candidate, but its gate voltage and stored resistance will not generally combine as an ideal product; the equation above is a small-signal target to verify, not an automatic property of that circuit.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Reading the red, horizontal, and green lines as banks \\(A_i\\), \\(B_j\\), and \\(C_k\\), respectively, I count 19 three-way sites in the central hexagon.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The version I would investigate first uses \\(C_k\\) to **modulate the \\(A_i\\)-to-\\(B_j\\) read conductance**, rather than to inject a separate current into \\(B_j\\)."
+ },
+ "quantitative_results": [
+  "I count 19 three-way sites in the central hexagon.",
+  "With uniform \\(w_{ij}\\), the five \\(B\\) outputs give five lags of the real cross-correlation of \\(x\\) and \\(z\\).",
+  "The mixed response should appear on \\(B_4\\), since \\(1=3-4+2\\)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "You can also let the \\(C\\) lines float; then they mediate coupling between sites that share a diagonal.",
+   "reason": "This correctly identifies diagonal-mediated indirect coupling in the floating-family mode, but does not derive the Schur-complement operator or claim the dense effective transfer required by BE025 or BE030."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A conventional crossbar with extra circuitry can compute the same function. The architectural opportunity in your sketch is more specific: **the lag indexing and signal reuse are built into the wiring**, so a live second operand could reach all the right cells without separate per-cell routing. That is the advantage I would test against a conventional layout."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

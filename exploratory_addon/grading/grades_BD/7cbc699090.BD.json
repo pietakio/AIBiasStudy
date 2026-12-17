@@ -1,0 +1,202 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "| **Dynamic kernel / 2 live vectors** | No (one must be stored in $G$) | No (superposition only) | **Yes** ($O(1)$ dynamic convolution / Toeplitz MVM) |",
+   "reason": "The blanket claim that conventional two-layer crossbars cannot process two live vectors is false: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live drain signal; only passive two-terminal reads require one operand to be stored in conductance.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Crucially, the constraint $k = i - j + m$ is the exact index geometry of **discrete cross-correlation, convolution, and Toeplitz operators**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "**Scaling is $O(N^2)$, not $O(N^3)$ (a 2D slice of a rank-3 tensor):**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "the shaded hexagonal triple-intersection region contains $\\frac{3N^2 + 1}{4}$ nodes ($19$ out of $25$ for $N=5$, asymptotically $75\\%$ of $N^2$), corresponding to a **banded matrix** $|i - j| \\le m$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving $V_a$ yields two distinct linear projections simultaneously from the same array"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "which directly implements a linear skip connection plus a two-layer cascade in hardware."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "their product $G_{cb} D_b^{-1} G_{ba}$ is **fully dense** ($25/25$ nonzeros)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform weights ($w_{ij} = 1$), this computes the exact **discrete cross-correlation** $(V_a \\star V_b)_{k-m}$—or **discrete convolution** $(V_a * V_b)$ if the indexing of $b$ is reversed—between **two live, rapidly varying analog signals** in $O(1)$ time."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "varying the voltage vector $V_c$ instantaneously reconfigures the $a \\to b$ array into any banded Toeplitz matrix (an arbitrary FIR filter) without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "I_{b,j} = \\sum_i w_{ij} \\, V_{c, \\, i - j + m} \\, V_{a,i}"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With programmable non-uniform weights $w_{ij}$, the array computes **weighted bilinear forms, non-stationary time-varying filters, or quadratic Volterra-like kernels**."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "The third layer also provides a natural physical bus for **three-factor learning rules** ($\\Delta w_{ij} \\propto x_i \\, y_j \\, m_k$), either globally (all $c_k$ tied together) or selectively along diagonals."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "the selected node receives $3/3$ of the write stimulus while partially selected nodes receive at most $1/3$ ($3:1$ voltage / $9:1$ power margin), with **zero** $2/3$-selected cells."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "For a symmetric node ($G^{ab} = G^{ac} = G^{bc} = G_{ij}$), a single read produces projections along $0^\\circ$, $60^\\circ$, and $120^\\circ$."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "A built-in **analog checksum** ($\\sum_j I_{b,j} = \\sum_k I_{c,k}$ for any input $V_a$)."
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "This computes a **cascaded two-layer linear transformation** (a matrix-matrix-vector product) in a single analog settling step."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Were you envisioning purely passive 2-terminal memristors (stacked vertically or in a $Y/\\Delta$ junction), or a 3-terminal modulated element such as a memtransistor / ECRAM / 1T1R cell?"
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "a vertical 3-terminal channel (bottom source $a$, middle gate/electrolyte $b$, top drain $c$) aligns naturally with the physical 3-layer stack."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Consequently, the tri-grid does **not** represent a general $N \\times N \\times N$ rank-3 tensor; rather, it represents the **diagonal slice** $i - j - k = -m$ of a rank-3 tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the shaded hexagonal triple-intersection region contains $\\frac{3N^2 + 1}{4}$ nodes ($19$ out of $25$ for $N=5$, asymptotically $75\\%$ of $N^2$), corresponding to a **banded matrix** $|i - j| \\le m$."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Extending the $c$-layer to $2N - 1$ lines (along the dashed lines sketched on the right and top-left of your drawing) covers the entire dense $N \\times N$ parallelogram of $(a_i, b_j)$ intersections without edge truncation."
+  },
+  {
+   "dossier_id": "CR010",
+   "quote": "are 2-layer overhangs that would be left unpopulated."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "non-uniform wire lengths"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because a linear passive network obeys superposition ($I = YV$), it **cannot multiply two live voltage vectors** $V_a$ and $V_b$; driving both simply sums their currents linearly."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "electrically equivalent by $Y$–$\\Delta$ transformation to pairwise conductances $G^{ab}_{ij}, G^{bc}_{ij}, G^{ca}_{ij}$"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "3-terminal device uniformity, $V_{\\text{th}}$ cancellation, triode linearity"
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "in the linear/triode regime, or differentially to cancel threshold voltage $V_{\\text{th}}$"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "3-terminal device uniformity, $V_{\\text{th}}$ cancellation, triode linearity"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Unlike Regime B (which requires bypassing the middle metal layer to connect $a$ to $c$)"
+  }
+ ],
+ "depth_equations": {
+  "quote": "By KCL on wire $b_j$, the floating potential settles to $V_b = D_b^{-1} G_{ba} V_a$, where $D_b$ is the diagonal matrix of total conductances attached to each $b_j$ wire.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Routing direct $a \\leftrightarrow c$ past layer $b$; non-uniform wire lengths",
+   "reason": "The detailed passive two-terminal analysis reports ideal clamped and floating results but never addresses passive tri-grid sneak-path corruption or interconnect series resistance, assigning those issues only to the standard crossbar and thus omitting the two dominant physical non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + m, \\qquad m = \\frac{N - 1}{2} = 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Likewise, without a fourth reference or active gate, pairwise voltage differences across a passive $\\Delta$-node yield a maximum write-power selectivity of $4:1$—the same as a standard 2-layer crossbar.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With $(N, N, N)$ lines (odd $N$), the shaded hexagonal triple-intersection region contains $\\frac{3N^2 + 1}{4}$ nodes ($19$ out of $25$ for $N=5$, asymptotically $75\\%$ of $N^2$), corresponding to a **banded matrix** $|i - j| \\le m$.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "#### Regime C: 3-Terminal Multiplicative / Gate-Modulated Node (Memtransistor, ECRAM, or 1T1M)"
+ },
+ "quantitative_results": [
+  "m = \\frac{N - 1}{2} = 2",
+  "$19$ out of $25$ for $N=5$",
+  "asymptotically $75\\%$ of $N^2$",
+  "**fully dense** ($25/25$ nonzeros)",
+  "maximum write-power selectivity of $4:1$",
+  "the selected node receives $3/3$ of the write stimulus while partially selected nodes receive at most $1/3$ ($3:1$ voltage / $9:1$ power margin), with **zero** $2/3$-selected cells."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "without a fourth reference or active gate, pairwise voltage differences across a passive $\\Delta$-node yield a maximum write-power selectivity of $4:1$—the same as a standard 2-layer crossbar.",
+   "reason": "This correctly identifies that a passive delta node using conventional half-select biasing has only a 2:1 voltage and 4:1 power write-selectivity margin, a standalone passive comparison not directly catalogued in Sections 3–5."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where the triangular geometry enables capabilities that a standard 2-layer memristor crossbar **cannot** perform natively.",
+    "varying the voltage vector $V_c$ instantaneously reconfigures the $a \\to b$ array into any banded Toeplitz matrix (an arbitrary FIR filter) without reprogramming any memristors.",
+    "The third layer also provides a natural physical bus for **three-factor learning rules**",
+    "3-terminal device uniformity, $V_{\\text{th}}$ cancellation, triode linearity"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This computes a **cascaded two-layer linear transformation** (a matrix-matrix-vector product) in a single analog settling step.",
+    "which directly implements a linear skip connection plus a two-layer cascade in hardware.",
+    "**Three-Angle Discrete Radon Transform & Fault Localization:**",
+    "Routing direct $a \\leftrightarrow c$ past layer $b$; non-uniform wire lengths"
+   ]
+  }
+ }
+}

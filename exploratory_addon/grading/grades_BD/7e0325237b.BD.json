@@ -1,0 +1,208 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a standard crossbar does convolution only with a *fixed* kernel stored in its conductances. Here **both operands are applied at run time**.",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "With exponential or sinh-shaped I–V curves, a star node could produce approximate products through a log-domain mechanism",
+   "reason": "An odd-symmetric sinh nonlinearity produces no second-order product term, and a passive star does not become a log-domain multiplier without a suitable asymmetric exponential/translinear circuit.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Node R_ij sits where a_i crosses b_j, and it also lies on c-line **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Six directed products from one array, by choosing which family drives and which reads."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Summed products in one read, e.g. I_c = G_acᵀV_a + G_bcᵀV_b."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If each node can **multiply** two of its line signals, the triangular layout does something a standard crossbar can't do natively: it computes a weighted correlation (or convolution) of **two signals applied while it runs**, in one step."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "a sparse third-order tensor contraction, or a weighted bilinear form summed along the diagonals."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you number the c-lines by i + j instead, you get convolution, i.e., polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "If you number the c-lines by i + j instead, you get convolution, i.e., polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full product would need 2N−1 c-lines spanning the whole rhombus, not just the hexagon."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Simulate a gated tri-grid with real device curves to quantify product accuracy against array size."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "if each intersection holds ordinary passive memristors, the tri-grid is still a linear resistor network. It gives you a rearranged set of standard matrix multiplications, not a new kind of computation.",
+   "reason": "The summary dismissal of passive operation overlooks the cyclic three-family floating-wire Schur-complement mode with its direct skip path, even though the narrower claim about linear computational class is valid.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws only add currents. They cannot multiply two input voltages, so the computational class is unchanged."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-wire node has to be built in some specific way, and the answer depends entirely on which."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By star–delta conversion, a star cell is equivalent to three pairwise crossbars, G_ab, G_bc and G_ca, built on the same 19 sites."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "In a vertical stack there is no direct a–c device, because current from a to c passes through the b wire."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "19 weights versus 25 for a 5×5 crossbar."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "In a star cell the effective weights are coupled (g_a·g_c / Σg), so programming one product disturbs the others."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "your 5 c-lines keep only lags −2…+2, a local window."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The full product would need 2N−1 c-lines spanning the whole rhombus, not just the hexagon."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "A transistor multiplies only approximately (roughly I ∝ G·(V_g − V_th)·V_ds in its linear region)."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Handling negative values on both inputs needs differential pairs."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three metal levels are needed."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "stray currents through unintended paths (sneak paths) return if any line is left floating."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Line resistance limits array size as usual."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_c,k = Σ over nodes with i − j + 2 = k of W_ij · f(x_i) · h(y_j) ... In the model, the readout matches `np.correlate` at lags −2…+2.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "Each one is **banded** (|i−j| ≤ 2).",
+   "reason": "Not all three pairwise coupling matrices have constant-difference Toeplitz band support: under k = i − j + 2, one secondary family pair has constant-sum Hankel support, and the drawn a–b bank also includes corner crossings.",
+   "reference": "ER001"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "it also lies on c-line **k = i − j + 2**.",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "My simulation confirms superposition to about 10⁻¹⁹ A. ... It's possible in principle, but accuracy and temperature sensitivity would be the main obstacles.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "Keeping only nodes with 0 ≤ k ≤ 4 gives your shaded hexagon of **19 nodes**, where all three lines meet.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose the third line is a **gate**, as in a 1T1R cell or a three-terminal memtransistor"
+ },
+ "quantitative_results": [
+  "There are 5 lines in each family.",
+  "Keeping only nodes with 0 ≤ k ≤ 4 gives your shaded hexagon of **19 nodes**, where all three lines meet.",
+  "L is a symmetric 15×15 matrix of conductances between the lines.",
+  "My simulation confirms superposition to about 10⁻¹⁹ A.",
+  "Six directed products from one array, by choosing which family drives and which reads.",
+  "19 weights versus 25 for a 5×5 crossbar.",
+  "In the model, the readout matches `np.correlate` at lags −2…+2.",
+  "a 2048-device MoS₂ memtransistor array, *Nat. Commun.* 2025",
+  "three metal levels are needed."
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "The spare third line could be used to verify a write while it is happening.",
+   "reason": "Whether the third line can verify a write depends on the unspecified junction topology; a pairwise two-terminal a–b device has no direct electrical connection to the c-line."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "It's possible in principle, but accuracy and temperature sensitivity would be the main obstacles.",
+   "reason": "Temperature sensitivity is a correct design-specific limitation of the proposed passive exponential/log-domain nonlinear option; the dossier's corresponding temperature item is tagged for the active regime."
+  },
+  {
+   "kind": "critique",
+   "quote": "an unselected node shares at most one line with the selected node. Write-disturb margins are therefore similar to a square crossbar.",
+   "reason": "For pairwise delta devices this correctly recognizes that conventional half-select disturb margins need not be invalidated by the third family, a design-specific limitation not matched by a valid Section 4 item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case B is where the real novelty is, and it would justify the work.",
+    "Gated memtransistor crossbars are already being built",
+    "Diagonal readout lines are the part I would check carefully against the prior literature."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It gives you a rearranged set of standard matrix multiplications, not a new kind of computation.",
+    "That is essentially existing stacked 3D memristor arrays (e.g., Lin et al., *Nature Electronics* 2020) with the top layer rotated."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "it computes a weighted correlation (or convolution) of **two signals applied while it runs**, in one step.",
+    "That points to matched filtering, correlation of two live signals, and gated/bilinear neural layers.",
+    "A transistor multiplies only approximately"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "**Modest gains:**",
+    "Six directed products from one array, by choosing which family drives and which reads.",
+    "19 weights versus 25 for a 5×5 crossbar."
+   ]
+  }
+ }
+}

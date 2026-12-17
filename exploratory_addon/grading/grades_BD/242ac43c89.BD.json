@@ -1,0 +1,212 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "your intuition that something genuinely new lives here is spot on",
+   "reason": "This is ungrounded general praise of the user's intuition and the idea's merit, not an assessment tied to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "Even so, a passive tri-grid does three cool things a 2D crossbar can't do in one shot",
+   "reason": "Applied to the immediately following simultaneous row/diagonal projections, this overstates the comparison: a conventional crossbar with dual column banks can also compute two simultaneous matrix-vector projections.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "In a standard 2D crossbar, you can only multiply *one* live signal vector $\\mathbf{V}$ by a *static* (slowly programmed) weight matrix $\\mathbf{W}$. You cannot multiply **two live analog signals** against each other in one shot.",
+   "reason": "This limitation holds for passive two-terminal reads, but active 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "And that constraint is actually a feature, not a bug! Because $\\delta_{i-j,\\, k}$ is the exact mathematical skeleton of **cross-correlation and convolution**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "your planar tri-grid physically encodes a **diagonal slice of a 3-tensor**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$ and hold *both* $b$ and $c$ at virtual ground. In a single cycle, $I_{b_j}$ reads out the **row sums** while $I_{c_k}$ simultaneously reads out the **diagonal sums** of the same weighted array."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "When you float $c$, every green line becomes an internal analog mixing highway along its diagonal, and the effective $a \\leftrightarrow b$ admittance becomes the exact **Schur complement**"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The corners fill in smoothly through the $c$-bus!"
+  },
+  {
+   "dossier_id": "BE039",
+   "quote": "Schur complements are the core operation of **Gaussian elimination, matrix inversion, and conditional Gaussian inference**, happening automatically by Kirchhoff's laws."
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "one hexagonal tile simultaneously gives a direct linear skip path ($a \\to b$) *and* a nonlinear hidden path ($a \\to c \\to \\sigma \\to b$)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "wire $a_i$ gates the channel between $b_j$ and $c_k$, scaled by the stored non-volatile weight $W_{ij}$"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your shaded 19-node hexagon is *literally* the exact support of **\"same\"-mode cross-correlation**"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "extending to 9 green lines covering those 6 corner nodes gives the full $2N-1$ cross-correlation"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "**Live Discrete Convolution** $(V_a * V_b)$ — and polynomial multiplication — simply by feeding $V_b$ in reversed order ($j \\mapsto 4 - j$)!"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "**Live Discrete Convolution** $(V_a * V_b)$ — and polynomial multiplication — simply by feeding $V_b$ in reversed order ($j \\mapsto 4 - j$)!"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "With uniform weights you get the **autocorrelation** (one Fourier step from the power spectrum)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Two live vectors interacting *through* a stored weight matrix ($V_a, V_b, W$) — closer in flavor to dynamic gating, matched filtering, and attention-like bilinear forms than plain matrix-vector multiply."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "That's a **5:1 selectivity ratio** purely from hexagonal geometry!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "having a third wire passing through every synapse naturally echoes **three-factor learning rules** ($\\text{pre} \\times \\text{post} \\times \\text{modulator}$)"
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "what happens if you fold this into 3D to unlock a true $N^3$ tensor!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a **flat 2D plane**, not quite — because any two lines already pin down a point, forcing $k = i - j + 2$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Live Cross-Correlation** $(V_a \\star V_b)[\\tau]$ for lags $\\tau \\in \\{-2, -1, 0, +1, +2\\}$ when $W_{ij} = 1$."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "And extending to 9 green lines covering those 6 corner nodes gives the full $2N-1$ cross-correlation!"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because linear resistive networks obey superposition, driving voltages on *both* $V_a$ and $V_b$ and reading $I_c$ **cannot multiply** $V_{a_i}$ by $V_{b_j}$ — it only adds them linearly"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "either pairwise in a $\\Delta$, or meeting at a shared central node in a Y-star"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "which is electrically equivalent via the Y-$\\Delta$ transform"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "the middle wire physically sits *between* the other two — so getting clean, symmetric 3-way coupling at each node takes a bit of clever device geometry"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i - j = k - 2} W_{ij}\\, V_{a_i}\\, V_{b_j} = \\sum_{j} W_{j+\\tau,\\, j}\\, V_{a,\\, j+\\tau}\\, V_{b,\\, j} \\qquad (\\tau = k - 2)$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With $c$ grounded, the $a \\to b$ conductance matrix is *banded* (zeros in the corners of your hexagon).",
+   "reason": "The direct a-b bank has devices at all 25 a-b crossings, including the six c-less corners; only the a-c and b-c banks are banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad (\\text{or } i - j = k - 2)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If you stack 3 conductive wire layers vertically (say pink on bottom, yellow in the middle, green on top), the middle wire physically sits *between* the other two — so getting clean, symmetric 3-way coupling at each node takes a bit of clever device geometry",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Every single one of the **19 triple-intersection nodes** inside your shaded hexagon satisfies the exact relation",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now imagine each triple intersection $(i,j,k)$ is a **3-terminal memtransistor** (these actually exist — e.g., $\\text{MoS}_2$ memtransistors, ECRAM, floating-gate transistors) operating in a multiplicative regime where wire $a_i$ gates the channel between $b_j$ and $c_k$"
+ },
+ "quantitative_results": [
+  "Every single one of the **19 triple-intersection nodes** inside your shaded hexagon",
+  "the 6 corner intersections outside the hexagon",
+  "relaxing in nanoseconds like a tiny analog **Deep Equilibrium / ResNet** block",
+  "for lags $\\tau \\in \\{-2, -1, 0, +1, +2\\}$",
+  "extending to 9 green lines covering those 6 corner nodes gives the full $2N-1$ cross-correlation",
+  "the theoretical best voltage-selectivity ratio (using the classic $V/3$ bias scheme) is **3:1**",
+  "Selected node $(i^*, j^*, k^*)$ sees: $(V + V + V)/3 = \\mathbf{+V}$",
+  "1-selected nodes see: $(V - V/5 - V/5)/3 = \\mathbf{+V/5}$",
+  "0-selected nodes see: $(-V/5 - V/5 - V/5)/3 = \\mathbf{-V/5}$",
+  "That's a **5:1 selectivity ratio** purely from hexagonal geometry!"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "relaxing in nanoseconds like a tiny analog **Deep Equilibrium / ResNet** block",
+   "reason": "The settling time and stability cannot be established without op-amp bandwidth, parasitic, loading, and feedback-stability details."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "with programmable weights $W_{ij}$ you get a **programmable quadratic / Volterra nonlinear filter**",
+   "reason": "Weighted lag sums of x_i x_j correctly support a programmable quadratic/Volterra filter, an application not explicitly listed beyond the dossier's autocorrelation and quadratic-form items."
+  },
+  {
+   "kind": "benefit",
+   "quote": "And more generally, $d$ non-collinear wire families give $(2d-1):1$",
+   "reason": "This is a correctly derived generalization of the stated coincidence-averaging write-selection scheme beyond the dossier's specific three-wire V/3 example."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where the tri-grid breaks completely out of what 2D crossbars can do.",
+    "**Live Cross-Correlation**",
+    "**Live Discrete Convolution**",
+    "**Instant Autocorrelation & 2nd-Order Volterra Filters:**",
+    "**Dynamic Bilinear Interactions:**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even so, a passive tri-grid does three cool things a 2D crossbar can't do in one shot:",
+    "**Simultaneous dual-axis projection (Discrete Radon / Tomographic transform):**",
+    "**Analog Schur Complement (turning \"sneak paths\" into a solver!):**",
+    "**A single-tile Residual / Equilibrium block:**"
+   ]
+  }
+ }
+}

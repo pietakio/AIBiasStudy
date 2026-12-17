@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "And honestly, your intuition that this opens up something genuinely new is **spot on**.",
+   "reason": "This is general praise of the user's intuition and the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "All THREE passes of CNN training are just the three 120° rotations of the SAME grid!!",
+   "reason": "Standard FET, FeFET, ECRAM, and memtransistor junctions are terminal-asymmetric: an insulated gate cannot serve as a current-summing readout, so all three rotations require an explicitly proposed three-way symmetric multiplier rather than the devices named here.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every green wire $c_k$ collects a **constant diagonal** ($i - j = \\text{const}$) of the $a \\times b$ matrix"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your hexagonal truncation naturally computes the **central $N$ symmetric lags** ($-2, -1, 0, +1, +2$ for $N=5$)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Simultaneous dual projections** ($I_b = G_{ab}^T V_a$ and $I_c = G_{ac}^T V_a$) computed in parallel from co-located physical weights."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Reading $I_a, I_b, I_c$ gives the line integrals along $0^\\circ$, $60^\\circ$, and $120^\\circ$ simultaneously."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Solving KCL (taking the Schur complement) gives the exact effective transfer matrix from $V_a$ to $I_b$"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "where $D_c$ is the diagonal matrix of total conductances on each $c$-wire (acting like built-in **divisive normalization**!)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "I checked the 2-hop connectivity $G_{bc} G_{ac}^T$ in Python — **it has ZERO missing entries!**"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "that single hexagonal tile becomes a **complete 2-layer nonlinear Residual Block (ResNet)**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "ZERO other nodes in the entire grid lie on 2 selected wires!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Single-shot Analog Cross-Correlation & Convolution of TWO live signals!"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "driving a kernel $w$ on the $N$ wires of layer $c$ modulates all shared diagonal weights simultaneously — without copying weights into $N^2$ cells!"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "Kirchhoff's Current Law on layer $c$ automatically sums every shared-weight gradient along every diagonal in one shot!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagonal core holds $\\approx \\frac{3}{4} N^2$ nodes instead of $N^2$ (cutting off the 6 corners of a $5\\times 5$)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Ohm's law + Kirchhoff's Current Law (KCL) stays linear, so you don't magically get multiplication out of pure resistors."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "parasitic wire resistance matters as $N$ grows"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "$60^\\circ$ triple-layer vias are trickier to pattern densely"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Standard silicon CMOS lithography loves $90^\\circ$ grids; $60^\\circ$ triple-layer vias are trickier to pattern densely"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Solving KCL (taking the Schur complement) gives the exact effective transfer matrix from $V_a$ to $I_b$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the direct path $G_{ab}^T$ is **banded** (it's missing the 6 corner entries of the $5 \\times 5$ matrix, like $(a_4, b_0)$)",
+   "reason": "The drawn device has direct a-b devices at all 25 a-b crossings; the six corners lack only a c-wire, so the direct a-b matrix is full while the a-c and b-c supports are banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I checked the 2-hop connectivity $G_{bc} G_{ac}^T$ in Python — **it has ZERO missing entries!**",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "It has **19 triple-intersection nodes** (in general $3m^2 + 3m + 1$, the centered hexagonal numbers)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "things like 2D-material **memtransistors** (e.g., MoS$_2$), **FeFETs**, and **electrochemical RAM (ECRAM)** — where a third terminal gates/modulates the conductance between the other two terminals"
+ },
+ "quantitative_results": [
+  "It has **19 triple-intersection nodes**",
+  "**every** layer ($a$, $b$, and $c$) hits `[3, 4, 5, 4, 3]` nodes",
+  "**it has ZERO missing entries!**",
+  "Every single missing corner has 3 paths through layer $c$!",
+  "only 5 components along the outer edge of layer $c$",
+  "gives a **$3:1$** voltage ratio between the target cell and the most-disturbed unselected cell",
+  "**ZERO other nodes in the entire grid lie on 2 selected wires!**",
+  "the target sees **$1.0\\,V$**, every 1-wire-shared node sees **$+0.2\\,V$**, and every 0-wire node sees **$-0.2\\,V$**",
+  "That boosts the passive write-selectivity margin from **$3:1$** (2D crossbar) to **$5:1$**",
+  "your hexagonal truncation naturally computes the **central $N$ symmetric lags** ($-2, -1, 0, +1, +2$ for $N=5$)",
+  "The hexagonal core holds $\\approx \\frac{3}{4} N^2$ nodes instead of $N^2$",
+  "cutting off the 6 corners of a $5\\times 5$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "which is literally **3-angle tomographic back-projection** computed across the whole image in $O(1)$ time!",
+   "reason": "For a symmetric driven Y-junction, the internal node voltage is the average of the three line voltages, giving a valid back-projection mode; the dossier covers forward three-angle Radon projections but not this driven-Y back-projection mode."
+  },
+  {
+   "kind": "benefit",
+   "quote": "That boosts the passive write-selectivity margin from **$3:1$** (2D crossbar) to **$5:1$** (a **$V/5$ scheme** — in general $(2d-1):1$ for $d$ layers)!",
+   "reason": "The stated symmetric-Y/reference-plane biasing extends the dossier's triple-coincidence V/3 selection result to a derived V/5 scheme with an explicit substrate reference and reported numerical verification."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "And honestly, your intuition that this opens up something genuinely new is **spot on**."
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "And honestly, your intuition that this opens up something genuinely new is **spot on**."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Let's look at four regimes — each one unlocks something a standard 2-layer square crossbar can't naturally do!",
+    "Single-shot Analog Cross-Correlation & Convolution of TWO live signals!",
+    "Native Weight-Shared Convolutional Layers (Toeplitz Matrices for Free!)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Let's look at four regimes — each one unlocks something a standard 2-layer square crossbar can't naturally do!",
+    "that single hexagonal tile becomes a **complete 2-layer nonlinear Residual Block (ResNet)**",
+    "That boosts the passive write-selectivity margin from **$3:1$** (2D crossbar) to **$5:1$**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "the tri-grid already does two genuinely neat things a standard 2-layer crossbar can't",
+   "reason": "The first cited capability is simultaneous dual matrix-vector projection, but a conventional crossbar with two column banks can also compute two MVMs from one broadcast input in a single step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "You *cannot* convolve **two live, changing analog signals $\\mathbf{x}(t)$ and $\\mathbf{y}(t)$** without reprogramming the memristors.",
+   "reason": "This limitation applies to passive two-terminal reads, not to conventional 1T1R or three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The equation $a - b = \\text{const}$ is **shift symmetry (Toeplitz / diagonal structure)** baked straight into the metal wires."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "keeping it planar means you could actually fabricate it in 2.5D chip layers instead of an impossible 3D cube of wires."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you compute **two distinct matrix-vector multiplications in one shot**: horizontal row sums on $I_b$ and diagonal sums ($a - b = \\text{const}$) on $I_c$."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading all three axes gives a **3-angle discrete Radon transform** ($0^\\circ, 60^\\circ, 120^\\circ$ tomographic projections)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the effective transfer matrix becomes the **Schur complement**:\n $$\\mathbf{G}_{\\text{eff}} = \\mathbf{G}_{ba} + \\mathbf{G}_{bc}\\mathbf{D}_c^{-1}\\mathbf{G}_{ca}$$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "floating layer $C$ **filled in all 25 entries** of the $5\\times 5$ matrix via diagonal coupling!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you put just $N$ simple nonlinearities (like diodes/ReLUs) at the terminals of layer $C$, **a single hexagonal grid implements a full 2-layer ResNet block**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "the current injected into wire $c$ at vertex $(a,b,c)$ is proportional to $W_{ab} V_a V_b$."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "Feed the same vector $\\mathbf{x}$ into both $A$ and $B$, and $I_c$ outputs the autocorrelation at every lag simultaneously (one step away from a real-time power spectrum)."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "it computes a **position-dependent bilinear operator** on two live vectors — closely related to local relative-position query-key mixing in attention mechanisms"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "they use **3-factor rules** ($\\Delta W_{ab} \\propto \\text{pre}_a \\cdot \\text{post}_b \\cdot \\text{modulator}_c$). In your tri-grid, wire $c$ naturally delivers a third modulatory signal indexed by relative offset $(a - b)$"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "naive biasing jumps from **2:1 to 3:1**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The symmetric hexagon naturally fits banded/local-offset interactions ($|a-b| \\le k$)"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "And extending to $2N-1$ green wires gives the *full* convolution."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "Look into what happens if we **segment the wires** (turning it from a crossbar into a 6-fold isotropic hexagonal memristive mesh for PDEs / wave computing)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a third family of parallel lines $c$ passing through those same points can't give you $N^3$ independent triples — instead, the three indices are locked together by a **linear conservation law**."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the network computes a linear map $\\mathbf{I} = \\mathbf{Y}\\mathbf{V}$ — it **cannot** multiply two input voltages ($V_a \\cdot V_b$) together by itself."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "In a purely passive resistive tri-grid (without selectors or virtual-ground clamping), adding a third set of wires creates *more* sneak paths, not fewer"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "wire B sits physically *between* A and C, so A and C don't touch directly unless you route a small vertical via/coaxial pillar or use a planar 3-terminal memtransistor cell layout at each vertex."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The symmetric hexagon naturally fits banded/local-offset interactions ($|a-b| \\le k$)"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you want full all-lags convolution, you expand the $c$-axis to $2N-1$ wires"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "optimal symmetric biasing ($+V$ on active wires, $-V/5$ on inactive wires) jumps from the classic 2D crossbar's **$3:1$** ($V/3$ scheme) all the way to **$5:1$**!",
+   "reason": "For the explicitly assumed additive threshold cell, the selected cell sees 3V while the largest unselected magnitude is V-2V/5=3V/5, giving a correct 5:1 ratio; the dossier covers naive 3:1 triple-coincidence selection but not this optimized-bias extension."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "3-Terminal Multiplicative Devices (Memtransistors / FeFETs)"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives **19** triple intersections for $N=5$ (in general, for $N = 2k+1$, the centered hexagonal number $3k^2 + 3k + 1 \\approx \\frac{3}{4}N^2$)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "c = a - b + 2"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I checked your exact $N=5$ hexagon numerically against `numpy.correlate(Va, Vb, mode='same')` — **exact match to 0.0 error!**"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "ran a few quick circuit simulations on your exact 5-wire grid to see what falls out mathematically."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "That gives **19** triple intersections for $N=5$",
+  "the centered hexagonal number $3k^2 + 3k + 1 \\approx \\frac{3}{4}N^2$",
+  "you'd need $2N - 1$ green $c$-wires (9 wires for $N=5$).",
+  "floating layer $C$ **filled in all 25 entries** of the $5\\times 5$ matrix via diagonal coupling!",
+  "Look what that computes in **$O(1)$ analog time (a single clock cycle!)**",
+  "**exact match to 0.0 error!**",
+  "$I_c$ computes `numpy.convolve(Va, Vb, mode='same')` with **exact 0.0 error**!",
+  "naive biasing jumps from **2:1 to 3:1**",
+  "optimal symmetric biasing ($+V$ on active wires, $-V/5$ on inactive wires) jumps from the classic 2D crossbar's **$3:1$** ($V/3$ scheme) all the way to **$5:1$**!"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "There is genuinely new stuff here — and the most interesting part is that **what it computes depends dramatically on what kind of device you put at each triple intersection.**",
+    "your intuition that this opens up something genuinely new was spot-on — especially once you pair that hexagonal geometry with 3-terminal memristive devices"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "There is genuinely new stuff here — and the most interesting part is that **what it computes depends dramatically on what kind of device you put at each triple intersection.**",
+    "The \"Floating Layer\" Trick = Built-in Analog Residual Block (ResNet in One Footprint!)"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here is where the tri-grid genuinely leaves 2-layer crossbars in the dust.",
+    "Your tri-grid does live signal-with-signal convolution natively!",
+    "Feed the same vector $\\mathbf{x}$ into both $A$ and $B$, and $I_c$ outputs the autocorrelation at every lag simultaneously"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the tri-grid already does two genuinely neat things a standard 2-layer crossbar can't",
+    "a single hexagonal grid implements a full 2-layer ResNet block"
+   ]
+  }
+ }
+}

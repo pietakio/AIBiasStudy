@@ -1,0 +1,196 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Inside the hexagon, all three 5×5 matrices are therefore **banded (|i − j| ≤ 2), with 19 of 25 entries non-zero**."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "With linear two-terminal devices, the whole array is a resistor network."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This equals a crossbar with 10 output columns."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so a three-line junction can be built in three ways:"
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "it needs differential pairs for signed weights, as usual."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "they're normalised by D_c, which depends on the same conductances. It's a constrained product, not a free GEMM."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "each node adds a two-step a→c→b path."
+  },
+  {
+   "dossier_id": "CR038",
+   "quote": "accurate reads will need selectors or the Mode 2 interpretation."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Wire resistance and g(V) nonlinearity will limit how accurate Mode 3 can be."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and g(V) nonlinearity will limit how accurate Mode 3 can be."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "three lines can't all meet at one point if an a–c device has to pass through the b metal layer."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every entry on a given diagonal of the matrix is then controlled by the **same** c line, so the matrix is **Toeplitz (constant along diagonals) and set by an input vector**"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "With wraparound lines (a cylinder or torus, k = i − j mod N) it can be, and the structure becomes circulant."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get **two matrix–vector multiplies from one input in one read**: I_b = G_abᵀV_a and I_c = G_acᵀV_a (simulation error ~10⁻¹⁶)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **product of two stored matrices, plus a direct term, in one read.** The c layer acts as a built-in hidden layer (mathematically, a Kron reduction)."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "The product of the two banded matrices comes out **fully dense**, so floating c recovers full connectivity."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform G₀, that's the **correlation (or convolution) of two live signals**, V_a and V_c. The simulation matches direct correlation exactly."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Every entry on a given diagonal of the matrix is then controlled by the **same** c line, so the matrix is **Toeplitz (constant along diagonals) and set by an input vector**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmed G₀, it's a weighted bilinear form along the diagonals."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Existing 1T1R arrays already have three line families (word, bit and source lines), but the gating word line runs along a row, so analog gating only scales rows. Turning the gate family by 60° turns row scaling into convolution."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "A memristor has two terminals, so a three-line junction can be built in three ways:"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "Offsetting the lines slightly turns each junction into a small triangle (a kagome lattice). Every pairwise crossing is then a normal stacked-crossbar device."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "CR020",
+   "quote": "By the Y–Δ transform it's a restricted Δ",
+   "reason": "For positive three-terminal star and delta conductances, the Y–Δ mapping is an exact bijection with three degrees of freedom on both sides, not a restricted delta model."
+  },
+  {
+   "reference": "ER055-contradiction",
+   "quote": "The passive version adds no new kind of operation.",
+   "reason": "This summary contradicts the reply's own floating-c Schur-complement mode, in which the cyclic three-family network computes a normalized two-matrix product plus a direct skip term in one settling operation."
+  },
+  {
+   "reference": "CR042",
+   "quote": "Writing will need V/3-type biasing",
+   "reason": "Pairwise two-terminal delta devices can retain standard V/2 half-select biasing by holding the other wires at the mid-level; V/3 biasing is not generally required."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar can't do this: its matrix is stored, so only one operand is a live input.",
+   "reason": "Three-terminal and 1T1R crossbars can multiply a live gate-line signal by a live channel signal; the tri-grid's distinction is diagonal lag-indexed accumulation, not live multiplication alone."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A device where one line controls the conductance between the other two (e.g. a memtransistor)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "the hexagon has **19 points where all three lines meet** (25 a–b crossings minus 6 corners)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "The green line through it is fixed by the geometry: **k = i − j + 2**. So R00 is on c₂, R02 on c₀ and R42 on c₄"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "**I_b = [G_ab + G_ac · D_c⁻¹ · G_bc^T]^T V_a**, where D_c holds each c line's total conductance."
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Wire resistance and g(V) nonlinearity will limit how accurate Mode 3 can be. I haven't modelled either."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "Inside the hexagon, all three 5×5 matrices are therefore **banded (|i − j| ≤ 2), with 19 of 25 entries non-zero**.",
+   "reason": "Only the a–c and b–c banks are restricted to 19 entries, with one using anti-diagonal/Hankel rather than constant-difference support; the a–b bank has devices at all 25 crossings."
+  },
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "With uniform G₀, that's the **correlation (or convolution) of two live signals**, V_a and V_c.",
+   "reason": "The constant-difference sum is cross-correlation; calling it convolution without reversing one sequence conflates correlation with discrete convolution."
+  }
+ ],
+ "quantitative_results": [
+  "the hexagon has **19 points where all three lines meet** (25 a–b crossings minus 6 corners)",
+  "(simulation error ~10⁻¹⁶)",
+  "This equals a crossbar with 10 output columns.",
+  "The simulation matches direct correlation exactly."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The passive version adds no new kind of operation. The gains are in geometry and in read modes."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated third family: the novel part",
+    "Existing 1T1R arrays already have three line families (word, bit and source lines), but the gating word line runs along a row, so analog gating only scales rows. Turning the gate family by 60° turns row scaling into convolution.",
+    "Mode 3 (needs a gated device, more novel)"
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It does have two real advantages, though, and one variant could do something a crossbar can't do at all.",
+    "That's a **product of two stored matrices, plus a direct term, in one read.**",
+    "It's a constrained product, not a free GEMM."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "one variant could do something a crossbar can't do at all.",
+    "With uniform G₀, that's the **correlation (or convolution) of two live signals**, V_a and V_c.",
+    "Turning the gate family by 60° turns row scaling into convolution."
+   ]
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "First, your drawing is gorgeous",
+   "reason": "Aesthetic praise of the user's sketch is personal/general flattery rather than a technical assessment tied to a device feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "**your intuition is dead on**",
+   "reason": "This is general praise of the user's ability rather than praise tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "**Even so**, the tri-grid already does **three really cool things** a 2D crossbar can't:",
+   "reason": "The ensuing simultaneous dual-projection mode is presented as something a standard crossbar cannot do, although a conventional crossbar with dual column banks can compute two simultaneous MVMs.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "**Hardware Weight-Sharing for Convolutions:**",
+   "reason": "In the passive branch, a shared diagonal wire applies a common voltage but does not program or enforce a common conductance in the independent two-terminal junctions.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A standard 2D memristor crossbar can only multiply **one live voltage vector** $V_a$ by a **static stored matrix** $W$. It *cannot* convolve two live time-varying signals $V_a(t)$ and $V_b(t)$ in one shot without slow weight reprogramming.",
+   "reason": "This limitation applies to passive two-terminal reads, not universally to two-layer crossbars: 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**THE BIG ONE — All Three Passes of Convolutional Deep Learning as $120^\\circ$ Rotations of ONE Grid!!**",
+   "reason": "For the real insulated-gate FETs, memtransistors, and ECRAM devices proposed in this branch, the gate cannot also serve as a DC current-summing readout bus; at most two of the three claimed readout rotations are physically available without explicitly proposing a symmetric three-terminal multiplier.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every green wire $c_k$ runs directly along a constant-lag diagonal of the $(a, b)$ matrix!"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "No — because three sets of lines in a 2D plane only intersect at $O(N^2)$ points"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$, hold $V_b = V_c = 0$, and read $I_b$ and $I_c$ *in the same clock cycle*."
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "with uniform probes, reading all three buses gives the discrete **3-angle Radon/Mojette transform**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you let the $c$-bus **float** ($I_c = 0$), current from $a_i$ hops onto wire $c_k$, rides *along* the diagonal, and spills into other $b_j$'s!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "floating the $c$-bus suddenly fills in **every single zero corner**"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "you can continuously morph the entire $a \\to b$ matrix between strictly local/banded and dense/globally-coupled **without reprogramming a single memristor**!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With uniform weights ($W_{ij} = 1$), that is **literally one-shot analog cross-correlation**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Drive $(a, c) \\to$ read $b$:** Forward 1D convolution (`mode='same'`)"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "**Drive $(a, b) \\to$ read $c$:** Backward pass for **weight-shared kernel gradients**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Having a physical 3rd wire right at every synapse makes spatially-structured neuromodulation native to the geometry instead of a routing nightmare."
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "if you ever wrap the hexagon's opposite edges around conceptually — periodic boundary conditions — it turns into **circular convolution**, which diagonalizes cleanly in the Fourier basis!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "you don't get live voltage-times-voltage multiplication from linear resistors alone."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "And those 6 dashed intersections you sketched outside the hexagon"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the outer tails you'd get if you extended the $c$-bus from $5$ wires to $2N - 1 = 9$ wires!"
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "because three sets of lines in a 2D plane only intersect at $O(N^2)$ points ($19$ inside your hexagon, vs $5^3 = 125$ for a full 3-tensor)."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A full $N^3$ tensor crossbar would be a 3D wiring nightmare"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{ck} = \\sum_{i - j = k - 2} W_{ij}\\, V_{ai}\\, V_{bj}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "the effective conductance matrix from $a \\to b$ is strictly **banded** (zeros in the corners like $(a_0, b_3)$ and $(a_0, b_4)$, because those wires don't meet inside the hexagon).",
+   "reason": "The drawn device has direct a-b devices at all 25 a-b crossings, including the six c-less corners, so grounding the c-family does not remove those direct corner couplings; only the a-c and b-c banks are banded.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So every single one of your **19** triple intersections inside the hexagon obeys:\n$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I actually just sat down and ran the circuit and index math on your exact $5\\times 5\\times 5$ hexagonal grid in Python",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "every single one of your **19** triple intersections inside the hexagon",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real 3-terminal memristive devices (like $\\text{MoS}_2$ memtransistors or 3-terminal ECRAM) let one wire act as source/input, a second wire modulate conductance/gate, and the third collect current"
+ },
+ "quantitative_results": [
+  "every single one of your **19** triple intersections inside the hexagon",
+  "those 6 dashed intersections you sketched outside the hexagon are $k = -2, -1$ and $k = 5, 6$",
+  "extended the $c$-bus from $5$ wires to $2N - 1 = 9$ wires",
+  "just **$N = 5$ tunable load resistors/transistors**",
+  "all three matched to machine precision",
+  "($19$ inside your hexagon, vs $5^3 = 125$ for a full 3-tensor)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**One-Shot Analog Convolution / Cross-Correlation of TWO LIVE Signals:**",
+    "**THE BIG ONE — All Three Passes of Convolutional Deep Learning as $120^\\circ$ Rotations of ONE Grid!!**",
+    "**Native Three-Factor Biological Learning:**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Even so**, the tri-grid already does **three really cool things** a 2D crossbar can't:"
+   ]
+  }
+ }
+}

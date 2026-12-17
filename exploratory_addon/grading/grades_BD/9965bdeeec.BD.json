@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Using your labels (R_ij = a_i ∩ b_j), the green line through each node is **c = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagon is precisely the \"same-size\" convolution window."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "Adding c-lines through the gray nodes would turn the hexagon into a rhombus and give the **full** convolution."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You get y = Ax + Bz in one read, which is useful but the same kind of computation a normal crossbar does."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "One stored pattern of nodes, read along different line families, gives different true computations: correlation one way, convolution another."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In its linear (triode) range the device gives I ≈ κ·V_gate·V_channel, which is a **product of two live inputs**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Ordinary crossbars are very good at **stored weights × a live input**, but bad at **live input × live input**, for example the attention scores in transformers or correlating two incoming signals."
+  },
+  {
+   "dossier_id": "BE057",
+   "quote": "**Program each device's threshold voltage:** you get correlation(x, z) − Wx, i.e. a stored weight matrix layered on top."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A node could be set to change only when all three of its lines fire together: \"pre × post × modulator\"."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Possible uses: matched filtering, 1D convolution layers, polynomial multiplication, and real-time correlation of sensor signals."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Possible uses: matched filtering, 1D convolution layers, polynomial multiplication, and real-time correlation of sensor signals."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "And would you like me to try a more realistic circuit simulation next, with nonlinear transistors, wire resistance and noise, to see how robust the convolution is?"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So you get N² nodes, not N³."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The five outputs exactly match coefficients 2–6 of the full 9-term convolution, with every term present."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Adding c-lines through the gray nodes would turn the hexagon into a rhombus and give the **full** convolution."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Geometry alone can't multiply two live signals."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "You get y = Ax + Bz in one read, which is useful but the same kind of computation a normal crossbar does."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "Gate lines draw almost no current, so they can only be inputs, not outputs. Real devices break the perfect three-way symmetry."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Sneak currents and the limited linear range of the transistors need care."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Building it is hard: three metal layers, with a device at each point where all three meet."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The simulation confirms all three (`True`/`True`/`True`).",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "Using your labels (R_ij = a_i ∩ b_j), the green line through each node is **c = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Gate lines draw almost no current, so they can only be inputs, not outputs. Real devices break the perfect three-way symmetry.\n- Building it is hard: three metal layers, with a device at each point where all three meet. Sneak currents and the limited linear range of the transistors need care.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Your shaded hexagon is exactly the set of nodes where all three lines meet: **19 of them**. The 6 gray crossings outside it (your R30, R40, R04…) touch only two lines.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Option B: a gated three-terminal device (memtransistor or FeFET).**"
+ },
+ "quantitative_results": [
+  "Your shaded hexagon is exactly the set of nodes where all three lines meet: **19 of them**.",
+  "The 6 gray crossings outside it (your R30, R40, R04…) touch only two lines.",
+  "My simulation adds two inputs together and gets exactly the sum of the separate outputs, to machine precision.",
+  "you get the **cross-correlation** of the a-inputs and the c-inputs, one lag per line, from −2 to +2.",
+  "The five outputs exactly match coefficients 2–6 of the full 9-term convolution, with every term present.",
+  "large memtransistor crossbars exist (a 2048-device MoS₂ array in *Nature Communications*, 2025)"
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "Sneak currents and the limited linear range of the transistors need care.",
+   "reason": "The sneak-current warning does not identify a conduction mechanism or explain how it applies to the proposed gated active junctions, so its regime-specific correctness cannot be determined from the reply."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Prior art: large memtransistor crossbars exist (a 2048-device MoS₂ array in *Nature Communications*, 2025), but their gates run along rows or as a shared back gate.",
+    "My quick search didn't turn up a diagonal third line family that computes convolution by geometry. That was a few searches, not a literature review, so treat it as \"promising,\" not \"confirmed new.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Option B multiplies two streams in one analog step, and the stored state shapes the result.",
+    "Possible uses: matched filtering, 1D convolution layers, polynomial multiplication, and real-time correlation of sensor signals."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You get y = Ax + Bz in one read, which is useful but the same kind of computation a normal crossbar does."
+   ]
+  }
+ }
+}

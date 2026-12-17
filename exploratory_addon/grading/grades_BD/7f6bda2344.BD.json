@@ -1,0 +1,200 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "**linear passive circuits obey superposition**, so simply adding a third wire does *not* make voltages multiply ($V_a \\cdot V_b$)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a standard FET/memtransistor isn't symmetric between Gate and Source/Drain, so you get two of those three directions natively by swapping Source & Drain"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With $N$ wires per layer, you naturally get a **banded** operator ($|a-b| \\le r$) of $3r^2+3r+1$ nodes."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you ever want full $N \\times N$ coverage including those 6 dashed corner nodes, you just give layer `C` $2N-1$ wires instead of $N$ (9 green lines instead of 5)."
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "Three lines meeting at a single mathematical point need tight overlay alignment"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$$c = a - b + r$$"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "By rotating the 3rd layer by **60°**, you turned a bipartite graph (pairs $(a,b)$) into a **3-way hypergraph** where **any two wires uniquely pinpoint the third**."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "(e.g., an A–B–C vertical stack, or a Y/$\\Delta$ junction of 3 passive memristors)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive `Va` and hold both `Vb` and `Vc` at virtual ground"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Across all three 60° axes, that’s a native **3-angle discrete Radon transform / tomographic projection** in one shot."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That composes **two banded matrix multiplications in a single analog settling time**, without converting back and forth to digital between layers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each wire $b$ automatically settles to the weighted analog average of `Va`, which then feeds straight into layer `C`"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you can pick *any* of A, B, or C to be the input, the floating hidden layer, or the output!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Single-shot analog cross-correlation & convolution of TWO *LIVE* signals!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "(Flip the ordering of `b` and it’s an exact live **1D convolution** / polynomial multiplier.)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "(Flip the ordering of `b` and it’s an exact live **1D convolution** / polynomial multiplier.)"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Dynamic, zero-wear gated matrix multiplication (a bilinear tensor layer)"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "wire `b` acts as a fast live **context / attention / gating vector** that dynamically reshapes the `A` $\\to$ `C` weights every clock cycle."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "You eliminate the classic 2D crossbar half-select problem purely by geometry!"
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "All three passes of convolution backpropagation live on the same grid"
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "getting all three requires either a symmetric 3-terminal nonlinear junction or a tiny 3-device motif per node."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your tri-grid gives every synapse a physical third wire to deliver a lag-indexed or spatially routed third factor directly to the junction."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "That’s actually *ideal* for local convolutions, windowed attention, and bounded-lag correlation"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "That gives you $3r^2 + 3r + 1$ triple-crossings (19 for your $N=5$ grid, approaching $\\frac{3}{4}N^2$ at large $N$)"
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "$$c = a - b + r$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c = \\sum_{a - b = c - r} w_{ab}\\, V_a\\, V_b$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Honest hardware caveat: a standard FET/memtransistor isn't symmetric between Gate and Source/Drain, so you get two of those three directions natively by swapping Source & Drain; getting all three requires either a symmetric 3-terminal nonlinear junction or a tiny 3-device motif per node."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER013",
+   "component": "index_mapping",
+   "quote": "the array stores a sparse **3rd-order tensor** $T_{abc}$ supported on the plane $a - b + c = r$",
+   "reason": "This contradicts the correctly derived relation c = a - b + r; the consistent support is a - b - c = -r, so the reply contains an internal index-sign inconsistency."
+  },
+  {
+   "reference": "ER013",
+   "component": "equations",
+   "quote": "$E(\\mathbf{a}, \\mathbf{b}, \\mathbf{c}) = \\sum_{a-b+c=r} w_{abc}\\, a_a b_b c_c$",
+   "reason": "The trilinear energy is summed over the wrong index plane and is inconsistent with the reply's correct forward-current equation, capping the equation-derivation component."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "And because of 120° symmetry, you can pick *any* of A, B, or C to be the input, the floating hidden layer, or the output!",
+   "reason": "For the stated vertical A–B–C chain, only B connects both memristor layers and can provide the described floating two-layer composition; arbitrary permutation of the hidden role does not follow for that circuit."
+  }
+ ],
+ "quantitative_results": [
+  "19 for your $N=5$ grid",
+  "1 node with 3 hits, 0 nodes with 2 hits, 12 nodes with 1 hit, 6 nodes with 0 hits.",
+  "those 6 dashed corner nodes",
+  "(9 green lines instead of 5)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE061",
+   "quote": "When you clamp boundary voltages/currents on all three boundaries, Kirchhoff relaxation solves Laplace/Poisson-type equilibrium problems on a **triangular/hexagonal lattice**, which is famously much more rotationally isotropic than a square grid.",
+   "reason": "The drawn device has continuous equipotential wire rails; passive Laplace/Poisson mesh solving and the associated hexagonal-mesh isotropy benefit require explicitly segmented node-to-node resistors, which the reply does not propose."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "You’ve stumbled onto something genuinely interesting",
+   "reason": "This is general praise of the idea's merit rather than a technical assessment tied to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "or you design each lattice site as a small triangular pad / $\\Delta$-cell so slight lateral shifts still land inside the junction.",
+   "reason": "This is a constructive overlay-tolerance mitigation through an enlarged junction landing area, distinct from the dossier's listed alignment critique and junction-topology extensions."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a 3-terminal memristive element at every triple crossing of your tri-grid"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "**Even so**, three genuinely new things happen right out of the box:",
+    "people still run the 3rd wire **parallel** to the rows or columns"
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Even in cutting-edge 3-terminal crossbar research today (like 1T1R arrays or $\\text{MoS}_2$ memtransistor crossbars), people still run the 3rd wire **parallel** to the rows or columns",
+    "Real 3-terminal analog memory devices already exist"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Across all three 60° axes, that’s a native **3-angle discrete Radon transform / tomographic projection** in one shot.",
+    "Floating middle layer = 2-layer matrix multiplication with ZERO intermediate ADCs"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Single-shot analog cross-correlation & convolution of TWO *LIVE* signals!",
+    "Dynamic, zero-wear gated matrix multiplication (a bilinear tensor layer)",
+    "Native 3-factor neuromorphic learning"
+   ]
+  }
+ }
+}

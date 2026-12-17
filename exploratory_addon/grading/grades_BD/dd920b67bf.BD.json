@@ -1,0 +1,137 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "a full 3-way weight table needs N³ entries, but a plane only holds about N² nodes. The tri-grid automatically picks out the *convolutional slice* of that table."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "a full 3-way weight table needs N³ entries, but a plane only holds about N² nodes."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with linear resistive devices, the tri-grid **can't compute a fundamentally new kind of function**. Any passive linear network is described by a symmetric matrix (a graph Laplacian), so it's still \"weighted sums.\""
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths** (stray current routes through neighboring cells) get worse with a third family, so you'd probably need selectors or transistor-gated cells."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "a transistor's gate draws no current, so you can't read output from the gate line. Getting all three readouts would need a device that treats its three terminals symmetrically."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a vertical a / oxide / b / oxide / c stack makes the a–b and b–c devices natural. A direct a–c device would need a gap in layer b at each node."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**The triangular lattice is the geometry of convolution.** Three families of lines meeting at shared points force i = j + k, which is the index structure of a convolution."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The tri-grid automatically picks out the *convolutional slice* of that table. Whether that's a limitation or a nice built-in structure depends on what you want to compute."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "the layers there are usually parallel or orthogonal, so layers 1 and 3 never cross each other. Your **60° rotation, which makes all three pairs of lines cross**, is the distinctive twist."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Two matrix-vector multiplies at once:** drive the a lines, ground b and c, and you read I_b = G^ab·V_a and I_c = G^ac·V_a from the same input."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Summed multiplies:** drive a and b, read c, and you get G^ac·V_a + G^bc·V_b."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That's a **matrix product with built-in normalization, done in one shot**. It's like two linear layers with a normalizing step in between, happening for free. (The textbook name is Kron reduction / Schur complement, and the full circuit solve matched it exactly.)"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "Each c line settles at a weighted average of the voltages around it"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal, your tri-grid computes **y = x ∗ z directly**, the convolution of two *live input signals*. I checked it in the simulation."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The tri-grid multiplies two inputs together, with stored weights shaping the result. That's a bilinear layer, the kind of multiplicative interaction behind gating and attention-style models."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "In a bilinear layer, the gradients are exactly the \"other\" ways of reading the tensor, so a symmetric tri-node could provide its own gradients by switching readout direction."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "Getting all three readouts would need a device that treats its three terminals symmetrically. That's an open design question, and a fun one."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Only (i, j) pairs with |i − j| ≤ 2 get a green line through them, which gives a **19-node hexagon** out of the 25 a–b crossings. The simulation confirms it."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "R00 sits on c₂, R01 on c₁, R02 on c₀, R10 on c₃, R20 on c₄. So every point where all three lines cross follows one rule:\n\n**k = i − j + 2**"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "**I_b = [G^ab + G^bc · D_c⁻¹ · G^ca] · V_a**\n\n where D_c holds each c line's total conductance. That's a **matrix product with built-in normalization, done in one shot**. It's like two linear layers with a normalizing step in between, happening for free. (The textbook name is Kron reduction / Schur complement, and the full circuit solve matched it exactly.)"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "One caveat: a transistor's gate draws no current, so you can't read output from the gate line. Getting all three readouts would need a device that treats its three terminals symmetrically. That's an open design question, and a fun one."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "**19-node hexagon** out of the 25 a–b crossings. The simulation confirms it.",
+  "the full circuit solve matched it exactly"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Stacked 3D memristor crossbars** exist, e.g. Strukov's group and the multi-layer circuits from Xia's group (Lin et al., *Nature Electronics* 2020).",
+    "Your **60° rotation, which makes all three pairs of lines cross**, is the distinctive twist."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "**Multi-terminal \"memtransistors\"** (Sangwan et al., Nature 2018, MoS₂) are a promising candidate for a programmable multiplying node.",
+    "Your **60° rotation, which makes all three pairs of lines cross**, is the distinctive twist."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It does get some genuinely handy new *modes*, though:",
+    "The fair caveat is that you could wire two ordinary crossbars together to do the same thing. The win is fitting it into one plane, not new math."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With all weights equal, your tri-grid computes **y = x ∗ z directly**, the convolution of two *live input signals*.",
+    "**Signal × signal, not just weights × signal.** A normal crossbar multiplies a *stored* matrix by an input. The tri-grid multiplies two inputs together, with stored weights shaping the result."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Multi-terminal \"memtransistors\"** (Sangwan et al., Nature 2018, MoS₂) are a promising candidate for a programmable multiplying node."
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

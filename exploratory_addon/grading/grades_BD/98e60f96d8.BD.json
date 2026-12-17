@@ -1,0 +1,189 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The labels R₀₂ → c₀, R₀₀ → c₂ and R₂₀ → c₄ give the rule **c = a − b + 2**."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "Existing 3D stacked crossbars (e.g., the Strukov group's two-layer stack sharing a middle electrode) only provide a–b and b–c coupling, so they are not this topology."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Two matrix-vector products at once from one input. Equivalent to a 5×10 crossbar."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "I_c = G_acᵀV_a + G_bcᵀV_b"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "because L is symmetric, any family can be the input and any other the output. That gives six read directions from one stored set of conductances, including the transposes."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "leaving the third layer floating performs a Schur complement (Kron reduction) physically."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "they act as a **linear hidden layer with built-in divisive normalization**."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In the simulation, it is fully dense even though every physical coupling is banded."
+  },
+  {
+   "dossier_id": "BE038",
+   "quote": "A one-step Laplacian (linear-system) solve, as in Sun et al., PNAS 2019, applied to this three-part graph."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The output is then **bilinear in two input vectors**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "multiplying two inputs (not just input × weight) is what attention, gating, hypernetworks and polynomial features need."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "(Y) and (Δ) behave the same at the terminals; (G) is fundamentally different."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "If gated: simulate the correlation operation with a realistic gating function s(·) and compare energy and density with a conventional crossbar plus a digital multiply."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Nothing in this case computes a genuine three-index tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the hexagon uses 19 of 25 a–b pairs."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "with passive two-terminal memristors the tri-grid is still a linear resistive network. It does not compute a new kind of function."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Two matrix-vector products at once from one input. Equivalent to a 5×10 crossbar."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so \"R_ab\" at a three-line junction could mean:"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "(Y) and (Δ) behave the same at the terminals; (G) is fundamentally different."
+  },
+  {
+   "dossier_id": "CR026",
+   "quote": "Mode 3 depends on D_c (the total conductance on each c-line)."
+  },
+  {
+   "dossier_id": "CR031",
+   "quote": "Line resistance and device variation enter through the normalization, which makes it more sensitive than a standard multiply."
+  },
+  {
+   "dossier_id": "CR044",
+   "quote": "in a Y node the centre is not directly accessible. You cannot set one branch without disturbing the other two, so writing would need a co-optimized, iterative scheme."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "A Y node needs a floating island or pillar contacting three metal levels through switching layers."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A Δ node needs a–c devices that pass through the b level."
+  }
+ ],
+ "depth_equations": {
+  "quote": "I_b = (G_abᵀ + G_bc·D_c⁻¹·G_acᵀ) V_a",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Each pairwise matrix has a **banded (hexagonal) sparsity pattern**, not a full one.",
+   "reason": "The drawn G_ab matrix has devices at all 25 a–b crossings, including the six corners; only the a–c and b–c coupling matrices are banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "With uniform W, this is **exactly the cross-correlation of x and z**.",
+   "reason": "For the stated general gating function s, the output correlates x with s(z); exact x–z cross-correlation additionally requires a linear gate response and the appropriate readout boundary conditions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "A one-step Laplacian (linear-system) solve, as in Sun et al., PNAS 2019, applied to this three-part graph.",
+   "reason": "Sun et al.'s one-step solver uses active op-amp negative-feedback loops around the array, not the passive current-injection mechanism described here.",
+   "reference": "ER053"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The labels R₀₂ → c₀, R₀₀ → c₂ and R₂₀ → c₄ give the rule **c = a − b + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I worked through the circuit theory and checked the main claims with a nodal-analysis simulation of your 5-line-per-family hexagon (`tri/trigrid.py`).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "that rule allows 19 of the 25 (a, b) pairs inside the hexagon. The other six (R₃₀, R₄₀, R₄₁, R₀₃, R₀₄, R₁₄) fall outside",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**(G)** a three-terminal device, such as a memtransistor or FeFET, where one line controls the conductance between the other two."
+ },
+ "quantitative_results": [
+  "that rule allows 19 of the 25 (a, b) pairs inside the hexagon. The other six (R₃₀, R₄₀, R₄₁, R₀₃, R₀₄, R₁₄) fall outside",
+  "Equivalent to a 5×10 crossbar.",
+  "Equivalent to a 10×5 crossbar.",
+  "That gives six read directions from one stored set of conductances, including the transposes.",
+  "In the simulation, it is fully dense even though every physical coupling is banded.",
+  "A rhombus-shaped region recovers all 25, but the c-lines then have uneven lengths (1 to 5 nodes)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Gated case (G): where something genuinely new appears",
+    "which use the third terminal but on a square grid, without the triangular index rule."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with passive two-terminal memristors the tri-grid is still a linear resistive network. It does not compute a new kind of function.",
+    "What the tri-grid offers here is **compactness, shared devices, and the one-step product/normalization**, not a new class of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The output is then **bilinear in two input vectors**.",
+    "So the triangular lattice gives you a convolution-like index pattern for free, and multiplying two inputs (not just input × weight) is what attention, gating, hypernetworks and polynomial features need.",
+    "This seems to me the strongest direction for the idea."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "What the tri-grid offers here is **compactness, shared devices, and the one-step product/normalization**, not a new class of computation.",
+    "Line resistance and device variation enter through the normalization, which makes it more sensitive than a standard multiply."
+   ]
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a good idea, though not quite for the reason you might expect.",
+   "reason": "General praise of the idea's merit is not tied to a specific feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Each green line c_k passes through the junctions where i − j is constant."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If you leave the c-lines floating, the effective a→b coupling becomes G_ab + G_ac·D_c⁻¹·G_cb. The c-layer acts as a hidden layer that adds two-hop paths."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Put a device at each junction whose conductance is set by the third line. Examples are a 1T1R cell with the green line as the transistor gate, or a MoS₂ memtransistor."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the kernel is set by voltages, so you can change it in nanoseconds without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "The programmed weights W then act as a fixed mask over a kernel that can change at every step."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your hexagonal boundary is exactly a banded Toeplitz matrix, i.e. a finite-length kernel."
+  },
+  {
+   "dossier_id": "BE090",
+   "quote": "That's essentially your geometry in digital, clocked form."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "With ordinary memristors, the tri-grid computes nothing fundamentally new.",
+   "reason": "The blanket summary contradicts the reply's own floating-family Schur-complement hidden-layer mode, which is a distinct passive operating mode rather than merely an ordinary single-hop crossbar read.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, so at a three-way junction you have to connect it as a star (three devices to a shared middle point) or a triangle (one device between each pair of lines)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "The physics stops you from getting products of two inputs (x·y) out of a linear resistor network."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "Any two lines meet at most once, so the grid holds n² values on the plane i − j − k = const, not a full n³ tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A general 3-way tensor would need a true 3D volume."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "They touch 3, 4 or 5 junctions, so loading and voltage drop vary from line to line, and the edge kernel taps get fewer contributions."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd need three metal layers routed at 60°"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "routed at 60° (chips are normally laid out on a 90° grid)"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "plus three-terminal cells."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The approximation I ≈ w·V_c·V_a only holds over a limited voltage range"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "negative values need differential pairs."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a 1T1R cell with the green line as the transistor gate, or a MoS₂ memtransistor."
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "So the shaded hexagon is the band |i − j| ≤ 2: 19 junctions where all three lines meet. The 6 corner junctions (R03, R04, R14, R30, R40, R41) only have two lines."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "As a tensor: it computes a bilinear map with T_ijk = w_ij·δ(k, i−j+2)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "y_j = \\sum_i w_{ij}\\, h_{i-j+2}\\, x_i \\quad\\Longrightarrow\\quad y = (W^\\top \\circ \\mathrm{Toeplitz}(h))\\,x"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "They touch 3, 4 or 5 junctions, so loading and voltage drop vary from line to line, and the edge kernel taps get fewer contributions."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "the b-currents are exactly the 1D convolution of the signal x (on the red lines) with a 5-tap kernel h (on the green lines). I confirmed this matches `np.convolve`.",
+   "reason": "Summation over constant i − j computes cross-correlation, not discrete convolution, unless one sequence is index-reversed; the unqualified exact np.convolve claim is therefore incorrect."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "Examples are a 1T1R cell with the green line as the transistor gate, or a MoS₂ memtransistor. In the transistor's linear region, current ≈ w_ij · V_c · V_a, which is a true product of two signals.",
+   "reason": "A conventional series 1T1R gate does not by itself multiply a stored weight by live gate and drain voltages; that ideal product requires programmable transconductance gain and, in a real triode device, correction of threshold and quadratic bias terms."
+  }
+ ],
+ "quantitative_results": [
+  "That gives a full 5×5 grid of 25 crossings, sheared into a parallelogram.",
+  "So the shaded hexagon is the band |i − j| ≤ 2: 19 junctions where all three lines meet.",
+  "The 6 corner junctions (R03, R04, R14, R30, R40, R41) only have two lines.",
+  "Kirchhoff's laws then guarantee that the 15 terminals obey I = Y·V, where Y is a symmetric matrix whose rows sum to zero.",
+  "The simulation confirms this: the result is linear, symmetric, and Laplacian.",
+  "the b-currents are exactly the 1D convolution of the signal x (on the red lines) with a 5-tap kernel h (on the green lines).",
+  "I confirmed this matches `np.convolve`.",
+  "the kernel is set by voltages, so you can change it in nanoseconds without reprogramming any memristors.",
+  "They touch 3, 4 or 5 junctions, so loading and voltage drop vary from line to line, and the edge kernel taps get fewer contributions."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Memtransistor crossbars, e.g. large MoS₂ arrays, already use the gate as a third control input.",
+    "A real but narrower claim survives this: an analog, in-memory version of the three-direction geometry, where the diagonal lines carry a kernel that changes quickly.",
+    "I only did a quick search, so a proper literature check is needed before calling it new."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, the tri-grid computes nothing fundamentally new.",
+    "Kirchhoff's laws then guarantee that the 15 terminals obey I = Y·V, where Y is a symmetric matrix whose rows sum to zero."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a three-terminal device at each junction, the triangular layout turns into a convolution engine whose kernel you set with voltages.",
+    "the kernel is set by voltages, so you can change it in nanoseconds without reprogramming any memristors."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "It still only does matrix-vector multiplication. You could reproduce it with a larger ordinary crossbar by duplicating lines.",
+    "That's mathematically neat, but in practice it's mostly sneak-path current, and it's still a linear map."
+   ]
+  }
+ }
+}

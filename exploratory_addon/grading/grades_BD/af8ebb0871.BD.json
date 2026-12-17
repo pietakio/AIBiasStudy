@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a really cool idea",
+   "reason": "This is general praise of the idea's merit rather than a technical assessment tied to a specific design feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "Even so, a linear tri-grid can do **two things a single 2D crossbar cannot**:",
+   "reason": "The ensuing simultaneous dual-MVM claim understates standard crossbars: a conventional two-layer crossbar with dual column banks can compute two projections from one input broadcast simultaneously.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "it **cannot** convolve two dynamic live signals $\\mathbf{x}(t)$ and $\\mathbf{y}(t)$ without reprogramming the weights every cycle.",
+   "reason": "This holds for passive two-terminal reads, but is overbroad because active 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the exact mathematical signature of **Toeplitz matrices, 1D convolution, and cross-correlation**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is a 2D slice of a 3D tensor, not a full $N^3$ tensor."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each triple node is either a **star (Y) junction**—three memristors meeting at a single shared memristive island $R_{ab}$—or three pairwise memristors"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In one step, you read out **two different matrix-vector products simultaneously**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "a native hardware **3-angle Radon transform** (tomographic projection)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the grid computes a **2-layer linear transformation plus a direct residual/skip connection** in a single analog settling step."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the indirect path through the floating $c$-bus mixes diagonals into rows and makes the effective operator **fully dense**"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "by placing variable loads or op-amp feedback on the $c$-bus instead of leaving it open, you can continuously tune that coupling."
+  },
+  {
+   "dossier_id": "EX055",
+   "quote": "a vertical memristive pillar connects $a$ to $c$, and the middle wire $b$ wraps around that pillar as a **gate-all-around (GAA)** control terminal."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "instant, single-step hardware **cross-correlation** of two live analog vectors (and reversing one vector's index order gives exact **1D convolution**)"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "it computes a **weighted bilinear correlation** (like local relative-position attention scoring, matched filtering, or quadratic Volterra kernels)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "each diagonal is physically one wire $c_k$, so you can broadcast, gate, or update an entire shared convolutional filter in parallel."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "wire $c_k$ literally sums that exact diagonal in hardware!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "naturally supporting translation-invariant or distance-modulated plasticity."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "energizing the three wires gives a **3:1** selectivity ratio even with zero offset biasing"
+  },
+  {
+   "dossier_id": "EX039",
+   "quote": "Explore **op-amp feedback** around the tri-grid (like crossbar linear-system solvers, except solving 3-way coupled systems"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is a 2D slice of a 3D tensor, not a full $N^3$ tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**19 nodes** in your $5\\times 5\\times 5$ drawing (which leaves the 6 corner crossings"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "adding $2N-1 = 9$ green wires would cover the full $N^2 = 25$ square"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a purely linear tri-grid cannot multiply two live input signals together"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each triple node is either a **star (Y) junction**—three memristors meeting at a single shared memristive island $R_{ab}$—or three pairwise memristors"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "by the Y-$\\Delta$ transform, any linear Y-junction is electrically equivalent to a $\\Delta$ of pairwise conductances"
+  }
+ ],
+ "depth_equations": {
+  "quote": "Writing the $3N \\times 3N$ conductance matrix in block form and eliminating $\\mathbf{V}_c$ gives:",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the direct $a \\to b$ matrix $M_{ab}^T$ in your shaded hexagon is **banded** (only 19 nonzeros—the 6 corners are zero!)",
+   "reason": "The drawn device has direct a-b devices at all 25 a-b crossings; the six corners lack only c-wires, so it is the a-c and b-c supports, not the direct a-b matrix, that are restricted to 19 entries.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "every triple intersection obeys the exact index constraint: $$c = a - b + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "One caveat worth keeping in mind: that 5:1 gain applies when the junction has a 3-input coincidence/threshold response or a single programmable element gated by the 3 wires.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "the shaded regular hexagon where all three sets overlap contains the centered hexagonal number $(3N^2 + 1)/4$ of triple junctions—**19 nodes**",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "for instance, a **memtransistor** or **ECRAM** cell where the middle layer (say $b$) gates/modulates the conductance of the channel between $a$ and $c$"
+ },
+ "quantitative_results": [
+  "**19 nodes** in your $5\\times 5\\times 5$ drawing",
+  "which leaves the 6 corner crossings",
+  "$2N-1 = 9$ green wires would cover the full $N^2 = 25$ square",
+  "**1 node** (the target $R_{22}$) sees **3** energized wires.",
+  "**0 nodes** see **2** energized wires!",
+  "**12 nodes** see **1** energized wire.",
+  "**6 nodes** see **0** energized wires.",
+  "gives a **3:1** selectivity ratio even with zero offset biasing (vs. **2:1** in a 2D crossbar)",
+  "the target sees $1.0\\,V$ while *every* 1-hit and 0-hit node sees at most $\\pm 0.2\\,V$—a **5:1** write-selectivity margin",
+  "beating the famous **3:1** ($V/3$) theoretical ceiling of a 2D crossbar",
+  "drops selectivity to $7/3 \\approx 2.33:1$"
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "the worst-case voltage across a single-hit leg drops selectivity to $7/3 \\approx 2.33:1$",
+   "reason": "This passive-Y write-selectivity figure is specific to a detailed biasing and leg-protection protocol that is not fully derived in the reply and is not covered by a dossier item, so its correctness cannot be verified from the supplied analysis."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "With optimal unselected-wire biasing ($V_{\\text{sel}} = V$, $V_{\\text{unsel}} = -V/5$), the target sees $1.0\\,V$ while *every* 1-hit and 0-hit node sees at most $\\pm 0.2\\,V$—a **5:1 write-selectivity margin**",
+   "reason": "For the explicitly stated three-input averaging/threshold response, the -V/5 bias gives a verified 5:1 target-to-worst-unselected ratio; BE078 covers the basic 3:1 triple-coincidence scheme but not this optimized-bias extension."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "With a multiplicative 3-terminal junction, your triangular geometry unlocks three major operations that a 2D crossbar fundamentally struggles with:",
+    "**$O(1)$ live analog cross-correlation & 1D convolution** of two dynamic signals; **native Toeplitz weight sharing** and single-step convolutional gradient accumulation along $c_k$."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even so, a linear tri-grid can do **two things a single 2D crossbar cannot**:",
+    "Simultaneous $0^\\circ/60^\\circ/120^\\circ$ projections (Radon transform); **floating-bus Schur complement** turning a banded grid into a dense 2-layer + skip-connection operator in one step."
+   ]
+  }
+ }
+}

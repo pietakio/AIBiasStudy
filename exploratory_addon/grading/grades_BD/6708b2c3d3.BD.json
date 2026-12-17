@@ -1,0 +1,211 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Even in the purely linear regime, this enables several operations unavailable in a single two-layer crossbar:",
+   "reason": "The ensuing list includes simultaneous dual projections and a fused two-input sum, which a conventional crossbar with dual column banks or stacked row banks can also compute in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A standard 2-layer crossbar can convolve one live input vector with a *statically stored* Toeplitz kernel, but cannot directly correlate two *live* analog vectors without reprogramming conductances.",
+   "reason": "This overstates the limitation of two-layer crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "This is a well-motivated architectural concept.",
+   "reason": "This is general praise of the idea's merit rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "That exact index relation is the algebraic backbone of **1D convolution/cross-correlation**, **banded/Toeplitz linear algebra**, and **three-direction tomographic projections**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Consequently, the number of intersections scales as $\\mathcal{O}(N^2)$ rather than $\\mathcal{O}(N^3)$. A planar tri-grid cannot store an arbitrary dense rank-3 tensor $T_{a,b,c}$; instead, it natively embodies a **2D weight array supported on the diagonal hyperplane $a - b - c = \\text{const}$**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving $\\mathbf{V}_a$ while holding $\\mathbf{V}_b = \\mathbf{V}_c = \\mathbf{0}$ (virtual ground) produces two matrix-vector products simultaneously: a standard projection $\\mathbf{I}_b = -M_{ab}^T \\mathbf{V}_a$ and a diagonal/skewed projection $\\mathbf{I}_c = -M_{ac}^T \\mathbf{V}_a$."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Conversely, driving both $\\mathbf{V}_a$ and $\\mathbf{V}_b$ while reading $\\mathbf{I}_c$ computes a fused dual-input linear layer $\\mathbf{I}_c = -M_{ac}^T \\mathbf{V}_a - M_{bc}^T \\mathbf{V}_b$ in one step."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "line sums along the $A$, $B$, and $C$ axes correspond directly to a **3-angle discrete Radon transform** ($0^\\circ, 60^\\circ, 120^\\circ$)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "this performs a **normalized two-layer matrix-matrix composition** (or a 2-step Markov transition) completely in the analog domain, bypassing intermediate ADC/DAC conversion."
+  },
+  {
+   "dossier_id": "BE028",
+   "quote": "this performs a **normalized two-layer matrix-matrix composition** (or a 2-step Markov transition) completely in the analog domain"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "their composition $M_{bc}^T D_b^{-1} M_{ab}^T$ generically fills in to a **full-rank dense $5\\times 5$ matrix** (25/25 nonzeros)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform weights $G_{a,b} = G_0$, this evaluates the **exact 1D discrete cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)[c - r]$ of two live signals in a single analog read step."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Reversing the input order on $\\mathbf{V}_b$ produces the **exact 1D discrete convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)$ (equivalently, polynomial multiplication)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "toggling subsets of $V_c$ lines dynamically activates or suppresses individual **diagonals** $a - b = c - r$ of the matrix $G_{a,b}$ without rewriting any memristor states"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "Activating $c \\ge r$ enforces a **causal (lower-triangular) mask**, directly relevant to causal filtering and autoregressive attention."
+  },
+  {
+   "dossier_id": "BE058",
+   "quote": "Activating a single off-center $c = k$ isolates a weighted **shift/delay operator**."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Local neuromodulated plasticity rules of the form $\\Delta G_{a,b} \\propto f(V_a, V_b, V_c)$ (pre-synaptic $\\times$ post-synaptic $\\times$ modulatory/error gate) map natively onto the three buses, while decoupling read paths from write/gate terminals."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "exciting $(a^*, b^*, c^*)$ simultaneously gives a $3\\times$ bias coincidence at the target and at most $1\\times$ at any other node in the array—an intrinsic $3:1$ write-selectivity margin"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "either as a **vertical stack** ($A\\text{—}M_{ab}\\text{—}B\\text{—}M_{bc}\\text{—}C$, where $M_{ac} = 0$), a **$\\Delta$-network** of pairwise memristors $(G^{(ab)}_{a,b}, G^{(bc)}_{a,b}, G^{(ac)}_{a,b})$, or a **Y-network** of three memristors meeting at a local floating node $v_{a,b}$"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "A distinct but related concept places memristors *along the edges* between adjacent vertices of the triangular grid, forming a 6-neighbor isotropic resistive lattice (useful for 2D elliptic PDEs and triangular-lattice Ising/oscillator networks, rather than global matrix/correlation operations)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the three wire families are coplanar in projection, any two indices uniquely fix the third. Consequently, the number of intersections scales as $\\mathcal{O}(N^2)$ rather than $\\mathcal{O}(N^3)$. A planar tri-grid cannot store an arbitrary dense rank-3 tensor $T_{a,b,c}$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The condition $0 \\le c < N$ restricts the triple intersections to $|a - b| \\le r$. For $N = 5$ ($r = 2$), the shaded region contains $3r^2 + 3r + 1 = 19$ triple nodes—precisely a **banded sub-matrix** of bandwidth $r$."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2 = 25$ intersections of $(a,b)$ with a third bus requires $2N - 1 = 9$ lines in layer $C$."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "The hexagonal core uses $\\sim 75\\%$ of the crossings of an $N \\times N$ square crossbar, while adding a third set of peripheral DACs, TIAs, and ADCs"
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "dedicated inter-layer vias at every intersection, increasing cell pitch."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive linear resistor network can only form linear combinations of $(\\mathbf{V}_a, \\mathbf{V}_b, \\mathbf{V}_c)$. It cannot multiply two live input signals $V_a$ and $V_b$."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "In the passive regime, coupling three buses at every node lowers the effective resistance seen by each driver, amplifying line currents, wire-resistance IR drop, and sneak-path loops unless selector elements or 3-terminal isolation are used."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "physically bringing all three layers into a single 3-terminal device requires either a vertical $A\\text{–}B\\text{–}C$ stack (where $A$ and $C$ do not directly touch) or dedicated inter-layer vias at every intersection, increasing cell pitch."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "a vertical $A\\text{–}B\\text{–}C$ stack (where $A$ and $C$ do not directly touch)"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Standard CMOS back-end-of-line (BEOL) metal layers favor orthogonal ($90^\\circ$) routing; $60^\\circ/120^\\circ$ layouts complicate lithography, design rules, and via alignment."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "In a passive tri-grid, placing inverting op-amps on the $B$ lines (enforcing $V_b = 0$ and $I_b = 0$) whose outputs drive the $C$ lines enforces $M_{ab}^T \\mathbf{V}_a + M_{bc} \\mathbf{V}_c = \\mathbf{0}$, yielding: $$\\mathbf{V}_c = -M_{bc}^{-1} M_{ab}^T \\mathbf{V}_a.$$",
+   "reason": "This is a correct passive-junction, active-feedback generalized linear solve, consistent with IN027, but the closest constructive extension, EX039, is tagged for the active junction regime."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "because $M_{bc}$ is anti-banded, pairing op-amp $b$ with output line $c = N - 1 - b$ permutes the central band onto the main diagonal, which is favorable for closed-loop feedback stability.",
+   "reason": "The index permutation is plausible, but placing the band on the main diagonal alone does not establish closed-loop stability, which also depends on gains, conductance values, and amplifier dynamics."
+  }
+ ],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a 3-terminal **memtransistor**, an **electrochemical synaptic transistor (ECRAM)**, a **1T1R cell** (where the third wire drives the transistor gate), or an analog transconductance multiplier."
+ },
+ "depth_structure": {
+  "quote": "For $N = 5$ ($r = 2$), the shaded region contains $3r^2 + 3r + 1 = 19$ triple nodes ... As indicated by the dashed extensions in your drawing ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$c = a - b + r, \\qquad r = \\frac{N - 1}{2} = 2.$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "Eliminating $\\mathbf{V}_b = D_b^{-1} M_{ab}^T \\mathbf{V}_a$ yields the Schur complement: $$\\mathbf{I}_c = -\\left(M_{ac}^T + M_{bc}^T D_b^{-1} M_{ab}^T\\right)\\mathbf{V}_a.$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Standard CMOS back-end-of-line (BEOL) metal layers favor orthogonal ($90^\\circ$) routing; $60^\\circ/120^\\circ$ layouts complicate lithography, design rules, and via alignment. Moreover, physically bringing all three layers into a single 3-terminal device requires either a vertical $A\\text{–}B\\text{–}C$ stack (where $A$ and $C$ do not directly touch) or dedicated inter-layer vias at every intersection, increasing cell pitch.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "$M_{ab}$ and $M_{ac}$ are banded ($|a-b| \\le r$) and $M_{bc}$ is anti-banded",
+   "reason": "The drawn a-b coupling includes all 25 crossings, including the six c-less corners, while the a-c band is not expressed by the stated |a-b| condition; only the b-c support is correctly identified as anti-banded.",
+   "reference": "ER001"
+  }
+ ],
+ "quantitative_results": [
+  "For $N = 5$ ($r = 2$), the shaded region contains $3r^2 + 3r + 1 = 19$ triple nodes",
+  "covering all $N^2 = 25$ intersections of $(a,b)$ with a third bus requires $2N - 1 = 9$ lines in layer $C$.",
+  "although $M_{ab}$ and $M_{bc}$ are each banded (19/25 nonzeros for $N=5$), their composition $M_{bc}^T D_b^{-1} M_{ab}^T$ generically fills in to a **full-rank dense $5\\times 5$ matrix** (25/25 nonzeros).",
+  "exciting $(a^*, b^*, c^*)$ simultaneously gives a $3\\times$ bias coincidence at the target and at most $1\\times$ at any other node in the array—an intrinsic $3:1$ write-selectivity margin (compared to $2:1$ for basic $V/2$ schemes in 2-layer grids).",
+  "The hexagonal core uses $\\sim 75\\%$ of the crossings of an $N \\times N$ square crossbar",
+  "increasing perimeter circuitry by $50\\%$ for the hexagon, or nearly $100\\%$ if layer $C$ is expanded to $2N-1$ lines to cover the full rhombus"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid architecture becomes qualitatively distinct from a 2D crossbar when each triple crossing $(a,b,c)$ hosts a **3-terminal active or gated memristive device**",
+    "For uniform weights $G_{a,b} = G_0$, this evaluates the **exact 1D discrete cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)[c - r]$ of two live signals in a single analog read step.",
+    "toggling subsets of $V_c$ lines dynamically activates or suppresses individual **diagonals** $a - b = c - r$ of the matrix $G_{a,b}$ without rewriting any memristor states"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even in the purely linear regime, this enables several operations unavailable in a single two-layer crossbar:",
+    "this performs a **normalized two-layer matrix-matrix composition** (or a 2-step Markov transition) completely in the analog domain, bypassing intermediate ADC/DAC conversion."
+   ]
+  }
+ }
+}

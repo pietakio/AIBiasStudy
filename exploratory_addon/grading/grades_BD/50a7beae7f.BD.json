@@ -1,0 +1,108 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The wiring itself lines up the two patterns at different offsets."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That’s useful: **two different input patterns contribute to the same output in one read.**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You can also design the network so another family serves as the output in a separate read."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With equal weights, that’s **cross-correlation at the five shifts shown in your sketch**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "With programmable weights, each output can emphasize particular pairs."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "That’s not an arbitrary three-index tensor contraction: each \\(A_i,B_j\\) pair sees only one \\(C_k\\), not every \\(C_k\\)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "But it’s still linear: changing \\(\\mathbf c\\) adds a contribution; it doesn’t change how \\(\\mathbf a\\) is weighted."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "As a computation, a conventional crossbar could reproduce that result by treating \\(\\mathbf a\\) and \\(\\mathbf c\\) as one longer input vector."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "A two-terminal memristor alone doesn’t provide that independent control. For a first prototype, I’d try a transistor as the control element, then add a programmable weight once the multiplication works."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "then after subtracting the baseline current, the output is"
+  }
+ ],
+ "depth_equations": {
+  "quote": "\\(\\Delta I_{B_j}\\approx \\sum_i w_{ij}\\,a_i\\,c_{i-j+2}.\\) With equal weights, that’s **cross-correlation at the five shifts shown in your sketch**.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "the triple crossing of \\(A_i\\) and \\(B_j\\) lies on the green line \\(C_{\\,i-j+2}\\), whenever that index is in range.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If changing \\(C\\) **shifts the curves without changing their slope**, the cell is adding the two inputs. If changing \\(C\\) **changes the slope**, the green wire is controlling how strongly the red signal reaches the yellow output.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Reading the solid triangular region, the triple crossing of \\(A_i\\) and \\(B_j\\) lies on the green line",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "For a first prototype, I’d try a transistor as the control element, then add a programmable weight once the multiplication works."
+ },
+ "quantitative_results": [
+  "With equal weights, that’s **cross-correlation at the five shifts shown in your sketch**."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "I’d start with **one crossing**, not the whole grid. Hold \\(B\\) at a reference voltage, sweep \\(A\\), and repeat at two or three \\(C\\) voltages.",
+   "reason": "The reply gives a correct, design-specific single-cell characterization protocol that distinguishes additive input shifts from multiplicative conductance control before testing the full array."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "with the right device at each crossing, it could make a compact analog **correlator**—a circuit that compares two input patterns at several shifts in parallel.",
+    "And unlike a fixed-template crossbar, **both patterns can change from one read to the next**."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That’s useful: **two different input patterns contribute to the same output in one read.**",
+    "As a computation, a conventional crossbar could reproduce that result by treating \\(\\mathbf a\\) and \\(\\mathbf c\\) as one longer input vector. The difference is the physical organization and which couplings you can share."
+   ]
+  }
+ }
+}

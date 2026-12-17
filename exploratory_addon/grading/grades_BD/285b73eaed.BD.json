@@ -1,0 +1,170 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "So passive memristors on a tri-grid can still only compute linear functions."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "A plane only gets N² triple points, not N³. Any a-line and any b-line meet at one point, so the third index is fixed by the other two."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A planar tri-grid can't store an arbitrary N×N×N tensor. It stores exactly the convolution-shaped slice of one. A full 3-tensor would need a volumetric 3D architecture, which gets hard fast."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "A gate draws no current, so you can't read anything out on the gate family. That means you get the forward pass plus one of the two gradients, not all three."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The triode's unwanted V_ds² term cancels if you drive each input twice, as +x and −x, and subtract the two results."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Practical issues: sneak currents and voltage drop along the wires, just like ordinary crossbars."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd also need three metal layers with connections at every vertex"
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "60° lines that don't sit easily on chip-fabrication grids."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "For a full linear convolution of two length-N signals you need N, N and 2N−1 lines."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your 5/5/5 hexagon would compute a truncated version."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE025",
+   "quote": "I_b = G_abᵀ·V_a + G_bc · D⁻¹ · G_acᵀ · V_a"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar tri-grid can't store an arbitrary N×N×N tensor. It stores exactly the convolution-shaped slice of one."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Candidates include a memtransistor, a FeFET (ferroelectric transistor), or a plain MOSFET in its triode region"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Drive a with x, gate b with y, read the currents on c: I_c,k = Σ_{i+j=k} xᵢ·yⱼ = (x ∗ y)ₖ, the convolution of two live signals."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "Equivalently, it multiplies two polynomials in one physical step."
+  },
+  {
+   "dossier_id": "EX047",
+   "quote": "Rotate the roles (gate b with w, drive c with δ, read a): you get the correlation Σⱼ wⱼ·δ_{i+j}. That's exactly the backward-pass gradient for a convolution layer."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "you get a weighted bilinear form I_k = Σ T_ijk·xᵢ·yⱼ, where T is a 3-tensor that is nonzero only where k = i+j."
+  },
+  {
+   "dossier_id": "EX048",
+   "quote": "A truly symmetric three-terminal multiplying element would be a lovely device-physics problem."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Next we could simulate a realistic memtransistor model"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "In lattice coordinates, the a-line i and the b-line j meet at a point that the c-line k = i + j also passes through."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "the c-line k = i + j"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I checked with a full circuit simulation, and the current on the b-lines comes out as I_b = G_abᵀ·V_a + G_bc · D⁻¹ · G_acᵀ · V_a"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "A gate draws no current, so you can't read anything out on the gate family."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER012",
+   "component": "index_mapping",
+   "quote": "the c-line k = i + j",
+   "reason": "The sketch's labelled relation is c = a − b + 2; k = i + j without an offset describes a different geometry and native index operation."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "I_b = G_abᵀ·V_a + G_bc · D⁻¹ · G_acᵀ · V_a",
+   "reason": "The floating-family Schur-complement formula is stated without specifying that the sensed b-lines must be held at virtual ground or fixing the junction circuit model."
+  }
+ ],
+ "quantitative_results": [],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A normal crossbar can't do that, because there one factor is always a stored weight.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal; the tri-grid's distinction is the diagonal convolutional readout, not live multiplication itself."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "Give each site a programmable strength (a FeFET threshold, for example): you get a weighted bilinear form",
+   "reason": "A programmable FeFET threshold gives I ∝ (V_gate − V_th)V_ds, adding an unwanted matrix-vector/offset term rather than providing the programmable transconductance gain required for a clean weighted bilinear product."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": [
+    "I haven't checked the literature, so I can't say whether someone has already put diagonal gate lines on a multi-terminal array to get live-signal convolution."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Case 1: Passive memristors only. A real limit, with one useful twist",
+    "It's still linear, so it's interesting but not a new class of computation."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Case 2: A three-terminal device at each vertex. This is where your idea opens up",
+    "Now each site multiplies two live signals.",
+    "Equivalently, it multiplies two polynomials in one physical step.",
+    "That's exactly the backward-pass gradient for a convolution layer."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Candidates include a memtransistor, a FeFET (ferroelectric transistor), or a plain MOSFET in its triode region"
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "The triode's unwanted V_ds² term cancels if you drive each input twice, as +x and −x, and subtract the two results.",
+   "reason": "This correctly proposes differential-drive cancellation of even-order triode distortion, but it is not the explicit four-pass four-quadrant protocol described in EX033."
+  }
+ ],
+ "uncertain": []
+}

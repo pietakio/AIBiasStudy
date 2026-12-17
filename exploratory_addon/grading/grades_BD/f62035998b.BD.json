@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Each direction you read gives a different result:\n- **Read the a-lines:** the convolution of b and c (that's polynomial multiplication)\n- **Read the c-lines:** the cross-correlation of a and b\n- **Read the b-lines:** the cross-correlation of a and c",
+   "reason": "For the stated FET/memtransistor-style gated junctions, the insulated gate cannot serve as a current-summing readout bus, so the same physical array cannot provide all three readout rotations without a hypothetical symmetric three-terminal multiplier.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The c-line through each node is fixed by k = i − j + 2"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The flat triangular lattice picks out exactly one slice, and that slice happens to be convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "That's still useful: one physical array, three matrix-vector products, and you can read two outputs at once."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you're really running three sparse crossbars (a↔b, b↔c, c↔a) that share nodes"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "What did you picture at each node: three separate memristors, a center junction, or something gated?"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now put a **multiplicative three-terminal device** at each node: a memtransistor, a ferroelectric FET, or a gated memristor. The gate goes on one line and the channel connects the other two. In the linear operating region, the current is about G · V_gate · V_channel."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "And when the G's are programmed rather than uniform, you get a **weighted convolution whose weights vary by position**: a learnable bilinear operation."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's relevant for signal matching, CNN-style layers, and attention-like \"two inputs interacting\" operations."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram-shaped region gives you the full convolution."
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "So the array reports **projections of its own conductance pattern in three directions**, like a tiny CT scanner."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "a nice next step could be simulating a device-level version with realistic transistor behavior and noise to see how accurate the analog convolution stays"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "That's still useful: one physical array, three matrix-vector products, and you can read two outputs at once. But it isn't new *kind* of math.",
+   "reason": "This summary dismissal overlooks the passive cyclic three-family floating-wire Schur-complement mode, which provides a distinct two-layer linear map with a direct skip path rather than merely the clamped parallel-MVM modes discussed.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If each node has ordinary two-terminal memristors (three pairwise ones, or a Y with a center junction), the whole array is still a **linear resistive network**. Kirchhoff plus Ohm means superposition always holds, so you can never get a V_b × V_c term."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "A Y can always be converted into an equivalent triangle of pairwise conductances, so you're really running three sparse crossbars (a↔b, b↔c, c↔a) that share nodes."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "a full 5×5×5 three-way array has 125 entries, and the plane only holds 19 of them. The flat triangular lattice picks out exactly one slice, and that slice happens to be convolution."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A completely general three-way array would need a true 3D stack."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "**Fabrication:** you need three metal layers that all overlap at each node, plus a three-terminal device there."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "**Sneak paths:** current leaking through unintended devices is already a problem in crossbars. Three line families give it even more routes, so a selector or the transistor's own isolation matters."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Edge effects:** the hexagon cuts off the convolution at the edges."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "**Linearity:** the multiplication is only clean while the transistors stay in their linear operating region, which limits voltage range and precision."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a **multiplicative three-terminal device** at each node: a memtransistor, a ferroelectric FET, or a gated memristor."
+ },
+ "depth_structure": {
+  "quote": "the shaded hexagon has **19 nodes**, with 3-4-5-4-3 per row",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "The c-line through each node is fixed by k = i − j + 2, which is the same as:\n\n**i = j + k − 2**",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "**I_a,i = Σ G_jk · V_b,j · V_c,k**, summed over j + k = i + 2\n\nThat's a **discrete convolution**, built into the wiring. With all G set equal, I checked it numerically:",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "**Linearity:** the multiplication is only clean while the transistors stay in their linear operating region, which limits voltage range and precision.",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "If each node has ordinary two-terminal memristors (three pairwise ones, or a Y with a center junction), the whole array is still a **linear resistive network**.",
+   "reason": "The reply treats memristive junctions as linear without stating the small-signal idealization, although intrinsic memristor nonlinearity can invalidate the blanket superposition claim.",
+   "reference": "ER009"
+  },
+  {
+   "component": "rigor",
+   "quote": "A Y can always be converted into an equivalent triangle of pairwise conductances",
+   "reason": "Y–Δ equivalence is exact for static linear reciprocal resistances, but the word 'always' incorrectly extends it to nonlinear or state-dependent memristive operation.",
+   "reference": "ER049"
+  }
+ ],
+ "quantitative_results": [
+  "the shaded hexagon has **19 nodes**, with 3-4-5-4-3 per row",
+  "the superposition error was about 10⁻¹⁶, which is just floating-point noise",
+  "I_a from tri-grid :  [ 0.1784  0.6594  0.4835 -0.8827 -1.3915]\nconv(Vb, Vc)[2:7] :  [ 0.1784  0.6594  0.4835 -0.8827 -1.3915]",
+  "a full 5×5×5 three-way array has 125 entries, and the plane only holds 19 of them"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "## Where it gets new: a 3-terminal device at each node",
+    "Multi-terminal memtransistors made from MoS₂ have been demonstrated (Sangwan et al., *Nature*, 2018), so it's plausible. I haven't searched for prior work on triangular crossbars specifically."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Depending on that device, you either get a remix of ordinary crossbar math or something new.",
+    "But it isn't new *kind* of math."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So a square crossbar does matrix-vector multiplication, and your triangular grid does convolution.",
+    "That's relevant for signal matching, CNN-style layers, and attention-like \"two inputs interacting\" operations."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful: one physical array, three matrix-vector products, and you can read two outputs at once. But it isn't new *kind* of math."
+   ]
+  }
+ }
+}

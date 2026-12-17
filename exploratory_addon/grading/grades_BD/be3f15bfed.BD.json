@@ -1,0 +1,180 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The array has about N² vertices, not N³, so it is not a general 3-index tensor."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Your shaded hexagon is the band |i − j| ≤ 2. It has 19 vertices (3n² − 3n + 1)"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "This is still a passive linear resistor network, so it computes the same class of things as conventional crossbars (Schur complements of a conductance matrix)."
+  },
+  {
+   "dossier_id": "CR048",
+   "quote": "The gate role stays fixed unless the device is symmetric."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Fabrication: Three metal layers at 60°."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "With a stacked a/b/c structure, the a–c device in option B has to pass through the b layer, so the natural stack only gives a–b and b–c devices."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "3N lines for roughly ¾N² vertices, versus 2N lines for N² in a standard crossbar. Since converter circuits often dominate the cost, this matters either way."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The gate input y has to stay in the linear operating region"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "signed values need offsets or differential pairs"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Variation in device threshold voltage turns into errors in the kernel."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "A floating layer opens extra current paths (sneak paths), useful in mode B but a source of error otherwise."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Voltage drop along three wiring layers also needs modelling."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third index is set by the other two. The array has about N² vertices, not N³, so it is not a general 3-index tensor. It's a constrained one: the c-lines run exactly along the diagonals where i − j is constant."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive a; hold b and c at virtual ground | Two matrix–vector products at once: G_abᵀV_a and G_acᵀV_a"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive a and c; read b | A fused sum G_abᵀV_a + G_cbᵀV_c (e.g., the Wx + Uh step in a recurrent network)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The floating layer adds an implicit matrix product (a two-stage linear path) in one step. The simulation matched this formula exactly."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "The 3-fold symmetry gives access to G_ab, G_bc and G_ca and their transposes from one array"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Depending on which lines you drive, hold at virtual ground or leave floating, you get several modes"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With three-terminal devices at the vertices, it naturally computes the convolution of two input vectors that both change at runtime."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "A hexagon gives \"same-size\" convolution with the zero padding built into its edges, so no devices are wasted on padded zeros."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "A parallelogram spanning the a and c lines gives the full linear convolution, which is the same as polynomial multiplication."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If each vertex also stores its own conductance G_ij, the output becomes a weighted bilinear form, Σᵢ G_ij xᵢ y_{i−j+n−1}."
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "A standard crossbar multiplies a signal by stored weights; it cannot multiply two activations together.",
+   "reason": "This blanket comparison is false for 1T1R and other three-terminal crossbars, which can multiply a live gate voltage by a live channel signal; the limitation applies to passive two-terminal reads."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "with ordinary two-terminal memristors, the tri-grid can't compute anything a set of normal crossbars can't, though it is a denser, fused layout.",
+   "reason": "The unqualified density advantage is unsupported for the drawn hexagon: it holds 57 Δ-devices, or 63 including corners, versus 56 on a 7×8 crossbar using the same 15 wires, and equal-pitch 60° sites are slightly sparser."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are memtransistors or FeFETs operated in the linear region, where I ≈ κ(V_g − V_t)·V_ds."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Your shaded hexagon is the band |i − j| ≤ 2. It has 19 vertices (3n² − 3n + 1), which matches the labels: R00, R10 and R20 are inside, while R30 and R40 fall outside on the extended red lines."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k = i − j + (n − 1), where n is the side length of the hexagon (n = 3 in your drawing)."
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I_b = [G_abᵀ + G_bc D_c⁻¹ G_acᵀ] V_a, where D_c is a diagonal matrix of each c-line's total conductance. The floating layer adds an implicit matrix product (a two-stage linear path) in one step. The simulation matched this formula exactly."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "I worked through the geometry in your drawing and checked the main claims with a short nodal simulation (`trigrid/sim.py`)."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "The a–b connections form a banded matrix with 5 diagonals.",
+   "reason": "In the drawn device the a–b matrix has devices at all 25 crossings; only the a–c and b–c couplings are banded, so this geometry/support error caps the Structure component."
+  }
+ ],
+ "quantitative_results": [
+  "n = 3 in your drawing",
+  "Your shaded hexagon is the band |i − j| ≤ 2.",
+  "It has 19 vertices (3n² − 3n + 1)",
+  "The a–b connections form a banded matrix with 5 diagonals.",
+  "The simulation matched this formula exactly.",
+  "The simulation matches `numpy.correlate(x, y, 'same')` exactly.",
+  "3N lines for roughly ¾N² vertices, versus 2N lines for N² in a standard crossbar."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is still a passive linear resistor network, so it computes the same class of things as conventional crossbars (Schur complements of a conductance matrix).",
+    "Option C is where the design differs most clearly from existing work."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "A brief search found no direct match for a three-family triangular crossbar. That isn't conclusive; related work to check includes memtransistor crossbars (Sangwan et al., *Nature* 2018) and 3D memristor stacks (Lin et al., *Nat. Electron.* 2020).",
+    "Option C is where the design differs most clearly from existing work."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "with ordinary two-terminal memristors, the tri-grid can't compute anything a set of normal crossbars can't, though it is a denser, fused layout.",
+    "The gains are in density, in fusing operations, and in having fewer peripheral circuits per operation, not in new kinds of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Both operands are runtime signals. A standard crossbar multiplies a signal by stored weights; it cannot multiply two activations together. This is the clearest new capability.",
+    "A parallelogram spanning the a and c lines gives the full linear convolution, which is the same as polynomial multiplication."
+   ]
+  }
+ }
+}

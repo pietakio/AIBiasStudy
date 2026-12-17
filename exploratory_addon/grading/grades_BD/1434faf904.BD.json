@@ -1,0 +1,192 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A 2-layer crossbar can only correlate a live signal against *pre-programmed* weights.",
+   "reason": "This blanket comparison is false for 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In linear algebra and signal processing, constant diagonals are the exact signature of **Toeplitz matrices, convolutions, correlations, and 1D PDE stencils**!"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "slicing it perpendicular to its body diagonal along the plane $i - j - k = -2$ cuts out **your exact 19-node regular hexagon**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The hexagonal symmetry naturally favors *local / banded / convolutional / PDE* structure ($|i-j| \\le r$) rather than arbitrary dense all-to-all matrices"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In **one single clock cycle**, you read out *two different* linear transforms of $\\mathbf{V}_a$ from the exact same physical weights $W_{ij}$"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "your symmetric tri-grid packs **6 coupled linear operators** ($M_{ab}, M_{ab}^T, M_{bc}, M_{bc}^T, M_{ca}, M_{ca}^T$) into the exact same 19 nodes!"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading wire sums across all 3 angles at $60^\\circ$ is literally a hardware **3-angle discrete Radon transform**!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Mathematically, that takes the **Schur complement**:\n $$M_{ab}^{\\text{eff}} = M_{ab} + M_{ac}\\, D_c^{-1}\\, M_{bc}^T$$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "Suddenly **all the missing corner entries fill in** with non-local coupling!"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "By tweaking just **5 edge knobs** (without touching a single memristor weight!), you can smoothly morph the effective matrix from strictly local/banded ($Y_c \\to \\infty$) to dense/non-local ($Y_c = 0$)!"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$B$ becomes a **shared analog summing bus**: $I_b = W^{(1)} V_a + W^{(2)}_{\\text{diag}} V_c$"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "summing a standard multiply and a diagonal-shifted multiply on the same wire"
+  },
+  {
+   "dossier_id": "EX028",
+   "quote": "If instead you put an **analog activation circuit (like ReLU)** at the $B$ terminals, or let $B$ float passively, signals cascade $A \\to B \\to C$ — making it a **vertically folded 2-layer network**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Now the conductance at node $(i,j)$ is *both* a stored memristive weight $W_{ij}$ *and* modulated by the live gate voltage $V_{c_k}$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Your tri-grid correlates **two real-time live signals directly** without reprogramming anything!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With general stored weights $W_{ij}$, it computes a **diagonal-sliced 3rd-order tensor contraction**."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "feed the *same* signal $\\mathbf{x}$ into both $A$ and $C$ ($V_a = V_c = \\mathbf{x}$) and you get a **quadratic / autocorrelation / Volterra filter**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "your tri-grid brings **all three signals** straight to the junction!"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "having a diagonal gate wire $c_k$ is *also* a built-in selector line, which can actually *help* with sneak paths compared to a bare passive 2-terminal crossbar!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "because all three wire families still live in a **2D plane**, their indices can't vary independently."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "which is why those 6 outer nodes ($R_{04}, R_{14}, R_{03}$ and $R_{30}, R_{40}, R_{41}$) fall outside your shaded hexagon!"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you wanted to cover all 25 nodes of the full $5\\times 5$ square, you'd need $2N-1 = 9$ green wires of uneven lengths $1,2,3,4,5,4,3,2,1$."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Passive linear resistors can never multiply two *live* input voltages ($V_a \\cdot V_c$)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "like a Y-junction, which by the Y-$\\Delta$ transform is equivalent to pairwise conductances between $a\\text{–}b$, $b\\text{–}c$, and $c\\text{–}a$"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "**But** real 3-terminal memristive devices exist (like 2D-material $\\text{MoS}_2$ **memtransistors**, or **ECRAM** / electrochemical organic transistors)! Put one at each triple intersection $(i, j, k)$"
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "if you put 5 tiny tunable boundary loads $Y_c = \\text{diag}(y_0,\\dots,y_4)$ at the $C$ terminals, you get $M_{ab}^{\\text{eff}}(Y_c) = M_{ab} + M_{ac}(D_c + Y_c)^{-1} M_{bc}^T$.",
+   "reason": "Continuously tunable boundary admittances provide a correct five-parameter Schur-complement control extension beyond the dossier's discrete grounding, floating, and driving modes."
+  },
+  {
+   "kind": "critique",
+   "quote": "Getting three wires to meet cleanly at one node without unwanted capacitive crosstalk or sneak paths is nontrivial",
+   "reason": "Capacitive coupling among three coincident wire families is a specific, physically plausible junction parasitic not explicitly covered by the listed critique items."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "real 3-terminal memristive devices exist (like 2D-material $\\text{MoS}_2$ **memtransistors**, or **ECRAM** / electrochemical organic transistors)!"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "cuts out **your exact 19-node regular hexagon** ... which is why those 6 outer nodes ($R_{04}, R_{14}, R_{03}$ and $R_{30}, R_{40}, R_{41}$) fall outside your shaded hexagon!"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Every single triple-intersection obeys the exact linear rule:\n$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$M_{ab}^{\\text{eff}} = M_{ab} + M_{ac}\\, D_c^{-1}\\, M_{bc}^T$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "By tweaking just **5 edge knobs** (without touching a single memristor weight!), you can smoothly morph the effective matrix from strictly local/banded ($Y_c \\to \\infty$) to dense/non-local ($Y_c = 0$)!"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "1. **Live Signal-to-Signal Convolution / Cross-Correlation!**",
+   "reason": "The constant-difference sum is cross-correlation, and the reply presents convolution and correlation interchangeably without noting the index reversal required for discrete convolution."
+  }
+ ],
+ "quantitative_results": [
+  "your exact 19-node regular hexagon",
+  "($|i - j| \\le 2$, a pentadiagonal matrix)",
+  "which is why those 6 outer nodes ($R_{04}, R_{14}, R_{03}$ and $R_{30}, R_{40}, R_{41}$) fall outside your shaded hexagon!",
+  "each has wire counts of **$3, 4, 5, 4, 3$** nodes!",
+  "If you wanted to cover all 25 nodes of the full $5\\times 5$ square, you'd need $2N-1 = 9$ green wires of uneven lengths $1,2,3,4,5,4,3,2,1$.",
+  "your symmetric tri-grid packs **6 coupled linear operators**",
+  "if you put 5 tiny tunable boundary loads"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Regime C (3-terminal memtransistors doing live signal-to-signal convolution & Volterra filtering) paired with Regime A's floating-layer Schur morphing feels like a genuinely fresh design space"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "Regime C (3-terminal memtransistors doing live signal-to-signal convolution & Volterra filtering) paired with Regime A's floating-layer Schur morphing feels like a genuinely fresh design space"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Now here is where your tri-grid computes something a 2-layer crossbar **fundamentally cannot do in one shot**!",
+    "Regime C (3-terminal memtransistors doing live signal-to-signal convolution & Volterra filtering)"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "but it gains three brand-new superpowers over a 2D crossbar",
+    "The \"Floating Layer\" Trick (Reconfigurable Effective Matrix Without Reprogramming!)"
+   ]
+  }
+ }
+}

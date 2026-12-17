@@ -1,0 +1,141 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The key structural fact: if you lay the (i, j) grid out as a matrix, **each green line collects one diagonal of it.**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "You get two or three matrix-vector products from one physical array, and you can read in three directions, which helps training."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all K = 1, that's the **cross-correlation of the two live input signals**."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a well-known pain point for analog in-memory computing, for example in transformer attention or correlating two sensor streams."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "If you tilt the green lines the other way, you get k = i + j instead, which is **convolution**"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "i.e. polynomial multiplication, computed in a single step."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Say each junction is a little star of three resistors tied to a shared center point, or a triangle of three two-terminal memristors."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "But it's the *same kind* of computation a normal crossbar does, just with a special shape.",
+   "reason": "This summary dismisses passive operation as merely crossbar-like while overlooking the cyclic floating-family Schur-complement mode with its direct skip path.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "**It isn't a general three-way (tensor) operation:** a 2D layer only gets one slice of one, the diagonal structure."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**19 points where all three lines meet.** Your hexagon is exactly the set where 0 ≤ i−j+2 ≤ 4. The R30, R40, R03, R04 you labeled out past the corners are places where only two lines cross."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Kirchhoff's laws are linear, so the green-line currents can only ever be **weighted sums of the a- and b-voltages**. The two inputs never multiply each other."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "(A star of three resistors can always be swapped for an equivalent triangle, so no clever wiring gets around this.)"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "more unwanted \"sneak\" current paths"
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "There's also an unwanted x²/2 term, but running each input at +x and −x and taking the difference cancels it."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "threshold-voltage drift between devices"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "three wire layers meeting at one device"
+  }
+ ],
+ "depth_equations": {
+  "quote": "**z_k = Σ_{i−j=k−2} K_ij · x_i · y_j**",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Kirchhoff's laws are linear, so the green-line currents can only ever be **weighted sums of the a- and b-voltages**.",
+   "reason": "Kirchhoff's laws alone do not make a memristive network linear; this conclusion requires an explicit ohmic or small-signal linear-device assumption and does not generally hold for nonlinear memristor I–V characteristics.",
+   "reference": "ER009"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Going by your labels, line aᵢ crosses line bⱼ at R_ij, and the green line through that point is **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Physics headaches:** three wire layers meeting at one device, more unwanted \"sneak\" current paths, transistor nonlinearity, and threshold-voltage drift between devices.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**19 points where all three lines meet.** Your hexagon is exactly the set where 0 ≤ i−j+2 ≤ 4.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a **memtransistor** at each junction: the a-line is the drain, the b-line is the gate, and the green line is the source, held at virtual ground."
+ },
+ "quantitative_results": [
+  "**19 points where all three lines meet.**",
+  "I(x,y) − I(x,0) − I(0,y) = 1.7×10⁻¹⁶",
+  "tri-grid c-lines : [-0.4338 -0.9787  1.5641  1.5794 -0.0923]\nnp.correlate     : [-0.4338 -0.9787  1.5641  1.5794 -0.0923]"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "multi-terminal memtransistor arrays are real (Hersam's group showed MoS₂ memtransistors in *Nature*, 2018). In-memory convolution also exists, usually by unrolling a fixed kernel into a matrix.",
+    "I don't know of this exact three-family triangular layout, but I haven't searched yet, so please don't treat it as unexplored until we do."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "### Option B: a three-terminal device → something genuinely different",
+    "Normal crossbars are great at *stored weights × a signal*. They're awkward at **signal × signal**, because both operands change on every step.",
+    "Your geometry naturally sorts all the xᵢyⱼ products into the diagonal groups that correlation needs, with no extra routing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "That's still useful. You get two or three matrix-vector products from one physical array, and you can read in three directions, which helps training.",
+    "But it's the *same kind* of computation a normal crossbar does, just with a special shape."
+   ]
+  }
+ }
+}

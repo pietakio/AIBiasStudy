@@ -1,0 +1,185 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In the tri-grid, each diagonal is physically linked by a dedicated wire $c_k$, allowing direct diagonal readout or shared-diagonal programming."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar tri-grid cannot store an arbitrary dense 3rd-order tensor $T_{ijk}$; instead, it natively embeds the **2D diagonal/convolution manifold**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "corresponding in $(i, j)$ coordinates to a **banded matrix** with $|i - j| \\le m - 1$ (pentadiagonal for $N = 5$)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving $V_a$ while holding both $V_b = 0$ and $V_c = 0$ (virtual grounds) yields two distinct matrix-vector products simultaneously in $O(1)$ time from one shared physical array"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving two buses ($V_a$ and $V_b$) while sensing the third ($I_c$ at virtual ground) produces a **linear superposition**"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This evaluates a **two-layer matrix composition plus a direct skip (residual) path** in a single analog settling step, with no intermediate ADC/DAC conversion."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the indirect $a \\to c \\to b$ path via floating diagonal wires couples non-intersecting pairs (such as $a_0$ and $b_4$ through $c_0$), producing a **dense $5 \\times 5$ effective operator**."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "Terminating the $c$-bus with **analog nonlinearities** (e.g., op-amp ReLU/tanh or diode clamps) turns one tri-grid tile into a folded **two-layer nonlinear network with a hardware skip connection**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform weights ($W_{ij} = 1$), $I_{ck}$ is the **exact discrete cross-correlation** $(V_a \\star V_b)[k]$"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "centered `same`-mode correlation for the hexagonal array, or full correlation with $2N - 1$ $c$-lines"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "With arbitrary programmed weights $W_{ij}$, the array computes a **weighted bilinear convolution** (a banded 3-tensor contraction, useful for Volterra kernels, time-varying matched filtering, and localized attention/correlation scoring)."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "Applying $V_a = \\mathbf{x}$ and $V_b = \\boldsymbol{\\delta}$ directly produces the exact diagonal-summed kernel gradient on $I_c$ in a single analog pass."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A third terminal at each junction enables **3-factor learning rules** ($\\Delta W_{ij} \\propto f(V_{ai}, V_{bj}, V_{ck})$, such as neuromodulated or error-gated plasticity)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "coincidence-gated programming that can substantially reduce half-select write disturbance compared to passive 2-terminal crossbars."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid cannot store an arbitrary dense 3rd-order tensor $T_{ijk}$; instead, it natively embeds the **2D diagonal/convolution manifold**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Using $N$ lines per family yields $3m^2 - 3m + 1$ triple intersections ($19$ nodes for $N = 5$), corresponding in $(i, j)$ coordinates to a **banded matrix**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all $N^2$ entries of a dense $N \\times N$ matrix requires $2N - 1$ wires in the $c$-layer"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because Ohm's and Kirchhoff's laws are strictly linear, driving two buses ($V_a$ and $V_b$) while sensing the third ($I_c$ at virtual ground) produces a **linear superposition** ($I_c = M_{ac}^T V_a + M_{bc}^T V_b$), *not* a multiplicative product $V_{ai} V_{bj}$."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "which by the Y–$\\Delta$ transformation is strictly equivalent to pairwise conductances"
+  },
+  {
+   "dossier_id": "CR059",
+   "quote": "In a 3-layer triple-crossing grid, lateral overlay error between Layer C and Layers A/B splits a single triple junction into a small triangle of three separate pairwise crossings."
+  },
+  {
+   "dossier_id": "CR011",
+   "quote": "In the hexagonal geometry, central diagonals (e.g., $c_2$, 5 nodes) have greater wire length, series resistance, and capacitive fan-in than outer diagonals ($c_0, c_4$, 3 nodes). This introduces index-dependent RC delays and IR-drop skew unless compensated."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "In a passive Y/$\\Delta$ network, finite wire or driver impedance creates sneak paths coupling all three layers, tightening the requirements on virtual-ground transimpedance amplifiers (TIAs) and selector devices."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "operation within the deep triode region (limiting signal swing and SNR)"
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "Clean analog multiplication $I \\propto W_{ij} V_{ai} V_{bj}$ requires tight control over threshold-voltage ($V_{\\text{th}}$) variation"
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "differential encoding for signed inputs/weights."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,\\text{out}} = \\Big((G^{ab})^T + M_{bc}\\,(D_c + Y_L)^{-1} M_{ac}^T\\Big) V_a,$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "even though $G^{ab}$ has only $19$ nonzero banded entries inside the hexagon",
+   "reason": "The drawn device has a-b devices at all 25 a-b crossings, including the six corners; only the a-c and b-c supports are restricted to the 19 triple junctions.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "a **vertical A–B–C sandwich** (a memristor between $a_i$ and $b_j$ stacked on a memristor between $b_j$ and $c_k$, sharing the middle electrode $b_j$)",
+   "reason": "The subsequently claimed dual-projection and floating-layer composition modes require direct a-c coupling, which is absent from this a-b/b-c sandwich, so those nontrivial modes do not apply to both stated junction models.",
+   "reference": "ER045"
+  },
+  {
+   "component": "rigor",
+   "quote": "such as a **memtransistor**, **floating-gate FET**, **ECRAM cell**, or **1T1R structure**",
+   "reason": "A conventional 1T1R selector cell does not generally provide an analog channel conductance proportional to the stored memristor weight times the gate voltage, unlike the programmable-transconductance device assumed by the multiplication equation.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$k = i - j + 2$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "To evaluate feasibility, four physical constraints should be considered early:",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Using $N$ lines per family yields $3m^2 - 3m + 1$ triple intersections ($19$ nodes for $N = 5$)",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a **memtransistor**, **floating-gate FET**, **ECRAM cell**, or **1T1R structure**"
+ },
+ "quantitative_results": [
+  "Using $N$ lines per family yields $3m^2 - 3m + 1$ triple intersections ($19$ nodes for $N = 5$)",
+  "The six outer dashed crossings ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) are pairwise $(a, b)$ intersections only.",
+  "even though $G^{ab}$ has only $19$ nonzero banded entries inside the hexagon",
+  "producing a **dense $5 \\times 5$ effective operator**",
+  "central diagonals (e.g., $c_2$, 5 nodes) have greater wire length, series resistance, and capacitive fan-in than outer diagonals ($c_0, c_4$, 3 nodes)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The most substantial departure from standard 2D crossbars occurs if each triple crossing $(i, j, k)$ contains a **three-terminal programmable element**",
+    "This unlocks three capabilities that a standard 2D memristor crossbar cannot perform in a single step"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even within strict linearity, however, the tri-grid provides three operations distinct from a standard 2D crossbar",
+    "This evaluates a **two-layer matrix composition plus a direct skip (residual) path** in a single analog settling step, with no intermediate ADC/DAC conversion."
+   ]
+  }
+ }
+}

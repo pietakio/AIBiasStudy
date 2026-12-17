@@ -1,0 +1,170 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Even in this purely linear passive regime, though, your tri-grid does at least **three things a 2D crossbar cannot**:",
+   "reason": "The first listed capability, simultaneous dual matrix-vector projections, can also be performed by a conventional crossbar with dual column banks, so the blanket comparison understates standard crossbars.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "**All Three Passes of Convolutional Backpropagation on the *Exact Same* Grid!!**",
+   "reason": "A standard insulated-gate memtransistor cannot read current on its gate family, so rotating all three roles on the same asymmetric device does not provide all three readouts without an explicitly symmetric three-terminal multiplier.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Notice what $a - b = \\text{const}$ actually *is* in linear algebra: **it's the diagonals of the matrix** — which is also the exact index rule of **1D cross-correlation and convolution**!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive voltages $\\mathbf{V}_a$ on the pink lines, and hold **both** $b$ and $c$ at virtual ground ($V_b = V_c = 0$). In **one single analog step**, you simultaneously read:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "With a uniform bias ($V_a = 1$), you literally read out tomographic projections of the 2D conductance image at $0^\\circ, 60^\\circ, 120^\\circ$ directly in hardware!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "In a **single** analog settling time — with **zero** intermediate ADCs or DACs — it computes a **two-layer linear network plus a residual skip connection**!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the 2-hop path $a \\to c \\to b$ **fills in the entire $5\\times 5$ matrix**!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you attach simple analog nonlinearities/ReLUs to the ends of the floating layer, it's a true 2-layer neural net in one stack!"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any of the three wire sets can be dynamically switched between *input*, *virtual-ground readout*, or *floating hidden layer*"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your hexagon boundary is literally zero-padded `mode='same'` correlation!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Put a live input signal $\\mathbf{x}$ on the $a$-wires and a live kernel $\\mathbf{w}$ on the $c$-wires (with uniform $g_{ab}=1$)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the exact 2D diagonal slice of a 3-tensor $T_{abc} = g_{ab}\\,\\delta_{c,a-b+2}$"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "And if $g_{ab}$ *also* varies across the hexagon, it computes a **non-stationary / locally windowed bilinear contraction**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your $c$-wire physically threads a third signal right through the synapse — and because it runs along a diagonal, a single $c$-wire can also broadcast a shared update/modulation across an entire Toeplitz diagonal at once!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you can upgrade 2D crossbars' painful \"half-select\" ($2:1$ voltage margin) to a **\"third-select\" ($3:1$ margin)** or hard gate-shutoff!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "if every intersection is made purely of linear ohmic resistors/memristors, Ohm's law is linear, so by superposition you can't directly multiply $V_a \\cdot V_b$ into $I_c$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "it naturally carves out a **banded matrix** ($|a-b| \\le 2$), trimming the 6 corner nodes you left outside ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover all $N^2$ crossings of $a$ and $b$, you'd need $2N-1 = 9$ green lines."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "**Lithography**: $60^\\circ$ non-Manhattan routing is trickier for standard silicon fabs"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "In the purely passive linear version, 3-way coupling creates more parallel return paths than a 2D crossbar"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "so wire resistance (IR drop) has to be managed carefully if scaling up."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "you put a **3-terminal memtransistor** (a real device people already fabricate with 2D materials like $\\text{MoS}_2$!)"
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "It explains why your shaded region is a hexagon of **19** nodes ... trimming the 6 corner nodes you left outside"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$c = 2 + a - b \\qquad \\text{(or symmetrically, } \\tilde{a} - \\tilde{b} - \\tilde{c} = 0 \\text{ centered at } 0\\text{)}$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$\\mathbf{G}_{\\text{eff}} = \\underbrace{\\mathbf{G}_{ab}^T}_{\\text{direct skip connection}} + \\underbrace{\\mathbf{G}_{bc} \\mathbf{D}_c^{-1} \\mathbf{G}_{ac}^T}_{\\text{2-hop matrix product } a \\to c \\to b}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Quick caveat I caught in simulation: if it's just a floating passive 3-resistor star with no substrate reference, the internal branch voltage margin stays $2:1$, so you do need either a substrate reference or a 3-terminal gate to get that $3:1$ win."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "even though direct $\\mathbf{G}_{ab}$ is banded (zeros in the corners of your hexagon)",
+   "reason": "The drawn device has a-b devices at all 25 crossings, including the six corners; only the a-c and b-c supports are banded."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "Your tri-grid does **live signal $\\star$ live signal** (matched filtering, autocorrelation, polynomial multiplication) in one shot!",
+   "reason": "The constant-difference indexing computes cross-correlation; polynomial multiplication requires discrete convolution with one sequence index-reversed."
+  }
+ ],
+ "quantitative_results": [
+  "your shaded region is a hexagon of **19** nodes",
+  "instead of all $5\\times 5 = 25$",
+  "trimming the 6 corner nodes you left outside",
+  "you'd need $2N-1 = 9$ green lines",
+  "it matches `numpy.correlate(x, w, mode='same')` **to machine precision**",
+  "I checked all three against numerical finite-difference gradients — exact match!",
+  "**zero** other nodes share two wires with it",
+  "you can upgrade 2D crossbars' painful \"half-select\" ($2:1$ voltage margin) to a **\"third-select\" ($3:1$ margin)**",
+  "the internal branch voltage margin stays $2:1$"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Single-Cycle Analog Convolution & Cross-Correlation of Two *Live* Signals**",
+    "**All Three Passes of Convolutional Backpropagation on the *Exact Same* Grid!!**",
+    "That opens up two cool neuromorphic/hardware perks:"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even in this purely linear passive regime, though, your tri-grid does at least **three things a 2D crossbar cannot**:"
+   ]
+  }
+ }
+}

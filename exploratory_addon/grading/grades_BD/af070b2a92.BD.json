@@ -1,0 +1,182 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A flat grid still has about N² junctions. It can't store a full 3-index table of N³ values, only a flat \"slice\" of one: 19 of the 125 possible (i,j,k) entries."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon has **19 triple junctions**. The other 6 a–b crossings (R30, R40, R41, R03, R04, R14) have no c-line through them."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "With 2N−1 c-lines, one per diagonal, you get the full correlation"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "No linear passive network can multiply two inputs together, so there's no hidden \"tensor computation\" here."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "But a normal crossbar with some cells left at zero does the same job."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Say each junction has a memristor from each wire to a shared floating point (a \"star\"), or one between each pair of wires (a \"triangle\")."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the standard star–triangle (Y–Δ) conversion, the grid is equivalent to ordinary pairwise crossbars (a–b, a–c, b–c)."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "With three line families, current has more unintended paths, so you'd probably need selector devices or a transistor at each junction."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real transistors aren't neat multipliers, so you'd have to work in a narrow operating range."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If a, b and c sit at three heights, the middle layer is physically between the other two, so a direct a–c device is awkward."
+  },
+  {
+   "dossier_id": "CR058",
+   "quote": "That avoids the three-electrode-per-device problem but loses the triple junctions."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Any two lines fix the third. The c-lines are really the **diagonals** of an ordinary a×b crossbar."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A flat grid still has about N² junctions. It can't store a full 3-index table of N³ values, only a flat \"slice\" of one: 19 of the 125 possible (i,j,k) entries."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "With 2N−1 c-lines, one per diagonal, you get the full correlation, which is the same as multiplying two polynomials or a 1-D convolution."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You do get small conveniences, like one input giving two different outputs at once (on the b- and c-lines)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now suppose the junction is a **three-terminal device**: the b-line acts like a gate that sets how much current flows from a to c. Roughly, current = g × V_b × V_a."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "That's a known weak spot for crossbars, for example the query·key products in transformer attention, where neither side is stored in advance."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Say each junction has a memristor from each wire to a shared floating point (a \"star\"), or one between each pair of wires (a \"triangle\")."
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "**Shift the c-lines by half a spacing** so the three lines never meet at one point. Each pair then crosses at its own spot, giving a kagome pattern."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Options include simulating realistic device nonlinearity and noise, extending to 2-D convolution, or sketching how it would compute attention scores."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "reference": "ER055-contradiction",
+   "quote": "If the devices are ordinary passive memristors, it's still a standard crossbar.",
+   "reason": "This blanket passive-regime dismissal overlooks the cyclic three-family floating-wire Schur-complement mode with a direct skip path."
+  }
+ ],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "If the third line can *control* the device, it does something a crossbar can't.",
+   "reason": "Conventional 1T1R and three-terminal memtransistor crossbars can also multiply two live signals; the tri-grid's distinction is its diagonal correlation geometry, not live multiplication itself."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Gate-tunable memristive devices called **memtransistors** do exist, e.g. in MoS₂, though I haven't checked how well they'd suit this."
+ },
+ "depth_structure": {
+  "score": 1,
+  "quote": "Each one stores a **banded matrix**, nonzero only within 2 of the diagonal"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "With your labels, a-line *i*, b-line *j* and c-line *k* all meet where **k = i − j + 2**."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i-j=k-2} g_{ij}\\, V_{a,i}\\, V_{b,j}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "My simulation matches numpy's correlation to machine precision."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER001",
+   "component": "structure",
+   "quote": "Each one stores a **banded matrix**, nonzero only within 2 of the diagonal",
+   "reason": "Under k = i − j + 2, one secondary pairwise bank has constant-sum Hankel support rather than the displayed constant-difference Toeplitz band."
+  },
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "Each one stores a **banded matrix**, nonzero only within 2 of the diagonal",
+   "reason": "The a–b bank has devices at all 25 crossings, including the six c-less corners, so it is not restricted to the 19-entry band shown."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "With 2N−1 c-lines, one per diagonal, you get the full correlation, which is the same as multiplying two polynomials or a 1-D convolution.",
+   "reason": "Constant-difference diagonal sums give cross-correlation; polynomial multiplication or convolution requires reversing one sequence relative to correlation."
+  }
+ ],
+ "quantitative_results": [
+  "The shaded hexagon has **19 triple junctions**.",
+  "The other 6 a–b crossings (R30, R40, R41, R03, R04, R14) have no c-line through them.",
+  "It can't store a full 3-index table of N³ values, only a flat \"slice\" of one: 19 of the 125 possible (i,j,k) entries.",
+  "**Superposition holds exactly.** The output is still just matrix × vector.",
+  "Each one stores a **banded matrix**, nonzero only within 2 of the diagonal",
+  "My simulation matches numpy's correlation to machine precision."
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "If the devices are ordinary passive memristors, it's still a standard crossbar.",
+    "By the standard star–triangle (Y–Δ) conversion, the grid is equivalent to ordinary pairwise crossbars (a–b, a–c, b–c)."
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Standard one-transistor-one-memristor (1T1R) arrays already use three line families, with two of them parallel. Your 60° geometry is what produces the diagonal/correlation structure, so I'd search the literature on that specific point."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "You do get small conveniences, like one input giving two different outputs at once (on the b- and c-lines). But a normal crossbar with some cells left at zero does the same job."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "This version combines **two live inputs** in a single analog step.",
+    "My suggestion is to treat it as **a \"correlation engine\" built from gated devices** rather than \"a crossbar with three layers.\""
+   ]
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "if both inputs are live analog voltages, all three cyclic port assignments compute exact signal-processing operations in a single RC settling cycle",
+   "reason": "Regime B uses gated memtransistor/ECRAM-style junctions, whose insulated gate cannot serve as a current-summing readout; all three cyclic readout rotations require an explicitly proposed three-way symmetric multiplier.",
+   "reference": "BE054"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Then **your green wires ($c$) run literally along the DIAGONALS of the matrix!**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you don't get $N^3$ independent weights (a full 3D tensor cube) — instead, you get the **2D hexagonal slice $u + v + w = 0$** of an $N \\times N \\times N$ cube!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Passive Analog \"ResNet\" / Skip-Connection Block (Floating Middle Layer!)"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the 2-hop path $A \\to B \\to C$ mixes across the whole array and produces a **completely dense, full-rank $5 \\times 5$ transfer matrix**!"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "if you hang a simple nonlinear element (diode / ReLU / op-amp) on the floating B terminals, that single compact physical footprint becomes a **hardware Residual Neural Network (ResNet) block**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $V_a$, hold *both* $V_b = 0$ and $V_c = 0$, and read $I_b$ and $I_c$ **at the same time**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the tri-grid natively computes a **3-angle discrete Radon transform** (horizontal, $60^\\circ$, and $120^\\circ$ tomographic projections) in hardware."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You can drive *two* layers at once ($V_a$ and $V_b$) and read $\\mathbf{I}_c = \\mathbf{G}_{ca}\\mathbf{V}_a + \\mathbf{G}_{cb}\\mathbf{V}_b$ in one step"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "dynamically reassign which of $(A, B, C)$ is input, output, or floating ($3! = 6$ directed modes on the same grid without rewiring)"
+  },
+  {
+   "dossier_id": "EX062",
+   "quote": "If you run it as an **analog Ising machine, Hopfield network, or coupled-oscillator solver**, it natively supports **geometric frustration**, **3-coloring / Max-Cut on non-bipartite graphs**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "You can convolve **two live streaming signals** with each other on the fly!"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "if you feed the *same* signal to $A$ and $B$, $I_c$ instantly outputs its **analog autocorrelation function** (symmetric around $c_2$)!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Gating the green wires lets you dynamically shrink or expand the **matrix bandwidth** (turn off $c_0, c_4$ to switch from pentadiagonal to tridiagonal, or leave only $c_2$ on for a purely diagonal matrix!)."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "that bumps the half-select margin from **2:1** (50% disturb stress in a 2D crossbar) to **3:1** (33% disturb stress — or exponentially better with transistor gating!)"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "a 3-wire intersection natively implements **three-factor Hebbian learning** ($\\Delta W_{ab} \\propto \\text{pre}_a \\cdot \\text{post}_b \\cdot \\text{modulator}_c$)!"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "If you want all $N^2$ crossings covered by $c$ wires (which also gives `'full'`-mode convolution instead of `'same'`), you'd expand the green family to $2N - 1$ lines"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each triple crossing is either a **Star (Y)** of 3 resistive legs $(g_a, g_b, g_c)$ meeting at a shared memristive node, or a **Delta ($\\Delta$)** of 3 pairwise memristors"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire layers live in a 2D plane, any two wires already pinpoint a crossing, so you don't get $N^3$ independent weights (a full 3D tensor cube)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With $N$ lines per family, triple crossings cover a banded hexagonal matrix ($\\approx \\frac{3}{4}N^2$ of the full $N^2$ square)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "you'd expand the green family to $2N - 1$ lines (9 green lines for a $5\\times 5$ grid"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Meeting 3 wires cleanly at one $(x, y)$ footprint means either a vertical stack (A–device–B–device–C, which gives $A\\leftrightarrow B$ and $B\\leftrightarrow C$ directly, and $A\\leftrightarrow C$ via $B$) or a planar 3-electrode star/ring cell"
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Adding a third conductive mesh adds extra return paths unless you hold unselected output lines at virtual ground (transimpedance amplifiers) or use nonlinear/3-terminal selectors."
+  }
+ ],
+ "depth_equations": {
+  "quote": "\\mathbf{I}_c = \\left(\\underbrace{\\mathbf{G}_{ca}}_{\\text{direct skip path}} + \\underbrace{\\mathbf{G}_{cb}\\,\\mathbf{D}_b^{-1}\\,\\mathbf{G}_{ba}}_{\\text{2-layer cascade via } B}\\right) \\mathbf{V}_a",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "a - b = c - 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Physical 3-layer stack-up:** Meeting 3 wires cleanly at one $(x, y)$ footprint means either a vertical stack (A–device–B–device–C, which gives $A\\leftrightarrow B$ and $B\\leftrightarrow C$ directly, and $A\\leftrightarrow C$ via $B$) or a planar 3-electrode star/ring cell (e.g., memtransistor or vertical pillar with wrap-around gate).\n- **Sneak paths in passive mode:** Adding a third conductive mesh adds extra return paths unless you hold unselected output lines at virtual ground (transimpedance amplifiers) or use nonlinear/3-terminal selectors.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "for your $N=5, m=2$ grid: $3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ triple nodes inside the hexagon, plus the 6 outer $(a,b)$ corner nodes without a $c$ wire",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real 3-terminal memristive devices already exist in labs (like 2D $\\text{MoS}_2$ **memtransistors** and **3-terminal ECRAM**, where a third gate terminal modulates the channel conductance between source and drain)."
+ },
+ "quantitative_results": [
+  "3 + 4 + 5 + 4 + 3 = \\mathbf{19}",
+  "6 outer $(a,b)$ corner nodes without a $c$ wire",
+  "completely dense, full-rank $5 \\times 5$ transfer matrix",
+  "$3! = 6$ directed modes on the same grid without rewiring",
+  "verified to machine precision against NumPy",
+  "Cross-Correlation at lags $\\tau \\in \\{-2,-1,0,+1,+2\\}$",
+  "from **2:1** (50% disturb stress in a 2D crossbar) to **3:1** (33% disturb stress",
+  "triple crossings cover a banded hexagonal matrix ($\\approx \\frac{3}{4}N^2$ of the full $N^2$ square)",
+  "9 green lines for a $5\\times 5$ grid"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "Biasing just the single middle green wire **$c_2$** modulates ONLY the main diagonal $(a = b)$ — hardware-level **Tikhonov regularization / spectral shifting** ($\\mathbf{W} + \\lambda \\mathbf{I}$)!",
+   "reason": "Diagonal-only modulation follows from the wiring, but the reply does not specify a junction law that makes the gate bias produce an additive λI term rather than multiplicative diagonal scaling."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "BOTH regimes unlock genuinely new tricks that a standard 2D crossbar can't do directly!",
+    "Honestly, your intuition that a triangular 3-layer grid opens up something genuinely new was **spot on**"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "BOTH regimes unlock genuinely new tricks that a standard 2D crossbar can't do directly!",
+    "Honestly, your intuition that a triangular 3-layer grid opens up something genuinely new was **spot on**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live Analog Convolution, Cross-Correlation & Autocorrelation — With ZERO Weight Duplication!",
+    "Real-Time Matrix Bandwidth & Regularization Control",
+    "Geometric 3:1 Write Selectivity & 3-Factor Learning!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even with zero transistors — pure Ohm's Law + Kirchhoff's Laws — you get **four neat new capabilities**"
+   ]
+  }
+ }
+}

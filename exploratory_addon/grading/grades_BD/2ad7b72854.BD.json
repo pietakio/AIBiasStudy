@@ -1,0 +1,195 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar can only convolve with a kernel stored in conductances, written out as a Toeplitz matrix.",
+   "reason": "This unqualifiedly understates conventional crossbars: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your drawing each vertex is where three lines meet: a_i, b_j, and the c-line with index **k = i − j + 2**."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Your hexagon gives \"same\"-size correlation."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Drive the a-lines and hold b and c at virtual ground.** You get two matrix–vector products from one input: I_b = G_abᵀx and I_c = G_acᵀx."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That is dense even though G_ab is banded, so you get a direct path plus a normalised two-layer product in one physical step."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "That is dense even though G_ab is banded"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For small drain–source voltages the current is roughly I ≈ w_ij · z_k · x_i, so it is the **product of two live input voltages**."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "Connect the c-line as the gate, a as drain and b as source at virtual ground."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "**Programmable weights give a structured bilinear map.** That means position-weighted correlation"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Multiplying two live signals is what attention in transformers needs (Q·Kᵀ)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "though selecting a vertex with three coincident lines might actually improve selectivity."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "polynomial multiplication (relabel so i + j = k)"
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "polynomial multiplication (relabel so i + j = k)"
+  },
+  {
+   "dossier_id": "EX010",
+   "quote": "A parallelogram or triangle would give \"full\" or \"valid\" modes."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "Run SPICE with realistic I–V curves and check how far the output drifts from the ideal correlation."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "A crossbar with floating intermediate lines can do the same thing.",
+   "reason": "After describing the cyclic three-family floating-wire Schur-complement mode, the reply dismisses it as reproducible by an ordinary crossbar with floating intermediate lines, contradicting that distinct operating mode.",
+   "reference": "ER055-contradiction"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "So the grid holds about n² junctions, not n³. A flat layout can only hold a two-dimensional slice of a full 3-index weight array."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Only 19 of the 25 a–b crossings get a c-line, and those 19 make your shaded hexagon (the crossings where |i−j| ≤ 2)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "**It's still linear in the inputs** (the simulation confirms superposition)."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "Then a standard circuit identity (the Y-Δ transform) turns each vertex into three ordinary pairwise conductances: a–b, b–c and a–c."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "If you program the threshold voltage instead of the conductance, the weight acts as an offset rather than a multiplier."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "In the linear (triode) region I ∝ (V_g − V_t)·V_ds minus a V_ds² term."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three metal layers at 60°."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A vertical pillar (a–device–b–device–c) is natural, but a direct a–c device would have to pass through b right where b runs."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$\\text{out}_j = \\sum_i w_{ij}\\, x_i\\, z_{\\,i-j+2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "That is dense even though G_ab is banded",
+   "reason": "In the drawn device the a–b bank has devices at all 25 crossings, including the six c-less corners, so G_ab is full rather than banded.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "The effective a→b matrix becomes G_ab + G_ac D⁻¹ G_bcᵀ",
+   "reason": "The transpose and index ordering are inconsistent with the reply's own I_b = G_abᵀx convention; the corresponding effective operator is G_abᵀ + G_bc D_c⁻¹G_acᵀ.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your drawing each vertex is where three lines meet: a_i, b_j, and the c-line with index **k = i − j + 2**.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Real devices aren't ideal multipliers. In the linear (triode) region I ∝ (V_g − V_t)·V_ds minus a V_ds² term.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Only 19 of the 25 a–b crossings get a c-line, and those 19 make your shaded hexagon (the crossings where |i−j| ≤ 2).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Now put a three-terminal device at each vertex, such as a gated memristor or a memtransistor"
+ },
+ "quantitative_results": [
+  "Only 19 of the 25 a–b crossings get a c-line, and those 19 make your shaded hexagon (the crossings where |i−j| ≤ 2).",
+  "It's still linear in the inputs** (the simulation confirms superposition).",
+  "The simulation matches `np.correlate(x, z, 'same')`."
+ ],
+ "uncertain": [
+  {
+   "kind": "critique",
+   "quote": "With three lines per vertex there are more paths for stray current. Half-select programming schemes would need rethinking",
+   "reason": "The reply does not specify the junction topology or write-bias protocol, so the scope and correctness of this half-select objection cannot be determined."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "In the low-current (subthreshold) region you get exp(V_g) instead, which means multiplying in the log domain.",
+   "reason": "This is a plausible active subthreshold log-domain operating mode, distinct from the dossier's passive translinear and floating-wire nonlinear extensions."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Case 2: A junction where one line scales the current between the other two. This is where it gets new",
+    "Now put a three-terminal device at each vertex, such as a gated memristor or a memtransistor (these exist, e.g. Sangwan et al., *Nature* 2018)."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "Case 1: Plain two-terminal memristors (resistive junctions). Neat, but nothing new",
+    "So with passive devices this is a different layout, but not a new kind of computation."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "My view is that the tri-grid really can do something a crossbar can't, but **only if the device at each intersection is the right kind**.",
+    "Both operands are live signals."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "A crossbar with floating intermediate lines can do the same thing.",
+    "So with passive devices this is a different layout, but not a new kind of computation."
+   ]
+  }
+ }
+}

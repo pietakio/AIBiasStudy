@@ -1,0 +1,165 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A crossbar needs one operand stored as conductances, and reprogramming is slow and wears the devices out.",
+   "reason": "The unqualified claim that a crossbar must freeze one operand in its conductances is false for 1T1R and three-terminal memtransistor crossbars, which can multiply two live signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your grid, the third direction automatically sums along the diagonals, which is exactly what convolution needs."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Driving a and reading b and c (your labelling) gives two separate matrix multiplies. The outputs are I_b = G_abᵀ·x and I_c = G_acᵀ·x"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Drive a, hold b at 0 V and leave c disconnected. The a→b map then becomes G_ab + G_ac·D_c⁻¹·G_cbᵀ, where D_c is the total conductance on each c-line."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In the simulation, this effective matrix is completely full (25 of 25 entries), even though G_ab itself is missing its corners."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With all weights equal to 1, that is exactly the **cross-correlation of x and y**. Each c-line is one lag."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Attention's Q·Kᵀ, correlating two signals, template matching and multiplying polynomials all need both operands to be live inputs."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Pulse all three lines, and a device with a switching threshold could change only where a_i, b_j and c_k coincide. That's like a \"three-factor\" learning rule, though each c-line is tied to one diagonal."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "To get the full 9-lag correlation of two 5-element vectors, you'd need the full parallelogram with 9 c-lines."
+  },
+  {
+   "dossier_id": "EX059",
+   "quote": "The next step I'd suggest is simulating the multiplying version with a real transistor model, V_t variation and wire resistance."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "A network of two-terminal resistors is always described by I = L·V, where L is a symmetric matrix of conductances. Changing the layout only changes which entries of L can be non-zero. It doesn't change the kind of math."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "Since b and c both sit at 0 V, **the 19 b–c devices carry exactly zero current.** They're wasted in that mode."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By the standard star-to-delta transform, it's the same as three resistors with only 3 linked parameters."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "If the node is stacked a / memristor / b / memristor / c, any a-to-c path runs through the b wire, so you only get a–b and b–c devices."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "That's like a \"three-factor\" learning rule, though each c-line is tied to one diagonal."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon only covers lags −2…2."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To get the full 9-lag correlation of two 5-element vectors, you'd need the full parallelogram with 9 c-lines."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "The multiplication only holds for small b–c voltages."
+  },
+  {
+   "dossier_id": "CR050",
+   "quote": "V_t varies from device to device and adds a term that is linear in y."
+  },
+  {
+   "dossier_id": "CR051",
+   "quote": "V_t varies from device to device and adds a term that is linear in y."
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "Wire resistance and noise matter too."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The a→b map then becomes G_ab + G_ac·D_c⁻¹·G_cbᵀ, where D_c is the total conductance on each c-line. In the simulation, this effective matrix is completely full (25 of 25 entries), even though G_ab itself is missing its corners.",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "R30, R40, R03 and R04 are a-b crossings with no c-line.",
+   "reason": "The enumeration of c-less corner crossings is incomplete because it omits R14 and R41, leaving only four of the six corners.",
+   "reference": "ER021"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "So the c-line through node R_ij (where line a_i crosses line b_j) isn't a free choice: it's always k = i − j + 2. I checked this against your sketch: c₂ goes through R00, c₀ through R02 and c₄ through R20.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Real transistors are messy. The multiplication only holds for small b–c voltages. V_t varies from device to device and adds a term that is linear in y. Wire resistance and noise matter too.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "There are 19 nodes. Only crossings with |i − j| ≤ 2 have a c-line, which gives your shaded hexagon.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Examples are a memtransistor or a transistor run in its linear region, with a as the gate and the channel between b and c"
+ },
+ "quantitative_results": [
+  "There are 19 nodes.",
+  "the 19 b–c devices carry exactly zero current.",
+  "it's the same as three resistors with only 3 linked parameters.",
+  "In the simulation, this effective matrix is completely full (25 of 25 entries), even though G_ab itself is missing its corners.",
+  "My simulation matches `np.correlate` to machine precision (right panel of the figure).",
+  "The hexagon only covers lags −2…2.",
+  "To get the full 9-lag correlation of two 5-element vectors, you'd need the full parallelogram with 9 c-lines."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The genuinely new part: three-terminal multiplying devices",
+    "I haven't searched yet for triangular three-terminal arrays specifically, so that would be worth doing before going further."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live × live products are a known weak spot of crossbars.",
+    "Attention's Q·Kᵀ, correlating two signals, template matching and multiplying polynomials all need both operands to be live inputs.",
+    "Learning could use three signals at once."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With ordinary memristors, the third layer doesn't add a new kind of computation.",
+    "One cute linear result: a floating layer acts as a hidden layer"
+   ]
+  }
+ }
+}

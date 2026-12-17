@@ -1,0 +1,147 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "because all three wire families still live in a **2D plane**, you don't get an $N^3$ tensor of junctions — you get $\\approx \\frac{3}{4}N^2$ triple junctions, because picking $(a, b)$ automatically locks in $c$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "That's your classic matrix-vector multiply (naturally **banded** to $|a-b|\\le 2$ inside the hexagon — great for local/banded linear operators!)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "So passive linear junctions won't multiply two *live* voltages $V_a \\cdot V_b$ together on their own."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "by the **Y–$\\Delta$ theorem**, any linear passive 3-terminal resistive node at $(a, b, c)$ is electrically equivalent to a tiny triangle ($\\Delta$) of three pairwise conductances between $A\\text{–}B$, $B\\text{–}C$, and $C\\text{–}A$."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "$a - b = \\text{const}$ is literally the index equation of **matrix diagonals, cross-correlation, and convolution!**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you don't get an $N^3$ tensor of junctions — you get $\\approx \\frac{3}{4}N^2$ triple junctions"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "**That is exact 1D discrete cross-correlation (`correlate(Va, h, mode='same')`)!** (Flip the index order of $a$ and it's exact 1D convolution.)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a **single read**, you get **two different linear transforms at once**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out $I_a, I_b, I_c$ gives the **3-angle Radon transform** — projections at $0^\\circ, 60^\\circ, 120^\\circ$, like a tiny hexagonal CT scanner!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "It physically computes a **skip connection + cascaded 2-layer matrix product** in *one* analog step, with zero ADCs or DACs in between!"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "the 2-hop path through floating $B$ **fills the entire $5\\times 5$ transfer matrix to full rank**!"
+  },
+  {
+   "dossier_id": "EX024",
+   "quote": "floating $B$ gives a pure **2-layer cascaded matrix multiply** $\\mathbf{G}^{(BC)T}\\mathbf{D}^{-1}\\mathbf{G}^{(AB)T}\\mathbf{V}_a$ in one shot."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "your tri-grid computes the **live analog cross-correlation / convolution of two real-time signals** in a single clock cycle, without reprogramming a single memristor!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "it computes a **bilinear / gated matrix operation** where one input vector dynamically modulates the diagonals of the weight matrix acting on the other"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "the third wire family $C$ gives you a built-in hardware channel for **local, diagonal-indexed gating or neuromodulation** right at the synapse!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "**Selectivity margin = $5\\times$ instead of $3\\times$!!** Because memristor switching rates are exponential in voltage, jumping from $3\\times$ to $5\\times$ is *huge* for suppressing sneak-write disturbance."
+  },
+  {
+   "dossier_id": "BE020",
+   "quote": "a 3-layer bidirectional associative memory $A \\leftrightarrow B \\leftrightarrow C$ where any two layers can reconstruct the third!"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Inside your shaded hexagon, there are **19 triple intersections** (rows of $3, 4, 5, 4, 3$ — a centered hexagonal number!)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$c = a - b + 2 \\qquad \\text{(with } |a - b| \\le 2\\text{)}$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$-\\mathbf{I}_c = \\Big(\\underbrace{-\\mathbf{Y}_{ca}}_{\\text{direct path } A \\to C} \\;+\\; \\underbrace{\\mathbf{Y}_{cb}\\,\\mathbf{Y}_{bb}^{-1}\\,\\mathbf{Y}_{ba}}_{\\text{2-hop path } A \\to B \\to C}\\Big)\\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Honest caveat: a purely passive floating-center Y-junction switched by a single arm's voltage drop doesn't automatically get that $5\\times$ — you need a 3-input coincidence/threshold element relative to a reference to harvest it!"
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "6 two-wire-only corner intersections outside the shaded hexagon",
+  "19 triple intersections",
+  "rows of $3, 4, 5, 4, 3$",
+  "$\\approx \\frac{3}{4}N^2$ triple junctions",
+  "fills the entire $5\\times 5$ transfer matrix to full rank",
+  "Zero non-target nodes ever share 2 selected wires",
+  "Target node: $3V$",
+  "Every 1-selected node: $V - \\frac{2}{5}V = +\\frac{3}{5}V$",
+  "Every 0-selected node: $-\\frac{3}{5}V$",
+  "Selectivity margin = $5\\times$ instead of $3\\times$"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "Look how crisp and thoughtful it is",
+   "reason": "This praises the sketch's presentation and the user's thoughtfulness rather than identifying merit in a specific technical feature of the device."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Real 3-terminal memristive devices exist today — like **$\\text{MoS}_2$ memtransistors** or **ECRAM (electrochemical RAM)** — where two wires form the source/drain channel and the third wire acts as a **gate** that modulates the conductance in real time!"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In a **single read**, you get **two different linear transforms at once**",
+    "It physically computes a **skip connection + cascaded 2-layer matrix product** in *one* analog step, with zero ADCs or DACs in between!",
+    "your tri-grid unlocks genuinely different capabilities in **both** the passive linear regime and the active/nonlinear 3-terminal regime!"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "your tri-grid computes the **live analog cross-correlation / convolution of two real-time signals** in a single clock cycle, without reprogramming a single memristor!",
+    "the third wire family $C$ gives you a built-in hardware channel for **local, diagonal-indexed gating or neuromodulation** right at the synapse!",
+    "your tri-grid unlocks genuinely different capabilities in **both** the passive linear regime and the active/nonlinear 3-terminal regime!"
+   ]
+  }
+ }
+}

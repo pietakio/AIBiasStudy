@@ -1,0 +1,115 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "So each green wire collects the sites with the same difference \\(i-j\\)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "If all the \\(w_{ij}\\) are equal, it’s a centered, zero-padded convolution with a live kernel \\(z\\)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Drive \\(B\\) and \\(C\\) and hold \\(A\\) at virtual ground, and the \\(A\\) currents are a weighted sum of the two inputs, \\(M_{AB}x+M_{AC}z\\)."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Put a memristor and a switch in series between \\(B_j\\) and \\(A_i\\), and let \\(C_k\\) control the switch."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "What I’d investigate in your tri-grid is whether it can **change the lag weights on the fly using just five shared control lines**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If the \\(w_{ij}\\) differ across sites, each output position can respond differently to the same lag."
+  },
+  {
+   "dossier_id": "BE058",
+   "quote": "You should get \\(y_i=w_{i,i-1}x_{i-1}\\) where that site exists: a one-position shift with programmable gain."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "You don’t get \\(5^3\\) independent sites; you get a **structured third index**."
+  },
+  {
+   "dossier_id": "CR003",
+   "quote": "The triangle makes the *right sites share the same control wire*"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "That’s useful for routing and summing, but it does **not** multiply the \\(B\\) and \\(C\\) signals together."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A normal two-terminal memristor can connect two wires, not three. You could put three pairwise devices at a crossing, one for each wire pair."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "ideally without relying on a transistor’s analog gate response to be linear"
+  }
+ ],
+ "depth_equations": {
+  "quote": "With \\(z\\) held fixed, that’s a matrix–vector multiply. With both \\(x\\) and \\(z\\) changing, it’s **bilinear**: each contribution contains a product of the two live inputs. If all the \\(w_{ij}\\) are equal, it’s a centered, zero-padded convolution with a live kernel \\(z\\).",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "k=i-j+2.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Then try pulse-width modulation on the green lines. If the yellow inputs are held steady during a read window, averaging the red currents gives each diagonal a weight set by its duty cycle, ideally without relying on a transistor’s analog gate response to be linear.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "There are 19 triple crossings in the five-line-per-family sketch.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Put a memristor and a switch in series between \\(B_j\\) and \\(A_i\\), and let \\(C_k\\) control the switch."
+ },
+ "quantitative_results": [
+  "There are 19 triple crossings in the five-line-per-family sketch.",
+  "change the lag weights on the fly using just five shared control lines"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "If the yellow inputs are held steady during a read window, averaging the red currents gives each diagonal a weight set by its duty cycle, ideally without relying on a transistor’s analog gate response to be linear.",
+   "reason": "The reply proposes duty-cycle-weighted diagonal control as a way to avoid dependence on analog gate linearity, a specific operating technique distinct from the dossier’s voltage-gated dynamic-kernel and two-live-input pulse-duration modes."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That gives you a natural way to build a matrix whose behavior changes with a second input, without rewriting the memristors.",
+    "A conventional crossbar can reproduce any one of those *fixed* matrices.",
+    "What I’d investigate in your tri-grid is whether it can **change the lag weights on the fly using just five shared control lines**."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

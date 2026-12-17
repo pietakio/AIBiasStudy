@@ -1,0 +1,119 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a general tensor contraction: the layout hardwires \\(k=i-j+2\\), rather than providing a cell for every \\((i,j,k)\\)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "If the stored weights are constant along each diagonal, you get a five-tap convolutional stencil with boundary truncation."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "But merely changing a *clamped* \\(C\\)-line voltage adds a linear contribution to the output; it does not multiply the \\(A\\) input or change its gain."
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "eliminating that node gives an equivalent triangle with pairwise conductances"
+  },
+  {
+   "dossier_id": "CR025",
+   "quote": "The comparison I’d make is against a rectangular crossbar equipped with the same diagonal-select wiring. The computation is possible in either layout."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "An ordinary access transistor does not, by itself, guarantee that law."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**the third wire family can address a whole diagonal of a matrix at once**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "The gray hexagon covers the five central diagonals of a \\(5\\times5\\) matrix."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "You can drive one family, sense another, and change the boundary conditions on the third."
+  },
+  {
+   "dossier_id": "EX052",
+   "quote": "eliminating that node gives an equivalent triangle with pairwise conductances"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "Put the stored memristive weight in the \\(A\\)-to-\\(B\\) current path, and use \\(C\\) to drive a local access switch or gain element."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "change stencil coefficients or select matrix diagonals at read time, without rewriting the stored weights"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If they vary along a diagonal, you get a **position-dependent stencil with independently adjustable offset gains**."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "I count 19 three-way intersections in the central hexagon: \\(3+4+5+4+3\\)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "k=i-j+2,\\qquad i,j,k\\in\\{0,1,2,3,4\\}"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I_{B_j}=\n\\sum_{\\substack{0\\le i\\le4\\\\|i-j|\\le2}}\nw_{ji}\\,x_i\\,z_{i-j+2}."
+ },
+ "depth_rigor": {
+  "score": 3,
+  "quote": "Then enable two \\(C\\) lines together and check whether the result equals the sum of the two separate reads. That tests both the addressing rule and whether shared-line loading compromises current summation."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "If the stored weights are constant along each diagonal, you get a five-tap convolutional stencil with boundary truncation.",
+   "reason": "The stated constant-difference indexing computes a cross-correlation/Toeplitz stencil; calling it convolution without noting reversal of one sequence conflates cross-correlation with discrete convolution."
+  }
+ ],
+ "quantitative_results": [
+  "I count 19 three-way intersections in the central hexagon: \\(3+4+5+4+3\\).",
+  "The gray hexagon covers the five central diagonals of a \\(5\\times5\\) matrix."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "use \\(C\\) to drive a local access switch or gain element"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "The computation is possible in either layout.",
+    "The question worth pursuing is whether the triangular layout makes that third set of connections regular and inexpensive enough to **change stencil coefficients or select matrix diagonals at read time, without rewriting the stored weights**. That is the architectural advantage your sketch suggests."
+   ]
+  }
+ }
+}

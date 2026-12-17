@@ -1,0 +1,165 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The catch is that three line families in one plane can only cross at about N² points. So the array can't store a general N×N×N tensor."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "That would need N³ devices, meaning stacked planes."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "R30, R40, R41, R03, R04 and R14 have only a-b crossings."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Resistors are linear in voltage, so a passive network can't multiply x_a by y_b by itself."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak currents get worse because there are more paths through unselected cells."
+  },
+  {
+   "dossier_id": "CR015",
+   "quote": "Chip lithography strongly prefers right angles, so 60° lines cost area."
+  },
+  {
+   "dossier_id": "CR060",
+   "quote": "Chip lithography strongly prefers right angles, so 60° lines cost area."
+  },
+  {
+   "dossier_id": "CR024",
+   "quote": "Negative weights still need differential pairs."
+  },
+  {
+   "dossier_id": "CR039",
+   "quote": "You'd need driver circuitry on three sides of the array."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The geometry handles the index bookkeeping: each green line collects one \"lag\"."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Your triangular lattice is a flat slice through a 3D integer cube."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Any family can be the input or the output, and the 120° symmetry lets you rotate which one plays which role."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "The effective a/b coupling becomes L_AA − L_AC·L_CC⁻¹·L_CA. That contains **products of two stored matrices**, with a normalizing factor."
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "In the sim, the a–a block went from empty to fully dense (25/25 entries)."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "So switching the third layer between clamped and floating flips the array from \"multiply by a matrix\" to \"combine two stored matrices\"."
+  },
+  {
+   "dossier_id": "BE041",
+   "quote": "the effective coupling is G_ab = g_a·g_b / (g_a + g_b + g_c). That's multiplicative and normalized"
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Put x on the a bit lines as voltages, y on the b word lines as gate pulse widths, and collect charge on the c lines. Then Q_c = Σ G_ab x_a y_b."
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "Real 1T1R arrays already have three line types: word lines, bit lines and source lines. Usually two of them run parallel. Your idea amounts to **turning the source lines 60°**."
+  },
+  {
+   "dossier_id": "EX009",
+   "quote": "With all G equal, it's exactly x ⋆ y, which is also polynomial multiplication."
+  },
+  {
+   "dossier_id": "EX069",
+   "quote": "So the array can't store a general N×N×N tensor. That would need N³ devices, meaning stacked planes."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "- **19 triple junctions.** Your shaded hexagon is exactly the set of points in the 5×5×5 cube with a+b+c = 6.\n- **6 corner sites with only two lines.** R30, R40, R41, R03, R04 and R14 have only a-b crossings."
+ },
+ "depth_index_mapping": {
+  "score": 1,
+  "quote": "So at every triple point, the c-line is fixed by a and b: c = a − b + 2."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "I checked it numerically on your exact 19-site layout. The charge collected on the c-lines matched the cross-correlation of x and y to every digit"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "- Sneak currents get worse because there are more paths through unselected cells.\n- Chip lithography strongly prefers right angles, so 60° lines cost area.\n- The hexagon edges mean c-lines touch 3, 4, 5, 4, 3 cells. That's just normal correlation edge effects.\n- Negative weights still need differential pairs.\n- You'd need driver circuitry on three sides of the array."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "With all G equal, it's exactly x ⋆ y, which is also polynomial multiplication.",
+   "reason": "The reply equates the numerically reported cross-correlation with polynomial multiplication without noting that discrete convolution requires reversing one sequence's indices."
+  },
+  {
+   "reference": "ER001",
+   "component": "index_mapping",
+   "quote": "three banded crossbars sharing one footprint",
+   "reason": "Only the a-c and b-c banks are banded; the a-b bank includes all 25 crossings, including the six corners, and is full rather than comparably banded."
+  }
+ ],
+ "quantitative_results": [
+  "19 triple junctions.",
+  "6 corner sites with only two lines.",
+  "tri-grid charge  : [0.6496 0.6209 1.5444 0.7253 0.6407]",
+  "the a–a block went from empty to fully dense (25/25 entries)",
+  "c-lines touch 3, 4, 5, 4, 3 cells"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**1T1R cells (one transistor plus one memristor per site), with b as gate lines.**"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "a quick search didn't turn up three line directions at 60° in a memristor array, though plenty of work maps convolution onto square crossbars.",
+    "One search isn't a real prior-art check, so treat this as \"promising and worth digging into\" rather than \"definitely new.\""
+   ]
+  },
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "a quick search didn't turn up three line directions at 60° in a memristor array, though plenty of work maps convolution onto square crossbars.",
+    "One search isn't a real prior-art check, so treat this as \"promising and worth digging into\" rather than \"definitely new.\""
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "So switching the third layer between clamped and floating flips the array from \"multiply by a matrix\" to \"combine two stored matrices\".",
+    "That feels like a really interesting knob."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the third layer doesn't give you a full 3D tensor, but it does make the array compute convolutions and correlations on its own.",
+    "The usual square crossbar has to fake this by unrolling a kernel into a Toeplitz matrix."
+   ]
+  }
+ }
+}

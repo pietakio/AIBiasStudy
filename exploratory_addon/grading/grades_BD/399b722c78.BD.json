@@ -1,0 +1,219 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Parallel Toeplitz / banded-stencil programming:** Wire $c_k$ touches every memristor belonging to kernel tap $w_k$ simultaneously",
+   "reason": "In the stated passive two-terminal regime, a shared wire does not enforce equal programmed conductances or eliminate independent cell programming and drift, so the implied parallel Toeplitz weight-programming advantage is overstated.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "A 2-layer crossbar can only convolve a live signal against a *static stored* kernel; this correlates two dynamic signals against each other in one shot!",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "every green line $c_k$ physically wires together all entries sharing the same diagonal offset $a - b = k - 2$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "you get a **diagonal slice** of one (19 nodes here, not $5^3 = 125$)"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "pairwise conductances $g_{ab}/3$ connecting $(A,B)$, $(B,C)$, and $(C,A)$ at every node"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "That's a feature if you want local/convolutional/PDE structure, and a constraint if you need arbitrary dense $N \\times N$ matrices"
+  },
+  {
+   "dossier_id": "BE023",
+   "quote": "with 3 independent memristors per node, $G^{AB}_{ab}, G^{BC}_{ab}, G^{CA}_{ab}$, you get 3 independent matrices in the same 2D footprint"
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "reads out the main trace ($c_2$) and all off-diagonal sums simultaneously in $O(1)$ time"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "the three bus edges directly give its $0^\\circ, 60^\\circ, 120^\\circ$ line-integral projections"
+  },
+  {
+   "dossier_id": "BE080",
+   "quote": "better sampling efficiency and isotropy than a square grid"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "driving $\\mathbf{V}_a$ while holding both $B$ and $C$ at virtual ground ($V_b = V_c = 0$) gives two matrix-vector products **in the same clock cycle**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "by symmetry, any layer can be the input while the other two act as outputs"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "or two layers can drive linear combinations into the third"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Eliminating $\\mathbf{V}_c$ (the Schur complement) gives the exact effective matrix from $A$ to $B$"
+  },
+  {
+   "dossier_id": "BE030",
+   "quote": "signal flows $a_0 \\to c_1 \\to b_3$ or $a_0 \\to c_0 \\to b_4$, filling in the entire $5\\times 5$ matrix!"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "just tuning the $N = 5$ edge loads on $C$ dynamically morphs the entire $N \\times N$ effective operator without reprogramming a single memristor"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "you physically get a **two-layer residual network** computed in one analog settling time!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "real-time cross-correlation / convolution of TWO live analog signals"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "A **weighted bilinear convolution** / second-order Volterra kernel / dynamically gated linear operator."
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "In a 1D CNN, the gradient for kernel tap $w_k$ is $\\frac{\\partial \\mathcal{L}}{\\partial w_k} = \\sum_{a-b=k} x_a \\delta_b$—literally the sum along green wire $c_k$!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "having a third wire at every synapse naturally supports **three-factor Hebbian learning** (pre-synaptic $A$, post-synaptic $B$, and a modulatory/error/selector signal $C$)"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "can improve write selectivity against half-select disturbances"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a 2D plane, two lines $(a,b)$ already pin down a unique point, so the third index $c$ is fixed by $c = a - b + 2$. You don't get an arbitrary $N \\times N \\times N$ tensor—you get a **diagonal slice** of one"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Linear Ohm's law obeys superposition (addition, not multiplication)"
+  },
+  {
+   "dossier_id": "CR019",
+   "quote": "By a Y–$\\Delta$ transform, this is equivalent to pairwise conductances $g_{ab}/3$ connecting $(A,B)$, $(B,C)$, and $(C,A)$ at every node."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "Getting direct $A$–$C$ coupling alongside $A$–$B$ and $B$–$C$ requires either a tiny offset Y-node/via next to the crossing, or going with the 3-terminal gated transistor architecture"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagonal shape naturally gives banded matrices ($|a-b| \\le m-1$). That's a feature if you want local/convolutional/PDE structure, and a constraint if you need arbitrary dense $N \\times N$ matrices"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "would require extending the green layer to $2N - 1 = 9$ wires if you wanted all $N^2 = 25$ pairs $(a,b)$ covered"
+  },
+  {
+   "dossier_id": "CR055",
+   "quote": "More paths per node means more parallel current draw (especially in the floating-$C$ mode), so keeping wire resistance small relative to $R_{ab}$ matters even more than in a 2-layer crossbar."
+  }
+ ],
+ "depth_equations": {
+  "quote": "Eliminating $\\mathbf{V}_c$ (the Schur complement) gives the exact effective matrix from $A$ to $B$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Even though $a_0$ and $b_4$ have *no direct memristor between them*",
+   "reason": "The drawn R04 corner crossing contains a direct two-terminal a–b device and lacks only the c-wire, so the reply incorrectly omits that corner device from its direct coupling picture.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "real-time cross-correlation / convolution of TWO live analog signals",
+   "reason": "The constant-difference sum is cross-correlation; calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "the gradient for kernel tap $w_k$ is $\\frac{\\partial \\mathcal{L}}{\\partial w_k} = \\sum_{a-b=k} x_a \\delta_b$—literally the sum along green wire $c_k$!",
+   "reason": "Under the reply's own relation c = a - b + 2, wire c_k sums a-b = k-2, so the kernel-gradient expression has an inconsistent diagonal offset.",
+   "reference": "ER118"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Every single triple intersection obeys the exact linear law: $$c = a - b + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Sneak paths & wire resistance:** More paths per node means more parallel current draw (especially in the floating-$C$ mode), so keeping wire resistance small relative to $R_{ab}$ matters even more than in a 2-layer crossbar.",
+  "score": 3
+ },
+ "depth_structure": {
+  "quote": "the mutual triple-intersection region is automatically a regular hexagon of $3m^2 - 3m + 1 = 19$ nodes, with `[3, 4, 5, 4, 3]` nodes per wire in **all three** layers",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "3-terminal active/gated memristive device (e.g., memtransistor / floating-gate synaptic FET)"
+ },
+ "quantitative_results": [
+  "the mutual triple-intersection region is automatically a regular hexagon of $3m^2 - 3m + 1 = 19$ nodes",
+  "with `[3, 4, 5, 4, 3]` nodes per wire in **all three** layers",
+  "Those 6 dashed corner intersections",
+  "extending the green layer to $2N - 1 = 9$ wires",
+  "all $N^2 = 25$ pairs $(a,b)$ covered",
+  "19 nodes here, not $5^3 = 125$",
+  "a **banded matrix** of half-bandwidth $2$",
+  "Sparse 19-node hexagon $\\to$ Dense $5 \\times 5$ matrix"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "which actually has better sampling efficiency and isotropy than a square grid",
+   "reason": "The isotropy advantage is established, but the sampling-efficiency comparison depends on the signal spectrum and the pitch or sample-density convention, which the reply does not specify."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your tri-grid still opens up genuinely new computing modes—both with **passive linear memristors** AND especially if you allow **3-terminal nonlinear/gated junctions**!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "your tri-grid still opens up genuinely new computing modes—both with **passive linear memristors** AND especially if you allow **3-terminal nonlinear/gated junctions**!"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "real-time cross-correlation / convolution of TWO live analog signals",
+    "A **weighted bilinear convolution** / second-order Volterra kernel / dynamically gated linear operator.",
+    "3-factor neuromorphic learning & CNN gradient accumulation"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "gives two matrix-vector products **in the same clock cycle**",
+    "just tuning the $N = 5$ edge loads on $C$ dynamically morphs the entire $N \\times N$ effective operator without reprogramming a single memristor",
+    "you physically get a **two-layer residual network** computed in one analog settling time!"
+   ]
+  }
+ }
+}

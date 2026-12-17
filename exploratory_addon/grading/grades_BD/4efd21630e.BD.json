@@ -1,0 +1,107 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Here, a cell at \\((i,j)\\) can contribute to output **\\(i-j+2\\)**. That routing rule is built into the layout; it does not have to be programmed."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "That gives you two programmable linear maps summed onto the same output bank."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "With unit weights, the five outputs are the central five lags of the discrete cross-correlation."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Reverse the indexing of one input and the same routing collects constant-*sum* diagonals, as needed for convolution."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "The tradeoff is that this is a *structured* three-index array: you can program the weight at a site, but you cannot independently choose which \\(C\\) line receives it."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The five-line sketch collects only five of the nine possible lags for two length-five inputs; the other four would require additional lines and sites."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "The five-line sketch collects only five of the nine possible lags for two length-five inputs; the other four would require additional lines and sites."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "It is useful routing, but it is still linear: a third wire does not by itself create a product of the two input voltages."
+  },
+  {
+   "dossier_id": "CR047",
+   "quote": "A gated read element is one candidate, but I would not assume its analog transfer is separable as \\(w_{ij}a_i b_j\\) without measurement."
+  }
+ ],
+ "depth_equations": {
+  "quote": "y_k=\\sum_{i-j=k-2}w_{ij}a_i b_j. … With unit weights, the five outputs are the central five lags of the discrete cross-correlation.",
+  "score": 3
+ },
+ "depth_errors": [],
+ "depth_index_mapping": {
+  "quote": "(A_i,B_j,C_k),\\qquad k=i-j+2,\\qquad i,j,k\\in\\{0,\\ldots,4\\}.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I would not assume its analog transfer is separable as \\(w_{ij}a_i b_j\\) without measurement. … Then enable several \\(B_j\\) lines and check whether the measured currents equal the sum of the individual reads.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Counting only the three-way sites, there are **19 cells**, distributed across the five \\(C\\) lines as \\(3,4,5,4,3\\).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A gated read element is one candidate, but I would not assume its analog transfer is separable as \\(w_{ij}a_i b_j\\) without measurement."
+ },
+ "quantitative_results": [
+  "Counting only the three-way sites, there are **19 cells**, distributed across the five \\(C\\) lines as \\(3,4,5,4,3\\).",
+  "With unit weights, the five outputs are the central five lags of the discrete cross-correlation.",
+  "The five-line sketch collects only five of the nine possible lags for two length-five inputs; the other four would require additional lines and sites.",
+  "Build the **three \\(A\\), three \\(B\\), three \\(C\\)** version: seven cells implementing lags \\(-1,0,+1\\)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "A simpler first implementation is to make \\(B_j\\) a binary enable: it switches a programmed conductance on or off while \\(A_i\\) supplies the read voltage. That gives an analog-by-binary correlation, and bit-serial operation on \\(B\\) can extend it to multibit inputs.",
+   "reason": "The analog-by-binary gated correlator and its bit-serial multibit extension are technically sound implementation proposals not specifically listed in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With a cell that multiplies two inputs, it gives you a direct hardware mapping for weighted correlation.",
+    "A conventional system can compute the same function. What is distinctive about your sketch is where that function happens: the lag assignment is physical, so the array can collect several lag sums in one read without first forming and routing a full array of pairwise products."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "With passive conductances, that gives you a new way to organize linear sums.",
+    "That gives you two programmable linear maps summed onto the same output bank. It is useful routing, but it is still linear: a third wire does not by itself create a product of the two input voltages."
+   ]
+  }
+ }
+}

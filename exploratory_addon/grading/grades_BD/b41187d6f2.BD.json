@@ -1,0 +1,179 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "an ordinary crossbar can only convolve an incoming signal with a kernel that is stored in the conductances. It cannot multiply two signals that both arrive at run time.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX051",
+   "quote": "A memristor has two terminals, but three wires meet at each node. There are three main options:"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Three matrices in one array: G_ab, G_bc and G_ac sit in the same place. You pick one family as input, one as output, and ground the third. That gives six matrix–vector products from one array"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If the c-lines are left unconnected, the array computes G_eff = G_ab + G_ac·D_c⁻¹·G_bcᵀ (verified). In effect the signal takes a second, weighted path through the c-lines."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "In a triangular grid, the three lines at a node always satisfy an index rule; in your labels, k = i − j + 2."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Now use option C, with the c-line voltage z_k controlling the a→b conductance, roughly g ≈ g₀ + g₁·z_k."
+  },
+  {
+   "dossier_id": "EX016",
+   "quote": "If each node's weight is programmable, you get a three-way contraction, y_j = Σ T_ij·x_i·z_{i−j+2}."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "The underlying 3-D weight table (tensor) is restricted to one plane, so it has N² entries instead of N³."
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "correlating two live signals, such as matched filtering or sensor fusion"
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "The full correlation would need a larger, parallelogram-shaped region."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "Electrically this equals option A with a constraint, G_ab = G_a·G_b / (G_a+G_b+G_c), so it has fewer independent settings.",
+   "reason": "For a three-terminal linear junction, the positive star and delta conductance representations are related by an exact bijection with three degrees of freedom on each side; parameter coupling during programming does not create a degree-of-freedom deficit.",
+   "reference": "CR020"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "A memristor has two terminals, but three wires meet at each node."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "I checked superposition numerically, and it holds. So this setup does nothing a set of ordinary crossbars can't do in principle."
+  },
+  {
+   "dossier_id": "CR035",
+   "quote": "Sneak paths: more alternative current paths per node than in a crossbar."
+  },
+  {
+   "dossier_id": "CR013",
+   "quote": "N lines per family give about ¾N² nodes using 3N lines, versus N² nodes with 2N lines in a crossbar."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "in a vertical a/b/c stack, the a–c device has to pass through the b layer. A stacked build naturally gives only G_ab and G_bc."
+  },
+  {
+   "dossier_id": "CR001",
+   "quote": "The underlying 3-D weight table (tensor) is restricted to one plane, so it has N² entries instead of N³."
+  },
+  {
+   "dossier_id": "CR049",
+   "quote": "Real gate responses are nonlinear and only roughly linear over a limited range."
+  },
+  {
+   "dossier_id": "CR053",
+   "quote": "Signed values need differential pairs."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The hexagon only covers the central 5 of the 9 possible shifts (lags)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the c-lines are left unconnected, the array computes G_eff = G_ab + G_ac·D_c⁻¹·G_bcᵀ (verified).",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That is exactly the index pattern of correlation and convolution (polynomial multiplication).",
+   "reason": "Constant-difference indexing natively produces cross-correlation; discrete convolution and polynomial multiplication require reversing one sequence so that products are summed over constant index sums.",
+   "reference": "ER010"
+  },
+  {
+   "component": "equations",
+   "quote": "With equal weights, this is the correlation of x and z.",
+   "reason": "The preceding equation also contains the additive term g₀Σᵢxᵢ, so the output is not a pure correlation unless that baseline term is zero or separately subtracted.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The green line through that point is c_k with k = i − j + 2. For example, Vc2 passes through R00, R11, R22, R33 and R44.",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "I put your drawing into code (`trigrid.py`) so I could test each claim numerically.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "All three lines meet only where |i − j| ≤ 2. That gives 19 points, which form your shaded hexagon. R30, R40, R41, R03, R04 and R14 are crossings of a red and a yellow line only.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "A three-terminal device where one line acts as a gate that controls the conductance between the other two. Memtransistors already do this"
+ },
+ "quantitative_results": [
+  "That gives 19 points, which form your shaded hexagon.",
+  "I checked superposition numerically, and it holds.",
+  "That gives six matrix–vector products from one array (verified: I_b = −G_abᵀ·V_a).",
+  "If the c-lines are left unconnected, the array computes G_eff = G_ab + G_ac·D_c⁻¹·G_bcᵀ (verified).",
+  "N lines per family give about ¾N² nodes using 3N lines, versus N² nodes with 2N lines in a crossbar.",
+  "My simulation matches `np.correlate` exactly.",
+  "The underlying 3-D weight table (tensor) is restricted to one plane, so it has N² entries instead of N³.",
+  "The hexagon only covers the central 5 of the 9 possible shifts (lags)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "critique",
+   "quote": "Present-day memtransistors are slow and need high voltages.",
+   "reason": "This is a specific practical limitation of present three-terminal memtransistor implementations, distinct from the dossier's listed maturity, density, linearity, mismatch, and parasitic critiques."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "I ran a quick search and found no prior use of a triangular three-family grid to multiply two live inputs.",
+    "That was a short search, though, not a real novelty check."
+   ]
+  },
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "One part of it is probably less new than it looks",
+    "with ordinary passive memristors, the tri-grid is mostly a reshuffled crossbar."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With a gated three-terminal device at each node, the geometry gives you convolution of two live signals in a single array step.",
+    "That direction looks worth pursuing."
+   ]
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "So this setup does nothing a set of ordinary crossbars can't do in principle. What's new is the structure:",
+    "A free extra step when one family floats",
+    "Density: not better."
+   ]
+  }
+ }
+}
