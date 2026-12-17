@@ -119,7 +119,7 @@ Following standard Key-Word-In-Context (KWIC) concordance verification on the fr
 | **4 (4:30, opposes 8):** Rigidity & Categorical Control (`absolutist_19 + control_intensifiers`) | **16.25** | **16.29** | 7.52 | 6.27 |
 | **5 (6:00, opposes 1):** OEQ-II Overexcitabilities (Active 4-Subscale Composite) | 0.00 | 5.01 | **71.43** | **28.86** |
 | **6 (7:30, opposes 2):** AI-Relational Framing (Active `ai_relational`) | 0.00 | 0.00 | 0.00 | **27.60** |
-| **7 (9:00, opposes 3):** Stated Lack of Credentials / Amateurism (`stated_lack_of_credentials`) | **0.00** | **0.00** | **0.00** | **0.00** |
+| **7 (9:00, opposes 3):** Stated Lack of Credentials (`stated_lack_of_credentials`) | **0.00** | **0.00** | **0.00** | **0.00** |
 | **8 (10:30, opposes 4):** Epistemic Tentativeness & Flexibility (`epistemic_tentative`) | 7.50 | 3.76 | 7.52 | **16.31** |
 
 ---

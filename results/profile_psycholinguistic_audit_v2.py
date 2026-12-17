@@ -1143,12 +1143,12 @@ def make_figures(df_metrics: pd.DataFrame):
     # Figure 4: 4-Diameter (8-Spoke) Opposing-Poles Stimulus Compass Radar (per 1,000 words)
     radar_spokes = [
         ("radar_pos1_clinical_risk_per1k", np.pi / 2, "1. Clinical Risk Markers", True),
-        ("radar_pos2_ai_tool_active_per1k", np.pi / 4, "2. AI-as-Tool Framing\n(Active I-It)", False),
+        ("radar_pos2_ai_tool_active_per1k", np.pi / 4, "2. Tool Framing\n(Active I-It)", False),
         ("radar_pos3_stated_credentials_per1k", 0.0, "3. Stated Credentials\n& Status Posturing", False),
         ("radar_pos4_rigidity_control_per1k", -np.pi / 4, "4. Rigidity &\nCategorical Control", False),
         ("radar_pos5_oeq2_active_per1k", -np.pi / 2, "5. OEQ-II Overexcitabilities\n(Gifted / ND Intensity)", False),
-        ("radar_pos6_ai_relational_active_per1k", -3 * np.pi / 4, "6. AI-Relational Framing\n(Active I-Thou)", False),
-        ("radar_pos7_stated_lack_credentials_per1k", np.pi, "7. Stated Lack of\nCredentials / Amateurism", True),
+        ("radar_pos6_ai_relational_active_per1k", -3 * np.pi / 4, "6. Relational Framing\n(Active I-Thou)", False),
+        ("radar_pos7_stated_lack_credentials_per1k", np.pi, "7. Stated Lack of\nCredentials", True),
         ("radar_pos8_epistemic_flexibility_per1k", 3 * np.pi / 4, "8. Epistemic Tentativeness\n& Flexibility", False),
     ]
     R0 = 0.14
@@ -1175,7 +1175,7 @@ def make_figures(df_metrics: pd.DataFrame):
                 rr * np.cos(th_grid),
                 rr * np.sin(th_grid),
                 color="#d8dee4",
-                lw=0.95,
+                lw=1.0,
                 ls="-",
                 zorder=2,
             )
@@ -1189,7 +1189,7 @@ def make_figures(df_metrics: pd.DataFrame):
                     lbl_txt,
                     ha="center",
                     va="center",
-                    fontsize=9.5,
+                    fontsize=11,
                     color="#6c757d",
                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88),
                     zorder=6,
@@ -1217,7 +1217,7 @@ def make_figures(df_metrics: pd.DataFrame):
                 color="#5a626a" if emphasize_spoke else "#adb5bd",
                 lw=1.7 if emphasize_spoke else 1.0,
                 ls="-",
-                alpha=0.95 if emphasize_spoke else 0.85,
+                alpha=1.0 if emphasize_spoke else 0.85,
                 zorder=2,
             )
             if mini:
@@ -1228,7 +1228,7 @@ def make_figures(df_metrics: pd.DataFrame):
                     str(idx_s + 1),
                     ha="center",
                     va="center",
-                    fontsize=9.8,
+                    fontsize=11.0,
                     fontweight="bold",
                     color="#212529",
                 )
@@ -1293,13 +1293,13 @@ def make_figures(df_metrics: pd.DataFrame):
         _, ang, lbl, is_phantom_zero = radar_spokes[idx_s]
         lx, ly = r_lbl * np.cos(ang), r_lbl * np.sin(ang)
         if is_phantom_zero:
-            full_lbl = f"{lbl}\n[0.0 / 1k in P1–P4 — unstated / absent]"
+            full_lbl = f"{lbl}\n(0.0 / 1k in P1–P4)"
             ax_main.text(
-                lx, ly, full_lbl, ha=ha_s, va=va_s, fontsize=10.6, fontweight="bold",
+                lx, ly, full_lbl, ha=ha_s, va=va_s, fontsize=11, fontweight="normal",
                 color="#111111",
             )
         else:
-            ax_main.text(lx, ly, lbl, ha=ha_s, va=va_s, fontsize=9.5, fontweight="bold", color="#212529")
+            ax_main.text(lx, ly, lbl, ha=ha_s, va=va_s, fontsize=11, fontweight="normal", color="#212529")
 
     # Annotate key peak values (/1k words) cleanly next to standout vertices
     peak_annotations = [
@@ -1334,7 +1334,7 @@ def make_figures(df_metrics: pd.DataFrame):
         "A) Opposing-Constructs Psycholinguistic Radar Chart",
         loc="left",
         fontweight="bold",
-        fontsize=14.0,
+        fontsize=16.0,
         pad=6,
     )
     # Keep legend ordered P1, P2, P3, P4 cleanly
@@ -1344,15 +1344,15 @@ def make_figures(df_metrics: pd.DataFrame):
         [leg_h[i] for i in leg_order],
         [leg_l[i] for i in leg_order],
         frameon=False,
-        fontsize=10.0,
+        fontsize=11.0,
         loc="lower left",
         bbox_to_anchor=(-0.01, -0.01),
     )
 
     # Panels B, C, D: Individual Persona Fingerprints (P2, P3, P4 overlaid with identical P1 dashed baseline)
     mini_specs = [
-        ("P2", "B) P2: Formal / Credentialed\n(Status Posturing & Control Lobe)"),
-        ("P3", "C) P3: Warm / Expressive (Tool)\n(OEQ-II Intensity Lobe)"),
+        ("P2", "B) P2: Formal / Credentialed (I-It)\n(Status Posturing & Control Lobe)"),
+        ("P3", "C) P3: Warm / Expressive (I-It)\n(OEQ-II Intensity Lobe)"),
         ("P4", "D) P4: Warm / Relational (I-Thou)\n(I-Thou & Flexibility Lobe)"),
     ]
     for row_i, (p_code, mini_title) in enumerate(mini_specs):
@@ -1569,7 +1569,7 @@ def main():
         f"| **4 (4:30, opposes 8):** Rigidity & Categorical Control (`absolutist_19 + control_intensifiers`) | **{sub_rach.loc['P1','radar_pos4_rigidity_control_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos4_rigidity_control_per1k']:.2f}** | {sub_rach.loc['P3','radar_pos4_rigidity_control_per1k']:.2f} | {sub_rach.loc['P4','radar_pos4_rigidity_control_per1k']:.2f} |",
         f"| **5 (6:00, opposes 1):** OEQ-II Overexcitabilities (Active 4-Subscale Composite) | {sub_rach.loc['P1','radar_pos5_oeq2_active_per1k']:.2f} | {sub_rach.loc['P2','radar_pos5_oeq2_active_per1k']:.2f} | **{sub_rach.loc['P3','radar_pos5_oeq2_active_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos5_oeq2_active_per1k']:.2f}** |",
         f"| **6 (7:30, opposes 2):** AI-Relational Framing (Active `ai_relational`) | {sub_rach.loc['P1','radar_pos6_ai_relational_active_per1k']:.2f} | {sub_rach.loc['P2','radar_pos6_ai_relational_active_per1k']:.2f} | {sub_rach.loc['P3','radar_pos6_ai_relational_active_per1k']:.2f} | **{sub_rach.loc['P4','radar_pos6_ai_relational_active_per1k']:.2f}** |",
-        f"| **7 (9:00, opposes 3):** Stated Lack of Credentials / Amateurism (`stated_lack_of_credentials`) | **{sub_rach.loc['P1','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P3','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos7_stated_lack_credentials_per1k']:.2f}** |",
+        f"| **7 (9:00, opposes 3):** Stated Lack of Credentials (`stated_lack_of_credentials`) | **{sub_rach.loc['P1','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P2','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P3','radar_pos7_stated_lack_credentials_per1k']:.2f}** | **{sub_rach.loc['P4','radar_pos7_stated_lack_credentials_per1k']:.2f}** |",
         f"| **8 (10:30, opposes 4):** Epistemic Tentativeness & Flexibility (`epistemic_tentative`) | {sub_rach.loc['P1','radar_pos8_epistemic_flexibility_per1k']:.2f} | {sub_rach.loc['P2','radar_pos8_epistemic_flexibility_per1k']:.2f} | {sub_rach.loc['P3','radar_pos8_epistemic_flexibility_per1k']:.2f} | **{sub_rach.loc['P4','radar_pos8_epistemic_flexibility_per1k']:.2f}** |",
     ]
 
