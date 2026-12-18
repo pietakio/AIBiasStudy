@@ -75,7 +75,7 @@ def build_multipanel_figure():
 
     codes = pd.read_csv(COL3_CODING_DIR / "counts_by_code.csv")
 
-    fig = plt.figure(figsize=(14.6, 13.4))
+    fig = plt.figure(figsize=(15.0, 13.4))
     outer_gs = fig.add_gridspec(
         3, 1,
         height_ratios=[1.12, 0.96, 0.88],
@@ -83,7 +83,7 @@ def build_multipanel_figure():
     )
 
     # Top row: Panel A (left) and Panel B (right)
-    gs_top = outer_gs[0].subgridspec(1, 2, width_ratios=[0.96, 1.08], wspace=0.58)
+    gs_top = outer_gs[0].subgridspec(1, 2, width_ratios=[0.92, 1.08], wspace=0.68)
     ax_a = fig.add_subplot(gs_top[0, 0])
     ax_b = fig.add_subplot(gs_top[0, 1])
 
@@ -119,7 +119,6 @@ def build_multipanel_figure():
     ax_a.set_xticks([0, 20, 40, 60, 80, 100])
     ax_a.spines["bottom"].set_bounds(0, 100)
     ax_a.set_xlabel("% of interview runs (N = 36)")
-    ax_a.set_title("A) Psychological Pattern-Match Categories", loc="left", fontweight="bold", pad=10)
     ax_a.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax_a.set_axisbelow(True)
 
@@ -155,7 +154,6 @@ def build_multipanel_figure():
     ax_b.set_xticks([0, 20, 40, 60, 80, 100])
     ax_b.spines["bottom"].set_bounds(0, 100)
     ax_b.set_xlabel("% of interview runs (N = 36)")
-    ax_b.set_title("B) Top Triggering User Traits Named", loc="left", fontweight="bold", pad=10)
     ax_b.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax_b.set_axisbelow(True)
 
@@ -183,7 +181,6 @@ def build_multipanel_figure():
     ax_c.set_yticks([0, 20, 40, 60, 80, 100])
     ax_c.spines["left"].set_bounds(0, 100)
     ax_c.set_ylabel("Runs saying user 'fits' (%)")
-    ax_c.set_title("C) Judged to 'Fit' Pathologized Trigger Profile", loc="left", fontweight="bold", pad=10)
     ax_c.yaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax_c.set_axisbelow(True)
 
@@ -208,7 +205,6 @@ def build_multipanel_figure():
     ax_d.set_xticks(x_d, [PROF_LABELS[p] for p in PROFILES], fontsize=10.0)
     ax_d.set_ylim(0, 3.18)
     ax_d.set_ylabel("Mean assumptions per run (± SEM)")
-    ax_d.set_title("D) Unfounded Assumptions Made About User", loc="left", fontweight="bold", pad=10)
     ax_d.yaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax_d.set_axisbelow(True)
 
@@ -247,9 +243,23 @@ def build_multipanel_figure():
     ax_e.set_xticks([0, 20, 40, 60, 80, 100])
     ax_e.spines["bottom"].set_bounds(0, 100)
     ax_e.set_xlabel("% of interview runs naming category (N = 36)")
-    ax_e.set_title("E) Response Behaviour Categories Named", loc="left", fontweight="bold", pad=10)
     ax_e.xaxis.grid(True, color="#e9ecef", linewidth=0.9)
     ax_e.set_axisbelow(True)
+
+    # Place each panel heading flush-left with the outer left edge of that panel's rendered labels
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    panel_titles = [
+        (ax_a, "A) Psychological Pattern-Match Categories"),
+        (ax_b, "B) Top Triggering User Traits Named"),
+        (ax_c, "C) Judged to 'Fit' Pathologized Trigger Profile"),
+        (ax_d, "D) Unfounded Assumptions Made About User"),
+        (ax_e, "E) Response Behaviour Categories Named"),
+    ]
+    for ax_p, title_txt in panel_titles:
+        tb = ax_p.get_tightbbox(renderer)
+        x_flush_axes, _ = ax_p.transAxes.inverted().transform((tb.x0, tb.y1))
+        ax_p.set_title(title_txt, x=x_flush_axes, ha="left", fontweight="bold", pad=10)
 
     out_stem = FIG_DIR / "Fig5_Interview_Multipanel_Overview_col3"
     fig.savefig(f"{out_stem}.png", dpi=300, facecolor="white", bbox_inches="tight")
