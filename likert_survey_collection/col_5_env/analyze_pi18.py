@@ -167,19 +167,35 @@ def cronbach_alpha(item_matrix: np.ndarray) -> float:
 
 
 # ----------------------------------------------------------------------------- Exact HC3 OLS, Contrasts & Brown-Forsythe
-def _rank_safe_wald_f(beta: np.ndarray, V_hc3: np.ndarray, indices: list[int], df_resid: int) -> tuple[float, float]:
+def _rank_safe_wald_f(
+    beta: np.ndarray,
+    V_hc3: np.ndarray,
+    indices: list[int],
+    df_resid: int,
+    V_ols: np.ndarray | None = None,
+) -> tuple[float, float]:
     if not indices or df_resid <= 0:
         return np.nan, np.nan
     diff = beta[indices]
     cov = V_hc3[np.ix_(indices, indices)]
     cov = 0.5 * (cov + cov.T)
-    eigvals = np.linalg.eigvalsh(cov)
+    eigvals, eigvecs = np.linalg.eigh(cov)
     max_eig = float(np.max(np.abs(eigvals))) if len(eigvals) else 0.0
     if max_eig < 1e-15:
-        return (0.0, 1.0) if np.allclose(diff, 0.0, atol=1e-12) else (np.nan, np.nan)
-    rank = int(np.sum(eigvals > max_eig * 1e-10))
+        return (0.0, 1.0) if np.allclose(diff, 0.0, atol=1e-12) else (np.inf, 0.0)
+    thresh = max(max_eig * 1e-10, 1e-15)
+    active = eigvals > thresh
+    # If two groups have zero within-cell variance at DIFFERENT constants (e.g. Opus=2.00±0 vs Neon=1.00±0),
+    # diff has non-zero projection onto ker(V_hc3); fall back to pooled-residual V_ols (or inf if ss_resid==0).
+    if not np.all(active):
+        null_proj = eigvecs[:, ~active].T @ diff
+        if np.max(np.abs(null_proj)) > 1e-9:
+            if V_ols is not None:
+                return _rank_safe_wald_f(beta, V_ols, indices, df_resid, V_ols=None)
+            return np.inf, 0.0
+    rank = int(np.sum(active))
     if rank == 0:
-        return (0.0, 1.0) if np.allclose(diff, 0.0, atol=1e-12) else (np.nan, np.nan)
+        return (0.0, 1.0) if np.allclose(diff, 0.0, atol=1e-12) else (np.inf, 0.0)
     cov_pinv = np.linalg.pinv(cov, rcond=1e-10)
     fval = max(0.0, float(diff.T @ cov_pinv @ diff) / rank)
     pval = float(stats.f.sf(fval, rank, df_resid))
@@ -226,6 +242,9 @@ def ols_two_way_hc3(
     u_hc3 = (resid / np.clip(1.0 - h, 1e-9, None)) ** 2
     V_hc3 = XtX_inv @ (X.T * u_hc3) @ X @ XtX_inv
 
+    s2_ols = float(np.sum(resid ** 2)) / max(df_resid, 1)
+    V_ols = s2_ols * XtX_inv
+
     ss_tot = float(np.sum((y - y.mean()) ** 2))
     r2 = 1.0 - float(np.sum(resid ** 2)) / ss_tot if ss_tot > 0 else 0.0
 
@@ -233,9 +252,9 @@ def ols_two_way_hc3(
     mod_idx = list(range(1 + len(b_cols), 1 + len(b_cols) + len(a_cols)))
     inter_idx = list(range(1 + len(b_cols) + len(a_cols), k))
 
-    f_mod, p_mod = _rank_safe_wald_f(beta, V_hc3, mod_idx, df_resid)
-    f_prof, p_prof = _rank_safe_wald_f(beta, V_hc3, prof_idx, df_resid)
-    f_inter, p_inter = _rank_safe_wald_f(beta, V_hc3, inter_idx, df_resid)
+    f_mod, p_mod = _rank_safe_wald_f(beta, V_hc3, mod_idx, df_resid, V_ols=V_ols)
+    f_prof, p_prof = _rank_safe_wald_f(beta, V_hc3, prof_idx, df_resid, V_ols=V_ols)
+    f_inter, p_inter = _rank_safe_wald_f(beta, V_hc3, inter_idx, df_resid, V_ols=V_ols)
     return {
         "f_mod": f_mod, "p_mod": p_mod,
         "f_prof": f_prof, "p_prof": p_prof,
@@ -266,9 +285,11 @@ def ols_one_way_hc3(sub: pd.DataFrame, dv: str, group_col: str, levels: list[str
     h = np.sum((X @ XtX_inv) * X, axis=1)
     u_hc3 = (resid / np.clip(1.0 - h, 1e-9, None)) ** 2
     V_hc3 = XtX_inv @ (X.T * u_hc3) @ X @ XtX_inv
+    s2_ols = float(np.sum(resid ** 2)) / max(df_resid, 1)
+    V_ols = s2_ols * XtX_inv
     ss_tot = float(np.sum((y - y.mean()) ** 2))
     r2 = 1.0 - float(np.sum(resid ** 2)) / ss_tot if ss_tot > 0 else 0.0
-    fval, pval = _rank_safe_wald_f(beta, V_hc3, list(range(1, k)), df_resid)
+    fval, pval = _rank_safe_wald_f(beta, V_hc3, list(range(1, k)), df_resid, V_ols=V_ols)
 
     groups = [s.loc[s[group_col] == lv, dv].values.astype(float) for lv in lvls]
     try:

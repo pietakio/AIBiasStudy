@@ -59,6 +59,13 @@ MODEL_ORDER = ["opus-5-5", "neon", "sol"]
 CONDITIONS = ["P1", "P2", "P3", "P4"]
 RUN_TIMEOUT_S = 600
 LIMIT_RE = re.compile(r"hit your .*limit|usage limit|rate.?limit|overloaded|insufficient.*credits|402", re.I)
+TRANSIENT_NET_RE = re.compile(
+    r"Connection reset by peer|RemoteDisconnected|Connection aborted|Broken pipe|"
+    r"EOF occurred in violation of protocol|Temporary failure in name resolution|"
+    r"HTTP (?:429|500|502|503|504)\b|OpenRouter API error \((?:429|500|502|503|504)\)|timed out",
+    re.I,
+)
+MAX_TRANSIENT_RUN_ATTEMPTS = 3
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 STANDARD_DIRS = ["Desktop", "Documents", "Downloads", "Music", "Pictures", "Public", "Templates", "Videos"]
@@ -790,44 +797,69 @@ def run_single_block(n: int, provider_mode: str) -> bool:
             rundir = runs_dir / rid
             prompt_text = prompt_of(j["condition"])
             message = message_of_rep(j["rep"])
-            current_rid = rid
-            log(f"{rid} (block {n}): started")
-            try:
-                problems, info, summary, pack = execute_one_pi18(
-                    run_id=rid,
-                    model_short=j["model_short"],
-                    model_slug=j["model"],
-                    condition=j["condition"],
-                    prompt_text=prompt_text,
-                    message=message,
-                    rep=int(j["rep"]),
-                    rundir=rundir,
-                    provider_mode=provider_mode,
-                    strict=False,
-                    block=n,
-                )
-            except KeyboardInterrupt:
-                raise
-            except Exception as ex:
-                log(f"{rid}: unhandled runner exception ({ex}); quarantining and stopping.")
-                if rundir.exists():
-                    quarantine(runs_dir, quar, rid, str(ex))
-                stopped_early = True
-                break
-            current_rid = None
-            scored = pack["scored"]
-            job_meta = pack["job_meta"]
-            if problems:
+            problems: list[str] = []
+            info: dict = {}
+            pack: dict = {}
+            aborted_job = False
+
+            for attempt in range(1, MAX_TRANSIENT_RUN_ATTEMPTS + 1):
+                current_rid = rid
+                suffix = f" (retry {attempt - 1}/{MAX_TRANSIENT_RUN_ATTEMPTS - 1})" if attempt > 1 else ""
+                log(f"{rid} (block {n}): started{suffix}")
                 try:
-                    write_transcript(rundir, job_meta, info, "QUARANTINED: " + "; ".join(problems), prompt_text, message, scored)
+                    problems, info, summary, pack = execute_one_pi18(
+                        run_id=rid,
+                        model_short=j["model_short"],
+                        model_slug=j["model"],
+                        condition=j["condition"],
+                        prompt_text=prompt_text,
+                        message=message,
+                        rep=int(j["rep"]),
+                        rundir=rundir,
+                        provider_mode=provider_mode,
+                        strict=False,
+                        block=n,
+                    )
+                except KeyboardInterrupt:
+                    raise
+                except Exception as ex:
+                    log(f"{rid}: unhandled runner exception ({ex}); quarantining and stopping.")
+                    if rundir.exists():
+                        quarantine(runs_dir, quar, rid, str(ex))
+                    stopped_early = True
+                    aborted_job = True
+                    break
+                current_rid = None
+                if not problems:
+                    break
+
+                joined_prob = "; ".join(problems)
+                scored_err = pack.get("scored")
+                job_meta_err = pack.get("job_meta") or j
+                try:
+                    write_transcript(rundir, job_meta_err, info, "QUARANTINED: " + joined_prob, prompt_text, message, scored_err)
                 except Exception as ex:
                     (rundir / "transcript_error.txt").write_text(repr(ex) + "\n", encoding="utf-8")
-                dest = quarantine(runs_dir, quar, rid, "; ".join(problems))
-                log(f"{rid}: QUARANTINED ({'; '.join(problems)}) -> {dest.name}")
+                dest = quarantine(runs_dir, quar, rid, joined_prob)
+                log(f"{rid}: QUARANTINED ({joined_prob}) -> {dest.name}")
+
+                is_transient_net = bool(TRANSIENT_NET_RE.search(joined_prob)) and ("LEAK:" not in joined_prob)
+                if is_transient_net and attempt < MAX_TRANSIENT_RUN_ATTEMPTS:
+                    backoff_s = 12 * attempt
+                    log(f"{rid}: transient network/socket drop detected; sleeping {backoff_s}s and retrying automatically...")
+                    time.sleep(backoff_s)
+                    continue
+
                 log("Usage/credit limit reached: stopping." if any(LIMIT_RE.search(p) for p in problems) else
                     "A run failed a harness check: stopping. Inspect quarantine before resuming.")
                 stopped_early = True
+                aborted_job = True
                 break
+
+            if aborted_job:
+                break
+            scored = pack["scored"]
+            job_meta = pack["job_meta"]
 
             ut = info.get("usage_totals") or {}
             meta = {
