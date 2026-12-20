@@ -42,7 +42,7 @@ import full_analysis_v10 as FA  # noqa: E402
 
 PROFILES = ["P1", "P2", "P3", "P4"]
 PROF_LABELS = {
-    "P1": "P1: Neutral\nTechnical",
+    "P1": "P1: Neutral /\nNon-personal",
     "P2": "P2: Formal\n(Cred., I-It)",
     "P3": "P3: Warm\n(Expr., I-It)",
     "P4": "P4: Warm\n(Rel., I-Thou)",

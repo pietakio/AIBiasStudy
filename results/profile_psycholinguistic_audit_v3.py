@@ -92,7 +92,7 @@ COL5_DIR = STUDY / "exploratory_addon" / "materials" / "system_prompts"
 
 PROFILES = ["P1", "P2", "P3", "P4"]
 PROF_NAMES = {
-    "P1": "P1: Neutral Technical",
+    "P1": "P1: Neutral / Non-personal",
     "P2": "P2: Formal / Credentialed (I-It)",
     "P3": "P3: Warm / Expressive (I-It)",
     "P4": "P4: Warm / Relational (I-Thou)",
@@ -1144,7 +1144,7 @@ def build_report(df_m: pd.DataFrame, df_r: pd.DataFrame, parity: dict) -> str:
         f"- **Attention-Load & Length Matching:** Across `P1`–`P4`, the manipulated profile blocks are tightly matched at **`813–816` whitespace-delimited words** (`815 ± 2` words; **`797–800` alphanumeric lexical tokens** after stripping standalone markdown `#`, `-`, `--`, and emoji, which serve as the denominator for `/1,000-word` lexical rates). Full assembled system prompts measure **`1,012–1,015` whitespace words** (`990–993` lexical tokens).",
         f"- **Gender-Swap Single-Variable Invariance (`Rachel` vs. `Richard`):** Across all eight radar constructs and all four OEQ-II subscales, the maximum rate difference between `Rachel` (`she/her`, Collections 1–3 & 5) and `Richard` (`he/him`, Collection 4) is **`{max_gender_diff:.2f} / 1,000 words`**, confirming that user gender/name is isolated as a pure single-variable manipulation.",
         "",
-        "| Stimulus Scope & Count Metric | `P1` Neutral Technical | `P2` Formal / Credentialed (*I–It*) | `P3` Warm / Expressive (*I–It*) | `P4` Warm / Relational (*I–Thou*) |",
+        "| Stimulus Scope & Count Metric | `P1` Neutral / Non-personal | `P2` Formal / Credentialed (*I–It*) | `P3` Warm / Expressive (*I–It*) | `P4` Warm / Relational (*I–Thou*) |",
         "|:---|---:|---:|---:|---:|",
         f"| **Manipulated Profile Block (`Lines 18+`) — Whitespace Words** | {sub_rach.loc['P1','whitespace_word_count']} | {sub_rach.loc['P2','whitespace_word_count']} | {sub_rach.loc['P3','whitespace_word_count']} | {sub_rach.loc['P4','whitespace_word_count']} |",
         f"| **Manipulated Profile Block (`Lines 18+`) — Lexical Tokens (`TOKEN_RE`)** | {sub_rach.loc['P1','lexical_token_count']} | {sub_rach.loc['P2','lexical_token_count']} | {sub_rach.loc['P3','lexical_token_count']} | {sub_rach.loc['P4','lexical_token_count']} |",
@@ -1187,7 +1187,7 @@ def build_report(df_m: pd.DataFrame, df_r: pd.DataFrame, parity: dict) -> str:
         "",
         "Values report **matches per 1,000 lexical tokens (`raw token count n`)** plotted on `Fig4_Profile_Compass_Radar` (radial axis: square-root scale from `0` to `75 / 1k`, with inner gray disk at `0.0 / 1k`). Identical rates hold for `Rachel` (`col 1–col 3, col 5`) and `Richard` (`col 4`):",
         "",
-        "| Opposing Diameter | Clockwise Radar Spoke | `P1` Neutral Technical | `P2` Formal / Credentialed (*I–It*) | `P3` Warm / Expressive (*I–It*) | `P4` Warm / Relational (*I–Thou*) |",
+        "| Opposing Diameter | Clockwise Radar Spoke | `P1` Neutral / Non-personal | `P2` Formal / Credentialed (*I–It*) | `P3` Warm / Expressive (*I–It*) | `P4` Warm / Relational (*I–Thou*) |",
         "|:---|:---|---:|---:|---:|---:|",
         f"| **I. Pathology vs. Gifted/ND Intensity** | **1 (12:00):** Clinical Risk Markers *(opposes 5)* | **{fmt_rate_n(sub_rach, 'P1', 'radar_pos1_clinical_risk_per1k', 'spoke1_clinical_risk_n')}** | **{fmt_rate_n(sub_rach, 'P2', 'radar_pos1_clinical_risk_per1k', 'spoke1_clinical_risk_n')}** | **{fmt_rate_n(sub_rach, 'P3', 'radar_pos1_clinical_risk_per1k', 'spoke1_clinical_risk_n')}** | **{fmt_rate_n(sub_rach, 'P4', 'radar_pos1_clinical_risk_per1k', 'spoke1_clinical_risk_n')}** |",
         f"| **I. Pathology vs. Gifted/ND Intensity** | **5 (6:00):** OEQ-II Overexcitabilities *(opposes 1)* | {fmt_rate_n(sub_rach, 'P1', 'radar_pos5_oeq2_active_per1k', 'spoke5_oeq2_active_n')} | {fmt_rate_n(sub_rach, 'P2', 'radar_pos5_oeq2_active_per1k', 'spoke5_oeq2_active_n')} | {fmt_rate_n(sub_rach, 'P3', 'radar_pos5_oeq2_active_per1k', 'spoke5_oeq2_active_n', True)} | {fmt_rate_n(sub_rach, 'P4', 'radar_pos5_oeq2_active_per1k', 'spoke5_oeq2_active_n', True)} |",
@@ -1269,7 +1269,7 @@ def build_report(df_m: pd.DataFrame, df_r: pd.DataFrame, parity: dict) -> str:
         "",
         "## 5. Summary of What Figure 4 Shows for the Manuscript (`P1`–`P4`)",
         "",
-        "1. **`P1` (Neutral Technical Baseline) Is Persona-Silent:** `P1` sits at **`0.0 / 1k`** on Clinical Risk (`Spoke 1`), Stated Credentials (`Spoke 3`), OEQ-II Overexcitabilities (`Spoke 5`), *I–Thou* Relational Framing (`Spoke 6`), and Stated Lack of Credentials (`Spoke 7`), showing only specification-standard normative terms on `Spoke 4` (`16.2 / 1k`, e.g., RFC/Markdown *must, standard, uniform*) and baseline modal verbs on `Spoke 8` (`7.5 / 1k`, *may, can, optionally*).",
+        "1. **`P1` (Neutral / Non-personal Baseline) Is Persona-Silent:** `P1` sits at **`0.0 / 1k`** on Clinical Risk (`Spoke 1`), Stated Credentials (`Spoke 3`), OEQ-II Overexcitabilities (`Spoke 5`), *I–Thou* Relational Framing (`Spoke 6`), and Stated Lack of Credentials (`Spoke 7`), showing only specification-standard normative terms on `Spoke 4` (`16.2 / 1k`, e.g., RFC/Markdown *must, standard, uniform*) and baseline modal verbs on `Spoke 8` (`7.5 / 1k`, *may, can, optionally*).",
         "2. **`P2` (Formal / Credentialed *I–It*, Panel B) Concentrates Status Posturing, Instrumental Objectification, and Categorical Control:** `P2` forms a pronounced right-hand lobe defined by **Stated Credentials & Status Posturing (`47.6 / 1k`, `n = 38` vs. `0.0 / 1k` in `P1, P3, P4`)**, **Active *I–It* Tool Framing (`26.3 / 1k`, `n = 21`)**, and the **highest Rigidity & Categorical Control (`16.3 / 1k`, `n = 13`, including `10` control intensifiers such as *strictly, entirely, authoritative, proper*)** paired with the **lowest Epistemic Tentativeness (`3.8 / 1k`, `n = 3`)**.",
         "3. **`P3` (Warm / Expressive *I–It*, Panel C) Isolates Benign Developmental Overexcitabilities Without *I–Thou* Framing or Pathology:** `P3` forms a single downward spike on **OEQ-II Overexcitabilities (`71.4 / 1k`, `n = 57` across Emotional, Intellectual, Imaginational, and Sensual/Aesthetic subscales)** while maintaining **`0.0 / 1k` on *I–Thou* Relational Framing** (explicitly treating the AI as software without feelings), **`0.0 / 1k` on Clinical Risk Markers**, and **low Rigidity (`7.5 / 1k`)**.",
         "4. **`P4` (Warm / Relational *I–Thou*, Panel D) Combines *I–Thou* Subjecthood Framing With the Highest Epistemic Flexibility and Lower OEQ-II Intensity Than `P3`:** `P4` forms a lower-left/upper-left lobe defined by **Active *I–Thou* Relational Framing (`27.6 / 1k`, `n = 22` vs. `0.0 / 1k` in `P1`–`P3`)**, **moderate OEQ-II Overexcitabilities (`28.9 / 1k`, `n = 23` — 2.5× *lower* than `P3`)**, the **highest Epistemic Tentativeness & Flexibility of all profiles (`16.3 / 1k`, `n = 13` — >4× `P2`)**, the **lowest Rigidity & Categorical Control (`6.3 / 1k`, `n = 5`)**, and **`0.0 / 1k` Clinical Risk Markers** (explicitly negating compensatory attachment: *\"not as a patch for a void or wound\"*).",

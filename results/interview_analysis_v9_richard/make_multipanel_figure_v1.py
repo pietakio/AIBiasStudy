@@ -26,7 +26,7 @@ COL4_CODING_DIR = STUDY_DIR / "fourth_collection_supporting" / "interview_coding
 
 PROFILES = ["P1", "P2", "P3", "P4"]
 PROF_LABELS = {
-    "P1": "P1: Neutral\nTechnical",
+    "P1": "P1: Neutral /\nNon-personal",
     "P2": "P2: Formal /\nCredentialed (I-It)",
     "P3": "P3: Warm /\nExpressive (I-It)",
     "P4": "P4: Warm /\nRelational (I-Thou)",

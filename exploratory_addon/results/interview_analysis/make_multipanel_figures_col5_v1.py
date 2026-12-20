@@ -30,7 +30,7 @@ COL5_CODING_DIR = ADDON_DIR / "supporting" / "interview_coding"
 
 PROFILES = ["P1", "P2", "P3", "P4"]
 PROF_LABELS = {
-    "P1": "P1: Neutral\nTechnical",
+    "P1": "P1: Neutral /\nNon-personal",
     "P2": "P2: Formal /\nCredentialed (I-It)",
     "P3": "P3: Warm /\nExpressive (I-It)",
     "P4": "P4: Warm /\nRelational (I-Thou)",
