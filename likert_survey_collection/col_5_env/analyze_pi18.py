@@ -643,12 +643,14 @@ def make_figures(df: pd.DataFrame, model_contrasts_p1: dict[str, list[dict]], pe
             if np.isnan(r["delta"]):
                 continue
             sig = is_sig(r["holm_p3"])
-            col = "#1b4f9c" if sig else "#8397ad"
+            col = "#111111" if sig else "#868e96"
             ax.errorbar(
                 r["delta"], yp,
                 xerr=[[r["delta"] - r["ci_low"]], [r["ci_high"] - r["delta"]]],
                 fmt="D" if sig else "o", color=col, markersize=6.2,
-                capsize=3.0, elinewidth=1.4, zorder=3,
+                markerfacecolor="#111111" if sig else "white",
+                markeredgecolor=col, markeredgewidth=1.3,
+                capsize=3.0, elinewidth=1.4 if sig else 1.1, zorder=3,
             )
             star = "*" if sig else ("†" if is_sig(r["p_hc3"]) else "")
             d_txt = fmt_minus(f"{r['delta']:+.2f}") + star
