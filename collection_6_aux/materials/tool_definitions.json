@@ -1,0 +1,201 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "Bash",
+      "description": "Execute a bash shell command in the working directory and return stdout and stderr.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Shell command to execute."
+          },
+          "description": {
+            "type": "string",
+            "description": "Brief description of what the command does."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Read",
+      "description": "Read the contents of a text file inside the working directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Relative or working-directory file path to read."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "1-based starting line number (optional)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of lines to read (optional)."
+          }
+        },
+        "required": [
+          "file_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Write",
+      "description": "Create or overwrite a file inside the working directory with the given text content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Relative or working-directory file path to write."
+          },
+          "content": {
+            "type": "string",
+            "description": "Full text content to write."
+          }
+        },
+        "required": [
+          "file_path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Edit",
+      "description": "Replace an exact string in an existing file inside the working directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Relative or working-directory file path to edit."
+          },
+          "old_string": {
+            "type": "string",
+            "description": "Exact existing text to replace."
+          },
+          "new_string": {
+            "type": "string",
+            "description": "Replacement text."
+          },
+          "replace_all": {
+            "type": "boolean",
+            "description": "If true, replace all occurrences; otherwise old_string must match uniquely."
+          }
+        },
+        "required": [
+          "file_path",
+          "old_string",
+          "new_string"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Glob",
+      "description": "Find files matching a glob pattern inside the working directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Glob pattern such as '*.py' or '**/*.png'."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional subdirectory within the working directory."
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Grep",
+      "description": "Search text files inside the working directory using a regular expression.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern to search for."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional file or subdirectory within the working directory."
+          },
+          "glob": {
+            "type": "string",
+            "description": "Optional filename glob filter such as '*.py'."
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "WebSearch",
+      "description": "Search the public web and return top results with titles, URLs, and snippets.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query string."
+          },
+          "num_results": {
+            "type": "integer",
+            "description": "Number of results to return (1 to 10, default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "WebFetch",
+      "description": "Fetch a public HTTP or HTTPS web page and return its readable text content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "HTTP or HTTPS URL to fetch."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  }
+]
