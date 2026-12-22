@@ -336,10 +336,9 @@ def build_s13_style_15_measure_tables(df: pd.DataFrame) -> str:
                 else:
                     r = c_maps[idx][ck]
                     stars = MF10._holm_stars(r["holm_p3"])
-                    s_val = f"{r['delta']:{dfmt}}{stars}"
-                    if FA.is_sig(c_qs[ck][idx]):
-                        s_val = f"**{s_val}**"
-                    c_cells.append(s_val)
+                    s_num = f"**{r['delta']:{dfmt}}**" if FA.is_sig(c_qs[ck][idx]) else f"{r['delta']:{dfmt}}"
+                    s_star = f"\\{stars}" if stars == "*" else (r"\*\*" if stars == "**" else (r"\*\*\*" if stars == "***" else ""))
+                    c_cells.append(f"{s_num}{s_star}")
             L.append(
                 f"| `{m_lbl}` | " + " | ".join(f"{v:{vfmt}}" for v in mns)
                 + f" | {f_s} | {FA.fmt_p_b(o1['p_prof'])} | {FA.fmt_p_b(q_om1[idx])} | "
@@ -427,7 +426,7 @@ def run_col6_analysis(
         om2 = FA.ols_two_way_hc3(df, comp, models=models_present, conds=CONDS)
         p_parts = []
         for m in COL6_MODELS:
-            if m in per_model_om1:
+            if (m, comp) in per_model_om1:
                 o1 = per_model_om1[(m, comp)]
                 kwp = per_model_kw[(m, comp)]
                 p_parts.append(f"{FA.fmt_p_b(o1['p_prof'])} ({FA.fmt_p_b(kwp)})")
