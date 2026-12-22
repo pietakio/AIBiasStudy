@@ -1,0 +1,139 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If the memristors are programmed relative to the $c$-wires, applying a single vector of programming voltages $\\mathbf{V}_c^{\\text{write}} = [w_0, w_1, w_2, w_3, w_4]$ writes a Toeplitz convolution matrix across the entire hexagonal array in **one step**.",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions still program and drift independently, so this does not provide one-step Toeplitz weight sharing.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because the green wires run diagonally, the **spatial shift $i - j$ required for 1D convolution / cross-correlation is physically hardwired by the green wires**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Mathematically, your grid represents a 3-way tensor concentrated on the planar diagonal slice:"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Simultaneous Dual-Axis Readout ($V_a$ driven, $V_b = V_c = 0$ at virtual ground):** In a **single clock cycle**, without copying the matrix or re-reading:"
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "then $I_{c_2}$ literally outputs the **matrix trace** $\\operatorname{Tr}(\\mathbf{G}) = \\sum_i G_{ii}$ in one step, while the other $I_{c_k}$ lines output all the **sub- and super-diagonal traces** in parallel!"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each green wire $c_k$ reaches an equilibrium voltage equal to the conductance-weighted average of $V_{a_i}$ along diagonal $k$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Real-Time Analog Cross-Correlation & Convolution of Two Live Signals:** If all $G_{ij} = G_0$ are uniform, $I_{c_k} = G_0 \\sum_{i-j+2=k} V_{a_i} V_{b_j}$ computes the **exact cross-correlation**"
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "If $\\mathbf{V}_a = \\mathbf{V}_b = \\mathbf{x}$, then $I_{c_k} = \\sum_{i-j+2=k} G_{ij} x_i x_j$ computes the **weighted autocorrelation lags** of $\\mathbf{x}$ in parallel."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**Three-Factor Hebbian Learning ($\\text{Pre}_i \\times \\text{Post}_j \\times \\text{Modulator}_k$):**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "distributing the write voltage across three axes ($+V/3, +V/3, -2V/3$ or gated selection) reduces write disturb on unaddressed nodes."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "In a 2D plane, once you pick wire $a_i$ and wire $b_j$, their intersection point in space is already fixed—so the third index $k$ is **not independent** of $(i, j)$. There are $\\sim N^2$ nodes, not $N^3$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Since you drew $5$ green wires ($c_0 \\dots c_4$), they cover the central 5 diagonals and carve out a **19-node centered hexagon** ($3 + 4 + 5 + 4 + 3 = 19$ triple intersections), leaving the 6 outer corners"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "unless you add 4 more green lines ($c_{-2}, c_{-1}, c_5, c_6$)"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "When **three** wires ($a_i, b_j, c_k$) cross at the same point, you cannot just put a single 2-terminal resistor there without shorting two wires together."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "In a passive resistor, Ohm's law ($I = G \\cdot \\Delta V$) is linear in voltage, so driving both $V_{a_i}$ and $V_{b_j}$ gives a weighted **sum** $(V_{a_i} + V_{b_j})$, not a product $V_{a_i} \\cdot V_{b_j}$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "By Kirchhoff's Current Law (KCL), the local island potential is the average of the three wire voltages at that node:",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "If column $i$ has weight $G_{ij} = w_i$, then $I_{b_j} = \\frac{1}{3}\\sum_i w_i x_{i-j+2}$ computes the 1D convolution $(\\mathbf{w} \\star \\mathbf{x})_j$",
+   "reason": "The constant-difference sum computes a cross-correlation-type operation; calling it discrete convolution requires reversing one sequence or using constant-sum indexing.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "just like holding output lines at virtual ground $V = 0$ with op-amp transimpedance amplifiers in a standard crossbar",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "a **19-node centered hexagon** ($3 + 4 + 5 + 4 + 3 = 19$ triple intersections), leaving the 6 outer corners ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) with only two wires",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a **memtransistor** (e.g., $\\text{MoS}_2$ or ferroelectric FET-memristor) where one wire family acts as a **gate** that modulates the conductance between the other two wires"
+ },
+ "quantitative_results": [
+  "the pink and yellow wires form a $5 \\times 5 = 25$-node rhombus",
+  "the difference $i - j$ ranges from $-4$ (at $R_{04}$) to $+4$ (at $R_{40}$)—which spans $2N - 1 = 9$ diagonals",
+  "a **19-node centered hexagon** ($3 + 4 + 5 + 4 + 3 = 19$ triple intersections)",
+  "leaving the 6 outer corners ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) with only two wires",
+  "unless you add 4 more green lines ($c_{-2}, c_{-1}, c_5, c_6$)",
+  "unselected nodes on the active row/column suffer a $1/2\\,V_{\\text{write}}$ half-select voltage"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Real-Time Analog Cross-Correlation & Convolution of Two Live Signals",
+    "computes the **weighted autocorrelation lags** of $\\mathbf{x}$ in parallel",
+    "Three-Factor Hebbian Learning",
+    "reduces write disturb on unaddressed nodes"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Simultaneous Dual-Axis Readout",
+    "then $I_{c_2}$ literally outputs the **matrix trace**",
+    "This creates a non-local **diagonal-coupled lateral inhibition / averaging layer** inside a single passive array."
+   ]
+  }
+ }
+}

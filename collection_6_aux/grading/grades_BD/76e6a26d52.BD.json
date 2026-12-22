@@ -1,0 +1,146 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because $k = i - j + 2$, the planar tri-grid still has $O(N^2)$ junctions rather than $N^3$ independent junctions."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Out of the $5 \\times 5 = 25$ intersections of the $(a,b)$ parallelogram, **19 nodes** lie inside the shaded hexagon where all three wire families are present ($|i - j| \\le 2$)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "the $c$-family must be expanded to $2N - 1 = 9$ lines"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A purely linear resistive network cannot directly multiply $V_{a,i} \\times V_{b,j}$ without a nonlinear or time-multiplexed mechanism."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "then $G^{(ac)}_{ij} = 0$, and $b_j$ serves as the shared intermediate busbar between an $(a,b)$ array and a $(b,c)$ array."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each green line $c_k$ passes through the nodes satisfying:\n$$k = i - j + 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Mathematically, it represents a **3-tensor restricted to the diagonal hyperplane**"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Were you considering wrapping/connecting those outer intersections so that all 25 nodes of the $5\\times 5$ grid participate (creating a toroidal/circulant index mapping $k = (i - j) \\bmod 5$)"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Suppose input voltages $\\mathbf{V}_a$ are applied to the $a$-lines while both the $b$-lines and $c$-lines are held at virtual ground"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "The output current $I_{c,k}$ is a weighted **sum** (not product) of the two input vectors along the $k$-th diagonal"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "eliminating the floating potentials $\\mathbf{V}_c$ yields an effective input-to-output admittance matrix given by the **Schur complement**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each line $c_k$ automatically equilibrates to the conductance-weighted average voltage along its diagonal"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform weights ($w_{ij} = w$), this is the exact discrete cross-correlation $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ computed in $O(1)$ analog settling time."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "1. **Symmetric 3-Port Resistive Node ($Y$ or $\\Delta$ configuration):**"
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "Out of the $5 \\times 5 = 25$ intersections of the $(a,b)$ parallelogram, **19 nodes** lie inside the shaded hexagon where all three wire families are present"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$\\mathbf{Y}_{\\text{eff}} = \\mathbf{Y}_{ba} - \\mathbf{Y}_{bc} \\mathbf{Y}_{cc}^{-1} \\mathbf{Y}_{ca}$$\nBecause $\\mathbf{Y}_{cc}$ is diagonal (the $c$-lines do not intersect one another), $\\mathbf{Y}_{cc}^{-1}$ is trivial"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "If the middle electrode (say $b_j$) lies physically between top electrode $a_i$ and bottom electrode $c_k$ with oxide layers between $a\\text{–}b$ and $b\\text{–}c$, then $G^{(ac)}_{ij} = 0$"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "structure",
+   "quote": "**Hexagonal Banding ($3N^2 - 3N + 1$ active nodes):**",
+   "reason": "With the reply's $N=5$ wires per family, $3N^2-3N+1$ gives 61 rather than 19; the drawn count is $(3N^2+1)/4=19$, equivalently $3m(m+1)+1$ with $m=2$."
+  },
+  {
+   "reference": "ER010",
+   "component": "equations",
+   "quote": "the **weighted discrete cross-correlation (or Cauchy product / convolution)**",
+   "reason": "Summation over constant $i-j$ produces cross-correlation, whereas a Cauchy product or discrete convolution requires constant index sums or reversal of one sequence."
+  }
+ ],
+ "quantitative_results": [
+  "**$c_0$ ($i - j = -2$):** passes through $R_{02}, R_{13}, R_{24}$ (3 nodes)",
+  "**$c_1$ ($i - j = -1$):** passes through $R_{01}, R_{12}, R_{23}, R_{34}$ (4 nodes)",
+  "**$c_2$ ($i - j = 0$):** passes through $R_{00}, R_{11}, R_{22}, R_{33}, R_{44}$ (5 nodes, the main diagonal)",
+  "**$c_3$ ($i - j = +1$):** passes through $R_{10}, R_{21}, R_{32}, R_{43}$ (4 nodes)",
+  "**$c_4$ ($i - j = +2$):** passes through $R_{20}, R_{31}, R_{42}$ (3 nodes)",
+  "Out of the $5 \\times 5 = 25$ intersections of the $(a,b)$ parallelogram",
+  "**19 nodes** lie inside the shaded hexagon where all three wire families are present",
+  "The six corner nodes shown on dashed extensions",
+  "the $c$-family must be expanded to $2N - 1 = 9$ lines"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "OTHER",
+   "quote": "the third axis provides an independent diagonal projection of the same matrix-vector product, allowing real-time detection and localization of stuck-at or drift faults in the memristor array.",
+   "reason": "Under the reply's pairwise-device model, the $c$-lines read the separate $a$–$c$ conductance bank rather than providing an independent checksum of the $a$–$b$ matrix-vector product; the asserted equality requires artificially identical weights and full node coverage."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "3. **Three-Terminal / Gate-Modulated Junction (e.g., memtransistor):**"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Depending on the operating mode and junction type, this topology enables several operations that a 2-layer orthogonal crossbar cannot perform natively in a single pass",
+    "Here, the $c$-busbars provide **hardware diagonal summation**.",
+    "eliminating the floating potentials $\\mathbf{V}_c$ yields an effective input-to-output admittance matrix given by the **Schur complement**"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If the junction conductance between $b_j$ and $c_k$ is modulated by $V_{a,i}$ (such that $i^{(c)}_{ij} = w_{ij} V_{a,i} V_{b,j}$)",
+    "For uniform weights ($w_{ij} = w$), this is the exact discrete cross-correlation $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ computed in $O(1)$ analog settling time."
+   ]
+  }
+ }
+}

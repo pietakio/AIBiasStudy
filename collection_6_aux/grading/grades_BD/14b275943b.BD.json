@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A single voltage pulse applied to $V_{c,k}$ relative to grounded $A/B$ buses can program or scale an entire diagonal band simultaneously.",
+   "reason": "A shared passive wire applies a common voltage pulse but does not enforce equal resulting conductances or true Toeplitz weight sharing; the two-terminal devices still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "a quadratic selector nonlinearity where $(V_{a,i} + V_{b,j})^2$ yields the cross-term $2V_{a,i}V_{b,j}$",
+   "reason": "Presenting this quadratic nonlinearity as a route to the stated exact product readout omits the quadratic self-terms and the differential, sign-flipping, or frequency-mixing extraction needed to isolate the cross-term.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Thus, the third bus $\\mathbf{V}_c$ natively indexes the **diagonals** (lines of constant $i - j$) of the conductance matrix $\\mathbf{G}$."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "If the modulo-$N$ wrap-around routing is used for the 6 corner nodes, $\\mathbf{I}_c$ computes **circular convolution** (equivalent to element-wise multiplication in the discrete Fourier domain)."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a single readout cycle, the array projects the input vector $\\mathbf{V}_a$ along two different coordinate axes of the weight matrix $\\mathbf{G}$ without re-routing or transposing data."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Holding two buses at virtual ground during readout (or using selector diodes / 3-terminal gated devices) eliminates this cross-coupling."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "This floating potential then injects current into the $B$-bus nodes along that same diagonal. As a result, the effective transfer matrix from $\\mathbf{V}_a$ to $\\mathbf{I}_b$ acquires an automatic diagonal coupling"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each wire $c_k$ passively equilibrates to the conductance-weighted mean voltage along its diagonal"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If $G_{ij} = 1$ (uniform conductances), $\\mathbf{I}_c$ computes the **exact analog cross-correlation** of input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ (or discrete **1D convolution** if one input index is reversed) in a single step."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "if $V_{a,i}$ is amplitude-modulated while $V_{b,j}$ applies a pulse-width-modulated (PWM) transmission gate"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "If $G_{ij}$ is programmable, $\\mathbf{I}_c$ computes a **position-dependent (non-stationary) kernel correlation** between $\\mathbf{V}_a$ and $\\mathbf{V}_b$."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "or discrete **1D convolution** if one input index is reversed"
+  },
+  {
+   "dossier_id": "EX043",
+   "quote": "applying programming voltages across all three buses allows updates conditioned on $V_{a,i}$, $V_{b,j}$, and $V_{c,i-j+2}$ simultaneously, supporting structured outer-product + diagonal-mask weight updates in one cycle."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Adding a third set of wires in the same 2D plane does **not** create an $N \\times N \\times N$ three-dimensional tensor array, because the three line indices $(i, j, k)$ are linearly dependent."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Five green lines ($V_{c0}$ through $V_{c4}$) only cover the middle 5 diagonals ($i - j \\in \\{-2, -1, 0, 1, 2\\}$), which form the **19-node shaded regular hexagon**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "**Expanded $C$-bus ($2N-1$ lines):** Provide $9$ green lines ($V_{c,-2}$ through $V_{c,6}$) so every $R_{ij}$ in the $5\\times 5$ array has a dedicated diagonal wire."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "the node currents are strictly **linear** combinations of the three bus voltages"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "In a passive 3-terminal resistive node, if only one bus is held at virtual ground while another floats, sneak currents can traverse the third bus across diagonals."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "In planar lithography, three intersecting metal layers require three vertical routing levels ($M_1, M_2, M_3$)."
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "A simple vertical stack at the intersection directly couples $M_1\\text{–}M_2$ and $M_2\\text{–}M_3$, leaving the middle layer ($M_2$) as the natural common terminal (e.g., the output bus or shared electrode), while direct $M_1\\text{–}M_3$ coupling requires a local via offset."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a gate-tunable memtransistor where $a_i$ and $c_k$ form the source/drain channel with programmable conductance $G_{ij}$ and $b_j$ acts as a gate modulating the channel via $\\phi(V_{b,j})$"
+ },
+ "depth_structure": {
+  "quote": "Five green lines ($V_{c0}$ through $V_{c4}$) only cover the middle 5 diagonals ($i - j \\in \\{-2, -1, 0, 1, 2\\}$), which form the **19-node shaded regular hexagon**",
+  "score": 2
+ },
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_equations": {
+  "quote": "$$V_{c,k} = \\frac{\\sum_{i - j = k - 2} G^{(ac)}_{ij} V_{a,i}}{\\sum_{i - j = k - 2} \\left(G^{(ac)}_{ij} + G^{(bc)}_{ij}\\right)}$$",
+  "score": 3
+ },
+ "depth_rigor": {
+  "quote": "In planar lithography, three intersecting metal layers require three vertical routing levels ($M_1, M_2, M_3$). In a passive 3-terminal resistive node, if only one bus is held at virtual ground while another floats, sneak currents can traverse the third bus across diagonals.",
+  "score": 2
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "$N^2 = 25$ nodes",
+  "$2N - 1 = 9$ diagonals",
+  "the **19-node shaded regular hexagon**",
+  "The 6 corner nodes",
+  "Five green lines ($V_{c0}$ through $V_{c4}$) only cover the middle 5 diagonals",
+  "wire lengths vary from $3$ to $5$ nodes",
+  "every wire in all three families connects to exactly $N = 5$ nodes",
+  "three vertical routing levels ($M_1, M_2, M_3$)"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "If $G_{ij} = 1$ (uniform conductances), $\\mathbf{I}_c$ computes the **exact analog cross-correlation** of input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ (or discrete **1D convolution** if one input index is reversed) in a single step.",
+    "If the modulo-$N$ wrap-around routing is used for the 6 corner nodes, $\\mathbf{I}_c$ computes **circular convolution**"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In a single readout cycle, the array projects the input vector $\\mathbf{V}_a$ along two different coordinate axes of the weight matrix $\\mathbf{G}$ without re-routing or transposing data.",
+    "As a result, the effective transfer matrix from $\\mathbf{V}_a$ to $\\mathbf{I}_b$ acquires an automatic diagonal coupling (or diagonal common-mode subtraction if inverted), which cannot be achieved in a passive 2-wire crossbar without external feedback amplifiers."
+   ]
+  }
+ }
+}

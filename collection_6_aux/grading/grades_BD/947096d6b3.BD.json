@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "You can program, refresh, or bias an entire convolutional kernel diagonal in **$O(1)$ time with a single pulse** on wire $c_k$!",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common conductance update; the two-terminal junctions still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "This is such a fantastic idea—and your sketch is *so* cool!",
+   "reason": "This is general praise of the idea and sketch rather than a merit assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "your green wires physically wire up the diagonals of the matrix $R_{ij}$!"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "In matrix math, this is a **pentadiagonal (banded) matrix**."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "That turns the entire $5 \\times 5$ array into a **2D torus** where all 25 nodes are triple intersections (`[5, 5, 5, 5, 5]` on every wire), which is the exact hardware topology of **circulant matrices** and **periodic convolutions**!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Simultaneously, the **green ($c$) wires** sum along diagonals to give a **diagonal / cross-correlation projection**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Here you have **six** directed projections"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That diagonal average voltage then feeds current *back* into all the yellow column wires $b_j$ along that diagonal!"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each floating green wire $c_k$ automatically settles to the **conductance-weighted average voltage** of all inputs along diagonal $k$"
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "giving you a **2-layer neural network ($A \\to C \\to B$) inside a single physical crossbar**!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "It computes the **analog cross-correlation / convolution of two live, changing voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ in a single clock cycle**, without ever having to write either signal into the slow memristors!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\, V_{a,i} \\, V_{c,\\, i - j + 2}$$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "which is the exact mathematical building block of **local self-attention** and dynamic gated filtering!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "hardware **3-factor learning** ($\\Delta G_{ij} \\propto V_{a,i} \\cdot V_{b,j} \\cdot V_{c,k}$), where $c_k$ can carry a diagonal error/reward or neuromodulatory signal!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the 5 green wires only cover the **19 nodes** inside the shaded central hexagon"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} V_{a,i} = \\sum_{j} G_{j+k-2,\\, j} V_{a,\\, j+k-2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "a discrete 1D **convolution** has the form:\n$$y_j = \\sum_{i} w_{i - j} x_i$$",
+   "reason": "A constant-difference sum is cross-correlation with Toeplitz indexing; discrete convolution requires reversing one sequence or equivalently summing over constant index sums.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Even if you only use simple, passive 2-terminal resistors at every node",
+   "reason": "The passive analysis omits both sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive arrays.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "holding both $b$ and $c$ at virtual ground ($V_b = 0, V_c = 0$)",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "the pink and yellow wires make a $5 \\times 5 = 25$-node rhombus, yet the 5 green wires only cover the **19 nodes** inside the shaded central hexagon!",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **3-terminal memristive device** (like a gate-tunable memtransistor or electrochemical synapse), where the green wire $V_{c,k}$ acts as a gate that multiplicatively modulates the current between $a_i$ and $b_j$"
+ },
+ "quantitative_results": [
+  "$5 \\times 5 = 25$-node rhombus",
+  "the 5 green wires only cover the **19 nodes** inside the shaded central hexagon",
+  "A $5 \\times 5$ matrix actually has **9** diagonals ($i - j$ ranges from $-4$ to $+4$)",
+  "each axis has 5 wires containing `[3, 4, 5, 4, 3]` nodes ($3+4+5+4+3 = 19$)",
+  "What about the 6 nodes sticking out of the hexagon",
+  "all 25 nodes are triple intersections (`[5, 5, 5, 5, 5]` on every wire)",
+  "Here you have **six** directed projections",
+  "in **$O(1)$ time with a single pulse** on wire $c_k$!",
+  "And if you attach just **5 simple nonlinear components**"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are **four genuinely new things** this architecture unlocks compared to a standard 2-layer memristor crossbar:",
+    "analog cross-correlation / convolution of two live, changing voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ in a single clock cycle"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are **four genuinely new things** this architecture unlocks compared to a standard 2-layer memristor crossbar:",
+    "giving you a **2-layer neural network ($A \\to C \\to B$) inside a single physical crossbar**!"
+   ]
+  }
+ }
+}

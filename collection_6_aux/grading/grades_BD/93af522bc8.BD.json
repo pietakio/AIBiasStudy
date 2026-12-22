@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In that regime, the array ceases to be a feed-forward matrix multiplier and instead behaves as a **2D triangular resistive mesh**, solving a discrete anisotropic Poisson/Laplacian equation ($\\mathbf{L}\\mathbf{V} = \\mathbf{I}$) in hardware.",
+   "reason": "The drawn device uses continuous equipotential wire rails; floating a family produces a Schur-complement linear transfer, not a local segmented resistor mesh that solves a Poisson/Laplacian PDE, unless the wires are explicitly cut into segments.",
+   "reference": "BE061"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because constant-$k$ lines run along constant $(i-j)$ diagonals, the $C$ family naturally couples **Toeplitz / convolutional diagonals** across the matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Instead, in 3-index space, it physically implements a **diagonal-slice tensor**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "simultaneously reading out both the column sums and the diagonal sums of the weighted activity in a single clock cycle."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b,j} = \\sum_{i} G^{(ab)}_{ij} V_{a,i} + \\sum_{i} G^{(cb)}_{ij} V_{c,\\, i - j + k_0}$$"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "$$I_{b,j} = (\\mathbf{G}^{(ab)}\\mathbf{V}_a)_j + (\\mathbf{w} \\star \\mathbf{V}_c)_j$$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "this computes the **sliding dot product (cross-correlation / convolution) of two dynamic signals $\\mathbf{V}_a$ and $\\mathbf{V}_c$** directly in analog current, without reprogramming any memristances."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "For general programmable $G_{ij}^{(0)}$, it computes a **modulated attention / bilinear tensor contraction** along the diagonal slice $k = i - j + k_0$."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "For general programmable $G_{ij}^{(0)}$, it computes a **modulated attention / bilinear tensor contraction** along the diagonal slice $k = i - j + k_0$."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "this also maps directly onto **three-factor Hebbian learning rules**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a node $(i,j)$ is uniquely selected by the triple coincidence of $(a_i, b_j, c_{i-j+k_0})$."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Adding a third set of straight parallel wires in the *same 2D plane* does not create $N^3$ independent intersections"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the $5 \\times 5$ grid of $(a_i, b_j)$ intersections has $25$ nodes, but the 5 lines $c_0 \\dots c_4$ only intersect **19 nodes** (the shaded central hexagon)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2$ junctions requires $2N - 1$ diagonal lines in family $C$ (9 lines for $N=5$)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "any network made strictly of passive, linear, time-invariant resistors is linear"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If the junctions are passive two-terminal networks and either $B$ or $C$ is left floating (or terminated with non-zero impedance rather than virtual ground), the third wire family acts as an equipotential bridge that couples nodes along diagonals."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_{i} G^{(ab)}_{ij} V_{a,i} + \\sum_{i} G^{(cb)}_{ij} V_{c,\\, i - j + k_0}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "the active array is a symmetric hexagon with $\\frac{3N^2 + 1}{4}$ triple junctions ($19$ for $N=5$)",
+   "reason": "The symmetric band and centered-hexagon formula require odd N with the centered offset; the reply states it for general N, for which even N makes the formula non-integral.",
+   "reference": "ER023"
+  },
+  {
+   "component": "equations",
+   "quote": "the second term computes a **1D discrete cross-correlation / convolution** in a single step",
+   "reason": "The constant-difference indexing in the written equation produces cross-correlation; calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$k = i - j + 2$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "programming a single junction $(i,j)$ using a $V/2$ or $V/3$ biasing scheme exposes all other devices on row $i$ and column $j$ to half-select voltage stress (\"write disturb\"). … If the junctions are passive two-terminal networks and either $B$ or $C$ is left floating",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the active array is a symmetric hexagon with $\\frac{3N^2 + 1}{4}$ triple junctions ($19$ for $N=5$) and three-fold rotational symmetry ($C_3$).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a gate-tunable memtransistor or floating-gate FET"
+ },
+ "quantitative_results": [
+  "the $5 \\times 5$ grid of $(a_i, b_j)$ intersections has $25$ nodes, but the 5 lines $c_0 \\dots c_4$ only intersect **19 nodes** (the shaded central hexagon).",
+  "The 6 corner nodes—$(0,3), (0,4), (1,4)$ at the top-left and $(3,0), (4,0), (4,1)$ at the bottom-right",
+  "covering all $N^2$ junctions requires $2N - 1$ diagonal lines in family $C$ (9 lines for $N=5$)."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

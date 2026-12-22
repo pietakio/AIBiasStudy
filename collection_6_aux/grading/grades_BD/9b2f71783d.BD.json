@@ -1,0 +1,141 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "**Single-Cycle Toeplitz / Convolutional Kernel Programming:**\n In convolutional layers or shift-invariant filters, weights are constant along diagonals ($W_{ij} = w_{i-j}$). In a 2D crossbar, updating a diagonal requires $\\mathcal{O}(N)$ sequential cycles. In your tri-grid, each diagonal is wired to a dedicated line $c_k$, allowing an entire diagonal band to be programmed, reset, or modulated in parallel.",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program independent two-terminal junctions to a common conductance in one cycle; genuine live diagonal weight sharing requires the active gated mode, not the claimed passive parallel programming.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Because every active junction inside the hexagon contributes equally to one $b$-line and one $c$-line, conservation of current enforces $\\sum_j I_{b,j} = \\sum_k I_{c,k}$. Any open/short defect or read amplifier drift on a single output line immediately violates this invariant.",
+   "reason": "With separate a-b and a-c devices, KCL does not make the c-bank current a checksum of the a-b bank, and the six a-b-only corner crossings contribute to the b sum without corresponding c contributions; nominal conductance matching alone does not establish the claimed invariant.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire family $\\{c_k\\}$ provides direct hardware access to the **diagonals (constant-lag bands, $i - j = \\text{const}$)** of the matrix $R_{ij}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Simultaneous Column MVM ($\\mathbf{I}_b$) + Diagonal Projection ($\\mathbf{I}_c$)"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "If the array stores a 2D spatial field or image in $G_{ij}$ (driven by uniform $V_a = V_0$), the currents $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$ read out the line integrals (discrete Radon transform projections) along three axes separated by $60^\\circ$ in a single step."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If $W_{ij} = 1$, $\\mathbf{I}_c$ directly computes the **discrete cross-correlation** (or convolution, upon reversing one index) of the two analog input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in $\\mathcal{O}(1)$ time."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "This computes an MVM where the matrix $W_{ij}$ is dynamically masked or modulated by a **Toeplitz matrix** generated on-the-fly by the vector $\\mathbf{V}_c$."
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "In attention mechanisms or adaptive signal processing, this allows instant relative-position weighting (since $i - j$ is the relative distance between token/sample $i$ and $j$)."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "In neuromorphic hardware, three-factor plasticity rules take the form $\\Delta W_{ij} \\propto \\text{pre}_i \\times \\text{post}_j \\times \\text{modulator}_k$. The third axis provides a dedicated physical channel to deliver a diagonal-specific or band-specific neuromodulatory signal during outer-product weight updates."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "With three intersecting lines $(a_i, b_j, c_k)$ contributing to the local switching field or gate threshold, only the single target node $(i,j)$ experiences all three coincidence signals, improving the select-to-half-select margin."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "1. **Pairwise / Star ($Y$ or $\\Delta$) Resistive Junction:** Each node contains separate resistive paths (or a shared memristive pillar with split bottom electrodes) connecting $a_i \\to b_j$ and $a_i \\to c_k$ (and optionally $b_j \\leftrightarrow c_k$).\n2. **Three-Terminal Modulated Device (Memtransistor / Gated Memristor):** Two lines act as source and drain across the memristive channel while the third line acts as a gate or modulating terminal."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the three axes lie in a 2D plane, $(i, j, k)$ are **not** three independent coordinates; this layout does not store a dense 3D tensor $T_{ijk}$ of $N^3$ independent weights."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because linear circuits obey superposition, a purely linear resistive tri-grid still only computes *linear* combinations of the input voltages $\\mathbf{V}_a, \\mathbf{V}_b, \\mathbf{V}_c$; it cannot multiply two input vectors together without a nonlinear or three-terminal mechanism."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If $b_j$ and $c_k$ were simply wired to the *same* bottom electrode of a two-terminal resistor $R_{ij}$, every $b$-line would be shorted to every $c$-line it crosses, collapsing all $b$ and $c$ nodes into a single equipotential net."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "The most computationally distinct capability emerges if the junction at $(i,j,k)$ has a **multiplicative / bilinear** response—for example, if $R_{ij}$ is a 3-terminal memtransistor (or a nonlinear selector-memristor) where the conductance between two axes is modulated by the voltage on the third axis, weighted by the stored state $W_{ij}$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the $a$-lines are driven with input vector $\\mathbf{V}_a$ and both the $b$-lines and $c$-lines are held at virtual ground ($V_{b,j} = V_{c,k} = 0$) via transimpedance amplifiers, with matched split conductances $G^{(ab)}_{ij} = G^{(ac)}_{ij} = G_{ij}$:\n1. **Standard Column Matrix-Vector Multiplication (MVM) on $\\mathbf{I}_b$:**\n $$I_{b,j} = \\sum_{i} G_{ij} V_{a,i}$$\n2. **Simultaneous Diagonal / Toeplitz-Band Projection on $\\mathbf{I}_c$:**\n $$I_{c,k} = \\sum_{i - j + 2 = k} G_{ij} V_{a,i} = \\sum_{i} G_{i,\\, i - k + 2} V_{a,i}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Suppose each node $(i,j)$ is a linear resistive junction with conductances $G^{(ab)}_{ij}, G^{(ac)}_{ij}, G^{(bc)}_{ij}$ connecting the three wires.",
+   "reason": "The passive two-terminal analysis does not address sneak-path currents when lines are unclamped or interconnect series resistance, omitting two dominant physical non-idealities of the shared-wire resistive network.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "every $b$-line would be shorted to every $c$-line it crosses, collapsing all $b$ and $c$ nodes into a single equipotential net. | subjects all other nodes along row $i$ and column $j$ to half the write voltage ($V_{\\text{write}}/2$), causing state disturbance.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "three families of conductive lines—$\\{a_i\\}$ (pink), $\\{b_j\\}$ (yellow), and $\\{c_k\\}$ (green)—intersect at $60^\\circ$ angles to form a hexagonal active domain of 19 triple junctions out of the $5 \\times 5$ $(a,b)$ grid.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Three-Terminal Modulated Device (Memtransistor / Gated Memristor):** Two lines act as source and drain across the memristive channel while the third line acts as a gate or modulating terminal."
+ },
+ "quantitative_results": [
+  "with $3 + 4 + 5 + 4 + 3 = 19$ active triple junctions",
+  "which remains $\\mathcal{O}(N^2)$ rather than $\\mathcal{O}(N^3)$",
+  "in $\\mathcal{O}(1)$ time",
+  "**Single-Cycle Toeplitz / Convolutional Kernel Programming:**\n In convolutional layers or shift-invariant filters, weights are constant along diagonals ($W_{ij} = w_{i-j}$). In a 2D crossbar, updating a diagonal requires $\\mathcal{O}(N)$ sequential cycles. In your tri-grid, each diagonal is wired to a dedicated line $c_k$, allowing an entire diagonal band to be programmed, reset, or modulated in parallel.",
+  "$\\frac{3}{4}N^2$ (hexagonal) or $N^2$ nodes",
+  "subjects all other nodes along row $i$ and column $j$ to half the write voltage ($V_{\\text{write}}/2$), causing state disturbance."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "where it enables genuinely new analog operations",
+    "The most computationally distinct capability emerges if the junction at $(i,j,k)$ has a **multiplicative / bilinear** response"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Single-Step Weighted Cross-Correlation and 1D Convolution:**",
+    "This computes an MVM where the matrix $W_{ij}$ is dynamically masked or modulated by a **Toeplitz matrix** generated on-the-fly by the vector $\\mathbf{V}_c$.",
+    "**Three-Factor In-Situ Learning Rules:**"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Simultaneous Column MVM ($\\mathbf{I}_b$) + Diagonal Projection ($\\mathbf{I}_c$)",
+    "the currents $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$ read out the line integrals (discrete Radon transform projections) along three axes separated by $60^\\circ$ in a single step."
+   ]
+  }
+ }
+}

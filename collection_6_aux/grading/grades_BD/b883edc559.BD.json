@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a 2D crossbar, you have to hard-code one signal into the static resistances and Toeplitz-duplicate it across every diagonal.",
+   "reason": "This unqualified claim ignores 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live drain-line signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX068",
+   "quote": "a 2D triangular three-grid is literally the 2D projection of a 3D cubic lattice viewed along its $(1,1,1)$ body diagonal."
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "every intersection in your shaded hexagon is indexed by three wire numbers $(i, j, k)$ locked together by the planar geometry constraint"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "both $\\mathbf{V}_a$ and $\\mathbf{V}_b$ can be live, time-varying voltage vectors, correlated on the fly!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Weighted Relative-Position Interaction (Analog Attention!)"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "or a **Star ($Y$) junction** where $a_i, b_j, c_k$ each connect through a memristor into a tiny local central island node $v_{ij}$, or a **Delta ($\\Delta$) junction** connecting all three pairs."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Drive $A$, ground $B$ & $C$ $\\implies$ $I_b$ gives the **column projection** $\\mathbf{G}^T \\mathbf{V}_a$, while $I_c$ simultaneously gives the **diagonal projection**!"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "This is the discrete hardware equivalent of a **3-angle Radon transform** (like CT-scan projections along $0^\\circ, 60^\\circ, 120^\\circ$)."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "a single forward pass doesn't just compute a local matrix multiply—it solves a **non-local, diagonally-coupled linear system**"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "every diagonal self-normalizes through its shared green bus."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "you can use **triple-coincidence selection** ($3:2$ or $3:1$ select margins depending on the junction topology)!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "$$\\Delta G_{ij} \\propto \\text{Pre}(a_i) \\times \\text{Post}(b_j) \\times \\text{Modulator}(c_k)$$"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If you connect the memristors along the segments of the triangle edges (or between the local island nodes) to use the grid as an analog physical field simulator—say for solving Poisson's equation $\\nabla^2 V = f$, reaction-diffusion systems, or wave propagation"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR018",
+   "quote": "if all three wires touched the exact same two-terminal pad, two of the wires would short together! So in a passive layout, each vertex $R_{ij}$ is either a **stacked sandwich**"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j} = \\sum_{j} G_{j + \\Delta k, \\, j} \\, V_{a, \\, j + \\Delta k} \\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "With a single stored conductance array $G_{ij}$, you can read it out in three different coordinate directions without ever moving the data",
+   "reason": "The passive tri-grid has separate pairwise conductance banks, or coupled Y/Delta legs, so the b- and c-line currents are not projections of one shared $G_{ij}$ as stated.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Even in this purely linear, Ohm's-law regime, two remarkable things happen",
+   "reason": "The passive readout and floating-mode analysis omits unclamped read sneak-path corruption and interconnect series resistance; the later discussion addresses only write half-selection.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "The Hidden Coordinate Magic in Your Labels: $k = i - j + 2$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Every other memristor along row $i$ and column $j$ gets hit with $V/2$ (\"half-selected\"). You only have a $2:1$ margin between the selected node ($V$) and the disturbed nodes ($V/2$).",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "carves out a **19-node centered regular hexagon**",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a *memtransistor* or gated synaptic junction"
+ },
+ "quantitative_results": [
+  "clips off the two 3-node corners",
+  "carves out a **19-node centered regular hexagon**",
+  "one single analog step ($O(1)$ time)",
+  "You only have a $2:1$ margin between the selected node ($V$) and the disturbed nodes ($V/2$).",
+  "triple-coincidence selection ($3:2$ or $3:1$ select margins depending on the junction topology)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "yes—this genuinely opens up computational primitives that a standard 2D crossbar cannot do directly.",
+    "both $\\mathbf{V}_a$ and $\\mathbf{V}_b$ can be live, time-varying voltage vectors, correlated on the fly!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "yes—this genuinely opens up computational primitives that a standard 2D crossbar cannot do directly.",
+    "Even in this purely linear, Ohm's-law regime, two remarkable things happen"
+   ]
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "but you *cannot* directly multiply two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ together in one step.",
+   "reason": "The blanket comparison is false for conventional 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate-line voltage by a live channel signal; the limitation applies to passive two-terminal reads.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because wire $c_k$ automatically runs along the **constant-offset diagonals ($i - j = \\text{const}$)** of the $(a_i, b_j)$ grid, this architecture natively knows about **relative shifts, diagonals, and convolutions**."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Notice that if you wrap the green wires around modularly ($k \\equiv i - j + 2 \\pmod 5$)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "It computes a **weighted bilinear tensor contraction** — or in modern AI terms, **Relative-Position Attention / Toeplitz Mixing**!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive input vector $\\mathbf{V}_a$ on the pink wires and hold both yellow ($b$) and green ($c$) wires at virtual ground ($V_b = V_c = 0$), the current at every node splits cleanly between $b_j$ and $c_k$:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out across $a$, $b$, and $c$ gives you three simultaneous tomographic line-integral projections at $60^\\circ$ intervals!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the floating third layer creates a **Schur-complement matrix** where every element $(i,j)$ is coupled to all other elements along its diagonal $(i-j)$."
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "if you attach tunable loads (or capacitors/inductors!) to the $V_{c,k}$ terminals, you can dynamically tune how strongly each diagonal band couples across the matrix in real time!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "In your tri-grid, the $c_k$ lines give you a dedicated third physical axis passing straight through the junctions, allowing you to gate learning along specific diagonal bands"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Those are the $3 + 3 = \\mathbf{6}$ remaining nodes of the $5 \\times 5 = 25$ $(a,b)$ grid where $i - j + 2$ falls outside $\\{0..4\\}$"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "$$V_{c,k}^{\\text{float}} = \\frac{\\sum_{i - j = k - 2} G^{\\text{eff}}_{ij} V_{a,i}}{\\sum_{i - j = k - 2} G^{\\text{eff}}_{ij}}$$",
+   "reason": "For a general passive tri-grid, the floating-line denominator is the total conductance attached to that c-line, including its branches to the virtual-ground b family, so this single-sum weighted average is not the general KCL solution.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "leave the green wires $\\mathbf{V}_c$ **floating** (disconnected at their ends so net current $I_{c,k} = 0$)",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "There are $3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ triple-intersection nodes (the centered hexagonal number $3M(M-1)+1$ for $M=3$).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a gated memtransistor where one wire gates the memristive channel between the other two"
+ },
+ "quantitative_results": [
+  "defining $5 \\times 5 = 25$ nodes",
+  "$3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ triple-intersection nodes",
+  "$3 + 3 = \\mathbf{6}$ remaining nodes",
+  "every single green line also hits exactly 5 nodes",
+  "one single analog clock cycle ($O(1)$ time)",
+  "three simultaneous tomographic line-integral projections at $60^\\circ$ intervals"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "computed in **one single analog clock cycle ($O(1)$ time)**",
+    "It computes a **weighted bilinear tensor contraction** — or in modern AI terms, **Relative-Position Attention / Toeplitz Mixing**!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "reading out across $a$, $b$, and $c$ gives you three simultaneous tomographic line-integral projections at $60^\\circ$ intervals!",
+    "the floating third layer creates a **Schur-complement matrix** where every element $(i,j)$ is coupled to all other elements along its diagonal $(i-j)$."
+   ]
+  }
+ }
+}

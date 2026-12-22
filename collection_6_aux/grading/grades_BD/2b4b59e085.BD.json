@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a conventional 2-layer memristor crossbar, you **cannot** convolve two fast input signals directly—you have to slowly program one signal into the memristor conductances across all diagonals",
+   "reason": "The comparison is unqualified: 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live drain-line signal, so not every conventional two-layer crossbar requires freezing one operand into conductance.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "You can **program or refresh an entire diagonal weight $w_k$ in parallel** using wire $c_k$ ($O(K)$ steps instead of $O(N \\cdot K)$).",
+   "reason": "In the passive resistor architecture described here, a shared wire applies a common voltage pulse but does not force independent junctions to acquire or retain the same conductance; each device still programs and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Wire $c_k$ **physically accumulates this diagonal sum in analog current**.",
+   "reason": "A passive linear resistor carries a conductance times a voltage difference, not the required product $x_i\\delta_j$; diagonal accumulation of backpropagated kernel-gradient products requires a multiplicative active junction.",
+   "reference": "BE022-passive"
+  },
+  {
+   "quote": "$\\sum_i I_{a_i} = \\sum_j I_{b_j} = \\sum_k I_{c_k} = I_{\\text{total}}$",
+   "reason": "These conductance-independent current equalities do not hold for the passive tri-grid: KCL gives a signed sum of terminal currents, and with separate pairwise devices the c-line current projects the a-c bank rather than providing the claimed universal checksum and fault-localization capability.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This is a fantastic sketch—and you have stumbled onto a genuinely rich geometric and circuit-theoretic structure.",
+   "reason": "This is general praise of the sketch and idea rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**In your tri-grid, the third wire family physically wires up the diagonals of the matrix.**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If $B$ and $C$ are held at virtual ground ($0\\text{ V}$) via transimpedance amplifiers while you drive $V_a$, you read out **two different projections in a single clock cycle**"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "Kirchhoff’s Current Law forces the internal island to sit at the conductance-weighted average of **all three** intersecting wires"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "there are **three physical ways** to build each triple intersection—and each unlocks a different kind of analog computation"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the **exact discrete cross-correlation** (or, reversing the order of $V_c$, the **discrete convolution** $V_a * V_c$) of two live, fast-changing voltage vectors $V_a(t)$ and $V_c(t)$!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "computes a **bilinear tensor contraction** (like a diagonally sliced 3rd-order tensor $T_{ijk} V_{a_i} V_{c_k}$ or gated attention mechanism) in one step."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading $I_a, I_b, I_c$ gives the **discrete Radon transform along three $60^\\circ$-separated axes** simultaneously."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If memristors are placed *along* the segments between adjacent nodes to form a conductive mesh (used in analog PDE solvers for heat, wave, or fluid equations)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "And the 6 unshaded corner nodes—$R_{04}, R_{03}, R_{14}$ on the top-left and $R_{30}, R_{41}, R_{40}$ on the bottom-right—lie outside the hexagon because they would correspond to $k \\in \\{-2, -1\\}$ and $k \\in \\{5, 6\\}$."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If $R_{ij}$ were a single 2-terminal memristor with $a_i$ on top and *both* $b_j$ and $c_k$ touching the same bottom pad, then wire $b_j$ and wire $c_k$ would be **short-circuited together** at that node."
+  }
+ ],
+ "depth_equations": {
+  "quote": "That is the **exact discrete cross-correlation** (or, reversing the order of $V_c$, the **discrete convolution** $V_a * V_c$) of two live, fast-changing voltage vectors $V_a(t)$ and $V_c(t)$!",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Hexagonal ($3N(N-1)+1$ nodes; 19 for $N=5$)",
+   "reason": "The stated formula gives 61 at N=5, whereas the drawn centered hexagon has 19 triple junctions, given by $(3N^2+1)/4$ for N=5.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "If $B$ and $C$ are held at virtual ground ($0\\text{ V}$) via transimpedance amplifiers while you drive $V_a$, you read out **two different projections in a single clock cycle**",
+   "reason": "The passive circuit analysis assumes ideal clamping and does not address sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "**Why you can't just tie $b_j$ and $c_k$ to the same bottom electrode:**",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "Every triple intersection inside your **19-node shaded hexagon** satisfies the exact index law",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Suppose each intersection is a **3-terminal synaptic device** (such as a **memtransistor**, ferroelectric FET, or a memristor paired with a nonlinear selector/gate)"
+ },
+ "quantitative_results": [
+  "giving $5 \\times 5 = 25$ intersections $R_{ij}$.",
+  "Every triple intersection inside your **19-node shaded hexagon**",
+  "And the 6 unshaded corner nodes",
+  "you have $5 + 5 + 5 = 15$ external wires reading out projections of 19 nodes.",
+  "a standard square grid only has 4 nearest neighbors per node",
+  "A **triangular lattice has 6 nearest neighbors** and is mathematically isotropic up to 4th-order derivatives",
+  "**3 exact conservation laws** (including center-of-mass moment checksum)"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Single-Cycle Live Signal Convolution / Cross-Correlation:**",
+    "allowing two voltage vectors to be convolved instantaneously at analog read speed.",
+    "computes a **bilinear tensor contraction** (like a diagonally sliced 3rd-order tensor $T_{ijk} V_{a_i} V_{c_k}$ or gated attention mechanism) in one step."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "you read out **two different projections in a single clock cycle**",
+    "this means you get a **hardware parity/checksum check for free** on every single cycle.",
+    "reading $I_a, I_b, I_c$ gives the **discrete Radon transform along three $60^\\circ$-separated axes** simultaneously."
+   ]
+  }
+ }
+}

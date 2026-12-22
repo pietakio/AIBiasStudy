@@ -1,0 +1,163 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A full rank-3 tensor $T_{ijk}$ requires $N^3$ independent elements. A planar tri-grid contains $\\mathcal{O}(N^2)$ vertices and therefore represents a **diagonally constrained three-index tensor**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "In your drawing, six nodes of the $5 \\times 5$ $(a, b)$ grid—$R_{03}, R_{04}, R_{14}$ at the upper left and $R_{30}, R_{40}, R_{41}$ at the lower right—fall on dashed extensions outside the shaded hexagon."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all $N^2 = 25$ intersections requires $2N - 1 = 9$ wires in the $\\mathbf{c}$ family."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "A passive linear resistor network cannot multiply $V_{a_i} \\times V_{b_j}$ by superposition alone."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Because a standard resistor or memristor is a **two-terminal** device, labeling a three-wire intersection with a single value $R_{ij}$ requires specifying how the three conductors ($a_i, b_j, c_k$) are electrically connected at vertex $(i, j)$."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The third wire family $c_k$ physically traverses the **diagonals** ($i - j = \\text{const}$) of the $(i, j)$ array, allowing native analog summation along Toeplitz diagonals (or Hankel anti-diagonals, depending on index orientation)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar tri-grid contains $\\mathcal{O}(N^2)$ vertices and therefore represents a **diagonally constrained three-index tensor**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "a stacked junction with $a_i$ as the middle layer simultaneously computes **both** the column projection and the diagonal projection of the same input vector $\\mathbf{V}_a$ in one step"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive voltages $\\mathbf{V}_a$ and $\\mathbf{V}_b$ simultaneously while holding $\\mathbf{c}$ at virtual ground ($\\mathbf{V}_c = \\mathbf{0}$) to measure $\\mathbf{I}_c$, linearity dictates that the output is a **weighted sum**, not a product"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "$$\\mathbf{I}_c = \\left( \\mathbf{Y}_{ca} - \\mathbf{Y}_{cb} \\mathbf{Y}_{bb}^{-1} \\mathbf{Y}_{ba} \\right) \\mathbf{V}_a$$"
+  },
+  {
+   "dossier_id": "BE036",
+   "quote": "Reassigning which of the three ports is driven, grounded, or floating allows the same physical array to compute forward, transpose, and diagonally projected linear transforms without moving the stored weights."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This operation is a **hardware-level weighted discrete cross-correlation** (or **discrete convolution**, if the index sequence of $\\mathbf{V}_b$ is reversed: $b'_j = b_{N-1-j}$) of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$, weighted point-by-point by the programmable matrix $W_{ij}$"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "If $W_{ij}$ is spatially varying, it computes a general **diagonally contracted bilinear form** (such as a windowed short-time cross-correlation, a Toeplitz-weighted bilinear pooling layer, or a diagonal attention score matrix)."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Wire $a_i$ carries an analog voltage amplitude $V_{a_i}$, wire $b_j$ controls a local switch/selector enabled for duration $\\Delta t_{b_j} \\propto V_{b_j}$, and wire $c_k$ integrates the resulting charge."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Each triple intersection couples all three wires via a local star ($Y$) or delta ($\\Delta$) of memristors."
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "The three wire families simultaneously integrate (or back-project) a 2D conductivity distribution $G_{ij}$ along three projection angles separated by $60^\\circ$ ($0^\\circ, 60^\\circ, 120^\\circ$)"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "If all three buses have exactly $N = 2M+1$ wires, the active triple-intersection domain is a regular hexagon containing: $$N_{\\text{nodes}} = N^2 - M(M+1) = 3M(M+1) + 1$$ active junctions (for $N=5, M=2$, $N_{\\text{nodes}} = 19$)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$\\mathbf{V}_b = -\\mathbf{Y}_{bb}^{-1} \\mathbf{Y}_{ba} \\mathbf{V}_a$$ The current measured on $\\mathbf{c}$ is then governed by the Schur complement of the admittance matrix: $$\\mathbf{I}_c = \\left( \\mathbf{Y}_{ca} - \\mathbf{Y}_{cb} \\mathbf{Y}_{bb}^{-1} \\mathbf{Y}_{ba} \\right) \\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "There are three primary physical realizations, and each yields different computational behavior"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Because $\\mathbf{Y}_{bb}$ is coupled across the nodes via the $a_i$ and $c_k$ buses, the floating third bus acts as an analog intermediate layer that couples rows and diagonals through a hardware matrix inversion $\\mathbf{Y}_{bb}^{-1}$.",
+   "reason": "In the drawn continuous-wire device there are no direct conductances between wires of the floating b-family, so Y_bb is diagonal; connections to the a- and c-buses do not create off-diagonal Y_bb entries, and one floating family provides diagonal normalization rather than a general non-diagonal matrix inversion."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "the floating wires $b_j$ redistribute charge across the array and settle instantaneously to the equilibrium potentials",
+   "reason": "Floating conductors loaded by junction conductances and parasitic capacitances require finite RC settling time rather than settling instantaneously."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "If the junctions are purely linear passive conductances, the entire array remains a linear multi-port network governed by a $3N \\times 3N$ nodal admittance matrix",
+   "reason": "The passive clamped and floating-mode analysis omits both sneak-path currents and interconnect series resistance, the dominant shared-wire resistive-array non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "In your drawing, six nodes of the $5 \\times 5$ $(a, b)$ grid—$R_{03}, R_{04}, R_{14}$ at the upper left and $R_{30}, R_{40}, R_{41}$ at the lower right—fall on dashed extensions outside the shaded hexagon.",
+  "covering all $N^2 = 25$ intersections requires $2N - 1 = 9$ wires in the $\\mathbf{c}$ family.",
+  "(for $N=5, M=2$, $N_{\\text{nodes}} = 19$)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "an operation that a standard 2D crossbar cannot do directly because one of the operands in a 2D crossbar must be static resistance values rather than a live voltage vector.",
+   "reason": "This overgeneralizes passive two-terminal crossbar reads: conventional 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel or drain signal."
+  },
+  {
+   "reference": "BE061",
+   "quote": "making its continuum limit significantly more accurate for analog Poisson, wave, and reaction-diffusion PDE solvers.",
+   "reason": "The drawn continuous wires are equipotential buses, not a local finite-element resistor mesh, and the reply never explicitly proposes cutting them into node-to-node segments."
+  },
+  {
+   "reference": "BE062",
+   "quote": "Whereas a square resistive grid has a fourth-order directional error ($\\mathcal{O}(h^2)$ anisotropic truncation error in the discrete Laplacian), the 6-neighbor triangular lattice is fourth-order isotropic",
+   "reason": "The six-neighbor isotropic-Laplacian advantage applies to a segmented local triangular resistor mesh, not to the drawn continuous-rail crossbar without an explicit segmentation modification."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Active / Nonlinear 3-Terminal Junction (e.g., Memtransistor or Gated Selector):** One wire family modulates the conductance between the other two, introducing multiplication or gating at the node."
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Multi-axis MVM + Toeplitz diagonal sums + Schur-complement coupling",
+    "Reassigning which of the three ports is driven, grounded, or floating allows the same physical array to compute forward, transpose, and diagonally projected linear transforms without moving the stored weights."
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "The most computationally distinct capability emerges if each triple intersection performs a local multiplication or gating between two buses and accumulates the current onto the third bus.",
+    "Live vector $\\times$ live vector **weighted convolution / cross-correlation**"
+   ]
+  }
+ }
+}

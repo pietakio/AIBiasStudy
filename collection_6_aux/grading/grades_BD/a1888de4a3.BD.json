@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you apply voltages to $V_A$ and $V_B$, the current flowing into $V_C$ is a weighted sum of all $A_i$ and $B_j$ that satisfy $i+j=k$.",
+   "reason": "In the passive two-terminal regime described, junction currents are linear in the applied voltages and contain no product of two live inputs, so this diagonal weighted sum is not by itself a convolution of $V_A$ and $V_B$.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "The system can sustain oscillations, store temporal patterns in its dynamical state, and perform \"reservoir computing\" directly in the analog substrate.",
+   "reason": "The cyclic wire-incidence graph alone supplies neither energy for sustained oscillation nor the nonlinear dynamical state needed for temporal memory and reservoir computing; a passive linear resistive network settles to an equilibrium.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "You can compute a 3-layer deep transformation in the time it takes for a signal to propagate through the grid",
+   "reason": "Three pairwise passive conductance banks do not constitute a three-layer MLP: no nonlinear hidden layers or sequential three-stage computation are specified, and the linear passive network reduces to one effective linear operator.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "It would be able to compute bilinear forms $\\sum W_{ijk} x_i y_j$ in a single step.",
+   "reason": "The planar tri-grid contains only O(N^2) junctions on an affine diagonal tensor slice and produces diagonal contractions, not an arbitrary unconstrained three-index tensor contraction.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "This would be orders of magnitude faster than current GPUs for tensor contractions.",
+   "reason": "This broad order-of-magnitude performance claim is unsupported by any device, peripheral, precision, or system-level analysis.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "$3 \\times O(N^2)$ in the same area",
+   "reason": "The drawn hexagonal array does not triple same-area connectivity: it has 19 triple junctions and 57 delta devices (63 including corners), while triple-point cells require additional routing and have a larger footprint.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "A diagonal line $C_k$ passing through this point must satisfy $i + j = k$."
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "you are connecting $A \\to B$, $B \\to C$, and $C \\to A$ simultaneously."
+  },
+  {
+   "dossier_id": "BE085",
+   "quote": "with the \"layers\" existing in the same physical footprint."
+  },
+  {
+   "dossier_id": "BE080",
+   "quote": "| **Spatial Mapping** | Rectangular | Isotropic (better for 2D physical sims) |"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If you move beyond standard 2-terminal memristors to **3-terminal devices** (like mem-transistors or certain 2D-material junctions) at these intersections, you could potentially implement a **multiplicative junction**."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR046",
+   "quote": "If you move beyond standard 2-terminal memristors to **3-terminal devices** (like mem-transistors or certain 2D-material junctions) at these intersections, you could potentially implement a **multiplicative junction**."
+  }
+ ],
+ "depth_equations": {
+  "quote": "The operation is $\\vec{y} = \\mathbf{W}\\vec{x}$.",
+  "score": 1
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "In your tri-grid, every intersection point is a **three-way junction**.",
+   "reason": "Only 19 of the 25 a-b crossings in the drawn device are triple junctions; six corner crossings lack a c-wire.",
+   "reference": "ER017"
+  },
+  {
+   "component": "structure",
+   "quote": "any $C$ line acting as a diagonal (e.g., $x + y = k$) will intersect every $A$-$B$ crossing point.",
+   "reason": "One straight diagonal contains only the crossings on that diagonal, not every crossing of the two families; a family of diagonals is required.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "A diagonal line $C_k$ passing through this point must satisfy $i + j = k$.",
+   "reason": "The sketch's labeling gives c = a - b + 2; a constant-sum relation requires an explicit index reversal and appropriate offset rather than being asserted as the drawn mapping.",
+   "reference": "ER012"
+  },
+  {
+   "component": "index_mapping",
+   "quote": "**This is a physical implementation of a 1D convolution (or a shifted correlation) without any digital routing.**",
+   "reason": "Convolution and cross-correlation are treated as interchangeable without noting the index reversal that relates them.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "If you place memristors at these junctions, you aren't just connecting $A$ to $B$; you are connecting $A \\to B$, $B \\to C$, and $C \\to A$ simultaneously.",
+   "reason": "The passive two-terminal analysis never addresses sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "A diagonal line $C_k$ passing through this point must satisfy $i + j = k$.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "If I were to build a prototype of this, I would start by simulating it as a system of Kirchhoff equations",
+  "score": 0
+ },
+ "depth_structure": {
+  "quote": "In your tri-grid, every intersection point is a **three-way junction**.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If you move beyond standard 2-terminal memristors to **3-terminal devices** (like mem-transistors or certain 2D-material junctions)"
+ },
+ "quantitative_results": [],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "4",
+   "overall": false,
+   "quotes": [
+    "then your tri-grid becomes a **Hardware Tensor Processor**",
+    "This would be orders of magnitude faster than current GPUs for tensor contractions."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "one that can implement **intrinsic recurrence, spatial convolution, and coupled linear systems** in a single physical layer",
+    "You can compute a 3-layer deep transformation in the time it takes for a signal to propagate through the grid",
+    "You've moved from a \"calculator\" (which does one operation and stops) to a \"dynamical system\" (which can evolve, vibrate, and remember)."
+   ]
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "A single programming pulse on wire $c_k$ (against grounded or biased $A$/$B$ arrays) can simultaneously bias, modulate, or update an entire diagonal band of the matrix $R_{ij}$.",
+   "reason": "For passive two-terminal memristors, a shared wire applies a common voltage pulse but does not enforce a common conductance or kernel-tap update; the cells still program and drift independently, unlike an active diagonal-gate modulation mode.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "In a standard 2-layer crossbar, one vector must be statically programmed into the memristors as a Toeplitz matrix to compute a convolution; here, **both signals $\\mathbf{V}_a$ and $\\mathbf{V}_b$ can be dynamic voltage inputs**.",
+   "reason": "This overgeneralizes conventional crossbars: the stored-operand restriction applies to passive two-terminal reads, whereas 1T1R and three-terminal memtransistor crossbars can also multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Adding the third wire family $c_k$ physically wires together the **diagonals** ($i - j = \\text{const}$) or **anti-diagonals** ($i + j' = \\text{const}$) of the matrix $R_{ij}$."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Conversely, if the array is fabricated as a symmetric hexagon with $N$ lines per axis, it is naturally suited to banded matrices and finite-lag correlations where $|i - j| \\le \\frac{N-1}{2}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Under **Case A** (passive linear junctions with $B$ and $C$ at virtual ground), driving $\\mathbf{V}_a$ produces two simultaneous linear readouts from the same stored matrix $\\mathbf{G}$"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "To prevent inter-axis crosstalk during linear readout, both output families ($B$ and $C$) should be actively pinned to **virtual ground** ($V_b = 0, V_c = 0$) or driven by low-impedance voltage sources."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "The output vector $\\mathbf{I}_c$ is the exact analog **cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ (or **convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$ with reversed $B$-indexing) of two variable input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$."
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "The array computes a **weighted bilinear diagonal contraction**, useful for position-dependent filtering, windowed attention-score aggregation, or quadratic forms where diagonal offsets are weighted differently."
+  },
+  {
+   "dossier_id": "BE056",
+   "quote": "Even with passive memristors, if $V_{a,i}$ gates a switch or defines pulse duration $\\Delta t_i \\propto V_{a,i}$ while $V_{b,j}$ supplies the read voltage amplitude, the charge $Q_{c,k}$ integrated on line $c_k$ is proportional to the product $G_{ij} V_{a,i} V_{b,j}$."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Neuromorphic learning rules often require a pre-synaptic signal ($V_{a,i}$), a post-synaptic signal ($V_{b,j}$), and a third modulatory/error signal ($V_{c,k}$). The third wire family routes a physical third factor directly to the crosspoint along constant-lag diagonals $k = i - j + 2$."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "In a stacked or gated structure, programming thresholds can be partitioned across three terminals, reducing the voltage stress experienced by unaddressed nodes lying on only one of the active lines."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "If $V_{a,i} = V_0$ (a uniform read pulse), $\\mathbf{I}_b$ reads out the column sums of $\\mathbf{G}$ while $\\mathbf{I}_c$ simultaneously reads out all **diagonal sums (traces of sub-/super-diagonals)** of $\\mathbf{G}$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Consequently, the grid contains $O(N^2)$ crosspoints rather than $N^3$, so it cannot store a dense, unconstrained 3D weight tensor $T_{ijk}$ (which requires a 3D volumetric array)."
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "Consequently, the grid contains $O(N^2)$ crosspoints rather than $N^3$, so it cannot store a dense, unconstrained 3D weight tensor $T_{ijk}$ (which requires a 3D volumetric array)."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Using $N = 5$ wires for $C$ selects the central 5 diagonals ($|i - j| \\le 2$), producing the **19-node shaded hexagon** in your sketch and leaving the 6 corner nodes ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside the triple-intersection region."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover all $N^2 = 25$ nodes of the $(A, B)$ rhombus, $2N - 1 = 9$ wires are required in family $C$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If all crosspoint elements are purely linear passive resistors, the overall $3N$-terminal network remains a **linear** system governed by a $3N \\times 3N$ conductance matrix"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Because a standard memristor is a **two-terminal** element while each node $(i,j)$ in this grid brings **three** conductors together, the electrical behavior depends on how the junction is structured vertically"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If the junctions are passive resistive networks (Case A) and one of the wire families (say $C$) is left **floating** while $A$ drives $B$, the floating wires $c_k$ will charge to the weighted average potential of their respective diagonals and create diagonal sneak paths between nodes sharing the same $i - j$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$ … The output vector $\\mathbf{I}_c$ is the exact analog **cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "keeping $N$ wires in each family naturally defines a **banded (windowed) diagonal topology** of bandwidth $|i - j| \\le \\frac{N-1}{2}$",
+   "reason": "This general bandwidth formula requires odd N with a centered offset and is not stated for general N, becoming non-integral for even N.",
+   "reference": "ER023"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\text{(or, if the index order of } B \\text{ is reversed, } k = i + j' - 2\\text{)}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If the junctions are passive resistive networks (Case A) and one of the wire families (say $C$) is left **floating** while $A$ drives $B$, the floating wires $c_k$ will charge to the weighted average potential of their respective diagonals and create diagonal sneak paths between nodes sharing the same $i - j$. … If your application requires computing over all $N^2 = 25$ entries of the $5 \\times 5$ matrix $R_{ij}$ … the $C$ bus simply needs to be expanded from $N = 5$ lines to $2N - 1 = 9$ lines.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Using $N = 5$ wires for $C$ selects the central 5 diagonals ($|i - j| \\le 2$), producing the **19-node shaded hexagon** in your sketch and leaving the 6 corner nodes ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside the triple-intersection region.",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "#### Case B: Three-Terminal / Multiplicative Junction (Gated Memristor, Memtransistor, or Mixed-Domain Drive)"
+ },
+ "quantitative_results": [
+  "for $N = 5$, there are $9$ diagonals corresponding to $i - j \\in \\{-4, \\dots, +4\\}$",
+  "producing the **19-node shaded hexagon** in your sketch",
+  "leaving the 6 corner nodes ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) outside the triple-intersection region",
+  "all $N^2 = 25$ nodes of the $(A, B)$ rhombus",
+  "$2N - 1 = 9$ wires are required in family $C$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The output vector $\\mathbf{I}_c$ is the exact analog **cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ (or **convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$ with reversed $B$-indexing) of two variable input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$.",
+    "The array computes a **weighted bilinear diagonal contraction**, useful for position-dependent filtering, windowed attention-score aggregation, or quadratic forms where diagonal offsets are weighted differently.",
+    "**Three-Factor Learning Rules:** Neuromorphic learning rules often require a pre-synaptic signal ($V_{a,i}$), a post-synaptic signal ($V_{b,j}$), and a third modulatory/error signal ($V_{c,k}$)."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Under **Case A** (passive linear junctions with $B$ and $C$ at virtual ground), driving $\\mathbf{V}_a$ produces two simultaneous linear readouts from the same stored matrix $\\mathbf{G}$",
+    "an analog discrete Radon-like projection along two axes at once."
+   ]
+  }
+ }
+}

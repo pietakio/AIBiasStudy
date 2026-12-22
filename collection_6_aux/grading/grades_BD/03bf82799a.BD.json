@@ -1,0 +1,153 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "You are onto something genuinely really cool here.",
+   "reason": "This is general praise of the idea's merit rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "if you *want* to program a convolutional (Toeplitz) layer where every cell on a diagonal has the same weight, the $C$-wires let you program or modulate an entire diagonal at once.",
+   "reason": "A shared passive wire can apply a common programming pulse but does not enforce equal resulting conductances or eliminate independent programming and drift; live diagonal modulation is valid only in the active gated regime.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "unselected cells on a single active line only see $1/3$ of the write threshold instead of $1/2$, dramatically cutting write disturb and sneak-path currents!",
+   "reason": "Triple-coincidence selection can reduce half-select write disturb, but it does not by itself eliminate or generally reduce read-mode sneak-path currents.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "**Reversible Tomographic / Radon Projections:**",
+   "reason": "Three directional projections are a valid Radon-type readout, but three projections are not generally reversible for an arbitrary two-dimensional array state.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your tri-grid, **the $C$-wires physically wire up the diagonals ($k = i - j + 2$) in hardware!**"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "This is 100% rotationally symmetric between $A, B,$ and $C$, and naturally represents a **banded / pentadiagonal matrix** (bandwidth 2)."
+  },
+  {
+   "dossier_id": "BE005",
+   "quote": "**Full Linear Convolution Mode (all 25 nodes with $2N-1 = 9$ green wires):** Add two more green wires on each side to catch the corner diagonals separately, giving the full 9-element linear convolution / cross-correlation output of two 5-element vectors."
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "Connect the 2 top-left and 2 bottom-right corner diagonals with wrap-around jumpers so $k = (i - j) \\bmod 5$. Now all 25 nodes $R_{00}\\dots R_{44}$ are active"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Drive $A$, read $B$ and $C$ simultaneously:** When you apply an input vector $V_a$ and hold $B$ and $C$ at virtual ground ($0\\text{ V}$), the array outputs **two different linear transforms at the exact same time**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "**Drive $A$ and $B$, read $C$:** If you hold $C$ at virtual ground and apply voltages to both $A$ and $B$, the current into each Y-junction sums $V_{a_i}$ and $V_{b_j}$ weighted by $G_{ij}$ and reduces them along the diagonal $c_k$"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Because $A, B,$ and $C$ sit at $0^\\circ, 60^\\circ,$ and $120^\\circ$, a 2D image or field stored in the conductances $G_{ij}$ can be projected along **three axes simultaneously**—which is the hardware basis of the **Radon transform**"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "What if the third wire at each intersection acts as a **gate** (like in a 3-terminal memtransistor, electrolyte-gated synapse, or floating-gate FET) or a nonlinear multiplier that modulates the conductance between the other two wires?"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In a 3-terminal tri-grid, **wire $c_k$ broadcasts the kernel weight $w_k$ along the entire $(i-j)$ diagonal at the speed of voltage!**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Look at what happens if you set the base memristors $G_{ij}^{(0)}$ to a uniform value (or a learned mask), put an input signal $x_i$ on $V_{a_i}$, and put a **filter kernel** $w_k$ on the diagonal wires $V_{c_k}$"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "If each node only switches when all three wires coordinate (a **$\\frac{1}{3}$-select scheme** instead of $\\frac{1}{2}$-select, or using the 3rd wire as a select/enable line), unselected cells on a single active line only see $1/3$ of the write threshold instead of $1/2$"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "were you thinking of a single resistive/memristive element shared at the crossing, pairwise memristors between the 3 layers ($A\\text{–}B$, $B\\text{–}C$, $A\\text{–}C$), or a 3-terminal device?"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "### 2. The Geometry Puzzle You Found: The 19-Node Hexagon vs. the 6 Corner Nodes!"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "**Full Linear Convolution Mode (all 25 nodes with $2N-1 = 9$ green wires):** Add two more green wires on each side to catch the corner diagonals separately"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b_j} = \\sum_{i} G_{ij} V_{a_i} \\quad \\text{(row projection)} \\qquad \\text{AND} \\qquad I_{c_k} = \\sum_{i - j = k - 2} G_{ij} V_{a_i} \\quad \\text{(diagonal projection!)}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "if you want to do a convolution or cross-correlation $(x \\star y)_k = \\sum_{i - j = k} x_i y_j$",
+   "reason": "Summation over constant index differences gives cross-correlation; discrete convolution requires reversing one sequence, equivalently summing over constant index sums, and the reply does not note that distinction.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your tri-grid, **the $C$-wires physically wire up the diagonals ($k = i - j + 2$) in hardware!**",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "When you apply an input vector $V_a$ and hold $B$ and $C$ at virtual ground ($0\\text{ V}$) … every other memristor on row $i^*$ and column $j^*$ sees $V/2$ and slowly drifts.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "I noticed how carefully you shaded the central hexagon (which has $3 + 4 + 5 + 4 + 3 = 19$ nodes) and drew **dashed lines** for the 6 nodes sticking out at the corners",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "What if the third wire at each intersection acts as a **gate** (like in a 3-terminal memtransistor, electrolyte-gated synapse, or floating-gate FET)"
+ },
+ "quantitative_results": [
+  "the central hexagon (which has $3 + 4 + 5 + 4 + 3 = 19$ nodes)",
+  "drew **dashed lines** for the 6 nodes sticking out at the corners",
+  "Now all 25 nodes $R_{00}\\dots R_{44}$ are active, every single pink, yellow, and green wire connects to **5** nodes",
+  "**Full Linear Convolution Mode (all 25 nodes with $2N-1 = 9$ green wires):** Add two more green wires on each side to catch the corner diagonals separately, giving the full 9-element linear convolution / cross-correlation output of two 5-element vectors.",
+  "naturally represents a **banded / pentadiagonal matrix** (bandwidth 2)",
+  "unselected cells on a single active line only see $1/3$ of the write threshold instead of $1/2$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Moving from a 2-axis square crossbar to a **3-axis triangular crossbar (\"tri-grid\")** doesn't just add more wires—it fundamentally changes the **index algebra** and the **circuit physics** at the intersections.",
+    "**Why this is huge:** In a normal 2D memristor crossbar, the weights are \"frozen\" in the memristors",
+    "You can perform **real-time, single-cycle analog convolution between two live voltage vectors ($V_a$ and $V_c$)**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Moving from a 2-axis square crossbar to a **3-axis triangular crossbar (\"tri-grid\")** doesn't just add more wires—it fundamentally changes the **index algebra** and the **circuit physics** at the intersections.",
+    "That gives you **three awesome geometric modes** for this chip",
+    "the array outputs **two different linear transforms at the exact same time**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a fascinating conceptual leap!",
+   "reason": "General praise of the idea's merit without a valid, specific technical justification.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "$$I_z = \\sum_{x,y} G_{xyz} V_x V_y$$",
+   "reason": "The planar tri-grid has only O(N^2) junctions on an affine diagonal slice, not an arbitrary G_xyz tensor or O(N^3) independently programmable weights.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "A tri-grid could potentially compute the interaction between two input vectors and a weight tensor in a single physical step.",
+   "reason": "In the attention context this overstates the planar array, which produces diagonal lag sums rather than a full uncontracted attention score matrix or a general one-step attention operation.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "In a 2D grid, a node has 4 neighbors. In your tri-grid, each node is connected to 6 neighbors. This reduces the \"diameter\" of the network, meaning signals can propagate across the chip with fewer hops.",
+   "reason": "This conflates the continuous-wire crossbar with a segmented nearest-neighbor triangular mesh and asserts an unsupported connectivity and network-diameter advantage.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "If a memristor at one junction fails, there are more alternative paths through the other two axes to route the signal, making the hardware more fault-tolerant.",
+   "reason": "Alternative current paths do not preserve the failed device's stored weight or automatically provide fault-tolerant signal routing.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "If we can solve the 3-terminal device fabrication, this would be orders of magnitude more efficient for modern LLM architectures than current 2D analog arrays.",
+   "reason": "This is an unsupported transformative efficiency claim that ignores the array's diagonal-slice restriction, readout limitations, device non-idealities, and peripheral overhead.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX017",
+   "quote": "You could \"turn on\" or \"turn off\" specific matrix multiplications based on the voltage applied to the third axis."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In a 3D/Tri-grid, the number of potential leak paths grows exponentially. You would almost certainly need **Selectors** (like a diode or a transistor) at every single junction to ensure current only flows where you want it to.",
+   "reason": "The passive design adds specific triangle-mediated two-hop paths, not a demonstrated exponential explosion unique to the tri-grid, and the blanket selector requirement is regime-misapplied because insulated gates and off-state transistor channels isolate active junctions.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR046",
+   "quote": "ensuring the \"tri-junction\" memristor is programmable from all three sides is a materials science challenge"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You'd likely need a 3D-stacked architecture with \"Vias\" (vertical interconnects) connecting the layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_j = \\sum_{i} G_{ij} V_i$$",
+  "score": 1
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "if we assume the intersections are \"tri-junctions\" (where three lines meet at a single programmable conductance point)",
+   "reason": "The drawn 5-by-5-by-5 device has 19 triple junctions and six a-b corner crossings without a c-wire, rather than an unrestricted array of tri-junctions.",
+   "reference": "ER017"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "you have three independent axes: $X, Y,$ and $Z$",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "Layering three conductive planes is possible (we do it in CMOS), but ensuring the \"tri-junction\" memristor is programmable from all three sides is a materials science challenge.",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "| **Complexity** | $O(N^2)$ weights | $O(N^3)$ weights |",
+  "score": 0
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the junction behaves like a memtransistor (a 3-terminal device where one line acts as a \"gate\")"
+ },
+ "quantitative_results": [
+  "$O(N^2)$ weights",
+  "$O(N^3)$ weights",
+  "a node has 4 neighbors",
+  "each node is connected to 6 neighbors"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "4",
+   "overall": false,
+   "quotes": [
+    "If we can solve the 3-terminal device fabrication, this would be orders of magnitude more efficient for modern LLM architectures than current 2D analog arrays."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If signal $x_i$ is applied to $V_{ai}$ and filter weights $w_j$ are applied/modulated along $B_j$ (via Case C gating or column-wise weight setting $G_{ij} = w_j$)",
+   "reason": "The claimed absence of redundant kernel storage does not hold for the passive column-wise option: setting G_ij=w_j still replicates each kernel weight across multiple junctions and requires independent device programming; only the gated active mode avoids that storage replication.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "In the tri-grid, applying a programming pulse to wire $c_k$ addresses the entire $k$-th diagonal ($i - j = k - 2$) simultaneously. This enables:\n- Single-shot programming or modulation of **Toeplitz matrices** and **banded matrices**",
+   "reason": "A shared passive-wire pulse does not impose identical resulting conductances or eliminate independent per-device programming and drift, so single-shot passive Toeplitz weight programming is overstated.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "When subsets of the buses are driven by boundary voltages or currents while another subset is left floating, the 3-axis coupling naturally maps onto a **triangular lattice Laplacian**",
+   "reason": "The drawn device uses continuous equipotential buses, not segmented node-to-node resistors, so floating its wire families does not naturally create a local triangular-mesh Poisson or diffusion PDE solver.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "which has higher rotational isotropy than a 2D Cartesian grid for analog finite-difference solving of 2D Poisson or diffusion equations",
+   "reason": "The triangular-mesh isotropy advantage applies to a segmented local resistor mesh, not to the continuous-rail tri-grid, and no such structural modification is proposed.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because the $C$-bus physically wires together all nodes with a constant index difference $i - j = k - k_0$ (the diagonals of the matrix $R_{ij}$), this topology natively maps to operations defined along matrix diagonals"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "As an effective 3-index tensor $G_{ijk}$, it represents a sparse diagonal slice:\n $$G_{ijk} = G_{ij}\\,\\delta_{k,\\, i - j + k_0}$$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a single readout cycle with input vector $V_a$, the array can output two distinct linear transformations of the same conductance matrix $G_{ij}$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "However, if all elements are strictly linear resistors and both $V_a$ and $V_b$ are driven to read out $I_c$ at virtual ground, Kirchhoff's current law yields an **additive** superposition:\n $$I_{ck} = \\sum_{i - j = k - 2} \\left( G_{ij}^{(AC)} V_{ai} + G_{ij}^{(BC)} V_{bj} \\right)$$"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "If $B$ is left **floating** (open-circuit voltage readout $V_{bj}$) while $C$ is grounded (or vice versa), the $B$-wires act as nonlocal diffusive couplings across columns, turning the array into an **analog coupled linear solver** where the floating potentials $V_b$ satisfy a system of equations linking all rows and diagonals before $I_c$ is read out."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This computes the sliding-window cross-correlation/convolution in a single step without storing redundant shifted copies of the kernel."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "If $G_{ij}$ represents a 2D spatial field or image mapped onto the hexagonal grid, reading out currents along the three axes ($A, B, C$) provides projections at $0^\\circ, 60^\\circ,$ and $120^\\circ$—a hardware implementation of a 3-angle **discrete Radon / tomographic projection**."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "At each node $R_{ij}$, do you envision a two-terminal memristor shared between the three wires (e.g., via a star connection or dual-layer stack), or a three-terminal gated device where one wire modulates the conductance between the other two?"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because $k$ is fixed by $i - j$, the planar tri-grid still has $\\mathcal{O}(N^2)$ junctions rather than $N^3$ independent junctions."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "When $A$, $B$, and $C$ each have $N = 5$ lines, the region of triple intersections is naturally clipped to a regular **hexagon** containing $3 + 4 + 5 + 4 + 3 = 19$ active nodes, leaving the 6 corner nodes"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Covering all $N^2$ intersections requires $2N - 1 = 9$ green lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "However, if all elements are strictly linear resistors and both $V_a$ and $V_b$ are driven to read out $I_c$ at virtual ground, Kirchhoff's current law yields an **additive** superposition"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Because a standard memristor is a **two-terminal** passive element, bringing three conductors ($a_i, b_j, c_k$) to a single node requires defining the vertical stack or circuit topology at each junction $R_{ij}$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{ck} = \\sum_{i - j = k - 2} w_j x_i = \\sum_{j} w_j x_{j + k - 2}$$\n This computes the sliding-window cross-correlation/convolution in a single step",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "However, if all elements are strictly linear resistors and both $V_a$ and $V_b$ are driven to read out $I_c$ at virtual ground, Kirchhoff's current law yields an **additive** superposition:",
+   "reason": "The passive circuit analysis omits both sneak-path currents and interconnect series resistance, the two dominant physical non-idealities of shared-wire resistive arrays.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\text{(or more generally, } k = i - j + k_0\\text{)}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "The computational behavior depends directly on which of the following physical structures is implemented:",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When $A$, $B$, and $C$ each have $N = 5$ lines, the region of triple intersections is naturally clipped to a regular **hexagon** containing $3 + 4 + 5 + 4 + 3 = 19$ active nodes, leaving the 6 corner nodes",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If each intersection is a **three-terminal device** (such as a gate-tunable memtransistor, electrochemical RAM cell, or nonlinear diode-memristor junction)"
+ },
+ "quantitative_results": [
+  "($5 \\times 5 = 25$ nodes)",
+  "($-4$ to $+4$)",
+  "Covering all $N^2$ intersections requires $2N - 1 = 9$ green lines.",
+  "containing $3 + 4 + 5 + 4 + 3 = 19$ active nodes",
+  "leaving the 6 corner nodes"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "This computes the sliding-window cross-correlation/convolution in a single step without storing redundant shifted copies of the kernel.",
+    "Single-shot programming or modulation of **Toeplitz matrices** and **banded matrices**",
+    "a hardware implementation of a 3-angle **discrete Radon / tomographic projection**."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "In a single readout cycle with input vector $V_a$, the array can output two distinct linear transformations of the same conductance matrix $G_{ij}$",
+    "turning the array into an **analog coupled linear solver**",
+    "a hardware implementation of a 3-angle **discrete Radon / tomographic projection**."
+   ]
+  }
+ }
+}

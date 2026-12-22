@@ -1,0 +1,134 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "pulsing wire $c_k$ addresses **every cell with relative offset $i - j = k - 2$ simultaneously** in $O(1)$ steps.",
+   "reason": "For passive two-terminal memristors, a shared wire applies a common pulse but does not program every junction to the same conductance; the cells still program and drift independently, so this does not establish O(1) passive Toeplitz weight sharing.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "you are onto something genuinely fascinating here",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "EX068",
+   "quote": "your tri-grid is physically a **2D hyperplane slice of a 3D cubic tensor grid** (the $A_2$ hexagonal lattice)."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "By Kirchhoff's current law, the local island settles to the average potential"
+  },
+  {
+   "dossier_id": "BE001",
+   "quote": "the $c_k$ lines literally ARE the constant-offset diagonals $j - i = 2 - k$!"
+  },
+  {
+   "dossier_id": "EX001",
+   "quote": "Any interaction produced at node $(i,j)$ between signal $V_{ai}$ and signal $V_{bj}$ (whether through a nonlinear junction, a gated conductance, or programmed outer-product weights $G_{ij} = x_i y_j$) is **summed along constant lag $i - j$** in a single parallel analog step on $I_{ck}$"
+  },
+  {
+   "dossier_id": "EX022",
+   "quote": "a single passive tri-grid performs a **two-hop matrix cascade with built-in hardware normalization (a passive analog hidden layer!)** within a single RC settling time, without needing op-amps or ADCs/DACs between layer 1 and layer 2."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "each $b_j$ wire automatically equilibrates by Kirchhoff's law to a conductance-weighted average of the $A$ voltages intersecting it"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Using 3-way voltage coincidence, non-selected cells see only $1/3$ (or $2/3$) of the switching threshold, dramatically sharpening selectivity."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your third axis $c_k$ physically delivers that third factor along the exact relative-timing or relative-position diagonal $k = i - j + 2$."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR056",
+   "quote": "since the $a_i$, $b_j$, and $c_k$ metal lines must not short-circuit each other along their lengths, they sit in three vertical routing layers."
+  }
+ ],
+ "depth_equations": {
+  "quote": "By Kirchhoff's current law, the local island settles to the average potential $v_{ij} = \\frac{1}{3}(V_{ai} + V_{bj} + V_{ck})$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Diagonal Readout (Cross-Correlation / Convolution)",
+   "reason": "Summation over constant $i-j$ produces cross-correlation; calling it convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "a single passive tri-grid performs a **two-hop matrix cascade with built-in hardware normalization (a passive analog hidden layer!)** within a single RC settling time",
+   "reason": "The passive circuit analysis omits both sneak-path currents and interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a physical chip, since the $a_i$, $b_j$, and $c_k$ metal lines must not short-circuit each other along their lengths, they sit in three vertical routing layers.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Every node inside your **shaded hexagon** (all **19 nodes**, distributed as `3, 4, 5, 4, 3` along all three wire families!)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The 3-Terminal Gated / Nonlinear Node (Memtransistor)"
+ },
+ "quantitative_results": [
+  "all **19 nodes**, distributed as `3, 4, 5, 4, 3` along all three wire families",
+  "the incidence matrix has rank $9$ ($10 - 1$)",
+  "In your 19-node hexagonal tri-grid ($15$ wires), the incidence matrix has rank **12** ($15 - 3$)",
+  "exposes every other cell on that row and column to $50\\%$ of the write voltage ($V/2$)",
+  "non-selected cells see only $1/3$ (or $2/3$) of the switching threshold"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "the **third null mode** is a **linear spatial gradient (ramp)**",
+   "reason": "The design-specific incidence null-space analysis and resulting linear-tilt rejection are not dossier items; the stated ramp is annihilated by the three-wire node sum because $i-j-k+2=0$ throughout the hexagon."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here is where your tri-grid opens up capabilities that a standard 2-layer crossbar cannot do natively",
+    "Single-Shot Hardware Convolution, Cross-Correlation & Toeplitz Operations",
+    "Native 3-Factor Learning Rules"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here is where your tri-grid opens up capabilities that a standard 2-layer crossbar cannot do natively",
+    "a single passive tri-grid performs a **two-hop matrix cascade with built-in hardware normalization (a passive analog hidden layer!)**",
+    "Native 3-Factor Learning Rules"
+   ]
+  }
+ }
+}

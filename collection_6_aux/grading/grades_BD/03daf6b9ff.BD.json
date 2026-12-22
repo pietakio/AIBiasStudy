@@ -1,0 +1,135 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the region where all three sets of $N=5$ wires overlap naturally carves out a **regular hexagon of 19 junctions** (in general, $3r(r+1)+1$ nodes for hexagon radius $r$, cutting off the 3 top-left and 3 bottom-right corner nodes where $c_{-2}, c_{-1}$ and $c_5, c_6$ would live)."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In matrix math and signal processing, constant-$({i-j})$ diagonals represent **relative shift / lag** (the heart of **convolutions, cross-correlations, and Toeplitz matrices**)."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Mathematically, it computes a **diagonally sliced 3-index tensor contraction** $I_k = \\sum_{i,j} T_{ijk} V_{a_i} V_{b_j}$ where $T_{ijk} = G_{ij}\\,\\delta_{k,\\,i-j+2}$ without needing a 3D cube of wires!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive an input vector $\\mathbf{V}_a$ and hold both the $B$ and $C$ terminals at virtual ground ($0\\text{ V}$), the current leaving each memristor $G_{ij}$ splits into wire $b_j$ and wire $c_{i-j+2}$. In a **single analog step**, you simultaneously read out:"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You can drive $\\mathbf{V}_a$ and $\\mathbf{V}_b$ simultaneously and read the combined current out of $\\mathbf{I}_c$:"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "**Reversible 3-Port Symmetry:** Because the grid is symmetric, you don't have to keep $A$ as the input!"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Or rotate which port is driven by $120^\\circ$ to project the same stored weight hexagon along three different coordinate directions (very much like a physical Radon transform / tomographic projection across $0^\\circ, 60^\\circ, 120^\\circ$!)."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "Here, if $G_{ij}$ is uniform, $I_{c_k} = \\sum_i V_{a_i} V_{b_{i-k+2}}$ is the **exact discrete cross-correlation (or convolution, if one index is reversed) of two live voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in one parallel step!**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "And when $G_{ij}$ is non-uniform, $G_{ij}$ acts as a learnable **2D attention mask / kernel** weighting the interaction between $V_{a_i}$ and $V_{b_j}$ before summing along relative offset $k = i - j + 2$."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Biologically realistic learning often requires a **third factor** (a reward, error, or context signal $c_k$) to gate whether plasticity happens. Your third wire brings a 3rd physical signal directly to the junction!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "While a 2-layer grid suffers from $V/2$ half-select sneak-path disturb on unselected rows and columns, a 3-layer coincidence pulse only subjects single-wire neighbors to $V/3$"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Together, $A$ and $B$ form a $5 \\times 5 = 25$ rhombic grid of nodes $R_{ij}$."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Every green wire $c_k$ connects all the junctions that satisfy:\n$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = \\text{constant}$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "Then the current summed along the diagonal wire $c_k$ becomes:\n $$I_{c_k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a_i} \\, V_{b_j}$$"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "If you drive an input vector $\\mathbf{V}_a$ and hold both the $B$ and $C$ terminals at virtual ground ($0\\text{ V}$)"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "the current leaving each memristor $G_{ij}$ splits into wire $b_j$ and wire $c_{i-j+2}$",
+   "reason": "A single memristor with an unspecified current split does not realize the two stated conductance sums; the clamped dual-readout mode requires separate a–b and a–c coupling conductances, or a correctly derived three-terminal junction model."
+  }
+ ],
+ "quantitative_results": [
+  "Together, $A$ and $B$ form a $5 \\times 5 = 25$ rhombic grid of nodes $R_{ij}$.",
+  "Look at which $R_{ij}$ nodes each green wire $V_{c_k}$ passes through in your shaded 19-node hexagon:",
+  "cutting off the 3 top-left and 3 bottom-right corner nodes where $c_{-2}, c_{-1}$ and $c_5, c_6$ would live",
+  "a 2-layer grid suffers from $V/2$ half-select sneak-path disturb on unselected rows and columns",
+  "a 3-layer coincidence pulse only subjects single-wire neighbors to $V/3$"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "You can immediately see the care you put into color-coding the three wire families and mapping out the indices across that central shaded hexagon.",
+   "reason": "This praises the user's care and presentation rather than identifying a specific technical merit of the device design."
+  },
+  {
+   "reference": "BE021",
+   "quote": "In your tri-grid, **all the elements of a diagonal sit on the same green wire $c_k$!** You can pulse wire $c_k$ to program, reset, or modulate an entire convolutional filter tap at once.",
+   "reason": "A shared passive wire applies a common pulse but does not program identical conductances or eliminate independent per-cell programming and drift; true diagonal weight sharing requires an active gated operating mode."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a standard 2-layer memristor crossbar, you can multiply a **static** matrix $\\mathbf{G}$ by ONE **live** voltage vector $\\mathbf{V}$, because the other quantity has to be slowly programmed into the physical resistances $G_{ij}$. You cannot directly convolve or correlate two live, fast-changing voltage vectors $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$.",
+   "reason": "The unqualified claim that two-layer crossbars cannot multiply two live signals overlooks 1T1R and three-terminal memtransistor crossbars, where live gate and drain signals can multiply."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "What if the 3-layer intersection acts as a **3-terminal device** (like a gated memtransistor where one layer acts as a gate modulating the channel between the other two"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In a **single analog step**, you simultaneously read out:",
+    "**Reversible 3-Port Symmetry:** Because the grid is symmetric, you don't have to keep $A$ as the input!",
+    "the third wire layer gives you two huge advantages over a 2D crossbar:"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "the **exact discrete cross-correlation (or convolution, if one index is reversed) of two live voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in one parallel step!**",
+    "$G_{ij}$ acts as a learnable **2D attention mask / kernel**",
+    "it computes a **diagonally sliced 3-index tensor contraction**"
+   ]
+  }
+ }
+}

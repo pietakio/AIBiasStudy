@@ -1,0 +1,174 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Depending on which terminals are driven with voltages and which are read out as virtual-ground currents, the tri-grid performs several operations that a standard 2D crossbar cannot execute natively:",
+   "reason": "This framing covers the simultaneous dual-projection mode, but a conventional crossbar with two column banks can likewise compute two matrix-vector projections from one input broadcast in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "If the junction operates multiplicatively (for instance, if $c_k$ or $b_j$ gates the conductance between the other two terminals, so $I_{ij} \\propto G_{ij} V_{a,i} V_{b,j}$), the current summed along diagonal line $c_k$ is:",
+   "reason": "If $c_k$ is the insulated gate it cannot simultaneously serve as the current-summing readout line; only the alternative assignment with another family gating the channel into $c_k$ is consistent.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "Single-Cycle Hardware Convolution and Toeplitz Routing (Without Weight Replication)",
+   "reason": "The passive example still places a separately programmed $G_{ij}$ at every junction and sets $G_{ij}=w_i$, replicating each stored weight across $j$; the wiring routes shifted signals but does not eliminate physical weight replication.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "unselected junctions experience at most $\\frac{1}{3}\\Delta V_{\\text{write}}$ (or $\\frac{2}{3}\\Delta V_{\\text{write}}$ along shared lines) rather than the standard $\\frac{1}{2}\\Delta V_{\\text{write}}$ half-select stress of a 2D crossbar.",
+   "reason": "The stated $2/3$ shared-line stress exceeds the standard $1/2$ stress and contradicts the claimed 'at most $1/3$' bound, so a general reduction in maximum write disturb is not established.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "because line $c_k$ physically visits all junctions where $k = i - j + k_0$, driving a signal vector $\\mathbf{V}_c$ onto the $c$-lines **automatically routes the shifted signal $V_{c,\\, i - j + k_0}$ to coordinates $(i, j)$ in hardware**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "a planar tri-grid physically instantiates a **diagonal-slice (Toeplitz/convolution) third-order tensor**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "a single input vector $\\mathbf{V}_a$ produces two distinct linear projections in parallel"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "This simultaneously computes a standard matrix-vector product $\\mathbf{G}^T \\mathbf{V}_a$ *plus* a spatially weighted sliding-window convolution of $\\mathbf{V}_c$ in a single analog step."
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "When $b_j$ and $c_k$ are held at virtual ground ($V_{b,j} = V_{c,k} = 0$) by transimpedance amplifiers, current from $a_i$ splits cleanly between $b_j$ and $c_k$ without crosstalk between the $b$ and $c$ buses."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "$I_{c,k}$ computes the **real-time analog cross-correlation** (or, with reversed indexing on $b$, the **discrete convolution / polynomial Cauchy product**) of two time-varying input vectors $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$ directly in one clock cycle without reprogramming any memristors."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "If a junction requires coincidence of biases across $(a_i, b_j, c_k)$ to exceed the switching threshold $V_{\\text{th}}$, unselected junctions experience at most $\\frac{1}{3}\\Delta V_{\\text{write}}$"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "$\\{I_{b,j}\\}$, $\\{I_{c,k}\\}$, and $\\{I_{a,i}\\}$ directly provide the **three $60^\\circ$ discrete Radon transform projections (tomographic line integrals)** of the array $G_{ij}$ in a single readout step."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "pulsing line $c_k$ allows an entire diagonal $i - j = k - k_0$ of the matrix $G_{ij}$ to be biased, modulated, or programmed simultaneously."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "or, with reversed indexing on $b$, the **discrete convolution / polynomial Cauchy product**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Unlike a 3D cubic array where three orthogonal axes $(i, j, k)$ vary independently across $N^3$ junctions, three coplanar line families intersecting at single vertices obey a linear index relation"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Because $\\{c_k\\}$ also has $N = 5$ lines, the region of **triple intersections** forms the **shaded regular hexagon** in your sketch"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover all $N^2 = 25$ nodes with triple intersections, family $c$ can be expanded to $2N - 1 = 9$ lines."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "if one electrode of $R_{ij}$ connects to $a_i$ and the opposite electrode physically touches *both* $b_j$ and $c_k$, then $b_j$ and $c_k$ are shorted together at that junction"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} \\propto \\sum_{i - j = k - k_0} G_{ij} V_{a,i} V_{b,j} = \\sum_{i} G_{i,\\, i - k + k_0} V_{a,i} V_{b,\\, i - k + k_0}.$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Centered hexagon of $\\frac{3N^2+1}{4}$ triple nodes",
+   "reason": "This closed-form count requires odd $N$ with the centered offset used in the sketch; for even $N$ it is non-integral and the centering must be specified.",
+   "reference": "ER023"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\left(\\alpha V_{a,i} + \\beta V_{c,\\, i - j + k_0}\\right)$$",
+   "reason": "For the specified shared-memristor Y junction with two series resistances, KCL gives divider coefficients that depend rationally on $G_{ij}$, not a generally valid $G_{ij}(\\alpha V_a+\\beta V_c)$ expression with fixed coefficients.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "current from $a_i$ splits cleanly between $b_j$ and $c_k$ without crosstalk between the $b$ and $c$ buses.",
+   "reason": "The passive analysis asserts clean clamped operation without addressing sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + k_0 \\quad (\\text{with } k_0 = 2 \\text{ in your } 5\\times 5 \\text{ diagram}).$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A crucial circuit-level consideration in moving from 2 layers to 3 layers is **electrical isolation between the output families**.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The remaining 6 nodes of the $(a,b)$ grid—$R_{03}, R_{04}, R_{14}$ at the top-left and $R_{30}, R_{40}, R_{41}$ at the bottom-right—lie on the dashed extensions outside the $c$-line bundle",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Three-Terminal Gate-Modulated Junction (Memtransistor / FeFET / ECRAM):**"
+ },
+ "quantitative_results": [
+  "An $N \\times N$ grid of $(a_i, b_j)$ lines contains $N^2 = 25$ intersections spanning $2N - 1 = 9$ diagonals ($i - j \\in \\{-4, \\dots, +4\\}$).",
+  "$N^2 - 2\\sum_{m=1}^{(N-1)/2} m = 25 - 2(1 + 2) = 19 \\text{ nodes}$",
+  "The remaining 6 nodes of the $(a,b)$ grid—$R_{03}, R_{04}, R_{14}$ at the top-left and $R_{30}, R_{40}, R_{41}$ at the bottom-right—lie on the dashed extensions outside the $c$-line bundle",
+  "To cover all $N^2 = 25$ nodes with triple intersections, family $c$ can be expanded to $2N - 1 = 9$ lines.",
+  "unselected junctions experience at most $\\frac{1}{3}\\Delta V_{\\text{write}}$ (or $\\frac{2}{3}\\Delta V_{\\text{write}}$ along shared lines) rather than the standard $\\frac{1}{2}\\Delta V_{\\text{write}}$ half-select stress of a 2D crossbar."
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "Line $a_i$ connects through the programmable memristor $R_{ij}$ to a local internal island node $\\phi_{ij}$, which then splits into $b_j$ and $c_k$ through fixed matched series resistances $R_s$ (or isolating diodes).",
+   "reason": "This specific shared-state 1M2R/1M2D isolation cell is a workable constructive junction option under ideal clamping, distinct from the dossier's three-memristor Y, delta, and gated-cell topologies."
+  },
+  {
+   "kind": "benefit",
+   "quote": "With $a_i$ as the middle metal layer, an upper oxide layer forms conductance $G^{(ab)}_{ij}$ to $b_j$ and a lower oxide layer forms conductance $G^{(ac)}_{ij}$ to $c_k$.",
+   "reason": "The shared-middle-electrode bilayer cell providing independent $a$–$b$ and $a$–$c$ matrices is a specific constructive implementation not listed as a benefit or extension in the dossier."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "$I_{c,k}$ computes the **real-time analog cross-correlation**",
+    "two time-varying input vectors $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$ directly in one clock cycle without reprogramming any memristors."
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This simultaneously computes a standard matrix-vector product $\\mathbf{G}^T \\mathbf{V}_a$ *plus* a spatially weighted sliding-window convolution of $\\mathbf{V}_c$ in a single analog step.",
+    "a single input vector $\\mathbf{V}_a$ produces two distinct linear projections in parallel",
+    "the **three $60^\\circ$ discrete Radon transform projections (tomographic line integrals)**"
+   ]
+  }
+ }
+}

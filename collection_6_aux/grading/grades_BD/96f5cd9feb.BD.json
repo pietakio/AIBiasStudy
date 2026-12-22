@@ -1,0 +1,145 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "For uniform weights ($G_{ij} = G_0$) and linear gating, this computes the **1D discrete cross-correlation/convolution of two dynamic input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ directly in hardware** in $\\mathcal{O}(1)$ analog settling time, whereas a 2D crossbar requires either Toeplitz weight replication (programming one vector into the memristors first) or $\\mathcal{O}(N)$ shift-and-add cycles.",
+   "reason": "This overgeneralizes a passive two-terminal crossbar limitation to all 2D crossbars; 1T1R and three-terminal memtransistor crossbars can also multiply a live gate signal by a live channel signal.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the $k = i - j + 2$ geometry enables several operations that a standard 2D crossbar cannot perform natively in a single step",
+   "reason": "This umbrella claim covers the simultaneous dual-projection readout in Section B, but a conventional crossbar with dual column banks can likewise compute two matrix-vector projections simultaneously.",
+   "reference": "ER057-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Tracing the green $c_k$ lines through the $(i,j)$ vertices shows that each wire $c_k$ collects all nodes along a constant diagonal difference"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For uniform weights ($G_{ij} = G_0$) and linear gating, this computes the **1D discrete cross-correlation/convolution of two dynamic input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ directly in hardware**"
+  },
+  {
+   "dossier_id": "BE045",
+   "quote": "expanding the square produces the cross-term $-2\\alpha \\sum_{i-j+2=k} G_{ij} V_{a,i} V_{b,j}$ aggregated directly onto $c_k$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "the array simultaneously computes two distinct linear projections of $\\mathbf{V}_a$"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "having buses at $0^\\circ, 60^\\circ,$ and $120^\\circ$ provides three projection slices rather than two, reducing reconstruction ambiguity."
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "$\\sum_j I_{b,j}$ and $\\sum_k I_{c,k}$ obey exact linear invariants that can be used for hardware error detection (analog algorithm-based fault tolerance)."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "$c_k$ provides a third physical axis that can broadcast a diagonal error or gating signal to modulate weight updates at $R_{ij}$."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "If weight programming requires coincidence of all three signals ($V_{a,i}, V_{b,j}, V_{c,k}$) to exceed the switching threshold at node $(i,j)$, worst-case disturb on unaddressed nodes drops from $V_{\\text{write}}/2$ (in a 2D array) to $V_{\\text{write}}/3$"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the resistive elements connect adjacent nodes along the triangular lattice rather than purely between layers, a 2D triangular resistive network implements a **7-point hexagonal discrete Laplacian**."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Consequently, the array stores a 2D weight matrix $G_{ij} = 1/R_{ij}$ rather than a dense 3D tensor $T_{ijk}$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Restricting all three axes to $N=5$ wires clips the $5 \\times 5$ rhombic $(a,b)$ grid (25 nodes) into the **shaded regular hexagon of 19 triple-intersection nodes**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "covering all 25 nodes of the $5 \\times 5$ $(a,b)$ grid would require $2N - 1 = 9$ wires on Axis $C$"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "To keep all $B$ and $C$ lines electrically distinct, each triple intersection $(i,j,k)$ must take one of three physical forms"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j + 2 = k} G_{ij} \\, V_{a,i} \\, g(V_{b,j})$$ For uniform weights ($G_{ij} = G_0$) and linear gating, this computes the **1D discrete cross-correlation/convolution of two dynamic input vectors",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "In a passive star/dual-stack configuration (Architecture I) where Axis $A$ is driven by an input vector $\\mathbf{V}_a$ and Axes $B$ and $C$ are held at virtual ground",
+   "reason": "The passive two-terminal analysis never addresses sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Tracing the green $c_k$ lines through the $(i,j)$ vertices shows that each wire $c_k$ collects all nodes along a constant diagonal difference: $$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If a single two-terminal resistor $R_{ij}$ had one terminal on $a_i$ and its other terminal tied directly to *both* $b_j$ and $c_k$ as a shared metal node, then wire $b_j$ and wire $c_k$ would be electrically shorted together at $(i,j)$.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "Restricting all three axes to $N=5$ wires clips the $5 \\times 5$ rhombic $(a,b)$ grid (25 nodes) into the **shaded regular hexagon of 19 triple-intersection nodes** ($|i - j| \\le 2$).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**Architecture III — Three-Terminal Gated Device (Memtransistor / FET / ECRAM):**"
+ },
+ "quantitative_results": [
+  "Planar Constraint ($\\mathcal{O}(N^2)$ vs. $\\mathcal{O}(N^3)$ Degrees of Freedom)",
+  "the **shaded regular hexagon of 19 triple-intersection nodes**",
+  "covering all 25 nodes of the $5 \\times 5$ $(a,b)$ grid would require $2N - 1 = 9$ wires on Axis $C$",
+  "in $\\mathcal{O}(1)$ analog settling time, whereas a 2D crossbar requires either Toeplitz weight replication (programming one vector into the memristors first) or $\\mathcal{O}(N)$ shift-and-add cycles.",
+  "provides three projection slices rather than two, reducing reconstruction ambiguity.",
+  "worst-case disturb on unaddressed nodes drops from $V_{\\text{write}}/2$ (in a 2D array) to $V_{\\text{write}}/3$ (or $2V_{\\text{write}}/3$ depending on bias scheme).",
+  "a 2D triangular resistive network implements a **7-point hexagonal discrete Laplacian**. Unlike a 5-point rectangular grid—whose truncation error is anisotropic along the $45^\\circ$ diagonals—the triangular grid possesses fourth-order rotational isotropy"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "**Architecture II — Diode / Selector-Isolated Shared Node:** A single memristor $R_{ij}$ is connected to $a_i$, and its bottom electrode splits into $b_j$ and $c_k$ through two rectifying diodes or threshold selectors.",
+   "reason": "This is a concrete selector-isolated shared-node topology for preventing the B and C buses from shorting, distinct from the Y, Delta, and active-device topologies enumerated in EX051."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "the $k = i - j + 2$ geometry enables several operations that a standard 2D crossbar cannot perform natively in a single step",
+    "this computes the **1D discrete cross-correlation/convolution of two dynamic input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ directly in hardware** in $\\mathcal{O}(1)$ analog settling time"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "the $k = i - j + 2$ geometry enables several operations that a standard 2D crossbar cannot perform natively in a single step",
+    "the array simultaneously computes two distinct linear projections of $\\mathbf{V}_a$",
+    "provides three projection slices rather than two, reducing reconstruction ambiguity."
+   ]
+  }
+ }
+}

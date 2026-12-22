@@ -1,0 +1,155 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "not just the idea itself, which is genuinely rich, but the way I can actually see your mathematical discovery happening right on the page as you drew it",
+   "reason": "This is general praise of the idea and the user's discovery without tying the merit assessment to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "In a traditional 2-layer crossbar, you can *never* multiply or convolve two live input vectors directly—you have to slowly write one vector into the memristor conductances first.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "**Hexagonal Mesh PDE / Laplacian Solver (if nodes float):** If the intersections act as coupled resistive nodes in a sheet rather than virtual-ground buses",
+   "reason": "Merely floating nodes in the drawn continuous-wire array does not create a local finite-element PDE mesh; this capability requires explicitly cutting the rails into local node-to-node resistor segments.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "a square resistive grid suffers from strong $90^\\circ$ directional artifacts, whereas a triangular grid's discrete Laplacian is **isotropic to leading order**",
+   "reason": "The superior isotropic triangular-Laplacian stencil is a property of a segmented local resistor mesh, not of the drawn continuous equipotential wire buses.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your tri-grid, **the $C$ bus physically wires up every diagonal of the matrix.**"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "the memory array is still a 2D sheet of 19 memristors inside the hexagon—or 25 if you use 9 green lines—rather than a 3D cube of $5^3 = 125$ independent memristors. It is a **2D weight array with 3 projective axes at $60^\\circ$**."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive voltages $V_{a,i}$ on $A$ and hold both $B$ and $C$ at virtual ground ($0\\text{ V}$ via op-amp current followers), you simultaneously read out"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive voltages on *both* $A$ and $B$ ($V_{a,i}$ and $V_{b,j}$) and read current on $C$ (held at virtual ground), each green line $c_k$ sums the combined contributions of all pairs $(i, j)$ separated by lag $\\Delta = i - j = k - 2$"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "So to keep the projections clean, either the readout buses need virtual-ground transimpedance amplifiers, or the junctions need directional selectors/gating."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "the third wire ($c_k$) acts as a **gate electrode** (like in a 3-terminal synaptic transistor or 2D-material memtransistor) that modulates the conductance of $R_{ij}$ via $V_{c,k}$"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Here, you can convolve two fast-changing signals in real time, weighted by a static or plastic mask $G_{ij}$!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "More generally, it computes a **3-way bilinear tensor contraction** (stored weight $G_{ij}$ $\\times$ input $A$ $\\times$ diagonal modulator $C$), which is the exact mathematical primitive behind **multiplicative gating and attention mechanisms**."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "$$\\Delta G_{ij} \\propto \\text{pre}_i \\times \\text{post}_j \\times \\text{modulator}_{i-j+2}$$ Here, the green $C$-lines can act as a diagonal teaching/reward signal"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "You can use a **$V/3$ coincidence rule**, where a synapse $R_{ij}$ only updates when $a_i$, $b_j$, *and* $c_{i-j+2}$ are simultaneously active!"
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "allow you to selectively update an entire Toeplitz diagonal (a shared convolutional filter weight!) all at once by pulsing a single green line $c_k$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the memory array is still a 2D sheet of 19 memristors inside the hexagon—or 25 if you use 9 green lines—rather than a 3D cube of $5^3 = 125$ independent memristors"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Three intersections in the top-left ($R_{04}, R_{03}, R_{14}$) and three in the bottom-right ($R_{30}, R_{40}, R_{41}$) fall outside the 5 green lines."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "or 25 if you use 9 green lines"
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "it will also travel along the $c_2$ diagonal wire to $R_{11}, R_{22}, \\dots$ and leak back out into $I_{b1}, I_{b2}, \\dots$! So to keep the projections clean, either the readout buses need virtual-ground transimpedance amplifiers, or the junctions need directional selectors/gating."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} \\left( G^{(ac)}_{ij} V_{a,i} + G^{(bc)}_{ij} V_{b,j} \\right)$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That is the exact discrete convolution / cross-correlation of two live analog voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ in a single clock cycle!",
+   "reason": "Summation along constant $i-j$ natively gives cross-correlation; discrete convolution requires reversing one sequence, so presenting convolution and cross-correlation interchangeably without that qualification conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$ Let's check that against your drawing:",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "### One Practical Catch to Keep in Mind (Sneak Paths!)",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "And so you shaded the **central hexagon of 19 nodes**—which is the exact closed region where all three 5-wire buses intersect cleanly as shared triple vertices.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the third wire ($c_k$) acts as a **gate electrode** (like in a 3-terminal synaptic transistor or 2D-material memtransistor)"
+ },
+ "quantitative_results": [
+  "Three intersections in the top-left ($R_{04}, R_{03}, R_{14}$) and three in the bottom-right ($R_{30}, R_{40}, R_{41}$) fall outside the 5 green lines.",
+  "central hexagon of 19 nodes",
+  "$N$ lines of $A$ and $N$ lines of $B$ give $N^2 = 25$ intersections.",
+  "or 25 if you use 9 green lines",
+  "$5^3 = 125$ independent memristors"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Here, you can convolve two fast-changing signals in real time, weighted by a static or plastic mask $G_{ij}$!",
+    "which is the exact mathematical primitive behind **multiplicative gating and attention mechanisms**",
+    "Here, the green $C$-lines can act as a diagonal teaching/reward signal"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Let's unpack what this tri-grid actually is mathematically and physically, and what it can compute that a standard 2-layer crossbar cannot.",
+    "In a regular 2D crossbar, you can only sum along rows ($i$) or columns ($j$). You have no hardware access to the diagonals without duplicating weights across the array or time-stepping inputs through shift registers."
+   ]
+  }
+ }
+}

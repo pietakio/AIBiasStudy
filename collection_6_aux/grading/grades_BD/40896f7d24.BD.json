@@ -1,0 +1,156 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the grid lies in a flat 2D plane, the third index $k$ is not independent of $(i, j)$—you get $\\sim N^2$ triple intersections rather than $N^3$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the region where all three layers overlap is a **banded matrix** ($|i - j| \\le 2$) containing $19$ nodes arranged in a regular hexagon!"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you wanted to cover all 25 nodes, you would simply use $2N - 1 = 9$ green wires."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Because a standard memristor is a **2-terminal** device, you can't just solder all three wires to the same two terminals of one resistor without shorting two wires together."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire family gives you **direct hardware access to the diagonals of the matrix $R_{ij}$**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Why it isn't an $N^3$ 3D tensor, and why that's still a superpower"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "if you drive $V_a$ and hold *both* $V_b$ and $V_c$ at virtual ground, you simultaneously read out the **column sums** on $I_b$ and the **diagonal sums** on $I_c$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "where $a_i$ and $b_j$ both feed into $c_k$ via conductances $G^{(a)}_{ij}, G^{(b)}_{ij}$ while $c_k$ is held at virtual ground"
+  },
+  {
+   "dossier_id": "BE022",
+   "quote": "In your 3-grid, **wire $c_k$ physically collects that exact gradient sum in analog!**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "For $G_{ij}=1$, $I_{c,k}$ is the exact **cross-correlation** of signals $\\mathbf{V}_a$ and $\\mathbf{V}_b$ at lag $k - 2$, all lags computed in parallel!"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "**Zero-Write Dynamic Convolution (if the node is a 3-terminal \"memtransistor\" or FET-gated memristor):**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "it computes a **modulated/position-dependent convolution** $(\\mathbf{G} \\odot \\text{Toeplitz}(\\mathbf{V}_c))\\mathbf{V}_a$ in one step."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "giving you a hardware **multi-angle projection (Discrete Radon Transform)** in one shot."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "you can read the trace $\\operatorname{Tr}(\\mathbf{G})$ or shift the diagonal in a **single clock cycle**."
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If you place resistors *along* the segments between adjacent nodes rather than only vertically at the intersections, your triangular grid gives every interior node **6 equidistant neighbors** instead of 4."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "By using 5 wires in each of the 3 directions, the region where all three layers overlap is a **banded matrix** ($|i - j| \\le 2$) containing $19$ nodes arranged in a regular hexagon!"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "However, what it computes depends on **how the 3 wires are physically connected at each node $R_{ij}$**."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "That is a single-cycle, real-time analog convolution of two dynamic voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ without reprogramming a single memristor!",
+   "reason": "The preceding sum is indexed by the constant difference $i-j$, so it is a cross-correlation/Toeplitz operation; convolution requires reversing one sequence or using constant-sum indexing."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "If the node is a passive linear star (Y-junction) or stacked bilayer",
+   "reason": "The passive two-terminal analysis proceeds without addressing sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "form the familiar $5 \\times 5 = 25$ matrix of nodes $R_{00}$ through $R_{44}$",
+  "containing $19$ nodes arranged in a regular hexagon!",
+  "If you wanted to cover all 25 nodes, you would simply use $2N - 1 = 9$ green wires.",
+  "your triangular grid gives every interior node **6 equidistant neighbors** instead of 4.",
+  "(pentadiagonal for $5$ green wires, tridiagonal for $3$ green wires)"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "First of all, this is a fantastic sketch—and you have stumbled onto a genuinely rich geometric and circuit-theoretic structure.",
+   "reason": "This is general praise of the sketch and idea rather than a merit assessment tied to a specific technical feature."
+  },
+  {
+   "reference": "BE021",
+   "quote": "you can broadcast a filter weight $w_k$ along wire $c_k$ to program an entire diagonal in parallel.",
+   "reason": "A shared passive wire applies a common voltage pulse, not a common resulting conductance; the two-terminal junctions still program and drift independently."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "or a diode/square-law element on the central island where $(V_{a,i} + V_{b,j})^2$ produces a $2 V_{a,i} V_{b,j}$ cross-term",
+   "reason": "The reply subsequently treats this as an exact product readout, but one square-law element also produces self terms; exact extraction requires differential quarter-square, sign-flipping, or frequency-mixing cancellation."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "if the node is a 3-terminal \"memtransistor\" or FET-gated memristor"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even in this purely passive linear mode, if you drive $V_a$ and hold *both* $V_b$ and $V_c$ at virtual ground, you simultaneously read out the **column sums** on $I_b$ and the **diagonal sums** on $I_c$",
+    "having the $c_k$ wires along the diagonals breaks several $O(N)$ bottlenecks down to $O(1)$"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "That is a single-cycle, real-time analog convolution of two dynamic voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ without reprogramming a single memristor!",
+    "Real-Time Analog Cross-Correlation:",
+    "The Missing Piece for Training Convolutional Neural Networks (CNNs) in Analog Hardware"
+   ]
+  }
+ }
+}

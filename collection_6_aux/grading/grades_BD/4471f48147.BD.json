@@ -1,0 +1,126 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green $C$-wires **are** the diagonal lag lines $\\tau = i - j$!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Suppose you drive an input vector $\\mathbf{V}_a$ on the pink wires and hold both the yellow ($B$) and green ($C$) wires at virtual ground ($V_b = 0, V_c = 0$) to read out their currents"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out two or three $60^\\circ$ axes at once is also a hardware **discrete Radon transform** (tomographic projection along multiple angles simultaneously)."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Jumping straight from $1/3$ to $3/3$ with *no $2/3$ states* gives you a **3:1 signal-to-disturbance ratio** instead of 2:1 for coincidence-based programming!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "$$\\Delta w_{ij} \\propto \\underbrace{V_{a,i}}_{\\text{pre}} \\times \\underbrace{V_{b,j}}_{\\text{post}} \\times \\underbrace{V_{c,k}}_{\\text{modulator / error}}$$"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$$I_{b,j} = \\sum_{i} G_{ij}\\!\\left(V_{c,\\, i-j+2}\\right) \\, V_{a,i}$$"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "turning on/off specific relative distance bands $|i - j|$ around the main diagonal, just like **local/banded attention masks** or shift-invariant convolutional filters!"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "Since $V_{b,j} = 0\\text{ V}$ and $V_{c,k} = 0\\text{ V}$, there is $0\\text{ V}$ potential difference between the yellow and green buses (so zero sneak current leaks between them!)"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "$$V_{\\text{node}}(i,j) = \\frac{V_{a,i} + V_{b,j} + V_{c,k}}{3}$$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "let the third wire ($c_k$) be separated by a thin gate oxide so it acts as an electrostatic **gate** that modulates the conductance $R_{ij}$ without drawing steady-state current!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "That gives $3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ **triple-intersection nodes** inside your shaded hexagon (while the 6 corner nodes outside the hexagon"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "would need 4 extra green wires $c_{-2}, c_{-1}, c_5, c_6$ if you wanted to cover the whole rhombus"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "If we bring in a third wire $c_k$ at that same point $(i,j)$, **we have to make sure $b_j$ and $c_k$ don't directly touch the same bare metal electrode** — otherwise $b_j$ and $c_k$ would short-circuit together at $(i,j)$"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} V_{a,i} = \\sum_{i} G_{i,\\, i - \\tau_k} V_{a,i} \\quad (\\text{where } \\tau_k = k - 2)$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "If you want to compute a 1D convolution or cross-correlation $(x * h)_\\tau = \\sum_i x_i h_{i-\\tau}$",
+   "reason": "The displayed constant-difference sum is cross-correlation; discrete convolution requires an index reversal or constant-sum indexing, so the reply conflates the two operations.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a standard 2D crossbar, when you want to program/update a single memristor $R_{i_0, j_0}$, you apply $+V/2$ to row $i_0$ and $-V/2$ to column $j_0$. ... If we bring in a third wire $c_k$ at that same point $(i,j)$, **we have to make sure $b_j$ and $c_k$ don't directly touch the same bare metal electrode**",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "That gives $3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ **triple-intersection nodes** inside your shaded hexagon (while the 6 corner nodes outside the hexagon — $R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**The 3-Terminal \"Memtransistor\" (Gate + Channel):**"
+ },
+ "quantitative_results": [
+  "The pink and yellow wires by themselves form a $5 \\times 5 = 25$-node diamond of resistors $R_{ij}$.",
+  "That gives $3 + 4 + 5 + 4 + 3 = \\mathbf{19}$ **triple-intersection nodes**",
+  "the 6 corner nodes outside the hexagon",
+  "would need 4 extra green wires $c_{-2}, c_{-1}, c_5, c_6$ if you wanted to cover the whole rhombus",
+  "There are **ZERO nodes in the entire grid with 2 active lines ($2/3$)**!",
+  "gives you a **3:1 signal-to-disturbance ratio** instead of 2:1 for coincidence-based programming!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "#### C. Native 3-Factor Neuromorphic Learning & Gated Tensor Operations",
+    "a single vector $\\mathbf{V}_c$ can dynamically gate or modulate bands of the matrix"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "reading $I_{c,k}$ gives you the **diagonal sums / cross-correlation lags in $O(1)$ analog time**, right alongside the standard row sums $I_{b,j}$!",
+    "gives you a **3:1 signal-to-disturbance ratio** instead of 2:1 for coincidence-based programming!"
+   ]
+  }
+ }
+}

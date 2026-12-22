@@ -1,0 +1,126 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a normal 2-layer memristor crossbar, you can only multiply a **live voltage vector** $\\mathbf{V}_a$ by a **static resistance matrix** $\\mathbf{G}$. If you want to convolve or correlate two *live* time-varying signals $\\mathbf{V}_a$ and $\\mathbf{V}_b$, you can't do it without slowly reprogramming the memristors!",
+   "reason": "This overstates conventional crossbar limitations: 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal without reprogramming stored weights.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third index $k$ isn't independent — it locks onto the **diagonals** of $(i, j)$!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive voltages $\\mathbf{V}_a$ on the pink wires and hold both the yellow ($b$) and green ($c$) wires at virtual ground ($V_b = V_c = 0$) to read out currents $I_b$ and $I_c$:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "In signal processing and linear algebra, summing along diagonals $i - j = \\text{const}$ is a **Toeplitz / convolutional projection** (or a **discrete Radon transform** at a third angle!)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b,j} = \\sum_{i} G^{(ab)}_{ij} V_{a,i} + \\sum_{i} G^{(cb)}_{ij} V_{c,\\, i - j + 2}$$"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "Look at that second term: $\\mathbf{V}_c$ injects a **Toeplitz (shift-invariant / convolutional) vector-matrix product** on top of the general matrix-vector product from $\\mathbf{V}_a$!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "is the **exact discrete cross-correlation / 1D convolution of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "In modern machine learning (like Transformers and state-space models), weighting interactions $V_{a,i} V_{b,j}$ and pooling them by relative offset $i - j$ is literally **relative-position attention / bilinear sequence mixing** in hardware!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "With three wires (especially if the 3rd wire acts as a gate or threshold bias), you require a **3-way coincidence** $(a_i, b_j, c_k)$ to cross the switching threshold!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Real brains use **three-factor learning rules**: pre-synaptic activity ($a_i$) $\\times$ post-synaptic activity ($b_j$) $\\times$ a neuromodulatory/reward/error signal ($c_k$)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j} = \\sum_{j} G_{j+k-2,\\, j} \\, V_{a,\\, j+k-2} \\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "is the **exact discrete cross-correlation / 1D convolution of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!**",
+   "reason": "Summation over constant $i-j$ gives cross-correlation; calling it convolution without noting reversal of one input conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "Look at that second term: $\\mathbf{V}_c$ injects a **Toeplitz (shift-invariant / convolutional) vector-matrix product** on top of the general matrix-vector product from $\\mathbf{V}_a$!",
+   "reason": "With independently indexed conductances $G^{(cb)}_{ij}$, the second term has banded diagonal support but is not shift-invariant Toeplitz unless weights are additionally tied along each diagonal.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "#### Possibility A: Purely Passive Ohmic Junctions (Simultaneous Matrix + Diagonal/Toeplitz Projection & 3-Port Coupling)",
+   "reason": "The passive analysis uses ideal clamped junction equations without addressing sneak-path currents or interconnect series resistance, the two dominant passive shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad (\\text{or } i - j - k = -2)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a 2D crossbar, to program node $(i,j)$ with voltage $V_{\\text{prog}}$, you put $+V_{\\text{prog}}/2$ on row $i$ and $-V_{\\text{prog}}/2$ on column $j$, which subjects every other memristor on that row and column to $50\\%$ of the programming voltage.",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "And that's why your active overlap region naturally trims off the 6 outer corners ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$) to form that **19-node shaded hexagon** ($3 + 4 + 5 + 4 + 3 = 19$, which is a centered hexagonal number!).",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a **memtransistor** (a gate-tunable memristor) or a nonlinear 3-terminal element where the current at node $(i,j)$ depends on the product of two wire voltages"
+ },
+ "quantitative_results": [
+  "In a standard 2D crossbar, two wire families $(i, j)$ give you $5 \\times 5 = 25$ independent intersections.",
+  "trims off the 6 outer corners ($R_{03}, R_{04}, R_{14}$ and $R_{30}, R_{40}, R_{41}$)",
+  "**19-node shaded hexagon** ($3 + 4 + 5 + 4 + 3 = 19$, which is a centered hexagonal number!)",
+  "subjects every other memristor on that row and column to $50\\%$ of the programming voltage"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "is the **exact discrete cross-correlation / 1D convolution of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!**",
+    "weighting interactions $V_{a,i} V_{b,j}$ and pooling them by relative offset $i - j$ is literally **relative-position attention / bilinear sequence mixing** in hardware!",
+    "Here, the green diagonal wires $c_k$ naturally broadcast a third signal across bands of synapses $(i - j = \\text{const})$!"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "With two layers, you only ever get horizontal and vertical sums; the third layer gives you diagonal hardware summation for free in $O(1)$ time.",
+    "Look at that second term: $\\mathbf{V}_c$ injects a **Toeplitz (shift-invariant / convolutional) vector-matrix product** on top of the general matrix-vector product from $\\mathbf{V}_a$!"
+   ]
+  }
+ }
+}

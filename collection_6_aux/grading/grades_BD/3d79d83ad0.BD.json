@@ -1,0 +1,146 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In a standard 2D crossbar, if you want to convolve two changing signals $x$ and $y$, you can't—one of them has to be slowly programmed into the memristor resistances as a Toeplitz matrix.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply a live gate voltage by a live channel signal.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "It natively encodes diagonals (Toeplitz / Convolution structure)"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "In $(i, j, k)$ space, your grid is a diagonal 2D slice of a 3D cube defined by $i - j - k = \\text{const}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "A single input vector $V_a$ simultaneously produces a **standard column-sum projection** ($I_b$) and a **diagonal/sheared projection** ($I_c$)."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "because standard Ohm's law is linear, the currents from $V_a$ and $V_b$ **superpose (add)** along each diagonal $k = i - j + 2$."
+  },
+  {
+   "dossier_id": "EX035",
+   "quote": "Then each green wire $c_k$ settles to the weighted average voltage of its diagonal, creating **non-local analog coupling along the diagonals**!"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "either a vertical stack $A\\text{–memristor–}C\\text{–memristor–}B$, or a 3-way star/delta junction with a shared resistive pillar $R_{ij}$"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "computes the **discrete convolution / cross-correlation of two live voltage vectors $V_a$ and $V_c$ instantly**, without reprogramming a single memristor!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the green wires $V_c$ act as a **diagonal/relative-position mask** that dynamically scales bands of the weight matrix on the fly"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "very similar to **relative positional attention** in Transformers!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "only the single triple-intersection $(i, j, k)$ gets **$3/3 = 100\\%$**, while partially selected lines see at most **$1/3$ ($33\\%$)** instead of $50\\%$!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your third axis $c_k$ provides a dedicated hardware bus to deliver a third reward/error signal directly to the diagonals of the weight matrix during learning."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out total currents along $A$ ($0^\\circ$), $B$ ($60^\\circ$), and $C$ ($120^\\circ$) gives you a **3-axis discrete Radon transform** in one shot."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "**It is not an $N \\times N \\times N$ 3D tensor cube:** Because all three wire layers lie on a 2D surface, you don't get $5^3 = 125$ intersections—you get $5^2 = 25$ intersections in total"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**19 triple-intersections** inside your shaded hexagon where $0 \\le i - j + 2 \\le 4$"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "To cover the 6 unshaded corner nodes like $R_{04}$ and $R_{40}$, you would need 4 extra green lines, $2N - 1 = 9$ in total"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If you want the grid to **multiply** two input vectors together (e.g., $V_a$ and $V_c$) rather than just adding their currents, you need a **nonlinear interaction** at the node."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\, f(V_{c,\\, i - j + 2}) \\, V_{a,i}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "computes the **discrete convolution / cross-correlation of two live voltage vectors $V_a$ and $V_c$ instantly**",
+   "reason": "The displayed sum is indexed by the difference $i-j$, so it is cross-correlation; calling it discrete convolution without reversing one sequence conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "$G_{ij}^{\\text{eff}} = G_{ij} \\cdot f(V_{c,k})$ ... $I_{b,j} \\propto \\sum_i V_{c,\\, i-j+2} V_{a,i}$",
+   "reason": "An arbitrary gate response $f$ does not yield a bilinear product of $V_a$ and $V_c$; the claimed correlation requires a linear gate-conductance response or an explicitly idealized multiplicative device.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Tracing the green lines across your grid gives the exact relationship:\n $$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If you want the grid to **multiply** two input vectors together ... you need a **nonlinear interaction** at the node. | The target cell sees $V$, while every other cell on row $i$ and column $j$ (\"half-selected\" cells) sees $0.5\\,V$—which causes unwanted drift (\"write disturb\") across the array.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**19 triple-intersections** inside your shaded hexagon ... To cover the 6 unshaded corner nodes like $R_{04}$ and $R_{40}$, you would need 4 extra green lines",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "the third wire $c_k$ acts as a **local gate** (like a 3-terminal *memtransistor* or ferroelectric synaptic transistor) whose voltage $V_{c,k}$ modulates the conductance of node $(i,j)$"
+ },
+ "quantitative_results": [
+  "you don't get $5^3 = 125$ intersections—you get $5^2 = 25$ intersections in total, and **19 triple-intersections** inside your shaded hexagon",
+  "To cover the 6 unshaded corner nodes like $R_{04}$ and $R_{40}$, you would need 4 extra green lines, $2N - 1 = 9$ in total",
+  "The target cell sees $V$, while every other cell on row $i$ and column $j$ (\"half-selected\" cells) sees $0.5\\,V$",
+  "only the single triple-intersection $(i, j, k)$ gets **$3/3 = 100\\%$**, while partially selected lines see at most **$1/3$ ($33\\%$)** instead of $50\\%$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In your tri-grid, if all $G_{ij} = G_0$ are uniform, $I_{b,j} \\propto \\sum_i V_{c,\\, i-j+2} V_{a,i}$ computes the **discrete convolution / cross-correlation of two live voltage vectors $V_a$ and $V_c$ instantly**, without reprogramming a single memristor!",
+    "With **three** intersecting axes $(a_i, b_j, c_k)$, every node in your hexagon is the unique intersection of **three** lines.",
+    "Your third axis $c_k$ provides a dedicated hardware bus to deliver a third reward/error signal directly to the diagonals of the weight matrix during learning."
+   ]
+  },
+  "value_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  }
+ }
+}

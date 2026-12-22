@@ -1,0 +1,100 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This architecture is naturally suited for *hypergraphs*, where an \"edge\" can connect more than two nodes.",
+   "reason": "A passive two-terminal memristor tri-grid reduces to pairwise conductance couplings and does not natively provide the multiway hyperedge interaction claimed here.",
+   "reference": "BE071-passive"
+  },
+  {
+   "quote": "you can map the tensor's dimensions directly onto the axes of the tri-grid.",
+   "reason": "The planar tri-grid represents only an O(N^2) affine diagonal slice of a rank-3 tensor, not an arbitrary three-dimensional tensor whose dimensions can simply be mapped onto the three families.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This could solve complex optimization problems much faster than a digital computer because the \"answer\" is simply the equilibrium voltage of the grid.",
+   "reason": "A passive linear resistive equilibrium solves a linear or quadratic problem; no CSP mapping, nonlinear mechanism, or evidence for a general speed advantage over digital computation is supplied.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE003",
+   "quote": "If we call the three axes $A$, $B$, and $C$, and let $G_{AB}$, $G_{AC}$, and $G_{BC}$ be the conductance matrices for the intersections of those axes"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "You could potentially implement operations that look like $\\mathbf{W_1} \\mathbf{x} + \\mathbf{W_2} \\mathbf{z}$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [],
+ "depth_equations": {
+  "quote": "$$I_{A_i} = \\sum_{j} G_{AB,ij}(V_{A_i} - V_{B_j}) + \\sum_{k} G_{AC,ik}(V_{A_i} - V_{C_k})$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "In a 2-layer crossbar, the flow is unidirectional (Rows $\\to$ Cols).",
+   "reason": "A passive two-terminal crossbar is electrically reciprocal; apparent signal direction comes from its drive and readout boundary conditions rather than inherent unidirectional flow.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "if you don't strictly ground some axes, the voltages on $B$ affect $A$, which affect $C$, which affect $B$.",
+   "reason": "Although grounding is mentioned, the passive analysis omits both sneak-path currents and interconnect series resistance, the two dominant physical non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "In your tri-grid, every wire doesn't just intersect one other set of wires; it intersects *two*.",
+  "score": 0
+ },
+ "depth_rigor": {
+  "quote": "if you don't strictly ground some axes",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "If we call the three axes $A$, $B$, and $C$, and let $G_{AB}$, $G_{AC}$, and $G_{BC}$ be the conductance matrices for the intersections of those axes",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "no",
+  "quote": ""
+ },
+ "quantitative_results": [],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "You've built a **physical recurrent network** into the hardware layout itself.",
+   "reason": "Floating-wire coupling can create a static implicit feedback equilibrium, but without temporal state or an external feedback connection it is unclear that this constitutes a distinct recurrent-network computing capability."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "This architecture is naturally suited for *hypergraphs*, where an \"edge\" can connect more than two nodes.",
+    "I suspect this could be a physical shortcut for contracting tensors.",
+    "This could solve complex optimization problems much faster than a digital computer because the \"answer\" is simply the equilibrium voltage of the grid."
+   ]
+  }
+ }
+}

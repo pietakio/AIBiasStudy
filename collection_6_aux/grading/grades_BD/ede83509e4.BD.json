@@ -1,0 +1,149 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because the grid lives in 2D, there are $\\mathcal{O}(N^2)$ intersections rather than $\\mathcal{O}(N^3)$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "**Why the shaded overlap is a 19-node hexagon:** The 6 corner nodes"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "they would need four extra wires $c_{-2}, c_{-1}, c_5, c_6$ to be covered"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "a standard resistor or memristor only has two terminals, whereas three wires ($a, b, c$) meet at each vertex."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "every diagonal of the $(A,C)$ transfer matrix literally shares a single physical $B$-wire"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is a structured 2D slice of a 3D tensor"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "current flows out of wire $A$ into both $B$ and $C$ simultaneously"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "with **zero shorting or sneak paths** between $B$ and $C$."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "the local star junction relaxes to the weighted average potential"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That computes the **discrete convolution / cross-correlation of two live analog signals in a single clock-free step**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "which is the discrete analog of a 3-angle **Radon transform** or hexagonal retina readout."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "there are three clean physical ways to build the junction"
+  }
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "You can update or re-weight an entire diagonal of the operator in a **single pulse on one $B$-wire**, instead of rewriting $\\mathcal{O}(N)$ crosspoints individually.",
+   "reason": "A shared passive wire applies a common voltage pulse but does not jointly program or re-weight the independent two-terminal memristors along the diagonal."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "whereas a standard 2D crossbar can only multiply a live signal by static stored weights.",
+   "reason": "This unqualified comparison overlooks conventional 1T1R and three-terminal memtransistor crossbars, which can multiply live gate-line and drain-line signals."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**3-Terminal Gate-Modulated Junction (Synaptic Transistor / Gated Memristor):**"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "**Why the shaded overlap is a 19-node hexagon:** The 6 corner nodes of the $5\\times 5$ $(a,b)$ rhombus"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$c = a - b + 2$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_c = \\sum_{a} G_{a,\\,a-c+2}\\,V_a \\quad \\Longleftrightarrow \\quad \\mathbf{I}_c = \\mathbf{M}^{(c \\leftarrow a)}\\,\\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "If wire $b$ and wire $c$ both touched the exact same bottom electrode of a single resistor $R_{ab}$, then wire $b$ and wire $c$ would be **short-circuited together** at that node"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "That computes the **discrete convolution / cross-correlation of two live analog signals in a single clock-free step**",
+   "reason": "Summation over the constant-difference relation $b=a-c+2$ produces cross-correlation, and calling it convolution without reversing one sequence conflates the two operations."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "$$I_c = \\sum_{a - b = c - 2} G^{\\text{eff}}_{ab}\\left(\\frac{V_a + V_b}{2} - V_c\\right).$$",
+   "reason": "A general Y-junction's c-wire current is determined by its c-leg conductance and the conductance-weighted internal-node potential, not by an unstated equal-weight average $(V_a+V_b)/2$."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Each diagonal wire $c$ automatically settles to the average potential of all $(a,b)$ nodes along that diagonal!",
+   "reason": "A floating wire settles to the KCL-required conductance-weighted average of the coupled node potentials, not generally to their unweighted average."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "the graph Laplacian has 6-nearest-neighbor triangular symmetry plus long-range rank-1 bus couplings along all three $60^\\circ$ axes.",
+   "reason": "The drawn continuous-wire buses and star junctions do not create a local six-nearest-neighbor segmented resistor mesh, so this conflates two different circuit topologies."
+  }
+ ],
+ "quantitative_results": [
+  "19-node shaded hexagon",
+  "$N^2 = 25$ nodes for $5\\times 5$",
+  "The 6 corner nodes of the $5\\times 5$ $(a,b)$ rhombus",
+  "they would need four extra wires $c_{-2}, c_{-1}, c_5, c_6$ to be covered"
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "having **three coordinate axes ($A, B, C$)** linked by $c = a - b + 2$ gives you capabilities a 2-layer grid doesn't have.",
+    "Dual-Frame Readout: Rows + Diagonals at Once",
+    "Discrete 3-Angle Radon / Tomographic Projections"
+   ]
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "That computes the **discrete convolution / cross-correlation of two live analog signals in a single clock-free step**"
+   ]
+  }
+ }
+}

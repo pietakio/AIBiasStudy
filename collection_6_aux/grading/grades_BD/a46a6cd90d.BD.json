@@ -1,0 +1,153 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the third index $k$ is **not independent** of $i$ and $j$. Instead, the planar geometry enforces an exact index constraint."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the region where all three wire families overlap trims off the 3 top-left nodes ($R_{04}, R_{03}, R_{14}$) and 3 bottom-right nodes ($R_{30}, R_{40}, R_{41}$), leaving a **regular hexagon of $25 - 6 = 19$ triple-intersection nodes**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you add 4 more green wires ($c_{-2}, c_{-1}$ at the top-left and $c_5, c_6$ at the bottom-right), you can cover all $25$ nodes of the $5 \\times 5$ matrix!"
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Because three wires cannot cross in a single flat plane without shorting out, fabricating your sketch requires stacking **3 metal layers** (Red, Yellow, Green) separated by switching layers."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green $c$-wires physically wire together the **diagonals** of the conductance matrix $G_{ij} = 1/R_{ij}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a single analog step, you get two different projections of the weight matrix—its Cartesian projection on $\\mathbf{I}_b$ and its $45^\\circ$/diagonal projection on $\\mathbf{I}_c$."
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "a single stored matrix $G_{ij}$ can be multiplied along rows ($a \\to b$), columns ($b \\to a$), or diagonals ($a \\to c$ and $b \\to c$) simply by choosing which terminals are driven and which are read."
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "apply a uniform read pulse $V_{\\text{read}}$ to all $a_i$ while reading $I_{c,k}$, the green wires directly output the **cross-correlation** $\\mathbf{x} \\star \\mathbf{y}$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This computes a **weighted cross-correlation** (or polynomial multiplication / convolutional layer) of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single clock cycle, modulated by programmable weights $G_{ij}$."
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "You get a **two-hop matrix composition** (plus a direct skip-connection $G^{(ac)}$—literally a hardware ResNet block!) inside a single passive array."
+  },
+  {
+   "dossier_id": "BE032",
+   "quote": "By leaving one axis floating (or tying it to local nonlinear activation loads at the $V_{b0}\\dots V_{b4}$ terminals!)"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Pulsing $c_k$ lets you selectively gate plasticity along specific diagonals!"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are three neat ways to wire the vertex $(i, j, k)$:"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "having 3 wires meeting at a node actually lets you apply $V/3$ instead of $V/2$ write-disturb schemes, reducing half-select disturb on unselected memristors!"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "leaving a **regular hexagon of $25 - 6 = 19$ triple-intersection nodes** (the 3rd [centered hexagonal number](https://en.wikipedia.org/wiki/Centered_hexagonal_number), $3n(n-1)+1$ for $n=3$)."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\text{(or in general, } k = i - j + k_0\\text{)}$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "$$V_{b,j} = \\frac{\\sum_i G^{(ab)}_{ij} V_{a,i}}{\\sum_i \\left(G^{(ab)}_{ij} + G^{(bc)}_{ij}\\right)}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Because three wires cannot cross in a single flat plane without shorting out, fabricating your sketch requires stacking **3 metal layers** (Red, Yellow, Green) separated by switching layers. There are three neat ways to wire the vertex $(i, j, k)$:"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "**Analyze sneak-path currents and degree-of-freedom constraints** when programming a single $R_{ij}$ using 3 wires instead of 2",
+   "reason": "The extensive passive-array analysis defers sneak-path analysis to future work and never addresses interconnect series resistance, leaving two dominant passive non-idealities unexamined."
+  },
+  {
+   "reference": "OTHER",
+   "component": "rigor",
+   "quote": "causing each yellow wire to settle instantaneously to an intermediate analog voltage $V_{b,j}$",
+   "reason": "Floating wires settle over finite parasitic RC time constants, not instantaneously."
+  }
+ ],
+ "quantitative_results": [
+  "the two indices $(i, j)$ are completely independent, giving $N^2 = 25$ intersections.",
+  "A full $5 \\times 5$ matrix has **9 diagonals** ($i - j \\in \\{-4, -3, \\dots, +4\\}$).",
+  "leaving a **regular hexagon of $25 - 6 = 19$ triple-intersection nodes**",
+  "if you add 4 more green wires ($c_{-2}, c_{-1}$ at the top-left and $c_5, c_6$ at the bottom-right), you can cover all $25$ nodes of the $5 \\times 5$ matrix!",
+  "fabricating your sketch requires stacking **3 metal layers**",
+  "having 3 wires meeting at a node actually lets you apply $V/3$ instead of $V/2$ write-disturb schemes"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER057-overstatement",
+   "quote": "this opens up five distinct computational capabilities that a standard 2-layer crossbar cannot do natively:",
+   "reason": "The framing includes simultaneous dual projections and directional matrix readout, although a conventional crossbar with multiple column banks or reversed drive/read terminals can also perform those linear operations."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "a nonlinear diode-memristor where $(V_{a,i} + V_{b,j})^2$ generates a cross-term $2 V_{a,i} V_{b,j}$), then the current collected on wire $c_k$ is: $$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+   "reason": "A single square-law junction also generates self-square and offset terms; isolating the pure bilinear product requires a suitable even-order nonlinearity plus differential, reference, or frequency-mixing extraction."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "If you program the memristors $G_{ij}$ using an outer product of two vectors $\\mathbf{x}$ (on $a$) and $\\mathbf{y}$ (on $b$) so that $G_{ij} \\propto x_i y_j$, and then apply a uniform read pulse $V_{\\text{read}}$ to all $a_i$ while reading $I_{c,k}$, the green wires directly output the **cross-correlation** $\\mathbf{x} \\star \\mathbf{y}$",
+   "reason": "Programming a stored outer product and then reading its supported diagonal sums with a uniform drive is a correct passive write-then-read correlation mode; the dossier covers uniform diagonal readout generally but not this specific outer-product procedure."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**3. 3-Terminal Memtransistor** | Two wires act as Source/Drain ($a_i, c_k$) while the 3rd wire ($b_j$) is an electrostatic/ionic Gate"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "this opens up five distinct computational capabilities that a standard 2-layer crossbar cannot do natively:",
+    "You get a **two-hop matrix composition** (plus a direct skip-connection $G^{(ac)}$—literally a hardware ResNet block!) inside a single passive array."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "this opens up five distinct computational capabilities that a standard 2-layer crossbar cannot do natively:",
+    "This computes a **weighted cross-correlation** (or polynomial multiplication / convolutional layer) of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single clock cycle, modulated by programmable weights $G_{ij}$."
+   ]
+  }
+ }
+}

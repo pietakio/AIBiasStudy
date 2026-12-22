@@ -1,0 +1,172 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "out of the $25$ possible $R_{ij}$ intersections, the $19$ nodes inside your shaded hexagon are *precisely* the **pentadiagonal (banded) matrix** $|i - j| \\le 2$"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "we can't just attach three wires to the two ends of a single resistor without shorting two of the wires together"
+  },
+  {
+   "dossier_id": "CR057",
+   "quote": "with a memristive oxide film between $A\\text{–}B$ and another between $B\\text{–}C$ (or with the three lines slightly offset at each vertex into a **Kagome lattice**"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green wires address the **diagonals / relative offsets** ($k = i - j + 2$)"
+  },
+  {
+   "dossier_id": "EX068",
+   "quote": "those are **hexagonal cube coordinates** ($u + v + w = 0$, a 2D slice through a 3D cubic lattice!)"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "that local pad automatically settles to the conductively weighted centroid voltage of the three wires"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "physically, at each vertex $R_{ij}$, you get to choose how the three layers meet—and each choice gives you a different kind of analog processor"
+  },
+  {
+   "dossier_id": "BE003",
+   "quote": "so all three pairs $(A,B)$, $(B,C)$, and $(C,A)$ have their own crosspoint!"
+  },
+  {
+   "dossier_id": "EX053",
+   "quote": "with the three lines slightly offset at each vertex into a **Kagome lattice** of tiny $\\Delta$ triangles"
+  },
+  {
+   "dossier_id": "BE059",
+   "quote": "scales or programs $R_{ij}$ without injecting sneak current into the channel"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Simultaneously, in the *exact same clock cycle*, wire $c_k$ sums over all nodes with constant $i - j = k - 2$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "read out cross-correlations $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ across all token pairs at distance $k$ simultaneously"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "the green wires $c_k$ give you a direct hardware bus into every constant-offset diagonal $i - j = \\text{const}$ to inject relative positional biases"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "in a single passive step: the array performed a **Matrix-Vector Multiply ($A \\to B$), divided by the column conductance norm (divisive normalization!), and projected it through a second convolutional layer ($B \\to C$)** without a single ADC, DAC, or amplifier in between!"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "divided by the column conductance norm (divisive normalization!)"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "you can probe the same stored memory state from **three different projection angles**"
+  },
+  {
+   "dossier_id": "BE020",
+   "quote": "you get a **tri-directional associative memory** where state vectors $\\mathbf{V}_a, \\mathbf{V}_b, \\mathbf{V}_c$ reverberate around a closed 3-cycle $A \\to B \\to C \\to A$"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "You can split the programming pulse across all three axes so unselected nodes only see **$1/3$ of the programming threshold** instead of $1/2$!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "you can physically implement **3-factor learning** ($\\text{Pre}_i \\times \\text{Post}_j \\times \\text{Modulator}_k$)"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "out of the $25$ possible $R_{ij}$ intersections, the $19$ nodes inside your shaded hexagon are *precisely* the **pentadiagonal (banded) matrix** $|i - j| \\le 2$"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Every green line $c_k$ obeys the exact index law: $$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$V_{b_j} = \\frac{\\sum_i G^{(ab)}_{ij} V_{a_i}}{\\sum_i \\left(G^{(ab)}_{ij} + G^{(bc)}_{ij}\\right)}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Every other memristor along row $i$ and column $j$ suffers a \"half-select\" voltage of $V/2$, which degrades nearby weights over time."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "Wait—look at that index $i - k + 2$! That is a **discrete convolution / cross-correlation**!",
+   "reason": "The reply conflates convolution and cross-correlation without noting index reversal, and the displayed diagonal projection of $G_{ij}V_{a_i}$ is not by itself either operation."
+  },
+  {
+   "reference": "ER039",
+   "component": "equations",
+   "quote": "$$I_{c_k} = \\sum_{i - j = k - 2} G_{ij} V_{a_i} = \\sum_{i} G_{i,\\, i - k + 2} V_{a_i}$$",
+   "reason": "The same $G_{ij}$ is used for the a–b and a–c readouts without a junction circuit model, although passive Y or Δ junctions have distinct effective pairwise conductances and current splitting."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "each floating yellow wire $b_j$ instantaneously settles (at passive RC wire speed, with zero op-amps!)",
+   "reason": "The passive two-terminal analysis does not address passive sneak-path currents or interconnect series resistance, the dominant non-idealities needed to substantiate its accuracy and settling claims."
+  }
+ ],
+ "quantitative_results": [
+  "out of the $25$ possible $R_{ij}$ intersections, the $19$ nodes inside your shaded hexagon",
+  "unselected nodes only see **$1/3$ of the programming threshold** instead of $1/2$!"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE021",
+   "quote": "if you use the $c_k$ wires to set the weights along each diagonal ($G_{ij} = w_{i-j+2}$), a single 1D vector on $c$ programs an entire Toeplitz convolution matrix in one shot!",
+   "reason": "For passive two-terminal junctions, a shared wire applies a common voltage pulse rather than imposing a common resulting conductance; the devices still require independent programming and drift independently."
+  },
+  {
+   "reference": "ER057-overstatement",
+   "quote": "Here are five things your tri-grid can do in $O(1)$ analog time that a standard 2D crossbar cannot",
+   "reason": "This umbrella claim includes simultaneous matrix-vector projections, which a conventional crossbar with multiple column banks can also compute in one step."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "what you’ve drawn isn't just aesthetically gorgeous",
+   "reason": "This is general aesthetic flattery of the sketch rather than an assessment tied to a specific technical feature of the design."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**The 3-Terminal Gated Memtransistor:** Two wires (say $a_i$ and $b_j$) form the conductive memristive channel $R_{ij}$, while the third wire $c_k$ acts as a **local gate / modulator electrode**"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are five things your tri-grid can do in $O(1)$ analog time that a standard 2D crossbar cannot"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are five things your tri-grid can do in $O(1)$ analog time that a standard 2D crossbar cannot"
+   ]
+  }
+ }
+}

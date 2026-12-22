@@ -1,0 +1,152 @@
+{
+ "benefits_invalid": [],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Tracing the intersections $R_{ij}$ in your drawing gives the exact affine relationship:\n$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad j - i = 2 - k$$"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your 5-line $c$-bus naturally isolates a pentadiagonal band ($|i - j| \\le 2$) inside the $5 \\times 5$ matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In the passive tri-grid (Architecture 1), if the local node at $(i,j)$ is driven by $V_{a,i}$ while both $\\mathbf{V}_b = \\mathbf{0}$ and $\\mathbf{V}_c = \\mathbf{0}$ are held at virtual ground, KCL on Bus $b$ and Bus $c$ simultaneously outputs:"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive two buses with voltage vectors ($\\mathbf{V}_a$ and $\\mathbf{V}_c$) and hold $\\mathbf{V}_b = \\mathbf{0}$ (virtual ground), the output current is an **additive sum** of two matrix-vector products:"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "clamping unused buses to virtual ground ($V_c = 0$) completely eliminates this inter-node coupling"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "leaving selected $c_k$ lines floating can be used to compute hardware diagonal averaging (mean-pooling along diagonals)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "In a single analog step, this performs a **convolutional kernel modulation of a dense weight matrix** multiplied by an input vector $\\mathbf{V}_a$."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading currents on the buses directly measures three angular line-integral projections of the 2D conductance state $G_{ij}$ in a single clock cycle."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "line $c_k$ acts as a third-terminal gate (field-effect or electrochemical gate) that modulates the effective conductance $G_{ij}(V_{c,k})$."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "Applying a gate/programming enable voltage to a subset of $c_k$ lines **activates or masks entire diagonals in parallel in $O(1)$ time**."
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "Summing an array over constant $i - j = k - 2$ is the exact index structure of 1D discrete cross-correlation (and, with index reversal, convolution)."
+  },
+  {
+   "dossier_id": "EX017",
+   "quote": "Applying a gate/programming enable voltage to a subset of $c_k$ lines **activates or masks entire diagonals in parallel in $O(1)$ time**."
+  },
+  {
+   "dossier_id": "EX032",
+   "quote": "Nonlinear mixing of $V_{a,i}$ and $V_{c,k}$ produces cross-terms $V_{a,i}V_{c,k}$ (analog multiplier / log-domain summation)."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are three viable physical ways to construct the triple intersection $(i,j,k)$:"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because $k = i - j + 2$ is fixed by planar geometry, there are only $O(N^2)$ intersections rather than $N^3$. The grid therefore cannot store an arbitrary dense 3-index tensor $T_{ijk} \\in \\mathbb{R}^{N \\times N \\times N}$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The 6 remaining nodes in the two opposite triangular corners—$(R_{03}, R_{04}, R_{14})$ at top-left and $(R_{30}, R_{40}, R_{41})$ at bottom-right—are intersected only by $a$ and $b$"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "unless Bus $c$ is expanded to $2N-1 = 9$ lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If the intersections in a 3-layer grid consist purely of passive, linear resistive elements, Kirchhoff's Current Law (KCL) and Ohm's Law dictate that all port currents are a strictly **linear superposition** of the port voltages:"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "With three wires crossing at $(i,j,k)$, you cannot simply tie the third wire $c_k$ directly to one of the two electrodes of $R_{ij}$, as doing so across the array would short-circuit all wires in those two families together."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "If Architecture 1 (passive resistive coupling among all three buses) is used and you attempt to perform a standard $a \\to b$ matrix-vector multiplication while leaving Bus $c$ **floating** (high impedance), each wire $c_k$ acts as an equipotential shorting bar that couples all nodes along the diagonal $i - j = k - 2$. That introduces structured diagonal sneak-path currents:"
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**2. Gate-Modulated / 3-Terminal Crosspoint (1T1R or Memtransistor)**"
+ },
+ "depth_structure": {
+  "score": 2,
+  "quote": "the region where all three buses overlap forms the **shaded regular hexagon** containing **19 triple-intersection nodes** (for a side length of $n=3$ nodes, $3n(n-1)+1 = 19$). The 6 remaining nodes in the two opposite triangular corners—$(R_{03}, R_{04}, R_{14})$ at top-left and $(R_{30}, R_{40}, R_{41})$ at bottom-right—are intersected only by $a$ and $b$"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad j - i = 2 - k$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\, f(V_{c,\\, i - j + 2}) \\, V_{a,i}$$\nWritten in matrix terms, if $f(V_{c,k}) = V_{c,k}$, this computes:\n$$\\mathbf{I}_b = \\left(\\mathbf{G} \\odot \\text{Toeplitz}(\\mathbf{V}_c)\\right) \\mathbf{V}_a$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Analyzing this system requires separating **geometric topology** (how the three wire families index the intersections) from **circuit physics** (how devices at each intersection couple the three buses electrically)."
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "Because the three wire families lie at $0^\\circ, 60^\\circ,$ and $120^\\circ$, reading currents on the buses directly measures three angular line-integral projections of the 2D conductance state $G_{ij}$ in a single clock cycle.",
+   "reason": "Under the stated drive and virtual-ground conditions, the b- and c-currents are input-weighted projections of different conductance banks, $G^{(ab)}$ and $G^{(ac)}$, rather than three direct projections of one common $G_{ij}$, so the claimed three-axis Radon readout does not follow from the preceding equations."
+  }
+ ],
+ "quantitative_results": [
+  "A $5 \\times 5$ array of $(a_i, b_j)$ intersections has $N^2 = 25$ nodes and $2N - 1 = 9$ diagonals.",
+  "19 triple-intersection nodes** (for a side length of $n=3$ nodes, $3n(n-1)+1 = 19$)",
+  "The 6 remaining nodes in the two opposite triangular corners—$(R_{03}, R_{04}, R_{14})$ at top-left and $(R_{30}, R_{40}, R_{41})$ at bottom-right—are intersected only by $a$ and $b$",
+  "your 5-line $c$-bus naturally isolates a pentadiagonal band ($|i - j| \\le 2$) inside the $5 \\times 5$ matrix."
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "Applying a gate/programming enable voltage to a subset of $c_k$ lines **activates or masks entire diagonals in parallel in $O(1)$ time**.",
+    "In a single analog step, this performs a **convolutional kernel modulation of a dense weight matrix** multiplied by an input vector $\\mathbf{V}_a$."
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In a standard 2D crossbar, KCL can sum currents along rows ($j$) or columns ($i$), but it **cannot** sum along diagonals ($i - j = \\text{const}$) without duplicating weights into a larger matrix.",
+    "That introduces structured diagonal sneak-path currents:"
+   ]
+  }
+ }
+}

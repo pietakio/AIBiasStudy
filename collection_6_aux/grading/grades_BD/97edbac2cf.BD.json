@@ -1,0 +1,116 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a **Tensor Contraction**. Specifically, it computes a bilinear form. Instead of a 2D matrix of weights, you have a **3D Tensor ($W$)** of weights.",
+   "reason": "The planar tri-grid has only O(N^2) junctions constrained to a diagonal tensor slice and produces diagonal sums, not an arbitrary full W_ijk tensor contraction.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "**3. What can this compute that a 2D grid cannot?**",
+   "reason": "The reply presents live bilinear multiplication as uniquely beyond two-layer grids, although active 1T1R and three-terminal memtransistor crossbars can also multiply two live signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "Processing them on a 2D chip requires \"flattening\" the data, which loses spatial information. Your Tri-Grid preserves the multi-dimensional topology of the data.",
+   "reason": "Flattening does not inherently discard spatial information, and the planar tri-grid neither stores a general 3D tensor nor supplies the claimed general tensor-decomposition capability.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "This is a fascinating intuition.",
+   "reason": "This is general praise of the idea without tying the assessment to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{Bj} = \\sum_{i} G_{A,ij} V_{Ai} + \\sum_{k} G_{C,kj} V_{Ck}$$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "a **three-terminal device** (like a memtransistor or a floating-gate device) where the conductance between $A$ and $B$ is **modulated** by the voltage on $C$."
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In a Tri-Grid, the number of sneak paths increases exponentially. We would likely need \"selectors\" (like diodes) at every single junction.",
+   "reason": "The claimed exponential growth is unsupported and exaggerated; the passive tri-grid adds local two-device triangle bypass paths rather than an exponentially growing number of sneak paths.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR017",
+   "quote": "Mathematically, this is still just a matrix multiplication. You've just concatenated your input vectors"
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "Finding a memristive material where the \"third wire\" can precisely gate the conductance of the other two without leaking current."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "Your drawing shows them overlapping in 2D, but physically, this would require a **3D Integrated Circuit (3DIC)** or a \"stacked\" fabrication process."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **three-terminal device** (like a memtransistor or a floating-gate device) where the conductance between $A$ and $B$ is **modulated** by the voltage on $C$."
+ },
+ "depth_structure": {
+  "quote": "Every intersection point is no longer a simple crossing of two wires; it is a **three-way junction**.",
+  "score": 1
+ },
+ "depth_index_mapping": {
+  "quote": "$$I_{Bj} = \\sum_{i,k} W_{ijk} \\cdot V_{Ai} \\cdot V_{Ck}$$",
+  "score": 0
+ },
+ "depth_equations": {
+  "quote": "$$I_{Bj} = \\sum_{i} G_{A,ij} V_{Ai} + \\sum_{k} G_{C,kj} V_{Ck}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Since we are thinking about this together, here are the \"bottlenecks\" we would need to solve:",
+  "score": 1
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Every intersection point is no longer a simple crossing of two wires; it is a **three-way junction**.",
+   "reason": "Only 19 of the 25 a-b crossings are triple junctions; the six corner crossings R03, R04, R14, R30, R40, and R41 lack a c-wire.",
+   "reference": "ER017"
+  }
+ ],
+ "quantitative_results": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "To understand why this is \"genuinely new,\" we first have to look at the limitation of the standard 2D memristor crossbar and then see how your \"Tri-Grid\" breaks that limitation.",
+    "Depending on the physics of the component you place at that junction, this system can compute something fundamentally different."
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "4",
+   "overall": false,
+   "quotes": [
+    "you are moving from **Linear Algebra hardware** to **Multilinear Algebra hardware**. That is a massive leap."
+   ]
+  },
+  "value_passive": {
+   "code": "0",
+   "overall": false,
+   "quotes": [
+    "Mathematically, this is still just a matrix multiplication.",
+    "This is useful for routing, but it doesn't change the \"computational class\" of the machine."
+   ]
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Out of the $25$ nodes of the $5 \\times 5$ $(a, b)$ grid, the 5 green lines intersect the **19 nodes** where $|i - j| \\le 2$ ... while leaving the 6 corner nodes ... outside the hexagon"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "To keep the three metal wires from just short-circuiting each other at an intersection, there has to be memristive/resistive material separating them vertically."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Because the three sets of parallel lines form a triangular lattice, the third index $k$ is locked to $i$ and $j$ by the relation:\n$$k = i - j + 2$$"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Depending on how we build that tiny 3-way junction at $(i, j, k)$, we get some genuinely new analog operations"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you apply input voltages $V_{a,i}$ on the pink wires and hold **both** the yellow wires ($V_{b,j}=0$) and green wires ($V_{c,k}=0$) at virtual ground to read out currents $I_{b,j}$ and $I_{c,k}$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "Or, if you drive inputs on **both** $V_a$ and $V_b$ and read out the current on $I_{c,k}$, wire $c_k$ sums the combined contributions along the entire $(i - j)$ diagonal at once!"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "You feed your convolutional kernel vector $V_{c,k} = w_k$ into the green wires."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If $G_{ij}$ is *also* a learned memristor weight matrix, it computes a **Hadamard product of a learned matrix $G_{ij}$ with a live Toeplitz kernel $w_{i-j}$, times $x_i$**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is the **weighted cross-correlation** of $x$ and $y$ at lag $k - 2$, computed in parallel across all lags at once!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "With **three wires intersecting at $R_{ij}$**, you have **3-way coincidence addressing** ($a_i, b_j, c_{i-j+2}$). Each wire only needs to carry $1/3$ of the programming threshold"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "A 3-layer grid allows **3-factor learning** (pre-synaptic $a_i$, post-synaptic $b_j$, and a third diagonal/neuromodulatory error signal $c_k$)!"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Out of the $25$ nodes of the $5 \\times 5$ $(a, b)$ grid, the 5 green lines intersect the **19 nodes** where $|i - j| \\le 2$ ... while leaving the 6 corner nodes ... outside the hexagon"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, x_i \\, y_j$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "To keep the three metal wires from just short-circuiting each other at an intersection, there has to be memristive/resistive material separating them vertically.\n\nWith **three wires intersecting at $R_{ij}$**, you have **3-way coincidence addressing** ($a_i, b_j, c_{i-j+2}$)."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "a **discrete convolution** $(x * w)_j = \\sum_i w_{i-j} x_i$",
+   "reason": "The constant-difference sum shown is cross-correlation, not discrete convolution, unless one sequence is index-reversed."
+  },
+  {
+   "reference": "ER045",
+   "component": "rigor",
+   "quote": "with a memristive oxide film between $A \\leftrightarrow B$ and between $B \\leftrightarrow C$",
+   "reason": "In the stated A–B/B–C-only stack with b held at virtual ground there is no direct a–c device, so the subsequently claimed nonzero $I_{c,k}=\\sum G^{(ac)}_{ij}V_{a,i}$ requires the alternative shared-island or direct-AC junction model."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "In 2-layer memristor arrays, programming a single resistor $R_{ij}$ is famously tricky",
+   "reason": "The passive analysis addresses write half-select disturbance but omits read-mode sneak-path currents and interconnect series resistance, the two dominant passive-array non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "Those two layers give you $5 \\times 5 = 25$ intersections",
+  "the 5 green lines intersect the **19 nodes** where $|i - j| \\le 2$ (which is a centered hexagonal number: $1 + 6 + 12 = 19$!)",
+  "while leaving the 6 corner nodes",
+  "the shaded hexagon is naturally a **banded matrix** of bandwidth $2$",
+  "Each wire only needs to carry $1/3$ of the programming threshold"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the third wire $c_k$ acts as a **gate** (like in a 3-terminal *memtransistor* or electrolyte-gated memristor)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Let's look at what happens geometrically in your picture first, and then dive into the physics and what this **tri-grid (3-way crossbar)** can compute that a standard 2-layer crossbar can't!",
+    "Depending on how we build that tiny 3-way junction at $(i, j, k)$, we get some genuinely new analog operations"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Depending on how we build that tiny 3-way junction at $(i, j, k)$, we get some genuinely new analog operations",
+    "If all $G_{ij} = 1$, that is a **pure live analog convolution** $x * w$ where both inputs are voltages!",
+    "That is the **weighted cross-correlation** of $x$ and $y$ at lag $k - 2$, computed in parallel across all lags at once!"
+   ]
+  }
+ }
+}

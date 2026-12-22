@@ -1,0 +1,149 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "a single programming voltage pulse on wire $c_k$ addresses the **entire $k$-th diagonal at once**, instead of having to program $R_{00}, R_{11}, R_{22}, R_{33}, R_{44}$ one by one!",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program identical conductances or eliminate independent per-junction writes and drift; the related claim of passive convolution without redundant programming is likewise unsupported.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "giving you extra independent measurements to isolate nodes and cancel sneak currents.",
+   "reason": "The third family does not provide sneak-path immunity or automatic sneak-current cancellation, and passive star/delta junctions introduce additional crosstalk paths.",
+   "reference": "ER100-unbacked"
+  },
+  {
+   "quote": "You can immediately see the care you put into tracing the pink, yellow, and green wire families and indexing every single node $R_{ij}$",
+   "reason": "This is personal praise of the user's care rather than an assessment tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third layer ($c_k$) literally threads a physical wire down every diagonal of the matrix!"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a **single clock cycle**, from one input vector $\\mathbf{V}_a$, you get two distinct output vectors at the same time"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "you can swap which axis is the input and which two are the outputs—giving you $\\mathbf{G}$, $\\mathbf{G}^T$, and sheared/diagonal projections of the *exact same weights* without ever moving memory around."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "a linear resistor network can only *add* their effects ($I_b = \\mathbf{G}^{(ab)}\\mathbf{V}_a + \\mathbf{G}^{(cb)}\\mathbf{V}_c$), never *multiply* $\\mathbf{V}_a \\times \\mathbf{V}_c$."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "it computes the **live analog convolution** of *two fast-changing voltage vectors* $\\mathbf{V}_a$ and $\\mathbf{V}_c$ (neither one has to be slowly programmed into resistance!)."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "If $W_{ij}$ are learned memristive weights, it computes a **weighted bilinear form / banded 3D tensor contraction**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "something that sits right at the heart of **Attention mechanisms** (multiplying two dynamic activations together with a weight mask) and **polynomial/multiplicative neural networks**!"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Having 3 axes at $0^\\circ, 60^\\circ, 120^\\circ$ is literally like a **3-angle CT scan (Radon transform)** of the array"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "clipping a square matrix to that hexagon turns a dense $5\\times 5$ matrix into a **banded (pentadiagonal) matrix** where $|i - j| \\le 2$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "In a passive linear resistor network, superposition always holds—so if you put voltages on both $\\mathbf{V}_a$ and $\\mathbf{V}_c$ and read out $\\mathbf{I}_b$, a linear resistor network can only *add* their effects"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "you dashed out the 3 upper-left nodes ($R_{03}, R_{04}, R_{14}$) and 3 lower-right nodes ($R_{30}, R_{40}, R_{41}$) so the active intersection forms a regular **19-node hexagon**!"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "if you ever want all 25 nodes of the $5\\times 5$ rhombus included, you just add two more green wires on each corner: $c_{-1}, c_{-2}$ and $c_5, c_6$!"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_{i} W_{ij} \\, V_{a,i} \\, V_{c, i - j + 2}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "If the stored weights $W_{ij} = 1$ are uniform, it computes the **live analog convolution** of *two fast-changing voltage vectors* $\\mathbf{V}_a$ and $\\mathbf{V}_c$",
+   "reason": "Summation over the constant-difference relation $k=i-j+2$ produces cross-correlation; discrete convolution requires reversing one input's index order.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "$$I_{b,j} = \\sum_{k} G_{j + k - 2, \\, j} \\, V_{c,k}$$",
+   "reason": "This c-to-b current equation is asserted without a junction circuit model or termination of the a-lines and improperly treats the generic $G_{ij}$ as the relevant c-b conductance, so the claimed passive convolution does not follow as written.",
+   "reference": "ER039"
+  },
+  {
+   "component": "equations",
+   "quote": "clipping a square matrix to that hexagon turns a dense $5\\times 5$ matrix into a **banded (pentadiagonal) matrix** where $|i - j| \\le 2$",
+   "reason": "Only the couplings involving the c-family are restricted to the 19-node band; the six corner crossings still contain pairwise a-b devices, so the full a-b matrix is not clipped to this band.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j = k - 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "which are held at virtual ground $0\\text{ V}$ by readout op-amps, the way crossbar outputs normally work",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "you dashed out the 3 upper-left nodes ($R_{03}, R_{04}, R_{14}$) and 3 lower-right nodes ($R_{30}, R_{40}, R_{41}$) so the active intersection forms a regular **19-node hexagon**!",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "In modern nanoelectronics, people build **3-terminal memtransistors** (for example, out of 2D materials like $\\text{MoS}_2$ or ferroelectric FET junctions), where the bottom or middle wire acts as a local gate that modulates the conductance between the other two wires at that crosspoint"
+ },
+ "quantitative_results": [
+  "every triple intersection $(i, j, k)$ inside that 19-node shaded hexagon",
+  "you dashed out the 3 upper-left nodes ($R_{03}, R_{04}, R_{14}$) and 3 lower-right nodes ($R_{30}, R_{40}, R_{41}$)",
+  "if you ever want all 25 nodes of the $5\\times 5$ rhombus included, you just add two more green wires on each corner: $c_{-1}, c_{-2}$ and $c_5, c_6$!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Single-Cycle Dynamic Convolution & Bilinear Tensor Math!**",
+    "it computes the **live analog convolution** of *two fast-changing voltage vectors*",
+    "something that sits right at the heart of **Attention mechanisms**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "In a **single clock cycle**, from one input vector $\\mathbf{V}_a$, you get two distinct output vectors at the same time",
+    "**Passive Analog Convolution Without Redundant Programming:**",
+    "**One-Shot Diagonal Weight Updates (Training CNNs in Hardware):**"
+   ]
+  }
+ }
+}

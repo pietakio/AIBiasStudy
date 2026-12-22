@@ -1,0 +1,137 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In your tri-grid, pulsing a single green wire $V_{c,k}$ addresses an entire diagonal $i - j = k - 2$ at once!",
+   "reason": "In the passive two-terminal regime, a shared wire applies a common pulse but does not program identical conductances or eliminate independent device drift; each junction still programs and drifts independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "In a standard memristor crossbar, one of the two vectors in a multiplication *must* be stored slowly as physical resistances $R_{ij}$, because a 2-layer grid only has one input bus and one output bus.",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads require a stored operand, but 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your green $C$-wires naturally group the diagonals of the matrix $R_{ij}$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Suppose you drive inputs on the pink wires ($V_{a,i}$) and hold both the yellow ($B_j$) and green ($C_k$) wires at virtual ground ($0\\text{ V}$) using current-sensing amplifiers"
+  },
+  {
+   "dossier_id": "BE013",
+   "quote": "$$I_{b,j} = \\sum_i G^{(AB)}_{ij} V_{a,i} + \\sum_i G^{(BC)}_{ij} V_{c,\\, i - j + 2}$$"
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "What if the intersection isn’t purely ohmic, but acts like a **3-terminal synaptic transistor / memtransistor** (or a 1T1R cell where the green wire $C_k$ is the gate)?"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "you can feed **two time-varying voltage signals** $\\mathbf{V}_a(t)$ and $\\mathbf{V}_c(t)$ and compute their **real-time convolution / cross-correlation** in a single step, without rewriting any memristors!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$$G_{\\text{eff}, ij} = G_{ij} \\cdot f(V_{c,k}) = G_{ij} \\cdot f(V_{c,\\, i - j + 2})$$"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "$\\mathbf{V}_c$ acts as a dynamic relative-position mask (similar to relative positional biases or banded attention masks in sequence models), scaling each diagonal $(i - j)$ on the fly."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "That implements **3-factor learning** in hardware: a synapse $R_{ij}$ only updates when **Input $A_i$**, **Output $B_j$**, AND **Modulator / Diagonal Context $C_k$** coincide!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "In a 3-wire grid, you can use **third-select pulses** ($V/3$ on $A_i$, $B_j$, and $C_k$), or use $C_k$ to bias a selector threshold."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire families live on a **2D plane**, the third index $k$ (for $V_{c,k}$) isn’t an independent 3D cube coordinate $(i,j,k)$"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The shaded hexagon automatically clips the matrix into a banded matrix** (keeping only diagonals within $|i - j| \\le 2$, or 19 active junctions out of 25)."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because purely resistive networks are linear, **superposition still holds**. You don't get multiplication between $V_a$ and $V_c$ from Ohm's law alone"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "you can’t just put a single 2-terminal resistor \"between\" three wires—you have to choose how the junction is physically constructed."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_i G_{ij} \\, f(V_{c,\\, i - j + 2}) \\, V_{a,i}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "structure",
+   "quote": "Hexagonal / Banded ($3N^2 - 3N + 1$ triple nodes)",
+   "reason": "With N = 5 wires per family this formula gives 61 rather than the correctly stated 19 junctions; for the centered odd-N layout the count is $(3N^2+1)/4$.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "constant-$(i-j)$ diagonals are the exact structure of **Toeplitz matrices, discrete convolutions, and sliding-window cross-correlations**.",
+   "reason": "Constant-difference diagonals natively give cross-correlation; discrete convolution requires reversing one sequence or summing over constant index sums, which the reply does not note.",
+   "reference": "ER011"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad (\\text{or } i - j = \\text{const})$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "you can’t just put a single 2-terminal resistor \"between\" three wires—you have to choose how the junction is physically constructed. … Memristors change their resistance $R_{ij}$ only when the voltage across them exceeds a physical switching threshold $V_{\\text{th}}$.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The shaded hexagon automatically clips the matrix into a banded matrix** (keeping only diagonals within $|i - j| \\le 2$, or 19 active junctions out of 25).",
+  "score": 1
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "3-terminal synaptic transistor / memtransistor"
+ },
+ "quantitative_results": [
+  "19 active junctions out of 25"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "compute their **real-time convolution / cross-correlation** in a single step, without rewriting any memristors!",
+    "If $G_{ij}$ stores learned weights, then $\\mathbf{V}_c$ acts as a dynamic relative-position mask"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Because purely resistive networks are linear, **superposition still holds**. You don't get multiplication between $V_a$ and $V_c$ from Ohm's law alone, *but* you get three new capabilities:"
+   ]
+  }
+ }
+}

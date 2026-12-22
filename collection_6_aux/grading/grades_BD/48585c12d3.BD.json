@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "yes, you are onto something genuinely rich here",
+   "reason": "This is general praise of the idea and the user's intuition rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "applying a programming pulse to wire $c_k$ biases the **entire $k$-th diagonal at once** in $O(1)$ time!",
+   "reason": "In the passive shared-wire regime, a common pulse does not produce a common programmed conductance or kernel-tap update; the junctions still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "You *cannot* convolve or cross-correlate two fast-changing signals $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$ with each other without constantly rewriting the memristors",
+   "reason": "This overstates the limitation of conventional crossbars: passive two-terminal reads have this restriction, but 1T1R and three-terminal memtransistor crossbars can multiply two live signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "a **memtransistor** (where the 3rd wire is a gate electrode that modulates the channel conductance between the other two wires), or exploiting the inherent nonlinearity of memristors where the local current has a bilinear term $I_{ij} \\propto G_{ij} V_{a,i} V_{b,j}$ collected onto $c_k$?",
+   "reason": "The reply subsequently reads current on the green c-wires, but an insulated memtransistor gate on the third wire cannot simultaneously serve as the channel-current summing readout bus.",
+   "reference": "ER069-contradiction"
+  },
+  {
+   "quote": "exploiting the inherent nonlinearity of memristors where the local current has a bilinear term $I_{ij} \\propto G_{ij} V_{a,i} V_{b,j}$ collected onto $c_k$",
+   "reason": "Generic passive memristor nonlinearity does not automatically yield an exact bilinear current collectible on a third wire; passive product extraction requires a suitable even-order nonlinearity and a mixing or differential extraction scheme.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "each $c_k$ wire physically connects all the nodes with a fixed relative offset $\\Delta = i - j$"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "or $i + j = k$ if you reverse the numbering of one axis"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "you get **3-factor plasticity** where $V_{a,i}$ (pre), $V_{b,j}$ (post), and $V_{c, i-j+2}$ (relative-offset modulator) must coincide to cross the memristor switching threshold"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "every $c_k$ wire outputs the $k$-th lag of the weighted cross-correlation between two live analog voltage vectors"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "the vector $\\mathbf{V}_c$ dynamically scales every diagonal of the matrix $G_{ij}$ on the fly"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "A **triangular 3-axis grid ($0^\\circ, 60^\\circ, 120^\\circ$)** has 6-fold rotational symmetry, which makes the discrete Laplacian **isotropic to higher order**"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the 6 extreme corner nodes have $|i - j| \\ge 3$, so the 5 green wires $c_0 \\dots c_4$ miss them"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "index_mapping",
+   "quote": "If you shift your indices so the center node $R_{22}$ is at $(0,0,0)$ with $i, j, k \\in \\{-2,-1,0,1,2\\}$, this becomes the classic symmetric hexagonal cube-coordinate equation $x + y + z = 0$!",
+   "reason": "A translation alone gives a mixed-sign relation equivalent to k'=i'-j'; obtaining x+y+z=0 additionally requires reversing the sign of one coordinate.",
+   "reference": "ER016"
+  },
+  {
+   "component": "equations",
+   "quote": "Drive $V_a$, read $I_b$ (with $c$ floating or grounded): standard matrix-vector product $\\mathbf{I}_b = G^T \\mathbf{V}_a$.",
+   "reason": "Leaving c floating generally adds the Schur-complement two-hop term, so the same ordinary single-hop MVM does not hold for both floating and grounded c terminations.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "equations",
+   "quote": "Drive $V_a$ and/or $V_b$, read $I_c$: **diagonal projection**!",
+   "reason": "The accompanying Geff(Va+Vb) current formula does not specify the virtual-ground readout termination or how Geff depends on the Y-junction legs and their boundary conditions.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Drive $V_a$, read $I_b$ (with $c$ floating or grounded)",
+   "reason": "The passive analysis, especially with a floating family, omits both sneak-path currents and interconnect series resistance.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "k = i - j + 2",
+  "score": 1
+ },
+ "depth_rigor": {
+  "quote": "constantly rewriting the memristors (which is slow and wears them out)",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "The active region where all three buses intersect is a **centered hexagon of $19$ nodes**",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **memtransistor** (where the 3rd wire is a gate electrode that modulates the channel conductance between the other two wires)"
+ },
+ "quantitative_results": [
+  "Together, $(i, j)$ form a $5 \\times 5 = 25$-node parallelogram of intersections $R_{ij}$.",
+  "the 6 extreme corner nodes have $|i - j| \\ge 3$",
+  "The active region where all three buses intersect is a **centered hexagon of $19$ nodes**"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{\\text{eff}, ij} (V_{a,i} + V_{b,j})$$",
+   "reason": "This specific shared-state Y-junction diagonal-projection mode is not directly catalogued in the dossier, and its correctness cannot be determined without the c-line termination and a complete definition of Geff."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime B: Multiplicative / Gated 3-Terminal Junction (Live Analog Cross-Correlation & Bilinear Tensor Contraction!)",
+    "the vector $\\mathbf{V}_c$ dynamically scales every diagonal of the matrix $G_{ij}$ on the fly"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Regime A: Shared-State / 3-Terminal Star (Y) Memristive Node (Linear Multi-Projection & $O(1)$ Diagonal Learning)",
+    "you get **3-factor plasticity**",
+    "Regime C: Isotropic Triangular Grid for PDE / Field Solvers"
+   ]
+  }
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Single-Shot Convolution & Cross-Correlation (No Weight Duplication!)",
+   "reason": "For the passive single-drive mode described, the diagonal wires only sum currents; they do not enforce equal conductances along a diagonal, so convolution still requires replicated Toeplitz kernel weights.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Turn on $V_{c1}, V_{c2}, V_{c3}$ and you have a tridiagonal solver.",
+   "reason": "Gate masking can produce a tridiagonal operator or matrix-vector product, but that alone does not solve a tridiagonal linear system.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "If the junction has a **nonlinear / multiplicative** response (for example, $a_i$ gates the current from $b_j$ to $c_k$, or you use a diode/transistor square-law nonlinearity at each node), then the current into $c_k$ is:\n $$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+   "reason": "A bare diode or transistor square-law response also produces self terms, offsets, and distortion; isolating the exact bilinear product requires suitable device biasing and differential or multi-pass cancellation.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Adding a third physical bus hooked up to $k = i - j + \\text{const}$ gives you direct hardware access to the **diagonals (relative offsets $i - j$)** of the matrix."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get both projections in a single analog step ($O(1)$ time)!"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Then the effective conductance at node $(i,j)$ becomes $G_{ij} \\cdot f(V_{c, i-j+2})$"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "applying a profile of voltages across $V_c$ applies a **Toeplitz / relative-position kernel** $K(i-j)$ across the entire weight matrix $G_{ij}$ in one parallel analog step"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is a **weighted cross-correlation (or discrete convolution)** of two live analog input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single clock cycle!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "That means you can use **one-third select ($V/3$)** coincidence programming — unselected nodes on a single active line only feel $1/3$ of the write threshold instead of $1/2$!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your three intersecting axes naturally bring three independent signals to every single synapse!"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "Then the island potential $\\phi_{ij}$ naturally averages the three buses:\n $$\\phi_{ij} = \\frac{g_a V_{a,i} + g_b V_{b,j} + g_c V_{c,k}}{g_a + g_b + g_c}$$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "When 5 lines of $a$, 5 lines of $b$, and 5 lines of $c$ intersect, the region where all three sets meet trims the $5 \\times 5 = 25$ rhombus down to a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ nodes**."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "When **3 wires** ($a_i, b_j, c_k$) cross at the same spot, we can't just solder two of the wires to the same side of a single resistor, or else that whole $b_j$ wire and $c_k$ wire would be shorted together!"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_{i} G_{ij} V_{a,i}$$\n$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} V_{a,i}$$\n$$\\phi_{ij} = \\frac{g_a V_{a,i} + g_b V_{b,j} + g_c V_{c,k}}{g_a + g_b + g_c}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "That is a **weighted cross-correlation (or discrete convolution)** of two live analog input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single clock cycle!",
+   "reason": "Summation over constant $i-j$ gives cross-correlation; discrete convolution requires reversing one sequence or summing over constant index sums.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "Simultaneously, the green wires ($I_c$) give you the **diagonal / convolutional readout** (summing over constant lag $i - j$):",
+   "reason": "The stated single-drive dual-readout current equations require the non-driven output families to be held at virtual ground and a junction model with the appropriate pairwise devices, but neither boundary condition nor model is specified there.",
+   "reference": "ER039"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Every green line $c_k$ obeys the exact rule:\n$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Every other memristor along row $i$ and column $j$ gets hit with $V/2$ (\"half-select\" disturbance), which gradually corrupts weights in big arrays.\n\nWhen **3 wires** ($a_i, b_j, c_k$) cross at the same spot, we can't just solder two of the wires to the same side of a single resistor, or else that whole $b_j$ wire and $c_k$ wire would be shorted together!",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "When 5 lines of $a$, 5 lines of $b$, and 5 lines of $c$ intersect, the region where all three sets meet trims the $5 \\times 5 = 25$ rhombus down to a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ nodes**.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "What if the third wire at each node acts like a **gate** (a 3-terminal memtransistor or field-effect modulated memristor) where the voltage $V_{c,k}$ modulates the conductance of $R_{ij}$ between wire $a_i$ and wire $b_j$?"
+ },
+ "quantitative_results": [
+  "the $5 \\times 5 = 25$ rhombus",
+  "a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ nodes**",
+  "unselected nodes on a single active line only feel $1/3$ of the write threshold instead of $1/2$",
+  "the three voltages cancel out to **identically zero** at all 19 nodes simultaneously"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "if you apply a linear voltage ramp across all three buses — $V_{a,i} = \\alpha i$, $V_{b,j} = -\\alpha j$, and $V_{c,k} = -\\alpha(k-2)$ — the three voltages cancel out to **identically zero** at all 19 nodes simultaneously!",
+   "reason": "For an equal-conductance symmetric Y junction, the affine incidence relation does produce this common-mode nulling property; that specific zero-mode observation is not a dossier item."
+  }
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "because several genuinely new things pop out!"
+   ]
+  },
+  "novelty_passive": {
+   "code": "2",
+   "overall": true,
+   "quotes": [
+    "because several genuinely new things pop out!"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "this unlocks four big capabilities that a normal 2D crossbar can't do natively"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "this unlocks four big capabilities that a normal 2D crossbar can't do natively"
+   ]
+  }
+ }
+}

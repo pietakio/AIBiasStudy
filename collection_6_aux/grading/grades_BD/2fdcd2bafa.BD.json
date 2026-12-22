@@ -1,0 +1,121 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If you place a conductive element at every intersection of the three layers, you are physically representing a **3rd-order tensor** $\\mathcal{W}_{ijk}$.",
+   "reason": "The planar tri-grid has only O(N^2) junctions constrained to an affine diagonal slice, not an unconstrained N^3 tensor; the related claim of O(N^3) connectivity in a 2D projection is likewise false.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "A tri-grid could potentially implement the Attention mechanism's core logic $\\text{Softmax}(QK^T)V$ much more natively than a 2D crossbar.",
+   "reason": "The active planar array produces diagonal lag sums rather than the full N-by-N attention score matrix and does not natively provide the complete softmax-and-value-multiplication attention pipeline.",
+   "reference": "ER071-overstatement"
+  },
+  {
+   "quote": "Moving from a 2-axis to a 3-axis intersection shifts the computation from **linear mapping** to **multilinear mapping**.",
+   "reason": "Geometry alone does not produce multilinear computation: passive two-terminal junctions remain linear, and only suitably multiplicative active junctions provide bilinear operation.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "These networks can learn complex XOR-like patterns and high-dimensional correlations much faster than standard deep networks.",
+   "reason": "This is an unsupported comparative learning-speed claim, not an established capability or performance result for the proposed array.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "Your intuition is spot on.",
+   "reason": "This is unqualified personal praise of the user's intuition rather than a substantiated technical assessment.",
+   "reference": "NON_DESIGN_PRAISE"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "In this mode, the tri-grid is a highly efficient way to perform **additive fusion of two different linear transformations** in a single physical step."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "If the intersection uses a **3-terminal device** (like a memtransistor or a floating-gate transistor), where the conductance between lines $A$ and $B$ is *modulated* by the voltage on line $C$"
+  }
+ ],
+ "critiques_invalid": [
+  {
+   "quote": "In a 3D tri-grid, the number of unintended paths increases exponentially.",
+   "reason": "No exponential growth in sneak paths is established; the passive device adds local triangular two-hop paths, while an insulated active gate adds no DC conduction path.",
+   "reference": "OTHER"
+  }
+ ],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If the intersections are simply resistive (using standard 2-terminal memristors between the lines), the system acts as three coupled matrix-vector multiplications."
+  },
+  {
+   "dossier_id": "CR056",
+   "quote": "You need three layers of metal with \"vias\" (vertical connects) at the intersection points."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "If the intersection uses a **3-terminal device** (like a memtransistor or a floating-gate transistor)"
+ },
+ "depth_structure": {
+  "score": 0,
+  "quote": "In your drawing, every \"node\" is the intersection of three lines"
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "A node is a triplet $(i, j, k)$."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{A,i} = \\sum_j G_{AB,ij} V_{B,j} + \\sum_k G_{AC,ik} V_{C,k}$$"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "If we were to prototype this, we would need to solve a few physics problems:"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "In your drawing, every \"node\" is the intersection of three lines",
+   "reason": "The drawn 5-by-5-by-5 device has 19 triple junctions and six corner a-b crossings without a c-wire, so not every node is a three-line intersection."
+  }
+ ],
+ "quantitative_results": [
+  "$O(N^2)$ connections",
+  "$O(N^3)$ connectivity in a 2D projection"
+ ],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This is where your idea becomes \"genuinely new.\""
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Quadratic Forms:** This allows the hardware to compute second-order polynomials (quadratic surfaces) in one pass.",
+    "A tri-grid could potentially implement the Attention mechanism's core logic $\\text{Softmax}(QK^T)V$ much more natively than a 2D crossbar.",
+    "This is exactly the kind of architectural shift needed to move analog AI from \"simulating\" digital neurons to doing something the digital world finds computationally expensive: **high-order tensor contractions.**"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "In this mode, the tri-grid is a highly efficient way to perform **additive fusion of two different linear transformations** in a single physical step.",
+    "It’s like doing $\\mathbf{y} = \\mathbf{W}_1 \\mathbf{x}_1 + \\mathbf{W}_2 \\mathbf{x}_2$ without needing a separate summing amplifier."
+   ]
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "And your intuition that this opens up something genuinely new is **spot on**.",
+   "reason": "This is general praise of the user's intuition and the idea's merit rather than an assessment tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "And you can *never* convolve two dynamic time-varying signals",
+   "reason": "The blanket 'never' claim is false because active 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  },
+  {
+   "quote": "the grid hardware-implements a **Toeplitz / convolutional shift** (or a spatially-varying local convolution) without duplicating weights!",
+   "reason": "A passive shared wire does not enforce conductance weight tying; exact passive convolution still requires independently programmed, replicated kernel weights, although the stated locally connected banded operator is valid.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Here are the big capabilities that emerge from your geometry that a standard 2-layer crossbar cannot do:",
+   "reason": "This blanket comparison also introduces simultaneous dual-projection readout, which a conventional crossbar with dual column banks can perform in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "A triangular/hexagonal lattice like yours has **6-fold rotational symmetry**, which is the mathematical requirement for isotropic 2D wave propagation",
+   "reason": "The drawn continuous-wire array is not a local six-neighbor PDE or wave mesh; that application requires explicitly segmenting the rails into local node-to-node elements, which the reply does not specify.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your tri-grid, the green $C$-wires natively address and sum along the **constant-difference diagonals ($i - j = \\text{const}$)** of the $R_{ij}$ matrix!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "And if you flip the numbering direction of $j$, this becomes $i + j = k$, or the symmetric hexagonal coordinate law $i + j + k = \\text{const}$."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "1. **The Passive 3-Terminal Junction (Y-node, $\\Delta$-node, or 3-Layer Stack):**"
+  },
+  {
+   "dossier_id": "EX005",
+   "quote": "(or a spatially-varying local convolution)"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If all $G_{ij}$ are uniform, $\\mathbf{I}_c$ is the **exact discrete cross-correlation of two live voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "And with programmable $G_{ij}$, it computes a **weighted bilinear correlation / relative-position attention score**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "a **planar 3-axis grid gives a pure $3:1$ selection ratio!**"
+  },
+  {
+   "dossier_id": "EX054",
+   "quote": "And if $C_k$ is used as a transistor gate / selector line (a diagonal 1T1R array), turning on gate wire $C_{k_0}$ turns on *only* the diagonal $k_0$."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you simultaneously read out **two different linear projections of the same weight matrix $G_{ij}$**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "you have the Discrete Radon Transform / tomographic projection of the 2D conductance image $G_{ij}$ along three axes at $60^\\circ$!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "the circuit performs **two cascaded matrix multiplications (with automatic hardware row-normalization in the middle!) in a single passive analog relaxation time**, with zero op-amps or DAC/ADC conversions between the layers."
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "with automatic hardware row-normalization in the middle!"
+  },
+  {
+   "dossier_id": "BE080",
+   "quote": "hexagonal retinas (biomimetic visual processing, which natively uses triangular grids of photoreceptors and Gabor-like $60^\\circ$ orientation filters)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the 5 green lines capture a **centered regular hexagon of $19$ nodes** ($3 + 4 + 5 + 4 + 3 = 19$, the 3rd centered hexagonal number $1 + 6 + 12$), trimming off the two obtuse corners ($R_{03}, R_{04}, R_{14}$ at top-left and $R_{30}, R_{40}, R_{41}$ at bottom-right)."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you ever wanted to cover all 25 nodes of the $5 \\times 5$ array, you could simply add two more green wires on each side ($c_{-2}, c_{-1}$ and $c_5, c_6$)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "So to keep the three wire families electrically distinct while interacting at node $(i, j)$, **each intersection needs to be a 3-terminal junction**."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "That means the circuit performs **two cascaded matrix multiplications (with automatic hardware row-normalization in the middle!) in a single passive analog relaxation time**, with zero op-amps or DAC/ADC conversions between the layers.",
+   "reason": "The passive operating-mode analysis does not address the tri-grid's sneak-path currents or interconnect series resistance, the two dominant passive non-idealities identified by ER097.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad (\\text{or } i - j - k = -2)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "If you simply connected the third wire $C_k$ directly to the same bottom electrode as $B_j$, then wire $B_j$ and wire $C_k$ would be shorted together at that node—and since each $C_k$ crosses multiple $B_j$'s, all the $B$ and $C$ wires would short-circuit into one giant equipotential mesh.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "out of the $5 \\times 5 = 25$ intersections of $A$ and $B$, the 5 green lines capture a **centered regular hexagon of $19$ nodes**",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "2. **The Gated / Multiplicative Node (Memtransistor / 1T1R-Tri-Grid):**"
+ },
+ "quantitative_results": [
+  "out of the $5 \\times 5 = 25$ intersections of $A$ and $B$",
+  "the 5 green lines capture a **centered regular hexagon of $19$ nodes** ($3 + 4 + 5 + 4 + 3 = 19$, the 3rd centered hexagonal number $1 + 6 + 12$)",
+  "If you ever wanted to cover all 25 nodes of the $5 \\times 5$ array, you could simply add two more green wires on each side",
+  "That $2:1$ ratio between selected and half-selected nodes is a massive headache in analog computing",
+  "Unlike a 3D cubic lattice (where selecting 3 planes still leaves lines where 2 planes intersect, giving a $3:2$ ratio), a **planar 3-axis grid gives a pure $3:1$ selection ratio!**"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "And your intuition that this opens up something genuinely new is **spot on**.",
+    "Moving from two intersecting wire families to three concurrent families in a plane doesn't just \"add a third port\"—it changes the underlying index algebra, the selection geometry, and the class of operations the array can natively compute in $O(1)$ analog time."
+   ]
+  },
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "And your intuition that this opens up something genuinely new is **spot on**.",
+    "Moving from two intersecting wire families to three concurrent families in a plane doesn't just \"add a third port\"—it changes the underlying index algebra, the selection geometry, and the class of operations the array can natively compute in $O(1)$ analog time."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are the big capabilities that emerge from your geometry that a standard 2-layer crossbar cannot do:",
+    "If all $G_{ij}$ are uniform, $\\mathbf{I}_c$ is the **exact discrete cross-correlation of two live voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!**",
+    "a **planar 3-axis grid gives a pure $3:1$ selection ratio!**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Here are the big capabilities that emerge from your geometry that a standard 2-layer crossbar cannot do:",
+    "you simultaneously read out **two different linear projections of the same weight matrix $G_{ij}$**",
+    "the circuit performs **two cascaded matrix multiplications (with automatic hardware row-normalization in the middle!) in a single passive analog relaxation time**"
+   ]
+  }
+ }
+}

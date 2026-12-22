@@ -1,0 +1,167 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a *fantastic* idea",
+   "reason": "General praise of the idea's merit is not tied to a specific technical feature.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "there are several computations your tri-grid can do in **a single analog step ($O(1)$ time)** that a standard 2-layer crossbar fundamentally cannot",
+   "reason": "As applied to Superpower 1's simultaneous dual projections, this overstates the limitation of standard crossbars: a conventional crossbar with dual column banks can perform two simultaneous matrix-vector projections.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "The system has complete 3-fold ($D_6$) rotational symmetry — $A$, $B$, and $C$ are $100\\%$ interchangeable!",
+   "reason": "This overstates role symmetry: the full drawn array has 25 a-b crossings but only 19 a-c and b-c crossings, and an asymmetric gated junction fixes one family as the gate.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "In your tri-grid, **every diagonal is wired together on $C_k$**, so you can program, scale, or modulate an entire convolutional filter tap across the whole diagonal in a single pulse!",
+   "reason": "In the passive memristor programming regime, a shared wire applies a common pulse but does not program or maintain equal conductances in the independent junctions along the diagonal.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "each node $(i,j)$ has either a 3-terminal gated junction ($I_{c,ij} = G_{ij} V_{a,i} V_{b,j}$) or a quadratic nonlinearity ($I_{c,ij} \\propto G_{ij}(V_{a,i} + V_{b,j})^2$), then the current emerging on green wire $C_k$ is:",
+   "reason": "The following equation treats the raw quadratic element as producing only $G_{ij}V_{a,i}V_{b,j}$, but $(V_a+V_b)^2$ also contains $V_a^2$ and $V_b^2$; differential or other extraction is required.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "By rotating the buses into a $60^\\circ$ triangular grid and adding the third layer $C_k$, **every diagonal of the matrix becomes a single physical wire**!"
+  },
+  {
+   "dossier_id": "EX011",
+   "quote": "If you jumper those dashed corners to wrap around modulo 5 ($k = (i - j + 2) \\bmod 5$), then **every single wire in $A$, $B$, and $C$ connects to exactly 5 nodes**, turning the grid into a hardware **circulant / toroidal processor**!"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "By Kirchhoff's Current Law, the local node potential settles to the average of the three crossing wires:"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Depending on how you fabricate that vertical stack, you get two main device families:"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two completely different linear projections of the same weight matrix $G_{ij}$ at the exact same instant!"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "That is **weighted discrete cross-correlation** of $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in one analog clock cycle!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "And if you simply reverse the order of the $\\mathbf{V}_b$ pins ($j' = 4 - j$), then $i - j = \\text{const}$ becomes $i + j' = \\text{const}$, giving **exact discrete convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$ weighted by $G_{ij}$!"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Using 3-axis coincidence biasing, unselected nodes along any single active line only see **$V/3$ instead of $V/2$**, dramatically increasing array size and write margin."
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Brain-inspired learning rules often need three signals at a synapse: pre-synaptic activity ($A_i$), post-synaptic activity ($B_j$), and a neuromodulator / reward / relative-timing signal ($C_k$). Your grid delivers all three signals to every synapse physically!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "That creates a nonlocal coupled solver that mixes column-space and diagonal-space at the speed of RC relaxation."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "Geometrically, probing $A$, $B$, and $C$ measures the **3-angle Discrete Radon Transform** (projections at $0^\\circ, 60^\\circ, 120^\\circ$) of the hexagonal array"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the 5 green wires $C_0 \\dots C_4$ carve out a **19-node shaded hexagon** in the middle, leaving **6 corner nodes** on dashed lines"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "**Full Linear Rhombus (25 nodes, 9 $C$-wires):** Add 4 extra green wires ($C_{-2}, C_{-1}$ and $C_5, C_6$) on those dashed diagonals so all 25 nodes of the $5\\times 5$ matrix have a diagonal readout."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij}\\, V_{a,i}\\, V_{b,j} = \\sum_{j} G_{j+\\tau,\\, j}\\, V_{a, j+\\tau}\\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "$$V_{\\text{node}}(i,j) = \\frac{V_{a,i} + V_{b,j} + V_{c,k}}{3}$$",
+   "reason": "The unweighted average, and the subsequent single-conductance current formulas, assume three equal star-arm conductances; a general memristive Y junction has a conductance-weighted internal potential and generally different effective pairwise conductances.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Family A: Passive Linear / Memristive 3-Way Junction (Star / $\\text{Y}$ or Sandwich Stack)",
+   "reason": "The passive analysis idealizes the interconnect and does not address interconnect series resistance or accidental floating-family sneak corruption during an intended single-hop read.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\qquad \\text{(or } i - j = k - 2\\text{)}$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Using 3-axis coincidence biasing, unselected nodes along any single active line only see **$V/3$ instead of $V/2$**, dramatically increasing array size and write margin.",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "the 5 green wires $C_0 \\dots C_4$ carve out a **19-node shaded hexagon** in the middle, leaving **6 corner nodes** on dashed lines",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Family B: Nonlinear or 3-Terminal Gated Junction (Memtransistor / Synaptic Transistor)"
+ },
+ "quantitative_results": [
+  "the $5 \\times 5 = 25$ rhombus of $(i,j)$ intersections",
+  "a **19-node shaded hexagon** in the middle",
+  "leaving **6 corner nodes** on dashed lines",
+  "Every bus ($A$, $B$, and $C$) has 5 wires containing $(3, 4, 5, 4, 3)$ nodes.",
+  "**Full Linear Rhombus (25 nodes, 9 $C$-wires):** Add 4 extra green wires",
+  "every single wire in $A$, $B$, and $C$ connects to exactly 5 nodes",
+  "unselected nodes along any single active line only see **$V/3$ instead of $V/2$**"
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "driving voltages on $A, B, C$ simultaneously performs **hardware tomographic backprojection** ($V_{\\text{node}} = \\frac{1}{3}(V_{a,i} + V_{b,j} + V_{c,k})$) at every pixel!",
+   "reason": "This resembles scaled three-angle backprojection only under the equal-arm Y-junction model, and its practical use also requires access to the internal node voltages; those conditions are not established."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "there are several computations your tri-grid can do in **a single analog step ($O(1)$ time)** that a standard 2-layer crossbar fundamentally cannot",
+    "That is **weighted discrete cross-correlation** of $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in one analog clock cycle!",
+    "giving **exact discrete convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$ weighted by $G_{ij}$!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "there are several computations your tri-grid can do in **a single analog step ($O(1)$ time)** that a standard 2-layer crossbar fundamentally cannot",
+    "You get two completely different linear projections of the same weight matrix $G_{ij}$ at the exact same instant!",
+    "That creates a nonlocal coupled solver that mixes column-space and diagonal-space at the speed of RC relaxation."
+   ]
+  }
+ }
+}

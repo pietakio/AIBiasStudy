@@ -1,0 +1,151 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire families live in a **2D plane**, $(i, j, k)$ are not three independent coordinates—there are $\\mathcal{O}(N^2)$ nodes ... not $N^3 = 125$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the 6 outer corners ... fall outside the green bus, leaving a **shaded regular hexagon of 19 triple-intersection nodes**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "$25$ if you add 4 more $c$-wires for the corners"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Since a basic memristor only has two terminals, you can't just solder two of the wires to the same end of $R_{ij}$—that would short-circuit those wires together across the whole grid!"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "summing along diagonals is the exact definition of convolution, cross-correlation, polynomial multiplication, and Toeplitz projections."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Because all three wire families live in a **2D plane**, $(i, j, k)$ are not three independent coordinates—there are $\\mathcal{O}(N^2)$ nodes"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "**Simultaneous Dual-Basis Projection:** In a single analog step, $I_b$ gives you the standard **matrix-vector product** along rows ... while $I_c$ simultaneously gives you the **diagonal-projected product**"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out a 2D array along 3 axes separated by $60^\\circ$ is a hardware **Discrete Radon Transform (tomographic projection)**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "if $G_{ij} = 1$, that is literally the **discrete cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$ ... of two live analog input vectors in $\\mathcal{O}(1)$ time!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "or **discrete convolution** $(\\mathbf{V}_a * \\mathbf{V}_b)_k$ if $b$'s indices are flipped"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "a single 5-element vector $\\mathbf{V}_c$ dynamically scales entire **diagonals (bands)** of the matrix at once!"
+  },
+  {
+   "dossier_id": "EX014",
+   "quote": "applying a weight bias or gate that depends on relative position $(i - j)$ is called a **Toeplitz / relative positional mask**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "Every non-target node along the active lines sees at most **$1/3$ ($33.3\\%$)** of the programming signal instead of $50\\%$."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "the 6 outer corners ... fall outside the green bus, leaving a **shaded regular hexagon of 19 triple-intersection nodes**"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2 \\quad \\text{(or } k = i + j \\text{ if you reverse the numbering of } b\\text{).}$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{ck} = \\sum_{i - j = k - 2} G_{ij} \\, V_{ai} \\, V_{bj}$$"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "Since a basic memristor only has two terminals ... One of the biggest headaches in standard 2D memristor crossbars is **half-select write disturbance**"
+ },
+ "depth_errors": [
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "$$I_{bj} = \\frac{1}{2}\\sum_{i} G_{ij} V_{ai}$$",
+   "reason": "The fixed factor of one-half is not a general Y-node result: the effective weight and the split between the grounded b- and c-lines depend on all three leg conductances, so this dual-readout equation is unjustified as written."
+  }
+ ],
+ "quantitative_results": [
+  "$5 \\times 5 = 25$-node diamond",
+  "the 6 outer corners",
+  "19 triple-intersection nodes",
+  "$N^3 = 125$",
+  "add 4 more $c$-wires for the corners",
+  "$50\\%$ ($1/2$-select)",
+  "the target node gets **$3/3$ ($100\\%$)** of the drive",
+  "at most **$1/3$ ($33.3\\%$)** of the programming signal instead of $50\\%$"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "you can **never** convolve two dynamic voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in one shot.",
+   "reason": "This overstates the limitation of conventional two-layer arrays, since 1T1R and three-terminal memtransistor crossbars can multiply a live gate-line voltage by a live channel signal."
+  },
+  {
+   "reference": "BE061",
+   "quote": "If you let the grid relax as a coupled resistive mesh (for analog PDE solving, neuromorphic lateral inhibition, or Laplacian smoothing)",
+   "reason": "The drawn continuous-wire crossbar is not a local PDE resistor mesh; this mode requires explicitly cutting the rails into node-to-node resistor segments."
+  },
+  {
+   "reference": "BE062",
+   "quote": "A **6-neighbor triangular/hexagonal grid** is the unique regular 2D lattice whose discrete Laplacian is **isotropic** to higher order",
+   "reason": "The six-neighbor stencil and its higher-order isotropy describe a segmented local triangular resistor mesh, not the drawn continuous equipotential wire families."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "This is a genuinely fascinating idea",
+   "reason": "This is general praise of the idea's merit without tying the praise to a specific technical feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Architecture C: 3-Terminal \"Memtransistor\" / Gated Memristor at Each Node"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Simultaneous Dual-Basis Projection:** In a single analog step",
+    "reading out a 2D array along 3 axes separated by $60^\\circ$ is a hardware **Discrete Radon Transform (tomographic projection)**.",
+    "That dramatically increases the safety margin against accidental state switching."
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "that is literally the **discrete cross-correlation** $(\\mathbf{V}_a \\star \\mathbf{V}_b)_k$",
+    "a single 5-element vector $\\mathbf{V}_c$ dynamically scales entire **diagonals (bands)** of the matrix at once!",
+    "**Dynamic Bilinear Tensor Slices:**"
+   ]
+  }
+ }
+}

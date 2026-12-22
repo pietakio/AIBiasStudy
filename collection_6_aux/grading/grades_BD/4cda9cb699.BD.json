@@ -1,0 +1,150 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "However, the diagonal indexing of $\\mathbf{c}$ introduces several linear operations that a standard 2-axis crossbar cannot perform in a single array:",
+   "reason": "This blanket comparison is false: a conventional crossbar with additional conductance banks can perform simultaneous projections and fused two-input sums in one step.",
+   "reference": "ER057-overstatement"
+  },
+  {
+   "quote": "If one set of nodes is left floating or resistively terminated rather than clamped to virtual ground, the three-axis grid forms a planar triangular resistive mesh with 6-neighbor connectivity. This provides an analog relaxation network for solving 2D Poisson/Laplace partial differential equations",
+   "reason": "Floating or terminating the continuous equipotential wire rails does not cut them into the local node-to-node resistor segments required for a triangular PDE mesh.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "with higher isotropy (lower grid-orientation error) than a 4-neighbor rectangular mesh.",
+   "reason": "The claimed triangular-mesh isotropy applies to a segmented local resistor mesh, not to the drawn continuous-wire crossbar.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "In a standard 2-layer crossbar, computing the convolution or cross-correlation of two signals requires **programming** one signal into the nonvolatile conductances $G_{ij}$",
+   "reason": "This holds for passive two-terminal reads, but conventional 1T1R and three-terminal memtransistor crossbars can also combine live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third wire index $k$ is locked by the planar incidence relation:\n$$k = i - j + k_0 \\quad (\\text{with } k_0 = 2 \\text{ in your } 5\\times 5 \\text{ diagram})$$"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "In a single read cycle, $\\mathbf{I}_b$ computes the standard matrix-vector product $\\mathbf{G}^T \\mathbf{V}_a$, while $\\mathbf{I}_c$ computes the **diagonal-band projection** of the weighted matrix."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b,j} = \\sum_{i} G^{(ab)}_{ij} V_{a,i} + \\sum_{i} G^{(cb)}_{ij} V_{c,\\, i - j + k_0}$$"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "This computes the **full sliding-window cross-correlation** (at all lags $d$ simultaneously) of two dynamic voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step, with **no memristor reprogramming required**."
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "Here, the vector $\\mathbf{V}_c$ dynamically scales entire diagonals of the weight matrix $G_{ij}$ during inference"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "for instance, implementing dynamic relative-position weighting or banded attention masks in hardware"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "**Three-Factor Plasticity ($\\Delta G_{ij} \\propto \\text{pre}_i \\times \\text{post}_j \\times \\text{mod}_{i-j}$):** Biologically inspired three-factor learning rules require a pre-synaptic signal ($a_i$), a post-synaptic signal ($b_j$), and a third modulatory/error signal ($c_k$) that gates weight updates along specific bands or diagonals."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "In a 3-axis grid with a thresholded 3-terminal or coincidence junction, programming can require simultaneous activation of $a_i$, $b_j$, and $c_k$, reducing maximum unselected disturb voltage from $V/2$ to $V/3$."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "Suppose each intersection $(i,j)$ contains passive linear conductances (e.g., memristors in their low-voltage read regime, $G_{ij} = 1/R_{ij}$) coupling the three wires in a star ($\\text{Y}$) or delta ($\\Delta$) configuration."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Because all three wire families lie in a single plane, the three indices $(i, j, k)$ are **not independent**."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the region of triple intersections forms a regular hexagon containing $3M^2 - 3M + 1 = 19$ interior nodes. The 6 corner nodes ($R_{03}, R_{04}, R_{14}$ at top-left and $R_{30}, R_{40}, R_{41}$ at bottom-right) lie outside the $c_0 \\dots c_4$ bus"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "unless the $\\mathbf{c}$ array is expanded to $2N - 1 = 9$ lines."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Thus, a purely linear passive tri-grid cannot directly multiply two dynamic input voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$."
+  }
+ ],
+ "depth_equations": {
+  "quote": "If the base conductances $G_{ij} = G_0$ are uniform (or act as a static window function), this simplifies to:\n$$I_{c,k} = G_0 \\sum_{i} V_{a,i} \\, f\\!\\left(V_{b,\\, i - d}\\right) \\qquad (d = k - k_0)$$",
+  "score": 3
+ },
+ "depth_errors": [
+  {
+   "component": "rigor",
+   "quote": "Suppose each intersection $(i,j)$ contains passive linear conductances",
+   "reason": "The passive analysis uses ideal linear conductances and virtual grounds without addressing sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + k_0 \\quad (\\text{with } k_0 = 2 \\text{ in your } 5\\times 5 \\text{ diagram})$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "In a 3-axis grid with a thresholded 3-terminal or coincidence junction, programming can require simultaneous activation of $a_i$, $b_j$, and $c_k$, reducing maximum unselected disturb voltage from $V/2$ to $V/3$.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 wires on each of the three axes ($M = 3$ nodes per hexagonal edge), the region of triple intersections forms a regular hexagon containing $3M^2 - 3M + 1 = 19$ interior nodes.",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "such as a gate-tunable memtransistor, electrochemical transistor, or selector-memristor junction"
+ },
+ "quantitative_results": [
+  "$$k = i - j + k_0 \\quad (\\text{with } k_0 = 2 \\text{ in your } 5\\times 5 \\text{ diagram})$$",
+  "has $N^2 = 25$ intersections",
+  "which spans 9 diagonals",
+  "$3M^2 - 3M + 1 = 19$ interior nodes",
+  "The 6 corner nodes ($R_{03}, R_{04}, R_{14}$ at top-left and $R_{30}, R_{40}, R_{41}$ at bottom-right)",
+  "$2N - 1 = 9$ lines",
+  "reducing maximum unselected disturb voltage from $V/2$ to $V/3$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "### 3. Three-Terminal or Nonlinear Regime: Genuinely New Computations"
+   ]
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The tri-grid architecture becomes substantially more powerful if the three wires at intersection $(i,j,k)$ interact **nonlinearly** or through a **three-terminal device**",
+    "This computes the **full sliding-window cross-correlation** (at all lags $d$ simultaneously) of two dynamic voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step, with **no memristor reprogramming required**.",
+    "#### C. Three-Factor In-Situ Learning and $V/3$ Write Selection"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "However, the diagonal indexing of $\\mathbf{c}$ introduces several linear operations that a standard 2-axis crossbar cannot perform in a single array:"
+   ]
+  }
+ }
+}

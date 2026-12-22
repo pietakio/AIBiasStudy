@@ -1,0 +1,134 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "The 6 nodes of the $5 \\times 5$ $(a,b)$ matrix that got clipped off on the top-left ($R_{04}, R_{14}, R_{03}$) and bottom-right ($R_{30}, R_{40}, R_{41}$)—which you drew on dashed lines—are precisely the entries where $|i - j| > 2$"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "**Your third layer of wires physically wires together the diagonals of the matrix!**"
+  },
+  {
+   "dossier_id": "EX068",
+   "quote": "that plane $n_a + n_b + n_c = 0$ slicing through the 3D cube $[-2, 2]^3$ is the **isometric projection of a 3D cube**"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "Because any two of the three buses $(a, b, c)$ determine the third via $k = i - j + 2$, you can use any pair of buses as $(\\text{Input}, \\text{Output})$ while holding the third fixed or floating."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive inputs and read currents on both $b$ and $c$ simultaneously"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "you get **multi-angle projections** (the discrete **3-angle Radon transform / tomographic projection** along $0^\\circ, 60^\\circ, 120^\\circ$) of the conductance state in a single analog read!"
+  },
+  {
+   "dossier_id": "EX003",
+   "quote": "if you apply a kernel/control vector $\\mathbf{V}_c$ to the green wires and read out on the yellow $b$-wires, the voltage $V_{c,k}$ appearing at node $(i,j)$ is automatically $V_{c,\\, i - j + 2}$—**hardware-shifted by $(i - j)$ purely through the geometry of the wires!**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "computes the **analog cross-correlation / convolution of two live signals in $O(1)$ time**"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "if $G_{ij}$ is programmed, it computes a **masked/weighted bilinear tensor contraction**!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "synaptic plasticity often requires *three* factors: pre-synaptic activity ($a_i$), post-synaptic activity ($b_j$), and a neuromodulatory/context signal ($c_k$). Here, a memristor at $(i,j,k)$ physically experiences the voltage combination of all three lines $(V_{a,i}, V_{b,j}, V_{c,k})$ at once!"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "the region where all three 5-wire buses overlap forms a **19-node centered hexagon** ($3 + 4 + 5 + 4 + 3 = 19$ nodes)!"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "every triple intersection $(i, j, k)$ inside your shaded hexagon obeys the exact index conservation law:\n$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\, V_{a,i} \\, V_{c,\\, i - j + 2}$$"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "Depending on how we connect the three wires vertically at each intersection $R_{ij}$, the circuit equations behave in two main ways"
+ },
+ "depth_errors": [
+  {
+   "reference": "ER011",
+   "component": "equations",
+   "quote": "a **convolution** or **cross-correlation** $(u \\star v)_k = \\sum_{i - j = k'} u_i v_j$ is a sum along the **diagonals** of the outer-product matrix",
+   "reason": "Summation over constant index differences gives cross-correlation; discrete convolution requires index reversal or summation over constant index sums, so the two cannot be equated without qualification."
+  },
+  {
+   "reference": "OTHER",
+   "component": "equations",
+   "quote": "the **exact same 19 conductances $G_{ij} = 1/R_{ij}$**",
+   "reason": "The three port matrices cannot generally be shears of one 19-entry conductance matrix: the drawn device also has six corner a-b devices, and passive junction implementations have distinct effective pairwise conductances."
+  },
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "**Passive Ohmic / Star Junction:** All three wires ($a_i, b_j, c_k$) connect through resistances to a shared central node at each crossing",
+   "reason": "The passive circuit analysis omits both sneak-path currents and interconnect series resistance, the dominant shared-wire non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "a **19-node centered hexagon** ($3 + 4 + 5 + 4 + 3 = 19$ nodes)",
+  "The 6 nodes of the $5 \\times 5$ $(a,b)$ matrix that got clipped off on the top-left ($R_{04}, R_{14}, R_{03}$) and bottom-right ($R_{30}, R_{40}, R_{41}$)",
+  "two of the **six triangular \"ears\" of a 6-pointed Star of David (hexagram)**"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER005-overstatement",
+   "quote": "You *cannot* convolve two rapidly changing live signals (like in dynamic attention mechanisms or real-time matched filtering) without reprogramming the memristors at every step.",
+   "reason": "This absolute comparison is false for conventional active 1T1R and three-terminal memtransistor crossbars, which can multiply a live gate voltage by a live channel signal; it applies only to passive two-terminal reads."
+  },
+  {
+   "reference": "BE021",
+   "quote": "**In-situ Convolutional Weight Sharing:** In a 2D crossbar, you can't update a single diagonal all at once. In your tri-grid, pulsing a single green line $V_{c,k}$ addresses the entire $k$-th diagonal simultaneously!",
+   "reason": "A shared passive wire can address a diagonal but does not broadcast a common conductance update or enforce weight sharing; separate two-terminal devices still program and drift independently."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "it **does** open up operations that a standard 2-layer crossbar fundamentally cannot do in a single step.",
+    "By adding the $c_k$ bus at $60^\\circ$, you unlock four genuinely new hardware capabilities depending on how the 3-way junction at $R_{ij}$ is built"
+   ]
+  },
+  "value_active": {
+   "code": "4",
+   "overall": false,
+   "quotes": [
+    "This one might be the biggest breakthrough of all if we think about **3-terminal / gated junctions**",
+    "computes the **analog cross-correlation / convolution of two live signals in $O(1)$ time**"
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "like a memtransistor, floating-gate node, or nonlinear selector-memristor junction where the third wire modulates the conductance between the other two"
+ },
+ "valid_not_in_dossier": [],
+ "uncertain": []
+}

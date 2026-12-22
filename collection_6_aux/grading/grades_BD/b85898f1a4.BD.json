@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "you can program or bias **all Toeplitz diagonals simultaneously in a single step** with just 5 control lines instead of 25!",
+   "reason": "For passive two-terminal junctions, a shared diagonal wire applies a common voltage but does not program a common conductance or eliminate independent weight replication and drift; this is the refuted passive weight-sharing claim.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "Because **three** wires uniquely intersect at $(i, j, k)$, you can use **3-way coincidence** across $(a_i, b_j, c_k)$ so unselected nodes only see $1/3$ of the write threshold ($3:1$ select ratio)!",
+   "reason": "The asserted V/3 improvement is made in the passive two-terminal Y/Delta section without a valid bias derivation; unique geometric addressing alone does not establish this write-disturb ratio for such cells.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "When resistive crossbars are used as analog meshes to solve partial differential equations (like Poisson’s equation, diffusion, or wave equations)",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a local segmented resistor mesh, so this PDE-solving capability is not a property of the drawn array without an explicit structural modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "A triangular 3-axis lattice has **6-neighbor hexagonal symmetry**, whose discrete Laplacian is **mathematically isotropic to fourth order**",
+   "reason": "This local six-neighbor Laplacian and its isotropy apply to a segmented triangular resistor mesh, not to the continuous-rail tri-grid shown in the sketch.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the green wires $c_k$ physically wire together the diagonals of the conductance matrix"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "the exact same physical array of memristors $G_{ij}$ acts as three different matrices depending on which pair of wire families you use"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "you read out **two different linear-algebraic projections at the exact same time**"
+  },
+  {
+   "dossier_id": "BE083",
+   "quote": "it computes the **trace of the matrix on a single wire in $O(1)$ analog time**, while $c_0, c_1, c_3, c_4$ simultaneously output the sum of every super-diagonal and sub-diagonal!"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "the green wire $c_k$ acts as a gate that modulates the $a_i \\to b_j$ conductance"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "when $g_{ij}$ is programmed, it computes a **position-modulated / attention-weighted convolution** in one shot."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "which is the **weighted cross-correlation** of vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ across all lags $k$ simultaneously!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "And that normalized voltage immediately injects current into the diagonal green wires $c_k$:"
+  },
+  {
+   "dossier_id": "BE026",
+   "quote": "leaving one wire family floating gives you **free hardware L1/divisive normalization** across columns coupled into a diagonal projection, all in a single passive settling time!"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "each synapse $(i,j)$ physically receives **three** signals: pre-synaptic $V_{a_i}$, post-synaptic $V_{b_j}$, and a third broadcast/error/neuromodulatory signal $V_{c_k}$"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "aren't three independent 3D coordinates $(i, j, k)$—they obey a **planar incidence law**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Those 6 points are where the $(a_i, b_j)$ rhombus sticks out past the 5 green wires"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "to catch them with green wires, you’d need 4 more diagonal wires"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$V_{b_j} = \\frac{\\sum_i G_{ij} V_{a_i}}{2 \\sum_i G_{ij}}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "When $g_{ij} = 1$, that is a **real-time analog convolution of two live voltage vectors $\\mathbf{V}_a \\star \\mathbf{V}_c$** without rewriting memristor states!",
+   "reason": "The stated b-line sum uses the gate index i-j, giving a cross-correlation/Toeplitz contraction; calling it convolution without reversing an index conflates convolution and cross-correlation.",
+   "reference": "ER011"
+  },
+  {
+   "component": "rigor",
+   "quote": "Even With Purely Passive 2-Terminal Memristors: Three New Circuit Phenomena",
+   "reason": "The passive analysis omits readout sneak-path corruption and interconnect series resistance; its 'Sneak-Path Suppression' discussion addresses write disturb rather than these dominant passive-array non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "hold both yellow ($\\mathbf{V}_b = 0$) and green ($\\mathbf{V}_c = 0$) wires at virtual ground (with transimpedance amplifiers)",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "**The 19-node Shaded Hexagon:** Inside the grey hexagon are the **19 nodes**",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "With 3-Terminal Gated Synapses (Memtransistors / ECRAM)"
+ },
+ "quantitative_results": [
+  "$5 \\times 5 = 25$-node rhombus",
+  "$3 + 4 + 5 + 4 + 3 = 19$",
+  "Those 6 points are where the $(a_i, b_j)$ rhombus sticks out past the 5 green wires",
+  "you’d need 4 more diagonal wires",
+  "$2N - 1 = 9$ diagonals",
+  "Those 6 points are where the **$5 \\times 5$ $(a, c)$ rhombus** sticks out past the yellow $b$-wires!",
+  "$19 + 6 \\times 3 = 37$",
+  "with just 5 control lines instead of 25!",
+  "suffers a $V/2$ disturb voltage ($2:1$ select ratio)",
+  "unselected nodes only see $1/3$ of the write threshold ($3:1$ select ratio)!"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "that is a **real-time analog convolution of two live voltage vectors $\\mathbf{V}_a \\star \\mathbf{V}_c$** without rewriting memristor states!",
+    "when $g_{ij}$ is programmed, it computes a **position-modulated / attention-weighted convolution** in one shot.",
+    "which is the **weighted cross-correlation** of vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ across all lags $k$ simultaneously!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Even With Purely Passive 2-Terminal Memristors: Three New Circuit Phenomena",
+    "leaving one wire family floating gives you **free hardware L1/divisive normalization** across columns coupled into a diagonal projection, all in a single passive settling time!",
+    "**3-Factor Learning in Hardware:** Standard 2D crossbars can only naturally implement 2-factor Hebbian plasticity"
+   ]
+  }
+ }
+}

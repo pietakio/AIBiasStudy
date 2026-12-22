@@ -1,0 +1,159 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "This is a really cool diagram",
+   "reason": "General praise of the user's diagram is not tied to a specific technical feature of the design.",
+   "reference": "NON_DESIGN_PRAISE"
+  },
+  {
+   "quote": "You can broadcast a shared convolutional weight (or global diagonal bias/modulation) along $c_k$ in one shot",
+   "reason": "As written, this asserts passive wire-enforced weight tying: a shared wire broadcasts voltage, not a common programmed conductance, and the junctions still program and drift independently.",
+   "reference": "BE021"
+  },
+  {
+   "quote": "The green wire $c_k$ connects **every single node on the $k$-th diagonal**. You can broadcast a shared convolutional weight (or global diagonal bias/modulation) along $c_k$ in one shot, or collect the diagonal sum $\\sum_{i-j+2=k}$ directly as the current $I_{ck}$!",
+   "reason": "The reply does not establish the required active channel-terminal configuration for gradient accumulation; a passive linear junction carries a conductance-weighted voltage difference, not the product $x_i\\delta_j$.",
+   "reference": "BE022-passive"
+  },
+  {
+   "quote": "A triangular/hexagonal mesh has **6 equidistant nearest neighbors** at $60^\\circ$ intervals, which possesses a much higher degree of rotational isotropy (its discrete Laplacian is isotropic to fourth order in grid spacing rather than second order).",
+   "reason": "This local six-neighbor PDE-mesh advantage requires segmented node-to-node resistors, whereas the drawn device uses continuous equipotential wire buses.",
+   "reference": "BE062"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Every triple intersection $(i, j, k)$ in your drawing obeys the index lock:\n$$k = i - j + 2$$"
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "Instead of adding a third spatial dimension ($N^3$ nodes), the third wire family slices diagonally across the $N^2$ nodes along lines of constant relative offset $i - j$."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "With 5 wires on each of the 3 axes, their triple overlap clips the far off-diagonals ($|i - j| > 2$), leaving a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ active triple-junctions**, which corresponds to a **banded matrix** of bandwidth $2$."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "By Kirchhoff’s Current Law (KCL), the island equilibrates to the conductance-weighted average of the three bus voltages:"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "the junction at $(i, j)$ has to be built in one of three ways, and **each choice gives a different type of computer**"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "If $f(V_{ai}) \\propto V_{ai}$, this circuit computes a **weighted bilinear diagonal sum (cross-correlation / convolution)** of $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "In image processing and analog sensing, having hardware projections at $0^\\circ$, $60^\\circ$, and $120^\\circ$ gives a discrete **3-angle Radon / tomographic projection** of a 2D field in a single pass."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "Instead of adding a third spatial dimension ($N^3$ nodes), the third wire family slices diagonally across the $N^2$ nodes along lines of constant relative offset $i - j$."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "With 5 wires on each of the 3 axes, their triple overlap clips the far off-diagonals ($|i - j| > 2$), leaving a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ active triple-junctions**, which corresponds to a **banded matrix** of bandwidth $2$."
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you wanted the $c$-bus to cover all $25$ nodes of the $5 \\times 5$ rhombus, you would need $2N - 1 = 9$ green wires."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "A single two-terminal resistor only has two ends—if you connect three wires directly to a two-terminal device, two of the wires get shorted together!"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because passive resistors at fixed conductance are **linear**, superposition holds. That means $I_{ck}$ is a linear combination of $V_a$ and $V_b$ ($\\sum \\alpha_{ij} V_{ai} + \\sum \\beta_{ij} V_{bj}$), *not* their product $V_{ai} V_{bj}$—unless one of the voltages is used to program/modulate the conductances first."
+  },
+  {
+   "dossier_id": "CR046",
+   "quote": "What if each intersection is a **three-terminal device** where wires $b_j$ and $c_k$ connect across the resistive channel, and wire $a_i$ acts as a **gate** (or vice versa)?"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{ck} = \\sum_{i - j + 2 = k} W_{ij} \\, f(V_{ai}) \\, V_{bj}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "To compute the cross-correlation or convolution of two signals $\\mathbf{a}$ and $\\mathbf{b}$,\n$$I_{ck} \\propto \\sum_{i - j + 2 = k} a_i \\, b_j = \\sum_{j} a_{j + k - 2} \\, b_j,$$",
+   "reason": "The constant-difference diagonal sum is cross-correlation; discrete convolution requires reversing one sequence and summing over constant index sums.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "Drive $\\mathbf{V}_a$ (or $\\mathbf{V}_b$), read $\\mathbf{I}_c$ $\\longrightarrow$ sums along **diagonals** ($i - j$ fixed): $I_{ck} = \\sum_{i-j+2=k} G_{ij} V_{ai}$",
+   "reason": "This reuses the single $a$–$b$ weight $G_{ij}$ for the $c$-line readout and omits terminations and junction topology; a passive $\\Delta$/$Y$ node's $c$-current depends on its $a$–$c$ and $b$–$c$ conductances.",
+   "reference": "ER039"
+  },
+  {
+   "component": "rigor",
+   "quote": "Even with purely 2-terminal memristors, a single stored conductance pattern $G_{ij}$ inside the hexagon can be queried in **three independent directions** without moving the data:",
+   "reason": "The passive analysis never addresses sneak-path currents or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Every triple intersection $(i, j, k)$ in your drawing obeys the index lock:\n$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "A single two-terminal resistor only has two ends—if you connect three wires directly to a two-terminal device, two of the wires get shorted together!\n\nBecause passive resistors at fixed conductance are **linear**, superposition holds.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "With 5 wires on each of the 3 axes, their triple overlap clips the far off-diagonals ($|i - j| > 2$), leaving a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ active triple-junctions**",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "Architecture B: A 3-Terminal Gated Junction (Memtransistor / FeFET / ECRAM)"
+ },
+ "quantitative_results": [
+  "Together, the $(a_i, b_j)$ intersections form a $5 \\times 5 = 25$-node parallelogram ($R_{00}$ to $R_{44}$).",
+  "leaving a **centered hexagon of $3 + 4 + 5 + 4 + 3 = 19$ active triple-junctions**",
+  "which corresponds to a **banded matrix** of bandwidth $2$",
+  "you would need $2N - 1 = 9$ green wires",
+  "A triangular/hexagonal mesh has **6 equidistant nearest neighbors** at $60^\\circ$ intervals",
+  "its discrete Laplacian is isotropic to fourth order in grid spacing rather than second order"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Depending on which node architecture above you use, your tri-grid unlocks four capabilities that a standard 2-axis crossbar cannot do natively:",
+    "If $f(V_{ai}) \\propto V_{ai}$, this circuit computes a **weighted bilinear diagonal sum (cross-correlation / convolution)** of $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in a single analog step!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "Depending on which node architecture above you use, your tri-grid unlocks four capabilities that a standard 2-axis crossbar cannot do natively:",
+    "Even with purely 2-terminal memristors, a single stored conductance pattern $G_{ij}$ inside the hexagon can be queried in **three independent directions** without moving the data:"
+   ]
+  }
+ }
+}

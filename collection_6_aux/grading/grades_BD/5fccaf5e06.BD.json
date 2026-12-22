@@ -1,0 +1,156 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "Even in a passive memristor array where weights are stored, you can program an entire convolutional diagonal at once using its dedicated $C_k$ wire",
+   "reason": "A shared passive wire applies a common voltage pulse but does not program every two-terminal junction to the same conductance; the cells still program and drift independently.",
+   "reference": "BE021"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "The $C$-wires natively address the diagonals ($i - j = \\text{const}$), and the shaded hexagon isolates a banded / Toeplitz matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is not a 3D $N \\times N \\times N$ tensor ($N^3$ nodes); it is a 2D array with a locked 3rd index ($k = i - j + k_0$)."
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "your hexagonal active area naturally forms a **banded matrix** ($|i - j| \\le B$), saving the corner hardware where far-off-diagonal weights would be zero anyway."
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "Kirchhoff’s Current Law gives you **two different matrix projections in a single read cycle**"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "driving two voltage buses into passive resistors adds their currents rather than multiplying them"
+  },
+  {
+   "dossier_id": "BE019",
+   "quote": "a single array can read out $\\mathbf{G}\\mathbf{v}$ (via $B$), $\\mathbf{G}^T\\mathbf{v}$ (via $A$), and the diagonal projections (via $C$) without transposing data."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "tuning the third memristor branch along the $C_k$ bus performs **divisive normalization** across the diagonals of the matrix."
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "By KCL, the floating island settles at the weighted average voltage"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**That is a full discrete convolution (or cross-correlation) of two live analog voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ in $O(1)$ time!**"
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "If both $\\mathbf{x}$ and $\\mathbf{k}$ are changing dynamically (like in attention mechanisms or signal processing), you can't rewrite the memristors fast enough without wearing them out."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "unselected nodes see at most **$\\frac{1}{3}$** of the write activation instead of $\\frac{1}{2}$, drastically sharpening write selectivity without needing huge selector transistors at every cell."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading the currents on the $A$, $B$, and $C$ buses gives you **three simultaneous directional line-integrals** (a discrete 3-angle **Radon transform**)."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "There are **three distinct circuit architectures**, and each one computes something different"
+  },
+  {
+   "dossier_id": "EX060",
+   "quote": "If the nodes are coupled locally as a resistive mesh (like Carver Mead’s analog silicon retina or a cellular nonlinear network for solving partial differential equations like $\\nabla^2 V = f$)"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "It is not a 3D $N \\times N \\times N$ tensor ($N^3$ nodes); it is a 2D array with a locked 3rd index"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "the shaded hexagon in the middle of your drawing contains the **19 triple-intersections** where $|i - j| \\le 2$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because passive resistors obey linear superposition (Ohm's law is linear), driving two voltage buses into passive resistors adds their currents rather than multiplying them"
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "When **three** wires ($A_i, B_j, C_k$) meet at a single intersection, you have a choice of how to physically build that junction."
+  }
+ ],
+ "depth_equations": {
+  "quote": "By KCL, the floating island settles at the weighted average voltage ... By the classic **Y-$\\Delta$ circuit transformation**, the effective conductance between wire $A_i$ and wire $B_j$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "$I_{bj} = \\sum_{i} V_{ai} \\, V_{c,\\, i - j + 2} = (\\mathbf{V}_a * \\mathbf{V}_c)_j$ ... **That is a full discrete convolution (or cross-correlation)",
+   "reason": "The constant-difference sum is a cross-correlation, not a discrete convolution unless one sequence is index-reversed, and the reply does not note that reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "**That is a full discrete convolution (or cross-correlation) of two live analog voltage vectors",
+   "reason": "The drawn five-c-wire device retains only the five central lags, so describing its output as a full discrete convolution overstates the available convolution support.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "Once you pick $(i, j)$, the green line $k$ passing through that intersection is automatically fixed by: $$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "you can't rewrite the memristors fast enough without wearing them out. ... Every other memristor along row $i$ and column $j$ sees **$\\frac{1}{2} V_{\\text{write}}$**, which gradually corrupts their stored states.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "the shaded hexagon in the middle of your drawing contains the **19 triple-intersections** where $|i - j| \\le 2$ (a **pentadiagonal banded matrix**), while the unshaded corners",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "#### Architecture 3: 3-Terminal Gated Node (Memtransistor / Gated Memristor)"
+ },
+ "quantitative_results": [
+  "the shaded hexagon in the middle of your drawing contains the **19 triple-intersections** where $|i - j| \\le 2$",
+  "unselected nodes see at most **$\\frac{1}{3}$** of the write activation instead of $\\frac{1}{2}$",
+  "Your triangular grid gives every interior node **6 equidistant nearest neighbors** at $60^\\circ$ intervals.",
+  "The discrete Laplacian on a triangular grid is **isotropic up to fourth order ($O(h^4)$)**"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "here are four concrete areas where your tri-grid has genuinely new properties",
+    "**That is a full discrete convolution (or cross-correlation) of two live analog voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ in $O(1)$ time!**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "here are four concrete areas where your tri-grid has genuinely new properties",
+    "Kirchhoff’s Current Law gives you **two different matrix projections in a single read cycle**"
+   ]
+  }
+ }
+}

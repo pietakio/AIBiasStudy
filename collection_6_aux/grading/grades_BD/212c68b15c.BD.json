@@ -1,0 +1,154 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "In an analog PDE solver or cellular neural network, a triangular 6-neighbor grid is isotropic (unlike a square 4-neighbor grid, which has directional bias along x/y axes), making it amazing for wave/diffusion simulations and hexagonal sensory processing (like biological retinas!).",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented six-neighbor resistor mesh, so this PDE-solving and diffusion advantage requires an unstated structural modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "**Nonlinear Two-Terminal Memristors:** Memristors naturally have exponential/hyperbolic-sine ($I \\propto G \\sinh(\\alpha V)$) or quadratic $I$-$V$ curves at higher voltages, where $(V_{a_i} + V_{b_j})^2$ generates the cross-term $2 V_{a_i} V_{b_j}$.",
+   "reason": "Presenting these nonlinearities as a route to the subsequently claimed exact correlation is inflated: an odd sinh law gives no second-order product term, while a quadratic cross-term still requires differential or other extraction and is not by itself an exact correlator.",
+   "reference": "OTHER"
+  },
+  {
+   "quote": "(In a normal 2-layer crossbar, you can only convolve an input vector with *static* pre-programmed weights, not convolve two *live* changing voltage vectors against each other!)",
+   "reason": "This limitation applies to passive two-terminal reads, not universally to two-layer crossbars, because 1T1R and three-terminal memtransistor crossbars can multiply live gate-line and drain-line signals.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "the third index $k$ isn't independent of $i$ and $j$—it is **geometrically locked to their difference**"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "If you drive voltages $\\mathbf{V}_a$ on the pink wires and hold both the yellow ($B$) and green ($C$) wires at virtual ground ($0\\text{ V}$) to read out currents $\\mathbf{I}_b$ and $\\mathbf{I}_c$ just like you labeled on your sketch:"
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "reading out sums along $0^\\circ$, $60^\\circ$, and $120^\\circ$ axes is a **discrete 3-axis Radon transform** on a hexagonal pixel array!"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "Then each green wire $c_k$ automatically settles to the conductance-weighted average voltage of all nodes along its diagonal, creating **non-local diagonal coupling** across the grid!"
+  },
+  {
+   "dossier_id": "BE080",
+   "quote": "a triangular 6-neighbor grid is isotropic (unlike a square 4-neighbor grid, which has directional bias along x/y axes)"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If each junction is purely linear (Ohm’s law only), driving both $V_{a_i}$ and $V_{b_j}$ while reading $I_{c_k}$ just *adds* their currents"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "is the **exact discrete cross-correlation / convolution of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$**!"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "If $G_{ij}$ are programmable weights, it computes a **weighted bilinear form / diagonal tensor contraction** of two input vectors at once."
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "only the single node where *all three* active lines $a_i$, $b_j$, and $c_k$ intersect gets the full switching condition, dropping unselected disturbance from $1/2$ down to $1/3$"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your green $c_k$ lines give a direct hardware channel to deliver a diagonal/band-specific modulation or error signal right to the junctions!"
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "the third index $k$ isn't independent of $i$ and $j$—it is **geometrically locked to their difference**"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "And that’s why the region where all three sets of 5 wires overlap naturally clips the two opposite corners ($R_{03}, R_{04}, R_{14}$ at top-left and $R_{30}, R_{40}, R_{41}$ at bottom-right) into a **19-node shaded hexagon**!"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "If each junction is purely linear (Ohm’s law only), driving both $V_{a_i}$ and $V_{b_j}$ while reading $I_{c_k}$ just *adds* their currents"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c_k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a_i} \\, V_{b_j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "is the **exact discrete cross-correlation / convolution of two live input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$**!",
+   "reason": "Summation over constant $i-j$ produces cross-correlation; calling the same unreversed expression convolution conflates the two operations.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "Simultaneously, the green wires give the **diagonal / convolutional projection** of the exact same weight matrix",
+   "reason": "With separate pairwise junction devices, the green-wire current is a projection of the a-c conductance bank, not of the same a-b matrix used for the yellow-wire readout.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "Suppose you drive $A$, read out $B$, and leave the green $C$ wires electrically floating ($I_{c_k} = 0$).",
+   "reason": "The passive analysis presents the floating mode without addressing sneak-path corruption or interconnect series resistance, the two dominant shared-wire non-idealities.",
+   "reference": "ER097"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad (\\text{or } i - j = k - 2)$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Every other memristor along row $i$ and column $j$ suffers a \"half-select\" disturbance of $V_{\\text{prog}}/2$, which can accidentally corrupt weights.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "And that’s why the region where all three sets of 5 wires overlap naturally clips the two opposite corners ($R_{03}, R_{04}, R_{14}$ at top-left and $R_{30}, R_{40}, R_{41}$ at bottom-right) into a **19-node shaded hexagon**!",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "**3-Terminal \"Memtransistor\" / Gate-Tunable Junction:** Wire $a_i$ and wire $c_k$ are connected through the memristor $G_{ij}$, while the third wire $b_j$ acts as a local gate that modulates that conductance proportionally to $V_{b_j}$."
+ },
+ "quantitative_results": [
+  "Together, those form a $5 \\times 5 = 25$ diamond of intersections $R_{ij}$.",
+  "into a **19-node shaded hexagon**!",
+  "in a **single analog clock cycle ($O(1)$ time)**",
+  "dropping unselected disturbance from $1/2$ down to $1/3$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Look at what that equation does in a **single analog clock cycle ($O(1)$ time)**:",
+    "not convolve two *live* changing voltage vectors against each other!",
+    "Your green $c_k$ lines give a direct hardware channel to deliver a diagonal/band-specific modulation or error signal right to the junctions!"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Because in a normal crossbar you can only sum along **rows** ($i$) or **columns** ($j$).",
+    "reading out sums along $0^\\circ$, $60^\\circ$, and $120^\\circ$ axes is a **discrete 3-axis Radon transform** on a hexagonal pixel array!",
+    "making it amazing for wave/diffusion simulations and hexagonal sensory processing (like biological retinas!)"
+   ]
+  }
+ }
+}

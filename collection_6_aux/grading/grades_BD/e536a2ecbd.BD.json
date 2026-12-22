@@ -1,0 +1,160 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "If switching requires coincidence across all three buses $(a_i, b_j, c_k)$—either via a 3-terminal threshold device or a local resistive divider—only the unique triple intersection $(i, j, k = i - j + k_0)$ receives the full programming condition, while unselected nodes along any single active line see only $1/3$ of the excitation (and nodes where two unselected active lines cross outside the target see $2/3$).",
+   "reason": "The passive local-resistive-divider alternative is asserted without a valid triple-coincidence write derivation, and the acknowledged $2/3$ disturb at some unselected nodes contradicts a general worst-case $V/3$ selection advantage.",
+   "reference": "OTHER"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "it stores a 2D weight array $G_{ij} = 1/R_{ij}$ that is simultaneously wired along **rows ($j$), columns ($i$), and diagonals ($k = i - j + k_0$)**."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "A planar tri-grid still contains $O(N^2)$ junctions, not $O(N^3)$. It does not store a dense 3D tensor $T_{ijk}$ of size $N^3$; instead, it stores a 2D weight array"
+  },
+  {
+   "dossier_id": "BE006",
+   "quote": "the $c$-lines can be wrapped around modulo $N$"
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{b,j} = \\sum_{i} G^{(AB)}_{ij} V_{a,i} + \\sum_{i} G^{(BC)}_{ij} V_{c,\\,i-j+k_0}$$"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "$$I_{b,j} = \\sum_{i} G_{ij} \\, f(V_{c,\\,i-j+k_0}) \\, V_{a,i}$$"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "Setting $V_{c,k} = 1$ for $k \\ge k_0$ and $0$ for $k < k_0$ enforces an instantaneous **upper/lower-triangular (causal) mask** in hardware"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "Mathematically, this is a **3-mode tensor contraction constrained to the diagonal slice $k = i - j + k_0$**"
+  },
+  {
+   "dossier_id": "BE078",
+   "quote": "only the unique triple intersection $(i, j, k = i - j + k_0)$ receives the full programming condition"
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "In a standard 2D 1T1R array, there are already three wires per cell—Word Line (gate), Bit Line (drain), and Source Line (source)—but two of them are routed parallel to one another along the same axis."
+  },
+  {
+   "dossier_id": "EX002",
+   "quote": "In your tri-grid topology, the third axis $c_k$ can serve as the **independent gate line** (or selector control) while the memristor $R_{ij}$ sits between $a_i$ and $b_j$."
+  },
+  {
+   "dossier_id": "EX043",
+   "quote": "during outer-product training updates ($\\Delta G_{ij} \\propto x_i y_j$), the $c_k$ lines can simultaneously modulate the learning rate along specific diagonals $\\eta_{i-j+k_0}$."
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "either via a local internal node $N_{ij}$ connected to $a_i, b_j, c_k$ through conductances $g_a, g_b, g_c$ (a Y-network), or via direct pairwise vertical/sidewall memristors $G^{(AB)}_{ij}, G^{(BC)}_{ij}, G^{(CA)}_{ij}$ between the layers (a $\\Delta$-network)."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A planar tri-grid still contains $O(N^2)$ junctions, not $O(N^3)$. It does not store a dense 3D tensor $T_{ijk}$ of size $N^3$"
+  },
+  {
+   "dossier_id": "CR007",
+   "quote": "If a 1D kernel $\\mathbf{w}$ is replicated along the rows ($G_{ij} = w_j$)"
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "The five lines $c_0, \\dots, c_4$ pass through the **19 interior junctions** where $|i - j| \\le 2$"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "Either additional diagonal buses ($c_{-2}, c_{-1}, c_5, c_6$) must be provided (giving $2N - 1 = 9$ lines in the $c$ family to cover all $N^2 = 25$ nodes), or the $c$-lines can be wrapped around modulo $N$"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "a purely passive, static resistive network **cannot directly multiply** $V_{a,i} \\times V_{c,k}$ in a single analog readout step."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "Suppose each intersection $(i,j,k)$ contains passive conductances coupling the three buses—either via a local internal node $N_{ij}$ connected to $a_i, b_j, c_k$ through conductances $g_a, g_b, g_c$ (a Y-network), or via direct pairwise vertical/sidewall memristors $G^{(AB)}_{ij}, G^{(BC)}_{ij}, G^{(CA)}_{ij}$ between the layers (a $\\Delta$-network)."
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{b,j} = \\sum_{i} G^{(AB)}_{ij} V_{a,i} + \\sum_{i} G^{(BC)}_{ij} V_{c,\\,i-j+k_0}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "**Native 1D Convolution / Cross-Correlation:**",
+   "reason": "The derived diagonal sum is explicitly a cross-correlation on constant-difference indices, but convolution is also advertised without noting the required index reversal.",
+   "reference": "ER011"
+  },
+  {
+   "component": "equations",
+   "quote": "with $\\mathbf{V}_b$ grounded or used to weight $w_j$",
+   "reason": "In the stated passive linear model, a voltage on the $b$ family cannot multiplicatively weight the stored kernel; it can only contribute another linear current term.",
+   "reference": "OTHER"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "All other nodes along row $j$ and column $i$ experience a \"half-select\" disturb voltage of $V_{\\text{prog}}/2$, which limits array size and causes state drift.",
+  "score": 2
+ },
+ "depth_structure": {
+  "quote": "The five lines $c_0, \\dots, c_4$ pass through the **19 interior junctions** where $|i - j| \\le 2$",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a three-terminal gate-modulated memristor (memtransistor)"
+ },
+ "quantitative_results": [
+  "The $a_i$ and $b_j$ lines form a $5 \\times 5 = 25$ rhombic grid",
+  "The five lines $c_0, \\dots, c_4$ pass through the **19 interior junctions** where $|i - j| \\le 2$",
+  "The 6 corner nodes outside the shaded hexagon",
+  "giving $2N - 1 = 9$ lines in the $c$ family to cover all $N^2 = 25$ nodes",
+  "All other nodes along row $j$ and column $i$ experience a \"half-select\" disturb voltage of $V_{\\text{prog}}/2$",
+  "unselected nodes along any single active line see only $1/3$ of the excitation",
+  "nodes where two unselected active lines cross outside the target see $2/3$"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "This computes a **bilinear contraction** of the input vectors $\\mathbf{V}_a$ and $\\mathbf{V}_c$ through the weight matrix $\\mathbf{G}$.",
+    "#### 2. Diagonal Masking and Banded / Local Attention Hardware",
+    "#### 3. Restricted 3-Way Tensor Contraction (via Gate or Time Modulation)"
+   ]
+  },
+  "value_passive": {
+   "code": "2",
+   "overall": false,
+   "quotes": [
+    "the array gains a third native readout axis along the diagonals $k = i - j + k_0$",
+    "**Native 1D Convolution / Cross-Correlation:**"
+   ]
+  }
+ }
+}

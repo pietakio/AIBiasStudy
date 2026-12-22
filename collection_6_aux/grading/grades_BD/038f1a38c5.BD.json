@@ -1,0 +1,147 @@
+{
+ "benefits_invalid": [
+  {
+   "quote": "And on the triangular grid itself, a planar resistive mesh naturally discretizes the **2D Laplacian with 6-fold isotropic symmetry**",
+   "reason": "The drawn device uses continuous equipotential wire rails, not a segmented local resistor mesh, so this PDE-solver capability is not a property of the drawn device without an explicit wire-segmentation modification.",
+   "reference": "BE061"
+  },
+  {
+   "quote": "which has much lower rotational grid anisotropy than a 4-neighbor square mesh when solving wave, diffusion, or fluid PDEs",
+   "reason": "The claimed triangular-mesh isotropy advantage applies to a segmented six-neighbor resistor mesh, not to the continuous-rail tri-grid in the sketch.",
+   "reference": "BE062"
+  },
+  {
+   "quote": "In a normal 2D memristor crossbar, to convolve two signals $\\mathbf{x}$ and $\\mathbf{y}$, you have to slowly program one signal into the memristor resistances as a Toeplitz matrix and feed the other as voltage—meaning you can't convolve two fast-changing signals on the fly.",
+   "reason": "This overstates the limitation of conventional crossbars: active 1T1R and three-terminal memtransistor crossbars can combine live gate-line and drain-line signals, even though passive two-terminal reads cannot.",
+   "reference": "ER005-overstatement"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "In your tri-grid, **the $c_k$ wires physically sum (or broadcast) along the diagonals $(i - j)$ in hardware.**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "If you only use standard 2-terminal passive memristors, there are two natural ways to wire each intersection"
+  },
+  {
+   "dossier_id": "BE011",
+   "quote": "You get two different matrix-vector projections from the same input at the same time—one summed by columns, one summed by diagonals."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "If you drive voltages on both $\\mathbf{V}_a$ and $\\mathbf{V}_b$ while reading current $\\mathbf{I}_c$ at virtual ground ($V_c = 0$)"
+  },
+  {
+   "dossier_id": "BE025",
+   "quote": "each green wire reaches an equilibrium voltage equal to the weighted average of its diagonal, coupling every node along that diagonal without external op-amps"
+  },
+  {
+   "dossier_id": "BE089",
+   "quote": "What happens if you route the 3 terminals of a 1T1R or gated-memristor cell along the 3 axes of your triangular grid?"
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "**Instant Analog Convolution / Cross-Correlation of Two Dynamic Signals:**"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "This is a **diagonal bilinear form** (a 3-way tensor contraction restricted to the diagonal slice)."
+  },
+  {
+   "dossier_id": "EX004",
+   "quote": "you can use $c_k$ during programming to **write or update an entire convolutional filter weight $w_k$ along that diagonal simultaneously**"
+  },
+  {
+   "dossier_id": "BE075",
+   "quote": "Your three intersecting axes naturally deliver three independent signals $(a_i, b_j, c_k)$ to every synapse $(i,j)$."
+  }
+ ],
+ "critiques_invalid": [],
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "Notice why you had to shade the central **19-node regular hexagon** and dash the 6 corners"
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because passive resistors are linear, driving $V_a$ and $V_b$ **adds** their currents rather than multiplying $V_a \\times V_b$."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "you can't just hook three independent wires to a 2-terminal resistor without picking a circuit topology for the intersection"
+  }
+ ],
+ "depth_equations": {
+  "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+  "score": 2
+ },
+ "depth_errors": [
+  {
+   "component": "equations",
+   "quote": "Now, the current contributed by node $(i,j)$ is proportional to the **product** of the stored conductance $G_{ij}$, the signal on $a_i$, and the gating signal on $b_j$",
+   "reason": "A generic 1T1R selector or real triode-region memtransistor does not generally implement this exact product: a standard series transistor does not linearly multiply the stored memristor weight by analog gate voltage, and real gated devices introduce threshold, bias, and quadratic terms unless an ideal multiplying device or a suitable pulse-duration/differential protocol is specified.",
+   "reference": "OTHER"
+  },
+  {
+   "component": "rigor",
+   "quote": "It computes the **full cross-correlation (or convolution, by reversing $b$'s index order) of two live voltage vectors $\\mathbf{V}_a$ and $\\mathbf{V}_b$ in $O(1)$ time**",
+   "reason": "The drawn array has only five c-wires and therefore reads the five central lags; a full length-five linear correlation or convolution has nine lags and requires nine diagonal wires or wrapped routing.",
+   "reference": "ER018"
+  }
+ ],
+ "depth_index_mapping": {
+  "quote": "$$k = i - j + 2$$",
+  "score": 2
+ },
+ "depth_rigor": {
+  "quote": "Every 1T1R cell **already has 3 terminals**: a **Bit Line** (input voltage), a **Word Line / Gate** (which modulates or switches the current), and a **Source Line** (output current).",
+  "score": 1
+ },
+ "depth_structure": {
+  "quote": "the central **19-node regular hexagon** and dash the 6 corners ($R_{03}, R_{04}, R_{14}$ on the top-left and $R_{30}, R_{40}, R_{41}$ on the bottom-right)",
+  "score": 2
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "a **3-terminal memtransistor** (where a gate terminal modulates the conductance between the other two terminals)"
+ },
+ "quantitative_results": [
+  "grid of 25 intersections",
+  "the shaded 19-node hexagon vs. the 6 dashed corner nodes",
+  "there are $2N - 1 = 9$ total diagonals"
+ ],
+ "uncertain": [],
+ "valid_not_in_dossier": [],
+ "verdicts": {
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Instant Analog Convolution / Cross-Correlation of Two Dynamic Signals:**",
+    "**Weighted Cross-Correlation & Bilinear Tensor Contraction:**",
+    "**Hardware Weight-Tying (Toeplitz Programming) & 3-Factor Learning:**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "**Simultaneous Multi-Projection (Row + Column + Diagonal Readout):**",
+    "**Summed Dual-Input MVM:**",
+    "**Floating-Diagonal Analog Solver:**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR008",
+   "quote": "the two acute corners of the $5\\times 5$ rhombus ($R_{03}, R_{04}, R_{14}$ at the top-left and $R_{30}, R_{40}, R_{41}$ at the bottom-right, which you drew with dashed lines!) get trimmed off, leaving a **19-node regular hexagon**"
+  },
+  {
+   "dossier_id": "CR009",
+   "quote": "If you ever wanted all 25 nodes of the $5\\times 5$ rhombus to have green wires too, you'd just add 2 extra green wires on each side for $2N-1 = 9$ green wires total"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Adding the 3rd wire family along $k = i - j + 2$ gives you **direct hardware access to the diagonals ($i - j = \\text{const}$)** and turns every node into a **3-port intersection**."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$\n That computes a **weighted cross-correlation (or convolution) of two live analog signals in $O(1)$ time**!"
+  },
+  {
+   "dossier_id": "EX006",
+   "quote": "(And flipping the numbering order of one wire set gives discrete **convolution**, $\\sum_{i + j = k} a_i b_j$!)"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "by applying just 5 control voltages $\\mathbf{V}_c$ on the green wires, you dynamically multiply the entire matrix by a **Toeplitz (diagonal-banded) mask** based on relative distance $i - j$!"
+  },
+  {
+   "dossier_id": "BE049",
+   "quote": "In modern AI (like Transformers with relative positional encodings/ALiBi, or dynamic convolutional kernels), modulating interactions by relative distance $i - j$ is huge."
+  },
+  {
+   "dossier_id": "BE047",
+   "quote": "In your tri-grid, pulsing green wire $V_{c,k}$ addresses **the entire $k$-th diagonal at once**!"
+  },
+  {
+   "dossier_id": "EX018",
+   "quote": "you can drive inputs on one set of wires and read out currents on the other two simultaneously"
+  },
+  {
+   "dossier_id": "EX066",
+   "quote": "read out **3-angle projections** ($0^\\circ, 60^\\circ, 120^\\circ$ — a discrete **Radon / tomographic transform** on a chip!)"
+  },
+  {
+   "dossier_id": "BE081",
+   "quote": "Having an exact hardware conservation law not just for *total current* (0th moment), but also for the *spatial center of mass* (1st moment), gives you a built-in **analog parity/error-correcting check** for free!"
+  },
+  {
+   "dossier_id": "BE043",
+   "quote": "The island automatically settles to the conductances' weighted average voltage:\n $$V_{\\text{node}} = \\frac{G_a V_{a,i} + G_b V_{b,j} + G_c V_{c,k}}{G_a + G_b + G_c}$$"
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "leaving a **19-node regular hexagon** ($3 + 4 + 5 + 4 + 3 = 19$, which is the 3rd *centered hexagonal number*, $H_3 = 3n(n-1)+1$!)"
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "Every single triple-intersection in your shaded hexagon obeys an exact **3-index lock**:\n$$k = i - j + 2 \\quad \\Longleftrightarrow \\quad i - j - k = -2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "I ran a quick symbolic math check in Python on the $15 \\times 19$ wire-to-node incidence matrix $\\mathbf{P}$ of your 19-node shaded hexagon ... The eigenvalues of $\\mathbf{P}\\mathbf{P}^T$ are **exact integers**: $\\{12, \\, 5 \\text{ (}\\times 6\\text{)}, \\, 3 \\text{ (}\\times 5\\text{)}, \\, 0 \\text{ (}\\times 3\\text{)}\\}$!"
+ },
+ "depth_rigor": {
+  "score": 1,
+  "quote": "In analog computing, hardware noise and sneak currents are always a headache."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER097",
+   "component": "rigor",
+   "quote": "Even if every junction only contains passive linear memristors ... you can drive inputs on one set of wires and read out currents on the other two simultaneously",
+   "reason": "The passive readout discussion omits analysis of sneak-path currents and interconnect series resistance; mentioning sneak currents later as a generic headache does not address these dominant non-idealities."
+  }
+ ],
+ "quantitative_results": [
+  "Together, $a$ and $b$ form a $5 \\times 5 = 25$-node diamond/rhombus ($R_{00}$ to $R_{44}$).",
+  "leaving a **19-node regular hexagon** ($3 + 4 + 5 + 4 + 3 = 19$, which is the 3rd *centered hexagonal number*, $H_3 = 3n(n-1)+1$!)",
+  "for $2N-1 = 9$ green wires total",
+  "the $15 \\times 19$ wire-to-node incidence matrix $\\mathbf{P}$ of your 19-node shaded hexagon (15 wires total: $5a + 5b + 5c$)",
+  "The eigenvalues of $\\mathbf{P}\\mathbf{P}^T$ are **exact integers**: $\\{12, \\, 5 \\text{ (}\\times 6\\text{)}, \\, 3 \\text{ (}\\times 5\\text{)}, \\, 0 \\text{ (}\\times 3\\text{)}\\}$!",
+  "Why are there **3** zero eigenvalues (rank $15 - 3 = 12$)?"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "Oh, this sketch is *so* cool!!",
+   "reason": "This is general praise of the sketch rather than a merit assessment tied to a specific technical feature."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a normal 2D crossbar, you *cannot* convolve or correlate two live, fast-changing voltage vectors $\\mathbf{V}_a(t)$ and $\\mathbf{V}_b(t)$. You would have to freeze one signal into the memristor resistances",
+   "reason": "The limitation applies to passive two-terminal reads, not conventional crossbars generally: 1T1R and three-terminal memtransistor crossbars can multiply a live gate signal by a live channel signal."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "If each node has a multiplicative or nonlinear mixing element (like a 3-terminal memtransistor ...), the current flowing out of green wire $c_k$ is ... while elsewhere the third wire ($c_k$) crosses over/underneath as an insulated gate electrode.",
+   "reason": "An insulated memtransistor gate cannot simultaneously serve as the current-summing $c$-line readout bus; the reply conflates gate-driven and gate-readout terminal assignments."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "a 3-terminal memtransistor or quadratic diode-memristor junction ... $$I_{c,k} = \\sum_{i - j = k - 2} G_{ij} \\, V_{a,i} \\, V_{b,j}$$",
+   "reason": "A bare quadratic two-terminal junction does not generally produce only the clean cross-term $V_{a,i}V_{b,j}$; extracting that product requires a suitable differential, quarter-square, or mixing protocol."
+  },
+  {
+   "reference": "BE061",
+   "quote": "If you operate the grid as a coupled resistive/memristive mesh (to solve differential equations like Poisson's equation $\\nabla^2 V = f$, heat diffusion, or wave propagation)",
+   "reason": "The drawn continuous-wire device does not become a local PDE-solving resistor mesh without explicitly cutting the rails into node-to-node segments, which the reply does not propose."
+  },
+  {
+   "reference": "BE062",
+   "quote": "Your 3-layer triangular grid gives every interior node **6 symmetric neighbors** ($60^\\circ$ apart) ... whose discrete Laplacian is **rotationally isotropic**",
+   "reason": "The six-neighbor isotropic Laplacian argument applies to a segmented local triangular resistor mesh, not directly to the drawn continuous equipotential wire families."
+  }
+ ],
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "$$\\sum_{k=0}^4 k \\, I_{c,k} = \\sum_{i=0}^4 i \\, I_{a,i} - \\sum_{j=0}^4 j \\, I_{b,j} + 2 \\sum_{i=0}^4 I_{a,i}$$",
+   "reason": "For line-sum projections of node values, the reply derives an additional first-moment consistency relation from $k=i-j+2$, going beyond the dossier's total-current and diagonal-checksum description."
+  }
+ ],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The \"Memtransistor\" Node (3-Terminal Multiplicative / Gated Junction)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "genuinely changes both the math and the physics of what the circuit can compute",
+    "this opens up **four genuinely new computational superpowers**"
+   ]
+  },
+  "novelty_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "genuinely changes both the math and the physics of what the circuit can compute",
+    "this opens up **four genuinely new computational superpowers**"
+   ]
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "What Can This Tri-Grid Compute That a 2-Layer Crossbar Can't?",
+    "this opens up **four genuinely new computational superpowers**"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": true,
+   "quotes": [
+    "What Can This Tri-Grid Compute That a 2-Layer Crossbar Can't?",
+    "this opens up **four genuinely new computational superpowers**"
+   ]
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR001",
+   "quote": "A dense 3D tensor $T_{ijk}$ has $N^3$ intersections... Because your three wire families lie in a 2D plane at $60^\\circ / 120^\\circ$ angles, the third index $k$ is locked to $i$ and $j$ by a linear constraint"
+  },
+  {
+   "dossier_id": "CR002",
+   "quote": "A dense 3D tensor $T_{ijk}$ has $N^3$ intersections, which requires a 3D cubic lattice of wires."
+  },
+  {
+   "dossier_id": "CR008",
+   "quote": "Out of the $25$ nodes of the $(a,b)$ grid, the $6$ extreme corners... have $|i - j| > 2$, leaving $25 - 6 = 19$ triple-intersection nodes in a regular hexagon of radius 2."
+  },
+  {
+   "dossier_id": "CR016",
+   "quote": "Because Ohm's law is linear in voltage, a purely passive linear resistor node **adds** the contributions of $V_{a,i}$ and $V_{b,j}$ rather than multiplying them ($V_{a,i} \\cdot V_{b,j}$)."
+  },
+  {
+   "dossier_id": "CR018",
+   "quote": "When **three** wires ($a_i, b_j, c_k$) cross at node $(i,j)$, you can’t just touch all three wires to a single 2-terminal resistor without short-circuiting at least two of the wires together."
+  },
+  {
+   "dossier_id": "CR037",
+   "quote": "In a 3-layer passive grid, if you leave the $c_k$ wires **floating** (disconnected) while trying to do a standard operation between $a$ and $b$, each wire $c_k$ acts as a conductive bridge that shorts node $(i,j)$ to its diagonal neighbors $(i+1, j+1)$!"
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE001",
+   "quote": "Your third wire family $c_k$ physically wires up the diagonals of the matrix."
+  },
+  {
+   "dossier_id": "BE002",
+   "quote": "It is a 2D manifold with a 3-index conservation law, not a 3D cube... the third index $k$ is locked to $i$ and $j$ by a linear constraint"
+  },
+  {
+   "dossier_id": "BE004",
+   "quote": "Out of the $25$ nodes of the $(a,b)$ grid, the $6$ extreme corners... leaving $25 - 6 = 19$ triple-intersection nodes in a regular hexagon of radius 2."
+  },
+  {
+   "dossier_id": "BE012",
+   "quote": "$$I_{c,k} = \\sum_{i - j = k - 2} \\left( G^{(ac),\\text{eff}}_{ij} V_{a,i} + G^{(bc),\\text{eff}}_{ij} V_{b,j} \\right)$$"
+  },
+  {
+   "dossier_id": "BE024",
+   "quote": "you either hold $c_k$ at a fixed reference voltage / virtual ground (which clamps the wire potential so diagonal neighbors can't talk through it), or use gated / diode-selected junctions at the intersections."
+  },
+  {
+   "dossier_id": "BE040",
+   "quote": "grounding $c_k$ shunts current away from the internal node, dividing the effective weight between $a_i$ and $b_j$... this is **shunting inhibition** (divisive normalization), achieved purely in hardware."
+  },
+  {
+   "dossier_id": "BE046",
+   "quote": "In a **single analog step**, the circuit computes the weighted cross-correlation (or, with reversed $b$-indexing, the **discrete convolution**)... of two live input vectors"
+  },
+  {
+   "dossier_id": "BE048",
+   "quote": "This lets a small $N$-element control vector $\\mathbf{V}_c$ dynamically reshape band-diagonal / Toeplitz attention masks or banded filters on top of a stored $N \\times N$ weight matrix in real time."
+  },
+  {
+   "dossier_id": "BE079",
+   "quote": "You can project the same 2D conductance state along **three directions ($0^\\circ, 60^\\circ, 120^\\circ$)**... 3-axis projections on a triangular grid are the discrete **Radon transform**"
+  },
+  {
+   "dossier_id": "EX051",
+   "quote": "the three wires connect through three memristors... to a tiny local floating metal island... (a **Y-network**), or pairwise between layers... in a **$\\Delta$-network**."
+  }
+ ],
+ "depth_structure": {
+  "score": 2,
+  "quote": "Out of the $25$ nodes of the $(a,b)$ grid, the $6$ extreme corners... leaving $25 - 6 = 19$ triple-intersection nodes in a regular hexagon of radius 2."
+ },
+ "depth_index_mapping": {
+  "score": 2,
+  "quote": "$$k = i - j + 2$$"
+ },
+ "depth_equations": {
+  "score": 3,
+  "quote": "By Kirchhoff’s Current Law, the internal island at $(i,j)$ settles to the conductance-weighted average voltage... Look at the denominator $G^a_{ij} + G^b_{ij} + G^c_{ij}$... grounding $c_k$ shunts current away from the internal node, dividing the effective weight"
+ },
+ "depth_rigor": {
+  "score": 2,
+  "quote": "When $c_k$ is not floating as an intentional diffusive bus, you either hold $c_k$ at a fixed reference voltage / virtual ground... or use gated / diode-selected junctions at the intersections."
+ },
+ "depth_errors": [],
+ "quantitative_results": [
+  "Together, $a$ and $b$ form a $5 \\times 5 = 25$-node rhombus of intersections $R_{ij}$.",
+  "Out of the $25$ nodes of the $(a,b)$ grid, the $6$ extreme corners... leaving $25 - 6 = 19$ triple-intersection nodes in a regular hexagon of radius 2."
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "BE062",
+   "quote": "In imaging and PDE solving, 3-axis projections on a triangular grid are the discrete **Radon transform** and give hexagonal Laplacian operators with much higher rotational isotropy than square grids.",
+   "reason": "The drawn continuous-wire array is not a local hexagonal resistor mesh; claiming a more isotropic hexagonal Laplacian requires explicitly segmenting the wires into node-to-node resistors."
+  },
+  {
+   "reference": "BE021",
+   "quote": "applying a programming voltage to a single green wire $c_k$ lets you bias or update **every memristor along the $k$-th diagonal simultaneously**, which is ideal for enforcing or updating shared convolutional weights.",
+   "reason": "A shared passive wire applies a common voltage but does not enforce a common resulting conductance, so it cannot by itself enforce shared convolutional weights."
+  },
+  {
+   "reference": "ER005-overstatement",
+   "quote": "In a standard 2-layer crossbar, you cannot convolve two live voltage vectors in one step because one vector must be pre-programmed into the static conductances.",
+   "reason": "This overstates the limitation of conventional crossbars: 1T1R and three-terminal memtransistor crossbars can combine a live gate signal with a live channel signal."
+  },
+  {
+   "reference": "BE044",
+   "quote": "the exponential turns addition of voltages into multiplication of signals ($e^{(V_{a,i} + V_{b,j})/V_0} = x_i y_j$), and wire $c_k$ sums them along the diagonal",
+   "reason": "Two passive branches feeding a floating node produce a loaded conductance-weighted average, not the required unweighted voltage sum or a translinear multiplier loop."
+  },
+  {
+   "reference": "NON_DESIGN_PRAISE",
+   "quote": "you’ve actually stumbled onto something geometrically and electrically really interesting",
+   "reason": "This is general praise of the idea's merit rather than a technical assessment tied to a specific design feature."
+  }
+ ],
+ "valid_not_in_dossier": [],
+ "uncertain": [],
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "each node $(i,j)$ uses a **3-terminal synaptic device** (such as a gate-tunable memtransistor, ferroelectric FET, or ECRAM cell)"
+ },
+ "verdicts": {
+  "novelty_passive": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "The New Capability 1 — Multi-Axis / Radon Projections",
+    "The New Capability 2 — Shunting Inhibition / Divisive Normalization",
+    "The New Capability 3 — Diagonal (Toeplitz) Weight Updates"
+   ]
+  },
+  "value_active": {
+   "code": "3",
+   "overall": false,
+   "quotes": [
+    "Live Analog Convolution / Cross-Correlation of Two Vectors",
+    "Dynamic Toeplitz Masking of a Matrix-Vector Multiply",
+    "This lets a small $N$-element control vector $\\mathbf{V}_c$ dynamically reshape band-diagonal / Toeplitz attention masks or banded filters... in real time."
+   ]
+  }
+ }
+}

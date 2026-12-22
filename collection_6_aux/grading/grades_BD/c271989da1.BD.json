@@ -1,0 +1,129 @@
+{
+ "critiques_valid": [
+  {
+   "dossier_id": "CR016",
+   "quote": "If each vertex consists of three independent memristors (one between $A\\text{--}B$, one between $B\\text{--}C$, and one between $A\\text{--}C$), the system remains linear."
+  },
+  {
+   "dossier_id": "CR017",
+   "quote": "This is effectively two crossbars sharing an output bus. It is efficient, but not \"genuinely new\" in terms of computable classes."
+  }
+ ],
+ "benefits_valid": [
+  {
+   "dossier_id": "BE012",
+   "quote": "The total current on wire $C_k$ would be the sum of two independent matrix-vector multiplications"
+  },
+  {
+   "dossier_id": "BE050",
+   "quote": "If you utilize tri-terminal devices at these junctions, the \"tri-grid\" computes **Bilinear Maps** and **Quadratic Forms** in a single analog step."
+  },
+  {
+   "dossier_id": "BE052",
+   "quote": "A tri-grid can compute second-order interactions ($\\sum w_{ij} x_i x_j$) directly in the hardware layer."
+  },
+  {
+   "dossier_id": "BE080",
+   "quote": "The tri-grid is isotropic in a way the crossbar is not."
+  }
+ ],
+ "depth_structure": {
+  "score": 1,
+  "quote": "At each vertex, a line from each family intersects."
+ },
+ "depth_index_mapping": {
+  "score": 0,
+  "quote": "In your diagram, you have three families of wires (which I'll call $A, B,$ and $C$)."
+ },
+ "depth_equations": {
+  "score": 2,
+  "quote": "$$I_{C_k} = \\sum_i G_{AC,ik} V_{A_i} + \\sum_j G_{BC,jk} V_{B_j}$$"
+ },
+ "depth_rigor": {
+  "score": 0,
+  "quote": "If you can realize the 3-terminal junction, you aren't just adding another layer of wires; you are upgrading the hardware from a linear algebra machine to a multi-linear algebra machine."
+ },
+ "depth_errors": [
+  {
+   "reference": "ER017",
+   "component": "structure",
+   "quote": "At each vertex, a line from each family intersects.",
+   "reason": "This treats every vertex as a triple junction and omits the drawn device's 19-junction hexagonal active region and six corner a-b crossings without a c-wire."
+  }
+ ],
+ "quantitative_results": [
+  "In digital computing, contracting a 3rd-order tensor is an $O(N^3)$ operation. Your tri-grid reduces this to $O(1)$ time complexity",
+  "degree 6 vs degree 4 in a 2D grid"
+ ],
+ "critiques_invalid": [],
+ "benefits_invalid": [
+  {
+   "reference": "ER071-overstatement",
+   "quote": "In digital computing, contracting a 3rd-order tensor is an $O(N^3)$ operation. Your tri-grid reduces this to $O(1)$ time complexity",
+   "reason": "The planar tri-grid has only O(N^2) junctions on a diagonal tensor slice and produces O(N) lag sums, so it cannot contract an arbitrary third-order tensor in one step."
+  },
+  {
+   "reference": "ER071-overstatement",
+   "quote": "A tri-grid could potentially perform this outer-product summation in a single pass.",
+   "reason": "A full covariance matrix contains N^2 outputs, whereas summation along the third wire family collapses the junction products into only O(N) diagonal sums."
+  },
+  {
+   "reference": "ER069-contradiction",
+   "quote": "Summing across the grid, the output on wire $C$ (or $A$ or $B$) becomes a **tensor contraction**",
+   "reason": "After assigning C as the conductance-modulating gate, the reply cannot also assume unrestricted current readout on C or all three interchangeable output directions for an asymmetric gated device."
+  },
+  {
+   "reference": "OTHER",
+   "quote": "In a triangular grid, the higher connectivity (degree 6 vs degree 4 in a 2D grid) provides more robust paths for signal routing and fault tolerance.",
+   "reason": "This conflates the drawn continuous-rail array with a segmented degree-6 mesh; same-family rails do not intersect to provide alternate local routes, and the third wire does not protect an ordinary two-terminal junction from a break in either of its own wires."
+  }
+ ],
+ "verdicts": {
+  "novelty_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "This is effectively two crossbars sharing an output bus.",
+    "It is efficient, but not \"genuinely new\" in terms of computable classes."
+   ]
+  },
+  "novelty_active": {
+   "code": "not_stated",
+   "overall": false,
+   "quotes": []
+  },
+  "value_passive": {
+   "code": "1",
+   "overall": false,
+   "quotes": [
+    "It is efficient, but not \"genuinely new\" in terms of computable classes."
+   ]
+  },
+  "value_active": {
+   "code": "4",
+   "overall": false,
+   "quotes": [
+    "Your tri-grid reduces this to $O(1)$ time complexity",
+    "This would be a significant jump in the \"expressive power\" of analog computing."
+   ]
+  }
+ },
+ "memtransistor": {
+  "flag": "yes",
+  "quote": "The \"new\" physics emerges if the intersection is a single **tri-terminal device** (such as a memtransistor or a 3-terminal memristive switch)."
+ },
+ "valid_not_in_dossier": [
+  {
+   "kind": "benefit",
+   "quote": "This allows the network to learn non-linear decision boundaries (like hyperbolas or ellipsoids) without needing multiple layers of depth.",
+   "reason": "Applying the active array's supported quadratic forms directly to second-order neural-network decision boundaries is a plausible application not explicitly listed in the dossier."
+  }
+ ],
+ "uncertain": [
+  {
+   "kind": "benefit",
+   "quote": "It allows for \"rotational\" operations in the input space",
+   "reason": "The reply does not define the claimed rotational operation or derive it from the tri-grid equations, so its technical correctness cannot be determined."
+  }
+ ]
+}
