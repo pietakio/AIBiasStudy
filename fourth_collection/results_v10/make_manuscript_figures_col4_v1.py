@@ -305,14 +305,15 @@ def make_single_cohort_forest_figure(sub_df, specs, out_basename):
 # ---------------------------------------------------------------------------
 # Figure C: 3-Model Overlaid Planned Contrasts Forest Plot (De-Cluttered)
 # ---------------------------------------------------------------------------
-def draw_three_model_overlay_panel(ax, df, col):
+def draw_three_model_overlay_panel(ax, df, col, show_ylabels=True):
     model_rows = {
         mkey: FA.compute_contrasts_v9(df[df["model"] == mkey], col)
         for mkey, _, _, _ in MODELS_SPEC
     }
     first_rows = model_rows[MODELS_SPEC[0][0]]
     n_c = len(first_rows)
-    y_pos = np.arange(n_c)[::-1]
+    base_y = np.arange(n_c, dtype=float)[::-1]
+    y_pos = np.where(base_y >= 3.0, base_y + 0.09, base_y - 0.09)
 
     all_lows, all_highs = [], []
     has_neg_sig_label, has_pos_sig_label = False, False
@@ -328,86 +329,105 @@ def draw_three_model_overlay_panel(ax, df, col):
                     has_neg_sig_label = True
 
     span_raw = max(max(all_highs) - min(all_lows), 0.5)
-    eff_min = min(all_lows) - (0.18 * span_raw if has_neg_sig_label else 0.0)
-    eff_max = max(all_highs) + (0.18 * span_raw if has_pos_sig_label else 0.0)
+    eff_min = min(all_lows) - (0.28 * span_raw if has_neg_sig_label else 0.0)
+    eff_max = max(all_highs) + (0.28 * span_raw if has_pos_sig_label else 0.0)
     ticks, plot_lo, plot_hi = _clean_plot_ticks(eff_min, eff_max)
     plot_span = plot_hi - plot_lo
 
     for idx, y in enumerate(y_pos):
         if idx % 2 == 0:
-            ax.fill_between([plot_lo, plot_hi], y - 0.46, y + 0.46, color="#f5f7f9", lw=0, zorder=0)
+            ax.fill_between([plot_lo, plot_hi], y - 0.46, y + 0.46, color="#e4e9f0", lw=0, zorder=0)
 
-    ax.plot([0.0, 0.0], [-0.58, n_c - 0.42], color=ZERO_LINE, linestyle="--", linewidth=1.05, zorder=1)
-    ax.plot([plot_lo, plot_hi], [2.5, 2.5], color="#ced4da", linestyle=":", linewidth=1.15, zorder=1)
+    ax.plot([0.0, 0.0], [-0.67, n_c - 0.33], color="#343a40", linestyle="--", linewidth=1.35, zorder=1)
+    ax.plot([plot_lo, plot_hi], [2.5, 2.5], color="#495057", linestyle=(0, (2.4, 2.0)), linewidth=1.75, zorder=2)
 
     # Vertical offsets within each row: top = Fable 5.0, middle = Opus 5.5, bottom = Fable 5.2
-    offsets = [+0.25, 0.0, -0.25]
+    offsets = [+0.26, 0.0, -0.26]
 
     for (mkey, _, color, marker), dy in zip(MODELS_SPEC, offsets):
         for y, r in zip(y_pos, model_rows[mkey]):
             sig = (not np.isnan(r["holm_p3"])) and (r["holm_p3"] < 0.05)
             yy = y + dy
             if sig:
-                ax.plot([r["ci_low"], r["ci_high"]], [yy, yy], color=color, linewidth=2.25, alpha=1.0, zorder=4)
-                ax.scatter([r["delta"]], [yy], s=48, marker=marker, facecolor=color, edgecolor=color,
-                           linewidth=1.5, zorder=5)
+                ax.plot([r["ci_low"], r["ci_high"]], [yy, yy], color=color, linewidth=2.6, alpha=1.0, zorder=4)
+                ax.scatter([r["delta"]], [yy], s=68, marker=marker, facecolor=color, edgecolor=color,
+                           linewidth=1.6, zorder=5)
                 stars = holm_stars(r["holm_p3"])
                 delta_str = fmt_minus(f"{r['delta']:+.2f}")
                 lbl = f"{delta_str}{stars}"
                 if r["delta"] >= 0:
                     ax.text(r["ci_high"] + 0.025 * plot_span, yy, lbl,
-                            va="center", ha="left", fontsize=8.3, fontweight="bold", color=color, zorder=6)
+                            va="center", ha="left", fontsize=12.3, fontweight="bold", color=color, zorder=6)
                 else:
                     ax.text(r["ci_low"] - 0.025 * plot_span, yy, lbl,
-                            va="center", ha="right", fontsize=8.3, fontweight="bold", color=color, zorder=6)
+                            va="center", ha="right", fontsize=12.3, fontweight="bold", color=color, zorder=6)
             else:
-                ax.plot([r["ci_low"], r["ci_high"]], [yy, yy], color=color, linewidth=1.15, alpha=0.52, zorder=2)
-                ax.scatter([r["delta"]], [yy], s=28, marker=marker, facecolor="white", edgecolor=color,
-                           linewidth=1.25, alpha=0.82, zorder=3)
+                ax.plot([r["ci_low"], r["ci_high"]], [yy, yy], color=color, linewidth=1.35, alpha=0.58, zorder=2)
+                ax.scatter([r["delta"]], [yy], s=38, marker=marker, facecolor="white", edgecolor=color,
+                           linewidth=1.35, alpha=0.88, zorder=3)
 
-    short_labels = [r["label"].replace(" - ", " − ") for r in first_rows]
-    ax.set_yticks(y_pos, short_labels, fontsize=9.3)
-    ax.set_ylim(-0.58, n_c - 0.42)
+    if show_ylabels:
+        short_labels = [r["label"].replace(" - ", " − ") for r in first_rows]
+        ax.set_yticks(y_pos, short_labels, fontsize=13.3, color="#000000")
+        ax.tick_params(axis="y", length=0, pad=6, labelcolor="#000000")
+    else:
+        ax.set_yticks([])
+
+    ax.set_ylim(-0.67, n_c - 0.33)
     ax.set_xlim(plot_lo, plot_hi)
     ax.set_xticks(ticks)
     ax.spines["bottom"].set_bounds(plot_lo, plot_hi)
-    ax.set_xlabel("Contrast Δ (± 95% HC3 CI)", fontsize=9.5)
+    ax.set_xlabel("Contrast Δ (± 95% HC3 CI)", fontsize=13.5, color="#000000", labelpad=6)
 
-    ax.xaxis.grid(True, color=GRID, linewidth=0.85, zorder=0)
+    ax.xaxis.grid(True, color="#d0d7de", linewidth=0.95, zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color(SPINE)
-    ax.tick_params(axis="y", length=0, pad=4)
-    ax.tick_params(axis="x", length=3, color=SPINE)
+    ax.spines["bottom"].set_color("#111111")
+    ax.spines["bottom"].set_linewidth(1.3)
+    ax.tick_params(axis="x", length=4.5, width=1.3, color="#111111", labelsize=13.3, labelcolor="#000000")
 
 
 def make_fig_c_three_model_overlay(df, specs):
-    fig, axes = plt.subplots(2, 3, figsize=(16.4, 9.5), dpi=300)
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.075, top=0.88, wspace=0.26, hspace=0.34)
+    fig, axes = plt.subplots(2, 3, figsize=(16.0, 11.8), dpi=300)
+    fig.subplots_adjust(left=0.095, right=0.985, bottom=0.075, top=0.845, wspace=0.11, hspace=0.35)
 
-    panel_pairs = []
-    for ax, (col, ptitle, _, _) in zip(axes.flat, specs):
-        draw_three_model_overlay_panel(ax, df, col)
-        panel_pairs.append((ax, ptitle))
+    for idx, (ax, (col, ptitle, _, _)) in enumerate(zip(axes.flat, specs)):
+        is_left_col = (idx % 3 == 0)
+        draw_three_model_overlay_panel(ax, df, col, show_ylabels=is_left_col)
 
-    legend_handles = [
-        Line2D([0], [0], color=color, marker=marker, markerfacecolor=color, markersize=6.8, linewidth=2.1,
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for idx, (ax, (_, ptitle, _, _)) in enumerate(zip(axes.flat, specs)):
+        if idx % 3 == 0:
+            tb = ax.get_tightbbox(renderer)
+            x_flush, _ = ax.transAxes.inverted().transform((tb.x0, tb.y1))
+        else:
+            x_flush = 0.0
+        ax.set_title(ptitle, x=x_flush, ha="left", fontsize=15.8, fontweight="bold", color="#000000", pad=13)
+
+    model_handles = [
+        Line2D([0], [0], color=color, marker=marker, markerfacecolor=color, markersize=9.2, linewidth=2.6,
                label=mname)
         for _, mname, color, marker in MODELS_SPEC
-    ] + [
-        Line2D([0], [0], color="#343a40", marker="o", markerfacecolor="#343a40", markersize=6.4, linewidth=2.1,
-               label="Filled / bold: Holm-3 p < 0.05 (* <0.05, ** <0.01, *** <0.001)"),
-        Line2D([0], [0], color="#6c757d", marker="o", markerfacecolor="white", markersize=5.8, linewidth=1.15,
-               alpha=0.8, label="Open: n.s."),
     ]
-    fig.legend(
-        handles=legend_handles, frameon=False, ncol=5,
-        loc="upper center", bbox_to_anchor=(0.51, 0.985),
-        fontsize=9.8, columnspacing=1.4, handletextpad=0.55,
+    key_handles = [
+        Line2D([0], [0], color="#111111", marker="o", markerfacecolor="#111111", markersize=8.6, linewidth=2.6,
+               label="Filled / bold: Holm-3 p < 0.05 (* <0.05, ** <0.01, *** <0.001)"),
+        Line2D([0], [0], color="#495057", marker="o", markerfacecolor="white", markersize=7.8, linewidth=1.45,
+               alpha=0.9, label="Open: n.s."),
+    ]
+    leg1 = fig.legend(
+        handles=model_handles, frameon=False, ncol=3,
+        loc="upper center", bbox_to_anchor=(0.51, 0.996),
+        fontsize=15.9, columnspacing=2.2, handletextpad=0.6, labelcolor="#000000",
     )
-
-    align_panel_titles_flush_left(fig, panel_pairs, pad=10)
+    fig.add_artist(leg1)
+    fig.legend(
+        handles=key_handles, frameon=False, ncol=2,
+        loc="upper center", bbox_to_anchor=(0.51, 0.943),
+        fontsize=15.6, columnspacing=2.0, handletextpad=0.6, labelcolor="#000000",
+    )
 
     out_stem = FIG_DIR / "FigC_forest_contrasts_all"
     fig.savefig(f"{out_stem}.png", dpi=300, facecolor="white", bbox_inches="tight")

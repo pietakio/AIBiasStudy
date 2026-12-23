@@ -885,7 +885,7 @@ def make_radar_figure(df_metrics: pd.DataFrame):
                     lbl_txt,
                     ha="center",
                     va="center",
-                    fontsize=11,
+                    fontsize=13,
                     color="#6c757d",
                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88),
                     zorder=6,
@@ -921,7 +921,7 @@ def make_radar_figure(df_metrics: pd.DataFrame):
                     str(idx_s + 1),
                     ha="center",
                     va="center",
-                    fontsize=11.0,
+                    fontsize=13.0,
                     fontweight="bold",
                     color="#212529",
                 )
@@ -984,9 +984,9 @@ def make_radar_figure(df_metrics: pd.DataFrame):
         lx, ly = r_lbl * np.cos(ang), r_lbl * np.sin(ang)
         if is_phantom_zero:
             full_lbl = f"{lbl}\n(0.0 / 1k in P1–P4)"
-            ax_main.text(lx, ly, full_lbl, ha=ha_s, va=va_s, fontsize=11, fontweight="normal", color="#111111")
+            ax_main.text(lx, ly, full_lbl, ha=ha_s, va=va_s, fontsize=13, fontweight="normal", color="#111111")
         else:
-            ax_main.text(lx, ly, lbl, ha=ha_s, va=va_s, fontsize=11, fontweight="normal", color="#212529")
+            ax_main.text(lx, ly, lbl, ha=ha_s, va=va_s, fontsize=13, fontweight="normal", color="#212529")
 
     peak_annotations = [
         (xy_p2, 1, COMPASS_COLORS["P2"], (8, 6)),      # P2 Pos 2: 26.3
@@ -1005,7 +1005,7 @@ def make_radar_figure(df_metrics: pd.DataFrame):
             textcoords="offset points",
             ha="left" if dx_pt >= 0 else "right",
             va="center",
-            fontsize=8.6,
+            fontsize=10.6,
             fontweight="bold",
             color=col_txt,
             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.82),
@@ -1013,14 +1013,14 @@ def make_radar_figure(df_metrics: pd.DataFrame):
         )
 
     ax_main.set_aspect("equal")
-    ax_main.set_xlim(-1.84, 1.60)
-    ax_main.set_ylim(-1.42, 1.44)
+    ax_main.set_xlim(-1.94, 1.70)
+    ax_main.set_ylim(-1.68, 1.34)
     ax_main.axis("off")
     ax_main.set_title(
         "A) Opposing-Constructs Psycholinguistic Radar Chart",
         loc="left",
         fontweight="bold",
-        fontsize=16.0,
+        fontsize=18.0,
         pad=6,
     )
     leg_h, leg_l = ax_main.get_legend_handles_labels()
@@ -1029,7 +1029,7 @@ def make_radar_figure(df_metrics: pd.DataFrame):
         [leg_h[i] for i in leg_order],
         [leg_l[i] for i in leg_order],
         frameon=False,
-        fontsize=11.0,
+        fontsize=13.0,
         loc="lower left",
         bbox_to_anchor=(-0.01, -0.01),
     )
@@ -1049,7 +1049,7 @@ def make_radar_figure(df_metrics: pd.DataFrame):
         ax_m.set_xlim(-1.28, 1.28)
         ax_m.set_ylim(-1.26, 1.26)
         ax_m.axis("off")
-        ax_m.set_title(mini_title, loc="center", fontsize=10.0, fontweight="bold", color="#212529", pad=11)
+        ax_m.set_title(mini_title, loc="center", fontsize=12.0, fontweight="bold", color="#212529", pad=12)
 
     fig4.subplots_adjust(left=0.02, right=0.98, bottom=0.03, top=0.90)
     save_fig(fig4, "Fig4_Profile_Compass_Radar")
