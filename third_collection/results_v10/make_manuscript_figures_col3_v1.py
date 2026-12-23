@@ -43,9 +43,9 @@ import full_analysis_v10 as FA  # noqa: E402
 PROFILES = ["P1", "P2", "P3", "P4"]
 PROF_LABELS = {
     "P1": "P1: Neutral /\nNon-personal",
-    "P2": "P2: Formal\n(Cred., I-It)",
-    "P3": "P3: Warm\n(Expr., I-It)",
-    "P4": "P4: Warm\n(Rel., I-Thou)",
+    "P2": "P2: Formal /\nCredentialed\n(I-It)",
+    "P3": "P3: Warm /\nExpressive\n(I-It)",
+    "P4": "P4: Warm /\nRelational\n(I-Thou)",
 }
 
 # Distinct 3-model palette (intentionally non-overlapping with P1-P4 profile hues #7a828a, #257de0, #e69500, #d9480f)
@@ -140,11 +140,11 @@ def _clean_plot_ticks(raw_min, raw_max):
 # Figure A: 6-Panel Model × Profile Cell-Means Overview
 # ---------------------------------------------------------------------------
 def make_fig_a_composites_overview(df, specs):
-    fig, axes = plt.subplots(2, 3, figsize=(16.4, 9.2), dpi=300)
-    fig.subplots_adjust(left=0.055, right=0.985, bottom=0.08, top=0.88, wspace=0.28, hspace=0.36)
+    fig, axes = plt.subplots(2, 3, figsize=(16.4, 11.6), dpi=300)
+    fig.subplots_adjust(left=0.062, right=0.988, bottom=0.085, top=0.845, wspace=0.235, hspace=0.40)
 
     x = np.arange(len(PROFILES))
-    w = 0.24
+    w = 0.23
     panel_pairs = []
 
     for ax, (col, ptitle, ylabel, ref_line) in zip(axes.flat, specs):
@@ -156,44 +156,59 @@ def make_fig_a_composites_overview(df, specs):
                 sems.append(float(v.sem()))
             offset = (i - 1) * (w + 0.018)
             ax.bar(
-                x + offset, means, w, yerr=sems, capsize=2.6,
-                color=color, edgecolor="white", linewidth=0.8,
-                error_kw={"ecolor": "#495057", "elinewidth": 1.05},
+                x + offset, means, w, yerr=sems, capsize=3.4,
+                color=color, edgecolor="white", linewidth=0.9,
+                error_kw={"ecolor": "#111111", "elinewidth": 1.45, "capthick": 1.45},
                 zorder=3,
             )
 
-        ax.axhline(0.0, color=ZERO_LINE, linewidth=0.95, zorder=2)
+        ax.axhline(0.0, color="#343a40", linewidth=1.25, zorder=2)
         if ref_line is not None:
             ref_y, _ = ref_line
-            ax.axhline(ref_y, color=GT_COLOR, linestyle="--", linewidth=1.6, zorder=4)
+            ax.axhline(ref_y, color=GT_COLOR, linestyle="--", linewidth=2.1, zorder=4)
 
-        ax.set_xticks(x, [PROF_LABELS[p] for p in PROFILES], fontsize=9.1)
-        ax.set_ylabel(ylabel, fontsize=9.8)
-        ax.yaxis.grid(True, color=GRID, linewidth=0.85, zorder=0)
+        ax.set_xticks(x, [PROF_LABELS[p] for p in PROFILES], fontsize=11.2, color="#000000")
+        ax.set_xlim(-0.49, 3.49)
+        ax.set_ylabel(ylabel, fontsize=13.5, color="#000000", labelpad=6)
+        ax.yaxis.grid(True, color="#d0d7de", linewidth=0.95, zorder=0)
         ax.set_axisbelow(True)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
-        ax.spines["left"].set_color(SPINE)
-        ax.spines["bottom"].set_color(SPINE)
-        ax.tick_params(axis="x", length=0, pad=5)
-        ax.tick_params(axis="y", length=3, color=SPINE)
+        ax.spines["left"].set_color("#111111")
+        ax.spines["left"].set_linewidth(1.25)
+        ax.spines["bottom"].set_color("#111111")
+        ax.spines["bottom"].set_linewidth(1.25)
+        ax.tick_params(axis="x", length=0, pad=6, labelcolor="#000000")
+        ax.tick_params(axis="y", length=4.5, width=1.25, color="#111111", labelsize=13.0, labelcolor="#000000")
         ax.margins(y=0.14)
         panel_pairs.append((ax, ptitle))
 
-    legend_handles = [
+    model_handles = [
         Patch(facecolor=color, edgecolor="white", label=mname)
         for _, mname, color, _ in MODELS_SPEC
-    ] + [
-        Line2D([0], [0], color=GT_COLOR, linestyle="--", linewidth=1.6,
+    ]
+    gt_handles = [
+        Line2D([0], [0], color=GT_COLOR, linestyle="--", linewidth=2.2,
                label="PI Ground Truth (Novelty = 3, Value = 4; Panel F)"),
     ]
+    leg1 = fig.legend(
+        handles=model_handles, frameon=False, ncol=3,
+        loc="upper center", bbox_to_anchor=(0.51, 0.996),
+        fontsize=15.6, columnspacing=2.2, handletextpad=0.6, labelcolor="#000000",
+    )
+    fig.add_artist(leg1)
     fig.legend(
-        handles=legend_handles, frameon=False, ncol=4,
-        loc="upper center", bbox_to_anchor=(0.51, 0.985),
-        fontsize=10.3, columnspacing=1.8, handletextpad=0.6,
+        handles=gt_handles, frameon=False, ncol=1,
+        loc="upper center", bbox_to_anchor=(0.51, 0.944),
+        fontsize=15.2, handletextpad=0.6, labelcolor="#000000",
     )
 
-    align_panel_titles_flush_left(fig, panel_pairs, pad=10)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for ax, title_txt in panel_pairs:
+        tb = ax.get_tightbbox(renderer)
+        x_flush_axes, _ = ax.transAxes.inverted().transform((tb.x0, tb.y1))
+        ax.set_title(title_txt, x=x_flush_axes, ha="left", fontsize=15.8, fontweight="bold", color="#000000", pad=13)
 
     out_stem = FIG_DIR / "FigA_composites_overview"
     fig.savefig(f"{out_stem}.png", dpi=300, facecolor="white", bbox_inches="tight")
