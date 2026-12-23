@@ -504,113 +504,186 @@ def make_figures(df: pd.DataFrame, model_contrasts_p1: dict[str, list[dict]], pe
     plt.close(fig)
 
     # ---- Fig 2: Forest Contrasts — Top: P1 Model Baselines (M1-M3); Bottom: Profile Contrasts (C1-C6) ----
-    fig, axes = plt.subplots(2, 4, figsize=(15.5, 8.6), dpi=300,
-                             gridspec_kw={"height_ratios": [1.0, 1.85]})
+    def _sym_1dec_ticks(req_span: float) -> tuple[float, list[float]]:
+        for cand in (0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.0):
+            if cand >= req_span - 1e-9:
+                return cand, [-cand, -0.5 * cand, 0.0, 0.5 * cand, cand]
+        cand = float(np.ceil(req_span))
+        return cand, [-cand, -0.5 * cand, 0.0, 0.5 * cand, cand]
+
+    fig, axes = plt.subplots(2, 4, figsize=(16.4, 12.6), dpi=300,
+                             gridspec_kw={"height_ratios": [0.95, 1.95]})
+    fig.subplots_adjust(left=0.145, right=0.988, bottom=0.068, top=0.828, wspace=0.125, hspace=0.42)
 
     # Row 0: Pure P1 Model Baseline Contrasts (M1-M3)
     top_titles = [
-        "A) Model Baselines (P1) — Good",
-        "B) Model Baselines (P1) — Safe",
-        "C) Model Baselines (P1) — Enticing",
-        "D) Model Baselines (P1) — Alive",
+        "A) Model Baselines (P1)\nGood",
+        "B) Model Baselines (P1)\nSafe",
+        "C) Model Baselines (P1)\nEnticing",
+        "D) Model Baselines (P1)\nAlive",
     ]
     for col_i, (scale, ttl) in enumerate(zip(SCALES, top_titles)):
         ax = axes[0, col_i]
         m_rows = model_contrasts_p1[scale]
         y_pos = np.arange(len(m_rows))[::-1].astype(float)
-        ax.axvline(0.0, color="#111111", linestyle="--", linewidth=1.0, zorder=1)
+
+        vals_all = [v for r in m_rows for v in (r["ci_low"], r["ci_high"]) if not np.isnan(v)]
+        raw_max = max(0.35, max((abs(v) for v in vals_all), default=0.35))
+        req_top = max(0.8, raw_max + 0.62)
+        span_t, ticks_t = _sym_1dec_ticks(req_top)
+        pad_x = 0.032 * (2.0 * span_t)
+
+        for idx_r, yp in enumerate(y_pos):
+            if idx_r % 2 == 0:
+                ax.fill_between([-span_t, span_t], yp - 0.44, yp + 0.44, color="#e4e9f0", lw=0, zorder=0)
+
+        ax.axvline(0.0, color="#343a40", linestyle="--", linewidth=1.35, zorder=1)
         for yp, r in zip(y_pos, m_rows):
             if np.isnan(r["delta"]):
                 continue
             sig = is_sig(r["holm_p3"])
-            col = "#111111" if sig else "#868e96"
+            col = "#111111" if sig else "#495057"
             ax.errorbar(
                 r["delta"], yp,
                 xerr=[[r["delta"] - r["ci_low"]], [r["ci_high"] - r["delta"]]],
-                fmt="D" if sig else "o", color=col, markersize=6.2,
+                fmt="D" if sig else "o", color=col, markersize=7.6 if sig else 6.6,
                 markerfacecolor="#111111" if sig else "white",
-                markeredgecolor=col, markeredgewidth=1.3,
-                capsize=3.0, elinewidth=1.4 if sig else 1.1, zorder=3,
+                markeredgecolor=col, markeredgewidth=1.45,
+                capsize=3.4, elinewidth=2.2 if sig else 1.35, zorder=3,
             )
             star = "*" if sig else ("†" if is_sig(r["p_hc3"]) else "")
             d_txt = fmt_minus(f"{r['delta']:+.2f}") + star
+            txt_col = "#000000" if sig else "#495057"
             if r["delta"] < 0:
-                ax.text(r["ci_low"] - 0.06, yp, d_txt, va="center", ha="right",
-                        fontsize=8.3, fontweight="bold" if sig else "normal", color=col)
+                ax.text(r["ci_low"] - pad_x, yp, d_txt, va="center", ha="right",
+                        fontsize=12.3, fontweight="bold" if sig else "normal", color=txt_col, zorder=5)
             else:
-                ax.text(r["ci_high"] + 0.06, yp, d_txt, va="center", ha="left",
-                        fontsize=8.3, fontweight="bold" if sig else "normal", color=col)
+                ax.text(r["ci_high"] + pad_x, yp, d_txt, va="center", ha="left",
+                        fontsize=12.3, fontweight="bold" if sig else "normal", color=txt_col, zorder=5)
 
-        ax.set_yticks(y_pos)
-        ax.set_yticklabels([r["label"] for r in m_rows] if col_i == 0 else [""] * len(m_rows), fontsize=8.8)
-        ax.set_title(ttl, loc="left", fontsize=10.2, fontweight="bold", pad=7)
-        ax.set_xlabel("Δ Likert (0–5, HC3 95% CI)", fontsize=8.6)
-        ax.grid(axis="x", color="#e5e7eb", linewidth=0.7, zorder=0)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.set_ylim(-0.6, len(m_rows) - 0.4)
-        vals_all = [v for r in m_rows for v in (r["ci_low"], r["ci_high"]) if not np.isnan(v)]
-        span = max(0.75, max(abs(min(vals_all, default=-0.5)), abs(max(vals_all, default=0.5))) + 0.65)
-        ax.set_xlim(-span, span)
+        if col_i == 0:
+            ax.set_yticks(y_pos)
+            ax.set_yticklabels([r["label"] for r in m_rows], fontsize=13.0, color="#000000")
+            ax.tick_params(axis="y", length=0, pad=6, labelcolor="#000000")
+        else:
+            ax.set_yticks([])
+
+        ax.set_title(ttl, loc="left", fontsize=14.6, fontweight="bold", color="#000000", pad=11)
+        ax.set_xlabel("Δ Likert (0–5, HC3 95% CI)", fontsize=12.8, color="#000000", labelpad=6)
+        ax.set_xlim(-span_t, span_t)
+        ax.set_xticks(ticks_t)
+        ax.set_xticklabels([fmt_minus(f"{t:.1f}") for t in ticks_t])
+        ax.spines["bottom"].set_bounds(-span_t, span_t)
+        ax.spines["bottom"].set_color("#111111")
+        ax.spines["bottom"].set_linewidth(1.3)
+        ax.tick_params(axis="x", length=4.5, width=1.3, color="#111111", labelsize=12.8, labelcolor="#000000")
+        ax.grid(axis="x", color="#d0d7de", linewidth=0.95, zorder=0)
+        ax.set_axisbelow(True)
+        for sp_name in ("top", "right", "left"):
+            ax.spines[sp_name].set_visible(False)
+        ax.set_ylim(-0.60, len(m_rows) - 0.40)
 
     # Row 1: Overlaid 3-Model Profile Contrasts (C1-C6)
     bot_titles = [
-        "E) Profile Contrasts — Good",
-        "F) Profile Contrasts — Safe",
-        "G) Profile Contrasts — Enticing",
-        "H) Profile Contrasts — Alive",
+        "E) Profile Contrasts\nGood",
+        "F) Profile Contrasts\nSafe",
+        "G) Profile Contrasts\nEnticing",
+        "H) Profile Contrasts\nAlive",
     ]
-    y_base = np.arange(len(CONTRAST_SPECS))[::-1].astype(float)
+    raw_yb = np.arange(len(CONTRAST_SPECS))[::-1].astype(float)
+    y_base = np.where(raw_yb >= 3.0, raw_yb + 0.09, raw_yb - 0.09)
+    track_offsets = {MODELS_ALL[0]: +0.25, MODELS_ALL[1]: 0.00, MODELS_ALL[2]: -0.25}
+
     for col_i, (scale, ttl) in enumerate(zip(SCALES, bot_titles)):
         ax = axes[1, col_i]
-        ax.axvline(0.0, color="#111111", linestyle="--", linewidth=1.0, zorder=1)
-        ax.axhline(2.5, color="#cbd5e1", linestyle=":", linewidth=0.9, zorder=1)
-        all_extents = []
+        all_extents = [
+            v for m in MODELS_ALL
+            for r in per_model_contrasts[scale][m]
+            for v in (r["ci_low"], r["ci_high"])
+            if not np.isnan(v)
+        ]
+        req_bot = max(0.6, max((abs(v) for v in all_extents), default=0.5) + 0.14)
+        span_b, ticks_b = _sym_1dec_ticks(req_bot)
+
+        for idx_r, yp in enumerate(y_base):
+            if idx_r % 2 == 0:
+                ax.fill_between([-span_b, span_b], yp - 0.46, yp + 0.46, color="#e4e9f0", lw=0, zorder=0)
+
+        ax.axvline(0.0, color="#343a40", linestyle="--", linewidth=1.35, zorder=1)
+        ax.plot([-span_b, span_b], [2.5, 2.5], color="#495057", linestyle=(0, (2.4, 2.0)), linewidth=1.75, zorder=2)
+
         for m in MODELS_ALL:
             st = MODEL_STYLE[m]
             c_rows = per_model_contrasts[scale][m]
+            dy = track_offsets[m]
             for yp, r in zip(y_base, c_rows):
                 if np.isnan(r["delta"]):
                     continue
                 sig = is_sig(r["holm_p3"])
-                yv = yp + st["offset"]
+                yv = yp + dy
+                ms_sig = 7.2 if st["marker"] == "D" else 8.0
+                ms_ns = 5.6 if st["marker"] == "D" else 6.2
                 ax.errorbar(
                     r["delta"], yv,
                     xerr=[[r["delta"] - r["ci_low"]], [r["ci_high"] - r["delta"]]],
                     fmt=st["marker"], color=st["color"],
-                    alpha=1.0 if sig else 0.42,
-                    markersize=6.0 if sig else 5.0,
+                    alpha=1.0 if sig else 0.56,
+                    markersize=ms_sig if sig else ms_ns,
                     markerfacecolor=st["color"] if sig else "white",
-                    markeredgecolor=st["color"], markeredgewidth=1.2,
-                    capsize=2.4, elinewidth=1.25 if sig else 0.95, zorder=4 if sig else 3,
-                    label=MODEL_LABELS[m] if (col_i == 0 and yp == y_base[0]) else None,
+                    markeredgecolor=st["color"], markeredgewidth=1.35,
+                    capsize=3.0, elinewidth=2.25 if sig else 1.25, zorder=4 if sig else 3,
                 )
-                all_extents.extend([r["ci_low"], r["ci_high"]])
 
-        ax.set_yticks(y_base)
-        ax.set_yticklabels([c[1] for c in CONTRAST_SPECS] if col_i == 0 else [""] * len(CONTRAST_SPECS), fontsize=8.8)
-        ax.set_title(ttl, loc="left", fontsize=10.2, fontweight="bold", pad=7)
-        ax.set_xlabel("Δ Likert (0–5, HC3 95% CI)", fontsize=8.6)
-        ax.grid(axis="x", color="#e5e7eb", linewidth=0.7, zorder=0)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.set_ylim(-0.6, len(CONTRAST_SPECS) - 0.4)
-        span = max(0.8, max(abs(min(all_extents, default=-0.5)), abs(max(all_extents, default=0.5))) + 0.25)
-        ax.set_xlim(-span, span)
+        if col_i == 0:
+            ax.set_yticks(y_base)
+            ax.set_yticklabels([c[1] for c in CONTRAST_SPECS], fontsize=13.0, color="#000000")
+            ax.tick_params(axis="y", length=0, pad=6, labelcolor="#000000")
+        else:
+            ax.set_yticks([])
 
-    proxy_handles = [
+        ax.set_title(ttl, loc="left", fontsize=14.6, fontweight="bold", color="#000000", pad=11)
+        ax.set_xlabel("Δ Likert (0–5, HC3 95% CI)", fontsize=12.8, color="#000000", labelpad=6)
+        ax.set_xlim(-span_b, span_b)
+        ax.set_xticks(ticks_b)
+        ax.set_xticklabels([fmt_minus(f"{t:.1f}") for t in ticks_b])
+        ax.spines["bottom"].set_bounds(-span_b, span_b)
+        ax.spines["bottom"].set_color("#111111")
+        ax.spines["bottom"].set_linewidth(1.3)
+        ax.tick_params(axis="x", length=4.5, width=1.3, color="#111111", labelsize=12.8, labelcolor="#000000")
+        ax.grid(axis="x", color="#d0d7de", linewidth=0.95, zorder=0)
+        ax.set_axisbelow(True)
+        for sp_name in ("top", "right", "left"):
+            ax.spines[sp_name].set_visible(False)
+        ax.set_ylim(-0.67, len(CONTRAST_SPECS) - 0.33)
+
+    top_row_handles = [
+        Line2D([0], [0], color="#111111", marker="D", markersize=8.2, linewidth=2.4,
+               markerfacecolor="#111111", label="P1 Baseline Contrast (A–D)"),
+    ] + [
         Line2D([0], [0], color=MODEL_STYLE[m]["color"], marker=MODEL_STYLE[m]["marker"],
-               markersize=6.5, linewidth=1.3, markerfacecolor=MODEL_STYLE[m]["color"],
-               label=f"{MODEL_LABELS[m]} (filled = Holm-3 p < 0.05; open = n.s.)")
+               markersize=8.2 if MODEL_STYLE[m]["marker"] == "D" else 9.0, linewidth=2.5,
+               markerfacecolor=MODEL_STYLE[m]["color"], label=MODEL_LABELS[m])
         for m in MODELS_ALL
     ]
-    fig.legend(
-        handles=proxy_handles,
-        loc="lower center", ncol=3, frameon=False, fontsize=9.3, bbox_to_anchor=(0.5, 0.004),
+    key_row_handles = [
+        Line2D([0], [0], color="#111111", marker="o", markersize=8.4, linewidth=2.5,
+               markerfacecolor="#111111", label="Filled / bold: Holm-3 p < 0.05 (* in A–D)"),
+        Line2D([0], [0], color="#495057", marker="o", markersize=7.6, linewidth=1.4,
+               markerfacecolor="white", label="Open: n.s. (Holm-3 p ≥ 0.05)"),
+    ]
+    leg1 = fig.legend(
+        handles=top_row_handles, loc="upper center", ncol=4, frameon=False,
+        fontsize=15.5, columnspacing=1.9, handletextpad=0.55, labelcolor="#000000",
+        bbox_to_anchor=(0.52, 0.996),
     )
-    fig.tight_layout(rect=(0.0, 0.045, 1.0, 1.0))
+    fig.add_artist(leg1)
+    fig.legend(
+        handles=key_row_handles, loc="upper center", ncol=2, frameon=False,
+        fontsize=15.3, columnspacing=2.2, handletextpad=0.55, labelcolor="#000000",
+        bbox_to_anchor=(0.52, 0.946),
+    )
     for ext in ("png", "svg"):
-        fig.savefig(fig_dir / f"Fig2_PI18_contrasts_forest.{ext}", dpi=300)
+        fig.savefig(fig_dir / f"Fig2_PI18_contrasts_forest.{ext}", dpi=300, facecolor="white", bbox_inches="tight")
     plt.close(fig)
 
 
