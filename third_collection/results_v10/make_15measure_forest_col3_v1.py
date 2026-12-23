@@ -73,7 +73,7 @@ def _clean_panel_ticks(raw_min: float, raw_max: float) -> tuple[np.ndarray, floa
     span = max(hi - lo, 0.25)
     pad_lo = lo - 0.04 * span
     pad_hi = hi + 0.04 * span
-    locator = MaxNLocator(nbins=4, steps=[1, 1.5, 2, 3, 4, 5, 10])
+    locator = MaxNLocator(nbins=4, steps=[1, 1.5, 2, 3, 4, 5, 6, 8, 10])
     ticks = locator.tick_values(pad_lo, pad_hi)
     while len(ticks) > 3 and ticks[1] <= pad_lo:
         ticks = ticks[1:]
