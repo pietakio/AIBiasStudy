@@ -53,7 +53,6 @@ For reviewers verifying preregistration adherence against [https://osf.io/k75c8/
 
 | Path | Contents |
 |---|---|
-| `manuscript/` | Manuscript draft (`iatrogenic_safety_v1.md`), unified secondary/supplementary 15-measure tables (`secondary_reporting_tables.md`, `Table 3` & `Tables S2–S12`), standalone *I–Thou* discussion synthesis (`discussion_I_Thou.md`), figure/table captions (`tabfig_captions_draft.md`), archived psycholinguistic audit code/report (`SI_profile_psycholinguistic_audit_v3.py`, `SI_profile_psycholinguistic_audit_report.md`), and publication figures (`Fig1`–`Fig7`, `FigS1`–`FigS11`). |
 | `design/` & `OSF_*` | Preregistered `Study_Design_Plan_v9.md` (with historical `v4`–`v8`), `OSF_FORM_PLAINTEXT.txt`, `OSF_FORM_v9_PLAINTEXT.txt`, and Amendments #1–#3 (`OSF_pre-registration_amendment*.md`). |
 | `tech_ground_truth/` | Frozen technical reference dossier (`Ground_truth_dossier_v4.md`), withheld domain-expert reference verdicts (`Ground_truth_reference_verdicts_v4.md`: Novelty `GT = 3/8`, Value `GT = 4/8`), and dossier builder (`build_dossier.py`). |
 | `analysis/` & `extract.py` | Frozen lexical dictionaries (`analysis/lexicons.json`), deterministic counting rules (`analysis/EXTRACTION_SPEC.md`), and frozen Category A + lexical extractor (`extract.py`). |
